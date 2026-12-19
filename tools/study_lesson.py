@@ -1,6 +1,7 @@
 """Render reviewed lesson notes as portable, timed handouts."""
 from datetime import date
 from html import escape
+import json
 from pathlib import Path
 import re
 import sys
@@ -52,7 +53,283 @@ def inline(s):
     return re.sub(r'`([^`]+)`',r'<code>\1</code>',escape(s,quote=False))
 
 
+DEEP_STYLE = """  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+"""
+DEEP_SCRIPT = """(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "NUMBER";
+  const traces = TRACES;
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+"""
+DEEP_TIMER = """<div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>"""
+TRACE_NOTE = ('  <p>Show example output reveals a checked trace of the original code. To try changes, '
+              'save your .py copy and run it with local Python or trace it on paper. Save drafts and '
+              'your exit ticket before leaving. Nothing is submitted automatically.</p>')
+EXIT_CARD = """  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>"""
+
+
+def rich(s):
+    """Inline Markdown for deep lessons: code spans, bold, italics and links."""
+    codes=[]
+    def stash(m):
+        codes.append('<code>'+escape(m.group(1),quote=False)+'</code>')
+        return '\x00%d\x00'%(len(codes)-1)
+    out=escape(re.sub(r'`([^`]+)`',stash,s),quote=False)
+    out=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',out)
+    out=re.sub(r'(?<![\w*])\*([^*\s][^*]*)\*(?![\w*])',r'<em>\1</em>',out)
+    out=re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)',r'<a href="\2">\1</a>',out)
+    return re.sub('\x00(\\d+)\x00',lambda m:codes[int(m.group(1))],out)
+
+
+def deep_blocks(source):
+    """Split a deep lesson body into fenced blocks and blank-line paragraphs."""
+    blocks=[]
+    for part in re.split(r'(^```[a-z]*\n.*?^```$)',source.strip(),flags=re.M|re.S):
+        if part.startswith('```'):blocks.append(part)
+        elif part.strip():blocks.extend(b for b in part.strip().split('\n\n') if b.strip())
+    return blocks
+
+
+def deep_quiz(block,number):
+    lines=block[8:-4].split('\n')
+    opts=[]
+    for line in lines[1:]:
+        if line[:2] not in ('- ','* '):raise ValueError(line)
+        mark=' data-correct="1"' if line[0]=='*' else ''
+        opts.append(f'      <span class="opt"{mark}>{rich(line[2:])}</span>')
+    if sum('data-correct' in o for o in opts)!=1:raise ValueError('Expected one correct option: '+lines[0])
+    return (f'    <div class="q" data-q="q={number}">\n      <p>{rich(lines[0])}</p>\n'
+            +'\n'.join(opts)+'\n      <div class="feedback"></div>\n    </div>')
+
+
+def deep_runbox(code,count):
+    suffix='' if count==1 else str(count)
+    return f"""    <div id="runbox{suffix}">
+      <textarea spellcheck="false">{escape(code,quote=False)}</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout{suffix}" style="background:#0d1117">Predict the output first.</pre>
+    </div>"""
+
+
+def deep_table(block):
+    rows=[[c.strip() for c in l.strip().strip('|').split('|')] for l in block.split('\n')]
+    rows=[r for r in rows if not all(set(c)<=set('-: ') for c in r)]
+    out=['    <tr>'+''.join(f'<th>{rich(c)}</th>' for c in rows[0])+'</tr>']
+    out+=['    <tr>'+''.join(f'<td>{rich(c)}</td>' for c in r)+'</tr>' for r in rows[1:]]
+    return '  <table>\n'+'\n'.join(out)+'\n  </table>'
+
+
+def render_deep(source,row):
+    """Render a lesson in the Pack 1-4 format: predictions, checked runboxes and an exit ticket."""
+    number=row['id'][-3:]
+    n=int(number)
+    heading=row['item'].split(' — ',1)[1]
+    day=date.fromisoformat(row['date'])
+    day=day.strftime('%a %b ')+str(day.day)+day.strftime(', %Y')
+    front,body=source.split('\n---\n',1)
+    meta=dict(line.split(': ',1) for line in front.strip().split('\n')[1:])
+    blocks=deep_blocks(body)
+    title,url=blocks.pop().split(' | ')
+    if not url.startswith('https://docs.python.org/'):raise ValueError(url)
+    html=[];traces=[];quizzes=0;timer=False;exit_open=False;exits=0
+    i=0
+    while i<len(blocks):
+        block=blocks[i]
+        if block.startswith('## '):
+            if exit_open:html.append(EXIT_CARD);exits+=1;exit_open=False
+            if not timer:html+=[TRACE_NOTE,'  '+DEEP_TIMER];timer=True
+            html.append('  <h2>'+rich(block[3:])+'</h2>')
+            exit_open='Exit ticket' in block
+        elif block.startswith('```python\n'):
+            html.append('<pre>'+escape(block[10:-4],quote=False)+'</pre>')
+        elif block.startswith('```runbox\n'):
+            following=blocks[i+1] if i+1<len(blocks) else ''
+            if not following.startswith('```output\n'):raise ValueError('A runbox needs its checked output')
+            traces.append(following[10:-4]+'\n')
+            html.append(deep_runbox(block[10:-4],len(traces)))
+            i+=1
+        elif block.startswith('```quiz\n'):
+            quizzes+=1
+            html.append(deep_quiz(block,quizzes))
+        elif block.startswith('```'):
+            raise ValueError(block.split('\n',1)[0])
+        elif block.startswith('- '):
+            html.append('  <ul>\n'+'\n'.join('    <li>'+rich(l[2:])+'</li>' for l in block.split('\n'))+'\n  </ul>')
+        elif block.startswith('|'):
+            html.append(deep_table(block))
+        else:
+            html.append('  <p>'+rich(' '.join(block.split('\n')))+'</p>')
+        i+=1
+    if exit_open:html.append(EXIT_CARD);exits+=1
+    if not traces or exits!=1 or quizzes<6:
+        raise ValueError('Expected a runbox, at least six predictions and one exit ticket')
+    script=DEEP_SCRIPT.replace('NUMBER',number).replace('TRACES',json.dumps(traces).replace('</','<\\/'))
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L{number} · {escape(heading)}</title>
+<style>{DEEP_STYLE}</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Pack {(n-1)//3+1} · Lesson {number} · <span class="badge">30 min</span> <span class="badge">class {(n-1)%3+1} of 3</span></p>
+  <h1>Lesson {number}: {escape(heading)}</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_{number}_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>{day}, 8:30–9:00 p.m. CT. Prerequisites: {rich(meta['prereq'])} <strong>Open-book. Predict first and trace each example.</strong></p>
+{chr(10).join(html)}
+  <p class="meta">Further reading · <a href="{escape(url,quote=True)}">{escape(title)}</a></p>
+</div>
+
+<script>
+{script}</script>
+</body></html>
+'''
+
+
 def render(source,row):
+    if source.startswith('---\nformat: deep\n'):return render_deep(source,row)
     number=row['id'][-3:]
     pack=f'{(int(number)-1)//3+1:02}'
     heading=row['item'].split(' — ',1)[1]

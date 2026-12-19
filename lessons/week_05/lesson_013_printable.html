@@ -19,46 +19,177 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L013 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L013 · List aliases and shallow copies</h1>
-<p>Monday, Jan 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Predict a change</h2>
-<p>Meridian Library records the book IDs in a return bin before a second shift arrives. Yesterday's file is safe on disk, but the team also needs an unchanged list in memory. Recall what assignment did when two names referred to the same number. Will it work the same way when you add an item to a list?</p>
-<p>By the end, draw which names share a list, preserve a snapshot of a flat list and explain the limit of a shallow copy. Start with your L012 distinction between returning a value and printing it.</p>
-<h2>3–9 min · Two names for one list</h2>
+<div>
+  <p>Python University · Pack 5 · Lesson 013 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 013: List aliases and shallow copies</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_013_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jan 4, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 012 (<code>def</code>, parameters, <code>return</code> vs <code>print</code>, functions feeding functions) and Lesson 003 (assignment binds a name to a value). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Draw a <strong>name → object</strong> diagram for any short list program and use it to predict output.</li>
+    <li>Tell <strong>rebinding</strong> a name (<code>working = [...]</code>) apart from <strong>mutating</strong> a list (<code>working.append(...)</code>).</li>
+    <li>Keep an unchanged snapshot of a flat list with <code>.copy()</code> and explain why <code>=</code> does not copy.</li>
+    <li>Explain the limit of a <strong>shallow</strong> copy: inner lists are still shared.</li>
+    <li>Write a function that returns a new list and leaves the caller's list alone.</li>
+  </ul>
+  <p><strong>Recall · 2 minutes</strong> In Lesson 012, what does a function hand back when it has no <code>return</code> line?</p>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: one bin, two clipboards</h2>
+  <p>Pack 5 moves to <strong>Meridian Library</strong>, a fictional branch network. All IDs, branches and events in this course are <strong>synthetic</strong>. Every evening the return desk scans each book dropped in the bin. The scans arrive as a list of book IDs, in order, and a repeated ID matters: it means a book was <strong>scanned twice</strong>, which the desk counts as a separate event.</p>
+  <p>Tonight a second shift arrives at 8 p.m. The supervisor wants two things: a <strong>working list</strong> the new shift can add to, and an <strong>unchanged snapshot</strong> of what the first shift recorded. You'll try the obvious approach first, watch it fail, and learn why.</p>
+  <p>The tool for the whole lesson is a diagram. Write each <strong>name</strong> on the left. Draw each <strong>list object</strong> as a rectangle on the right. Draw an <strong>arrow</strong> from a name to the object it refers to. Every question tonight is answered by asking: <em>which rectangle does this arrow point to, and did the rectangle change or did the arrow move?</em></p>
+  <h2>1 · Two names for one list</h2>
+  <p>Here is the obvious way to make a "second copy":</p>
 <pre>start = ["B7", "B2"]
 working = start
 working.append("B5")
 print(start)
 print(working)</pre>
-<p>On paper, draw one rectangle containing two IDs. Draw an arrow from each name to that rectangle. The assignment binds a second name to the existing list. Both names are aliases. Appending changes the contents of that one rectangle, so both prints include B5.</p>
-<p>Now replace the append line with <code>working = ["B5"]</code>. Draw a second rectangle. Move only the arrow from working. This assignment changes which list working names. Predict the two printouts and check your drawing.</p>
-<h2>9–15 min · Preserve an earlier state</h2>
+  <p><code>working = start</code> does <strong>not</strong> build a new list. Assignment binds a name to an object that already exists. After that line there is <strong>one rectangle</strong> with <strong>two arrows</strong> pointing at it. The two names are <strong>aliases</strong>. <code>.append</code> changes the contents of that one rectangle, so both prints show <code>['B7', 'B2', 'B5']</code>. The first shift's record has been changed, even though no line mentions <code>start</code> after the assignment.</p>
+  <p>This is the same rule you used with numbers in Pack 1. <code>x = 5</code> then <code>y = x</code> gives two arrows to one <code>5</code>. Numbers can't change in place, so it never mattered. Lists <strong>can</strong> change in place, so now it matters a great deal.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>a = ["P"]</code>, then <code>b = a</code>, then <code>b.append("Q")</code>. What does <code>print(a)</code> show?</p>
+      <span class="opt"><code>['P']</code>, because only <code>b</code> was changed</span>
+      <span class="opt"><code>['P', 'Q']</code>, because <code>a</code> and <code>b</code> are arrows to the same list</span>
+      <span class="opt">An error, because a list can't have two names</span>
+      
+    </div>
+    <div class="q">
+      <p>How many list objects exist after <code>a = ["P"]</code> and <code>b = a</code>?</p>
+      <span class="opt">One, with two names pointing at it</span>
+      <span class="opt">Two, one for each name</span>
+      <span class="opt">Zero until something is appended</span>
+      
+    </div>
+  <h2>2 · Rebinding moves an arrow; mutating changes a box</h2>
+  <p>Now change one line. Replace the append with a new assignment:</p>
+<pre>start = ["B7", "B2"]
+working = start
+working = ["B5"]
+print(start)
+print(working)</pre>
+  <p><code>["B5"]</code> builds a <strong>new rectangle</strong>, and <code>working = ...</code> <strong>moves the arrow</strong> from the old list to the new one. Nothing happened to the old rectangle, so <code>start</code> still prints <code>['B7', 'B2']</code> and <code>working</code> prints <code>['B5']</code>.</p>
+  <p>Keep both moves on a card beside you:</p>
+  <table>
+    <tr><th>Code</th><th>What it does to the diagram</th><th>Other names see it?</th></tr>
+    <tr><td><code>working = ["B5"]</code></td><td>builds a new box, moves <code>working</code>'s arrow</td><td>No</td></tr>
+    <tr><td><code>working.append("B5")</code></td><td>changes the box <code>working</code> points to</td><td>Yes, every alias</td></tr>
+    <tr><td><code>working[0] = "B9"</code></td><td>replaces one slot inside that box</td><td>Yes, every alias</td></tr>
+  </table>
+  <p>A name followed by <code>=</code> moves an arrow. A dot method like <code>.append</code>, or an index assignment like <code>working[0] = ...</code>, changes the box.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>a = ["P"]</code>, <code>b = a</code>, <code>b = ["Q"]</code>. What does <code>print(a, b)</code> show?</p>
+      <span class="opt"><code>['Q'] ['Q']</code></span>
+      <span class="opt"><code>['P'] ['Q']</code>, because <code>b = ["Q"]</code> moved only <code>b</code>'s arrow</span>
+      <span class="opt"><code>['P', 'Q'] ['Q']</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>a = ["P", "R"]</code>, <code>b = a</code>, <code>b[0] = "Z"</code>. What does <code>print(a)</code> show?</p>
+      <span class="opt"><code>['P', 'R']</code>, because index assignment builds a new list</span>
+      <span class="opt"><code>['Z', 'R']</code>, because index assignment changes the shared box</span>
+      <span class="opt">An error, because you can't assign to an index</span>
+      
+    </div>
+  <h2>3 · Preserve an earlier state with <code>.copy()</code></h2>
+  <p>To keep the first shift's record, you need a <strong>second rectangle</strong> with the same contents. That is what <code>.copy()</code> does:</p>
 <pre>received = ["R8", "R3"]
 snapshot = received.copy()
 received.append("R4")
 received[0] = "R9"
 print(snapshot)
 print(received)</pre>
-<p>A copy has its own outer list. At first both lists hold references to the same strings. Appending a string or replacing a slot in received leaves the snapshot's slots alone. The first line therefore shows R8 and R3. The second shows R9, R3 and R4. Removing the call to copy would lose both pieces of history.</p>
-<p>A common mistake is to assign the result of append back to the list name. Append changes the list in place and returns <code>None</code>. If the variable now prints None, look for that assignment before examining the loop.</p>
-<h2>15–21 min · Find the shared inner list</h2>
+  <p><code>.copy()</code> builds a new outer list whose slots point to the same strings. Now there are two rectangles and each name has its own. Appending to <code>received</code> and replacing its first slot change only <code>received</code>'s rectangle. The output is <code>['R8', 'R3']</code> then <code>['R9', 'R3', 'R4']</code>. Delete <code>.copy()</code> and both lines would show the changes, and the history would be gone.</p>
+  <p>Two other spellings build the same kind of copy: <code>list(received)</code> and <code>received[:]</code>. Use whichever reads best. This course uses <code>.copy()</code> because the name says what it does.</p>
+  <p>A common mistake: <code>received = received.append("R4")</code>. <code>.append</code> changes the list in place and <strong>returns <code>None</code></strong> (Lesson 012: no <code>return</code>, so <code>None</code>). The assignment then moves <code>received</code>'s arrow to <code>None</code>, and the list is lost. If a list variable suddenly prints <code>None</code>, look for this line first.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>ids = ["A1"]</code>, then <code>ids = ids.append("A2")</code>. What does <code>print(ids)</code> show?</p>
+      <span class="opt"><code>['A1', 'A2']</code></span>
+      <span class="opt"><code>None</code>, because <code>.append</code> returns <code>None</code> and the name was rebound to it</span>
+      <span class="opt"><code>['A1']</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>log = ["T1", "T2"]</code>, <code>keep = log.copy()</code>, <code>log.append("T3")</code>. What is <code>len(keep)</code>?</p>
+      <span class="opt"><code>2</code>, because <code>keep</code> is a separate outer list</span>
+      <span class="opt"><code>3</code>, because the copy follows the original</span>
+      <span class="opt"><code>0</code>, because <code>.copy()</code> makes an empty list</span>
+      
+    </div>
+  <h2>4 · The limit: a shallow copy shares inner lists</h2>
+  <p>Sometimes a list holds other lists. Here the desk keeps one inner list per bin:</p>
 <pre>bins = [["A1"], ["B2"]]
 earlier = bins.copy()
 bins[0].append("A3")
 print(earlier[0])</pre>
-<p>Trace the outer lists and the two inner lists separately. Each outer list still points to the same first inner list. The new ID is visible through either path. This is why copy is called shallow. Replace the append line with <code>bins[0] = ["A3"]</code>, start from the top and predict again. Which arrow moved?</p>
-<p>For today's flat file of string IDs, copying the outer list is sufficient. For independent bins you would need to copy each inner list as well. Choose your approach based on what will change.</p>
-<h2>21–28 min · Build an intake preview</h2>
-<p>Write a function named <code>preview(ids, incoming)</code> that returns a list containing the original IDs followed by one incoming ID. Leave the caller's list unchanged. Preserve repeated IDs because the desk is counting scan events.</p>
-<p>Try a list containing two identical values and then an empty list. For each call, print both the return value and the original argument. Append another ID to the result. If the original changes, redraw your arrows and find the shared list.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the difference between assigning a new list to working and appending to working. Give one example where a shallow copy is sufficient and one where an inner object would still be shared.</p>
-<p>Save your answer as <code>lesson_013_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Draw it carefully. <code>.copy()</code> built a new <strong>outer</strong> rectangle, but its two slots point to the <strong>same inner</strong> rectangles as before. <code>bins[0].append("A3")</code> follows <code>bins</code>'s arrow to the outer box, then slot 0's arrow to the first inner box, and changes <strong>that</strong> box. <code>earlier[0]</code> follows a different outer box to the same inner box, so it prints <code>['A1', 'A3']</code>. This is why <code>.copy()</code> is called a <strong>shallow</strong> copy: it copies one level.</p>
+  <p>Now replace the append line with <code>bins[0] = ["A3"]</code>. This time you change a slot of <code>bins</code>'s <strong>outer</strong> box to point at a new inner list. <code>earlier</code>'s outer box is separate, so <code>earlier[0]</code> still prints <code>['A1']</code>. Same rule as Section 2, one level deeper: did a box change, or did an arrow move?</p>
+  <p>For tonight's flat list of string IDs, a shallow copy is all you need, because strings can't change in place. When the inner items can change, you would copy each inner list too. Choose your copy based on <strong>what will change</strong>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>grid = [["x"], ["y"]]</code>, <code>snap = grid.copy()</code>, <code>grid[1].append("z")</code>. What does <code>print(snap[1])</code> show?</p>
+      <span class="opt"><code>['y']</code>, because <code>snap</code> is a copy</span>
+      <span class="opt"><code>['y', 'z']</code>, because both outer lists share the same inner list</span>
+      <span class="opt">An error, because <code>snap[1]</code> doesn't exist</span>
+      
+    </div>
+    <div class="q">
+      <p>Same start, but the third line is <code>grid[1] = ["z"]</code>. What does <code>print(snap[1])</code> show now?</p>
+      <span class="opt"><code>['y']</code>, because only <code>grid</code>'s outer slot was pointed at a new list</span>
+      <span class="opt"><code>['z']</code></span>
+      <span class="opt"><code>['y', 'z']</code></span>
+      
+    </div>
+  <h2>5 · Worked example: the shift handover</h2>
+  <p>Here is the whole handover as one program. The function <code>handover</code> takes the first shift's list and the second shift's new scans, and <strong>returns</strong> the combined working list. It must not change the caller's list. Predict the four printed lines first, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: shift handover at the Meridian return desk
+def handover(first_shift, new_scans):
+    working = first_shift.copy()
+    for book in new_scans:
+        working.append(book)
+    return working
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+first = [&quot;B7&quot;, &quot;B2&quot;, &quot;B7&quot;]
+second = [&quot;B5&quot;, &quot;B2&quot;]
+combined = handover(first, second)
+print(first)
+print(combined)
+print(len(first), len(combined))
+print(first is combined)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Walk through it with your diagram. Inside the function, <code>first_shift</code> is a <strong>new arrow to the caller's list</strong>. Parameters are aliases too. <code>working = first_shift.copy()</code> builds a second rectangle, and every <code>append</code> goes into that one. The function returns <code>working</code>'s rectangle, and <code>combined</code> points at it. So <code>first</code> still has its three scans, repeats included, and <code>combined</code> has all five. The last line uses <code>is</code>, which asks <em>"are these two arrows pointing at the same object?"</em> It prints <code>False</code>: two rectangles.</p>
+  <p>Now break it on purpose. Delete <code>.copy()</code> from the function and predict again. <code>first</code> will print five items, and <code>first is combined</code> becomes <code>True</code>. The function changed its caller's data without saying so, which is the bug this lesson is about.</p>
+  <h2>6 · Rules for the wall</h2>
+  <table>
+    <tr><th>Situation</th><th>Write</th><th>Why</th></tr>
+    <tr><td>Two names, <strong>one</strong> list (on purpose)</td><td><code>b = a</code></td><td>both see every change</td></tr>
+    <tr><td>A snapshot of a flat list</td><td><code>b = a.copy()</code></td><td>separate outer list</td></tr>
+    <tr><td>A function that must not touch its input</td><td>copy first, then change the copy</td><td>parameters are aliases</td></tr>
+    <tr><td>Add one item</td><td><code>a.append(x)</code> with no <code>=</code></td><td><code>.append</code> returns <code>None</code></td></tr>
+    <tr><td>A list of lists you'll change inside</td><td>copy each inner list too</td><td><code>.copy()</code> is shallow</td></tr>
+  </table>
+  <p>The rule of thumb for the week: <strong><code>=</code> names, <code>.copy()</code> duplicates, methods mutate.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>preview(ids, incoming)</code> to return a list with the original IDs followed by one incoming ID. Leave the caller's list unchanged and keep repeated IDs, because the desk counts scan events. Call it with <code>["B2", "B2"]</code> and then with <code>[]</code>. After each call, print the result and the original, append another ID to the result, and print the original again. If the original changed, redraw your arrows and find the shared list.</p>
+  <h2>7 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>What is the difference between <code>working = ["B5"]</code> and <code>working.append("B5")</code> when another name also points at the list? Give one example where a shallow copy is enough and one where an inner list would still be shared.</strong> Save your answer to <code>submissions/lesson_013_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>8 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>5.1 More on Lists</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">docs.python.org/3/tutorial/datastructures.html</a>. Read the method list and note which methods return <code>None</code>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-008 (copies, tuples and a distinct count) is due <strong>Thu Jan 7, 11:59 p.m. CT</strong>. The Pack 5 lab and quiz are on <strong>Sat Jan 16</strong>. On Tue Jan 5, continue with <a href="class_014.html">Lesson 014: tuples and unpacking</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists</a></p>
+</div>
+
+
+</body></html>

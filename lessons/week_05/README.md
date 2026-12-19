@@ -5,10 +5,17 @@ the original scan history, read each record correctly and reconcile distinct IDs
 Use the L012 skills of looping through a list, calling a function and returning
 a result. All IDs and branches are fictional.
 
+**Goal by Saturday, Jan 16** — draw which names share a list and keep a true snapshot
+with `.copy()`, carry each scan as a `(book, branch)` tuple and unpack it safely, and
+reconcile expected against scanned IDs with sets (`&`, `-`) while keeping the original
+event list for counts and order.
+
 ## Class plan
 
 Classes run 8:30–9:00 p.m. Central for 30 minutes. Use the built-in timer
 or work from the print copy. Start each class by recalling the previous one.
+Each class page has prediction questions with instant feedback and a worked
+example whose checked output you can reveal or save as a `.py` file.
 
 | January 2027 | Lesson | Paper copy | Python Tutorial |
 |---|---|---|---|

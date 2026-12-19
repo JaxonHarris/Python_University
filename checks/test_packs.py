@@ -151,12 +151,12 @@ EXAMPLES={
          ['2\n2\n0\nFalse','North 0 5\nWest 0 3\nNorth 5 7','West 2\nNorth 1']),
     17: ('4c264b3c5653cb421b797276d0b07dc3df957a5a927bd503d191b1252336eafc',
          ["['Bay', 'Bay']", "['Bay', 'Bay']\n[12, 8, 16]", "{'Bay': 8, 'Pine': 4}\n{'Bay': 14}"]),
-    13: ('110a6213520752101835af70513b859cef69a986ead25096e82b9ef878670183',
-         ["['B7', 'B2', 'B5']\n['B7', 'B2', 'B5']", "['R8', 'R3']\n['R9', 'R3', 'R4']", "['A1', 'A3']"]),
-    14: ('a1ed39847df8bf196e49bb8207331db3f64930905cb66ed29e1ab8852b8b7fca',
-         ['West T4\nT4','1 4\nT4 West','West T4\nEast D9\nWest T4']),
-    15: ('e968882db33d41d33cb50d7bf7f541cf66393dfee820b89f19bc9e1e7303d5cd',
-         ["3 2\nFalse\n3","2\n{'B5'}\n{'Z1'}","['K8', 'J1', 'C3']"]),
+    13: ('c82b0d1a9c6541141efe1177b4a535b550323bf6b8486c753f97fcd31b5e9f05',
+         ["['B7', 'B2', 'B5']\n['B7', 'B2', 'B5']", "['B7', 'B2']\n['B5']", "['R8', 'R3']\n['R9', 'R3', 'R4']", "['A1', 'A3']"]),
+    14: ('1833b7efb90d9d19a5bc8006b8a154e468454fce017fd0715b29b6ff6e45c672',
+         ['West T4\nT4', "('T4', 'West') ('T4', 'East')", '1 4\nT4 West', 'West T4\nEast D9\nWest T4']),
+    15: ('c2f887532f9525cb36ec13891bc014a5b6c14c6e8fb041ea0de82a25381c4d70',
+         ['3 2\nFalse\n3', "2\n{'B5'}\n{'Z1'}", "['K8', 'J1', 'C3']"]),
 }
 
 
@@ -199,6 +199,13 @@ class PackTests(TestCase):
             for path in [folder/f'class_{n:03}.html', folder/f'lesson_{n:03}_printable.html']:
                 html = path.read_text()
                 actual = [unescape(s) for s in re.findall(r'<pre>(.*?)</pre>',html,re.S)]
+                if src.startswith('---\nformat: deep\n'):
+                    boxes = re.findall(r'```(python|runbox)\n(.*?)\n```',src,re.S)
+                    if path.name.startswith('lesson_'):
+                        expected = [code for kind,code in boxes]
+                    else:
+                        editors = [unescape(s) for s in re.findall(r'<textarea spellcheck="false">(.*?)</textarea>',html,re.S)]
+                        self.assertEqual(editors, [code for kind,code in boxes if kind=='runbox'], path)
                 self.assertEqual(actual, expected, path)
                 self.assertNotIn('```', html, path)
 
@@ -209,6 +216,15 @@ class PackTests(TestCase):
             if n == 96 and sys.version_info < (3, 10):
                 executable = os.environ.get('COURSE_PY312', 'python3.12')
             self.assertEqual([run(code, executable) for code in snippets],results)
+
+    def test_deep_runboxes(self):
+        for n in range(13, 3*len(PACKS)+1):
+            src = (ROOT/f'lessons/src/class_{n:03}.md').read_text()
+            if not src.startswith('---\nformat: deep\n'):continue
+            pairs = re.findall(r'^```runbox\n(.*?)\n```\n\n```output\n(.*?)\n```$',src,re.M|re.S)
+            self.assertTrue(pairs, n)
+            for code, shown in pairs:
+                self.assertEqual(run(code), shown.rstrip(), n)
 
     def test_week05(self):
         src=reviewed(ROOT/'instructor/keys/week_05_keys.md','576d5bee03c00e58782e33b58867a3c6a469798fe0ba0f8c2e6326ce3e89df90')

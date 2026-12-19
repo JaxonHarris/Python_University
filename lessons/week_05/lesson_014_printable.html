@@ -19,30 +19,98 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L014 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L014 · Tuples and unpacking</h1>
-<p>Tuesday, Jan 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the snapshot</h2>
-<p>At Meridian Library each scan now carries a book ID and a branch. The order of events may grow, but the two fields of each scan should stay together. When is a new outer list enough to protect the earlier values?</p>
-<p>By the end, create a two-field tuple, unpack records in a loop and diagnose one mismatch between the number of fields and the number of names.</p>
-<h2>3–8 min · Keep a record together</h2>
+<div>
+  <p>Python University · Pack 5 · Lesson 014 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 014: Tuples and unpacking</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_014_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jan 5, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 013 (aliases, rebinding vs mutating, <code>.copy()</code>), Lesson 010 (<code>.strip()</code>, <code>.split(", ")</code>) and Lesson 012 (functions that return a value). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Build a <strong>tuple</strong> to keep the fields of one record together, and read a field by index.</li>
+    <li><strong>Unpack</strong> a tuple into well-named variables, in a single assignment and in a <code>for</code> loop.</li>
+    <li>Explain what <strong>immutable</strong> means for a tuple, and what it does <em>not</em> protect.</li>
+    <li>Diagnose the two unpacking failures: the wrong number of fields (<code>ValueError</code>) and the right number in the wrong order (no error at all).</li>
+    <li>Turn lines of text into a list of <code>(book, branch)</code> records and filter them with a function.</li>
+  </ul>
+  <p><strong>Recall · 2 minutes</strong> Yesterday, <code>snapshot = received.copy()</code> protected the first shift's record. Which change to <code>received</code> would still show up in the snapshot if the list held inner lists?</p>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: scans grow a second field</h2>
+  <p>Meridian Library has three branches now (<strong>West</strong>, <strong>East</strong> and <strong>North</strong>), and the return desk is shared. Each scan carries two facts: the <strong>book ID</strong> and the <strong>branch</strong> whose bin it came from. Yesterday's flat list of IDs can't hold that. If you keep two separate lists, one for IDs and one for branches, a single missed <code>append</code> shifts every later branch onto the wrong book, and nothing warns you.</p>
+  <p>The desk needs each scan to travel as <strong>one record</strong> whose two fields can't drift apart. The list of scans can still grow during a shift; the fields inside one scan should not change once recorded. Python's tool for that is a <strong>tuple</strong>.</p>
+  <h2>1 · A tuple keeps a record together</h2>
 <pre>scan = ("T4", "West")
 book, branch = scan
 print(branch, book)
 print(scan[0])</pre>
-<p>A tuple holds ordered items. Index zero is the first item, just as it is for a list. Unpacking binds book to the first field and branch to the second. The first print changes the display order without changing the stored pair. A field's position is part of the agreement between the person recording a scan and the person reading it.</p>
-<p>A tuple is immutable. Trying <code>scan[1] = "East"</code> raises TypeError. You can still assign a replacement tuple to the name scan. The earlier tuple remains intact for anyone who kept a reference to it.</p>
-<h2>8–14 min · Check the number of fields</h2>
+  <p>A tuple is an <strong>ordered</strong> collection written with commas, usually inside parentheses. Index 0 is the first field, just as with a list, so <code>scan[0]</code> is <code>"T4"</code>. The second line <strong>unpacks</strong> the tuple: <code>book</code> gets the first field and <code>branch</code> gets the second, in one assignment. The first print shows <code>West T4</code>, which only changes the display order. The stored pair is untouched.</p>
+  <p>The order of the fields is an <strong>agreement</strong>. Whoever records a scan writes <code>(book, branch)</code>, and whoever reads it unpacks <code>book, branch</code>. Nothing in the tuple says which field is which; the position does. Write the agreement down at the top of your program.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>rec = ("D9", "East")</code>. What is <code>rec[1]</code>?</p>
+      <span class="opt"><code>"D9"</code></span>
+      <span class="opt"><code>"East"</code></span>
+      <span class="opt">An error, because tuples have no indexes</span>
+      
+    </div>
+    <div class="q">
+      <p><code>rec = ("D9", "East")</code>, then <code>book, branch = rec</code>, then <code>print(branch)</code>. What prints?</p>
+      <span class="opt"><code>D9</code></span>
+      <span class="opt"><code>East</code></span>
+      <span class="opt"><code>('D9', 'East')</code></span>
+      
+    </div>
+  <h2>2 · Immutable: the slots can't change</h2>
+  <p>A tuple is <strong>immutable</strong>. Once built, its slots can't be replaced, added or removed:</p>
+<pre>scan = ("T4", "West")
+moved = (scan[0], "East")
+print(scan, moved)</pre>
+  <p>First, the line this program does <strong>not</strong> contain: <code>scan[1] = "East"</code>. Try it in local Python and the program stops with <code>TypeError: 'tuple' object does not support item assignment</code>. To record a different branch, <strong>build a new tuple</strong> and give it a name. Use your Lesson 013 diagram: <code>moved</code> is a new rectangle, and the original <code>scan</code> rectangle is exactly as it was. Anyone holding an arrow to the old record still sees the old record.</p>
+  <p>There is no <code>.append</code> on a tuple, for the same reason. Lists are for collections that <strong>grow</strong>, like tonight's scan log. Tuples are for records with a <strong>fixed shape</strong>, like one scan.</p>
+  <p>One limit, straight from Lesson 013's shallow copy: immutability is <strong>one level deep</strong>. In <code>("B1", ["North"])</code> the tuple's second slot always points to the same list, but that list can still be changed with <code>.append</code>. A tuple full of strings is fully fixed; a tuple holding a list is not.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>scan = ("B1", "North")</code>. Which line runs without an error?</p>
+      <span class="opt"><code>scan[0] = "B2"</code></span>
+      <span class="opt"><code>scan.append("West")</code></span>
+      <span class="opt"><code>scan = ("B2", "North")</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>scan = ("B1", ["North"])</code>, then <code>scan[1].append("West")</code>. What happens?</p>
+      <span class="opt"><code>TypeError</code>, because tuples can't change</span>
+      <span class="opt">It works: the tuple's slot still points to the same list, and that list changed</span>
+      <span class="opt">The tuple becomes a list</span>
+      
+    </div>
+  <h2>3 · Count the fields: commas, lengths and <code>ValueError</code></h2>
 <pre>one = ("West",)
 word = ("West")
 print(len(one), len(word))
 book, branch = ("T4", "West")
 print(book, branch)</pre>
-<p>The comma makes the first expression a one-item tuple. Parentheses alone group the string, so the two lengths are 1 and 4. In the last assignment two names receive two values. Try adding a third field to the right side and predict the error. Ordinary unpacking with two names requires exactly two items. Too few or too many raises ValueError.</p>
-<p>Even a matching length can hide a mistake. Assigning <code>branch, book = ("T4", "West")</code> succeeds but reverses the meanings. Print a known example before processing a whole file.</p>
-<h2>14–21 min · Turn text into records</h2>
+  <p>The <strong>comma</strong> makes a tuple, not the parentheses. <code>("West",)</code> is a one-item tuple, so its length is <code>1</code>. <code>("West")</code> is just the string <code>"West"</code> in grouping parentheses, so its length is <code>4</code>, one per letter. The output is <code>1 4</code> then <code>T4 West</code>.</p>
+  <p>Unpacking needs the <strong>same number of names as fields</strong>. <code>book, branch = ("T4", "West", 2)</code> raises <code>ValueError: too many values to unpack</code>; one field too few raises <code>ValueError: not enough values to unpack</code>. That error is useful: it tells you a record didn't have the shape you agreed on.</p>
+  <p>The dangerous mistake raises nothing. <code>branch, book = ("T4", "West")</code> succeeds and quietly puts <code>"T4"</code> in <code>branch</code>. Every report after that line is wrong. The defence is cheap: <strong>print one known record</strong> before you process a whole file, and read it aloud.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>print(len(("East",)), len(("East")))</code> show?</p>
+      <span class="opt"><code>1 1</code></span>
+      <span class="opt"><code>1 4</code></span>
+      <span class="opt"><code>4 4</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>book, branch = ("Z1", "North", 2)</code>. What happens?</p>
+      <span class="opt"><code>book</code> is <code>"Z1"</code> and the <code>2</code> is dropped</span>
+      <span class="opt"><code>branch</code> is <code>("North", 2)</code></span>
+      <span class="opt"><code>ValueError</code>, because three values don't fit two names</span>
+      
+    </div>
+  <h2>4 · Turn text into records</h2>
+  <p>On disk, scans arrive as text lines, just like the Pack 4 roster. Split each line, unpack the fields, and pack them back into one tuple:</p>
 <pre>lines = ["T4, West", "D9, East", "T4, West"]
 records = []
 for line in lines:
@@ -50,16 +118,70 @@ for line in lines:
     records.append((book, branch))
 for book, branch in records:
     print(branch, book)</pre>
-<p>Each pass splits a line into two strings and packs them into one tuple. The outer list preserves arrival order and repeated scans. The final loop unpacks one pair per pass. Trace the first and last passes and explain why the repeated scan survives.</p>
-<p>Change the second loop to print only West records. Then add a scan for another branch. Check that the original records list still has four entries.</p>
-<h2>21–28 min · Route the scans</h2>
-<p>Write <code>at_branch(records, wanted)</code> to return a list of book IDs from one branch. Preserve the original order and duplicates. Use the three records above and try a branch with no scans. Test what happens if the same book appears at two branches.</p>
-<p>Teach back why a list of pairs works here. A dictionary keyed only by book ID would replace an earlier entry when a later scan uses the same key. A tuple also has limits. It keeps its slots fixed, but if a slot contains a list, that inner list can still change.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Show one two-item record and unpack it into meaningful names. Explain why swapping those names can produce an incorrect report without raising an error.</p>
-<p>Save your answer as <code>lesson_014_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p><code>.split(", ")</code> returns a list of two strings, and unpacking works on any sequence of the right length, not just tuples. <code>records.append((book, branch))</code> has <strong>two</strong> sets of parentheses: the outer pair is the call, the inner pair builds the tuple. The second loop unpacks one pair per pass, right in the <code>for</code> line. The output is <code>West T4</code>, <code>East D9</code>, <code>West T4</code>. The repeated scan survives because a list keeps every event in arrival order, exactly as the desk wants.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>for book, branch in [("A1", "West"), ("B2", "East")]: print(book)</code>. What prints?</p>
+      <span class="opt"><code>A1</code> then <code>B2</code></span>
+      <span class="opt"><code>West</code> then <code>East</code></span>
+      <span class="opt"><code>('A1', 'West')</code> then <code>('B2', 'East')</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Why does the code write <code>records.append((book, branch))</code> with double parentheses?</p>
+      <span class="opt">Python requires double parentheses for every append</span>
+      <span class="opt">The inner parentheses build one tuple, so <code>append</code> gets one record instead of two arguments</span>
+      <span class="opt">It makes the tuple immutable</span>
+      
+    </div>
+  <h2>5 · Worked example: route the scans</h2>
+  <p>The desk wants West's returns in arrival order, repeats included, plus a quick count of how many scans each branch received. Predict all three printed lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: routing scans at the Meridian return desk
+# Agreement: every record is (book, branch).
+def at_branch(records, wanted):
+    ids = []
+    for book, branch in records:
+        if branch == wanted:
+            ids.append(book)
+    return ids
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences">Python Tutorial · Tuples and Sequences</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+lines = [&quot;T4, West&quot;, &quot;D9, East&quot;, &quot;T4, West&quot;, &quot;K2, West&quot;]
+records = []
+for line in lines:
+    book, branch = line.strip().split(&quot;, &quot;)
+    records.append((book, branch))
+
+print(at_branch(records, &quot;West&quot;))
+print(at_branch(records, &quot;North&quot;))
+print(len(records), records[1])</pre>
+      <div> </div>
+      
+    </div>
+  <p>Trace it. <code>at_branch</code> unpacks every record in its <code>for</code> line and keeps only the book IDs whose branch matches. West has three scans, and <code>T4</code> appears twice because it was scanned twice. North has none, so the function returns an <strong>empty list</strong>: a real answer, not an error. The last line proves the function didn't touch the input. There are still four records, and <code>records[1]</code> is the original <code>('D9', 'East')</code> tuple.</p>
+  <p>Now break it. Swap the loop header to <code>for branch, book in records:</code> and predict again. No error appears, but West now returns <code>[]</code> because the code compares book IDs with <code>"West"</code>. That is the silent swap from Section 3, inside a loop.</p>
+  <h2>6 · Lists vs. tuples on one card</h2>
+  <table>
+    <tr><th>Question</th><th>List <code>[...]</code></th><th>Tuple <code>(...,)</code></th></tr>
+    <tr><td>Can it grow or shrink?</td><td>Yes: <code>.append</code>, <code>.remove</code></td><td>No</td></tr>
+    <tr><td>Can a slot be replaced?</td><td>Yes: <code>x[0] = ...</code></td><td>No: <code>TypeError</code></td></tr>
+    <tr><td>Typical use tonight</td><td>the scan log, which grows</td><td>one scan record, fixed shape</td></tr>
+    <tr><td>One-item spelling</td><td><code>["West"]</code></td><td><code>("West",)</code> (the comma matters)</td></tr>
+    <tr><td>Unpack into names?</td><td>Yes, if the length matches</td><td>Yes, if the length matches</td></tr>
+  </table>
+  <p>The rule of thumb: <strong>a list for many things of the same kind, a tuple for one thing with several fields.</strong> A list of tuples is the shape of almost every log you'll process this course.</p>
+  <p><strong>Independent practice</strong> Write <code>branches_for(records, wanted_book)</code> to return a list of the branches where one book was scanned, in order and with repeats. Test it on the worked-example records with <code>"T4"</code>, <code>"D9"</code> and an ID that was never scanned. Then explain why a list of pairs fits this desk better than a dictionary keyed by book ID, which would keep only the last branch for each book.</p>
+  <h2>7 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Show one two-field scan record and unpack it into meaningful names. Explain why swapping those names can produce a wrong report without raising an error, and how you would catch it.</strong> Save your answer to <code>submissions/lesson_014_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>8 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>5.3 Tuples and Sequences</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences">docs.python.org/3/tutorial/datastructures.html</a>. Note the one-item tuple and "sequence unpacking". Pairs with Sections 1 to 3.</p>
+  <p><strong>Coming up:</strong> HW-008 is due <strong>Thu Jan 7, 11:59 p.m. CT</strong>. Tasks 1 and 2 use tonight's records and Lesson 013's copy. On Wed Jan 6, finish the pack with <a href="class_015.html">Lesson 015: sets and membership</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences">Python Tutorial · Tuples and Sequences</a></p>
+</div>
+
+
+</body></html>

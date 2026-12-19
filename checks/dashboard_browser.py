@@ -4,6 +4,9 @@ import json
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0,str(ROOT))
+from checks.early_browser import exercise
 URL = (ROOT/'dashboard/index.html').as_uri()
 
 
@@ -157,6 +160,9 @@ def main():
         for n in range(13,packs*3+1):
             path=ROOT/f'lessons/week_{(n-1)//3+1:02}/class_{n:03}.html'
             lesson.goto(path.as_uri())
+            if lesson.locator('#startBtn').count():
+                exercise(lesson,n)
+                continue
             expect(lesson.locator('#clock')).to_have_text('30:00')
             lesson.locator('#start').click()
             lesson.clock.fast_forward(2100)

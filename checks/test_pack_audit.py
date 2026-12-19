@@ -108,13 +108,13 @@ class CoursePacks(TestCase):
                 self.assertIn('exit ticket',sheet.lower())
                 if n!=1:
                     self.assertEqual(sheet,printable(path,f'{n:03}'))
-                if n<13:
+                source=(ROOT/f'lessons/src/class_{n:03}.md').read_text() if n>=13 else ''
+                if n<13 or source.startswith('---\nformat: deep\n'):
                     self.assertIn('Recall · 2 minutes',page)
                     self.assertIn('independent practice',page.lower())
                     self.assertIn('id="saveExit"',page)
                     self.assertNotIn('Run box',page)
                     continue
-                source=(ROOT/f'lessons/src/class_{n:03}.md').read_text()
                 slots=[(int(a),int(b)) for a,b in re.findall(r'^## (\d+)–(\d+) min',source,re.M)]
                 self.assertEqual(len(slots),6)
                 self.assertEqual(slots[0][0],0)
