@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import unittest
+from checks.private_material import needs_private_material
 
 ROOT=Path(__file__).resolve().parents[1]
 KEYS=ROOT/'instructor/keys'
@@ -16,6 +17,7 @@ REVIEWED={
 }
 
 
+@needs_private_material
 class AssessmentTests(unittest.TestCase):
     def test_ids(self):
         seen=set()

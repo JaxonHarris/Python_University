@@ -6,8 +6,10 @@ from pathlib import Path
 from unittest.mock import patch
 from zipfile import ZipFile
 from tools import release
+from checks.private_material import needs_private_material
 
 
+@needs_private_material
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(dir=release.ROOT)

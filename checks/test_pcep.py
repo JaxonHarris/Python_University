@@ -10,6 +10,7 @@ from unittest import TestCase
 from checks.test_garden import POINTS
 from checks.test_packs import reviewed
 from tools.exam_page import ROOT, read
+from checks.private_material import needs_private_material
 
 OBJECTIVES = list(POINTS)
 FORMS = {
@@ -35,6 +36,7 @@ def trace(code, entry=''):
         return ' then '.join(result)
 
 
+@needs_private_material
 class EntryForms(TestCase):
     def test_papers(self):
         seen = set()

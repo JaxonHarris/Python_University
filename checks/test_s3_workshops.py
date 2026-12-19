@@ -6,8 +6,10 @@ import subprocess
 import sys
 
 from checks.test_packs import reviewed, ROOT
+from checks.private_material import needs_private_material
 
 
+@needs_private_material
 class WorkshopChecks(TestCase):
     def exercise(self, code, expected="", count=0, fault=None, modern=False):
         exe = sys.executable

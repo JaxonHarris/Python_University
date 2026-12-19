@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from tools import release
+from checks.private_material import needs_private_material
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / 'lessons/stage_01'
@@ -63,6 +64,7 @@ POINTS = {
 }
 
 
+@needs_private_material
 class GardenTests(unittest.TestCase):
     def test_map_and_feedback(self):
         guide = (PAGES/'garden.md').read_text()

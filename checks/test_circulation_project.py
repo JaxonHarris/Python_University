@@ -8,6 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from tools.course_calendar import ROOT
+from checks.private_material import needs_private_material
 
 
 PINS = {
@@ -22,6 +23,7 @@ PINS = {
 }
 
 
+@needs_private_material
 class ProjectChecks(TestCase):
     def setUp(self):
         from pathlib import Path

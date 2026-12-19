@@ -6,8 +6,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from tools.course_calendar import ROOT
 from tools.packs import PACKS
+from checks.private_material import needs_private_material, require
 
 
+@needs_private_material
 class FoundationTests(unittest.TestCase):
     def test_local_navigation(self):
         docs = [ROOT/'START_HERE.md', ROOT/'SYLLABUS.md']
@@ -39,7 +41,9 @@ class FoundationTests(unittest.TestCase):
             quiz = (folder/f'quiz_week_{i:02}.md').read_text()
             self.assertEqual(re.findall(r'^(?:### |\*\*)Q(\d+)\.',quiz,re.M),[str(n) for n in range(1,11)])
             self.assertIn('closed-book',quiz.lower())
-            self.assertTrue((ROOT/f'instructor/keys/week_{i:02}_keys.md').is_file())
+            with self.subTest(answer_key=i):
+                require(ROOT/'instructor')
+                self.assertTrue((ROOT/f'instructor/keys/week_{i:02}_keys.md').is_file())
             cards = (folder/f'flashcards_week_{i:02}.tsv').read_text().splitlines()
             self.assertTrue(all(len(row.split('\t'))==2 for row in cards))
             self.assertEqual(len(cards)-(cards[0]=='front\tback'), 11 if i==1 else 12)
