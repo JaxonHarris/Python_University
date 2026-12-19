@@ -1,29 +1,114 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L034 · Type hints and validation</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L034 · Type hints and validation</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 12</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L034 · Type hints and validation</h1>
-<p>Wednesday, Feb 03, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the input</h2>
-<p>A CSV reader gives you the fields <code>"Hill"</code> and <code>"12"</code>. Which one can you add to a numeric total immediately? Today you will describe input and output types, then demonstrate why a conversion and a range check still matter.</p>
-<h2>3–8 min · Read a signature</h2>
-<p>In Python 3.9 or newer, <code>list[str]</code> describes a list of strings. Read <code>dict[str, int]</code> as a dictionary with string keys and integer values. The part after the arrow describes the intended return type. These annotations communicate expectations to readers and optional checking tools. You need no extra tools for this lesson.</p>
-<h2>8–14 min · Follow the values</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 12 · Lesson 034 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 034: Type hints and validation</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_034_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Feb 3, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 033 (conversion errors versus rule errors), Lesson 030 (<code>raise ValueError</code> and handlers) and Lesson 016 (totals by key with <code>.get()</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Read a <strong>type hint</strong> such as <code>list[str]</code>, <code>dict[str, int]</code> or <code>-&gt; int</code>.</li>
+    <li>Annotate a function's parameters and its return value.</li>
+    <li>Explain why a hint never converts or checks a value while the program runs.</li>
+    <li>Pair each hint with the conversion and range check that the data still needs.</li>
+    <li>Spot a requirement that a hint leaves unstated, such as "exactly two fields".</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;many&quot;, &quot;-2|negative|minus|rule&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 033, <code>delivery.py Hill -2</code> and <code>delivery.py Hill many</code> both stop with an error. Which comes from the conversion, and which from the program's own rule?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>many</code> fails the <strong>conversion</strong>: <code>type=int</code> can't turn it into a number, so the parser stops the run before <code>main</code> checks anything. <code>-2</code> converts to a perfectly good integer, and then the program's own <strong>rule</strong> rejects it with <code>parser.error</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: what kind of value is this?</h2>
+  <p>A CSV reader hands you the fields <code>"Hill"</code> and <code>"12"</code>. Which one can you add to a numeric total immediately?</p>
+  <p>Neither, as they stand: both are <strong>text</strong>, and <code>"12"</code> needs <code>int()</code> first. Someone reading your function can't always see that from the code alone. Today you'll describe a function's input and output types in its first line, then show why a conversion and a range check still matter.</p>
+  <h2>1 · Read a signature</h2>
+  <p>A <strong>type hint</strong>, also called an annotation, describes what a function expects and what it returns. In Python 3.9 or newer:</p>
+  <ul>
+    <li><code>list[str]</code> describes a list of strings.</li>
+    <li><code>dict[str, int]</code> describes a dictionary with string keys and integer values.</li>
+    <li>The part after <code>-&gt;</code> describes the intended <strong>return</strong> type.</li>
+  </ul>
+  <p>Annotations communicate expectations to readers, and to optional checking tools that read code without running it. Python itself doesn't enforce them, and you need no extra tools for this lesson.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>How do you read <code>dict[str, int]</code>?</p>
+      <span class="opt" data-correct="1">A dictionary with string keys and integer values</span>
+      <span class="opt">A list holding a string and an integer</span>
+      <span class="opt">A string that contains a dictionary</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>In <code>def total(counts: list[int]) -&gt; int:</code>, what does <code>-&gt; int</code> describe?</p>
+      <span class="opt" data-correct="1">The type of value the function is meant to return</span>
+      <span class="opt">The type of <code>counts</code></span>
+      <span class="opt">A conversion Python applies to the result</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Follow the values</h2>
 <pre>def branch_totals(rows: list[list[str]]) -&gt; dict[str, int]:
     totals: dict[str, int] = {}
     for name, raw in rows:
@@ -34,42 +119,210 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-ra
     return totals
 print(branch_totals([["Hill", "2"], ["Hill", "3"]]))
 print(branch_totals([]))</pre>
-<p>Expect <code>{'Hill': 5}</code> and then <code>{}</code>. The outer list holds rows and each inner list holds text. The annotation allows any number of strings in each row. Unpacking into two names adds a requirement that the hint alone leaves unstated.</p>
-<h2>14–20 min · Challenge a promise</h2>
+  <p>Expect <code>{'Hill': 5}</code> and then <code>{}</code>. The outer list holds rows, and each inner list holds text, just as a CSV reader would give it. <code>int(raw)</code> does the conversion, and the <code>if</code> does the range check; the hints only describe the shapes.</p>
+  <p>Notice what the hint <code>list[list[str]]</code> allows: any number of strings in each row. The line <code>for name, raw in rows:</code> unpacks each row into <strong>exactly two</strong> names, a requirement the hint leaves unstated. A row with three fields would raise <code>ValueError</code> at that line.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>branch_totals([["Bay", "4"], ["Hill", "1"], ["Bay", "0"]])</code> return?</p>
+      <span class="opt" data-correct="1"><code>{'Bay': 4, 'Hill': 1}</code></span>
+      <span class="opt"><code>{'Bay': 0, 'Hill': 1}</code></span>
+      <span class="opt"><code>{'Bay': '40', 'Hill': '1'}</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What happens with the row <code>["Hill", "2", "extra"]</code>?</p>
+      <span class="opt" data-correct="1"><code>ValueError</code>, because the row can't unpack into two names</span>
+      <span class="opt">The hint rejects it before the function runs</span>
+      <span class="opt"><code>"extra"</code> is ignored</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Challenge a promise</h2>
 <pre>def twice(count: int) -&gt; int:
     return count * 2
 print(twice(4))
 print(twice("4"))</pre>
-<p>The second call deliberately violates the hint. Predict both lines before running it. Python prints 8 and then 44 because multiplying a string by an integer repeats the string. The annotation never performed a conversion. A type checker could flag the call before execution.</p>
-<h2>20–28 min · Specify a boundary</h2>
-<p>Write <code>read_counts</code> to accept a list of strings and return a list of integers. Annotate both sides. Reject a negative count with ValueError. Try an empty list, a zero, a negative and a word in separate calls. Identify which failures come from int and which from your own rule. Explain why an integer hint alone cannot exclude a negative value.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Annotate a function that takes branch names and returns a dictionary of occurrence counts. Give an example of an input that fits your hint but should still fail a library rule.</p>
-<p>Save your answer as <code>lesson_034_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/typing.html">Python Standard Library · typing</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_034_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script></body></html>
+  <p>The second call deliberately breaks the hint. Predict both lines, then compare. Python prints <code>8</code>, then <code>44</code>, because multiplying a string by an integer <strong>repeats</strong> the string. The annotation never converted <code>"4"</code> and never stopped the call. A type checker, run separately before the program, could flag that call; Python on its own simply runs it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>What does <code>twice("ab")</code> return?</p>
+      <span class="opt" data-correct="1"><code>'abab'</code></span>
+      <span class="opt"><code>TypeError</code></span>
+      <span class="opt"><code>0</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p><code>count: int</code> is a hint on a parameter. What does it do while the program runs?</p>
+      <span class="opt" data-correct="1">Nothing: it documents the expectation, and Python doesn't check it</span>
+      <span class="opt">Converts the argument to an <code>int</code></span>
+      <span class="opt">Raises <code>TypeError</code> for a string</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a hint, a conversion and a check</h2>
+  <p><code>add_count</code> updates a totals dictionary in place, so its return hint is <code>-&gt; None</code>. The loop sends it five rows, and two are bad in different ways. <code>except ValueError as problem</code> gives the caught exception a name, so you can print its message. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a hint, a conversion and a check do different jobs
+def add_count(totals: dict[str, int], name: str, raw: str) -&gt; None:
+    count = int(raw)
+    if count &lt; 0:
+        raise ValueError("negative count")
+    totals[name] = totals.get(name, 0) + count
+
+totals: dict[str, int] = {}
+rows = [["Hill", "2"], ["Bay", " 4 "], ["Hill", "-1"], ["Oak", "x"], ["Hill", "3"]]
+for name, raw in rows:
+    try:
+        add_count(totals, name, raw)
+    except ValueError as problem:
+        print("skipped", name, problem)
+print(totals)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The two skipped rows fail in different places. <code>"-1"</code> converts without trouble, so its message is your rule's own words; <code>"x"</code> fails inside <code>int</code>, so its message is Python's. <code>" 4 "</code> passes, because <code>int</code> ignores spaces around the digits. Nothing in the output came from the hints: they described every value correctly, the bad rows included.</p>
+  <p>Now add the call <code>add_count(totals, "Lake", 2)</code>, passing a number instead of text, just before the last print. Predict what happens: does the hint stop it?</p>
+  <h2>5 · Hints on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A function is hinted <code>-&gt; int</code>, but one path through it ends without a <code>return</code>. What does that path give back?</p>
+      <span class="opt" data-correct="1"><code>None</code>: the hint doesn't change what the code does</span>
+      <span class="opt"><code>0</code></span>
+      <span class="opt">A <code>TypeError</code> raised by the hint</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Job</th><th>Done by</th><th>Example</th></tr>
+    <tr><td>describe the shapes</td><td>a hint</td><td><code>rows: list[list[str]]</code>, <code>-&gt; dict[str, int]</code></td></tr>
+    <tr><td>turn text into a number</td><td>a conversion</td><td><code>int(raw)</code></td></tr>
+    <tr><td>enforce a business rule</td><td>your own check</td><td><code>if count &lt; 0: raise ValueError("negative count")</code></td></tr>
+    <tr><td>catch a broken promise before running</td><td>an optional type checker</td><td>it could flag <code>twice("4")</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>a hint describes; only code converts and checks. Write all three.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>read_counts</code> to accept a list of strings and return a list of integers, with both sides annotated. Reject a negative count with <code>ValueError</code>. Try an empty list, a zero, a negative and a word, in separate calls. Which failures come from <code>int</code>, and which from your own rule? Why can't an <code>int</code> hint alone exclude a negative value?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Annotate a function that takes branch names and returns a dictionary of occurrence counts. Give an example of an input that fits your hint but should still fail a library rule.</strong> Save your answer to <code>submissions/lesson_034_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the opening section of the <a href="https://docs.python.org/3/library/typing.html"><code>typing</code></a> module documentation, including its note that Python doesn't enforce annotations. The rest of the page is reference. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-015 (bounded quantities) is due <strong>Mon Feb 8, 11:59 p.m. CT</strong>; its first task annotates a function like today's. On Thu Feb 4, continue with <a href="class_035.html">Lesson 035: repeatable tests</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/typing.html">Python Standard Library · typing</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "034";
+  const traces = ["skipped Hill negative count\nskipped Oak invalid literal for int() with base 10: 'x'\n{'Hill': 5, 'Bay': 4}\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+</body></html>

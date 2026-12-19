@@ -19,16 +19,57 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L034 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L034 · Type hints and validation</h1>
-<p>Wednesday, Feb 03, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the input</h2>
-<p>A CSV reader gives you the fields <code>"Hill"</code> and <code>"12"</code>. Which one can you add to a numeric total immediately? Today you will describe input and output types, then demonstrate why a conversion and a range check still matter.</p>
-<h2>3–8 min · Read a signature</h2>
-<p>In Python 3.9 or newer, <code>list[str]</code> describes a list of strings. Read <code>dict[str, int]</code> as a dictionary with string keys and integer values. The part after the arrow describes the intended return type. These annotations communicate expectations to readers and optional checking tools. You need no extra tools for this lesson.</p>
-<h2>8–14 min · Follow the values</h2>
+<div>
+  <p>Python University · Pack 12 · Lesson 034 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 034: Type hints and validation</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_034_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Feb 3, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 033 (conversion errors versus rule errors), Lesson 030 (<code>raise ValueError</code> and handlers) and Lesson 016 (totals by key with <code>.get()</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Read a <strong>type hint</strong> such as <code>list[str]</code>, <code>dict[str, int]</code> or <code>-&gt; int</code>.</li>
+    <li>Annotate a function's parameters and its return value.</li>
+    <li>Explain why a hint never converts or checks a value while the program runs.</li>
+    <li>Pair each hint with the conversion and range check that the data still needs.</li>
+    <li>Spot a requirement that a hint leaves unstated, such as "exactly two fields".</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 033, <code>delivery.py Hill -2</code> and <code>delivery.py Hill many</code> both stop with an error. Which comes from the conversion, and which from the program's own rule?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: what kind of value is this?</h2>
+  <p>A CSV reader hands you the fields <code>"Hill"</code> and <code>"12"</code>. Which one can you add to a numeric total immediately?</p>
+  <p>Neither, as they stand: both are <strong>text</strong>, and <code>"12"</code> needs <code>int()</code> first. Someone reading your function can't always see that from the code alone. Today you'll describe a function's input and output types in its first line, then show why a conversion and a range check still matter.</p>
+  <h2>1 · Read a signature</h2>
+  <p>A <strong>type hint</strong>, also called an annotation, describes what a function expects and what it returns. In Python 3.9 or newer:</p>
+  <ul>
+    <li><code>list[str]</code> describes a list of strings.</li>
+    <li><code>dict[str, int]</code> describes a dictionary with string keys and integer values.</li>
+    <li>The part after <code>-&gt;</code> describes the intended <strong>return</strong> type.</li>
+  </ul>
+  <p>Annotations communicate expectations to readers, and to optional checking tools that read code without running it. Python itself doesn't enforce them, and you need no extra tools for this lesson.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>How do you read <code>dict[str, int]</code>?</p>
+      <span class="opt">A dictionary with string keys and integer values</span>
+      <span class="opt">A list holding a string and an integer</span>
+      <span class="opt">A string that contains a dictionary</span>
+      
+    </div>
+    <div class="q">
+      <p>In <code>def total(counts: list[int]) -&gt; int:</code>, what does <code>-&gt; int</code> describe?</p>
+      <span class="opt">The type of value the function is meant to return</span>
+      <span class="opt">The type of <code>counts</code></span>
+      <span class="opt">A conversion Python applies to the result</span>
+      
+    </div>
+  <h2>2 · Follow the values</h2>
 <pre>def branch_totals(rows: list[list[str]]) -&gt; dict[str, int]:
     totals: dict[str, int] = {}
     for name, raw in rows:
@@ -39,20 +80,96 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     return totals
 print(branch_totals([["Hill", "2"], ["Hill", "3"]]))
 print(branch_totals([]))</pre>
-<p>Expect <code>{'Hill': 5}</code> and then <code>{}</code>. The outer list holds rows and each inner list holds text. The annotation allows any number of strings in each row. Unpacking into two names adds a requirement that the hint alone leaves unstated.</p>
-<h2>14–20 min · Challenge a promise</h2>
+  <p>Expect <code>{'Hill': 5}</code> and then <code>{}</code>. The outer list holds rows, and each inner list holds text, just as a CSV reader would give it. <code>int(raw)</code> does the conversion, and the <code>if</code> does the range check; the hints only describe the shapes.</p>
+  <p>Notice what the hint <code>list[list[str]]</code> allows: any number of strings in each row. The line <code>for name, raw in rows:</code> unpacks each row into <strong>exactly two</strong> names, a requirement the hint leaves unstated. A row with three fields would raise <code>ValueError</code> at that line.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>branch_totals([["Bay", "4"], ["Hill", "1"], ["Bay", "0"]])</code> return?</p>
+      <span class="opt"><code>{'Bay': 4, 'Hill': 1}</code></span>
+      <span class="opt"><code>{'Bay': 0, 'Hill': 1}</code></span>
+      <span class="opt"><code>{'Bay': '40', 'Hill': '1'}</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What happens with the row <code>["Hill", "2", "extra"]</code>?</p>
+      <span class="opt"><code>ValueError</code>, because the row can't unpack into two names</span>
+      <span class="opt">The hint rejects it before the function runs</span>
+      <span class="opt"><code>"extra"</code> is ignored</span>
+      
+    </div>
+  <h2>3 · Challenge a promise</h2>
 <pre>def twice(count: int) -&gt; int:
     return count * 2
 print(twice(4))
 print(twice("4"))</pre>
-<p>The second call deliberately violates the hint. Predict both lines before running it. Python prints 8 and then 44 because multiplying a string by an integer repeats the string. The annotation never performed a conversion. A type checker could flag the call before execution.</p>
-<h2>20–28 min · Specify a boundary</h2>
-<p>Write <code>read_counts</code> to accept a list of strings and return a list of integers. Annotate both sides. Reject a negative count with ValueError. Try an empty list, a zero, a negative and a word in separate calls. Identify which failures come from int and which from your own rule. Explain why an integer hint alone cannot exclude a negative value.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Annotate a function that takes branch names and returns a dictionary of occurrence counts. Give an example of an input that fits your hint but should still fail a library rule.</p>
-<p>Save your answer as <code>lesson_034_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The second call deliberately breaks the hint. Predict both lines, then compare. Python prints <code>8</code>, then <code>44</code>, because multiplying a string by an integer <strong>repeats</strong> the string. The annotation never converted <code>"4"</code> and never stopped the call. A type checker, run separately before the program, could flag that call; Python on its own simply runs it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>twice("ab")</code> return?</p>
+      <span class="opt"><code>'abab'</code></span>
+      <span class="opt"><code>TypeError</code></span>
+      <span class="opt"><code>0</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>count: int</code> is a hint on a parameter. What does it do while the program runs?</p>
+      <span class="opt">Nothing: it documents the expectation, and Python doesn't check it</span>
+      <span class="opt">Converts the argument to an <code>int</code></span>
+      <span class="opt">Raises <code>TypeError</code> for a string</span>
+      
+    </div>
+  <h2>4 · Worked example: a hint, a conversion and a check</h2>
+  <p><code>add_count</code> updates a totals dictionary in place, so its return hint is <code>-&gt; None</code>. The loop sends it five rows, and two are bad in different ways. <code>except ValueError as problem</code> gives the caught exception a name, so you can print its message. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a hint, a conversion and a check do different jobs
+def add_count(totals: dict[str, int], name: str, raw: str) -&gt; None:
+    count = int(raw)
+    if count &lt; 0:
+        raise ValueError(&quot;negative count&quot;)
+    totals[name] = totals.get(name, 0) + count
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/typing.html">Python Standard Library · typing</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+totals: dict[str, int] = {}
+rows = [[&quot;Hill&quot;, &quot;2&quot;], [&quot;Bay&quot;, &quot; 4 &quot;], [&quot;Hill&quot;, &quot;-1&quot;], [&quot;Oak&quot;, &quot;x&quot;], [&quot;Hill&quot;, &quot;3&quot;]]
+for name, raw in rows:
+    try:
+        add_count(totals, name, raw)
+    except ValueError as problem:
+        print(&quot;skipped&quot;, name, problem)
+print(totals)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The two skipped rows fail in different places. <code>"-1"</code> converts without trouble, so its message is your rule's own words; <code>"x"</code> fails inside <code>int</code>, so its message is Python's. <code>" 4 "</code> passes, because <code>int</code> ignores spaces around the digits. Nothing in the output came from the hints: they described every value correctly, the bad rows included.</p>
+  <p>Now add the call <code>add_count(totals, "Lake", 2)</code>, passing a number instead of text, just before the last print. Predict what happens: does the hint stop it?</p>
+  <h2>5 · Hints on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A function is hinted <code>-&gt; int</code>, but one path through it ends without a <code>return</code>. What does that path give back?</p>
+      <span class="opt"><code>None</code>: the hint doesn't change what the code does</span>
+      <span class="opt"><code>0</code></span>
+      <span class="opt">A <code>TypeError</code> raised by the hint</span>
+      
+    </div>
+  <table>
+    <tr><th>Job</th><th>Done by</th><th>Example</th></tr>
+    <tr><td>describe the shapes</td><td>a hint</td><td><code>rows: list[list[str]]</code>, <code>-&gt; dict[str, int]</code></td></tr>
+    <tr><td>turn text into a number</td><td>a conversion</td><td><code>int(raw)</code></td></tr>
+    <tr><td>enforce a business rule</td><td>your own check</td><td><code>if count &lt; 0: raise ValueError("negative count")</code></td></tr>
+    <tr><td>catch a broken promise before running</td><td>an optional type checker</td><td>it could flag <code>twice("4")</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>a hint describes; only code converts and checks. Write all three.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>read_counts</code> to accept a list of strings and return a list of integers, with both sides annotated. Reject a negative count with <code>ValueError</code>. Try an empty list, a zero, a negative and a word, in separate calls. Which failures come from <code>int</code>, and which from your own rule? Why can't an <code>int</code> hint alone exclude a negative value?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Annotate a function that takes branch names and returns a dictionary of occurrence counts. Give an example of an input that fits your hint but should still fail a library rule.</strong> Save your answer to <code>submissions/lesson_034_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the opening section of the <a href="https://docs.python.org/3/library/typing.html"><code>typing</code></a> module documentation, including its note that Python doesn't enforce annotations. The rest of the page is reference. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-015 (bounded quantities) is due <strong>Mon Feb 8, 11:59 p.m. CT</strong>; its first task annotates a function like today's. On Thu Feb 4, continue with <a href="class_035.html">Lesson 035: repeatable tests</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/typing.html">Python Standard Library · typing</a></p>
+</div>
+
+
+</body></html>

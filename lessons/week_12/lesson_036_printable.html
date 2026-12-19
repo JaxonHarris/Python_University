@@ -19,17 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L036 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L036 · Cumulative report review</h1>
-<p>Friday, Feb 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the pipeline</h2>
-<p>A desk receives two updates for one title. Should the second replace the first, add to it or trigger rejection? State the rule before writing code. Today you will trace a small report from text to a ranked list and design a check for a regression.</p>
-<h2>3–8 min · Separate the decisions</h2>
-<p>Meridian Library counts requests. Each valid row adds a quantity to its title. Malformed or negative rows count as rejected and processing continues. Rank titles by descending total. Preserve the first valid appearance when totals tie.</p>
-<p>For this example the reader has already parsed the CSV. Each row contains exactly two strings with a clean, nonblank ID. The lab will move those checks back into your program.</p>
-<h2>8–15 min · Work through one batch</h2>
+<div>
+  <p>Python University · Pack 12 · Lesson 036 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 036: Cumulative report review</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_036_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Feb 5, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 035 (unit tests, failures and errors), Lesson 023 (key functions and stable ties) and Lesson 016 (totals by key with <code>.get()</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State a report's rules before writing code: how updates combine, which rows are rejected, and how ties are ordered.</li>
+    <li>Trace a batch from text to a ranked list and a rejection count.</li>
+    <li>Explain why insertion order plus a stable sort keeps the first valid appearance ahead in a tie.</li>
+    <li>Design test inputs whose order would expose a wrong tie rule.</li>
+    <li>Name the earlier lesson behind each line of the report.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 035, what's the difference between a test <strong>failure</strong> and a test <strong>error</strong>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two updates for one title</h2>
+  <p>A desk receives two updates for one title. Should the second <strong>replace</strong> the first, <strong>add</strong> to it, or be <strong>rejected</strong>? State the rule before writing any code.</p>
+  <p>There's no single right answer, only a rule that someone has to choose and write down: a stock count might replace, a request count adds, and a duplicate invoice might be rejected. Today's report counts <strong>requests</strong>, so updates add. You'll trace a small report from text to a ranked list, using skills from almost every pack so far, and design a check that would catch a regression.</p>
+  <h2>1 · Separate the decisions</h2>
+  <p>Meridian Library's request report follows four rules:</p>
+  <ul>
+    <li>Each valid row adds its quantity to its title's total.</li>
+    <li>A malformed or negative quantity counts as <strong>rejected</strong>, and processing continues with the next row.</li>
+    <li>Titles are ranked by <strong>descending</strong> total.</li>
+    <li>When totals tie, the title whose first valid row came <strong>first</strong> stays ahead.</li>
+  </ul>
+  <p>For today, the reader has already parsed the CSV, and each row holds exactly two strings with a clean, non-blank ID. The lab moves those checks back into your program.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A row's quantity is <code>"0"</code>. Under these rules, what happens to it?</p>
+      <span class="opt">It's valid: it adds 0, and its title appears in the ranking</span>
+      <span class="opt">It's rejected, because zero isn't positive</span>
+      <span class="opt">It's skipped without being counted anywhere</span>
+      
+    </div>
+    <div class="q">
+      <p>Titles Z and A both total 3, and Z's first valid row came first. Which is ranked first?</p>
+      <span class="opt">Z</span>
+      <span class="opt">A, because it comes first alphabetically</span>
+      <span class="opt">Either one; the rules don't say</span>
+      
+    </div>
+  <h2>2 · Work through one batch</h2>
 <pre>def by_count(pair):
     return pair[1]
 def ranking(rows: list[list[str]]) -&gt; tuple[list[tuple[str, int]], int]:
@@ -48,16 +89,104 @@ def ranking(rows: list[list[str]]) -&gt; tuple[list[tuple[str, int]], int]:
     return sorted(totals.items(), key=by_count, reverse=True), rejected
 batch = [["Z", "2"], ["A", "3"], ["Z", "1"], ["M", "?"]]
 print(ranking(batch))</pre>
-<p>Expect <code>([('Z', 3), ('A', 3)], 1)</code>. The outer tuple holds a list and an integer. Dictionary insertion order preserves the first valid appearance. Updating Z keeps its place. A stable sort by count preserves that order across a tie.</p>
-<h2>15–20 min · Look for hidden defects</h2>
-<p>Replace the first Z count with a negative. Trace which title now appears first and count the rejections. Then try rows A with 1, Z with 2 and A with 1. Could an alphabetical tie rule pass this second case accidentally? Which original row order would expose it?</p>
-<h2>20–28 min · Connect earlier skills</h2>
-<p>Write a unittest method checking the original result, including order. Add a second for a batch with only invalid quantities. Name the smallest change that makes each fail. Finally, decide whether binary search by title would work on the ranked list. State which property would have to hold first.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain to a branch manager why a rejected row differs from a valid zero. Name one place where your test checks a business rule and one assumption about the input that still needs a separate check.</p>
-<p>Save your answer as <code>lesson_036_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Expect <code>([('Z', 3), ('A', 3)], 1)</code>. The function returns a tuple holding a list and an integer, as its hint says. Z's two rows add up to 3. M's <code>"?"</code> fails <code>int</code> and is rejected, and <code>continue</code> moves straight on to the next row.</p>
+  <p>Two features keep the tie in the right order. A dictionary remembers the order in which keys were <strong>first inserted</strong>, and updating Z's total later doesn't move it. Then a <strong>stable</strong> sort by count, from Lesson 023, keeps tied titles in that order, even with <code>reverse=True</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What would <code>ranking([["M", "?"], ["M", "-4"]])</code> return?</p>
+      <span class="opt"><code>([], 2)</code></span>
+      <span class="opt"><code>([('M', 0)], 2)</code></span>
+      <span class="opt"><code>([('M', -4)], 1)</code></span>
+      
+    </div>
+    <div class="q">
+      <p>In <code>ranking</code>, what does <code>continue</code> do after a rejection?</p>
+      <span class="opt">Skips the rest of this pass and moves on to the next row</span>
+      <span class="opt">Ends the loop</span>
+      <span class="opt">Tries the same row again</span>
+      
+    </div>
+  <h2>3 · Look for hidden defects</h2>
+  <p>Replace the first Z count with <code>"-2"</code> and trace again. That row is now rejected, so Z's first <strong>valid</strong> row comes after A's. A totals 3 and leads, Z totals 1, and there are 2 rejections.</p>
+  <p>Then try the rows A with 1, Z with 2 and A with 1. A and Z tie at 2, and A's first valid row came first, so A leads. But an <strong>alphabetical</strong> tie rule would also put A first, so this batch can't tell the right rule from the wrong one. To expose an alphabetical tie rule, the tied title that arrives first must come <strong>later</strong> in the alphabet, as Z does in the original batch.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With the first Z count changed to <code>"-2"</code>, what does <code>ranking</code> return?</p>
+      <span class="opt"><code>([('A', 3), ('Z', 1)], 2)</code></span>
+      <span class="opt"><code>([('Z', 1), ('A', 3)], 2)</code></span>
+      <span class="opt"><code>([('Z', 3), ('A', 3)], 1)</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Which batch would catch a report that breaks ties alphabetically?</p>
+      <span class="opt"><code>[["Z", "2"], ["A", "2"]]</code>: the right rule puts Z first, the wrong one A</span>
+      <span class="opt"><code>[["A", "2"], ["Z", "2"]]</code></span>
+      <span class="opt"><code>[["A", "1"], ["Z", "2"]]</code></span>
+      
+    </div>
+  <h2>4 · Worked example: check your traces</h2>
+  <p>Here is <code>ranking</code> without its hint, run on the original batch, the two batches from Section 3, and one more with a zero. Predict all four lines from your traces, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: check your traces from Sections 2 and 3
+def by_count(pair):
+    return pair[1]
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">Python Sorting HOWTO · Sort Stability and Complex Sorts</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def ranking(rows):
+    totals = {}
+    rejected = 0
+    for tag, text in rows:
+        try:
+            n = int(text)
+        except ValueError:
+            rejected += 1
+            continue
+        if n &lt; 0:
+            rejected += 1
+            continue
+        totals[tag] = totals.get(tag, 0) + n
+    return sorted(totals.items(), key=by_count, reverse=True), rejected
+
+print(ranking([[&quot;Z&quot;, &quot;2&quot;], [&quot;A&quot;, &quot;3&quot;], [&quot;Z&quot;, &quot;1&quot;], [&quot;M&quot;, &quot;?&quot;]]))
+print(ranking([[&quot;Z&quot;, &quot;-2&quot;], [&quot;A&quot;, &quot;3&quot;], [&quot;Z&quot;, &quot;1&quot;], [&quot;M&quot;, &quot;?&quot;]]))
+print(ranking([[&quot;A&quot;, &quot;1&quot;], [&quot;Z&quot;, &quot;2&quot;], [&quot;A&quot;, &quot;1&quot;]]))
+print(ranking([[&quot;K&quot;, &quot;0&quot;], [&quot;M&quot;, &quot;?&quot;], [&quot;M&quot;, &quot;-4&quot;]]))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The second line confirms that a rejected row doesn't hold a place in the tie order: Z's first valid row came after A's. The third is the batch an alphabetical rule would pass by accident. The last shows a valid zero: K appears in the ranking with 0, while M's two bad rows appear only in the rejection count.</p>
+  <p>Now change <code>reverse=True</code> to <code>reverse=False</code>, and predict all four lines before you run it. Which lines don't change, and why?</p>
+  <h2>5 · Connect earlier skills</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which earlier skills keep Z ahead of A when both total 3?</p>
+      <span class="opt">A stable sort, from Lesson 023, plus the dictionary's insertion order</span>
+      <span class="opt">Binary search, from Lesson 020</span>
+      <span class="opt">Type hints, from Lesson 034</span>
+      
+    </div>
+  <table>
+    <tr><th>Line in <code>ranking</code></th><th>Skill</th><th>Where you learned it</th></tr>
+    <tr><td><code>for tag, text in rows:</code></td><td>unpacking a pair</td><td>Lesson 014</td></tr>
+    <tr><td><code>n = int(text)</code> inside <code>try</code></td><td>catching a failed conversion</td><td>Lesson 030</td></tr>
+    <tr><td><code>continue</code></td><td>skipping to the next pass</td><td>Lesson 009</td></tr>
+    <tr><td><code>totals.get(tag, 0) + n</code></td><td>totals by key</td><td>Lesson 016</td></tr>
+    <tr><td><code>sorted(..., key=by_count, reverse=True)</code></td><td>key functions and stable ties</td><td>Lessons 022 and 023</td></tr>
+    <tr><td><code>return ..., rejected</code></td><td>returning a pair</td><td>Lesson 014</td></tr>
+    <tr><td><code>-&gt; tuple[list[tuple[str, int]], int]</code></td><td>type hints</td><td>Lesson 034</td></tr>
+  </table>
+  <p>The rule for the day: <strong>write the rules down first, then test the rows whose order would expose a wrong rule.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>unittest</code> method that checks the original result, including its order, and a second one for a batch with only invalid quantities. For each, name the smallest code change that would make it fail. Finally, decide whether binary search by title would work on the ranked list, and state which property would have to hold first.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain to a branch manager why a rejected row differs from a valid zero. Name one place where your test checks a business rule, and one assumption about the input that still needs a separate check.</strong> Save your answer to <code>submissions/lesson_036_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Sort Stability and Complex Sorts</strong> in the Python Sorting HOWTO at <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">docs.python.org/3/howto/sorting.html</a>, again. This time, notice how sorting in several passes relies on stability. Then use the <a href="review.md">12-week review sheet</a> for retrieval practice. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-015 is due <strong>Mon Feb 8, 11:59 p.m. CT</strong>. The Pack 12 lab, a catalog request audit like today's report, and the Pack 12 quiz are on <strong>Sat Mar 6</strong>. Pack 13 starts on Mon Feb 8 with <a href="../week_13/class_037.html">Lesson 037: Unicode and UTF-8 budgets</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">Python Sorting HOWTO · Sort Stability and Complex Sorts</a></p>
+</div>
+
+
+</body></html>
