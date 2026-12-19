@@ -1,5 +1,5 @@
 """HW-016 · Shelf numbers · 30 minutes, open-book
-Due Thu Feb 11, 2027 at 11:59 p.m. CT. Use fictional codes only.
+Due Fri Feb 12, 2027 at 11:59 p.m. CT. Use fictional codes only.
 Submit submissions/hw_016/hw_016.py with test observations in comments.
 """
 import unittest

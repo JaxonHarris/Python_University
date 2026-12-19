@@ -1,5 +1,5 @@
 # HW-009 | Meridian Library busy branches | 30 minutes, open-book
-# Due Tue Jan 12, 2027 by 11:59 p.m. CT. Work in a copy.
+# Due Wed Jan 13, 2027 by 11:59 p.m. CT. Work in a copy.
 # A batch can contain zero loans. Preserve every branch that reported.
 batches = [("Oak", 4), ("Lake", 0), ("Oak", 3), ("Elm", 7), ("Lake", 1)]
 

@@ -1,4 +1,4 @@
-"""Catalog request audit · Sat Mar 6, 2027 before quiz
+"""Catalog request audit · Sat Mar 13, 2027 before quiz
 Open-book, flexible 60–90 minutes. Submit lab_week_12.py as Pack 12 lab
 with test evidence in the answer spaces. Work only with these synthetic records.
 """

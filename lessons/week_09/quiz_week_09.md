@@ -1,6 +1,6 @@
 # Week 9 quiz · Device records
 
-Sat Feb 13, 2027 after lab · 30 minutes · closed-book. Work alone without a Python interpreter, notes or AI. Use a timer. Each question earns 2 points for a correct answer with reasoning. Submit all responses together as `submissions/quiz_week_09/quiz_week_09.md`.
+Sat Feb 20, 2027 after lab · 30 minutes · closed-book. Work alone without a Python interpreter, notes or AI. Use a timer. Each question earns 2 points for a correct answer with reasoning. Submit all responses together as `submissions/quiz_week_09/quiz_week_09.md`.
 
 Use a fresh copy of this setup for each question unless instructed otherwise.
 

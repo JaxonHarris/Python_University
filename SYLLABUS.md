@@ -69,16 +69,16 @@ The [Tulane MS in Cyber Technology catalog](https://catalog.tulane.edu/professio
 Day 1 (L001) is complete. HW-001 was submitted and passed. Homework below is due
 at 11:59 p.m. CT. The Week 4 lab and quiz are available in the Week 4 pack.
 
-| Pack | Lessons in December 2026 | Homework | Saturday lab then quiz |
+| Pack | Lessons | Homework | Saturday lab then quiz |
 |---|---|---|---|
-| 1 | L001 Mon Dec 14, L002 Wed Dec 16, L003 Thu Dec 17 | HW-002 Fri Dec 18 | Dec 19 |
-| 2 | L004 Fri Dec 18, L005 Mon Dec 21, L006 Tue Dec 22 | HW-003 Thu Dec 24 | Dec 26 |
-| 3 | L007 Wed Dec 23, L008 Thu Dec 24, L009 Mon Dec 28 | HW-004 Wed Dec 30 | Jan 2, 2027 |
-| 4 | L010 Tue Dec 29, L011 Wed Dec 30, L012 Thu Dec 31 | HW-007 Fri Jan 8, 2027 | Jan 9, 2027 |
+| 1 | L001 Mon Dec 14, L002 Wed Dec 16, L003 Sat Dec 19 | HW-002 Mon Dec 21 | Dec 26 |
+| 2 | L004 Mon Dec 21, L005 Tue Dec 22, L006 Wed Dec 23 | HW-003 Mon Dec 28 | Jan 2, 2027 |
+| 3 | L007 Thu Dec 24, L008 Mon Dec 28, L009 Tue Dec 29 | HW-004 Thu Dec 31 | Jan 9, 2027 |
+| 4 | L010 Wed Dec 30, L011 Thu Dec 31, L012 Mon Jan 4 | HW-007 Mon Jan 11, 2027 | Jan 16, 2027 |
 
 For late spring and summer 2027, the calendar uses [observed federal holidays](https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/) as a planning assumption. Keep May 31, June 18 and July 5 free. June 19 is Juneteenth, so its Saturday lab and quiz move forward to June 26. Sundays remain clear. Dates checked December 17, 2026.
 
-Pack 5 starts Mon Jan 4. Classes run through L147. The Stage 1 exam and project have no scheduled dates.
+Pack 5 starts Tue Jan 5. Classes run through L147. The Stage 1 exam and project have no scheduled dates.
 
 ### Curriculum roadmap
 
@@ -102,41 +102,41 @@ Reserve 50 minutes on each of three separate study days for [PCEP forms A, B and
 ## Stage 2 — Core Python
 
 [Pack 5 · Lists, tuples and sets](lessons/week_05/README.md) is written.
-L013–L015 meet Jan 4–6, 2027. HW-008 is due Thu Jan 7 at 11:59 p.m. CT.
-The lab and quiz follow on Sat Jan 16.
+L013–L015 meet Jan 5–7, 2027. HW-008 is due Fri Jan 8 at 11:59 p.m. CT.
+The lab and quiz follow on Sat Jan 23.
 
 [Pack 6 · Branch reporting](lessons/week_06/README.md) covers dictionary
 aggregation, comprehensions and validated file reports. L016–L018 meet
-Jan 7, 8 and 11. HW-009 is due Tue Jan 12 by 11:59 p.m. CT. The lab
-and quiz follow on Sat Jan 23.
+Jan 8, 11 and 12. HW-009 is due Wed Jan 13 by 11:59 p.m. CT. The lab
+and quiz follow on Sat Jan 30.
 
 [Pack 7 · Search and growth](lessons/week_07/README.md) introduces linear
-search, binary search and Big O on Jan 12–14. HW-010 is due Fri Jan 15 by
-11:59 p.m. CT. The lab and quiz follow on Sat Jan 30.
+search, binary search and Big O on Jan 13–15. HW-010 is due Tue Jan 19 by
+11:59 p.m. CT. The lab and quiz follow on Sat Feb 6.
 
 [Pack 8 · Sorting and recursion](lessons/week_08/README.md) covers sorting,
-stable keys and recursive totals on Jan 15, 19 and 20. HW-011 is due Thu
-Jan 21 by 11:59 p.m. CT. The lab and quiz follow on Sat Feb 6.
+stable keys and recursive totals on Jan 19, 20 and 21. HW-011 is due Fri
+Jan 22 by 11:59 p.m. CT. The lab and quiz follow on Sat Feb 13.
 
 [Pack 9 · Classes and instances](lessons/week_09/README.md) covers initialization,
-methods and independent histories on Jan 21, 22 and 25. HW-012 is due Tue Jan 26
-by 11:59 p.m. CT. The lab and quiz follow on Sat Feb 13.
+methods and independent histories on Jan 22, 25 and 26. HW-012 is due Wed Jan 27
+by 11:59 p.m. CT. The lab and quiz follow on Sat Feb 20.
 
 [Pack 10 · Inheritance and exceptions](lessons/week_10/README.md) covers inheritance, special methods and exceptions.
-L028–L030 meet Tue Jan 26, Wed Jan 27, Thu Jan 28. HW-013 is due Fri Jan 29 by 11:59 p.m. CT.
-The lab and quiz follow on Sat Feb 20.
-
-[Pack 11 · Modules, CSV and command lines](lessons/week_11/README.md) covers imports, paths, CSV and argument parsing.
-L031–L033 meet Fri Jan 29, Mon Feb 1, Tue Feb 2. HW-014 is due Wed Feb 3 by 11:59 p.m. CT.
+L028–L030 meet Wed Jan 27, Thu Jan 28, Fri Jan 29. HW-013 is due Mon Feb 1 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Feb 27.
 
-[Pack 12 · Type hints, tests and cumulative review](lessons/week_12/README.md) covers type hints, automated tests and a [12-week review](lessons/week_12/review.md).
-L034–L036 meet Wed Feb 3, Thu Feb 4, Fri Feb 5. HW-015 is due Mon Feb 8 by 11:59 p.m. CT.
+[Pack 11 · Modules, CSV and command lines](lessons/week_11/README.md) covers imports, paths, CSV and argument parsing.
+L031–L033 meet Mon Feb 1, Tue Feb 2, Wed Feb 3. HW-014 is due Thu Feb 4 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Mar 6.
 
-[Pack 13 · Unicode, exceptions and method lookup](lessons/week_13/README.md) reviews Unicode, custom exceptions and cooperative multiple inheritance.
-L037–L039 meet Mon Feb 8, Tue Feb 9, Wed Feb 10. HW-016 is due Thu Feb 11 by 11:59 p.m. CT.
+[Pack 12 · Type hints, tests and cumulative review](lessons/week_12/README.md) covers type hints, automated tests and a [12-week review](lessons/week_12/review.md).
+L034–L036 meet Thu Feb 4, Fri Feb 5, Mon Feb 8. HW-015 is due Tue Feb 9 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Mar 13.
+
+[Pack 13 · Unicode, exceptions and method lookup](lessons/week_13/README.md) reviews Unicode, custom exceptions and cooperative multiple inheritance.
+L037–L039 meet Tue Feb 9, Wed Feb 10, Thu Feb 11. HW-016 is due Fri Feb 12 by 11:59 p.m. CT.
+The lab and quiz follow on Sat Mar 20.
 
 | Weeks | Theme |
 |---|---|
@@ -163,36 +163,36 @@ unittest suite.
 Bring Stage 2 class design, annotations and unittest. The calendar sequences lessons separately from the Saturday assessments. Use the mastery policy before advancing. Each pack includes 90 minutes of class, 15–30 minutes of reading, 30 minutes of homework, a 60–90 minute lab and a 30-minute quiz.
 
 [Pack 14 · Abstract classes and protocols](lessons/week_14/README.md) covers abstract classes, shared validation and structural protocols.
-L040–L042 meet Thu Feb 11, Fri Feb 12, Tue Feb 16. HW-017 is due Wed Feb 17 by 11:59 p.m. CT.
-The lab and quiz follow on Sat Mar 20.
-
-[Pack 15 · Closures and decorators](lessons/week_15/README.md) covers closures, argument forwarding, decorator factories and stacking.
-L043–L045 meet Wed Feb 17, Thu Feb 18, Fri Feb 19. HW-018 is due Mon Feb 22 by 11:59 p.m. CT.
+L040–L042 meet Fri Feb 12, Tue Feb 16, Wed Feb 17. HW-017 is due Thu Feb 18 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Mar 27.
 
-[Pack 16 · Class creation and metaclasses](lessons/week_16/README.md) covers dynamic class creation, cooperative subclass hooks and metaclasses.
-L046–L048 meet Mon Feb 22, Tue Feb 23, Wed Feb 24. HW-019 is due Thu Feb 25 by 11:59 p.m. CT.
+[Pack 15 · Closures and decorators](lessons/week_15/README.md) covers closures, argument forwarding, decorator factories and stacking.
+L043–L045 meet Thu Feb 18, Fri Feb 19, Mon Feb 22. HW-018 is due Tue Feb 23 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Apr 3.
 
-[Pack 17 · Regular expressions for catalog text](lessons/week_17/README.md) covers regular expression validation, extraction and replacement.
-L049–L051 meet Thu Feb 25, Fri Feb 26, Mon Mar 1. HW-020 is due Tue Mar 2 by 11:59 p.m. CT.
+[Pack 16 · Class creation and metaclasses](lessons/week_16/README.md) covers dynamic class creation, cooperative subclass hooks and metaclasses.
+L046–L048 meet Tue Feb 23, Wed Feb 24, Thu Feb 25. HW-019 is due Fri Feb 26 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Apr 10.
 
-[Pack 18 · Formatting and safe text output](lessons/week_18/README.md) covers display precision, mapping lookups, templates, HTML text and JSON exports.
-L052–L054 meet Tue Mar 2, Wed Mar 3, Thu Mar 4. HW-021 is due Fri Mar 5 by 11:59 p.m. CT.
+[Pack 17 · Regular expressions for catalog text](lessons/week_17/README.md) covers regular expression validation, extraction and replacement.
+L049–L051 meet Fri Feb 26, Mon Mar 1, Tue Mar 2. HW-020 is due Wed Mar 3 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Apr 17.
 
-[Pack 19 · Code review and coverage](lessons/week_19/README.md) covers PEP 8 and PEP 257, static diagnostics, statement coverage and branch coverage.
-L055–L057 meet Fri Mar 5, Mon Mar 8, Tue Mar 9. HW-022 is due Wed Mar 10 by 11:59 p.m. CT.
+[Pack 18 · Formatting and safe text output](lessons/week_18/README.md) covers display precision, mapping lookups, templates, HTML text and JSON exports.
+L052–L054 meet Wed Mar 3, Thu Mar 4, Fri Mar 5. HW-021 is due Mon Mar 8 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Apr 24.
 
-[Pack 20 · Services and logging](lessons/week_20/README.md) covers HTTP and REST concepts, JSON validation, state changes and logging in an offline simulation.
-L058–L060 meet Wed Mar 10, Thu Mar 11, Fri Mar 12. HW-023 is due Mon Mar 15 by 11:59 p.m. CT.
+[Pack 19 · Code review and coverage](lessons/week_19/README.md) covers PEP 8 and PEP 257, static diagnostics, statement coverage and branch coverage.
+L055–L057 meet Mon Mar 8, Tue Mar 9, Wed Mar 10. HW-022 is due Thu Mar 11 by 11:59 p.m. CT.
 The lab and quiz follow on Sat May 1.
 
-[Pack 21 · Collaborative engineering and exam review](lessons/week_21/README.md) reviews integration strategies, engineering risk, AI-assisted development and human accountability.
-L061–L063 meet Mon Mar 15, Tue Mar 16, Wed Mar 17. HW-024 is due Thu Mar 18 by 11:59 p.m. CT.
+[Pack 20 · Services and logging](lessons/week_20/README.md) covers HTTP and REST concepts, JSON validation, state changes and logging in an offline simulation.
+L058–L060 meet Thu Mar 11, Fri Mar 12, Mon Mar 15. HW-023 is due Tue Mar 16 by 11:59 p.m. CT.
 The lab and quiz follow on Sat May 8.
+
+[Pack 21 · Collaborative engineering and exam review](lessons/week_21/README.md) reviews integration strategies, engineering risk, AI-assisted development and human accountability.
+L061–L063 meet Tue Mar 16, Wed Mar 17, Thu Mar 18. HW-024 is due Fri Mar 19 by 11:59 p.m. CT.
+The lab and quiz follow on Sat May 15.
 
 | Weeks | Theme |
 |---|---|
@@ -214,40 +214,40 @@ The [Stage 3 subpoint guide](lessons/stage_03/verification.md) links 73 practica
 Bring Stage 3 interface design, exception handling and tests. Use the mastery policy before advancing. The calendar separates class slots from the later Saturday assessments. Each pack includes 90 minutes of class, 15–30 minutes of reading, 30 minutes of homework, a 60–90 minute lab and a 30-minute quiz.
 
 [Pack 22 · Repeatable Python environments](lessons/week_22/README.md) covers interpreter selection, package compatibility and reproducible environments.
-L064–L066 meet Thu Mar 18, Fri Mar 19, Mon Mar 22. HW-025 is due Tue Mar 23 by 11:59 p.m. CT.
-The lab and quiz follow on Sat May 15.
-
-[Pack 23 · From source to a reviewed release](lessons/week_23/README.md) covers build configuration, distribution formats, artifact identity and release approval.
-L067–L069 meet Tue Mar 23, Wed Mar 24, Thu Mar 25. HW-026 is due Fri Mar 26 by 11:59 p.m. CT.
+L064–L066 meet Fri Mar 19, Mon Mar 22, Tue Mar 23. HW-025 is due Wed Mar 24 by 11:59 p.m. CT.
 The lab and quiz follow on Sat May 22.
 
-[Pack 24 · Debugging and profiling a branch report](lessons/week_24/README.md) covers systematic debugging, traceback interpretation, call profiles and memory evidence.
-L070–L072 meet Fri Mar 26, Mon Mar 29, Tue Mar 30. HW-027 is due Wed Mar 31 by 11:59 p.m. CT.
+[Pack 23 · From source to a reviewed release](lessons/week_23/README.md) covers build configuration, distribution formats, artifact identity and release approval.
+L067–L069 meet Wed Mar 24, Thu Mar 25, Fri Mar 26. HW-026 is due Mon Mar 29 by 11:59 p.m. CT.
 The lab and quiz follow on Sat May 29.
 
-[Pack 25 · Slotted records and public modules](lessons/week_25/README.md) compares object storage and conversions, name resolution and a module interface that loads data on demand.
-L073–L075 meet Wed Mar 31, Thu Apr 1, Fri Apr 2. HW-028 is due Mon Apr 5 by 11:59 p.m. CT.
+[Pack 24 · Debugging and profiling a branch report](lessons/week_24/README.md) covers systematic debugging, traceback interpretation, call profiles and memory evidence.
+L070–L072 meet Mon Mar 29, Tue Mar 30, Wed Mar 31. HW-027 is due Thu Apr 1 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Jun 5.
 
-[Pack 26 · Interfaces and plugin factories](lessons/week_26/README.md) connects abstract and structural contracts with cooperative inheritance, subclass hooks and a formatter factory.
-L076–L078 meet Mon Apr 5, Tue Apr 6, Wed Apr 7. HW-029 is due Thu Apr 8 by 11:59 p.m. CT.
+[Pack 25 · Slotted records and public modules](lessons/week_25/README.md) compares object storage and conversions, name resolution and a module interface that loads data on demand.
+L073–L075 meet Thu Apr 1, Fri Apr 2, Mon Apr 5. HW-028 is due Tue Apr 6 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Jun 12.
 
-[Pack 27 · Generators, transformations and caching](lessons/week_27/README.md) traces generator delegation, consecutive groups, functional transformations and cache eviction.
-L079–L081 meet Thu Apr 8, Fri Apr 9, Mon Apr 12. HW-030 is due Tue Apr 13 by 11:59 p.m. CT.
+[Pack 26 · Interfaces and plugin factories](lessons/week_26/README.md) connects abstract and structural contracts with cooperative inheritance, subclass hooks and a formatter factory.
+L076–L078 meet Tue Apr 6, Wed Apr 7, Thu Apr 8. HW-029 is due Fri Apr 9 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Jun 26.
 
-[Pack 28 · Defensive programming and release evidence](lessons/week_28/README.md) covers bounded input, parameter binding, trusted verification libraries and release evidence.
-L082–L084 meet Tue Apr 13, Wed Apr 14, Thu Apr 15. HW-031 is due Fri Apr 16 by 11:59 p.m. CT.
+[Pack 27 · Generators, transformations and caching](lessons/week_27/README.md) traces generator delegation, consecutive groups, functional transformations and cache eviction.
+L079–L081 meet Fri Apr 9, Mon Apr 12, Tue Apr 13. HW-030 is due Wed Apr 14 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Jul 3.
 
-[Pack 29 · Coordinating threads, processes and tasks](lessons/week_29/README.md) compares shared queue workers, process messages and bounded asynchronous work.
-L085–L087 meet Fri Apr 16, Mon Apr 19, Tue Apr 20. HW-032 is due Wed Apr 21 by 11:59 p.m. CT.
+[Pack 28 · Defensive programming and release evidence](lessons/week_28/README.md) covers bounded input, parameter binding, trusted verification libraries and release evidence.
+L082–L084 meet Wed Apr 14, Thu Apr 15, Fri Apr 16. HW-031 is due Mon Apr 19 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Jul 10.
 
-[Pack 30 · Web gateways and service tracing](lessons/week_30/README.md) compares WSGI and ASGI, isolates request context and evaluates tracing and logging costs.
-L088–L090 meet Wed Apr 21, Thu Apr 22, Fri Apr 23. HW-033 is due Mon Apr 26 by 11:59 p.m. CT.
+[Pack 29 · Coordinating threads, processes and tasks](lessons/week_29/README.md) compares shared queue workers, process messages and bounded asynchronous work.
+L085–L087 meet Mon Apr 19, Tue Apr 20, Wed Apr 21. HW-032 is due Thu Apr 22 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Jul 17.
+
+[Pack 30 · Web gateways and service tracing](lessons/week_30/README.md) compares WSGI and ASGI, isolates request context and evaluates tracing and logging costs.
+L088–L090 meet Thu Apr 22, Fri Apr 23, Mon Apr 26. HW-033 is due Tue Apr 27 by 11:59 p.m. CT.
+The lab and quiz follow on Sat Jul 24.
 
 Study the eight domains in the [PCPP2-32-202 syllabus](https://pythoninstitute.org/pcpp2-exam-syllabus). The page title may show the older code. Use the body marked 32-202, version 2.3, checked December 17, 2026. The [exam page](https://pythoninstitute.org/pcpp2) lists a small-market trial. Confirm access again before relying on it. [Course practice](lessons/stage_04/exam.md) includes three different 50-item, 90-minute forms with 6, 7, 6, 6, 5, 5, 7 and 8 questions across the eight sections. The [Stage 4 bank](lessons/stage_04/drills.html) adds 100 open-book exercises for 250 questions including the three forms. The [verification guide](lessons/stage_04/verification.md) links 62 practical tasks to the 105 numbered parts of the blueprint. If trial access is unavailable, take the [internal professional exam](lessons/stage_04/internal.html) after the portfolio. It has 16 written cases in 90 minutes and does not confer an external credential.
 
@@ -284,7 +284,7 @@ professional exam** (the syllabus flags the exam's availability status explicitl
 
 ## Stage 5 — Systems engineering & capstone
 
-Bring Stage 4 tests, instrumentation and interface design. Follow the mastery policy and move missed dates forward. Each pack includes three 30-minute sessions, 15–30 minutes of reading, 30 minutes of homework, a flexible 60–90 minute lab and a 30-minute quiz. The weekday sequence ends July 16, 2027 at L147. The remaining Saturdays are for spaced practice and assessment. Sundays stay clear.
+Bring Stage 4 tests, instrumentation and interface design. Follow the mastery policy and move missed dates forward. Each pack includes three 30-minute sessions, 15–30 minutes of reading, 30 minutes of homework, a flexible 60–90 minute lab and a 30-minute quiz. The weekday sequence ends July 19, 2027 at L147. The remaining Saturdays are for spaced practice and assessment. Sundays stay clear.
 
 Course sequence for Meridian Library
 
@@ -299,82 +299,82 @@ Use the [200 Stage 5 practice questions](lessons/stage_05/drills.html) for open-
 Both timed papers use the closed-book rules. Submit each whole attempt for review before requesting explanations.
 
 [Pack 31 · Design a branch availability service](lessons/week_31/README.md) separates policy from delivery, substitutes readers and limits public output.
-L091–L093 meet Mon Apr 26, Tue Apr 27, Wed Apr 28. HW-034 is due Thu Apr 29 by 11:59 p.m. CT.
-The lab and quiz follow on Sat Jul 24.
-
-[Pack 32 · Change a service contract safely](lessons/week_32/README.md) defines version rules, normalizes equivalent records and compares matched observations before a cutover.
-L094–L096 meet Thu Apr 29, Fri Apr 30, Mon May 3. HW-035 is due Tue May 4 by 11:59 p.m. CT.
+L091–L093 meet Tue Apr 27, Wed Apr 28, Thu Apr 29. HW-034 is due Fri Apr 30 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Jul 31.
 
-[Pack 33 · Measure the wait at the desk](lessons/week_33/README.md) defines a timing boundary, calculates nearest-rank percentiles and separates workload changes from speed changes.
-L097–L099 meet Tue May 4, Wed May 5, Thu May 6. HW-036 is due Fri May 7 by 11:59 p.m. CT.
+[Pack 32 · Change a service contract safely](lessons/week_32/README.md) defines version rules, normalizes equivalent records and compares matched observations before a cutover.
+L094–L096 meet Fri Apr 30, Mon May 3, Tue May 4. HW-035 is due Wed May 5 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Aug 7.
 
-[Pack 34 · Plan capacity for a busy branch](lessons/week_34/README.md) compares arrival rates with capacity, traces first-in first-out service and evaluates overflow policies.
-L100–L102 meet Fri May 7, Mon May 10, Tue May 11. HW-037 is due Wed May 12 by 11:59 p.m. CT.
+[Pack 33 · Measure the wait at the desk](lessons/week_33/README.md) defines a timing boundary, calculates nearest-rank percentiles and separates workload changes from speed changes.
+L097–L099 meet Wed May 5, Thu May 6, Fri May 7. HW-036 is due Mon May 10 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Aug 14.
 
-[Pack 35 · Set a reliability objective](lessons/week_35/README.md) defines a service indicator, calculates an integer error budget and handles incomplete evidence.
-L103–L105 meet Wed May 12, Thu May 13, Fri May 14. HW-038 is due Mon May 17 by 11:59 p.m. CT.
+[Pack 34 · Plan capacity for a busy branch](lessons/week_34/README.md) compares arrival rates with capacity, traces first-in first-out service and evaluates overflow policies.
+L100–L102 meet Mon May 10, Tue May 11, Wed May 12. HW-037 is due Thu May 13 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Aug 21.
 
-[Pack 36 · Bound retries and test recovery](lessons/week_36/README.md) limits repeat reads, shares a deadline across attempts and tests circuit breaker recovery.
-L106–L108 meet Mon May 17, Tue May 18, Wed May 19. HW-039 is due Thu May 20 by 11:59 p.m. CT.
+[Pack 35 · Set a reliability objective](lessons/week_35/README.md) defines a service indicator, calculates an integer error budget and handles incomplete evidence.
+L103–L105 meet Thu May 13, Fri May 14, Mon May 17. HW-038 is due Tue May 18 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Aug 28.
 
-[Pack 37 · Replay a reservation safely](lessons/week_37/README.md) recognizes duplicate commands, groups related writes and recovers from an interrupted reservation.
-L109–L111 meet Thu May 20, Fri May 21, Mon May 24. HW-040 is due Tue May 25 by 11:59 p.m. CT.
+[Pack 36 · Bound retries and test recovery](lessons/week_36/README.md) limits repeat reads, shares a deadline across attempts and tests circuit breaker recovery.
+L106–L108 meet Tue May 18, Wed May 19, Thu May 20. HW-039 is due Fri May 21 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Sep 4.
 
-[Pack 38 · Investigate a reader incident](lessons/week_38/README.md) compares outcome rates, reconstructs an incident timeline and checks whether a mitigation helped.
-L112–L114 meet Tue May 25, Wed May 26, Thu May 27. HW-041 is due Fri May 28 by 11:59 p.m. CT.
+[Pack 37 · Replay a reservation safely](lessons/week_37/README.md) recognizes duplicate commands, groups related writes and recovers from an interrupted reservation.
+L109–L111 meet Fri May 21, Mon May 24, Tue May 25. HW-040 is due Wed May 26 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Sep 11.
 
-[Pack 39 · Rehearse a safe release](lessons/week_39/README.md) injects controlled failures, compares candidate outcomes with a baseline and verifies rollback compatibility.
-L115–L117 meet Fri May 28, Tue Jun 1, Wed Jun 2. HW-042 is due Thu Jun 3 by 11:59 p.m. CT.
+[Pack 38 · Investigate a reader incident](lessons/week_38/README.md) compares outcome rates, reconstructs an incident timeline and checks whether a mitigation helped.
+L112–L114 meet Wed May 26, Thu May 27, Fri May 28. HW-041 is due Tue Jun 1 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Sep 18.
 
-[Pack 40 · Map the life of a data field](lessons/week_40/README.md) traces copied fields, checks purpose-specific inventories and measures distinctive combinations in synthetic groups.
-L118–L120 meet Thu Jun 3, Fri Jun 4, Mon Jun 7. HW-043 is due Tue Jun 8 by 11:59 p.m. CT.
+[Pack 39 · Rehearse a safe release](lessons/week_39/README.md) injects controlled failures, compares candidate outcomes with a baseline and verifies rollback compatibility.
+L115–L117 meet Tue Jun 1, Wed Jun 2, Thu Jun 3. HW-042 is due Fri Jun 4 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Sep 25.
+
+[Pack 40 · Map the life of a data field](lessons/week_40/README.md) traces copied fields, checks purpose-specific inventories and measures distinctive combinations in synthetic groups.
+L118–L120 meet Fri Jun 4, Mon Jun 7, Tue Jun 8. HW-043 is due Wed Jun 9 by 11:59 p.m. CT.
+The lab and quiz follow on Sat Oct 2.
 
 Take the [Stage 5 cumulative midterm](lessons/stage_05/midterm.html) after the Pack 40 lab and quiz. Allow 45 minutes for 12 questions on Packs 1–40.
 
 [Pack 41 · Minimize records and review retention](lessons/week_41/README.md) limits staffing fields, calculates retention boundaries and checks for remaining records across synthetic copies.
-L121–L123 meet Tue Jun 8, Wed Jun 9, Thu Jun 10. HW-044 is due Fri Jun 11 by 11:59 p.m. CT.
-The lab and quiz follow on Sat Oct 2.
-
-[Pack 42 · Decide when a router should abstain](lessons/week_42/README.md) defines the limits of an FAQ assistant, establishes a deterministic baseline and routes uncertain cases to a desk option.
-L124–L126 meet Fri Jun 11, Mon Jun 14, Tue Jun 15. HW-045 is due Wed Jun 16 by 11:59 p.m. CT.
+L121–L123 meet Wed Jun 9, Thu Jun 10, Fri Jun 11. HW-044 is due Mon Jun 14 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Oct 9.
 
-[Pack 43 · Check the evidence behind an answer](lessons/week_43/README.md) retrieves candidate records, checks scope and validity dates and ties public claims to approved evidence.
-L127–L129 meet Wed Jun 16, Thu Jun 17, Mon Jun 21. HW-046 is due Tue Jun 22 by 11:59 p.m. CT.
+[Pack 42 · Decide when a router should abstain](lessons/week_42/README.md) defines the limits of an FAQ assistant, establishes a deterministic baseline and routes uncertain cases to a desk option.
+L124–L126 meet Mon Jun 14, Tue Jun 15, Wed Jun 16. HW-045 is due Thu Jun 17 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Oct 16.
 
-[Pack 44 · Evaluate a proposed FAQ classifier](lessons/week_44/README.md) counts classification errors, distinguishes precision from recall and compares coverage and assumed costs.
-L130–L132 meet Tue Jun 22, Wed Jun 23, Thu Jun 24. HW-047 is due Fri Jun 25 by 11:59 p.m. CT.
+[Pack 43 · Check the evidence behind an answer](lessons/week_43/README.md) retrieves candidate records, checks scope and validity dates and ties public claims to approved evidence.
+L127–L129 meet Thu Jun 17, Mon Jun 21, Tue Jun 22. HW-046 is due Wed Jun 23 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Oct 23.
 
-[Pack 45 · Monitor who gets a useful route](lessons/week_45/README.md) compares service channels, measures small-sample sensitivity and distinguishes monitoring signals from causes.
-L133–L135 meet Fri Jun 25, Mon Jun 28, Tue Jun 29. HW-048 is due Wed Jun 30 by 11:59 p.m. CT.
+[Pack 44 · Evaluate a proposed FAQ classifier](lessons/week_44/README.md) counts classification errors, distinguishes precision from recall and compares coverage and assumed costs.
+L130–L132 meet Wed Jun 23, Thu Jun 24, Fri Jun 25. HW-047 is due Mon Jun 28 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Oct 30.
 
-[Pack 46 · Give visitors a way to challenge a route](lessons/week_46/README.md) assigns review authority, traces a contested route and uses feedback to plan follow-up checks.
-L136–L138 meet Wed Jun 30, Thu Jul 1, Fri Jul 2. HW-049 is due Tue Jul 6 by 11:59 p.m. CT.
+[Pack 45 · Monitor who gets a useful route](lessons/week_45/README.md) compares service channels, measures small-sample sensitivity and distinguishes monitoring signals from causes.
+L133–L135 meet Mon Jun 28, Tue Jun 29, Wed Jun 30. HW-048 is due Thu Jul 1 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Nov 6.
 
-[Pack 47 · Design an AI governance review](lessons/week_47/README.md) defines a system inventory, connects risks to accountable controls and checks release evidence.
-L139–L141 meet Tue Jul 6, Wed Jul 7, Thu Jul 8. HW-050 is due Fri Jul 9 by 11:59 p.m. CT.
+[Pack 46 · Give visitors a way to challenge a route](lessons/week_46/README.md) assigns review authority, traces a contested route and uses feedback to plan follow-up checks.
+L136–L138 meet Thu Jul 1, Fri Jul 2, Tue Jul 6. HW-049 is due Wed Jul 7 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Nov 13.
 
-[Pack 48 · Brief the director on a proposed trial](lessons/week_48/README.md) compares cost assumptions, tests staff capacity and translates findings into an executive decision brief.
-L142–L144 meet Fri Jul 9, Mon Jul 12, Tue Jul 13. HW-051 is due Wed Jul 14 by 11:59 p.m. CT.
+[Pack 47 · Design an AI governance review](lessons/week_47/README.md) defines a system inventory, connects risks to accountable controls and checks release evidence.
+L139–L141 meet Wed Jul 7, Thu Jul 8, Fri Jul 9. HW-050 is due Mon Jul 12 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Nov 20.
 
-[Pack 49 · Rehearse the governance decision](lessons/week_49/README.md) traces decision claims, rehearses a version change and defends a reversible recommendation.
-L145–L147 meet Wed Jul 14, Thu Jul 15, Fri Jul 16. HW-052 is due Mon Jul 19 by 11:59 p.m. CT.
+[Pack 48 · Brief the director on a proposed trial](lessons/week_48/README.md) compares cost assumptions, tests staff capacity and translates findings into an executive decision brief.
+L142–L144 meet Mon Jul 12, Tue Jul 13, Wed Jul 14. HW-051 is due Thu Jul 15 by 11:59 p.m. CT.
 The lab and quiz follow on Sat Nov 27.
+
+[Pack 49 · Rehearse the governance decision](lessons/week_49/README.md) traces decision claims, rehearses a version change and defends a reversible recommendation.
+L145–L147 meet Thu Jul 15, Fri Jul 16, Mon Jul 19. HW-052 is due Tue Jul 20 by 11:59 p.m. CT.
+The lab and quiz follow on Sat Dec 4.
 
 Architecture, performance, reliability, observability, and **privacy-aware AI applications**.
 **[Stage 5 capstone · Meridian AI governance review](lessons/stage_05/project.md)** combines a reproducible comparison of the current FAQ menu and a proposed classifier with a governance framework, an incident challenge and a technical tradeoffs briefing for executives. Allow eight 45–60 minute periods after Pack 49, including its lab and quiz. The capstone counts once in its own grade category. After the capstone, take the [internal cumulative final](lessons/stage_05/final.html). Allow 90 minutes for 16 written problems on Packs 1–49. The paper assesses Python, reliability, privacy, AI evaluation and executive decisions. It carries no external certification.

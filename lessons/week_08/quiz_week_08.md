@@ -1,6 +1,6 @@
 # Pack 8 quiz · Sorting and recursion
 
-**Saturday, Feb 6, 2027 after the lab · 30 minutes · Closed-book**
+**Saturday, Feb 13, 2027 after the lab · 30 minutes · Closed-book**
 
 Use a blank sheet or `quiz_week_08_answers.md`. Close notes and the trace
 page. No interpreter, internet or AI. Start a timer and answer independently.

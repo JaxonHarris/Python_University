@@ -1,6 +1,6 @@
 # Week 1 Quiz — 30 minutes, closed-book, timed
 
-**Saturday, Dec 19, 2026 · After the lab**
+**Saturday, Dec 26, 2026 · After the lab**
 
 Write your answers in a separate copy named `quiz_week_01_answers.md`.
 

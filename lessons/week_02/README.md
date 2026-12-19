@@ -1,6 +1,6 @@
 # Week 2 Pack — Decisions, boolean logic & input validation
 
-**Pack dates** — Fri Dec 18 through Sat Dec 26, 2026. Classes meet weekdays
+**Pack dates** — Mon Dec 21 through Sat Jan 2, 2027. Classes meet weekdays
 from 8:30–9:00 p.m. CT, including Thu Dec 24. Fri Dec 25 and Sundays are clear.
 
 **Goal by Saturday** — write a working `if`/`elif`/`else` chain, combine conditions
@@ -11,9 +11,9 @@ decision chain by hand.
 
 | Class | Day | Lesson | File |
 |---|---|---|---|
-| 1 | Fri Dec 18 | Lesson 004 — Decisions with `if` / `elif` / `else` | [`class_004.html`](class_004.html) |
-| 2 | Mon Dec 21 | Lesson 005 — Comparisons & boolean logic | [`class_005.html`](class_005.html) |
-| 3 | Tue Dec 22 | Lesson 006 — Input validation | [`class_006.html`](class_006.html) |
+| 1 | Mon Dec 21 | Lesson 004 — Decisions with `if` / `elif` / `else` | [`class_004.html`](class_004.html) |
+| 2 | Tue Dec 22 | Lesson 005 — Comparisons & boolean logic | [`class_005.html`](class_005.html) |
+| 3 | Wed Dec 23 | Lesson 006 — Input validation | [`class_006.html`](class_006.html) |
 
 Each class is 30 minutes, timed, and ends with an exit ticket you save to
 `submissions/lesson_00X_exit.txt`.
@@ -38,9 +38,9 @@ their own; the links are for checking your understanding against the source.
 
 | Item | Due | Time | Notes |
 |---|---|---|---|
-| HW-003 | Thu Dec 24, 11:59 p.m. CT | 30 min | [`hw_003.py`](hw_003.py) — conditions, boolean logic & validation. |
-| Weekend Lab | Sat Dec 26 | 60–90 min, flexible | [`lab_week_02.py`](lab_week_02.py) — Build a "movie rating" program with a validated age input. |
-| Week 2 Quiz | Sat Dec 26 after the lab | 30 min, timed, closed-book | [`quiz_week_02.md`](quiz_week_02.md) — 10 questions. No notes, no browser tabs. |
+| HW-003 | Mon Dec 28, 11:59 p.m. CT | 30 min | [`hw_003.py`](hw_003.py) — conditions, boolean logic & validation. |
+| Weekend Lab | Sat Jan 2 | 60–90 min, flexible | [`lab_week_02.py`](lab_week_02.py) — Build a "movie rating" program with a validated age input. |
+| Week 2 Quiz | Sat Jan 2 after the lab | 30 min, timed, closed-book | [`quiz_week_02.md`](quiz_week_02.md) — 10 questions. No notes, no browser tabs. |
 
 Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit all ten quiz responses together after the timer stops.
 

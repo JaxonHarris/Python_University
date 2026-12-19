@@ -1,6 +1,6 @@
 # Pack 7 quiz · Searching a catalog
 
-**Sat Jan 30, 2027 after the lab · 30 minutes · Closed-book**
+**Sat Feb 6, 2027 after the lab · 30 minutes · Closed-book**
 
 Use a blank sheet or `quiz_week_07_answers.md`. Close the search desk, lessons
 and notes. No interpreter, internet or AI. Set a timer and show your reasoning.

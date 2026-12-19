@@ -1,5 +1,5 @@
 # Week 3 lab | Meridian Utilities alert scanner
-# Saturday, Jan 2, 2027 | 60–90 minutes, flexible, open-book | Before the Week 3 quiz
+# Saturday, Jan 9, 2027 | 60–90 minutes, flexible, open-book | Before the Week 3 quiz
 #
 # A dispatcher reviews a synthetic event log up to the first critical
 # alert. Show the recorded role for routine events, skip warnings and

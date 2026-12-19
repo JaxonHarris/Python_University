@@ -1,5 +1,5 @@
 """HW-017 · A shared label rule · 30 minutes, open-book
-Due Wed Feb 17, 2027 at 11:59 p.m. CT. Use fictional branch names.
+Due Thu Feb 18, 2027 at 11:59 p.m. CT. Use fictional branch names.
 Submit submissions/hw_017/hw_017.py including test evidence in comments.
 """
 from abc import ABC, abstractmethod

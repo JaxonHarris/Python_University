@@ -1,5 +1,5 @@
 # Pack 5 lab | Meridian Library inventory reconciliation
-# Sat Jan 16, 2027 before the quiz | Flexible 60–90 minutes, open-book
+# Sat Jan 23, 2027 before the quiz | Flexible 60–90 minutes, open-book
 #
 # The closing shift needs a report for ONE branch. A repeated scan is
 # an extra event, not a new book. All data is synthetic.

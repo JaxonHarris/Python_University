@@ -1,5 +1,5 @@
 # Python University | Week 4 lab | Meridian Utilities sector report
-# Saturday, Jan 9, 2027 | 60–90 minutes, flexible, open-book | After Lesson 012
+# Saturday, Jan 16, 2027 | 60–90 minutes, flexible, open-book | After Lesson 012
 #
 # The shift supervisor needs to know which devices are offline and how many
 # devices each sector has. Build one report from a real text file. All devices,

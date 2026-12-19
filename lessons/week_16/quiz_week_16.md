@@ -1,6 +1,6 @@
 # Pack 16 quiz · Building classes
 
-Saturday Apr 3, 2027 after lab · 30 minutes, timed and closed-book. Work independently without notes, Python, internet or AI. Set a timer. Give a conclusion and a reason for each item, one point each. Submit all responses together as the Pack 16 quiz.
+Saturday Apr 10, 2027 after lab · 30 minutes, timed and closed-book. Work independently without notes, Python, internet or AI. Set a timer. Give a conclusion and a reason for each item, one point each. Submit all responses together as the Pack 16 quiz.
 
 Use this setup for Q1–4. Reset it for each question.
 
