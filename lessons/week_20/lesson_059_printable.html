@@ -19,17 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L059 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L059 · JSON contracts and state</h1>
-<p>Friday, Mar 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a round trip</h2>
-<p>A client sends a JSON list where a book object was expected. Can the decoder succeed? Can the request still be wrong? Today you will separate malformed text from an unacceptable record and keep failed requests from changing state.</p>
-<h2>3–8 min · Define the contract</h2>
-<p>Meridian accepts a small Unicode string representing an object with exactly one key, copies. Its value must be an integer from zero through nine. This exercise uses the standard decoder on small synthetic examples with unique keys. Our local policy returns 400 for invalid JSON and 422 for a decoded value that violates the contract. Success updates one existing record and returns 204 with no body.</p>
-<h2>8–16 min · Trace the write</h2>
-<p>Predict the state after each attempt. Watch for the difference between a JSON Boolean and an integer.</p>
+<div>
+  <p>Python University · Pack 20 · Lesson 059 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 059: JSON contracts and state</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_059_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Mar 12, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 058 (HTTP methods and resources), Lesson 054 (HTML text and JSON exports), Lesson 038 (exception order and cleanup) and Lesson 034 (type hints and validation). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Write a small JSON contract: which shape, which keys, which types and which range.</li>
+    <li>Tell malformed text (400) apart from well-formed JSON that breaks the contract (422).</li>
+    <li>Explain why <code>True</code> passes <code>isinstance(value, int)</code> and how an exact type check excludes it.</li>
+    <li>Change state only after every check passes, so that a rejected request leaves the record alone.</li>
+    <li>Show with a test that repeating a valid update is idempotent.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 058, a client receives <code>204 No Content</code> after a PUT. Why shouldn't it call <code>json.loads</code> on the body?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: decoded, but still wrong</h2>
+  <p>Meridian's catalog service now accepts updates to the number of copies a branch holds. A client sends a JSON <strong>list</strong> where a book object was expected. Can the decoder succeed? Yes: <code>[]</code> is perfectly good JSON. Can the request still be wrong? Also yes: the service wanted an object with a <code>copies</code> field.</p>
+  <p>Today you'll separate two kinds of failure, <strong>malformed text</strong> and an <strong>unacceptable record</strong>, and make sure that neither one changes the stored state.</p>
+  <h2>1 · Define the contract</h2>
+  <p>Meridian's update endpoint accepts a small Unicode string that represents a JSON <strong>object</strong> with exactly one key, <code>copies</code>. Its value must be an <strong>integer from 0 through 9</strong>. Our local policy:</p>
+  <ul>
+    <li>text that isn't valid JSON gets <strong>400 Bad Request</strong>,</li>
+    <li>valid JSON that violates the contract gets <strong>422 Unprocessable Content</strong>,</li>
+    <li>success updates one existing record and returns <strong>204</strong> with no body.</li>
+  </ul>
+  <p><code>json.loads</code> decodes text into Python values: a JSON object becomes a <code>dict</code>, an array a <code>list</code>, a string a <code>str</code>, <code>true</code> and <code>false</code> become <code>True</code> and <code>False</code>, <code>null</code> becomes <code>None</code>, and a number becomes an <code>int</code> or, if it has a decimal point or an exponent, a <code>float</code>. So <code>json.loads("3.0")</code> is the float <code>3.0</code>, not the integer 3. The contract has to be checked <strong>after</strong> decoding, on these Python values.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Under this policy, what status does the text <code>[]</code> get?</p>
+      <span class="opt">422: it decodes to an empty list, which isn't the required object</span>
+      <span class="opt">400: it isn't valid JSON</span>
+      <span class="opt">204: there is nothing to reject</span>
+      
+    </div>
+    <div class="q">
+      <p>What Python value does <code>json.loads('{"copies": 3.0}')</code> give for <code>copies</code>?</p>
+      <span class="opt">The float <code>3.0</code>, which the contract rejects</span>
+      <span class="opt">The integer <code>3</code></span>
+      <span class="opt">The string <code>"3.0"</code></span>
+      
+    </div>
+  <h2>2 · Trace the write</h2>
+  <p>Predict the status and the stored count after each attempt. Watch for the difference between a JSON boolean and an integer.</p>
 <pre>import json
 def update(text, record):
     try:
@@ -47,16 +88,119 @@ book = {"copies": 4}
 for text in ['{', '[]', '{"copies":true}', '{"copies":0}']:
     status, body = update(text, book)
     print(status, body, book["copies"])</pre>
-<p>The first three calls leave four copies. The exact type check excludes True even though bool inherits from int. Zero passes because the lower limit is inclusive. The function changes the dictionary only after the last check. Catching the specific decoder exception keeps unrelated programming errors visible.</p>
-<h2>16–21 min · Challenge the boundary</h2>
-<p>Test 9, 10, 3.0 and a quoted digit. Then add a second key to an otherwise valid object. The set comparison enforces the required key set after decoding. The default decoder retains the last value for repeated keys. Explain why a check on the resulting dictionary cannot tell whether a key appeared twice in the original text.</p>
-<h2>21–28 min · Verify state explicitly</h2>
-<p>Write a small unittest that starts with a fresh record, applies a valid update and then attempts an invalid one. Check both status codes and the final dictionary. Repeat the successful request twice. Compare the state after each success. Record why this illustrates an idempotent update.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one example for each rejection category. Explain why checking whether count is truthy would violate the written contract.</p>
-<p>Save your answer as <code>lesson_059_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>It prints <code>400 None 4</code>, <code>422 None 4</code>, <code>422 None 4</code> and <code>204 None 0</code>. The lone <code>{</code> can't be decoded, so it gets 400. <code>[]</code> decodes, but it isn't a dictionary, so it gets 422. <code>{"copies":true}</code> has the right shape, but its value is <code>True</code>.</p>
+  <p>That third case is the subtle one. In Python, <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, and <code>True &lt;= 9</code> holds as well. An <code>isinstance</code> check would accept it and store <code>True</code> as a copy count. <code>type(count) is not int</code> asks for <strong>exactly</strong> <code>int</code>, so it rejects booleans. Zero passes, because the range <code>0 &lt;= count &lt;= 9</code> includes both ends.</p>
+  <p>The first three calls leave the count at 4, because <code>record["copies"] = count</code> runs only after the <strong>last</strong> check. There is no half-finished update to undo. And the <code>except</code> clause names <code>json.JSONDecodeError</code>, not <code>Exception</code>: a typo elsewhere in the function would still raise its own error instead of quietly becoming a 400.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does the listing use <code>type(count) is not int</code> instead of <code>not isinstance(count, int)</code>?</p>
+      <span class="opt"><code>bool</code> is a subclass of <code>int</code>, so <code>isinstance</code> would accept <code>True</code></span>
+      <span class="opt"><code>isinstance</code> doesn't work on values from <code>json.loads</code></span>
+      <span class="opt"><code>type</code> is faster, and the result is the same</span>
+      
+    </div>
+    <div class="q">
+      <p>A teammate replaces the range check with <code>if not count or count &gt; 9:</code>. Which request now gets the wrong status?</p>
+      <span class="opt"><code>{"copies":0}</code>: zero is falsy, so it gets 422 instead of 204</span>
+      <span class="opt"><code>{"copies":9}</code></span>
+      <span class="opt"><code>{"copies":10}</code></span>
+      
+    </div>
+  <h2>3 · Challenge the boundary</h2>
+  <p>Predict, then try each of these texts on a fresh <code>{"copies": 4}</code>: <code>{"copies": 9}</code> gets 204, because the upper limit is inclusive. <code>{"copies": 10}</code> gets 422. <code>{"copies": 3.0}</code> gets 422, because the value is a float. <code>{"copies": "3"}</code> gets 422, because a quoted digit is a string. Now add a second key to an otherwise valid object, <code>{"copies": 3, "note": "x"}</code>: the set comparison <code>set(data) != {"copies"}</code> rejects it, because the decoded key set must be <strong>exactly</strong> <code>{"copies"}</code>.</p>
+  <p>One case gets through: <code>{"copies": 12, "copies": 3}</code>. The default decoder keeps the <strong>last</strong> value for a repeated key, so <code>json.loads</code> returns <code>{'copies': 3}</code>, and the update succeeds with 3. By the time your checks run, the first value is gone. A check on the resulting dictionary can't tell whether a key appeared twice in the text. If your contract must reject duplicates, check during decoding: the <code>object_pairs_hook</code> argument of <code>json.loads</code> receives every key-value pair, repeats included.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>update('{"copies": 12, "copies": 3}', book)</code> return, and what is stored?</p>
+      <span class="opt">204, and the count becomes 3</span>
+      <span class="opt">422, because 12 is out of range</span>
+      <span class="opt">400, because duplicate keys are invalid JSON for <code>json.loads</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Which text gets 400 rather than 422?</p>
+      <span class="opt"><code>{"copies": 3</code></span>
+      <span class="opt"><code>{"copies": "3"}</code></span>
+      <span class="opt"><code>{}</code></span>
+      
+    </div>
+  <h2>4 · Worked example: a strict contract and a loose one</h2>
+  <p><code>update</code> is the strict version from Section 2. <code>loose</code> is a version a hurried teammate might write: it uses <code>isinstance</code>, a truthiness check and no key-set check. Each text starts from a fresh record with 4 copies. Then one record receives the same valid update twice, followed by an invalid one. Predict all nine lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a strict contract and a loose one
+import json
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/json.html#json.loads">Python Standard Library · json.loads</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def update(text, record):
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return 400, None
+    if not isinstance(data, dict) or set(data) != {&quot;copies&quot;}:
+        return 422, None
+    count = data[&quot;copies&quot;]
+    if type(count) is not int or not 0 &lt;= count &lt;= 9:
+        return 422, None
+    record[&quot;copies&quot;] = count
+    return 204, None
+
+def loose(text, record):
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError:
+        return 400, None
+    count = data.get(&quot;copies&quot;) if isinstance(data, dict) else None
+    if not count or not isinstance(count, int) or count &gt; 9:
+        return 422, None
+    record[&quot;copies&quot;] = count
+    return 204, None
+
+for text in [&#x27;{&quot;copies&quot;: 0}&#x27;, &#x27;{&quot;copies&quot;: true}&#x27;, &#x27;{&quot;copies&quot;: 9, &quot;x&quot;: 1}&#x27;,
+             &#x27;{&quot;copies&quot;: 10}&#x27;, &#x27;{&quot;copies&quot;: &quot;3&quot;}&#x27;, &#x27;[4]&#x27;]:
+    strict_book, loose_book = {&quot;copies&quot;: 4}, {&quot;copies&quot;: 4}
+    strict_status = update(text, strict_book)[0]
+    loose_status = loose(text, loose_book)[0]
+    print(f&quot;{text:&lt;22} strict {strict_status} {strict_book[&#x27;copies&#x27;]!r:&lt;5}&quot;,
+          f&quot;loose {loose_status} {loose_book[&#x27;copies&#x27;]!r}&quot;)
+
+book = {&quot;copies&quot;: 4}
+for text in [&#x27;{&quot;copies&quot;: 7}&#x27;, &#x27;{&quot;copies&quot;: 7}&#x27;, &#x27;{&quot;copies&quot;: 12}&#x27;]:
+    print(update(text, book), book)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The loose version gets three of the first six rows wrong, in both directions. It <strong>rejects</strong> a valid zero, because <code>not 0</code> is <code>True</code>. It <strong>accepts</strong> <code>true</code> and stores the boolean <code>True</code> as a copy count. And it accepts an extra key it was never meant to allow. The two versions agree on the other three rows, so a test suite with only those rows would pass the loose version.</p>
+  <p>The last three lines show state over time. The same valid update applied twice leaves the same state as applying it once, which is what makes this update <strong>idempotent</strong>. The invalid request then gets 422 and leaves the 7 in place. Now add <code>'{"copies": 3.0}'</code> to the first list. Predict what each version does with it.</p>
+  <h2>5 · JSON contracts on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>When does <code>update</code> change <code>record</code>?</p>
+      <span class="opt">Only after the text decodes and every contract check passes</span>
+      <span class="opt">As soon as <code>json.loads</code> succeeds</span>
+      <span class="opt">Before the range check, then it undoes the change on failure</span>
+      
+    </div>
+  <table>
+    <tr><th>Request text</th><th>Decodes to</th><th>Status</th><th>Stored count</th></tr>
+    <tr><td><code>{</code></td><td>nothing: <code>JSONDecodeError</code></td><td>400</td><td>unchanged</td></tr>
+    <tr><td><code>[]</code></td><td>an empty <code>list</code></td><td>422</td><td>unchanged</td></tr>
+    <tr><td><code>{"copies": true}</code></td><td><code>{'copies': True}</code>, a <code>bool</code></td><td>422</td><td>unchanged</td></tr>
+    <tr><td><code>{"copies": 3.0}</code></td><td>a <code>float</code></td><td>422</td><td>unchanged</td></tr>
+    <tr><td><code>{"copies": 0}</code></td><td><code>{'copies': 0}</code></td><td>204</td><td>0</td></tr>
+    <tr><td><code>{"copies": 12, "copies": 3}</code></td><td><code>{'copies': 3}</code>: the last value wins</td><td>204</td><td>3</td></tr>
+  </table>
+  <p>The rule for the day: <strong>decode first, then check the shape, the keys, the exact type and the range, and change state only after every check passes. A falsy value can still be a valid one.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>unittest.TestCase</code> whose <code>setUp</code> creates a fresh record with 4 copies. In one test, apply a valid update and then an invalid one, and check both status codes and the final dictionary. In another, apply the same valid update twice, and check the state after each call. In a sentence, record why the second test illustrates an idempotent update.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one example for each rejection category, 400 and 422. Explain why checking whether <code>count</code> is truthy would violate the written contract.</strong> Save your answer to <code>submissions/lesson_059_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the <a href="https://docs.python.org/3/library/json.html#json.loads"><code>json.loads</code></a> entry, then the conversion table under "Encoders and Decoders" and the short section on repeated names within an object. Find which Python type a JSON number with a decimal point becomes, and what <code>object_pairs_hook</code> receives. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-023, the read-only catalog, is due <strong>Tue Mar 16, 11:59 p.m. CT</strong>. On Mon Mar 15, finish the pack with <a href="class_060.html">Lesson 060: log records and handlers</a>, where each update leaves a record of its outcome.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/json.html#json.loads">Python Standard Library · json.loads</a></p>
+</div>
+
+
+</body></html>

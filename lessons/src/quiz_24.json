@@ -1,0 +1,265 @@
+{
+ "pack": 24,
+ "title": "Debugging and profiling",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Debugger control": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Failure tracing": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Profiling": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Debugger control",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A tied maximum",
+     "prompt": "A function returns the last tied maximum when the first should win. Give the smallest failing input and the correct index.",
+     "parts": [
+      {
+       "label": "Smallest failing input",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*\\[?\\s*(-?\\d+)\\s*,\\s*\\1\\s*\\]?\\W*$"
+       ],
+       "sample": "[3, 3]"
+      },
+      {
+       "label": "Correct index",
+       "check": "exact",
+       "accept": [
+        "0"
+       ]
+      },
+      {
+       "label": "Why a smaller input can't fail",
+       "explain": true
+      }
+     ],
+     "model": "Two equal maxima such as `[3, 3]`; the correct index is `0`. A single item can't expose a tie, because there is nothing to compare it with."
+    },
+    {
+     "id": "Q2",
+     "title": "step and next",
+     "prompt": "At a call to a Python helper, compare pdb `step` with `next` when no other breakpoint intervenes.",
+     "parts": [
+      {
+       "label": "step",
+       "check": "patterns",
+       "patterns": [
+        "enter|into|inside|in the helper|descend"
+       ],
+       "sample": "Stops inside the helper"
+      },
+      {
+       "label": "next",
+       "check": "patterns",
+       "patterns": [
+        "over|stay|caller|current|next line|whole call|without entering"
+       ],
+       "sample": "Runs the whole call and stays in the current function"
+      }
+     ],
+     "model": "`step` stops inside the helper. `next` runs the call and stops at the next line of the current function (or when it returns)."
+    },
+    {
+     "id": "Q3",
+     "title": "Conditional and temporary stops",
+     "prompt": "How would you pause only when the local `count` is zero? How does a temporary breakpoint differ from a disabled one?",
+     "parts": [
+      {
+       "label": "Command",
+       "check": "patterns",
+       "patterns": [
+        "\\bb(reak)?\\s+[\\w./:]+\\s*,\\s*(count\\s*==\\s*0|0\\s*==\\s*count|not\\s+count)"
+       ],
+       "sample": "break 12, count == 0"
+      },
+      {
+       "label": "Temporary versus disabled",
+       "explain": true
+      }
+     ],
+     "model": "A conditional breakpoint at the line, such as `break 12, count == 0`. A temporary breakpoint (`tbreak`) deletes itself on its first hit. A disabled breakpoint stays in the list but won't trigger until it is enabled again."
+    }
+   ]
+  },
+  {
+   "title": "Failure tracing",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Where it surfaced",
+     "prompt": "A traceback shows `import_rows`, then `parse`, then `convert`. Where did the error arise, and what evidence could put the repair in `parse`?",
+     "parts": [
+      {
+       "label": "Where it arose",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(in\\s+)?convert\\W*$"
+       ],
+       "sample": "convert"
+      },
+      {
+       "label": "Evidence for repairing parse",
+       "explain": true
+      }
+     ],
+     "model": "In `convert`, the last frame. If `parse` violated a documented precondition, such as a contract that it rejects blank fields before passing data to `convert`, the repair belongs at that boundary in `parse`."
+    },
+    {
+     "id": "Q5",
+     "title": "Moving between frames",
+     "prompt": "At a stop in `convert`, how would you inspect the calling frame and then return to the newer frame without resuming execution?",
+     "parts": [
+      {
+       "label": "To the caller",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*u(p)?\\W*$"
+       ],
+       "sample": "up"
+      },
+      {
+       "label": "Back to the newer frame",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*d(own)?\\W*$"
+       ],
+       "sample": "down"
+      },
+      {
+       "label": "What these commands change",
+       "explain": true
+      }
+     ],
+     "model": "`up` for the older, calling frame and `down` for the newer one. They change only which frame you inspect; nothing reruns or resumes."
+    },
+    {
+     "id": "Q6",
+     "title": "A handled error",
+     "prompt": "A handler catches a `ValueError` and returns `None`. Why might there be no visible traceback? What could you retain for a safe diagnostic?",
+     "parts": [
+      {
+       "label": "Safe to retain",
+       "check": "patterns",
+       "patterns": [
+        "type|name|function|frame"
+       ],
+       "sample": "The exception type and the function names from the traceback"
+      },
+      {
+       "label": "Why no traceback appears",
+       "explain": true
+      }
+     ],
+     "model": "Handling the error prevents the normal unhandled-exception report. A sanitized exception type and the function names along the path (for example from `extract_tb`) give context without copying the record."
+    }
+   ]
+  },
+  {
+   "title": "Profiling and memory",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Cumulative time",
+     "prompt": "A caller has cumulative time 75 ms and internal time 15 ms. Its only child takes 60 ms. How much elapsed time does this profile attribute to the whole call?",
+     "parts": [
+      {
+       "label": "Whole call",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*75\\s*(ms|milliseconds?)?\\W*$"
+       ],
+       "sample": "75 ms"
+      },
+      {
+       "label": "Why not 135 ms",
+       "explain": true
+      }
+     ],
+     "model": "**75 ms.** Cumulative time already includes the child's 60 ms; adding it again would count it twice."
+    },
+    {
+     "id": "Q8",
+     "title": "A fair comparison",
+     "prompt": "Two implementations return identical results on one example. What additional controls would make a speed comparison more informative?",
+     "parts": [
+      {
+       "label": "Controls",
+       "check": "patterns",
+       "patterns": [
+        "input|data|size|setup",
+        "repeat|trial|several|multiple|many runs|runs"
+       ],
+       "sample": "Matched inputs at several sizes, with repeated trials"
+      },
+      {
+       "label": "What to check before timing",
+       "explain": true
+      }
+     ],
+     "model": "Match inputs, runtime and setup, use representative sizes, and repeat the timed runs. Validate edge cases and identical results first."
+    },
+    {
+     "id": "Q9",
+     "title": "Growth in a snapshot",
+     "prompt": "A later `tracemalloc` snapshot shows 6 KiB more live bytes at one line. Does this establish a leak? Suggest a follow-up.",
+     "parts": [
+      {
+       "label": "A leak?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Follow-up",
+       "explain": true
+      }
+     ],
+     "model": "No. The line could reflect intentional retention, such as a cache. Repeat equivalent batches after cleanup, compare snapshots at matching points, and inspect which references keep the objects alive."
+    },
+    {
+     "id": "Q10",
+     "title": "Index trade-off",
+     "prompt": "An index replaces repeated full scans. Identify one possible time benefit and one possible memory cost.",
+     "parts": [
+      {
+       "label": "Time benefit",
+       "check": "patterns",
+       "patterns": [
+        "scan|pass|lookup|visit|fewer|once|repeat"
+       ],
+       "sample": "One pass replaces repeated scans"
+      },
+      {
+       "label": "Memory cost",
+       "check": "patterns",
+       "patterns": [
+        "key|total|dict|index|stor|retain|memory|entr"
+       ],
+       "sample": "It keeps a key and total for every branch"
+      }
+     ],
+     "model": "One pass plus lookups can replace repeated full scans. The index retains keys and totals, which take additional memory."
+    }
+   ]
+  }
+ ]
+}

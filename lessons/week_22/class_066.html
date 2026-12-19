@@ -1,72 +1,338 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L066 · Detecting environment drift</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L066 · Detecting environment drift</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 22</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L066 · Detecting environment drift</h1>
-<p>Tuesday, Mar 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Predict tomorrow’s rebuild</h2>
-<p>The library approves renderer 2.11. Next week a newer compatible build appears. If the team keeps only broad version ranges, must a fresh resolution pick the same versions? Today you will compare a reviewed selection with an observed environment and write a reproducibility decision.</p>
-<h2>3–9 min · Separate intent from evidence</h2>
-<p>A project can declare allowed dependencies in pyproject.toml. A resolver selects a compatible graph, including dependencies of dependencies. A lockfile can record resolved choices and artifact information. Some locks describe several targets using conditions. Select the applicable entries before comparing a running environment. An inventory describes what was observed.</p>
-<p>The same version label can have several files. Record target, interpreter, tool version, approved sources and artifact identifiers alongside the selection. A version comparison helps diagnose drift. It cannot prove file identity or safe behavior.</p>
-<h2>9–16 min · Compare the records</h2>
-<p>These dictionaries model one approved target after any conditions have been applied. Both map package names to exact version labels. The reporting policy asks for missing, different and unexpected entries. Predict the names in output order.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 22 · Lesson 066 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 066: Detecting environment drift</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_066_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Mar 23, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 065 (version ranges and compatible builds), Lesson 015 (sets and set operations) and Lesson 009 (dictionaries and <code>.get()</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Separate declared requirements, a resolved selection (a lockfile) and an observed inventory, and say what each one is evidence of.</li>
+    <li>Compare two inventories with the union of their keys, so no name is skipped.</li>
+    <li>Report missing, different and unexpected packages, and explain why an audit of approved names alone misses additions.</li>
+    <li>Give a reason to choose between venv with pip, Poetry, uv and Conda for a given team.</li>
+    <li>Write a decision rule that holds a rebuild when anything differs, and add an independent requirement it can't miss.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;missing|no file|build|arm&quot;, &quot;contradict|overlap|no version|conflict&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 065, <code>eligible</code> returned an empty list both when 2.11 lost its <code>arm</code> file and when <code>receipts</code> required 3.x. Name the cause of each empty result.</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Removing <code>arm</code> from 2.11 left a <strong>missing build</strong>: the ranges still overlapped at 2.10 and 2.11, but no approved <code>arm</code> file existed there. Requiring receipts 3.x made a <strong>contradiction</strong>: catalog needs below 3.0 and receipts needs at least 3.0, so <strong>no version</strong> fits, and no extra file can help.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: tomorrow's rebuild</h2>
+  <p>The library approved renderer 2.11. Next week, a newer compatible build appears. If the team keeps only broad version ranges, must a fresh resolution pick the same versions? No: a resolver picks from whatever is available <strong>when it runs</strong>, so the same ranges can produce a different selection next week.</p>
+  <p>Today you'll compare a reviewed selection with an observed environment, report the differences, and write a reproducibility decision. As before, every record is invented.</p>
+  <h2>1 · Intent, selection and evidence</h2>
+  <p>Three kinds of record are easy to mix up:</p>
+  <ul>
+    <li><strong>Declared requirements.</strong> A project can declare the dependencies it allows, as ranges, in <code>pyproject.toml</code>. That's <strong>intent</strong>: what the project permits.</li>
+    <li><strong>A resolved selection.</strong> A resolver picks one compatible version of every package, including dependencies of dependencies. A <strong>lockfile</strong> can record those choices and information about the files. Some lockfiles describe several targets using conditions, such as "only on Windows"; select the entries that apply to your target before comparing.</li>
+    <li><strong>An observed inventory.</strong> A list of what is actually installed where a launcher runs. That's <strong>evidence</strong> about one environment at one moment.</li>
+  </ul>
+  <p>The same version label can have several files, for different platforms or rebuilt artifacts. So record the target, the interpreter, the tool version, the approved sources and the artifact identifiers, such as file hashes, alongside the selection. A version comparison helps you diagnose drift. It can't prove that two files are identical, and it can't prove that the service behaves correctly.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p><code>pyproject.toml</code> says <code>renderer&gt;=2.10,&lt;2.12</code>. What does that record tell you?</p>
+      <span class="opt" data-correct="1">Which versions the project allows, not which one is installed</span>
+      <span class="opt">That renderer 2.11 is installed</span>
+      <span class="opt">That every machine will get the same version</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Two environments both report renderer 2.11. What does that prove on its own?</p>
+      <span class="opt" data-correct="1">Only that the labels match; the files and the behavior still need checks</span>
+      <span class="opt">That the installed files are byte-for-byte identical</span>
+      <span class="opt">That the report prints correctly</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Compare the records</h2>
+  <p>These dictionaries model one approved target after any conditions have been applied. Both map package names to exact version labels. Meridian's reporting policy asks for <strong>missing</strong>, <strong>different</strong> and <strong>unexpected</strong> entries. Predict the names in output order, with the values on each line.</p>
 <pre>approved = {"catalog": "4.0", "renderer": "2.11", "font": "1.0"}
 observed = {"catalog": "4.0", "renderer": "2.10", "preview": "1.0"}
 for name in sorted(approved.keys() | observed.keys()):
     if approved.get(name) != observed.get(name):
         print(name, approved.get(name, "-"), observed.get(name, "-"))</pre>
-<p>The union includes font and preview even though each appears in only one mapping. Renderer appears once, with two values. We use None for missing lookups because every actual value is a string. Sorting keeps the report stable across insertion orders.</p>
-<h2>16–22 min · Choose a tool for a reason</h2>
-<p>venv provides isolation. pip installs Python packages and can resolve dependencies. Poetry manages Python projects and records selections in poetry.lock. uv offers project and environment workflows with uv.lock. Conda can manage a runtime and native libraries alongside Python packages. An environment.yml may specify broad requirements. Inspect its contents before claiming exact reproduction.</p>
-<p>For a Python-only team already reviewing Poetry lock changes, give one benefit of staying with its current workflow. For a second service that needs a native library, describe what evidence would justify Conda. Compare available builds, team support and the cost of maintaining separate toolchains.</p>
-<h2>22–28 min · Write the decision rule</h2>
-<p>Adapt the loop to return a list of changed names instead of printing. Compare identical mappings, empty mappings and an unexpected package. Under a strict policy, any difference holds the rebuild for review. What happens when both mappings are empty but the application must include catalog? Add that independent requirement.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A colleague copies the virtual environment folder to a different machine. Recommend a repeatable alternative. Include one check for the selected versions and one check that the service actually works.</p>
-<p>Save your answer as <code>lesson_066_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python Standard Library · Mapping types and dict.get</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_066_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Dictionary key views support set operations, so <code>approved.keys() | observed.keys()</code> is the <strong>union</strong>: every name in either mapping. That's why <code>font</code> and <code>preview</code> are checked even though each appears in only one mapping. <code>sorted</code> puts the names in alphabetical order, which keeps the report stable however the dictionaries were built. <code>catalog</code> matches, so it's skipped. Three lines print: <code>font 1.0 -</code>, <code>preview - 1.0</code> and <code>renderer 2.11 2.10</code>.</p>
+  <p>In the comparison, <code>.get(name)</code> with no default returns <code>None</code> for a missing name. Every real value here is a string, so <code>None</code> can't be confused with an installed version, and a missing name always counts as a difference. In the <code>print</code>, the default <code>"-"</code> makes the gap visible in the report. Renderer appears once, with both values side by side.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Which entry in the output is <strong>unexpected</strong>: installed but never approved?</p>
+      <span class="opt" data-correct="1"><code>preview</code></span>
+      <span class="opt"><code>font</code></span>
+      <span class="opt"><code>renderer</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>If the loop used <code>for name in sorted(approved):</code> instead, which line would disappear?</p>
+      <span class="opt" data-correct="1"><code>preview - 1.0</code></span>
+      <span class="opt"><code>font 1.0 -</code></span>
+      <span class="opt"><code>renderer 2.11 2.10</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Choose a tool for a reason</h2>
+  <p>Several tools cover different parts of the job:</p>
+  <ul>
+    <li><strong>venv</strong> provides isolation: a separate place for packages.</li>
+    <li><strong>pip</strong> installs Python packages and resolves their dependencies. A fully pinned requirements list with hashes, installed with hash checking, can repeat a reviewed selection.</li>
+    <li><strong>Poetry</strong> manages Python projects and records its selections in <code>poetry.lock</code>.</li>
+    <li><strong>uv</strong> offers project and environment workflows, and records selections in <code>uv.lock</code>.</li>
+    <li><strong>Conda</strong> can manage a Python runtime and native libraries alongside Python packages. An <code>environment.yml</code> may list only broad requirements, so inspect its contents before you claim it reproduces anything exactly.</li>
+  </ul>
+  <p>Choose for a reason, not by habit. A Python-only team that already reviews Poetry lock changes gains from staying with that workflow: its reviewers already know how to read the diffs, and nothing new has to be supported. For a second service that needs a native library, Conda might be justified. The evidence would be: are approved builds of that library available for your targets, can the team support Conda, and is that worth the cost of maintaining two toolchains?</p>
+  <p>Here's the diagnosis Meridian faces. A colleague copies the <code>.venv</code> folder from a laptop to the server. It may contain absolute paths to the laptop's base Python, and compiled files built for the laptop's platform. Even if it starts, nobody can tell which reviewed selection it represents. Rebuild it on the server from the lock or pinned list instead, then check it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Why is copying a virtual environment folder to another machine a poor way to reproduce it?</p>
+      <span class="opt" data-correct="1">It can point at the old machine's base Python and hold files built for another platform</span>
+      <span class="opt">Virtual environments can't contain more than one package</span>
+      <span class="opt">Copying deletes the lockfile</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A Python-only team already reviews <code>poetry.lock</code> changes in every pull request. What's one benefit of staying with Poetry?</p>
+      <span class="opt" data-correct="1">Reviewers already know how to read the lock diffs, and no new toolchain is needed</span>
+      <span class="opt">Poetry can install native C libraries that pip can't</span>
+      <span class="opt">A lockfile makes service tests unnecessary</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a drift check that returns evidence</h2>
+  <p>A report that only prints can't feed a decision. <code>changed</code> returns the list of names that differ, and <code>hold</code> turns it into a decision: under a strict policy, <strong>any</strong> difference holds the rebuild for review. <code>hold</code> also checks an <strong>independent</strong> requirement: the approved record itself must include <code>catalog</code>. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a drift check that returns evidence
+approved = {"catalog": "4.0", "renderer": "2.11", "font": "1.0"}
+observed = {"catalog": "4.0", "renderer": "2.10", "preview": "1.0"}
+
+def changed(approved, observed):
+    names = sorted(approved.keys() | observed.keys())
+    return [name for name in names if approved.get(name) != observed.get(name)]
+
+def hold(approved, observed, required=("catalog",)):
+    absent = [name for name in required if name not in approved]
+    return bool(changed(approved, observed) or absent)
+
+print(changed(approved, observed))
+print("missing:", sorted(approved.keys() - observed.keys()))
+print("unexpected:", sorted(observed.keys() - approved.keys()))
+print("identical:", changed(approved, dict(approved)), hold(approved, dict(approved)))
+print("both empty:", changed({}, {}), hold({}, {}))
+print("approved names only:", [name for name in approved
+                                if approved[name] != observed.get(name)])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The set differences split the categories: <code>approved.keys() - observed.keys()</code> is what's <strong>missing</strong>, and the reverse is what's <strong>unexpected</strong>. Identical mappings produce no changes and no hold.</p>
+  <p>The <code>both empty</code> line is the trap. Two empty mappings have no differences, so <code>changed</code> alone would approve them, yet the application can't run without <code>catalog</code>. The independent requirement catches it: <code>hold</code> returns <code>True</code>. The last line shows the other trap. An audit that loops over only the approved names finds <code>renderer</code> and <code>font</code>, in the approved mapping's order, but never sees <code>preview</code>. Unexpected additions are invisible unless you include the observed names, through the union or a separate difference.</p>
+  <h2>5 · Drift on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Every version label matches the approved record. What should still happen before the service update?</p>
+      <span class="opt" data-correct="1">Check the artifacts against the approved identifiers, and run a service test with a known result</span>
+      <span class="opt">Nothing: matching labels prove the environment is correct</span>
+      <span class="opt">Copy the environment folder to the server</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Record</th><th>What it says</th><th>Python check today</th></tr>
+    <tr><td><code>pyproject.toml</code> ranges</td><td>what the project allows</td><td>ranges, as in Lesson 065</td></tr>
+    <tr><td>lockfile selection</td><td>what was resolved and reviewed</td><td>the <code>approved</code> mapping</td></tr>
+    <tr><td>observed inventory</td><td>what one launcher has now</td><td>the <code>observed</code> mapping</td></tr>
+    <tr><td>union of keys</td><td>every name on either side</td><td>the union of the two <code>.keys()</code> views</td></tr>
+    <tr><td>missing / unexpected</td><td>absent or extra names</td><td><code>a.keys() - b.keys()</code>, <code>b.keys() - a.keys()</code></td></tr>
+    <tr><td>independent requirement</td><td>what must exist regardless</td><td><code>"catalog" in approved</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>compare the union of names, hold the rebuild on any difference, and treat matching labels as a reason to run the service check, not a substitute for it.</strong></p>
+  <p><strong>Independent practice</strong> Change <code>changed</code> so it returns <code>(name, reason)</code> pairs, where the reason is <code>"missing"</code>, <code>"unexpected"</code> or <code>"changed"</code>, still sorted by name. Predict its result for today's records, then check it, and confirm that neither input dictionary changes. Test it with identical mappings and with one empty mapping. Finally, write one sentence on why <code>hold</code> should check <code>catalog</code> in the approved record and not only in the observed one.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A colleague copies the virtual environment folder to a different machine. Recommend a repeatable alternative. Include one check for the selected versions and one check that the service actually works.</strong> Save your answer to <code>submissions/lesson_066_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Mapping types: dict</a> in the Python standard library. Find <code>get</code> and its default, and the section on dictionary view objects, which says that key views are set-like. Pairs with Sections 2 and 4. For the tool comparison, the README links short excerpts on pip, Poetry, uv and Conda.</p>
+  <p><strong>Coming up:</strong> HW-025, shared renderer choices, is due <strong>Wed Mar 24, 11:59 p.m. CT</strong>. The Pack 22 lab, a two-branch rebuild audit, and the Pack 22 quiz are on <strong>Sat May 22</strong>. Pack 23 starts on Wed Mar 24 with <a href="../week_23/class_067.html">Lesson 067: build roles and metadata</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python Standard Library · Mapping types and dict.get</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "066";
+  const traces = ["['font', 'preview', 'renderer']\nmissing: ['font']\nunexpected: ['preview']\nidentical: [] False\nboth empty: [] True\napproved names only: ['renderer', 'font']\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 66, "total": 147, "pack": 22, "guide": "lessons/week_22/README.md", "prev": {"short": "L065", "title": "L065 · Version ranges and compatible builds", "path": "lessons/week_22/class_065.html"}, "next": {"short": "L067", "title": "L067 · Build roles and metadata", "path": "lessons/week_23/class_067.html"}, "task": {"short": "Homework HW-025", "path": "lessons/week_22/hw_025.py"}} replaced by that lesson's place in the course. */

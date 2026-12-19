@@ -1,0 +1,288 @@
+{
+ "pack": 23,
+ "title": "Packaging and release",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Build roles": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Distribution formats": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Release judgment": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Build roles and metadata",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Two build roles",
+     "prompt": "In a PEP 517 build, which tool coordinates the process and which supplies the `build_wheel` hook?",
+     "parts": [
+      {
+       "label": "Coordinates the build",
+       "check": "patterns",
+       "patterns": [
+        "front"
+       ],
+       "sample": "The frontend, such as build"
+      },
+      {
+       "label": "Supplies build_wheel",
+       "check": "patterns",
+       "patterns": [
+        "back"
+       ],
+       "sample": "The backend, such as Hatchling"
+      }
+     ],
+     "model": "The **frontend** (such as `build`) coordinates the work. The **backend** (such as Hatchling) implements the hook that produces a wheel."
+    },
+    {
+     "id": "Q2",
+     "title": "A runtime requirement",
+     "prompt": "A project requires a chart library only when users run the installed report. In which `pyproject.toml` table and field should it appear?",
+     "parts": [
+      {
+       "label": "Table",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*\\[?\\s*project\\s*\\]?\\W*$"
+       ],
+       "sample": "[project]"
+      },
+      {
+       "label": "Field",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*dependencies\\W*$"
+       ],
+       "sample": "dependencies"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`dependencies` in the `[project]` table. The installed program needs the library at runtime; the build doesn't, so it doesn't belong in `[build-system]` `requires`."
+    },
+    {
+     "id": "Q3",
+     "title": "Two version sources",
+     "prompt": "A project supplies `version = \"2.0\"` and also lists `version` in `dynamic`. What is wrong, and how would you repair it?",
+     "parts": [
+      {
+       "label": "What is wrong",
+       "check": "patterns",
+       "patterns": [
+        "two|both|conflict|duplicate|competing|twice|error|more than one"
+       ],
+       "sample": "The version has two competing sources"
+      },
+      {
+       "label": "How to repair it",
+       "explain": true
+      }
+     ],
+     "model": "The version has **two competing sources**, which the specification treats as an error. Keep the literal and remove `version` from `dynamic`, or remove the literal and configure the backend to supply the version."
+    }
+   ]
+  },
+  {
+   "title": "Wheels and compatibility",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "No build tools",
+     "prompt": "A managed desktop has no source build tools. Which distribution format should the team prefer, and what compatibility condition still applies?",
+     "parts": [
+      {
+       "label": "Format",
+       "check": "patterns",
+       "patterns": [
+        "wheel|\\.whl|built distribution"
+       ],
+       "sample": "A wheel"
+      },
+      {
+       "label": "Condition that still applies",
+       "explain": true
+      }
+     ],
+     "model": "A **wheel**, so the project isn't built from source on that desktop. Its tags, `Requires-Python` and dependencies must still fit the desktop."
+    },
+    {
+     "id": "Q5",
+     "title": "Decode three tags",
+     "prompt": "Decode the three fields in `cp312-cp312-win_amd64`. Why can a matching Python version alone be insufficient?",
+     "parts": [
+      {
+       "label": "Python tag",
+       "check": "patterns",
+       "patterns": [
+        "c\\s*python|cp312",
+        "3\\.?12"
+       ],
+       "sample": "CPython 3.12"
+      },
+      {
+       "label": "ABI tag",
+       "check": "patterns",
+       "patterns": [
+        "abi|c\\s*python|cp312",
+        "3\\.?12"
+       ],
+       "sample": "CPython 3.12 ABI"
+      },
+      {
+       "label": "Platform tag",
+       "check": "patterns",
+       "patterns": [
+        "win",
+        "64"
+       ],
+       "sample": "64-bit Windows on x86-64"
+      },
+      {
+       "label": "Why the Python version alone isn't enough",
+       "explain": true
+      }
+     ],
+     "model": "Python tag: CPython 3.12. ABI tag: the CPython 3.12 ABI. Platform tag: 64-bit Windows on x86-64. The compiled extension's ABI and the platform must fit the target too, so a matching Python version alone is not enough."
+    },
+    {
+     "id": "Q6",
+     "title": "Root-Is-Purelib",
+     "prompt": "`Root-Is-Purelib` is `false`. What destination receives the wheel root? Is that value a platform tag?",
+     "parts": [
+      {
+       "label": "Destination",
+       "check": "patterns",
+       "patterns": [
+        "^(?!.*purelib).*platlib"
+       ],
+       "sample": "platlib"
+      },
+      {
+       "label": "A platform tag?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "**platlib**. No: `Root-Is-Purelib` lives in the WHEEL file and describes installation layout, not the target platform named by the filename's tag."
+    }
+   ]
+  },
+  {
+   "title": "Release evidence and authority",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "A changed digest",
+     "prompt": "A wheel has the expected name and version but differs from the digest recorded during testing. What decision should follow?",
+     "parts": [
+      {
+       "label": "Decision",
+       "check": "patterns",
+       "patterns": [
+        "hold|stop|reject|block|don'?t|do not|retest|re-test|not release"
+       ],
+       "sample": "Hold it"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "**Hold it.** The bytes differ from the tested artifact, so the test report doesn't cover them. Repeat review and tests on the selected file."
+    },
+    {
+     "id": "Q8",
+     "title": "Beyond the digest",
+     "prompt": "What independent evidence must accompany a digest to connect an artifact to an approved workflow?",
+     "parts": [
+      {
+       "label": "Evidence",
+       "check": "patterns",
+       "patterns": [
+        "sign|attest"
+       ],
+       "sample": "A verified signed attestation for that digest"
+      },
+      {
+       "label": "What it must bind together",
+       "explain": true
+      }
+     ],
+     "model": "A **verified signed statement** (an attestation) that binds that digest to the expected source revision and an authorized build identity, checked against policy."
+    },
+    {
+     "id": "Q9",
+     "title": "A LICENSE file",
+     "prompt": "The reviewer finds a file named `LICENSE`. What question about distribution rights remains unanswered?",
+     "parts": [
+      {
+       "label": "Does the filename settle the rights?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "The question that remains",
+       "explain": true
+      }
+     ],
+     "model": "No. Whether the actual terms cover the included material and the intended distribution. A filename gives no such guarantee; the rights reviewer has to decide."
+    },
+    {
+     "id": "Q10",
+     "title": "Wrong destination",
+     "prompt": "An approved internal candidate is routed to a public index. Explain what to do and who should decide whether the release scope can change.",
+     "parts": [
+      {
+       "label": "What to do",
+       "check": "patterns",
+       "patterns": [
+        "stop|halt|hold|cancel|block|abort|don'?t|do not"
+       ],
+       "sample": "Stop the upload"
+      },
+      {
+       "label": "Who decides",
+       "check": "patterns",
+       "patterns": [
+        "release lead|lead"
+       ],
+       "sample": "The release lead"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "**Stop the upload.** The approval covered the internal index only. The **release lead** must make a separate public authorization decision, after the appropriate rights and disclosure reviews."
+    }
+   ]
+  }
+ ]
+}

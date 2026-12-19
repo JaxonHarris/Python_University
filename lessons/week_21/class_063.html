@@ -1,72 +1,341 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L063 · Reviewing AI-assisted changes</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L063 · Reviewing AI-assisted changes</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 21</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L063 · Reviewing AI-assisted changes</h1>
-<p>Thursday, Mar 18, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the acceptance rule</h2>
-<p>Meridian accepts exact integers from zero through nine as copy counts. A generated suggestion passes examples for three and ten. What evidence is still missing? Today you will assess an AI proposal against the contract and decide whether a human reviewer should accept it.</p>
-<h2>3–9 min · Bound the request</h2>
-<p>A coding assistant can suggest tests or explain a function. Retrieval tools add selected reference material, which may be stale. An agent can take actions such as editing files. Choose the least access needed. For an unfamiliar project, start with an approved read-only map of callers, dependencies and tests. Check the map against source before proposing changes.</p>
-<p>Draft a request giving the function contract, Python version, approved excerpts, permitted files and forbidden changes. Ask first for assumptions and edge cases, then for a small proposed patch with tests. Follow organizational tool and data policies. Keep credentials, private records and unapproved proprietary code out of prompts. Use only this fictional example today.</p>
-<h2>9–16 min · Check a proposed change</h2>
-<p>The fixture below is a reviewed classroom example. Predict which comparisons will disagree. Determine expected values from the contract before reading the implementation.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 21 · Lesson 063 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 063: Reviewing AI-assisted changes</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_063_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Mar 18, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 062 (risk and decision records), Lesson 057 (unittest assertions) and Lesson 028 (inheritance, including <code>bool</code> as a subclass of <code>int</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Choose the least access an AI tool needs: a suggestion, a read-only map, or an agent that edits files.</li>
+    <li>Write a bounded request that gives the contract, the Python version, approved excerpts and forbidden changes.</li>
+    <li>Derive expected results from the contract before reading a proposed implementation.</li>
+    <li>Explain why <code>isinstance(True, int)</code> is <code>True</code>, and why that lets a boolean slip past a range check.</li>
+    <li>Use <code>subTest</code> to report every failing boundary separately, and record who decides.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;restore&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 062, which fact blocked the release even though both options had reasonable expected hours?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The <strong>failed restore test</strong> blocked the release. It was a required check, and it had already failed, so it blocked both options, however good their expected hours looked.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a suggestion that looks right</h2>
+  <p>Meridian accepts <strong>exact integers from zero through nine</strong> as copy counts. A coding assistant generated a validation function, and it passes the two examples someone tried: it accepts three and rejects ten. What evidence is still missing?</p>
+  <p>Today you'll assess that AI proposal against the contract, find the cases it gets wrong, and decide whether a human reviewer should accept it. No live AI call or repository action is needed; everything is a fictional classroom example.</p>
+  <h2>1 · Bound the request</h2>
+  <p>AI tools offer different levels of access:</p>
+  <ul>
+    <li>A <strong>coding assistant</strong> can suggest tests or explain a function. You copy what you want.</li>
+    <li><strong>Retrieval</strong> tools add selected reference material to a request. That material may be stale.</li>
+    <li>An <strong>agent</strong> can take actions, such as editing files or running commands.</li>
+  </ul>
+  <p>Choose the <strong>least access</strong> the task needs. For an unfamiliar project, start with an approved, read-only map of callers, dependencies and tests, and check that map against the source before you propose changes. Read-only access can't make unintended edits.</p>
+  <p>A good request gives the function's contract, the Python version, the approved excerpts, the files that may change and the changes that are forbidden. Ask first for assumptions and edge cases, and only then for a small proposed patch with tests. Follow your organization's tool and data policies: keep credentials, private records and unapproved proprietary code out of prompts. Today, use only this fictional example.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>You need to know which modules call the copy-count validator in a project you've never seen. Which tool fits best?</p>
+      <span class="opt" data-correct="1">A read-only retrieval assistant, checked against the actual source</span>
+      <span class="opt">An agent with write access to the repository</span>
+      <span class="opt">No tool: guess from the file names</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which of these belongs in a prompt about Meridian's validator?</p>
+      <span class="opt" data-correct="1">The contract: exact integers from 0 through 9</span>
+      <span class="opt">A patron's borrowing record, to make the example realistic</span>
+      <span class="opt">The repository's deploy credentials</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Check a proposed change</h2>
+  <p>The fixture below is a reviewed classroom example. Each case pairs a value with the result the <strong>contract</strong> requires. Work out those expected values from the contract before you read the implementation. Then predict which comparisons will disagree.</p>
 <pre>def proposal(value):
     return isinstance(value, int) and 0 &lt; value &lt;= 9
 cases = [(0, True), (3, True), (9, True), (10, False), (True, False)]
 for value, expected in cases:
     if proposal(value) != expected:
         print(repr(value), expected)</pre>
-<p>The proposal rejects zero and accepts True. A plausible explanation cannot outweigh either counterexample. Check the documented relationship between bool and int. Use independent tests with exact expected results, including cases the assistant omitted.</p>
-<h2>16–22 min · Review the cost</h2>
-<p>Check that cited APIs exist in the supported version. Look for extra dependencies, lost validation, wider permissions, licensing gaps and unexplained copied code. Compare time saved drafting with verification, maintenance and potential rework. A ten-minute draft that requires an hour of repair may lose to a small manual change.</p>
-<h2>22–28 min · Make a review record</h2>
-<p>Write the tool and source provenance, approved scope, observed failures, required correction, retest plan and human decision owner. Record a concise rationale without copying sensitive inputs. Under Meridian policy a maintainer must approve any commit and a release lead must approve deployment. Stop for review when scope expands or licensing remains unresolved. No live AI call or repository action is needed.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write one subTest per boundary in a scratch test loop. Explain which evidence supports acceptance and who remains responsible for the final change.</p>
-<p>Save your answer as <code>lesson_063_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.subTest">Python Standard Library · unittest subTest</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_063_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The loop prints only disagreements, so two lines appear: <code>0 True</code> and <code>True False</code>. Zero fails because <code>0 &lt; 0</code> is <code>False</code>: the proposal wrote <code>&lt;</code> where the contract says "from zero." The boolean is the surprising one. <code>bool</code> is a <strong>subclass</strong> of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, and <code>True</code> equals <code>1</code>, so <code>0 &lt; True &lt;= 9</code> is also <code>True</code>. The proposal accepts <code>True</code> as a copy count, and the contract says it shouldn't.</p>
+  <p>A plausible explanation from the assistant can't outweigh either counterexample. Check the documented relationship between <code>bool</code> and <code>int</code> yourself, and use independent tests with exact expected results, including cases the assistant never tried.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>isinstance(False, int)</code> return?</p>
+      <span class="opt" data-correct="1"><code>True</code></span>
+      <span class="opt"><code>False</code></span>
+      <span class="opt">It raises <code>TypeError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What would <code>proposal(False)</code> return?</p>
+      <span class="opt" data-correct="1"><code>False</code>, because <code>0 &lt; False</code> is <code>False</code></span>
+      <span class="opt"><code>True</code>, because <code>False</code> is an <code>int</code></span>
+      <span class="opt">It raises <code>TypeError</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Review the cost</h2>
+  <p>Passing tests is only part of a review. Check that every API the suggestion cites really exists in the supported Python version. Look for new dependencies, validation that quietly disappeared, wider permissions, licensing gaps and copied code that nobody can explain.</p>
+  <p>Then compare costs honestly. Time saved drafting has to be weighed against time spent verifying, maintaining and possibly reworking. A ten-minute draft that needs an hour of repair may lose to a small manual change. Here, the fix is one comparison and one type check: writing it by hand is quicker than asking an agent for write access.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A generated patch calls a function you've never seen, and it passes only the tests the assistant wrote. What should you check first?</p>
+      <span class="opt" data-correct="1">That the function exists in the official documentation for the supported version</span>
+      <span class="opt">That the assistant sounded confident</span>
+      <span class="opt">That the patch is shorter than the original</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why do tests written from the contract carry more weight than tests the assistant wrote?</p>
+      <span class="opt" data-correct="1">They're independent: they can catch cases the assistant never considered</span>
+      <span class="opt">They run faster</span>
+      <span class="opt">The assistant's tests can't use <code>assertEqual</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: one subTest per boundary</h2>
+  <p>A loop that prints disagreements stops being useful when it lives in a test suite. <code>subTest</code> lets one test method check many cases, and reports <strong>each</strong> failing case separately instead of stopping at the first one. This example runs the same boundary test against the proposal and against a corrected <code>accept</code>, and collects the results in a <code>TestResult</code> instead of printing a test report. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: one subTest per boundary, two candidates
+import unittest
+
+def proposal(value):
+    return isinstance(value, int) and 0 &lt; value &lt;= 9
+
+def accept(value):
+    return type(value) is int and 0 &lt;= value &lt;= 9
+
+cases = [(-1, False), (0, True), (9, True), (10, False),
+         (True, False), (3.0, False), ("3", False)]
+
+class CopyCount(unittest.TestCase):
+    check = staticmethod(proposal)
+
+    def test_boundaries(self):
+        for value, expected in cases:
+            with self.subTest(value=value):
+                self.assertIs(self.check(value), expected, f"value={value!r}")
+
+class FixedCount(CopyCount):
+    check = staticmethod(accept)
+
+for case in [CopyCount, FixedCount]:
+    result = unittest.TestResult()
+    unittest.defaultTestLoader.loadTestsFromTestCase(case).run(result)
+    print(case.__name__, "tests run:", result.testsRun, "failures:", len(result.failures))
+    for test, trace in result.failures:
+        print("  ", trace.strip().splitlines()[-1])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>One test method ran for each class, but the proposal produced <strong>two</strong> failures, one per failing <code>subTest</code>. Without <code>subTest</code>, the first failed assertion would end the method, and you'd never see the boolean case. <code>type(value) is int</code> rejects <code>True</code>, because the type of <code>True</code> is exactly <code>bool</code>. The extra cases, <code>-1</code>, <code>3.0</code> and <code>"3"</code>, came from the contract, not from the assistant, and both candidates handle them. <code>assertIs</code> insists on the actual objects <code>True</code> and <code>False</code>, so a function returning <code>1</code> would fail too.</p>
+  <p><strong>Make a review record.</strong> Write the tool and source provenance, the approved scope, the observed failures, the required correction, the retest plan and the human decision owner. Keep the rationale short, and don't copy sensitive inputs into it. Under Meridian policy, a maintainer must approve any commit and a release lead must approve deployment. Stop for review when the scope expands or licensing remains unresolved. The tool never owns the decision.</p>
+  <h2>5 · AI-assisted review on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>The corrected function passes every boundary test. Who is responsible for the change that gets committed?</p>
+      <span class="opt" data-correct="1">The human maintainer who approves it</span>
+      <span class="opt">The AI tool that wrote it</span>
+      <span class="opt">Nobody, because the tests passed</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Step</th><th>Question to ask</th><th>Today's evidence</th></tr>
+    <tr><td>scope</td><td>What's the least access that works?</td><td>read-only map before any edits</td></tr>
+    <tr><td>request</td><td>Did I give the contract and the limits?</td><td>0 through 9, exact integers, Python 3.9+</td></tr>
+    <tr><td>expected values</td><td>Did they come from the contract?</td><td><code>0</code> accepted, <code>True</code> rejected</td></tr>
+    <tr><td>independent tests</td><td>Do they cover cases the tool skipped?</td><td><code>-1</code>, <code>3.0</code>, <code>"3"</code> with <code>subTest</code></td></tr>
+    <tr><td>record and decision</td><td>Who approves, and on what evidence?</td><td>maintainer commits, release lead deploys</td></tr>
+  </table>
+  <p>The rule for the day: <strong>decide the expected results from the contract, test the proposal against them independently, and keep the decision with a named human.</strong></p>
+  <p><strong>Independent practice</strong> Add <code>9.0</code>, <code>-0</code> and <code>None</code> to <code>cases</code>, and predict the expected result for each from the contract before you run the suite. Then write a third candidate that uses <code>isinstance(value, int) and not isinstance(value, bool)</code> and run the same test against it. Finally, list two things in today's review record that you would <strong>not</strong> paste into an AI prompt, and say why.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write one <code>subTest</code> per boundary in a scratch test loop. Explain which evidence supports acceptance, and who remains responsible for the final change.</strong> Save your answer to <code>submissions/lesson_063_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/unittest.html#distinguishing-test-iterations-using-subtests">Distinguishing test iterations using subtests</a> in the <code>unittest</code> documentation, and the <a href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.subTest"><code>subTest</code></a> method itself. Note how a failing subtest is reported, and why the remaining cases still run. Pairs with Section 4.</p>
+  <p><strong>Coming up:</strong> HW-024, the backport review, is due <strong>Fri Mar 19, 11:59 p.m. CT</strong>. The Pack 21 lab, a Meridian release review with counterexamples and a decision record, and the Pack 21 quiz are on <strong>Sat May 15</strong>. Pack 22 starts on Fri Mar 19 with <a href="../week_22/class_064.html">Lesson 064: which interpreter runs the report?</a></p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.subTest">Python Standard Library · unittest subTest</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "063";
+  const traces = ["CopyCount tests run: 1 failures: 2\n   AssertionError: False is not True : value=0\n   AssertionError: True is not False : value=True\nFixedCount tests run: 1 failures: 0\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 63, "total": 147, "pack": 21, "guide": "lessons/week_21/README.md", "prev": {"short": "L062", "title": "L062 · Risk and decision records", "path": "lessons/week_21/class_062.html"}, "next": {"short": "L064", "title": "L064 · Which interpreter runs the report?", "path": "lessons/week_22/class_064.html"}, "task": {"short": "Homework HW-024", "path": "lessons/week_21/hw_024.py"}} replaced by that lesson's place in the course. */

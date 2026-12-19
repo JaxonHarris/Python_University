@@ -1,71 +1,334 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L049 · Search, match and fullmatch</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L049 · Search, match and fullmatch</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 17</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L049 · Search, match and fullmatch</h1>
-<p>Friday, Feb 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Choose the question</h2>
-<p>Meridian Library receives the note <code>return BK-072 today</code>. A clerk needs to locate a code inside that note. A scanner needs to accept only a complete code. Would the same yes or no answer help both? Today you will distinguish searching, prefix matching and validation.</p>
-<h2>3–8 min · Build a pattern</h2>
-<p>A regular expression describes text to match. In <code>r"BK-[0-9]{3}"</code> the letters and hyphen are literal. A character class selects one character from a set. The braces repeat that class exactly three times. A raw string leaves backslashes for the regex parser. For example, <code>r"\."</code> matches a literal dot. An unescaped dot normally matches any character except a newline.</p>
-<h2>8–16 min · Compare three methods</h2>
-<p>Compile the pattern once for reuse. Each method returns a match object on success and None on failure. Predict one row of three booleans for each input.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 17 · Lesson 049 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 049: Search, match and fullmatch</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_049_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Feb 26, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 048 (metaclasses and class keywords), Lesson 037 (Unicode and UTF-8 budgets) and Lesson 035 (repeatable tests). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Read a small regular expression: literal characters, a character class, a repeat count and an escaped dot.</li>
+    <li>Explain why patterns are written as raw strings.</li>
+    <li>Choose between <code>search</code>, <code>match</code> and <code>fullmatch</code> for locating, prefix checking and validation.</li>
+    <li>Predict how <code>$</code>, a trailing newline and Unicode digits change a validation result.</li>
+    <li>Pick a quantifier, <code>{n}</code>, <code>{m,n}</code>, <code>?</code>, <code>*</code> or <code>+</code>, for an exact length rule.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;body&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 048, when Python runs <code>class Card(Branch, metaclass=Stamp, edition=2, branch="Bay"):</code>, what runs first: the class body, <code>Stamp.__new__</code> or <code>Branch.__init_subclass__</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The <strong>class body</strong> runs first and fills the namespace. Only then does Python call the metaclass, <code>Stamp.__new__</code>, and the parent hook <code>Branch.__init_subclass__</code> runs during its delegation to <code>type.__new__</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: find it, or accept it?</h2>
+  <p>Meridian Library receives the note <code>return BK-072 today</code>. A clerk needs to <strong>locate</strong> a code inside that note. A scanner at the desk needs to <strong>accept</strong> only a complete code and nothing else. Would the same yes-or-no answer help both of them?</p>
+  <p>It wouldn't. The clerk is happy if a code appears anywhere; the scanner must refuse <code>BK-072!</code> and <code>see BK-072</code>. Pack 17 brings regular expressions to Meridian's catalog text, and today you'll separate three questions: <em>is it somewhere in here?</em>, <em>does it start here?</em> and <em>is this the whole thing?</em></p>
+  <h2>1 · Build a pattern</h2>
+  <p>A <strong>regular expression</strong> describes the text you want to match. Read <code>r"BK-[0-9]{3}"</code> piece by piece:</p>
+  <ul>
+    <li><code>B</code>, <code>K</code> and <code>-</code> are <strong>literal</strong>: each matches exactly that character.</li>
+    <li><code>[0-9]</code> is a <strong>character class</strong>: it matches <strong>one</strong> character from the set, here an ASCII digit from 0 to 9.</li>
+    <li><code>{3}</code> repeats the item before it exactly three times.</li>
+  </ul>
+  <p>The <code>r</code> prefix makes a <strong>raw string</strong>, so Python leaves backslashes alone and hands them to the regex parser. In a pattern, <code>r"\."</code> means a literal dot. An unescaped <code>.</code> is special: it matches <strong>any</strong> character except a newline. So <code>r"A.7"</code> accepts <code>A.7</code>, but also <code>Ax7</code> and <code>A-7</code>.</p>
+  <p>To use a pattern several times, compile it once with <code>re.compile</code>. The compiled object has the same methods as the <code>re</code> module.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>How many characters of the text does <code>[0-9]</code> match?</p>
+      <span class="opt" data-correct="1">Exactly one, chosen from the set</span>
+      <span class="opt">One or more digits</span>
+      <span class="opt">The digits 0 and 9 only</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which text does <code>re.fullmatch(r"A\.7", text)</code> accept?</p>
+      <span class="opt" data-correct="1">Only <code>A.7</code></span>
+      <span class="opt"><code>A.7</code> and <code>Ax7</code></span>
+      <span class="opt">Any three characters that start with <code>A</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Compare three methods</h2>
+  <p>Each method returns a <strong>match object</strong> when it succeeds and <code>None</code> when it fails, so <code>bool(...)</code> turns the result into <code>True</code> or <code>False</code>. Predict one row of three booleans for each input, then the last two lines.</p>
 <pre>import re
 code = re.compile(r"BK-[0-9]{3}")
 for text in ["BK-072", "see BK-072", "BK-072!", "BK-072\n"]:
     print(bool(code.search(text)), bool(code.match(text)), bool(code.fullmatch(text)))
 print(bool(re.match(r"^BK-[0-9]{3}$", "BK-072\n")))
 print(bool(re.fullmatch(r"\d", "７")), bool(re.fullmatch(r"[0-9]", "７")))</pre>
-<p>Search finds the first occurrence anywhere. Match requires a start at position zero here. Fullmatch requires the whole input. Only the first sample passes all three. A dollar anchor can also match just before a final newline, so the separate anchored check succeeds. The final line compares Unicode decimal digits with an ASCII range. The fullwidth seven passes only the first check.</p>
-<h2>16–21 min · Adjust the length</h2>
-<p>Replace the braces with <code>{2,4}</code> and test one through five digits. The bounds include both endpoints. Compare with <code>?</code> for zero or one, <code>*</code> for zero or more and <code>+</code> for one or more. Explain why a star would allow an empty numeric part.</p>
-<h2>21–28 min · Write a shelf rule</h2>
-<p>Accept one uppercase ASCII letter, a literal dot and two to four ASCII digits. Predict results for A.07, A-07, a.07, A.7 and A.12345. Add a case with a trailing newline and another with a fullwidth digit. Write assertions using fullmatch. Keep the original text unchanged.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a string that passes match and fails fullmatch. Explain why silently stripping input would change this validation contract.</p>
-<p>Save your answer as <code>lesson_049_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.fullmatch">Python Standard Library · re.fullmatch</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_049_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <ul>
+    <li><code>search</code> finds the <strong>first occurrence anywhere</strong>, so it is <code>True</code> on all four inputs.</li>
+    <li><code>match</code> must start at position zero. <code>see BK-072</code> fails it, but <code>BK-072!</code> and <code>BK-072\n</code> pass: <code>match</code> only cares about the start.</li>
+    <li><code>fullmatch</code> requires the pattern to cover the <strong>whole</strong> input. Only the first sample, <code>BK-072</code>, passes all three.</li>
+  </ul>
+  <p>The anchored check prints <code>True</code>. That surprises many people: <code>$</code> can match at the very end <strong>or just before a final newline</strong>, so <code>^...$</code> with <code>re.match</code> accepts <code>"BK-072\n"</code>. <code>fullmatch</code> has no such exception.</p>
+  <p>The last line compares two kinds of digit. The character <code>７</code> is a <strong>fullwidth</strong> seven, a Unicode decimal digit. In a string pattern, <code>\d</code> matches any Unicode decimal digit, so the first check is <code>True</code>. The ASCII range <code>[0-9]</code> matches only the ten ASCII digits, so the second is <code>False</code>. The last line prints <code>True False</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>code.match("BK-0723")</code> return?</p>
+      <span class="opt" data-correct="1">A match object for <code>BK-072</code>: <code>match</code> ignores the extra digit at the end</span>
+      <span class="opt"><code>None</code>, because of the fourth digit</span>
+      <span class="opt">A match object for <code>BK-0723</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Which method should a scanner use to accept a complete code?</p>
+      <span class="opt" data-correct="1"><code>fullmatch</code></span>
+      <span class="opt"><code>search</code></span>
+      <span class="opt"><code>match</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a near miss</h2>
+  <p>A clerk reports that the scanner "accepted a code with a newline". Trace each suspect:</p>
+  <ul>
+    <li>The pattern <code>^BK-[0-9]{3}$</code> with <code>re.match</code>: <code>$</code> allows a final newline, so <code>"BK-072\n"</code> passes. <strong>Fix:</strong> use <code>fullmatch</code>, which needs no anchors.</li>
+    <li>A pattern with <code>\d{3}</code>: fullwidth or other Unicode digits pass. <strong>Fix:</strong> write <code>[0-9]</code>, or pass the <code>re.ASCII</code> flag.</li>
+    <li>Code that calls <code>text.strip()</code> before checking: now <code>" BK-072 "</code> and <code>"BK-072\n"</code> both pass, and the record keeps a different string from the one that was checked. The validation contract was <em>this exact string is a code</em>. Stripping silently changes it to <em>this string, after cleaning, is a code</em>. If cleaning is wanted, do it on purpose, and store the cleaned value.</li>
+  </ul>
+  <p>Keep the original text unchanged, and validate exactly what you'll store.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Which call accepts <code>"BK-072\n"</code>?</p>
+      <span class="opt" data-correct="1"><code>re.match(r"^BK-[0-9]{3}$", "BK-072\n")</code></span>
+      <span class="opt"><code>re.fullmatch(r"BK-[0-9]{3}", "BK-072\n")</code></span>
+      <span class="opt">Neither: a newline always fails</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>What does <code>re.fullmatch(r"\d{3}", "０７２")</code> return, with fullwidth digits?</p>
+      <span class="opt" data-correct="1">A match object: <code>\d</code> accepts Unicode decimal digits</span>
+      <span class="opt"><code>None</code>: <code>\d</code> is ASCII only</span>
+      <span class="opt">It raises <code>re.error</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: how many digits?</h2>
+  <p>Meridian is changing the code length. This table checks five quantifiers against six samples with <code>fullmatch</code>, then uses <code>search</code> on a longer code. Predict every <code>yes</code>, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: how many digits does each quantifier allow?
+import re
+rules = {"{3}": r"BK-[0-9]{3}", "{2,4}": r"BK-[0-9]{2,4}",
+         "?": r"BK-[0-9]?", "*": r"BK-[0-9]*", "+": r"BK-[0-9]+"}
+samples = ["BK-", "BK-7", "BK-07", "BK-072", "BK-0721", "BK-07215"]
+print("rule  ", "".join(f"{s:9}" for s in samples).rstrip())
+for name, pattern in rules.items():
+    row = ["yes" if re.fullmatch(pattern, s) else "-" for s in samples]
+    print(f"{name:6}", "".join(f"{r:9}" for r in row).rstrip())
+hit = re.search(r"BK-[0-9]{2,4}", "see BK-07215 now")
+print(hit.group(), hit.span())</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The bounds in <code>{2,4}</code> include both ends, so two, three and four digits pass. <code>?</code> means zero or one, <code>*</code> zero or more and <code>+</code> one or more. Notice the first column: <code>*</code> and <code>?</code> accept <code>BK-</code> with <strong>no digits at all</strong>, which is almost never what a catalog wants.</p>
+  <p>The last line shows why <code>search</code> is the wrong tool for validation. <code>BK-07215</code> has five digits and fails <code>fullmatch</code>, but <code>search</code> still finds <code>BK-0721</code> inside it, at span <code>(4, 11)</code>: the repeat stops at four digits, and the match ends early.</p>
+  <p>Now change the <code>{2,4}</code> rule to <code>{2,}</code> and predict which column changes.</p>
+  <h2>5 · Search, match and fullmatch on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A note reads <code>Shelve BK-072 and BK-115.</code> Which method finds the first code without caring what surrounds it?</p>
+      <span class="opt" data-correct="1"><code>search</code></span>
+      <span class="opt"><code>match</code></span>
+      <span class="opt"><code>fullmatch</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Tool</th><th>Succeeds when</th><th>Today's job</th></tr>
+    <tr><td><code>search</code></td><td>the pattern occurs anywhere</td><td>locate a code in a note</td></tr>
+    <tr><td><code>match</code></td><td>the pattern occurs at position zero</td><td>check a prefix</td></tr>
+    <tr><td><code>fullmatch</code></td><td>the pattern covers the whole string</td><td>validate a scanned code</td></tr>
+    <tr><td><code>[0-9]</code> vs <code>\d</code></td><td>ASCII digits only vs any Unicode decimal digit</td><td>choose the digits you accept</td></tr>
+    <tr><td><code>{3}</code>, <code>{2,4}</code>, <code>?</code>, <code>*</code>, <code>+</code></td><td>exact, bounded, optional, any, at least one</td><td>control the length</td></tr>
+  </table>
+  <p>The rule for the day: <strong>search to find, fullmatch to validate, and validate the exact string you will store.</strong></p>
+  <p><strong>Independent practice</strong> Write a shelf rule: one uppercase ASCII letter, a literal dot and two to four ASCII digits. Predict results for <code>A.07</code>, <code>A-07</code>, <code>a.07</code>, <code>A.7</code> and <code>A.12345</code>, then add a case with a trailing newline and one with a fullwidth digit. Write an assertion with <code>fullmatch</code> for each case, and keep the original text unchanged. Which of your cases would a forgotten backslash before the dot let through?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a string that passes <code>match</code> and fails <code>fullmatch</code> for <code>r"BK-[0-9]{3}"</code>. Explain why silently stripping the input would change this validation contract.</strong> Save your answer to <code>submissions/lesson_049_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/re.html#re.fullmatch"><code>re.fullmatch</code></a> in the <code>re</code> module documentation. Read the entries for <code>search</code>, <code>match</code> and <code>fullmatch</code> side by side, then find the note on <code>$</code> in the regular expression syntax list. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-020, catalog code checks, is due <strong>Wed Mar 3, 11:59 p.m. CT</strong>. On Mon Mar 1, continue with <a href="class_050.html">Lesson 050: named groups and match positions</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/re.html#re.fullmatch">Python Standard Library · re.fullmatch</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "049";
+  const traces = ["rule   BK-      BK-7     BK-07    BK-072   BK-0721  BK-07215\n{3}    -        -        -        yes      -        -\n{2,4}  -        -        yes      yes      yes      -\n?      yes      yes      -        -        -        -\n*      yes      yes      yes      yes      yes      yes\n+      -        yes      yes      yes      yes      yes\nBK-0721 (4, 11)\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 49, "total": 147, "pack": 17, "guide": "lessons/week_17/README.md", "prev": {"short": "L048", "title": "L048 · Metaclasses and class keywords", "path": "lessons/week_16/class_048.html"}, "next": {"short": "L050", "title": "L050 · Named groups and match positions", "path": "lessons/week_17/class_050.html"}, "task": {"short": "Homework HW-019", "path": "lessons/week_16/hw_019.py"}} replaced by that lesson's place in the course. */

@@ -19,17 +19,61 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L060 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L060 · Log records and handlers</h1>
-<p>Monday, Mar 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a rejected update</h2>
-<p>A clerk sees a 422 response. A maintainer wants to know how often validation failed. Which details could you record without keeping the request body? Today you will route events into memory and test their severity, message and formatting.</p>
-<h2>3–8 min · Follow an event</h2>
-<p>A logger names the source and uses an effective level to decide which events to consider. DEBUG offers diagnostic detail, INFO describes normal operations, WARNING flags a concern, ERROR indicates a failed operation and CRITICAL signals a serious failure. A handler chooses a destination and can impose a second level threshold. A formatter turns a LogRecord into text using fields such as levelname, name and message.</p>
-<h2>8–17 min · Predict the captured lines</h2>
-<p>Meridian records an operation name and status only. Run this listing as a fresh script. Which events reach the stream? What does the test capture separately?</p>
+<div>
+  <p>Python University · Pack 20 · Lesson 060 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 060: Log records and handlers</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_060_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Mar 15, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 059 (JSON contracts and state), Lesson 058 (HTTP methods and resources), Lesson 038 (exception order and cleanup) and Lesson 035 (repeatable tests with <code>unittest</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Follow a log event through a logger's level, a handler's level and a formatter.</li>
+    <li>Predict which events reach a destination when the logger and the handler have different thresholds.</li>
+    <li>Explain how propagation sends an event to ancestor handlers, and why that can duplicate lines.</li>
+    <li>Test the level and message of each event with <code>assertLogs</code>, and check formatting separately.</li>
+    <li>Decide which details belong in a routine log, and which to leave out.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 059, what status does <code>{"copies":true}</code> get, and why would an <code>isinstance(count, int)</code> check let it through?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: count the rejections</h2>
+  <p>A clerk sees a 422 response from Lesson 059's update endpoint. A maintainer wants to know how often validation fails each day. The service could record every request body, but a body may hold details nobody needs to keep, and it isn't needed to count failures.</p>
+  <p>Meridian decides to record only the <strong>operation name</strong> and the <strong>status</strong>. Today you'll route those events through Python's <code>logging</code> module into memory, and test their <strong>severity</strong>, their <strong>message</strong> and their <strong>formatting</strong> as three separate facts.</p>
+  <h2>1 · Follow an event</h2>
+  <p>A <strong>logger</strong> is the object your code calls, such as <code>logging.getLogger("meridian.books")</code>. Each call creates an event, a <code>LogRecord</code>, at one of five standard levels:</p>
+  <ul>
+    <li><strong>DEBUG</strong> (10): diagnostic detail for a developer,</li>
+    <li><strong>INFO</strong> (20): confirmation that things work as expected,</li>
+    <li><strong>WARNING</strong> (30): something unexpected, or a concern,</li>
+    <li><strong>ERROR</strong> (40): an operation failed,</li>
+    <li><strong>CRITICAL</strong> (50): a serious failure.</li>
+  </ul>
+  <p>An event passes two gates. First, the logger's <strong>effective level</strong>: its own level, or if that isn't set, the nearest ancestor's. A logger set to INFO drops DEBUG events at once. Second, each <strong>handler</strong> chooses a destination, such as a stream or a file, and can set its own, separate threshold. Finally, a handler's <strong>formatter</strong> turns the record into text, using fields such as <code>%(levelname)s</code>, <code>%(name)s</code> and <code>%(message)s</code>.</p>
+  <p>Notice how the examples pass values: <code>log.info("update %d", 204)</code>, not an f-string. The record keeps the template and the arguments separately, and <code>record.getMessage()</code> merges them only when the text is needed.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A logger is set to INFO and has one handler set to WARNING. Which of DEBUG, INFO and ERROR reach the handler's destination?</p>
+      <span class="opt">ERROR only</span>
+      <span class="opt">INFO and ERROR</span>
+      <span class="opt">All three</span>
+      
+    </div>
+    <div class="q">
+      <p>Which part decides that a record appears as <code>WARNING meridian.books update 422</code>?</p>
+      <span class="opt">The handler's formatter</span>
+      <span class="opt">The logger's level</span>
+      <span class="opt">The handler's level</span>
+      
+    </div>
+  <h2>2 · Predict the captured lines</h2>
+  <p>Meridian records an operation name and a status only. Run this listing as a <strong>fresh</strong> script: handlers stay attached to a logger for the rest of the process. Which events reach the stream? What does the test capture separately?</p>
 <pre>import io
 import logging
 import unittest
@@ -52,16 +96,121 @@ try:
 finally:
     log.removeHandler(sink)
     sink.close()</pre>
-<p>The logger filters DEBUG. The stream's threshold leaves only WARNING in its output. Inside assertLogs the test captures INFO using a temporary handler. Inspect the captured record to test the event. Inspect the stream separately to verify the configured formatting.</p>
-<h2>17–22 min · Trace propagation</h2>
-<p>Logger names form a hierarchy. With propagation enabled, accepted events can reach handlers on meridian and the root logger. Ancestor logger levels are not reapplied during propagation. Handler levels still matter. Attaching handlers at several levels can duplicate lines. Our example disables propagation to isolate the stream.</p>
-<h2>22–28 min · Test a reporting rule</h2>
-<p>Write a helper that receives a logger and a status. Emit INFO for 204 and WARNING for 422. Capture both calls together at INFO and assert the ordered level names and messages. Replace the warning with info in a scratch copy. Explain why counting records alone misses this error.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Why can an INFO event pass the logger and still be absent from a stream? Name one field to include in a routine log and one to leave out.</p>
-<p>Save your answer as <code>lesson_060_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>It prints two lines: <code>WARNING meridian.books update 422</code> and <code>update 204</code>. The logger is set to INFO, so it drops <code>start</code> at the first gate. <code>update 204</code> passes the logger, but the handler's threshold is WARNING, so the stream never sees it. Only the warning reaches the stream, formatted by the handler's formatter. <code>io.StringIO</code> is an in-memory text file, so <code>getvalue()</code> returns everything written to it.</p>
+  <p>Inside <code>assertLogs</code>, the test captures the INFO event with a <strong>temporary</strong> handler. For the duration of the <code>with</code> block, <code>assertLogs</code> replaces the logger's handlers with its own capturing handler and sets the level you asked for. That's how it catches an INFO record that our stream would never show. <code>captured.records</code> holds the <code>LogRecord</code> objects, and <code>getMessage()</code> merges the template with <code>204</code>. If no event at INFO or above happened in the block, <code>assertLogs</code> would fail the test.</p>
+  <p>So the listing checks two different things. Inspect the <strong>captured record</strong> to test the event: its level and its message. Inspect the <strong>stream</strong> separately to verify the formatting your configured handler produces. The <code>finally</code> block removes and closes the handler, even if something above fails.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why is <code>update 204</code> missing from the stream's output?</p>
+      <span class="opt">It passes the logger's INFO level, but the handler's WARNING threshold drops it</span>
+      <span class="opt">The logger is set to WARNING</span>
+      <span class="opt"><code>assertLogs</code> removed it from the stream</span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>captured.records[0].levelname</code> contain?</p>
+      <span class="opt"><code>'INFO'</code></span>
+      <span class="opt"><code>'WARNING'</code></span>
+      <span class="opt"><code>'DEBUG'</code></span>
+      
+    </div>
+  <h2>3 · Trace propagation</h2>
+  <p>Logger names form a <strong>hierarchy</strong> separated by dots: <code>meridian</code> is the parent of <code>meridian.books</code>, and the root logger is above them all. When <code>propagate</code> is <code>True</code>, which is the default, an event that a logger accepts is also passed to the handlers of each ancestor, all the way to the root.</p>
+  <p>Two details surprise people. The <strong>levels</strong> of ancestor loggers are not applied again during propagation: if <code>meridian</code> is set to ERROR, its handler still receives a WARNING from <code>meridian.books</code>. The <strong>handler</strong> levels still matter, because each handler checks its own threshold.</p>
+  <p>That's how duplicate lines appear. A developer attaches a handler to <code>meridian.books</code> and another to <code>meridian</code>, both writing to the same file, and every event shows up twice. To diagnose it, list <code>logger.handlers</code> for the logger and each ancestor. To fix it, keep one handler in the hierarchy, usually near the top, or set <code>propagate = False</code> on the child. The listing in Section 2 disables propagation to isolate its stream.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>meridian</code> is set to ERROR and has a handler with no level. <code>meridian.books</code> is set to INFO, propagates, and logs a WARNING. Does <code>meridian</code>'s handler receive it?</p>
+      <span class="opt">Yes: ancestor logger levels aren't reapplied during propagation</span>
+      <span class="opt">No: <code>meridian</code>'s ERROR level blocks it</span>
+      <span class="opt">Only if the child has no handler</span>
+      
+    </div>
+    <div class="q">
+      <p>A child and its parent each have a handler on the same stream, and one warning appears twice. Which change gives one line?</p>
+      <span class="opt">Set <code>propagate = False</code> on the child, or remove one of the two handlers</span>
+      <span class="opt">Set the parent's level to CRITICAL</span>
+      <span class="opt">Call <code>log.warning</code> only once per function</span>
+      
+    </div>
+  <h2>4 · Worked example: propagation, then a reporting rule</h2>
+  <p>The first part attaches a tagged handler to <code>meridian</code> and to <code>meridian.books</code>, both writing to one stream, and logs the same warning before and after turning propagation off. The second part tests a reporting rule: 204 is routine, so it's INFO, and 422 is a concern, so it's WARNING. <code>careless</code> is a copy where someone replaced the warning with info. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: propagation, then testing a reporting rule
+import io
+import logging
+import unittest
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/logging.html#logging.Logger.propagate">Python Standard Library · Logging facility</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+stream = io.StringIO()
+def handler_for(tag):
+    handler = logging.StreamHandler(stream)
+    handler.setFormatter(logging.Formatter(tag + &quot; %(levelname)s %(name)s %(message)s&quot;))
+    return handler
+
+parent = logging.getLogger(&quot;meridian&quot;)
+parent.setLevel(logging.ERROR)
+parent.addHandler(handler_for(&quot;[parent]&quot;))
+child = logging.getLogger(&quot;meridian.books&quot;)
+child.setLevel(logging.INFO)
+child.addHandler(handler_for(&quot;[child]&quot;))
+
+child.warning(&quot;update %d&quot;, 422)
+child.propagate = False
+child.warning(&quot;update %d&quot;, 422)
+print(stream.getvalue(), end=&quot;&quot;)
+
+def report(log, status):
+    if status == 204:
+        log.info(&quot;update %d&quot;, status)
+    else:
+        log.warning(&quot;update %d&quot;, status)
+
+def careless(log, status):
+    log.info(&quot;update %d&quot;, status)
+
+test = unittest.TestCase()
+for helper in [report, careless]:
+    with test.assertLogs(child, level=&quot;INFO&quot;) as captured:
+        helper(child, 204)
+        helper(child, 422)
+    print(helper.__name__, len(captured.records), captured.output)
+print(len(stream.getvalue().splitlines()), child.propagate)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The first warning appears <strong>twice</strong>: once from the child's handler, and once from the parent's, even though the parent's level is ERROR. After <code>propagate = False</code>, the second warning appears only once.</p>
+  <p>Both helpers produce <strong>two</strong> records, so a test that only counted records would pass <code>careless</code>. <code>captured.output</code> lists each record as <code>LEVEL:name:message</code>, in order, and there the difference is plain: the 422 is INFO instead of WARNING. A good test asserts the ordered level names and messages, such as <code>self.assertEqual(captured.output, [...])</code>.</p>
+  <p>The last line shows that the stream still holds only the three lines from the first part. During <code>assertLogs</code>, the child's own handler was swapped out, so nothing reached the stream, and afterward <code>assertLogs</code> restored the handler and <code>propagate</code> as they were. Now set the child's handler to WARNING with <code>child.handlers[0].setLevel(logging.WARNING)</code> before the first warning, and predict whether the output changes.</p>
+  <h2>5 · Logging on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A successful <code>assertLogs</code> check shows the right level and message. What can it still miss?</p>
+      <span class="opt">A mistake in the configured handler's formatter, because <code>assertLogs</code> uses its own handler</span>
+      <span class="opt">Whether the event happened at all</span>
+      <span class="opt">The order of the events</span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Decides</th><th>Check it with</th></tr>
+    <tr><td>logger level</td><td>which events are created and passed on</td><td><code>assertLogs</code> at that level</td></tr>
+    <tr><td>handler level</td><td>which events reach that destination</td><td>the destination's contents</td></tr>
+    <tr><td>formatter</td><td>how a record becomes text</td><td>an exact string from an in-memory stream</td></tr>
+    <tr><td><code>propagate</code></td><td>whether ancestors' handlers also receive it</td><td>count the lines in a shared stream</td></tr>
+    <tr><td><code>assertLogs</code></td><td>captures records with a temporary handler</td><td><code>captured.records</code>, <code>captured.output</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>test the event and the output as separate facts. <code>assertLogs</code> checks what was logged; only the real handler's destination shows how it looks. Log the operation and the status, not the request body.</strong></p>
+  <p><strong>Independent practice</strong> Write a helper that receives a logger and a status, and emits INFO for 204 and WARNING for 422. In a <code>unittest.TestCase</code>, capture both calls in one <code>assertLogs</code> block at INFO, and assert the ordered level names and messages from <code>captured.records</code>. Then add a second test that attaches a <code>StreamHandler</code> with an <code>io.StringIO</code> and checks the exact formatted text. In a scratch copy, replace the warning with info, and explain why a check on <code>len(captured.records)</code> alone misses the error.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Why can an INFO event pass the logger and still be absent from a stream? Name one field to include in a routine log and one to leave out, and say why.</strong> Save your answer to <code>submissions/lesson_060_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/logging.html#logging.Logger.propagate"><code>Logger.propagate</code></a> in the <code>logging</code> documentation, then the entry for <a href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertLogs"><code>assertLogs</code></a> in <code>unittest</code>. Find the note about ancestor levels, and what <code>assertLogs</code> returns as its context manager. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-023, the read-only catalog, is due <strong>Tue Mar 16, 11:59 p.m. CT</strong>. The Pack 20 lab, Meridian stock updates with validation, preserved state and tested logging, and the Pack 20 quiz are on <strong>Sat May 8</strong>. Pack 21 starts on Tue Mar 16 with <a href="../week_21/class_061.html">Lesson 061: branches and release history</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/logging.html#logging.Logger.propagate">Python Standard Library · Logging facility</a></p>
+</div>
+
+
+</body></html>

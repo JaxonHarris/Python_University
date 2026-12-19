@@ -1,30 +1,118 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L060 · Log records and handlers</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L060 · Log records and handlers</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 20</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L060 · Log records and handlers</h1>
-<p>Monday, Mar 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a rejected update</h2>
-<p>A clerk sees a 422 response. A maintainer wants to know how often validation failed. Which details could you record without keeping the request body? Today you will route events into memory and test their severity, message and formatting.</p>
-<h2>3–8 min · Follow an event</h2>
-<p>A logger names the source and uses an effective level to decide which events to consider. DEBUG offers diagnostic detail, INFO describes normal operations, WARNING flags a concern, ERROR indicates a failed operation and CRITICAL signals a serious failure. A handler chooses a destination and can impose a second level threshold. A formatter turns a LogRecord into text using fields such as levelname, name and message.</p>
-<h2>8–17 min · Predict the captured lines</h2>
-<p>Meridian records an operation name and status only. Run this listing as a fresh script. Which events reach the stream? What does the test capture separately?</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 20 · Lesson 060 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 060: Log records and handlers</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_060_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Mar 15, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 059 (JSON contracts and state), Lesson 058 (HTTP methods and resources), Lesson 038 (exception order and cleanup) and Lesson 035 (repeatable tests with <code>unittest</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Follow a log event through a logger's level, a handler's level and a formatter.</li>
+    <li>Predict which events reach a destination when the logger and the handler have different thresholds.</li>
+    <li>Explain how propagation sends an event to ancestor handlers, and why that can duplicate lines.</li>
+    <li>Test the level and message of each event with <code>assertLogs</code>, and check formatting separately.</li>
+    <li>Decide which details belong in a routine log, and which to leave out.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;422|bool|subclass|reject|exact&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 059, what status does <code>{"copies":true}</code> get, and why would an <code>isinstance(count, int)</code> check let it through?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> It gets <strong>422</strong> and the count stays the same. <code>json.loads</code> turns <code>true</code> into Python's <code>True</code>, and <strong><code>bool</code> is a subclass of <code>int</code></strong>, so <code>isinstance(True, int)</code> is <code>True</code> and would let it through. <code>type(count) is not int</code> rejects it.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: count the rejections</h2>
+  <p>A clerk sees a 422 response from Lesson 059's update endpoint. A maintainer wants to know how often validation fails each day. The service could record every request body, but a body may hold details nobody needs to keep, and it isn't needed to count failures.</p>
+  <p>Meridian decides to record only the <strong>operation name</strong> and the <strong>status</strong>. Today you'll route those events through Python's <code>logging</code> module into memory, and test their <strong>severity</strong>, their <strong>message</strong> and their <strong>formatting</strong> as three separate facts.</p>
+  <h2>1 · Follow an event</h2>
+  <p>A <strong>logger</strong> is the object your code calls, such as <code>logging.getLogger("meridian.books")</code>. Each call creates an event, a <code>LogRecord</code>, at one of five standard levels:</p>
+  <ul>
+    <li><strong>DEBUG</strong> (10): diagnostic detail for a developer,</li>
+    <li><strong>INFO</strong> (20): confirmation that things work as expected,</li>
+    <li><strong>WARNING</strong> (30): something unexpected, or a concern,</li>
+    <li><strong>ERROR</strong> (40): an operation failed,</li>
+    <li><strong>CRITICAL</strong> (50): a serious failure.</li>
+  </ul>
+  <p>An event passes two gates. First, the logger's <strong>effective level</strong>: its own level, or if that isn't set, the nearest ancestor's. A logger set to INFO drops DEBUG events at once. Second, each <strong>handler</strong> chooses a destination, such as a stream or a file, and can set its own, separate threshold. Finally, a handler's <strong>formatter</strong> turns the record into text, using fields such as <code>%(levelname)s</code>, <code>%(name)s</code> and <code>%(message)s</code>.</p>
+  <p>Notice how the examples pass values: <code>log.info("update %d", 204)</code>, not an f-string. The record keeps the template and the arguments separately, and <code>record.getMessage()</code> merges them only when the text is needed.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A logger is set to INFO and has one handler set to WARNING. Which of DEBUG, INFO and ERROR reach the handler's destination?</p>
+      <span class="opt" data-correct="1">ERROR only</span>
+      <span class="opt">INFO and ERROR</span>
+      <span class="opt">All three</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which part decides that a record appears as <code>WARNING meridian.books update 422</code>?</p>
+      <span class="opt" data-correct="1">The handler's formatter</span>
+      <span class="opt">The logger's level</span>
+      <span class="opt">The handler's level</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Predict the captured lines</h2>
+  <p>Meridian records an operation name and a status only. Run this listing as a <strong>fresh</strong> script: handlers stay attached to a logger for the rest of the process. Which events reach the stream? What does the test capture separately?</p>
 <pre>import io
 import logging
 import unittest
@@ -47,41 +135,238 @@ try:
 finally:
     log.removeHandler(sink)
     sink.close()</pre>
-<p>The logger filters DEBUG. The stream's threshold leaves only WARNING in its output. Inside assertLogs the test captures INFO using a temporary handler. Inspect the captured record to test the event. Inspect the stream separately to verify the configured formatting.</p>
-<h2>17–22 min · Trace propagation</h2>
-<p>Logger names form a hierarchy. With propagation enabled, accepted events can reach handlers on meridian and the root logger. Ancestor logger levels are not reapplied during propagation. Handler levels still matter. Attaching handlers at several levels can duplicate lines. Our example disables propagation to isolate the stream.</p>
-<h2>22–28 min · Test a reporting rule</h2>
-<p>Write a helper that receives a logger and a status. Emit INFO for 204 and WARNING for 422. Capture both calls together at INFO and assert the ordered level names and messages. Replace the warning with info in a scratch copy. Explain why counting records alone misses this error.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Why can an INFO event pass the logger and still be absent from a stream? Name one field to include in a routine log and one to leave out.</p>
-<p>Save your answer as <code>lesson_060_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/logging.html#logging.Logger.propagate">Python Standard Library · Logging facility</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_060_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>It prints two lines: <code>WARNING meridian.books update 422</code> and <code>update 204</code>. The logger is set to INFO, so it drops <code>start</code> at the first gate. <code>update 204</code> passes the logger, but the handler's threshold is WARNING, so the stream never sees it. Only the warning reaches the stream, formatted by the handler's formatter. <code>io.StringIO</code> is an in-memory text file, so <code>getvalue()</code> returns everything written to it.</p>
+  <p>Inside <code>assertLogs</code>, the test captures the INFO event with a <strong>temporary</strong> handler. For the duration of the <code>with</code> block, <code>assertLogs</code> replaces the logger's handlers with its own capturing handler and sets the level you asked for. That's how it catches an INFO record that our stream would never show. <code>captured.records</code> holds the <code>LogRecord</code> objects, and <code>getMessage()</code> merges the template with <code>204</code>. If no event at INFO or above happened in the block, <code>assertLogs</code> would fail the test.</p>
+  <p>So the listing checks two different things. Inspect the <strong>captured record</strong> to test the event: its level and its message. Inspect the <strong>stream</strong> separately to verify the formatting your configured handler produces. The <code>finally</code> block removes and closes the handler, even if something above fails.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Why is <code>update 204</code> missing from the stream's output?</p>
+      <span class="opt" data-correct="1">It passes the logger's INFO level, but the handler's WARNING threshold drops it</span>
+      <span class="opt">The logger is set to WARNING</span>
+      <span class="opt"><code>assertLogs</code> removed it from the stream</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>captured.records[0].levelname</code> contain?</p>
+      <span class="opt" data-correct="1"><code>'INFO'</code></span>
+      <span class="opt"><code>'WARNING'</code></span>
+      <span class="opt"><code>'DEBUG'</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Trace propagation</h2>
+  <p>Logger names form a <strong>hierarchy</strong> separated by dots: <code>meridian</code> is the parent of <code>meridian.books</code>, and the root logger is above them all. When <code>propagate</code> is <code>True</code>, which is the default, an event that a logger accepts is also passed to the handlers of each ancestor, all the way to the root.</p>
+  <p>Two details surprise people. The <strong>levels</strong> of ancestor loggers are not applied again during propagation: if <code>meridian</code> is set to ERROR, its handler still receives a WARNING from <code>meridian.books</code>. The <strong>handler</strong> levels still matter, because each handler checks its own threshold.</p>
+  <p>That's how duplicate lines appear. A developer attaches a handler to <code>meridian.books</code> and another to <code>meridian</code>, both writing to the same file, and every event shows up twice. To diagnose it, list <code>logger.handlers</code> for the logger and each ancestor. To fix it, keep one handler in the hierarchy, usually near the top, or set <code>propagate = False</code> on the child. The listing in Section 2 disables propagation to isolate its stream.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p><code>meridian</code> is set to ERROR and has a handler with no level. <code>meridian.books</code> is set to INFO, propagates, and logs a WARNING. Does <code>meridian</code>'s handler receive it?</p>
+      <span class="opt" data-correct="1">Yes: ancestor logger levels aren't reapplied during propagation</span>
+      <span class="opt">No: <code>meridian</code>'s ERROR level blocks it</span>
+      <span class="opt">Only if the child has no handler</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A child and its parent each have a handler on the same stream, and one warning appears twice. Which change gives one line?</p>
+      <span class="opt" data-correct="1">Set <code>propagate = False</code> on the child, or remove one of the two handlers</span>
+      <span class="opt">Set the parent's level to CRITICAL</span>
+      <span class="opt">Call <code>log.warning</code> only once per function</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: propagation, then a reporting rule</h2>
+  <p>The first part attaches a tagged handler to <code>meridian</code> and to <code>meridian.books</code>, both writing to one stream, and logs the same warning before and after turning propagation off. The second part tests a reporting rule: 204 is routine, so it's INFO, and 422 is a concern, so it's WARNING. <code>careless</code> is a copy where someone replaced the warning with info. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: propagation, then testing a reporting rule
+import io
+import logging
+import unittest
+
+stream = io.StringIO()
+def handler_for(tag):
+    handler = logging.StreamHandler(stream)
+    handler.setFormatter(logging.Formatter(tag + " %(levelname)s %(name)s %(message)s"))
+    return handler
+
+parent = logging.getLogger("meridian")
+parent.setLevel(logging.ERROR)
+parent.addHandler(handler_for("[parent]"))
+child = logging.getLogger("meridian.books")
+child.setLevel(logging.INFO)
+child.addHandler(handler_for("[child]"))
+
+child.warning("update %d", 422)
+child.propagate = False
+child.warning("update %d", 422)
+print(stream.getvalue(), end="")
+
+def report(log, status):
+    if status == 204:
+        log.info("update %d", status)
+    else:
+        log.warning("update %d", status)
+
+def careless(log, status):
+    log.info("update %d", status)
+
+test = unittest.TestCase()
+for helper in [report, careless]:
+    with test.assertLogs(child, level="INFO") as captured:
+        helper(child, 204)
+        helper(child, 422)
+    print(helper.__name__, len(captured.records), captured.output)
+print(len(stream.getvalue().splitlines()), child.propagate)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The first warning appears <strong>twice</strong>: once from the child's handler, and once from the parent's, even though the parent's level is ERROR. After <code>propagate = False</code>, the second warning appears only once.</p>
+  <p>Both helpers produce <strong>two</strong> records, so a test that only counted records would pass <code>careless</code>. <code>captured.output</code> lists each record as <code>LEVEL:name:message</code>, in order, and there the difference is plain: the 422 is INFO instead of WARNING. A good test asserts the ordered level names and messages, such as <code>self.assertEqual(captured.output, [...])</code>.</p>
+  <p>The last line shows that the stream still holds only the three lines from the first part. During <code>assertLogs</code>, the child's own handler was swapped out, so nothing reached the stream, and afterward <code>assertLogs</code> restored the handler and <code>propagate</code> as they were. Now set the child's handler to WARNING with <code>child.handlers[0].setLevel(logging.WARNING)</code> before the first warning, and predict whether the output changes.</p>
+  <h2>5 · Logging on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A successful <code>assertLogs</code> check shows the right level and message. What can it still miss?</p>
+      <span class="opt" data-correct="1">A mistake in the configured handler's formatter, because <code>assertLogs</code> uses its own handler</span>
+      <span class="opt">Whether the event happened at all</span>
+      <span class="opt">The order of the events</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Decides</th><th>Check it with</th></tr>
+    <tr><td>logger level</td><td>which events are created and passed on</td><td><code>assertLogs</code> at that level</td></tr>
+    <tr><td>handler level</td><td>which events reach that destination</td><td>the destination's contents</td></tr>
+    <tr><td>formatter</td><td>how a record becomes text</td><td>an exact string from an in-memory stream</td></tr>
+    <tr><td><code>propagate</code></td><td>whether ancestors' handlers also receive it</td><td>count the lines in a shared stream</td></tr>
+    <tr><td><code>assertLogs</code></td><td>captures records with a temporary handler</td><td><code>captured.records</code>, <code>captured.output</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>test the event and the output as separate facts. <code>assertLogs</code> checks what was logged; only the real handler's destination shows how it looks. Log the operation and the status, not the request body.</strong></p>
+  <p><strong>Independent practice</strong> Write a helper that receives a logger and a status, and emits INFO for 204 and WARNING for 422. In a <code>unittest.TestCase</code>, capture both calls in one <code>assertLogs</code> block at INFO, and assert the ordered level names and messages from <code>captured.records</code>. Then add a second test that attaches a <code>StreamHandler</code> with an <code>io.StringIO</code> and checks the exact formatted text. In a scratch copy, replace the warning with info, and explain why a check on <code>len(captured.records)</code> alone misses the error.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Why can an INFO event pass the logger and still be absent from a stream? Name one field to include in a routine log and one to leave out, and say why.</strong> Save your answer to <code>submissions/lesson_060_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/logging.html#logging.Logger.propagate"><code>Logger.propagate</code></a> in the <code>logging</code> documentation, then the entry for <a href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertLogs"><code>assertLogs</code></a> in <code>unittest</code>. Find the note about ancestor levels, and what <code>assertLogs</code> returns as its context manager. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-023, the read-only catalog, is due <strong>Tue Mar 16, 11:59 p.m. CT</strong>. The Pack 20 lab, Meridian stock updates with validation, preserved state and tested logging, and the Pack 20 quiz are on <strong>Sat May 8</strong>. Pack 21 starts on Tue Mar 16 with <a href="../week_21/class_061.html">Lesson 061: branches and release history</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/logging.html#logging.Logger.propagate">Python Standard Library · Logging facility</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "060";
+  const traces = ["[child] WARNING meridian.books update 422\n[parent] WARNING meridian.books update 422\n[child] WARNING meridian.books update 422\nreport 2 ['INFO:meridian.books:update 204', 'WARNING:meridian.books:update 422']\ncareless 2 ['INFO:meridian.books:update 204', 'INFO:meridian.books:update 422']\n3 False\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 60, "total": 147, "pack": 20, "guide": "lessons/week_20/README.md", "prev": {"short": "L059", "title": "L059 · JSON contracts and state", "path": "lessons/week_20/class_059.html"}, "next": {"short": "L061", "title": "L061 · Branches and release history", "path": "lessons/week_21/class_061.html"}, "task": {"short": "Homework HW-023", "path": "lessons/week_20/hw_023.py"}} replaced by that lesson's place in the course. */

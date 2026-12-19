@@ -19,17 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L051 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L051 · Literal patterns and replacement callbacks</h1>
-<p>Tuesday, Mar 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall literal text</h2>
-<p>What else could a pattern written as A.2 match besides A.2? Meridian needs to replace one exact branch alias immediately before a shelf separator. Today you will distinguish pattern syntax from replacement syntax and preserve empty fields for review.</p>
-<h2>3–8 min · Assign two roles</h2>
-<p>Use <code>re.escape</code> on a literal fragment before combining it with trusted pattern syntax. It escapes characters that have regex meaning. Replacement strings follow different rules. For instance, a backslash and a digit can refer to a captured group. A replacement function receives a match and returns text directly, so backslashes in its result stay literal. For a plain literal replacement without any pattern logic, consider <code>str.replace</code>.</p>
-<h2>8–16 min · Follow a replacement</h2>
-<p>A shelf uses either a colon or slash between branch and row. Predict which entries change and what happens to a final comma.</p>
+<div>
+  <p>Python University · Pack 17 · Lesson 051 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 051: Literal patterns and replacement callbacks</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_051_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Mar 2, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 050 (named groups and match positions), Lesson 049 (search, match and fullmatch) and Lesson 043 (higher-order functions and closures). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Use <code>re.escape</code> to turn a literal fragment, such as a branch alias, into safe pattern text.</li>
+    <li>Tell pattern syntax, replacement-string syntax and a callback's return value apart.</li>
+    <li>Write a replacement callback that keeps a captured separator.</li>
+    <li>Predict the empty strings that <code>re.split</code> leaves for doubled and trailing delimiters.</li>
+    <li>Explain why a replacement can hit an alias inside a longer name, and fix it with <code>fullmatch</code> on each field.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 050, a reference such as <code>[C-10]</code> has no revision letter. What does <code>hit.group("rev")</code> return for it, and what does <code>findall</code> show for the same field?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: rename one alias</h2>
+  <p>Meridian's East branch used to be called <code>A.2</code>. Shelf notes still say things like <code>A.2:07, Ax2:09,A.2/10,</code>, where a colon or a slash separates the branch from the row. The branch is now called <code>Bay</code>, and a clerk wants every <code>A.2</code> that sits right before a separator renamed, without touching <code>Ax2</code>, which is a different branch.</p>
+  <p>What else could a pattern written as <code>A.2</code> match besides <code>A.2</code>? From Lesson 049 you know the answer: the dot matches <strong>any</strong> character, so <code>Ax2</code> and <code>A-2</code> match too. Today you'll keep a literal fragment literal, see that a replacement has its own small grammar, and keep the empty fields that a reviewer needs to see.</p>
+  <h2>1 · Assign two roles</h2>
+  <p>Two different texts take part in a substitution, and each follows its own rules.</p>
+  <ul>
+    <li><strong>The pattern</strong> is regular expression syntax. A literal fragment that comes from data, such as an alias, must be passed through <code>re.escape</code> before you combine it with trusted pattern syntax. <code>re.escape("A.2")</code> returns <code>A\.2</code>, and <code>re.escape("B+")</code> returns <code>B\+</code>: every character with regex meaning gets a backslash.</li>
+    <li><strong>The replacement string</strong> has a smaller grammar of its own. In <code>re.sub(pattern, r"Bay\1", text)</code>, the <code>\1</code> means "insert group 1 here", and <code>\g&lt;sep&gt;</code> inserts the group named <code>sep</code>. A backslash followed by a digit is <strong>not</strong> literal text.</li>
+    <li><strong>A replacement function</strong>, or <strong>callback</strong>, avoids that grammar entirely. <code>re.sub</code> calls it with each match object and uses whatever string it returns, exactly as returned. Backslashes in its result stay literal.</li>
+  </ul>
+  <p>If no pattern logic is needed at all, <code>str.replace</code> is simpler: <code>"A.2 Ax2".replace("A.2", "Q")</code> gives <code>Q Ax2</code>, because <code>str.replace</code> never treats a dot as special.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which text does <code>re.fullmatch(re.escape("B+"), value)</code> accept?</p>
+      <span class="opt">Only <code>B+</code></span>
+      <span class="opt"><code>B</code>, <code>BB</code> and <code>BBB</code></span>
+      <span class="opt">Both <code>BB</code> and <code>B+</code></span>
+      
+    </div>
+    <div class="q">
+      <p>In <code>re.sub(pattern, r"Bay\1", text)</code>, what does the <code>\1</code> in the replacement string mean?</p>
+      <span class="opt">Insert the text of group 1 from the match</span>
+      <span class="opt">A literal backslash followed by the digit 1</span>
+      <span class="opt">Replace only the first match</span>
+      
+    </div>
+  <h2>2 · Follow a replacement</h2>
+  <p>A shelf uses either a colon or a slash between branch and row. Predict which entries change, what the new text looks like and what happens to the final comma.</p>
 <pre>import re
 def rename(text, old, new):
     if len(text) &gt; 80 or not old:
@@ -42,16 +83,100 @@ note = "A.2:07, Ax2:09,A.2/10,"
 updated = rename(note, "A.2", r"Bay\1")
 print(updated)
 print(re.split(r", *", updated))</pre>
-<p>The literal dot excludes Ax2. The callback keeps each separator and writes the backslash and digit as supplied. The split consumes a comma and any following ordinary spaces. The trailing delimiter leaves an empty string. Keeping it lets a reviewer distinguish a missing field from a shorter record.</p>
-<h2>16–21 min · Find a boundary mistake</h2>
-<p>Try <code>XA.2:07</code>. The pattern can replace an alias inside a longer name. The length check limits the note size but cannot enforce field boundaries. Split first and use fullmatch on each entry when the alias must occupy the whole branch field. Keep patterns simple and place limits before scanning.</p>
-<h2>21–28 min · Design a strict version</h2>
-<p>Accept a comma-separated note up to 80 characters. Require each entry to contain the exact old alias, either separator and two ASCII digits. Reject the entire note if any entry fails. Keep the separator and digits during replacement. Test an alias containing a plus sign, a prefixed alias, an empty field and a literal backslash in the replacement.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain which input belongs in re.escape and which belongs in the callback. Give an example where keeping an empty field prevents a misleading report.</p>
-<p>Save your answer as <code>lesson_051_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The guard runs first: a note over 80 characters or an empty alias raises <code>ValueError</code> before any scanning happens. Then the escaped alias <code>A\.2</code> is joined to a named group that captures one separator. The literal dot excludes <code>Ax2</code>, so only the first and third entries change.</p>
+  <p>The callback <code>change</code> receives each match and returns <code>new</code> plus the captured separator. Because the result comes from a function, the backslash and digit in <code>r"Bay\1"</code> are written <strong>as supplied</strong>. The first line prints <code>Bay\1:07, Ax2:09,Bay\1/10,</code>: each separator survives, and so does the backslash.</p>
+  <p>The split pattern <code>, *</code> consumes a comma and any ordinary spaces after it. The second line prints the list <code>['Bay\\1:07', 'Ax2:09', 'Bay\\1/10', '']</code>. The doubled backslash is just how a list shows a string's <code>repr</code>; each string holds one backslash. The trailing comma leaves an <strong>empty string</strong> at the end. Keeping it lets a reviewer tell a missing field apart from a shorter record.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What would <code>re.sub(re.escape("A.2") + r"(?P&lt;sep&gt;[:/])", r"Bay\1", "A.2:07")</code> return, with a string instead of a callback?</p>
+      <span class="opt"><code>Bay:07</code>: the replacement string reads <code>\1</code> as group 1, the colon</span>
+      <span class="opt"><code>Bay\1:07</code>, the same as the callback</span>
+      <span class="opt">It raises <code>re.error</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What list does <code>re.split(r", *", "A, B,,")</code> return?</p>
+      <span class="opt"><code>['A', 'B', '', '']</code></span>
+      <span class="opt"><code>['A', 'B']</code></span>
+      <span class="opt"><code>['A', 'B', '']</code></span>
+      
+    </div>
+  <h2>3 · Find a boundary mistake</h2>
+  <p>A reviewer runs the same function on <code>XA.2:07</code>, the code for a different branch, and gets <code>XBay\1:07</code>. Trace why:</p>
+  <ul>
+    <li><code>re.sub</code> scans the way <code>search</code> does: it replaces a match <strong>anywhere</strong>, so it finds <code>A.2:</code> inside the longer name <code>XA.2</code>.</li>
+    <li>The length check limits the note size, which keeps the scan cheap, but it can't enforce <strong>field boundaries</strong>.</li>
+    <li><strong>Fix:</strong> split the note into entries first, then use <code>fullmatch</code> on each entry when the alias must occupy the whole branch field. Reject the entire note if any entry fails, instead of renaming the good entries and silently skipping the rest.</li>
+  </ul>
+  <p>Keep patterns simple, and put limits such as the length check <strong>before</strong> scanning. A short note with a plain pattern is easy to reason about; a clever pattern on unlimited input isn't.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>rename("XA.2:07", "A.2", "Bay")</code> return?</p>
+      <span class="opt"><code>XBay:07</code>: the alias inside the longer name is replaced</span>
+      <span class="opt"><code>XA.2:07</code>, unchanged</span>
+      <span class="opt">It raises <code>ValueError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Why is the empty last field from <code>re.split</code> worth keeping?</p>
+      <span class="opt">It shows that the note ended with a delimiter, so a field may be missing</span>
+      <span class="opt">It makes the list the same length as the note</span>
+      <span class="opt"><code>re.split</code> can't remove it</span>
+      
+    </div>
+  <h2>4 · Worked example: escape, then check every field</h2>
+  <p>The note now holds a prefixed alias and a trailing comma. The example compares an unescaped pattern with an escaped one, a replacement string with a callback, then checks each field with <code>fullmatch</code>. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: escape the alias, then check every field
+import re
+note = &quot;A.2:07, Ax2:09,XA.2:08, A.2/10,&quot;
+alias = re.escape(&quot;A.2&quot;)
+print(alias)
+loose = re.compile(&quot;A.2&quot; + r&quot;(?P&lt;sep&gt;[:/])&quot;)
+safe = re.compile(alias + r&quot;(?P&lt;sep&gt;[:/])&quot;)
+print(loose.sub(r&quot;Q\g&lt;sep&gt;&quot;, note))
+print(safe.sub(r&quot;Q\g&lt;sep&gt;&quot;, note))
+print(safe.sub(lambda hit: r&quot;Q\1&quot; + hit.group(&quot;sep&quot;), note))
+entry = re.compile(alias + r&quot;[:/][0-9]{2}&quot;)
+for field in re.split(r&quot;, *&quot;, note):
+    print(repr(field), bool(entry.fullmatch(field)))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The unescaped pattern renames <code>Ax2</code> as well, because its dot matches the <code>x</code>. The escaped pattern leaves <code>Ax2</code> alone, but <strong>both</strong> still change <code>XA.2</code> into <code>XQ</code>: escaping fixes the dot, not the boundary. In the replacement string, <code>\g&lt;sep&gt;</code> is a group reference, so the separators come back; in the callback, <code>r"Q\1"</code> is returned as plain text, backslash included.</p>
+  <p>The loop is the strict check. <code>fullmatch</code> rejects <code>Ax2:09</code> and the prefixed <code>XA.2:08</code>, and the empty last field fails too, so a strict function would reject this whole note. A reviewer sees exactly which fields are wrong.</p>
+  <p>Now change the note's ending from <code>A.2/10,</code> to <code>A.2/10</code>, with no trailing comma. Predict which line of the loop disappears.</p>
+  <h2>5 · Literal patterns and replacements on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A callback returns <code>r"X\1"</code> for each match. What does <code>re.sub(r"(A)", lambda m: r"X\1", "AA")</code> return?</p>
+      <span class="opt"><code>X\1X\1</code>: a callback's result is used literally</span>
+      <span class="opt"><code>XAXA</code></span>
+      <span class="opt">It raises <code>re.error</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Grammar</th><th>Today's job</th></tr>
+    <tr><td><code>re.escape(old)</code></td><td>turns data into literal pattern text</td><td>keep <code>.</code> and <code>+</code> in an alias literal</td></tr>
+    <tr><td>pattern syntax</td><td><code>[:/]</code>, <code>(?P&lt;sep&gt;...)</code>, <code>[0-9]{2}</code></td><td>describe what may follow the alias</td></tr>
+    <tr><td>replacement string</td><td><code>\1</code> and <code>\g&lt;sep&gt;</code> insert groups</td><td>reuse captured text</td></tr>
+    <tr><td>callback</td><td>returns plain text, used as is</td><td>build the new text in Python</td></tr>
+    <tr><td><code>re.split(r", *", note)</code></td><td>keeps empty fields</td><td>show missing and trailing entries</td></tr>
+    <tr><td><code>fullmatch</code> on each field</td><td>the field must be the whole match</td><td>enforce field boundaries</td></tr>
+  </table>
+  <p>The rule for the day: <strong>escape data that goes into a pattern, return replacement text from a callback, and check each field's boundaries with <code>fullmatch</code> before you rename anything.</strong></p>
+  <p><strong>Independent practice</strong> Write a strict <code>rename_note(note, old, new)</code>. Accept a comma-separated note of at most 80 characters. Require every entry to be exactly the old alias, a colon or slash, and two ASCII digits; if any entry fails, raise <code>ValueError</code> for the whole note. Keep the separator and digits during the replacement. Predict and then test an alias containing a plus sign, a prefixed alias, an empty field and a new name containing a literal backslash.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain which input belongs in <code>re.escape</code> and which belongs in the callback. Give an example where keeping an empty field prevents a misleading report.</strong> Save your answer to <code>submissions/lesson_051_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/re.html#re.sub"><code>re.sub</code></a> in the <code>re</code> module documentation. Find the paragraph on backreferences such as <code>\g&lt;name&gt;</code> in the replacement string, and the sentence that says what happens when the replacement is a function. Then skim <a href="https://docs.python.org/3/library/re.html#re.escape"><code>re.escape</code></a>. Pairs with Sections 1, 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-020, catalog code checks, is due <strong>Wed Mar 3, 11:59 p.m. CT</strong>. The Pack 17 lab, Meridian shelf notes, and the Pack 17 quiz are on <strong>Sat Apr 17</strong>. Pack 18 starts on Wed Mar 3 with <a href="../week_18/class_052.html">Lesson 052: field width and precision</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.sub">Python Standard Library · re.sub</a></p>
+</div>
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.sub">Python Standard Library · re.sub</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+
+</body></html>

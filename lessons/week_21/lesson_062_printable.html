@@ -19,17 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L062 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L062 · Risk and decision records</h1>
-<p>Wednesday, Mar 17, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the backport</h2>
-<p>The stable release needs a fix whose helper is missing. What must happen first? Today you will distinguish risks from blockers, compare alternatives and write a decision that another maintainer can revisit.</p>
-<h2>3–8 min · Name the uncertainty</h2>
-<p>A dependency is something the work relies on, such as a tested converter. An assumption is something you provisionally believe, such as every branch using the same record layout. A risk is an uncertain event with consequences. A blocker already stops a required step. Record the owner, evidence, likelihood, impact, mitigation, next check and trigger for escalation. Revisit the record as evidence changes.</p>
-<h2>8–16 min · Compare two choices</h2>
-<p>Meridian estimates time spent over one release. The direct fix costs one hour and has a one-in-four chance of eight extra hours of rework. A staged fix costs two hours and has a one-in-ten chance of five extra hours. Assume one possible rework event per option. Predict each expected total and identify the missing release condition.</p>
+<div>
+  <p>Python University · Pack 21 · Lesson 062 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 062: Risk and decision records</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_062_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Mar 17, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 061 (branches and release history), Lesson 016 (dictionaries and <code>.get()</code>) and Lesson 017 (comprehensions). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a dependency, an assumption, a risk and a blocker apart, and say what to record for each.</li>
+    <li>Compute an expected total for an option, and explain why an average can't guarantee a deadline.</li>
+    <li>Use <code>all()</code> on a checklist without being fooled by an empty dictionary or a missing key.</li>
+    <li>Show how a changed estimate can change a decision.</li>
+    <li>Write a decision record that another maintainer can revisit, with updates for two audiences.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 061, the stable release needs a fix whose helper is missing. What must happen first?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two ways to ship the fix</h2>
+  <p>The backport from Lesson 061 can be done two ways. A <strong>direct</strong> fix is quick but might need rework. A <strong>staged</strong> fix, which moves the helper first, takes longer but is less likely to go wrong. Meanwhile, the release also needs a backup and a successful restore test.</p>
+  <p>Today you'll separate the things that might go wrong from the things that already stop the release, compare the two options with numbers, and write a decision that another maintainer can revisit when the facts change.</p>
+  <h2>1 · Name the uncertainty</h2>
+  <p>Four words get mixed up in release meetings. Keep them apart:</p>
+  <ul>
+    <li>A <strong>dependency</strong> is something the work relies on, such as a tested converter or <code>C</code>'s helper.</li>
+    <li>An <strong>assumption</strong> is something you provisionally believe, such as every branch using the same record layout. It needs evidence.</li>
+    <li>A <strong>risk</strong> is an uncertain event with consequences: the direct fix <em>might</em> need eight hours of rework.</li>
+    <li>A <strong>blocker</strong> already stops a required step: the restore test <em>has</em> failed.</li>
+  </ul>
+  <p>For each item, record the <strong>owner</strong>, the <strong>evidence</strong>, the <strong>likelihood</strong> and <strong>impact</strong>, the <strong>mitigation</strong>, the <strong>next check</strong> and the <strong>trigger for escalation</strong>. Revisit the record as the evidence changes; an assumption that gets disproved can turn into a blocker overnight.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>"Every branch uses the same record layout," and nobody has checked yet. What is it?</p>
+      <span class="opt">An assumption: it needs evidence</span>
+      <span class="opt">A blocker: it stops the release now</span>
+      <span class="opt">A dependency: the release relies on it</span>
+      
+    </div>
+    <div class="q">
+      <p>The mandatory restore test ran this morning and failed. What is it now?</p>
+      <span class="opt">A blocker</span>
+      <span class="opt">A risk with a low likelihood</span>
+      <span class="opt">An assumption</span>
+      
+    </div>
+  <h2>2 · Compare two choices</h2>
+  <p>Meridian estimates the time spent over one release. The direct fix costs one hour and has a one-in-four chance of eight extra hours of rework. The staged fix costs two hours and has a one-in-ten chance of five extra hours. Assume each option has at most one rework event. Predict each expected total, and identify the missing release condition.</p>
 <pre>def expected_hours(planned, chance, rework):
     return planned + chance * rework
 print(expected_hours(1, 0.25, 8))
@@ -37,16 +79,106 @@ print(expected_hours(2, 0.10, 5))
 checks = {"backup": True, "restore test": False}
 print(bool(checks) and all(checks.values()))
 print([name for name, passed in checks.items() if not passed])</pre>
-<p>The estimates are three and two and a half hours. Averages cannot guarantee a deadline. Meridian requires a successful restore test before either release. Its absence blocks the release even when an option looks attractive. The guard against an empty dictionary prevents vacuous success. A real checklist must also verify every required key is present.</p>
-<h2>16–21 min · Challenge the estimate</h2>
-<p>Change the direct option's probability to one in ten. Recalculate and explain why the preference changes. Identify evidence you would seek before trusting that estimate. Discuss how duplicated fixes across two release branches could increase future maintenance effort.</p>
-<h2>21–28 min · Write a decision record</h2>
-<p>Give the record a date and owner. State the goal, alternatives, assumption, estimate, decision, consequence and review trigger. Assign the restore test to the release engineer. If it still fails at the deadline, escalate to the release lead. Write two updates. Give maintainers the failing check and next diagnostic. Give desk staff the service impact and next update time.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Which fact blocks release right now? Which estimate could change the implementation choice? Explain why recording the rejected alternative helps the next maintainer.</p>
-<p>Save your answer as <code>lesson_062_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The <strong>expected</strong> total weighs the extra work by its chance: <code>1 + 0.25 * 8</code> is <code>3.0</code>, and <code>2 + 0.10 * 5</code> is <code>2.5</code>. Both print as floats, because multiplying by a float gives a float. On average the staged fix is cheaper. But an average can't guarantee a deadline: in a release where the rework happens, the direct fix takes nine hours, not three.</p>
+  <p>The third line prints <code>False</code>. <code>bool(checks)</code> is <code>True</code> because the dictionary isn't empty, and <code>all(checks.values())</code> is <code>False</code> because one value is <code>False</code>. The last line lists the checks that didn't pass: <code>['restore test']</code>. That's the missing condition. Meridian requires a successful restore test before <strong>either</strong> release, so its absence blocks the release even when an option looks attractive.</p>
+  <p>Why the <code>bool(checks)</code> guard? <code>all()</code> returns <code>True</code> for an empty iterable, because no element is false. Without the guard, a checklist with nothing in it would "pass." The guard isn't enough, though: a real checklist must also verify that every <strong>required</strong> key is present.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>all({}.values())</code> return?</p>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>False</code></span>
+      <span class="opt">It raises <code>ValueError</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>checks</code> is <code>{"backup": True}</code>, with the restore test never recorded. What does <code>bool(checks) and all(checks.values())</code> give?</p>
+      <span class="opt"><code>True</code>, even though a required check is missing</span>
+      <span class="opt"><code>False</code>, because the restore test is missing</span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+  <h2>3 · Challenge the estimate</h2>
+  <p>Change the direct option's probability to one in ten and recalculate: <code>1 + 0.10 * 8</code> is <code>1.8</code>, which now beats the staged fix's <code>2.5</code>. The preference flips, and nothing about the code changed; only one estimate did. That's why the decision record should say <strong>which</strong> estimate drove the choice.</p>
+  <p>Before you trust a one-in-ten estimate, look for evidence: how often similar fixes needed rework, whether the tests cover the failing route, and whether the person estimating has seen this code. Also count costs the formula ignores. If the fix is duplicated across two release branches, every future change to it has to be made twice, and the copies can drift apart.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The direct fix's chance drops to <code>0.10</code>. What is its expected total now, and which option is cheaper on average?</p>
+      <span class="opt"><code>1.8</code>; the direct fix is cheaper</span>
+      <span class="opt"><code>3.0</code>; the staged fix is still cheaper</span>
+      <span class="opt"><code>1.8</code>; the staged fix is still cheaper</span>
+      
+    </div>
+    <div class="q">
+      <p>Which estimate, if it changed, could flip the choice between the two options?</p>
+      <span class="opt">The direct fix's chance of rework</span>
+      <span class="opt">The name of the release engineer</span>
+      <span class="opt">Whether <code>checks</code> is a dictionary or a list</span>
+      
+    </div>
+  <h2>4 · Worked example: a checklist that can't pass by accident</h2>
+  <p>This version reports a worst case next to each average, and replaces the one-line check with <code>blockers</code>, which names every required check that is missing or not exactly <code>True</code>. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: expected hours, then a checklist that can&#x27;t pass by accident
+def expected_hours(planned, chance, rework):
+    return planned + chance * rework
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/functions.html#all">Python Built-in Functions · all</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+options = {&quot;direct&quot;: (1, 0.25, 8), &quot;staged&quot;: (2, 0.10, 5)}
+for name, (planned, chance, rework) in options.items():
+    print(name, expected_hours(planned, chance, rework), &quot;worst&quot;, planned + rework)
+
+REQUIRED = {&quot;backup&quot;, &quot;restore test&quot;}
+
+def blockers(checks):
+    missing = sorted(REQUIRED - checks.keys())
+    failed = sorted(name for name, passed in checks.items() if passed is not True)
+    return missing + failed
+
+cases = [
+    {},
+    {&quot;backup&quot;: True},
+    {&quot;backup&quot;: True, &quot;restore test&quot;: False},
+    {&quot;backup&quot;: True, &quot;restore test&quot;: 1},
+    {&quot;backup&quot;: True, &quot;restore test&quot;: True},
+]
+for checks in cases:
+    print(all(checks.values()), blockers(checks))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Compare the two columns. <code>all()</code> says <code>True</code> for four of the five cases, but only the last one is really ready. The empty dictionary and the half-filled one pass <code>all()</code> because the missing checks are simply not there to be false. <code>REQUIRED - checks.keys()</code> catches them: a dictionary's keys view supports set operations. The fourth case records <code>1</code> instead of <code>True</code>; <code>all()</code> accepts it because <code>1</code> is truthy, while <code>passed is not True</code> insists on the actual value <code>True</code>.</p>
+  <p>Now add <code>"license": True</code> to <code>REQUIRED</code>, and predict which cases gain a blocker.</p>
+  <h2>5 · Decisions on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does <code>blockers</code> compare <code>REQUIRED</code> with <code>checks.keys()</code> instead of relying on <code>all(checks.values())</code>?</p>
+      <span class="opt"><code>all()</code> can't see a check that was never recorded</span>
+      <span class="opt"><code>all()</code> is slower on dictionaries</span>
+      <span class="opt"><code>checks.keys()</code> sorts the names</span>
+      
+    </div>
+  <table>
+    <tr><th>Term</th><th>Meaning</th><th>Today's example</th></tr>
+    <tr><td>dependency</td><td>the work relies on it</td><td><code>C</code>'s helper</td></tr>
+    <tr><td>assumption</td><td>believed, not yet shown</td><td>every branch uses one record layout</td></tr>
+    <tr><td>risk</td><td>might happen, with a cost</td><td>eight hours of rework, chance 0.25</td></tr>
+    <tr><td>blocker</td><td>already stops a required step</td><td>the failed restore test</td></tr>
+    <tr><td>expected total</td><td><code>planned + chance * rework</code></td><td>3.0 and 2.5 hours, not a guarantee</td></tr>
+    <tr><td><code>all(...)</code></td><td><code>True</code> when nothing is false, even when empty</td><td>pair it with a required-key check</td></tr>
+  </table>
+  <p>The rule for the day: <strong>an estimate ranks the options, but a failed required check blocks all of them. Check that required evidence is present, not just that nothing recorded is false.</strong></p>
+  <p><strong>Write a decision record.</strong> Give it a date and an owner. State the goal, the alternatives, the key assumption, the estimates, the decision, its consequence and a review trigger, such as "revisit if the rework chance is re-estimated." Assign the restore test to the release engineer. If it still fails at the deadline, escalate to the release lead. Then write two short updates: give maintainers the failing check and the next diagnostic, and give desk staff the service impact and the time of the next update.</p>
+  <p><strong>Independent practice</strong> Extend <code>blockers</code> so it also reports, separately, any recorded check that isn't in <code>REQUIRED</code>. Test it on the five cases above and on a checklist with an extra <code>"notes": True</code>. Then explain why the decision record should keep the rejected alternative's costs, and the reason it was rejected, even after the release ships.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Which fact blocks the release right now? Which estimate could change the implementation choice? Explain why recording the rejected alternative helps the next maintainer.</strong> Save your answer to <code>submissions/lesson_062_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/functions.html#all"><code>all</code></a> in the built-in functions. Read the equivalent loop shown there, and find the line that makes an empty iterable return <code>True</code>. Then read the entry for <code>any</code>, a little further down, and predict what <code>any({}.values())</code> returns. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-024, the backport review, is due <strong>Fri Mar 19, 11:59 p.m. CT</strong>; its release and escalation notes use today's record. On Thu Mar 18, continue with <a href="class_063.html">Lesson 063: reviewing AI-assisted changes</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/functions.html#all">Python Built-in Functions · all</a></p>
+</div>
+
+
+</body></html>

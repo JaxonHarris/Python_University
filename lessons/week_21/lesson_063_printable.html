@@ -19,34 +19,167 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L063 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L063 · Reviewing AI-assisted changes</h1>
-<p>Thursday, Mar 18, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the acceptance rule</h2>
-<p>Meridian accepts exact integers from zero through nine as copy counts. A generated suggestion passes examples for three and ten. What evidence is still missing? Today you will assess an AI proposal against the contract and decide whether a human reviewer should accept it.</p>
-<h2>3–9 min · Bound the request</h2>
-<p>A coding assistant can suggest tests or explain a function. Retrieval tools add selected reference material, which may be stale. An agent can take actions such as editing files. Choose the least access needed. For an unfamiliar project, start with an approved read-only map of callers, dependencies and tests. Check the map against source before proposing changes.</p>
-<p>Draft a request giving the function contract, Python version, approved excerpts, permitted files and forbidden changes. Ask first for assumptions and edge cases, then for a small proposed patch with tests. Follow organizational tool and data policies. Keep credentials, private records and unapproved proprietary code out of prompts. Use only this fictional example today.</p>
-<h2>9–16 min · Check a proposed change</h2>
-<p>The fixture below is a reviewed classroom example. Predict which comparisons will disagree. Determine expected values from the contract before reading the implementation.</p>
+<div>
+  <p>Python University · Pack 21 · Lesson 063 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 063: Reviewing AI-assisted changes</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_063_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Mar 18, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 062 (risk and decision records), Lesson 057 (unittest assertions) and Lesson 028 (inheritance, including <code>bool</code> as a subclass of <code>int</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Choose the least access an AI tool needs: a suggestion, a read-only map, or an agent that edits files.</li>
+    <li>Write a bounded request that gives the contract, the Python version, approved excerpts and forbidden changes.</li>
+    <li>Derive expected results from the contract before reading a proposed implementation.</li>
+    <li>Explain why <code>isinstance(True, int)</code> is <code>True</code>, and why that lets a boolean slip past a range check.</li>
+    <li>Use <code>subTest</code> to report every failing boundary separately, and record who decides.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 062, which fact blocked the release even though both options had reasonable expected hours?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a suggestion that looks right</h2>
+  <p>Meridian accepts <strong>exact integers from zero through nine</strong> as copy counts. A coding assistant generated a validation function, and it passes the two examples someone tried: it accepts three and rejects ten. What evidence is still missing?</p>
+  <p>Today you'll assess that AI proposal against the contract, find the cases it gets wrong, and decide whether a human reviewer should accept it. No live AI call or repository action is needed; everything is a fictional classroom example.</p>
+  <h2>1 · Bound the request</h2>
+  <p>AI tools offer different levels of access:</p>
+  <ul>
+    <li>A <strong>coding assistant</strong> can suggest tests or explain a function. You copy what you want.</li>
+    <li><strong>Retrieval</strong> tools add selected reference material to a request. That material may be stale.</li>
+    <li>An <strong>agent</strong> can take actions, such as editing files or running commands.</li>
+  </ul>
+  <p>Choose the <strong>least access</strong> the task needs. For an unfamiliar project, start with an approved, read-only map of callers, dependencies and tests, and check that map against the source before you propose changes. Read-only access can't make unintended edits.</p>
+  <p>A good request gives the function's contract, the Python version, the approved excerpts, the files that may change and the changes that are forbidden. Ask first for assumptions and edge cases, and only then for a small proposed patch with tests. Follow your organization's tool and data policies: keep credentials, private records and unapproved proprietary code out of prompts. Today, use only this fictional example.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>You need to know which modules call the copy-count validator in a project you've never seen. Which tool fits best?</p>
+      <span class="opt">A read-only retrieval assistant, checked against the actual source</span>
+      <span class="opt">An agent with write access to the repository</span>
+      <span class="opt">No tool: guess from the file names</span>
+      
+    </div>
+    <div class="q">
+      <p>Which of these belongs in a prompt about Meridian's validator?</p>
+      <span class="opt">The contract: exact integers from 0 through 9</span>
+      <span class="opt">A patron's borrowing record, to make the example realistic</span>
+      <span class="opt">The repository's deploy credentials</span>
+      
+    </div>
+  <h2>2 · Check a proposed change</h2>
+  <p>The fixture below is a reviewed classroom example. Each case pairs a value with the result the <strong>contract</strong> requires. Work out those expected values from the contract before you read the implementation. Then predict which comparisons will disagree.</p>
 <pre>def proposal(value):
     return isinstance(value, int) and 0 &lt; value &lt;= 9
 cases = [(0, True), (3, True), (9, True), (10, False), (True, False)]
 for value, expected in cases:
     if proposal(value) != expected:
         print(repr(value), expected)</pre>
-<p>The proposal rejects zero and accepts True. A plausible explanation cannot outweigh either counterexample. Check the documented relationship between bool and int. Use independent tests with exact expected results, including cases the assistant omitted.</p>
-<h2>16–22 min · Review the cost</h2>
-<p>Check that cited APIs exist in the supported version. Look for extra dependencies, lost validation, wider permissions, licensing gaps and unexplained copied code. Compare time saved drafting with verification, maintenance and potential rework. A ten-minute draft that requires an hour of repair may lose to a small manual change.</p>
-<h2>22–28 min · Make a review record</h2>
-<p>Write the tool and source provenance, approved scope, observed failures, required correction, retest plan and human decision owner. Record a concise rationale without copying sensitive inputs. Under Meridian policy a maintainer must approve any commit and a release lead must approve deployment. Stop for review when scope expands or licensing remains unresolved. No live AI call or repository action is needed.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write one subTest per boundary in a scratch test loop. Explain which evidence supports acceptance and who remains responsible for the final change.</p>
-<p>Save your answer as <code>lesson_063_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The loop prints only disagreements, so two lines appear: <code>0 True</code> and <code>True False</code>. Zero fails because <code>0 &lt; 0</code> is <code>False</code>: the proposal wrote <code>&lt;</code> where the contract says "from zero." The boolean is the surprising one. <code>bool</code> is a <strong>subclass</strong> of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, and <code>True</code> equals <code>1</code>, so <code>0 &lt; True &lt;= 9</code> is also <code>True</code>. The proposal accepts <code>True</code> as a copy count, and the contract says it shouldn't.</p>
+  <p>A plausible explanation from the assistant can't outweigh either counterexample. Check the documented relationship between <code>bool</code> and <code>int</code> yourself, and use independent tests with exact expected results, including cases the assistant never tried.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>isinstance(False, int)</code> return?</p>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>False</code></span>
+      <span class="opt">It raises <code>TypeError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What would <code>proposal(False)</code> return?</p>
+      <span class="opt"><code>False</code>, because <code>0 &lt; False</code> is <code>False</code></span>
+      <span class="opt"><code>True</code>, because <code>False</code> is an <code>int</code></span>
+      <span class="opt">It raises <code>TypeError</code></span>
+      
+    </div>
+  <h2>3 · Review the cost</h2>
+  <p>Passing tests is only part of a review. Check that every API the suggestion cites really exists in the supported Python version. Look for new dependencies, validation that quietly disappeared, wider permissions, licensing gaps and copied code that nobody can explain.</p>
+  <p>Then compare costs honestly. Time saved drafting has to be weighed against time spent verifying, maintaining and possibly reworking. A ten-minute draft that needs an hour of repair may lose to a small manual change. Here, the fix is one comparison and one type check: writing it by hand is quicker than asking an agent for write access.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A generated patch calls a function you've never seen, and it passes only the tests the assistant wrote. What should you check first?</p>
+      <span class="opt">That the function exists in the official documentation for the supported version</span>
+      <span class="opt">That the assistant sounded confident</span>
+      <span class="opt">That the patch is shorter than the original</span>
+      
+    </div>
+    <div class="q">
+      <p>Why do tests written from the contract carry more weight than tests the assistant wrote?</p>
+      <span class="opt">They're independent: they can catch cases the assistant never considered</span>
+      <span class="opt">They run faster</span>
+      <span class="opt">The assistant's tests can't use <code>assertEqual</code></span>
+      
+    </div>
+  <h2>4 · Worked example: one subTest per boundary</h2>
+  <p>A loop that prints disagreements stops being useful when it lives in a test suite. <code>subTest</code> lets one test method check many cases, and reports <strong>each</strong> failing case separately instead of stopping at the first one. This example runs the same boundary test against the proposal and against a corrected <code>accept</code>, and collects the results in a <code>TestResult</code> instead of printing a test report. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one subTest per boundary, two candidates
+import unittest
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.subTest">Python Standard Library · unittest subTest</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def proposal(value):
+    return isinstance(value, int) and 0 &lt; value &lt;= 9
+
+def accept(value):
+    return type(value) is int and 0 &lt;= value &lt;= 9
+
+cases = [(-1, False), (0, True), (9, True), (10, False),
+         (True, False), (3.0, False), (&quot;3&quot;, False)]
+
+class CopyCount(unittest.TestCase):
+    check = staticmethod(proposal)
+
+    def test_boundaries(self):
+        for value, expected in cases:
+            with self.subTest(value=value):
+                self.assertIs(self.check(value), expected, f&quot;value={value!r}&quot;)
+
+class FixedCount(CopyCount):
+    check = staticmethod(accept)
+
+for case in [CopyCount, FixedCount]:
+    result = unittest.TestResult()
+    unittest.defaultTestLoader.loadTestsFromTestCase(case).run(result)
+    print(case.__name__, &quot;tests run:&quot;, result.testsRun, &quot;failures:&quot;, len(result.failures))
+    for test, trace in result.failures:
+        print(&quot;  &quot;, trace.strip().splitlines()[-1])</pre>
+      <div> </div>
+      
+    </div>
+  <p>One test method ran for each class, but the proposal produced <strong>two</strong> failures, one per failing <code>subTest</code>. Without <code>subTest</code>, the first failed assertion would end the method, and you'd never see the boolean case. <code>type(value) is int</code> rejects <code>True</code>, because the type of <code>True</code> is exactly <code>bool</code>. The extra cases, <code>-1</code>, <code>3.0</code> and <code>"3"</code>, came from the contract, not from the assistant, and both candidates handle them. <code>assertIs</code> insists on the actual objects <code>True</code> and <code>False</code>, so a function returning <code>1</code> would fail too.</p>
+  <p><strong>Make a review record.</strong> Write the tool and source provenance, the approved scope, the observed failures, the required correction, the retest plan and the human decision owner. Keep the rationale short, and don't copy sensitive inputs into it. Under Meridian policy, a maintainer must approve any commit and a release lead must approve deployment. Stop for review when the scope expands or licensing remains unresolved. The tool never owns the decision.</p>
+  <h2>5 · AI-assisted review on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The corrected function passes every boundary test. Who is responsible for the change that gets committed?</p>
+      <span class="opt">The human maintainer who approves it</span>
+      <span class="opt">The AI tool that wrote it</span>
+      <span class="opt">Nobody, because the tests passed</span>
+      
+    </div>
+  <table>
+    <tr><th>Step</th><th>Question to ask</th><th>Today's evidence</th></tr>
+    <tr><td>scope</td><td>What's the least access that works?</td><td>read-only map before any edits</td></tr>
+    <tr><td>request</td><td>Did I give the contract and the limits?</td><td>0 through 9, exact integers, Python 3.9+</td></tr>
+    <tr><td>expected values</td><td>Did they come from the contract?</td><td><code>0</code> accepted, <code>True</code> rejected</td></tr>
+    <tr><td>independent tests</td><td>Do they cover cases the tool skipped?</td><td><code>-1</code>, <code>3.0</code>, <code>"3"</code> with <code>subTest</code></td></tr>
+    <tr><td>record and decision</td><td>Who approves, and on what evidence?</td><td>maintainer commits, release lead deploys</td></tr>
+  </table>
+  <p>The rule for the day: <strong>decide the expected results from the contract, test the proposal against them independently, and keep the decision with a named human.</strong></p>
+  <p><strong>Independent practice</strong> Add <code>9.0</code>, <code>-0</code> and <code>None</code> to <code>cases</code>, and predict the expected result for each from the contract before you run the suite. Then write a third candidate that uses <code>isinstance(value, int) and not isinstance(value, bool)</code> and run the same test against it. Finally, list two things in today's review record that you would <strong>not</strong> paste into an AI prompt, and say why.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write one <code>subTest</code> per boundary in a scratch test loop. Explain which evidence supports acceptance, and who remains responsible for the final change.</strong> Save your answer to <code>submissions/lesson_063_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/unittest.html#distinguishing-test-iterations-using-subtests">Distinguishing test iterations using subtests</a> in the <code>unittest</code> documentation, and the <a href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.subTest"><code>subTest</code></a> method itself. Note how a failing subtest is reported, and why the remaining cases still run. Pairs with Section 4.</p>
+  <p><strong>Coming up:</strong> HW-024, the backport review, is due <strong>Fri Mar 19, 11:59 p.m. CT</strong>. The Pack 21 lab, a Meridian release review with counterexamples and a decision record, and the Pack 21 quiz are on <strong>Sat May 15</strong>. Pack 22 starts on Fri Mar 19 with <a href="../week_22/class_064.html">Lesson 064: which interpreter runs the report?</a></p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/unittest.html#unittest.TestCase.subTest">Python Standard Library · unittest subTest</a></p>
+</div>
+
+
+</body></html>

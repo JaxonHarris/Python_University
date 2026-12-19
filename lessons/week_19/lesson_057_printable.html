@@ -19,17 +19,54 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L057 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L057 · Statement and branch coverage</h1>
-<p>Wednesday, Mar 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall an unchecked claim</h2>
-<p>A library offers one extra loan slot when a branch has at least ten copies. A test checks a branch with twelve. What could still go wrong for ten? Today you will distinguish three kinds of evidence. Track which statements ran, which decisions went each way and which results were verified.</p>
-<h2>3–8 min · Draw the paths</h2>
-<p>Statement coverage counts executed statements against the statements in scope. Branch coverage asks which possible transfers of control occurred. For this lesson count only the four executable lines inside slots and the two possible outcomes of its single if. Draw arrows from that decision to the increment and directly to the return. These hand counts exclude the function header and test code.</p>
-<h2>8–16 min · Find a surviving mistake</h2>
-<p>Cover the last five lines beginning with the second print. Trace only the first call. Then uncover the rest. Predict the two booleans in each row before you run the example.</p>
+<div>
+  <p>Python University · Pack 19 · Lesson 057 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 057: Statement and branch coverage</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_057_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Mar 10, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 056 (linting with syntax trees), Lesson 035 (repeatable tests with <code>unittest</code>) and Lesson 004 (decisions with <code>if</code>, <code>elif</code> and <code>else</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Count statement coverage and branch coverage for a small function by hand.</li>
+    <li>Draw both arrows out of an <code>if</code> and say which inputs take each one.</li>
+    <li>Explain why a test set can reach every line and both outcomes and still miss a mistake.</li>
+    <li>Read the counts that <code>python3 -m trace --count</code> writes, and say what they leave out.</li>
+    <li>Choose boundary inputs, with expected values taken from the written rule, that expose a changed comparison.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 056, you added a docstring to <code>copies</code> and the DOC1 report came back empty. Does that show that <code>copies</code> works?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a threshold at ten</h2>
+  <p>Meridian Library's loan rule says: a branch gets <strong>two</strong> loan slots for a title, plus <strong>one extra slot</strong> when it has <strong>at least ten copies</strong>. A teammate wrote a test that checks a branch with twelve copies, and it passes.</p>
+  <p>What could still go wrong for a branch with exactly ten? Lesson 056 showed that a clean lint report doesn't prove that code works. Today you'll see that running every line doesn't prove it either. You'll separate three kinds of evidence: <strong>which statements ran</strong>, <strong>which way each decision went</strong> and <strong>which results were checked</strong> against the rule.</p>
+  <h2>1 · Count lines and outcomes</h2>
+  <p><strong>Statement coverage</strong> compares the statements that ran with the statements in scope. <strong>Branch coverage</strong> asks a different question: at each decision, which of the possible transfers of control actually happened?</p>
+  <p>For this lesson, the scope is the four executable lines inside <code>slots</code> (<code>total = 2</code>, the <code>if</code>, the increment and the <code>return</code>) and the two possible outcomes of its single <code>if</code>. The <code>def</code> header and the test code don't count. Real tools choose their own scope, which is one reason their percentages differ from hand counts.</p>
+  <p>Draw the decision on paper. From <code>if copies &gt;= 10:</code> draw one arrow labeled <strong>true</strong> to <code>total += 1</code>, and one labeled <strong>false</strong> straight down to <code>return total</code>. The false arrow skips a line, so a test that only ever takes the true arrow still reaches all four lines. That's why branch coverage can be lower than statement coverage.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>For <code>slots(12)</code> alone, how much of the scope is covered?</p>
+      <span class="opt">4 of 4 lines, and 1 of 2 outcomes</span>
+      <span class="opt">4 of 4 lines, and 2 of 2 outcomes</span>
+      <span class="opt">3 of 4 lines, and 1 of 2 outcomes</span>
+      
+    </div>
+    <div class="q">
+      <p>For <code>slots(5)</code> alone, which line is never reached?</p>
+      <span class="opt"><code>total += 1</code>: the false arrow goes straight to <code>return total</code></span>
+      <span class="opt"><code>return total</code></span>
+      <span class="opt"><code>if copies &gt;= 10:</code></span>
+      
+    </div>
+  <h2>2 · Find a surviving mistake</h2>
+  <p>Cover the last five lines, starting with the second <code>print</code>. Trace only the first call. Then uncover the rest. <code>changed</code> is a teammate's "simplified" version. Predict the two booleans in each row before you run the example.</p>
 <pre>def slots(copies):
     total = 2
     if copies &gt;= 10:
@@ -41,16 +78,124 @@ def changed(copies):
     return 2 + int(copies &gt; 10)
 for count, expected in [(12, 3), (5, 2), (10, 3)]:
     print(count, slots(count) == expected, changed(count) == expected)</pre>
-<p>The first call visits four of four lines but just one decision outcome. Five exercises the other outcome. Both cases agree with the altered comparison. Only ten exposes it. The expected result comes from the written rule. Comparing the function to itself would provide no independent check.</p>
-<h2>16–21 min · Measure and interpret</h2>
-<p>Save the worked example as <code>slots.py</code> in a scratch folder. Run <code>python3 -m trace --count --summary -C . slots.py</code> there or annotate the listing by hand. The standard library trace command executes that example and writes annotated counts. Inspect slots in the cover file. Its increment runs fewer times than its return. The whole-file percentage uses a different scope from our four lines. Counts alone do not show every branch transition.</p>
-<h2>21–28 min · Strengthen a test suite</h2>
-<p>Write unittest assertions for nine, ten and eleven copies. Run them on slots. In a separate scratch version change the comparison to strict greater-than and predict the failure. Restore the original. Write down which assertion detected the change and which two passed. Would testing only zero and a hundred detect it?</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State the difference between reaching a line and checking an outcome. Give a test set that visits both branches yet misses the threshold mistake.</p>
-<p>Save your answer as <code>lesson_057_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first two lines print <code>3</code> and <code>2</code>. <code>slots(12)</code> runs all four lines but takes only the true outcome. <code>slots(5)</code> takes the false outcome, so together the two calls give full statement <strong>and</strong> branch coverage.</p>
+  <p>The table prints <code>12 True True</code>, <code>5 True True</code> and <code>10 True False</code>. <code>changed</code> uses <code>&gt;</code> instead of <code>&gt;=</code>, and it agrees with the rule for 12 and for 5, because the two comparisons only disagree <strong>at</strong> ten. <code>int(True)</code> is <code>1</code> and <code>int(False)</code> is <code>0</code>, so for ten <code>changed</code> returns <code>2 + 0</code>, which is 2. Only the boundary case exposes it.</p>
+  <p>Look at where each <code>expected</code> value comes from: the written rule, "at least ten copies earns an extra slot." Writing <code>expected = slots(10)</code> would compare the function with itself, so it could never disagree with it. An independent expected value is what turns a line that <strong>ran</strong> into a result that was <strong>checked</strong>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which test set reaches both outcomes of the <code>if</code> but still can't tell <code>slots</code> from <code>changed</code>?</p>
+      <span class="opt">5 and 12</span>
+      <span class="opt">9, 10 and 11</span>
+      <span class="opt">10 alone</span>
+      
+    </div>
+    <div class="q">
+      <p>Why should the expected value for ten be <code>3</code>, and not whatever <code>slots(10)</code> returns?</p>
+      <span class="opt">It comes from the written rule, so it can disagree with a wrong function</span>
+      <span class="opt"><code>slots(10)</code> raises an error</span>
+      <span class="opt"><code>slots(10)</code> returns 2</span>
+      
+    </div>
+  <h2>3 · Measure with <code>trace</code></h2>
+  <p>The standard library can count lines for you. Save the listing from Section 2 as <code>slots.py</code> in a scratch folder, and run this command there:</p>
+  <p><code>python3 -m trace --count --summary -C . slots.py</code></p>
+  <p>The program runs normally and prints its five lines. Then <code>--summary</code> prints a small table, and <code>--count</code> with <code>-C .</code> writes <code>slots.cover</code> into the current folder: a copy of the source with a run count before each line. Inside <code>slots</code>, <code>total = 2</code>, the <code>if</code> and the <code>return</code> each show <strong>5</strong>, and <code>total += 1</code> shows <strong>3</strong>. <code>slots</code> was called five times: twice by the <code>print</code> lines and three times by the loop. The increment ran for 12, 12 again and 10.</p>
+  <p>The summary reports <code>100%</code> for <code>slots.py</code>, counting 11 lines. That scope is the <strong>whole file</strong>, including the headers, the test lines and <code>changed</code>, so it isn't the same scope as our four lines. And 100% doesn't mean "correct": <code>changed</code> is wrong, and every one of its lines ran. The mistake shows up only because the loop <strong>compares</strong> results with expected values.</p>
+  <p>A count tells you that a line ran, not which arrow led to it. For this simple shape you can subtract (5 − 3 = 2 calls took the false arrow), but for a decision such as <code>if a or b</code>, line counts can't show which conditions were ever true. Branch coverage tools record the arrows themselves. When in doubt, annotate the listing by hand.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In <code>slots.cover</code>, what count appears before <code>total += 1</code>?</p>
+      <span class="opt"><code>3</code></span>
+      <span class="opt"><code>5</code></span>
+      <span class="opt"><code>1</code></span>
+      
+    </div>
+    <div class="q">
+      <p>The summary says <code>100%</code> for <code>slots.py</code>. What does that establish?</p>
+      <span class="opt">Every counted line in the file ran at least once</span>
+      <span class="opt">Every decision went both ways</span>
+      <span class="opt">Both functions follow the rule</span>
+      
+    </div>
+  <h2>4 · Worked example: lines, outcomes and checks</h2>
+  <p>This example measures all three kinds of evidence for five test sets. <code>lines_reached</code> uses <code>sys.settrace</code>, the hook that tools such as <code>trace</code> are built on, to record which lines of <code>slots</code> run. <code>outcomes</code> counts the distinct values of the decision, <code>pass</code> means <code>slots</code> matched every expected value and <code>caught</code> means <code>changed</code> failed at least one. Predict each row, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: lines reached, outcomes taken, results checked
+import sys
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/trace.html">Python Standard Library · trace</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def slots(copies):
+    total = 2
+    if copies &gt;= 10:
+        total += 1
+    return total
+
+def changed(copies):
+    return 2 + int(copies &gt; 10)
+
+def lines_reached(cases):
+    seen = set()
+    def watch(frame, event, arg):
+        if frame.f_code is slots.__code__:
+            if event == &quot;line&quot;:
+                seen.add(frame.f_lineno)
+            return watch
+        return None
+    sys.settrace(watch)
+    try:
+        for count, expected in cases:
+            slots(count)
+    finally:
+        sys.settrace(None)
+    return len(seen)
+
+def report(name, cases):
+    outcomes = len({count &gt;= 10 for count, expected in cases})
+    passed = all(slots(c) == e for c, e in cases)
+    caught = not all(changed(c) == e for c, e in cases)
+    print(f&quot;{name:&lt;10} lines {lines_reached(cases)}/4&quot;,
+          f&quot;outcomes {outcomes}/2&quot;,
+          &quot;pass&quot; if passed else &quot;FAIL&quot;,
+          &quot;caught&quot; if caught else &quot;missed&quot;)
+
+report(&quot;12&quot;, [(12, 3)])
+report(&quot;5&quot;, [(5, 2)])
+report(&quot;5, 12&quot;, [(5, 2), (12, 3)])
+report(&quot;0, 100&quot;, [(0, 2), (100, 3)])
+report(&quot;9, 10, 11&quot;, [(9, 2), (10, 3), (11, 3)])</pre>
+      <div> </div>
+      
+    </div>
+  <p>Read the rows from top to bottom. <code>12</code> alone reaches every line, which is full statement coverage, but takes one outcome. <code>5</code> alone misses the increment. <code>5, 12</code> and <code>0, 100</code> both reach every line and both outcomes, the best score a coverage report can give, and both still miss the changed comparison. Only <code>9, 10, 11</code> catches it, because it includes the boundary itself, with an expected value from the rule.</p>
+  <p>Coverage is still useful: a line that <strong>never</strong> ran certainly wasn't tested, so low coverage points you to missing tests. High coverage just can't tell you that the tests you have are good ones. Now add the set <code>[(10, 3)]</code> alone. Predict its three columns, then run it.</p>
+  <h2>5 · Coverage on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A suite reports 100% statement and branch coverage for <code>slots</code>. What do you know?</p>
+      <span class="opt">Every line ran and the <code>if</code> went both ways, nothing about whether results were checked</span>
+      <span class="opt"><code>slots</code> follows the rule for every count</span>
+      <span class="opt">The boundary at ten was tested</span>
+      
+    </div>
+  <table>
+    <tr><th>Evidence</th><th>Question it answers</th><th>Today's example</th></tr>
+    <tr><td>statement coverage</td><td>Did each line run?</td><td><code>12</code> alone: 4/4</td></tr>
+    <tr><td>branch coverage</td><td>Did each decision go each way?</td><td><code>5, 12</code>: 2/2 outcomes</td></tr>
+    <tr><td><code>trace</code> counts</td><td>How many times did each line run?</td><td>increment 3, <code>return</code> 5</td></tr>
+    <tr><td>a checked result</td><td>Does the result match the written rule?</td><td><code>10</code> → 3 catches <code>&gt;</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>coverage shows where tests went, not what they proved. Test at the boundary, and take each expected value from the written rule, never from the function under test.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>unittest.TestCase</code> with assertions for nine, ten and eleven copies, taking the expected values from the rule. Run it against <code>slots</code>. In a separate scratch copy, change the comparison to <code>&gt;</code> and predict which assertion fails. Record which one detected the change and which two still passed, then restore the original. Would testing only zero and a hundred detect the change? Explain using the two arrows you drew in Section 1.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State the difference between reaching a line and checking an outcome. Give a test set that visits both branches of <code>slots</code> yet misses the threshold mistake, and say what to add.</strong> Save your answer to <code>submissions/lesson_057_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the <a href="https://docs.python.org/3/library/trace.html"><code>trace</code></a> module documentation. Find the command-line options <code>--count</code>, <code>--summary</code> and <code>--coverdir</code>, and what the <code>.cover</code> files contain. If you have time, read the short <a href="https://coverage.readthedocs.io/en/latest/branch.html">branch coverage example</a> from the coverage.py documentation; no installation is needed. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-022, the routing slip review, is due <strong>Thu Mar 11, 11:59 p.m. CT</strong>. The Pack 19 lab, a shelf helper review with fixed source strings and boundary tests, and the Pack 19 quiz are on <strong>Sat May 1</strong>. Pack 20 starts on Thu Mar 11 with <a href="../week_20/class_058.html">Lesson 058: HTTP methods and resources</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/trace.html">Python Standard Library · trace</a></p>
+</div>
+
+
+</body></html>

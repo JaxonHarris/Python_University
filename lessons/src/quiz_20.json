@@ -1,0 +1,315 @@
+{
+ "pack": 20,
+ "title": "Services and logging",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "HTTP methods and statuses": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "JSON validation and state": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Logging": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Methods and statuses",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Replace a known resource",
+     "prompt": "A client knows the path and wants to replace the complete resource state. Which method fits, and what does repeating the same request mean for the intended state?",
+     "parts": [
+      {
+       "label": "Method",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*put\\b"
+       ],
+       "sample": "PUT"
+      },
+      {
+       "label": "Effect of repeating it",
+       "check": "patterns",
+       "patterns": [
+        "same|idempotent|once|no (further|additional|extra|new) (change|effect)|unchanged|identical"
+       ],
+       "sample": "The same intended state as sending it once"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "PUT. It is idempotent: repeating the identical replacement has the same intended effect on the state as sending it once."
+    },
+    {
+     "id": "Q2",
+     "title": "After a creation",
+     "prompt": "An API has created a book in response to POST. Which success status and header can direct the client to the new book?",
+     "parts": [
+      {
+       "label": "Status",
+       "check": "patterns",
+       "patterns": [
+        "\\b201\\b|^\\W*created\\W*$"
+       ],
+       "sample": "201 Created"
+      },
+      {
+       "label": "Header",
+       "check": "patterns",
+       "patterns": [
+        "location"
+       ],
+       "sample": "Location"
+      }
+     ],
+     "model": "`201 Created`, with a `Location` header pointing to the new book."
+    },
+    {
+     "id": "Q3",
+     "title": "Not allowed or not found",
+     "prompt": "A known book supports GET only. How should a disallowed PUT response differ from a request for a missing book? Include the required header.",
+     "parts": [
+      {
+       "label": "Status for the disallowed PUT",
+       "check": "patterns",
+       "patterns": [
+        "\\b405\\b|method not allowed"
+       ],
+       "sample": "405 Method Not Allowed"
+      },
+      {
+       "label": "Required header and its value",
+       "check": "patterns",
+       "patterns": [
+        "\\ballow\\b",
+        "\\bget\\b"
+       ],
+       "sample": "Allow: GET"
+      },
+      {
+       "label": "Status for the missing book",
+       "check": "patterns",
+       "patterns": [
+        "\\b404\\b|not found"
+       ],
+       "sample": "404 Not Found"
+      }
+     ],
+     "model": "The disallowed PUT gets `405 Method Not Allowed` with `Allow: GET` for the known target. The missing book gets `404 Not Found`."
+    },
+    {
+     "id": "Q4",
+     "title": "Nothing to decode",
+     "prompt": "Why should a client skip JSON decoding after receiving 204?",
+     "parts": [
+      {
+       "label": "Reason",
+       "check": "patterns",
+       "patterns": [
+        "no (content|body|data|json|document)|empty|nothing|without (a )?(body|content)"
+       ],
+       "sample": "204 means No Content: there is no body to decode"
+      },
+      {
+       "label": "What would happen if it decoded anyway",
+       "explain": true
+      }
+     ],
+     "model": "204 means No Content: the request succeeded and there is no body, so there is no JSON document to decode. `json.loads(\"\")` would raise `JSONDecodeError` for a request that worked."
+    }
+   ]
+  },
+  {
+   "title": "A JSON contract",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Malformed or unacceptable",
+     "prompt": "For Q5–7 the service accepts only an object containing a single integer field named `copies` in the range 0–9. Malformed JSON gives 400, contract failures give 422 and success gives 204. Each request starts with 6 copies. Failed requests leave the old state intact. Compare the status and final count for an incomplete opening brace, `{`, and a valid empty list, `[]`.",
+     "parts": [
+      {
+       "label": "Status for `{`",
+       "check": "patterns",
+       "patterns": [
+        "^\\D*\\b400\\b\\D*$"
+       ],
+       "sample": "400"
+      },
+      {
+       "label": "Status for `[]`",
+       "check": "patterns",
+       "patterns": [
+        "^\\D*\\b422\\b\\D*$"
+       ],
+       "sample": "422"
+      },
+      {
+       "label": "Final count after each",
+       "check": "exact",
+       "accept": [
+        "6",
+        "6 and 6",
+        "6, 6",
+        "6 both",
+        "both 6",
+        "6 for both",
+        "unchanged, 6",
+        "6, unchanged",
+        "6 (unchanged)"
+       ]
+      },
+      {
+       "label": "Why the statuses differ",
+       "explain": true
+      }
+     ],
+     "model": "`{` gets 400 and `[]` gets 422; the count stays 6 after both. Only the list decodes successfully, and then it fails the contract because it isn't an object with `copies`."
+    },
+    {
+     "id": "Q6",
+     "title": "A boolean count",
+     "prompt": "Same contract. What happens with `{\"copies\":true}`? Why would an `isinstance` check against `int` alone be inadequate?",
+     "parts": [
+      {
+       "label": "Status",
+       "check": "patterns",
+       "patterns": [
+        "^\\D*\\b422\\b\\D*$"
+       ],
+       "sample": "422"
+      },
+      {
+       "label": "Final count",
+       "check": "exact",
+       "accept": [
+        "6"
+       ]
+      },
+      {
+       "label": "Why isinstance alone is inadequate",
+       "explain": true
+      }
+     ],
+     "model": "422, and the count stays 6. JSON `true` becomes Python `True`, and `bool` is a subclass of `int`, so `isinstance(True, int)` is `True`; an exact check such as `type(count) is int` rejects it."
+    },
+    {
+     "id": "Q7",
+     "title": "A zero count",
+     "prompt": "Same contract. What happens with `{\"copies\":0}`? Explain a pitfall of testing truthiness.",
+     "parts": [
+      {
+       "label": "Status",
+       "check": "patterns",
+       "patterns": [
+        "^\\D*\\b204\\b\\D*$"
+       ],
+       "sample": "204"
+      },
+      {
+       "label": "Final count",
+       "check": "exact",
+       "accept": [
+        "0"
+       ]
+      },
+      {
+       "label": "The truthiness pitfall",
+       "explain": true
+      }
+     ],
+     "model": "204, and the count becomes 0. Zero is valid under the contract even though it is falsy, so a check such as `if not count:` would wrongly reject it."
+    }
+   ]
+  },
+  {
+   "title": "Logging",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Two thresholds",
+     "prompt": "A logger set to INFO has a single handler set to WARNING and propagation disabled. Which of DEBUG, INFO and ERROR reach the destination, assuming no filters?",
+     "parts": [
+      {
+       "label": "Levels that reach the destination",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(only\\W+)?error(\\W+only)?\\W*$"
+       ],
+       "sample": "ERROR only"
+      },
+      {
+       "label": "Which part drops each of the others",
+       "explain": true
+      }
+     ],
+     "model": "Only ERROR. The logger's INFO level drops DEBUG, and the handler's WARNING threshold drops INFO."
+    },
+    {
+     "id": "Q9",
+     "title": "Duplicate lines",
+     "prompt": "A child logger and its parent each have a handler writing to the same destination. Both accept a warning. Why might one call produce two lines, and how could you avoid that?",
+     "parts": [
+      {
+       "label": "Why two lines",
+       "check": "patterns",
+       "patterns": [
+        "propagat|ancestor|parent'?s handler|both handlers"
+       ],
+       "sample": "Propagation passes the event to the parent's handler too"
+      },
+      {
+       "label": "How to avoid it",
+       "check": "patterns",
+       "patterns": [
+        "propagate|one handler|single handler|only one|remove"
+       ],
+       "sample": "Set propagate = False on the child, or keep one handler"
+      }
+     ],
+     "model": "Propagation delivers the same event to the child's handler and then to the parent's handler. Keep a single handler in the hierarchy, or set `propagate = False` on the child."
+    },
+    {
+     "id": "Q10",
+     "title": "What assertLogs can't see",
+     "prompt": "Why can a successful `assertLogs` check still miss a mistake in the normal stream formatter? Name a separate check.",
+     "parts": [
+      {
+       "label": "Why it can miss it",
+       "check": "patterns",
+       "patterns": [
+        "temporar|its own|own handler|capturing handler|replac|swap|not the (configured|real|normal|usual)|different handler"
+       ],
+       "sample": "assertLogs uses its own temporary handler, not the configured one"
+      },
+      {
+       "label": "A separate check",
+       "check": "patterns",
+       "patterns": [
+        "stringio|stream|getvalue|exact (text|output|string)|formatted (text|output)"
+       ],
+       "sample": "Attach the real handler to an io.StringIO stream and compare the exact text"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`assertLogs` captures records with its own temporary handler, so the configured handler's formatter never runs. Check the formatting separately: attach the configured handler to an in-memory stream such as `io.StringIO` and compare the exact output."
+    }
+   ]
+  }
+ ]
+}

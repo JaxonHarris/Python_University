@@ -19,32 +19,157 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L052 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L052 · Field width and precision</h1>
-<p>Wednesday, Mar 03, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the record</h2>
-<p>Meridian Library wants a paper inventory with titles, copy counts and shelf lengths. A clerk types a title with a trailing space. How could you see that space in a terminal? Today you will make a compact table and explain which display choices preserve the underlying record.</p>
-<h2>3–8 min · Read the field</h2>
-<p>An f-string evaluates expressions inside braces. In <code>{title!r}</code> the conversion asks for repr, which helps reveal quotes and hidden characters. A colon introduces the format specification. Read <code>{title:&lt;8.6}</code> as left-align in a field at least eight characters wide, using at most six characters from the string. The width sets a minimum. Without a precision limit a long title can push the next column over.</p>
-<h2>8–16 min · Measure a paper row</h2>
-<p>Predict the spaces between the bars. Count each zero and decimal place. Which output reveals the trailing space?</p>
+<div>
+  <p>Python University · Pack 18 · Lesson 052 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 052: Field width and precision</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_052_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Mar 3, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 051 (literal patterns and replacement callbacks), Lesson 029 (readable objects and <code>repr</code>) and Lesson 037 (Unicode and UTF-8 budgets). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Read a format specification such as <code>{title:&lt;8.6}</code> as alignment, minimum width and precision.</li>
+    <li>Use the <code>!r</code> conversion to reveal quotes and hidden spaces in a value.</li>
+    <li>Pad an integer with zeroes, and predict what happens when it's wider than the field.</li>
+    <li>Show a float with a fixed number of decimal places without changing the stored number.</li>
+    <li>Explain why a display choice should never replace the original record.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 051, what does <code>re.sub(r"(A)", lambda m: r"X\1", "AA")</code> return, and why?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a paper inventory</h2>
+  <p>Pack 18 is about the text that Meridian shows to people and machines. It starts on paper: the library wants a printed inventory with a title, a copy count and a shelf length on each row, lined up in columns that a clerk can scan.</p>
+  <p>A clerk typed one title as <code>"Map "</code>, with a trailing space. How could you see that space in a terminal, where a space looks like nothing at all? Today you'll build compact table rows with f-strings, and separate the choices that only change the <strong>display</strong> from the record underneath, which must stay exactly as entered.</p>
+  <h2>1 · Read the field</h2>
+  <p>An f-string evaluates the expression inside each pair of braces and inserts the result. Two optional extras can follow the expression:</p>
+  <ul>
+    <li>A <strong>conversion</strong> such as <code>!r</code> asks for the value's <code>repr</code> instead of its <code>str</code>. For a string, <code>repr</code> adds quotes, so a trailing space becomes visible: <code>'Map '</code>.</li>
+    <li>A colon introduces the <strong>format specification</strong>. Read <code>{title:&lt;8.6}</code> piece by piece: <code>&lt;</code> means left-align, <code>8</code> is the <strong>minimum width</strong> and <code>.6</code> is the <strong>precision</strong>, which for a string means "use at most six characters".</li>
+  </ul>
+  <p>The width is only a minimum. If a value is longer and there's no precision, it simply takes more room, and pushes the next column over. Strings are left-aligned by default, and numbers are right-aligned.</p>
+  <p>For numbers, <code>{copies:03d}</code> asks for a decimal integer padded with zeroes to at least three digits, and <code>{length:6.2f}</code> asks for fixed-point notation with exactly two digits after the point, padded with spaces on the left to at least six positions. For a float, the precision counts <strong>decimal places</strong>, not characters.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>name = "River"</code>, what does <code>print(f"|{name:&lt;6.3}|")</code> display?</p>
+      <span class="opt"><code>|Riv   |</code></span>
+      <span class="opt"><code>|River |</code></span>
+      <span class="opt"><code>|   Riv|</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does the <code>!r</code> in <code>{title!r}</code> do?</p>
+      <span class="opt">Inserts <code>repr(title)</code>, which shows quotes and hidden characters</span>
+      <span class="opt">Right-aligns the title</span>
+      <span class="opt">Rounds the title to a precision</span>
+      
+    </div>
+  <h2>2 · Measure a paper row</h2>
+  <p>Predict the spaces between the bars. Count each zero and decimal place. Which output reveals the trailing space?</p>
 <pre>items = [("Map ", 7, 3.5), ("River Atlas", 1024, 12.375)]
 for title, copies, length in items:
     print(f"{title!r}")
     print(f"|{title:&lt;8.6}|{copies:03d}|{length:6.2f}|")
 print(items[1][0], items[1][2])</pre>
-<p>The integer format requests decimal digits with zero padding to a minimum width of three. Four digits still appear for 1024. Fixed-point formatting shows two digits after the decimal point here, with spaces on the left to reach six positions. The final line confirms that clipping River Atlas and displaying a rounded length left the original values intact.</p>
-<h2>16–21 min · Compare two layouts</h2>
-<p>Change the title field to <code>{title:&gt;8}</code> and predict both rows. Remove the trailing space from Map in a scratch copy. Why is the difference clearer in repr than in a left-aligned column? Try <code>{title:^12}</code> to center the text. Use plain ASCII for measuring this exercise. Some displayed characters occupy different widths on a terminal.</p>
-<h2>21–28 min · Make a summary</h2>
-<p>Build a function that returns a row with an eight-character title preview, a four-digit minimum count padded with zeroes and a length with one decimal place. Add bars between the fields. Check a short title, a title longer than eight characters, a zero count and a five-digit count. Verify the exact returned string with an assertion.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the different jobs of precision in a text field and a fixed-point field. Why should a clerk keep the original title for later searches?</p>
-<p>Save your answer as <code>lesson_052_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is five lines:</p>
+  <ul>
+    <li><code>'Map '</code> shows the trailing space between the quotes. The row below it, <code>|Map     |007|  3.50|</code>, doesn't: the title's own space just blends into the padding.</li>
+    <li><code>007</code> is the integer 7, zero-padded to a minimum width of three. <code>  3.50</code> is the length with two decimal places, plus two spaces on the left to reach six positions.</li>
+    <li><code>'River Atlas'</code> is longer than six characters, so the second row clips it to <code>River </code> (five letters and the space) and pads to eight: <code>|River   |1024| 12.38|</code>.</li>
+    <li>The count <code>1024</code> has four digits. A width of three is a minimum, so all four still appear; a format never drops digits from an integer.</li>
+    <li><code>12.375</code> is shown as <code>12.38</code>, rounded <strong>for display</strong>.</li>
+  </ul>
+  <p>The final line prints <code>River Atlas 12.375</code>. Clipping the title and rounding the length changed only the text of the row; the tuple still holds the original values.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>print(f"{1082:03d}")</code> display?</p>
+      <span class="opt"><code>1082</code>: the width is a minimum, so four digits appear</span>
+      <span class="opt"><code>082</code></span>
+      <span class="opt"><code>108</code></span>
+      
+    </div>
+    <div class="q">
+      <p>After <code>print(f"{3.5:.2f}")</code> shows <code>3.50</code>, what is the stored value?</p>
+      <span class="opt">Still the float <code>3.5</code>: formatting builds a new string</span>
+      <span class="opt">The string <code>"3.50"</code></span>
+      <span class="opt">The float <code>3.50</code>, now with two decimal places</span>
+      
+    </div>
+  <h2>3 · Compare two layouts</h2>
+  <p>Change the title field to <code>{title:&gt;8}</code> and predict both rows. With right alignment, the padding goes on the left, so <code>"Map "</code> prints as <code>    Map |</code>, with a gap before the bar, while <code>"Map"</code> prints as <code>     Map|</code>. That's a hint, but it is easy to miss. Now try <code>{title:^12}</code> to center the text: <code>"Map"</code> and <code>"Map "</code> produce <strong>exactly the same</strong> twelve characters, because the extra space is absorbed by the padding. A column can hide a difference that <code>repr</code> always shows.</p>
+  <p>Two more traps to diagnose:</p>
+  <ul>
+    <li><strong>A missing precision.</strong> <code>{title:&lt;8}</code> with <code>River Atlas</code> prints all eleven characters, so every later column in that row shifts right by three.</li>
+    <li><strong>Characters of different widths.</strong> Use plain ASCII for measuring this exercise. Some characters, such as fullwidth letters or many emoji, take two columns on a terminal, while a combining accent takes none, so a count of characters isn't always a count of columns.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which layout makes the trailing space in <code>"Map "</code> impossible to see?</p>
+      <span class="opt"><code>{title:^12}</code>, centered</span>
+      <span class="opt"><code>{title!r}</code></span>
+      <span class="opt"><code>{title:&gt;8}</code>, right-aligned</span>
+      
+    </div>
+    <div class="q">
+      <p>With no precision, what does <code>f"|{'River Atlas':&gt;8}|"</code> display?</p>
+      <span class="opt"><code>|River Atlas|</code>: the width is only a minimum</span>
+      <span class="opt"><code>|River At|</code></span>
+      <span class="opt"><code>|Atlas|</code></span>
+      
+    </div>
+  <h2>4 · Worked example: four layouts, two titles, one record</h2>
+  <p>This example prints both titles in four layouts, compares default alignments and checks what a format really returns. Predict each line, counting the spaces, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: four layouts, two titles, one record
+for title in [&quot;Map&quot;, &quot;Map &quot;]:
+    print(f&quot;{title!r:8}|{title:&lt;8}|{title:&gt;8}|{title:^12}|&quot;)
+print(f&quot;|{7:5}|{&#x27;7&#x27;:5}|{7:&lt;5}|{&#x27;7&#x27;:&gt;5}|&quot;)
+print(f&quot;|{12.375:.2f}|{12.375:8.2f}|{12.375:&lt;8.1f}|{1024:03d}|&quot;)
+length = 12.375
+shown = f&quot;{length:.1f}&quot;
+print(type(shown).__name__, shown, length)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Only two columns tell the titles apart: the <code>repr</code> column and the right-aligned one. The left-aligned and centered columns are identical. In <code>{title!r:8}</code>, the conversion happens first, so the quotes count toward the width.</p>
+  <p>The third line shows the defaults. The integer 7 lines up on the right in a width of five, and the string <code>'7'</code> on the left; <code>&lt;</code> and <code>&gt;</code> override either one. The fourth line shows that a float with no width takes just the room it needs, and that <code>&lt;</code> works for numbers too. The last line is the key check: a format returns a new <code>str</code>, and the float in <code>length</code> keeps all its digits.</p>
+  <p>Now change <code>{title:^12}</code> to <code>{title:^11}</code>. Predict whether the two titles still look the same, then check it.</p>
+  <h2>5 · Width and precision on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In <code>{length:6.2f}</code>, what do the <code>6</code> and the <code>.2</code> control?</p>
+      <span class="opt">A minimum of six positions, and exactly two digits after the decimal point</span>
+      <span class="opt">A maximum of six digits, rounded to two</span>
+      <span class="opt">Six digits before the point and two after it</span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Example</th><th>Effect</th></tr>
+    <tr><td><code>!r</code></td><td><code>{title!r}</code></td><td>shows quotes and hidden spaces</td></tr>
+    <tr><td><code>&lt;</code>, <code>&gt;</code>, <code>^</code></td><td><code>{title:&gt;8}</code></td><td>left, right or center inside the width</td></tr>
+    <tr><td>width</td><td><code>{title:8}</code></td><td>a minimum; long values push past it</td></tr>
+    <tr><td>precision on text</td><td><code>{title:.6}</code></td><td>at most six characters, clipped</td></tr>
+    <tr><td><code>0</code> and <code>d</code></td><td><code>{copies:03d}</code></td><td>zero-padded integer, never clipped</td></tr>
+    <tr><td>precision on <code>f</code></td><td><code>{length:6.2f}</code></td><td>exactly two decimal places, rounded for display</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a format spec shapes the display only. Use <code>!r</code> to inspect a value, and keep the original record for searches and later reports.</strong></p>
+  <p><strong>Independent practice</strong> Write a function <code>inventory_row(title, copies, length)</code> that returns a row with bars between the fields: an eight-character title preview, a count padded with zeroes to at least four digits and a length with one decimal place. Predict and then check a short title, a title longer than eight characters, a zero count and a five-digit count. Verify each exact returned string with an assertion, and assert that the arguments are unchanged afterwards.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain the different jobs of precision in a text field and in a fixed-point field. Why should a clerk keep the original title for later searches?</strong> Save your answer to <code>submissions/lesson_052_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the <a href="https://docs.python.org/3/library/string.html#format-specification-mini-language">Format specification mini-language</a> in the <code>string</code> module documentation. Find the table of alignment options and the paragraph on what precision means for <code>f</code> and for strings. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-021, inventory strips, is due <strong>Mon Mar 8, 11:59 p.m. CT</strong>. On Thu Mar 4, continue with <a href="class_053.html">Lesson 053: mappings and dollar templates</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/string.html#format-specification-mini-language">Python Standard Library · Format specification mini-language</a></p>
+</div>
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/string.html#format-specification-mini-language">Python Standard Library · Format specification mini-language</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+
+</body></html>

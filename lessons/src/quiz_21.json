@@ -1,0 +1,280 @@
+{
+ "pack": 21,
+ "title": "Collaborative engineering",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Integration": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Decisions": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Accountable review": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Integration and history",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Merge or replay",
+     "prompt": "`main` advances from `A` to `B` while a private feature advances from `A` to `C`. Compare a merge commit with replaying `C` on `B`. Which identities change?",
+     "parts": [
+      {
+       "label": "Parents of the merge commit",
+       "check": "set",
+       "accept": [
+        "b",
+        "c"
+       ]
+      },
+      {
+       "label": "Commit that gets a new identity when you replay `C` on `B`",
+       "check": "patterns",
+       "patterns": [
+        "\\bc2?\\b"
+       ],
+       "sample": "C, which becomes C2"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "A merge adds a new commit with `B` and `C` as parents and changes no existing identity. Replaying `C` on `B` produces a new commit, `C2`, with a different parent and so a different identity; the original `C` still exists."
+    },
+    {
+     "id": "Q2",
+     "title": "A clean cherry-pick that fails",
+     "prompt": "Why might cherry-picking one fix onto a release branch fail even when the patch applies cleanly?",
+     "parts": [
+      {
+       "label": "What the fix may be missing",
+       "check": "patterns",
+       "patterns": [
+        "helper|earlier|depend|prerequisite|missing|absent|previous"
+       ],
+       "sample": "An earlier helper commit that the release branch doesn't have"
+      },
+      {
+       "label": "Why a clean apply isn't enough",
+       "explain": true
+      }
+     ],
+     "model": "The fix may depend on an earlier change, such as a helper, that isn't on the release branch. Applying text cleanly can't establish that the code works when it runs."
+    },
+    {
+     "id": "Q3",
+     "title": "Integrate now, release later",
+     "prompt": "A team integrates daily but wants a new feature hidden until next month. Which mechanism can separate integration from release, and what testing follows?",
+     "parts": [
+      {
+       "label": "Mechanism",
+       "check": "patterns",
+       "patterns": [
+        "flag|toggle|switch"
+       ],
+       "sample": "A feature flag"
+      },
+      {
+       "label": "Testing that follows",
+       "check": "patterns",
+       "patterns": [
+        "both|on and off|off and on|enabled and disabled|disabled and enabled|each state|either state"
+       ],
+       "sample": "Test with the flag both on and off"
+      },
+      {
+       "label": "Why it works, and what else to plan",
+       "explain": true
+      }
+     ],
+     "model": "A feature flag lets the code be integrated while it stays disabled. Test both states, on and off, and plan who removes the flag after launch."
+    }
+   ]
+  },
+  {
+   "title": "Risk and decision records",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Expected hours",
+     "prompt": "A fix takes two hours plus a 25% chance of four additional hours. What is the expected total? Can it guarantee delivery in three hours?",
+     "parts": [
+      {
+       "label": "Expected total",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(3(\\.0+)?|three)\\b(?!\\.\\d)"
+       ],
+       "sample": "3 hours"
+      },
+      {
+       "label": "Guaranteed in three hours?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Three hours on average: 2 + 0.25 × 4 = 3. It can't guarantee three hours, because if the rework happens the actual total is six."
+    },
+    {
+     "id": "Q5",
+     "title": "Assumption or failure",
+     "prompt": "Distinguish an unverified compatibility assumption from a failed mandatory restore test. Which requires escalation if unresolved at the release deadline?",
+     "parts": [
+      {
+       "label": "Requires escalation",
+       "check": "patterns",
+       "patterns": [
+        "restore|failed|mandatory"
+       ],
+       "sample": "The failed mandatory restore test"
+      },
+      {
+       "label": "How the two differ",
+       "explain": true
+      }
+     ],
+     "model": "An assumption still needs evidence and may turn out fine. The failed mandatory restore test has already failed, so it blocks release and must be escalated if it's unresolved at the deadline."
+    },
+    {
+     "id": "Q6",
+     "title": "A rejected alternative",
+     "prompt": "What should a decision record preserve about a rejected alternative, and why?",
+     "parts": [
+      {
+       "label": "What to preserve",
+       "check": "patterns",
+       "patterns": [
+        "cost|reason|why|trade|assumption|risk|evidence"
+       ],
+       "sample": "Its costs and the reason it was rejected"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Keep the alternative's costs and the reason it was rejected, so that if those assumptions change, the team can see that the choice deserves reconsideration."
+    }
+   ]
+  },
+  {
+   "title": "Reviewing AI-assisted changes",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Mapping an unfamiliar project",
+     "prompt": "Why might a read-only retrieval assistant be preferable to an editing agent for mapping an unfamiliar project? Name one check on its result.",
+     "parts": [
+      {
+       "label": "Why read-only is preferable",
+       "explain": true
+      },
+      {
+       "label": "One check on its result",
+       "check": "patterns",
+       "patterns": [
+        "source|import|caller|code|file|test|verify|confirm|compare"
+       ],
+       "sample": "Confirm a reported dependency against the actual import in the source"
+      }
+     ],
+     "model": "Read-only access limits the risk of unintended changes while you're still learning the project. Check its map against the source, for example by confirming a dependency against the actual import or caller."
+    },
+    {
+     "id": "Q8",
+     "title": "Unfamiliar API, friendly tests",
+     "prompt": "A generated patch cites an unfamiliar API and passes only assistant-written tests. Give two independent checks before acceptance.",
+     "parts": [
+      {
+       "label": "Check on the API",
+       "check": "patterns",
+       "patterns": [
+        "doc|reference|manual"
+       ],
+       "sample": "Look it up in the official documentation for the supported Python version"
+      },
+      {
+       "label": "Check on behavior",
+       "check": "patterns",
+       "patterns": [
+        "test|case"
+       ],
+       "sample": "Independent boundary tests derived from the requirements"
+      },
+      {
+       "label": "Why the assistant's own tests aren't enough",
+       "explain": true
+      }
+     ],
+     "model": "Verify the API in the official documentation for the supported version, and derive independent boundary tests from the requirements. The assistant's tests share its assumptions, so they can miss the same cases."
+    },
+    {
+     "id": "Q9",
+     "title": "An empty checklist",
+     "prompt": "A model suggests `all(checks.values())` for a mandatory checklist. What does it return for an empty dictionary, and why does that matter?",
+     "parts": [
+      {
+       "label": "all({}.values())",
+       "check": "exact",
+       "accept": [
+        "True"
+       ]
+      },
+      {
+       "label": "Why that matters",
+       "explain": true
+      }
+     ],
+     "model": "`True`. `all` returns `True` when no element is false, and an empty collection has no false elements, so the checklist passes even when every piece of mandatory evidence is missing. Check that the required keys are present."
+    },
+    {
+     "id": "Q10",
+     "title": "Unresolved license provenance",
+     "prompt": "A useful generated helper has unresolved license provenance. What should the reviewer do before committing it, and who remains accountable?",
+     "parts": [
+      {
+       "label": "Before committing",
+       "check": "patterns",
+       "patterns": [
+        "hold|don'?t commit|do not commit|not commit|wait|block|stop|replace|rewrite|provenance|license review|escalat"
+       ],
+       "sample": "Hold it until provenance is reviewed, or replace it"
+      },
+      {
+       "label": "Who remains accountable",
+       "check": "patterns",
+       "patterns": [
+        "human|developer|reviewer|maintainer|approver|team|people|engineer|\\bme\\b|\\bwe\\b|\\bi\\b|myself"
+       ],
+       "sample": "The human developers and approvers"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Hold the change and get an authorized provenance review, or replace the helper. The human developers and approvers remain responsible; the tool never owns the decision."
+    }
+   ]
+  }
+ ]
+}

@@ -19,18 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L067 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L067 · Build roles and metadata</h1>
-<p>Wednesday, Mar 24, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Choose the right record</h2>
-<p>Meridian Library has a working environment and wants to reuse its overdue notice formatter at another branch. Recall what a lockfile tells you. Does it name the tool that will turn your own project into a wheel? By the exit ticket, identify the build roles, separate build needs from runtime needs and check two required identity fields.</p>
-<h2>3–9 min · Follow the handoff</h2>
-<p>Imagine handing a source folder to a build service. A frontend such as build reads instructions and coordinates the work. A backend such as Hatchling implements hooks that produce distributions. PEP 517 defines the handoff, including the build_wheel hook. The frontend can prepare an isolated build environment containing the backend and its requirements.</p>
-<p>In pyproject.toml, <code>[build-system]</code> gives the build requirements and backend. Under <code>[project]</code>, the metadata standardized by PEP 621 includes the distribution name, version and runtime dependencies. A runtime dependency is something the installed program needs. Requiring Hatchling to build does not by itself make it a runtime dependency.</p>
-<h2>9–16 min · Trace a missing version</h2>
-<p>Assume a project table exists. The name must be supplied directly. A version can be declared directly or marked dynamic for the backend to supply. Here dynamic means the value will come from the build process. Trace these fictional parsed dictionaries. The check detects missing declarations only.</p>
+<div>
+  <p>Python University · Pack 23 · Lesson 067 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 067: Build roles and metadata</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_067_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Mar 24, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 066 (detecting environment drift), Lesson 065 (version ranges and compatible builds) and Lesson 015 (sets and membership). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Name the two roles in a build: the <strong>frontend</strong> that coordinates and the <strong>backend</strong> that produces distributions.</li>
+    <li>Find the <code>[build-system]</code> and <code>[project]</code> tables in a <code>pyproject.toml</code> and say what each one is for.</li>
+    <li>Separate a <strong>build requirement</strong> from a <strong>runtime dependency</strong>.</li>
+    <li>Check that a project declares its <code>name</code> directly and its <code>version</code> by exactly one route.</li>
+    <li>Explain what a declaration check can't tell you about the finished wheel.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 066, the drift report looped over <code>sorted(approved.keys() | observed.keys())</code>. Which names did it print, and why did a name that appears in only one mapping still show up?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: choose the right record</h2>
+  <p>Meridian Library has a working environment, and now wants to reuse its overdue notice formatter, <code>meridian_notice</code>, at another branch. In Lesson 066, a lockfile recorded which versions a resolver selected for the project's dependencies. Does a lockfile name the tool that will turn <strong>your own</strong> project into a wheel? It doesn't. That instruction lives in a different record: the project's <code>pyproject.toml</code>.</p>
+  <p>Today you'll identify the build roles, separate what the build needs from what the installed program needs, and check two required identity fields. Everything stays on paper or in small dictionaries. You won't build, install or upload anything.</p>
+  <h2>1 · Follow the handoff</h2>
+  <p>Imagine handing a source folder to a build service. Two tools share the work:</p>
+  <ul>
+    <li>A <strong>frontend</strong>, such as <code>build</code>, reads the project's instructions and coordinates the work. It can prepare an <strong>isolated build environment</strong> that contains only the backend and the build requirements.</li>
+    <li>A <strong>backend</strong>, such as Hatchling, implements <strong>hooks</strong> that produce distributions. The hook that makes a wheel is called <code>build_wheel</code>.</li>
+  </ul>
+  <p>PEP 517 defines this handoff, so any compliant frontend can drive any compliant backend. In <code>pyproject.toml</code>, the <code>[build-system]</code> table names the build requirements (<code>requires</code>) and the backend (<code>build-backend</code>). The <code>[project]</code> table, standardized by PEP 621, describes the distribution itself: its <code>name</code>, its <code>version</code> and its runtime <code>dependencies</code>.</p>
+  <p>A <strong>runtime dependency</strong> is something the installed program needs when it runs. Needing Hatchling to <strong>build</strong> the project doesn't make Hatchling a runtime dependency, and a library the report imports at run time doesn't belong in <code>requires</code> just because the build happens to come first.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In a PEP 517 build, which tool supplies the <code>build_wheel</code> hook?</p>
+      <span class="opt">The backend, such as Hatchling</span>
+      <span class="opt">The frontend, such as <code>build</code></span>
+      <span class="opt">The lockfile</span>
+      
+    </div>
+    <div class="q">
+      <p>The notice formatter imports <code>meridian-layout</code> whenever it formats a notice. Where should that requirement go?</p>
+      <span class="opt">In <code>dependencies</code>, under <code>[project]</code></span>
+      <span class="opt">In <code>requires</code>, under <code>[build-system]</code></span>
+      <span class="opt">In <code>build-backend</code></span>
+      
+    </div>
+  <h2>2 · Trace a missing version</h2>
+  <p>Assume a <code>[project]</code> table exists. Its <code>name</code> must be supplied directly. A <code>version</code> can be declared directly, or listed in <code>dynamic</code> for the backend to supply. Here <strong>dynamic</strong> means the value will come from the build process, for example from a source tag. Trace these fictional parsed dictionaries, and predict the three printed lists. The check detects missing declarations only.</p>
 <pre>projects = [
     {"name": "meridian_notice", "version": "1.2"},
     {"name": "meridian_notice", "dynamic": ["version"]},
@@ -41,17 +81,104 @@ for project in projects:
     if "version" in project.get("dynamic", []):
         missing.discard("version")
     print(sorted(missing))</pre>
-<p>The first two records declare both fields by different routes. The last lacks a name. An empty result here says nothing about whether the backend can actually find the version or whether a supplied value is valid.</p>
-<h2>16–22 min · Review a build request</h2>
-<p>Read the sample TOML in the pack guide. Mark the line that chooses a backend and the one that describes what the consumer installs. If the release lead wants to derive the version from a source tag, remove the static version and declare it dynamic. The backend also needs a working source for that value. Compare the built metadata to the reviewed release tag.</p>
-<p>A legacy project may still use setup.py for configuration. Read its role before migrating it. Use a build frontend instead of asking students to execute a project’s setup script.</p>
-<h2>22–28 min · Test a stricter rule</h2>
-<p>Write a function that checks whether exactly one of the two version routes is declared. Test both routes separately, then neither and both. Add a case with no name. Predict which defect the original example missed and explain why you still need to examine the finished wheel.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Draw the path from frontend to backend to distribution. Give a runtime dependency and a build dependency for a fictional project, and explain why each belongs there.</p>
-<p>Save your answer as <code>lesson_067_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is <code>[]</code>, <code>[]</code> and <code>['name']</code>. A dictionary's <code>.keys()</code> view behaves like a set, so <code>{"name", "version"} - project.keys()</code> keeps the required fields that are <strong>not</strong> keys. The first record declares both fields directly. The second lacks a <code>version</code> key, so the difference starts as <code>{'version'}</code>, but the version is listed in <code>dynamic</code>, and <code>.discard()</code> removes it. The third has no <code>name</code>, and nothing removes it. <code>.get("dynamic", [])</code> returns an empty list when a record has no <code>dynamic</code> key, so the membership test is safe for every record.</p>
+  <p>The first two records declare both fields by <strong>different routes</strong>. The last lacks a name. An empty result says nothing about whether the backend can actually find the version, or whether a supplied value is valid.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does the code use <code>.discard("version")</code> instead of <code>.remove("version")</code>?</p>
+      <span class="opt"><code>.discard()</code> does nothing when the item is absent, while <code>.remove()</code> would raise <code>KeyError</code></span>
+      <span class="opt"><code>.remove()</code> only works on lists</span>
+      <span class="opt"><code>.discard()</code> also deletes the key from the dictionary</span>
+      
+    </div>
+    <div class="q">
+      <p>What would the loop print for <code>{"name": "meridian_notice"}</code>?</p>
+      <span class="opt"><code>['version']</code></span>
+      <span class="opt"><code>[]</code></span>
+      <span class="opt"><code>['name']</code></span>
+      
+    </div>
+  <h2>3 · Diagnose: a version with two sources</h2>
+  <p>Read the sample TOML in the pack guide. Mark the line that chooses a backend (<code>build-backend = "hatchling.build"</code>) and the one that describes what the consumer installs (<code>dependencies = [...]</code>). Notice that <code>hatchling</code> appears only in <code>requires</code>: the branch that installs the notice formatter never needs it.</p>
+  <p>Now suppose the release lead wants to derive the version from a source tag. <strong>Remove</strong> the static <code>version = "1.2"</code> line and add <code>dynamic = ["version"]</code>. The backend also needs a working source for that value, and after the build you compare the version in the built metadata with the reviewed release tag. A teammate who adds <code>dynamic = ["version"]</code> but forgets to delete the static line has created a version with <strong>two</strong> sources. The packaging specification treats that as an error, yet today's loop prints <code>[]</code> for it: the static key keeps <code>version</code> out of <code>missing</code>, and <code>.discard()</code> has nothing to remove.</p>
+  <p>A legacy project may still configure its build in <code>setup.py</code>. Read its role before migrating it, and use a build frontend instead of asking anyone to run a project's setup script directly.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does the Section 2 loop print for <code>{"name": "meridian_notice", "version": "1.2", "dynamic": ["version"]}</code>?</p>
+      <span class="opt"><code>[]</code>: the check misses the conflict</span>
+      <span class="opt"><code>['version']</code></span>
+      <span class="opt"><code>['name', 'version']</code></span>
+      
+    </div>
+    <div class="q">
+      <p>A project lists <code>version</code> in <code>dynamic</code>. What should you compare after the build?</p>
+      <span class="opt">The version in the built metadata with the reviewed release tag</span>
+      <span class="opt">The lockfile with the build requirements</span>
+      <span class="opt">Nothing: a dynamic version is always correct</span>
+      
+    </div>
+  <h2>4 · Worked example: exactly one route</h2>
+  <p>A stricter rule needs one comparison: a version is fine when it is supplied <strong>or</strong> dynamic, but not both and not neither. Comparing the two Boolean values with <code>==</code> catches both bad cases at once. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: exactly one version route, and a name
+def issues(project):
+    found = []
+    if &quot;name&quot; not in project:
+        found.append(&quot;name&quot;)
+    supplied = &quot;version&quot; in project
+    dynamic = &quot;version&quot; in project.get(&quot;dynamic&quot;, [])
+    if supplied == dynamic:
+        found.append(&quot;version&quot;)
+    return found
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python Standard Library · Set operations</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+cases = {
+    &quot;static&quot;: {&quot;name&quot;: &quot;meridian_notice&quot;, &quot;version&quot;: &quot;1.2&quot;},
+    &quot;dynamic&quot;: {&quot;name&quot;: &quot;meridian_notice&quot;, &quot;dynamic&quot;: [&quot;version&quot;]},
+    &quot;neither&quot;: {&quot;name&quot;: &quot;meridian_notice&quot;},
+    &quot;both&quot;: {&quot;name&quot;: &quot;meridian_notice&quot;, &quot;version&quot;: &quot;1.2&quot;, &quot;dynamic&quot;: [&quot;version&quot;]},
+    &quot;nameless&quot;: {&quot;dynamic&quot;: [&quot;version&quot;]},
+}
+for label, project in cases.items():
+    print(label, issues(project))
+
+build_requires = {&quot;hatchling&gt;=1.26&quot;}
+runtime = {&quot;meridian-layout&gt;=2,&lt;3&quot;}
+print(len(build_requires &amp; runtime), sorted(build_requires | runtime))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Each valid route passes on its own. <code>neither</code> has <code>supplied</code> and <code>dynamic</code> both <code>False</code>, and <code>both</code> has them both <code>True</code>: in each case they are equal, so the rule reports <code>version</code>. The <code>both</code> case is exactly the defect the Section 2 loop missed. The last line shows that the two requirement lists share nothing, so neither tool is installed in the wrong place.</p>
+  <p>Even when <code>issues</code> returns <code>[]</code>, you still need to examine the finished wheel. The rule reads declarations. It can't tell you whether the backend found the tag, whether the version string is valid, or which files ended up in the archive. Now add a case whose <code>dynamic</code> list holds <code>"name"</code> and no <code>name</code> key. Predict what <code>issues</code> reports, and decide whether the rule should also reject a dynamic name.</p>
+  <h2>5 · Build roles and metadata on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>issues(project)</code> returns <code>[]</code>. What has that established?</p>
+      <span class="opt">Only that the name and exactly one version route are declared</span>
+      <span class="opt">That the wheel builds and has the right version</span>
+      <span class="opt">That every dependency is installed</span>
+      
+    </div>
+  <table>
+    <tr><th>Record</th><th>Answers the question</th><th>Example</th></tr>
+    <tr><td><code>[build-system]</code> <code>requires</code></td><td>what the build needs</td><td><code>hatchling&gt;=1.26</code></td></tr>
+    <tr><td><code>[build-system]</code> <code>build-backend</code></td><td>which backend makes the files</td><td><code>hatchling.build</code></td></tr>
+    <tr><td><code>[project]</code> <code>name</code></td><td>what the distribution is called</td><td><code>meridian_notice</code></td></tr>
+    <tr><td><code>[project]</code> <code>version</code> or <code>dynamic</code></td><td>where the version comes from, by one route</td><td><code>1.2</code>, or <code>["version"]</code></td></tr>
+    <tr><td><code>[project]</code> <code>dependencies</code></td><td>what the installed program needs</td><td><code>meridian-layout&gt;=2,&lt;3</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>the frontend coordinates and the backend builds. Declare the name directly, give the version exactly one source, and keep build needs apart from runtime needs. Then check the finished wheel.</strong></p>
+  <p><strong>Independent practice</strong> Write a function <code>version_route(project)</code> that returns <code>"static"</code>, <code>"dynamic"</code> or <code>"invalid"</code>. Test both valid routes separately, then neither and both, and add a record with no name. Predict which defect the Section 2 loop missed, and explain in one sentence why a passing result still leaves the finished wheel to inspect.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Draw the path from frontend to backend to distribution. Give one runtime dependency and one build dependency for a fictional project, and explain why each belongs where you put it.</strong> Save your answer to <code>submissions/lesson_067_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Set types</a> in the Python standard library. Find the difference operator, <code>-</code>, and the entries for <code>discard()</code> and <code>remove()</code>. Then skim the <a href="https://packaging.python.org/en/latest/specifications/pyproject-toml/">pyproject.toml specification</a> for the <code>dynamic</code> key. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-026, the notice metadata review, is due <strong>Mon Mar 29, 11:59 p.m. CT</strong>; its <code>issues</code> function extends today's worked example. On Thu Mar 25, continue with <a href="class_068.html">Lesson 068: inspecting a wheel</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python Standard Library · Set operations</a></p>
+</div>
+
+
+</body></html>

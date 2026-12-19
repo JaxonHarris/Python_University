@@ -1,0 +1,250 @@
+{
+ "pack": 18,
+ "title": "Text and output formats",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Display and mapping rules": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7",
+   "Q8"
+  ],
+  "Export behavior": [
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Field width and precision",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Width and precision on text",
+     "prompt": "Assume `from string import Template`, `import html` and `import json`, and show spaces explicitly. With `name = \"River\"`, what does `print(f\"|{name:<6.3}|\")` display?",
+     "parts": [
+      {
+       "label": "Displayed text",
+       "check": "patterns",
+       "patterns": [
+        "\\|Riv( |\\u2423|\\u00b7|_){3}\\||\\|Riv\\s*\\|.*(three|3)\\s*spaces"
+       ],
+       "sample": "|Riv   |"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`|Riv   |`, with three spaces. The precision `.3` keeps three characters, and left alignment pads to the minimum width of six."
+    },
+    {
+     "id": "Q2",
+     "title": "A width that is too small",
+     "prompt": "What does `print(f\"{1082:03d}\")` display? Explain the width.",
+     "parts": [
+      {
+       "label": "Displayed text",
+       "check": "exact",
+       "accept": [
+        "1082"
+       ]
+      },
+      {
+       "label": "The width",
+       "explain": true
+      }
+     ],
+     "model": "`1082`. A width of three is only a minimum, so all four digits appear; no zero padding is needed."
+    },
+    {
+     "id": "Q3",
+     "title": "Fixed-point display",
+     "prompt": "What does `print(f\"{3.5:.2f}\")` display, and what happens to the number?",
+     "parts": [
+      {
+       "label": "Displayed text",
+       "check": "exact",
+       "accept": [
+        "3.50"
+       ]
+      },
+      {
+       "label": "What happens to the number",
+       "explain": true
+      }
+     ],
+     "model": "`3.50`. Two decimal places are displayed; formatting builds a new string, and the float `3.5` is unchanged."
+    },
+    {
+     "id": "Q4",
+     "title": "A hidden space",
+     "prompt": "With `title = \"Map \"`, how does `print(f\"{title!r}\")` reveal the last character?",
+     "parts": [
+      {
+       "label": "Displayed text",
+       "check": "patterns",
+       "patterns": [
+        "['\"‘’“”]Map( |\\u2423|\\u00b7|_)['\"‘’“”]"
+       ],
+       "sample": "'Map '"
+      },
+      {
+       "label": "How it reveals the space",
+       "explain": true
+      }
+     ],
+     "model": "`'Map '`. The `repr` conversion adds quotes, and the final space shows up before the closing quote."
+    }
+   ]
+  },
+  {
+   "title": "Mappings and dollar templates",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Direct lookup",
+     "prompt": "Use this setup for Q5–7. What does `layout.format_map(data)` return, and where is `row` obtained?",
+     "code": "class Draft(dict):\n    def __missing__(self, key):\n        return \"TBD\"\ndata = Draft(title=\"Hill\")\nlayout = \"{title} on {row}\"\ncard = Template(\"$title on $row\")",
+     "parts": [
+      {
+       "label": "Returned text",
+       "check": "exact",
+       "accept": [
+        "Hill on TBD"
+       ]
+      },
+      {
+       "label": "Where row comes from",
+       "check": "patterns",
+       "patterns": [
+        "__missing__|missing|fallback"
+       ],
+       "sample": "Draft.__missing__"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`Hill on TBD`. `format_map` looks fields up in `data` directly, so the absent `row` invokes `Draft.__missing__`."
+    },
+    {
+     "id": "Q6",
+     "title": "Keyword expansion",
+     "prompt": "Same setup. What happens with `layout.format(**data)`? Explain the mapping behavior.",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "keyerror"
+       ],
+       "sample": "KeyError: 'row'"
+      },
+      {
+       "label": "The mapping behavior",
+       "explain": true
+      }
+     ],
+     "model": "`KeyError: 'row'`. Keyword expansion supplies only the stored entry, `title`, as a keyword; the new keywords have no `__missing__`."
+    },
+    {
+     "id": "Q7",
+     "title": "Preview and strict",
+     "prompt": "Same setup. Compare `card.safe_substitute(dict(data))` with `card.substitute(dict(data))`.",
+     "parts": [
+      {
+       "label": "safe_substitute result",
+       "check": "exact",
+       "accept": [
+        "Hill on $row"
+       ]
+      },
+      {
+       "label": "substitute result",
+       "check": "patterns",
+       "patterns": [
+        "keyerror"
+       ],
+       "sample": "KeyError"
+      },
+      {
+       "label": "Why they differ",
+       "explain": true
+      }
+     ],
+     "model": "The preview gives `Hill on $row`. Strict substitution raises `KeyError` for `row`, because `dict(data)` is a plain dictionary with no fallback."
+    },
+    {
+     "id": "Q8",
+     "title": "A literal dollar sign",
+     "prompt": "What does `Template(\"$$ $cost\").substitute(cost=7)` return?",
+     "parts": [
+      {
+       "label": "Returned text",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*['\"‘’“”]?\\$( |\\u2423|\\u00b7|_)7['\"‘’“”]?\\s*$"
+       ],
+       "sample": "$ 7"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`$ 7`. The doubled dollar sign gives one literal `$`, and `cost` is substituted."
+    }
+   ]
+  },
+  {
+   "title": "HTML text and JSON exports",
+   "questions": [
+    {
+     "id": "Q9",
+     "title": "Escaping a title",
+     "prompt": "Give the exact text returned by `html.escape(\"A & <B>\")`. Why use it inside a fixed paragraph?",
+     "parts": [
+      {
+       "label": "Returned text",
+       "check": "exact",
+       "accept": [
+        "A &amp; &lt;B&gt;"
+       ]
+      },
+      {
+       "label": "Why use it there",
+       "explain": true
+      }
+     ],
+     "model": "`A &amp; &lt;B&gt;`. The characters are encoded for ordinary HTML text, so the browser shows them instead of reading them as markup; the fixed paragraph tags stay under your control."
+    },
+    {
+     "id": "Q10",
+     "title": "A JSON round trip",
+     "prompt": "If `raw = {\"title\": \"A & B\"}`, what is `json.loads(json.dumps(raw))[\"title\"]`, and where should HTML escaping occur?",
+     "parts": [
+      {
+       "label": "Title after the round trip",
+       "check": "exact",
+       "accept": [
+        "A & B"
+       ]
+      },
+      {
+       "label": "Where escaping belongs",
+       "explain": true
+      }
+     ],
+     "model": "`A & B`. JSON preserves the string. Escape only when placing the raw value into the HTML text, never in the record or the export."
+    }
+   ]
+  }
+ ]
+}

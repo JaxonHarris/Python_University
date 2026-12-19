@@ -38,7 +38,7 @@ class Handout(HTMLParser):
         if self.skip:
             if tag==self.skip[-1]:self.skip.append(tag)
             return
-        if tag in ('script','button','style','noscript') or attr.get('id') in ('timerCard','nojs','runout','recallKey') or attr.get('class')=='feedback':
+        if tag in ('script','button','style','noscript') or (attr.get('id') in ('timerCard','nojs','recallKey') or (attr.get('id') or '').startswith('runout')) or attr.get('class')=='feedback':
             self.skip.append(tag)
             return
         if tag=='textarea':

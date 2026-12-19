@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L065 · Version ranges and compatible builds</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L065 · Version ranges and compatible builds</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 22</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L065 · Version ranges and compatible builds</h1>
-<p>Monday, Mar 22, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the two launchers</h2>
-<p>Two launchers now share a Python interpreter. The report still cannot run because two components need different releases of the same package. Today you will separate a version conflict from a missing platform build and show evidence for each conclusion.</p>
-<h2>3–9 min · Read the dependency graph</h2>
-<p>A dependency is something another component needs. Meridian depends directly on catalog and receipts. Each needs the same renderer, so renderer is a transitive dependency of Meridian. Draw these four nodes and point each arrow toward a requirement. In our single environment one renderer must meet both constraints.</p>
-<p>Catalog accepts renderer 2.8 up to but excluding 3.0. Receipts accepts 2.10 up to but excluding 2.12. An inclusive lower bound permits equality. An exclusive upper bound rejects it. Compare integer pairs left to right. Text sorts "2.10" before "2.8" because the character 1 comes before 8. Our pairs model exactly two nonnegative components. Real packaging rules also handle pre-releases and other forms.</p>
-<h2>9–16 min · Find the viable builds</h2>
-<p>Each row represents a version and the target labels that have an approved prebuilt file. Our policy forbids building from source. Predict which versions satisfy both ranges, then predict which remain for arm.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 22 · Lesson 065 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 065: Version ranges and compatible builds</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_065_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Mar 22, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 064 (which interpreter runs the report), Lesson 014 (tuples and unpacking) and Lesson 005 (comparisons and chained comparisons). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Draw a dependency graph and pick out a transitive dependency.</li>
+    <li>Read a range with an inclusive lower bound and an exclusive upper bound, and test a version against it.</li>
+    <li>Explain why the text <code>"2.10"</code> sorts before <code>"2.8"</code>, and compare versions as integer tuples instead.</li>
+    <li>Tell a contradictory set of ranges apart from a missing platform build, and give a different remedy for each.</li>
+    <li>Describe what a resolver does when it backtracks.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;editor|scheduler&quot;, &quot;absent|missing|different|1\\.8|version&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 064, which launchers were blocked from running the report, and why did each one need a different fix?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The <strong>editor</strong> and the <strong>scheduler</strong> were blocked. The editor's inventory had no chart at all (<strong>absent</strong>), so it needs to point at an environment that has chart. The scheduler had chart <strong>1.8</strong>, a <strong>different</strong> version, so its environment needs chart 2.1, or it needs to point at an approved environment that already has it.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: one renderer, two demands</h2>
+  <p>The two launchers now share one Python interpreter. The report still can't run, because two components need different releases of the same package. Is that a contradiction, or is something just missing?</p>
+  <p>Today you'll separate a <strong>version conflict</strong> from a <strong>missing platform build</strong>, and show the evidence for each conclusion. Everything uses invented records; you won't download or install anything.</p>
+  <h2>1 · Read the dependency graph</h2>
+  <p>A <strong>dependency</strong> is something another component needs. Meridian depends <strong>directly</strong> on <code>catalog</code> and <code>receipts</code>. Each of those needs the same <code>renderer</code>, so <code>renderer</code> is a <strong>transitive</strong> dependency of Meridian: Meridian needs it through something else. Draw these four nodes, and point each arrow toward a requirement.</p>
+  <p>In a single environment, only <strong>one</strong> renderer can be installed. That one version must meet both constraints:</p>
+  <ul>
+    <li><code>catalog</code> accepts renderer <strong>2.8</strong> up to but excluding <strong>3.0</strong>.</li>
+    <li><code>receipts</code> accepts <strong>2.10</strong> up to but excluding <strong>2.12</strong>.</li>
+  </ul>
+  <p>An <strong>inclusive</strong> lower bound permits equality, so 2.8 itself is fine for <code>catalog</code>. An <strong>exclusive</strong> upper bound rejects it, so 3.0 is not. In Python, the chained comparison <code>low &lt;= version &lt; high</code> says exactly this.</p>
+  <p>Version numbers aren't decimals, and they aren't text. Compare them as <strong>integer pairs</strong>, left to right: <code>(2, 10)</code> versus <code>(2, 8)</code> compares 2 with 2, finds them equal, then compares 10 with 8, so <code>(2, 10)</code> is larger. Text compares character by character, and <code>"2.10"</code> comes before <code>"2.8"</code> because the character <code>1</code> comes before <code>8</code>. Our pairs model versions with exactly two nonnegative parts. Real packaging rules also handle pre-releases, longer versions and other forms.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What does <code>(2, 10) &lt; (2, 8)</code> evaluate to?</p>
+      <span class="opt" data-correct="1"><code>False</code></span>
+      <span class="opt"><code>True</code></span>
+      <span class="opt">It raises <code>TypeError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>What does <code>"2.10" &lt; "2.8"</code> evaluate to?</p>
+      <span class="opt" data-correct="1"><code>True</code>, because the character <code>1</code> comes before <code>8</code></span>
+      <span class="opt"><code>False</code>, because 10 is greater than 8</span>
+      <span class="opt">It raises <code>TypeError</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Find the viable builds</h2>
+  <p>Each row pairs a version with the set of target labels that have an approved <strong>prebuilt</strong> file. Meridian's policy forbids building from source, so a version with no file for your target can't be used. Predict which versions satisfy both ranges, then predict which of those remain for <code>arm</code>.</p>
 <pre>builds = [((2, 8), {"arm"}), ((2, 10), {"x86"}),
           ((2, 11), {"arm"}), ((2, 12), {"arm"})]
 for version, targets in builds:
@@ -33,42 +118,220 @@ for version, targets in builds:
     receipts = (2, 10) &lt;= version &lt; (2, 12)
     if catalog and receipts:
         print(version, "arm" in targets)</pre>
-<p>Both 2.10 and 2.11 meet the numeric requirements. Only 2.11 offers an approved arm build here. The labels are simplified. A real compiled extension also needs a compatible interpreter, binary interface and operating system.</p>
-<h2>16–22 min · Explain a failed search</h2>
-<p>Remove arm from 2.11. There is still a version overlap, but no approved file for that target. Now restore the original builds and change receipts to require at least 3.0 but below 4.0. Can another build of 2.11 help? Identify the earlier decision that now fails.</p>
-<p>A resolver can reconsider a previous choice when a later dependency rules it out. This is backtracking. Suppose an older receipts release still supported renderer 2.11. Explain when choosing it could be allowed and which application tests you would repeat.</p>
-<h2>22–28 min · Choose without guessing</h2>
-<p>Write a function returning all eligible version pairs for one target. Keep the original constraints, reverse the input and return sorted results. Test a target with no releases. Then add an otherwise compatible file at exactly 2.12. State why adding a file cannot override a declared upper bound.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why a list of individually installable packages can still fail as one environment. Give a different remedy for a contradictory range and a missing platform build.</p>
-<p>Save your answer as <code>lesson_065_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Python Standard Library · Common sequence operations</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_065_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The loop prints only versions that meet both ranges. <code>(2, 8)</code> meets <code>catalog</code> but fails <code>receipts</code>, whose lower bound is <code>(2, 10)</code>. <code>(2, 10)</code> and <code>(2, 11)</code> meet both, so they print: <code>(2, 10) False</code>, because its only file is for <code>x86</code>, and <code>(2, 11) True</code>. <code>(2, 12)</code> meets <code>catalog</code> but equals the <strong>exclusive</strong> upper bound of <code>receipts</code>, so it's out.</p>
+  <p>So 2.10 and 2.11 both meet the numeric requirements, and only 2.11 offers an approved <code>arm</code> build. The target labels are simplified. A real compiled extension also needs a file built for a compatible interpreter, binary interface (ABI) and operating system.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>If <code>receipts</code> changed its upper bound to <code>(2, 13)</code>, which versions would print?</p>
+      <span class="opt" data-correct="1"><code>(2, 10)</code>, <code>(2, 11)</code> and <code>(2, 12)</code></span>
+      <span class="opt">Only <code>(2, 11)</code></span>
+      <span class="opt"><code>(2, 8)</code> through <code>(2, 12)</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Why is <code>(2, 12)</code> rejected even though its <code>arm</code> file exists?</p>
+      <span class="opt" data-correct="1">The <code>receipts</code> upper bound excludes 2.12 itself</span>
+      <span class="opt"><code>catalog</code> doesn't accept versions above 2.11</span>
+      <span class="opt">Files for <code>arm</code> can't be used with <code>receipts</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Explain a failed search</h2>
+  <p>Here are two different ways to end up with nothing.</p>
+  <p><strong>A missing build.</strong> Remove <code>arm</code> from 2.11. The version ranges still overlap, at 2.10 and 2.11, but no approved file exists for <code>arm</code> in that overlap. The constraints aren't contradictory; the right file is missing. The remedies are an approved build for the target, or a different, supported deployment target.</p>
+  <p><strong>A contradiction.</strong> Restore the original builds, and change <code>receipts</code> to require at least 3.0 but below 4.0. Now <code>catalog</code> demands below 3.0 and <code>receipts</code> demands at least 3.0. <strong>No version</strong> can meet both, so no build of 2.11, for any platform, can help. The earlier decision that now fails is the choice of this <code>catalog</code> release.</p>
+  <p>A <strong>resolver</strong>, such as the one in pip, searches for one version of every package that satisfies all the constraints together. When a later requirement rules out an earlier choice, it can go back and try a different candidate for that earlier choice. This is called <strong>backtracking</strong>. Suppose an older <code>receipts</code> release still accepts renderer 2.11. Choosing it could be allowed if it supports everything Meridian uses from <code>receipts</code>. But it's a real change, so repeat the application tests that exercise receipts, such as printing a sample receipt, before you accept it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p><code>catalog</code> needs renderer below 3.0, and <code>receipts</code> needs at least 3.0. Would an extra <code>arm</code> file for 2.11 fix this?</p>
+      <span class="opt" data-correct="1">No: the ranges don't overlap, so no version fits</span>
+      <span class="opt">Yes: more files always widen the choices</span>
+      <span class="opt">Only if it's built from source</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A resolver drops its first choice of <code>receipts</code> and tries an older release that accepts renderer 2.11. What is it doing?</p>
+      <span class="opt" data-correct="1">Backtracking: revisiting an earlier choice to satisfy all constraints together</span>
+      <span class="opt">Building renderer from source</span>
+      <span class="opt">Ignoring the <code>receipts</code> constraint</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: eligible versions for one target</h2>
+  <p><code>eligible</code> returns every version that fits all the ranges and has a file for one target. It collects matches in a set, so duplicates disappear, and then sorts them, so the order of the input doesn't matter. The first two lines repeat the comparison from Section 1. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: eligible versions for one target
+builds = [((2, 8), {"arm"}), ((2, 10), {"x86"}),
+          ((2, 11), {"arm"}), ((2, 12), {"arm"})]
+catalog = ((2, 8), (3, 0))
+receipts = ((2, 10), (2, 12))
+
+def eligible(builds, ranges, target):
+    found = set()
+    for version, targets in builds:
+        fits = all(low &lt;= version &lt; high for low, high in ranges)
+        if fits and target in targets:
+            found.add(version)
+    return sorted(found)
+
+print(sorted(["2.8", "2.10", "2.11"]))
+print(sorted([(2, 8), (2, 10), (2, 11)]))
+print("arm:", eligible(builds, [catalog, receipts], "arm"))
+print("x86 reversed:", eligible(builds[::-1], [catalog, receipts], "x86"))
+print("riscv:", eligible(builds, [catalog, receipts], "riscv"))
+extra = builds + [((2, 12), {"x86"})]
+print("x86 with a 2.12 file:", eligible(extra, [catalog, receipts], "x86"))
+print("receipts needs 3.x:", eligible(builds, [catalog, ((3, 0), (4, 0))], "arm"))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Text sorting puts <code>'2.8'</code> last; tuple sorting puts <code>(2, 8)</code> first. Reversing the input with <code>builds[::-1]</code> makes no difference to the result, because the set and <code>sorted</code> decide the order. A target with no releases, <code>riscv</code>, gives an empty list rather than an error.</p>
+  <p>Look at the last two lines. Adding an otherwise compatible <code>x86</code> file at exactly 2.12 changes nothing, because a new file can't override a <strong>declared</strong> upper bound: 2.12 still fails <code>receipts</code>. And when <code>receipts</code> needs 3.x, the result is empty for every target. Both of those empty results, and the <code>riscv</code> one, look alike, but their causes differ, so a good report says <strong>why</strong> a list is empty: no overlap in the ranges, or no file for the target.</p>
+  <h2>5 · Compatible builds on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p><code>eligible</code> returns <code>[]</code> for <code>arm</code> after you remove <code>arm</code> from 2.11. Which remedy fits?</p>
+      <span class="opt" data-correct="1">Get an approved <code>arm</code> build in the overlap, or choose a supported target</span>
+      <span class="opt">Loosen <code>catalog</code> so it accepts 3.0</span>
+      <span class="opt">Install 2.12, which has an <code>arm</code> file</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Question</th><th>Python check</th><th>Today's answer</th></tr>
+    <tr><td>Does a version fit a range?</td><td><code>low &lt;= version &lt; high</code></td><td>2.12 fails <code>receipts</code>; 2.8 passes <code>catalog</code></td></tr>
+    <tr><td>Which version is newer?</td><td>compare integer tuples</td><td><code>(2, 10) &gt; (2, 8)</code>, though <code>"2.10" &lt; "2.8"</code></td></tr>
+    <tr><td>Does it fit every component?</td><td><code>all(...)</code> over the ranges</td><td>2.10 and 2.11</td></tr>
+    <tr><td>Is there a file for the target?</td><td><code>target in targets</code></td><td>only 2.11 for <code>arm</code></td></tr>
+    <tr><td>Why is the result empty?</td><td>check ranges, then files</td><td>contradiction vs missing build</td></tr>
+  </table>
+  <p>The rule for the day: <strong>compare versions as numbers, check every range at once, and when nothing fits, say whether the ranges contradict each other or the right file is missing.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>overlap(ranges)</code> that returns the combined <code>(low, high)</code> pair, using the largest lower bound and the smallest upper bound, or <code>None</code> when <code>low &gt;= high</code>. Predict its result for <code>[catalog, receipts]</code> and for <code>[catalog, ((3, 0), (4, 0))]</code>, then check. Use it to make <code>eligible</code> print <code>"no overlap"</code> or <code>"no file"</code> instead of returning an empty list without a reason. Finally, explain in one sentence why sorting the strings <code>"3.9"</code> and <code>"3.10"</code> would pick the wrong newest Python.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why a list of individually installable packages can still fail as one environment. Give a different remedy for a contradictory range and for a missing platform build.</strong> Save your answer to <code>submissions/lesson_065_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Common sequence operations</a> in the Python standard library, including the paragraph on how sequences of the same type compare <strong>lexicographically</strong>, element by element. Pairs with Sections 1 and 4. For the resolver, skim <a href="https://pip.pypa.io/en/stable/topics/dependency-resolution/">pip dependency resolution</a>, especially the part on backtracking.</p>
+  <p><strong>Coming up:</strong> HW-025, shared renderer choices, is due <strong>Wed Mar 24, 11:59 p.m. CT</strong>; its <code>choices</code> function builds on today's <code>eligible</code>. On Tue Mar 23, continue with <a href="class_066.html">Lesson 066: detecting environment drift</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Python Standard Library · Common sequence operations</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "065";
+  const traces = ["['2.10', '2.11', '2.8']\n[(2, 8), (2, 10), (2, 11)]\narm: [(2, 11)]\nx86 reversed: [(2, 10)]\nriscv: []\nx86 with a 2.12 file: [(2, 10)]\nreceipts needs 3.x: []\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 65, "total": 147, "pack": 22, "guide": "lessons/week_22/README.md", "prev": {"short": "L064", "title": "L064 · Which interpreter runs the report?", "path": "lessons/week_22/class_064.html"}, "next": {"short": "L066", "title": "L066 · Detecting environment drift", "path": "lessons/week_22/class_066.html"}, "task": null} replaced by that lesson's place in the course. */

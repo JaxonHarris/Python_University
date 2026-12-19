@@ -1,30 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L054 · HTML text and JSON exports</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L054 · HTML text and JSON exports</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 18</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L054 · HTML text and JSON exports</h1>
-<p>Friday, Mar 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall two audiences</h2>
-<p>A catalog title contains an ampersand and angle brackets. A printed inventory should show the characters. A browser needs to treat them as text. What should a separate JSON export retain? Today you will generate two outputs from one unchanged record and test each against its purpose.</p>
-<h2>3–8 min · Place the conversion</h2>
-<p>Use a fixed layout for the page and put the title only between the opening and closing paragraph tags. Call <code>html.escape</code> on the raw title at this boundary. It replaces ampersands and angle brackets with HTML character references. Its default also handles both quotation marks. This example covers ordinary HTML text content only. It provides no rules for building URLs, scripts or CSS.</p>
-<h2>8–16 min · Follow the record</h2>
-<p>Write the exact characters you expect in the first output. Then predict whether the JSON text contains the original angle brackets and whether the restored dictionary equals the original.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 18 · Lesson 054 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 054: HTML text and JSON exports</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_054_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Mar 5, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 053 (mappings and dollar templates), Lesson 052 (field width and precision) and Lesson 032 (paths and CSV records). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Call <code>html.escape</code> on raw text at the point where it enters HTML text content.</li>
+    <li>List the five characters <code>html.escape</code> replaces by default.</li>
+    <li>Produce a JSON export with <code>json.dumps</code> and check it by decoding it with <code>json.loads</code>.</li>
+    <li>Recognize double escaping and explain how it damages a title.</li>
+    <li>Keep one unchanged record as the shared source for two outputs.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;no|not|doesn&#x27;t|does not|fallback|pending|__missing__|hides|succeeds&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 053, <code>data</code> is a <code>Preview</code> dictionary, with a <code>__missing__</code> fallback, that holds only a title. Does <code>Template("$title at $shelf").substitute(data)</code> raise <code>KeyError</code>? Why or why not?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> It doesn't raise. <code>substitute</code> looks fields up in the mapping it's given, so <code>Preview.__missing__</code> answers the lookup and the card shows <strong><code>[shelf pending]</code></strong>. The fallback hides the missing field, which is why a final card needs an explicit check.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: two audiences, one record</h2>
+  <p>A catalog title contains an ampersand, quotation marks and angle brackets: <code>Maps &amp; "Rivers" &lt;East&gt;</code>. Meridian sends that record to two places. A web page should <strong>show</strong> those characters as text, but a browser reads <code>&lt;</code> as the start of a tag and <code>&amp;</code> as the start of a character reference. A separate <strong>JSON export</strong> goes to another program, which needs the title exactly as the clerk entered it.</p>
+  <p>What should each output contain? And what should the record itself contain? Today you'll generate two outputs from one unchanged record, and test each against its own purpose.</p>
+  <h2>1 · Place the conversion</h2>
+  <p>The page uses a <strong>fixed layout</strong>, and the title goes only between the opening and closing paragraph tags. Call <code>html.escape</code> on the raw title <strong>at this boundary</strong>, at the moment it enters the HTML:</p>
+  <ul>
+    <li><code>&amp;</code> becomes <code>&amp;amp;</code>, <code>&lt;</code> becomes <code>&amp;lt;</code> and <code>&gt;</code> becomes <code>&amp;gt;</code>. These are <strong>character references</strong>: the browser displays the original character, but doesn't treat it as markup.</li>
+    <li>By default, <code>quote=True</code>, so it also replaces <code>"</code> with <code>&amp;quot;</code> and <code>'</code> with <code>&amp;#x27;</code>.</li>
+  </ul>
+  <p>That covers ordinary HTML <strong>text content</strong> only. It provides no rules for building URLs, scripts or CSS, which each have their own escaping rules.</p>
+  <p>JSON has its own quoting. <code>json.dumps</code> turns a dictionary into a JSON document, a string, with backslashes before inner double quotes; <code>json.loads</code> turns that text back into Python data. With <code>ensure_ascii=False</code>, an accented letter such as <code>é</code> stays as itself instead of becoming <code>\u00e9</code>. Neither function knows or cares about HTML.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What is the exact text returned by <code>html.escape("A &amp; &lt;B&gt;")</code>?</p>
+      <span class="opt" data-correct="1"><code>A &amp;amp; &amp;lt;B&amp;gt;</code></span>
+      <span class="opt"><code>A &amp; &amp;lt;B&amp;gt;</code></span>
+      <span class="opt"><code>A &amp;amp; &lt;B&gt;</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Where should <code>html.escape</code> be called on a title?</p>
+      <span class="opt" data-correct="1">Where the raw title is placed into the HTML text</span>
+      <span class="opt">When the record is first saved</span>
+      <span class="opt">Just before <code>json.dumps</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Follow the record</h2>
+  <p>Write the exact characters you expect in the first output. Then predict whether the JSON text contains the original angle brackets and whether the restored dictionary equals the original.</p>
 <pre>import html
 import json
 record = {"title": 'Maps &amp; "Rivers" &lt;East&gt;', "copies": 2}
@@ -35,41 +120,217 @@ payload = json.dumps(record, ensure_ascii=False)
 print(payload)
 restored = json.loads(payload)
 print(restored == record, paragraph(restored) == paragraph(record))</pre>
-<p>The paragraph contains character references. The separate JSON document uses its own quoting rules and retains the title after decoding. The two checks succeed for this dictionary of string keys, text and an integer. JSON decoding alone does not establish that required fields exist or have the intended types. Check those rules before using a record.</p>
-<h2>16–21 min · Diagnose double escaping</h2>
-<p>Evaluate <code>html.escape(html.escape("A &amp; B"))</code> on paper. The second pass converts the ampersand in the reference again. A browser would now show the literal spelling of the first reference. Compare this with an original title containing the five literal characters <code>&amp;amp;</code>. Escaping that title once must preserve what the clerk actually entered.</p>
-<h2>21–28 min · Check two outputs</h2>
-<p>Write a function that takes a nonempty title string and returns a fixed heading with escaped text plus a standalone JSON document containing the original title. Test a plain word, an accented title and a title containing both angle brackets and an ampersand. Assert exact heading markup and compare decoded data. Keep the JSON separate from the HTML.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Why would storing the escaped title damage a plain-text export? Identify the last point at which both outputs can share exactly the same data.</p>
-<p>Save your answer as <code>lesson_054_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/html.html#html.escape">Python Standard Library · html.escape</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_054_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first line is <code>&lt;p&gt;Maps &amp;amp; &amp;quot;Rivers&amp;quot; &amp;lt;East&amp;gt;&lt;/p&gt;</code>. The tags come from the fixed layout, and every special character in the title became a character reference. The record itself still holds the raw title.</p>
+  <p>The second line is the JSON document: <code>{"title": "Maps &amp; \"Rivers\" &lt;East&gt;", "copies": 2}</code>. It uses its own quoting rules, so the inner double quotes get backslashes, but the ampersand and the angle brackets stay as they are. The last line prints <code>True True</code>: decoding gives back an equal dictionary, so both outputs can be rebuilt from it.</p>
+  <p>These checks succeed for this dictionary of string keys, text and an integer. Decoding JSON alone doesn't establish that required fields exist or have the intended types: <code>json.loads('{"title": 5}')</code> decodes without complaint. Check those rules before using a record.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Does the JSON text in <code>payload</code> contain the characters <code>&amp;lt;</code>?</p>
+      <span class="opt" data-correct="1">No: JSON keeps <code>&lt;</code> as is, and HTML escaping never ran on it</span>
+      <span class="opt">Yes: <code>json.dumps</code> escapes HTML characters</span>
+      <span class="opt">Only when <code>ensure_ascii=False</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>If <code>raw = {"title": "A &amp; B"}</code>, what is <code>json.loads(json.dumps(raw))["title"]</code>?</p>
+      <span class="opt" data-correct="1"><code>A &amp; B</code></span>
+      <span class="opt"><code>A &amp;amp; B</code></span>
+      <span class="opt"><code>"A &amp; B"</code> with a backslash before each quote</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose double escaping</h2>
+  <p>Evaluate <code>html.escape(html.escape("A &amp; B"))</code> on paper. The first pass gives <code>A &amp;amp; B</code>. The second pass sees a <strong>new</strong> ampersand, the one at the start of <code>&amp;amp;</code>, and converts it again: <code>A &amp;amp;amp; B</code>. A browser would now show the literal spelling of the first reference, <code>A &amp;amp; B</code>, on the page.</p>
+  <p>Double escaping usually comes from escaping too <strong>early</strong>. Trace the suspect:</p>
+  <ul>
+    <li>Someone stores the escaped title in the record, "to be safe".</li>
+    <li>The page template escapes it again at the boundary, and the page shows <code>&amp;amp;</code>.</li>
+    <li>The JSON export now carries <code>A &amp;amp; B</code> as the title, so every program that reads it, and every plain-text report, shows the wrong text.</li>
+  </ul>
+  <p>Compare this with a clerk who really typed the five characters <code>&amp;amp;</code> as a title. Escaping that title once must preserve what the clerk actually entered: the page should show <code>&amp;amp;</code>, so the correct markup is <code>&amp;amp;amp;</code>. The same markup is a bug in one case and correct in the other, so you can't fix double escaping by "unescaping once more". Keep the raw value, and escape <strong>exactly once</strong>, at the boundary.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>What does <code>html.escape(html.escape("A &amp; B"))</code> return?</p>
+      <span class="opt" data-correct="1"><code>A &amp;amp;amp; B</code></span>
+      <span class="opt"><code>A &amp;amp; B</code>: the second call sees nothing new to escape</span>
+      <span class="opt"><code>A &amp; B</code>: the two calls cancel out</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why is storing the escaped title in the record a mistake?</p>
+      <span class="opt" data-correct="1">The JSON export and plain-text reports get the references, and the page escapes them twice</span>
+      <span class="opt"><code>json.dumps</code> can't encode an ampersand</span>
+      <span class="opt"><code>html.escape</code> only works once per string</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: escape at the boundary, not in the record</h2>
+  <p>This example builds a heading and a JSON export from one record, then repeats both outputs with a record that was escaped too early. The last line checks what JSON does to a tuple and an integer key. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: escape at the boundary, not in the record
+import html
+import json
+record = {"title": "Café &amp; &lt;Tea&gt;", "copies": 2}
+heading = "&lt;h2&gt;" + html.escape(record["title"]) + "&lt;/h2&gt;"
+payload = json.dumps(record, ensure_ascii=False)
+print(heading)
+print(payload)
+print(json.loads(payload) == record)
+stored = dict(record, title=html.escape(record["title"]))
+print(json.loads(json.dumps(stored))["title"])
+print("&lt;h2&gt;" + html.escape(stored["title"]) + "&lt;/h2&gt;")
+print(json.loads(json.dumps({"shelf": ("B", 4), 7: "row"})))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The first three lines are the correct design: the heading is escaped, the export keeps <code>é</code>, <code>&amp;</code> and <code>&lt;</code> exactly, and the decoded record equals the original. <code>html.escape</code> leaves the accented letter alone; it only replaces the five special characters.</p>
+  <p>The <code>stored</code> record was escaped too early. Its JSON export now delivers character references instead of the title, and its heading is escaped twice. The last line is a reminder of the limits of a round trip: JSON has no tuples and only string keys, so the tuple comes back as a list and the key <code>7</code> as the string <code>'7'</code>.</p>
+  <p>Now replace <code>html.escape(record["title"])</code> in the heading with <code>record["title"]</code>. Predict what a browser would do with the <code>&lt;Tea&gt;</code> part.</p>
+  <h2>5 · HTML text and JSON on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>What is the last point at which the page and the JSON export can share exactly the same data?</p>
+      <span class="opt" data-correct="1">The raw record, just before <code>html.escape</code> runs for the page</span>
+      <span class="opt">After <code>html.escape</code> has run on the title</span>
+      <span class="opt">After <code>json.dumps</code> has run</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Step</th><th>Input</th><th>Output</th><th>Today's job</th></tr>
+    <tr><td>the record</td><td>what the clerk typed</td><td>unchanged</td><td>the single source for both outputs</td></tr>
+    <tr><td><code>html.escape(title)</code></td><td>raw text</td><td><code>&amp;amp;</code>, <code>&amp;lt;</code>, <code>&amp;gt;</code>, <code>&amp;quot;</code>, <code>&amp;#x27;</code></td><td>safe text inside a fixed tag</td></tr>
+    <tr><td><code>json.dumps(record, ensure_ascii=False)</code></td><td>Python data</td><td>a JSON document</td><td>export the raw values</td></tr>
+    <tr><td><code>json.loads(payload)</code></td><td>a JSON document</td><td>Python data</td><td>check the round trip</td></tr>
+    <tr><td>explicit checks</td><td>decoded data</td><td><code>ValueError</code> on bad fields</td><td>confirm fields and types</td></tr>
+  </table>
+  <p>The rule for the day: <strong>keep the record raw, escape exactly once at the HTML boundary, and export JSON from the same raw record.</strong></p>
+  <p><strong>Independent practice</strong> Write a function <code>heading_and_export(title)</code> that takes a nonempty title string and returns a pair: a fixed <code>&lt;h2&gt;</code> heading with escaped text, and a standalone JSON document containing the original title under the key <code>"title"</code>. Predict and then test a plain word, an accented title and a title containing both angle brackets and an ampersand. Assert the exact heading markup, and compare the decoded data with the original. Keep the JSON separate from the HTML.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Why would storing the escaped title damage a plain-text export? Identify the last point at which both outputs can share exactly the same data.</strong> Save your answer to <code>submissions/lesson_054_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/html.html#html.escape"><code>html.escape</code></a> in the <code>html</code> module documentation, then <a href="https://docs.python.org/3/library/json.html#json.dumps"><code>json.dumps</code></a> and <a href="https://docs.python.org/3/library/json.html#json.loads"><code>json.loads</code></a>. Find what <code>quote=True</code> adds, what <code>ensure_ascii</code> controls, and the note on why keys in JSON are always strings. Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-021, inventory strips, is due <strong>Mon Mar 8, 11:59 p.m. CT</strong>. The Pack 18 lab, Meridian display and export, and the Pack 18 quiz are on <strong>Sat Apr 24</strong>. Pack 19 starts on Mon Mar 8 with <a href="../week_19/class_055.html">Lesson 055: style and useful docstrings</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/html.html#html.escape">Python Standard Library · html.escape</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "054";
+  const traces = ["<h2>Caf\u00e9 &amp; &lt;Tea&gt;<\/h2>\n{\"title\": \"Caf\u00e9 & <Tea>\", \"copies\": 2}\nTrue\nCaf\u00e9 &amp; &lt;Tea&gt;\n<h2>Caf\u00e9 &amp;amp; &amp;lt;Tea&amp;gt;<\/h2>\n{'shelf': ['B', 4], '7': 'row'}\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 54, "total": 147, "pack": 18, "guide": "lessons/week_18/README.md", "prev": {"short": "L053", "title": "L053 · Mappings and dollar templates", "path": "lessons/week_18/class_053.html"}, "next": {"short": "L055", "title": "L055 · Style and useful docstrings", "path": "lessons/week_19/class_055.html"}, "task": {"short": "Week 11 lab", "path": "lessons/week_11/lab_week_11.py"}} replaced by that lesson's place in the course. */

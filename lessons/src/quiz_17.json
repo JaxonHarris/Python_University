@@ -1,0 +1,262 @@
+{
+ "pack": 17,
+ "title": "Reading patterns",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Validation": [
+   "Q1",
+   "Q6",
+   "Q7"
+  ],
+  "Extraction and replacement": [
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Search, match and named groups",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Three methods",
+     "prompt": "Assume `import re`. Use this setup for Q1–7. Which of `p.search(text)`, `p.match(text)` and `p.fullmatch(text)` succeed?",
+     "code": "p = re.compile(r\"R\\.(?P<num>[0-9]{2})(?P<flag>[A-Z])?\")\ntext = \"xR.04!R.12B\"",
+     "parts": [
+      {
+       "label": "Methods that succeed",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(only\\s+)?(p\\.)?search(\\(text\\))?\\W*(only)?\\W*$"
+       ],
+       "sample": "search"
+      },
+      {
+       "label": "Why the others fail",
+       "explain": true
+      }
+     ],
+     "model": "Only `search` succeeds. The initial `x` prevents a match at the start, so `match` and `fullmatch` both return `None`."
+    },
+    {
+     "id": "Q2",
+     "title": "Span of the first match",
+     "prompt": "Same setup. Give the span of the first match and the substring it selects.",
+     "parts": [
+      {
+       "label": "Span",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*1\\W+5\\W*$"
+       ],
+       "sample": "(1, 5)"
+      },
+      {
+       "label": "Substring",
+       "check": "exact",
+       "accept": [
+        "R.04"
+       ]
+      },
+      {
+       "label": "Why it stops there",
+       "explain": true
+      }
+     ],
+     "model": "`(1, 5)`, which selects `R.04`. The end index is excluded, like a slice, and the `!` is not part of the match."
+    },
+    {
+     "id": "Q3",
+     "title": "Two groups",
+     "prompt": "Same setup. For the first match, what do `group(\"flag\")` and `group(\"num\")` return?",
+     "parts": [
+      {
+       "label": "group(\"flag\")",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*none\\W*$"
+       ],
+       "sample": "None"
+      },
+      {
+       "label": "group(\"num\")",
+       "check": "exact",
+       "accept": [
+        "04"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`None` and `\"04\"`. The optional flag is absent from `R.04`, and the number is captured as a string, so the leading zero stays."
+    },
+    {
+     "id": "Q4",
+     "title": "An undefined group",
+     "prompt": "Same setup. What happens when you request `group(\"site\")` on the first match?",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "indexerror"
+       ],
+       "sample": "IndexError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`IndexError: no such group`. The pattern defines no group named `site`; that is a programming mistake, not missing data."
+    },
+    {
+     "id": "Q5",
+     "title": "Every match",
+     "prompt": "Same setup. List the group zero values yielded by iterating over `p.finditer(text)`, in order.",
+     "parts": [
+      {
+       "label": "Group zero values, in order",
+       "check": "tokens",
+       "accept": [
+        "R.04 R.12B"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`R.04`, then `R.12B`. The iterator yields both non-overlapping references from left to right, including the optional flag when it is present."
+    },
+    {
+     "id": "Q6",
+     "title": "Fullwidth digits",
+     "prompt": "Same setup. Would `p.fullmatch(\"R.１２\")` succeed? What if `[0-9]` were replaced with `\\d` under default string matching?",
+     "parts": [
+      {
+       "label": "With [0-9]",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|none|fails?|doesn'?t|does not|not)\\b"
+       ],
+       "sample": "Fails"
+      },
+      {
+       "label": "With \\d",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(yes|succeeds?|matches|works|it does)\\b"
+       ],
+       "sample": "Succeeds"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The original fails and the alternative succeeds. `[0-9]` accepts only ASCII digits, while `\\d` in a string pattern accepts any Unicode decimal digit, including fullwidth ones."
+    },
+    {
+     "id": "Q7",
+     "title": "A final newline",
+     "prompt": "Same setup. Compare `p.fullmatch(\"R.04\\n\")` with `re.match(r\"^R\\.[0-9]{2}$\", \"R.04\\n\")`. Which succeeds?",
+     "parts": [
+      {
+       "label": "p.fullmatch(\"R.04\\n\")",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(none|no|fails?)\\W*$"
+       ],
+       "sample": "None"
+      },
+      {
+       "label": "Which call succeeds",
+       "check": "patterns",
+       "patterns": [
+        "anchor|re\\.match|second|\\^"
+       ],
+       "sample": "The anchored re.match"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Only the anchored `re.match` succeeds. `$` can match just before a final newline; `fullmatch` must cover the whole string, newline included."
+    }
+   ]
+  },
+  {
+   "title": "Escaping, replacement and splitting",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "An escaped alias",
+     "prompt": "Which string does `re.fullmatch(re.escape(\"B+\"), value)` accept from `\"BB\"` and `\"B+\"`?",
+     "parts": [
+      {
+       "label": "Accepted value",
+       "check": "exact",
+       "accept": [
+        "B+"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Only `B+`. `re.escape` turns the pattern into `B\\+`, so the plus sign is literal instead of meaning \"one or more\"."
+    },
+    {
+     "id": "Q9",
+     "title": "A callback's result",
+     "prompt": "What text does `re.sub(r\"(A)\", lambda m: r\"X\\1\", \"AA\")` return? Write the characters as printed.",
+     "parts": [
+      {
+       "label": "Returned text",
+       "check": "exact",
+       "accept": [
+        "X\\1X\\1"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`X\\1X\\1`. Each callback result is used literally; only a replacement string would read `\\1` as a group reference."
+    },
+    {
+     "id": "Q10",
+     "title": "Empty fields",
+     "prompt": "What list results from `re.split(r\", *\", \"A, B,,\")`?",
+     "parts": [
+      {
+       "label": "Resulting list",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*\\[?\\s*['\"‘’“”]A['\"‘’“”]\\s*,\\s*['\"‘’“”]B['\"‘’“”]\\s*,\\s*['\"‘’“”]{2}\\s*,\\s*['\"‘’“”]{2}\\s*\\]?\\W*$"
+       ],
+       "sample": "['A', 'B', '', '']"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`['A', 'B', '', '']`. The last two separators leave an empty field between them and another one at the end."
+    }
+   ]
+  }
+ ]
+}
