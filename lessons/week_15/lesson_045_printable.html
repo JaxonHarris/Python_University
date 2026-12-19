@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L045 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L045 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L045 · Decorator factories and stacking</h1>
+<p>Friday, Feb 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall two return values</h2>
+<p>In a trace decorator, which return sends a function back to Python? Which sends a lookup result to the caller? Today you will configure two wrappers for a library display and predict the exact order of events.</p>
+<h2>3–7 min · Add configuration</h2>
+<p>A decorator factory accepts settings and returns a decorator. The decorator receives a function and returns a wrapper. The wrapper accepts the eventual call. Read <code>@frame("desk")</code> as an expression that produces a decorator. Its mark stays available to the two nested functions. Moving the factory call inside the wrapper would build configuration repeatedly.</p>
+<h2>7–16 min · Predict the trace</h2>
+<p>Draw three columns headed make, apply and enter. Start with the expressions as written, then trace the layers around the original title function.</p>
+<pre>from functools import wraps
+def frame(mark):
+    print("make", mark)
+    def decorate(fn):
+        print("apply", mark)
+        @wraps(fn)
+        def wrapper(*args, **kwargs):
+            print("enter", mark)
+            text = fn(*args, **kwargs)
+            return f"{mark}({text})"
+        return wrapper
+    return decorate
+@frame("desk")
+@frame("book")
+def title(name):
+    return name.upper()
+print("ready")
+print(title(name="map"))</pre>
+<p>Python evaluates the expressions from the top down. It applies the book decorator first, then the desk decorator to that result. Only then does ready print. The caller enters desk first. The original produces MAP, book adds its frame and desk finishes <code>desk(book(MAP))</code>.</p>
+<h2>16–21 min · Move one layer</h2>
+<p>Swap the decorator lines. Write the revised make and apply columns before running again. Add a second call below ready. Only the enter messages and results repeat. Ask what would happen if the outer wrapper returned a fixed string before calling fn. An inner wrapper runs only when the outer layer calls it.</p>
+<h2>21–28 min · Test the boundary</h2>
+<p>Write a decorator that strips whitespace from a returned string. Combine it with one frame around a function returning <code>" Map "</code>. Use repr to inspect both orders. In one order the spaces are protected inside parentheses. In the other the text is stripped before framing. Write one exact assertion per order. Pick the order that keeps the card compact.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give the nested call equivalent using two already configured decorators. If title raises, which enter lines have printed and which frames return a string? Explain your prediction.</p>
+<p>Save your answer as <code>lesson_045_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/reference/compound_stmts.html#function-definitions">Python Language Reference · Function definitions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

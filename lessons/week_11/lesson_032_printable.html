@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L032 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L032 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L032 · Paths and CSV records</h1>
+<p>Monday, Feb 01, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a delimiter</h2>
+<p>A delivery comes from a branch named <code>Bay, East</code>. Why might splitting every line on a comma create a third column? Today you will write two CSV records and recover the original names and numeric counts.</p>
+<h2>3–8 min · Decide what a path means</h2>
+<p><code>Path</code> represents a location. Making a Path does not create a file. A relative path such as <code>Path("deliveries.csv")</code> is interpreted from the working directory when opened. Check <code>Path.cwd()</code> before you run. You can join a folder and filename with <code>folder / "deliveries.csv"</code> when folder is a Path.</p>
+<p>Use a new practice folder. Mode <code>"x"</code> creates a file only if that name is free. A repeat run raises <code>FileExistsError</code> to protect your first copy. Use a fresh filename if you repeat the demonstration.</p>
+<h2>8–15 min · Round-trip two records</h2>
+<pre>from pathlib import Path
+import csv
+path = Path("deliveries.csv")
+with path.open("x", encoding="utf-8", newline="") as out:
+    writer = csv.writer(out)
+    writer.writerow(["branch", "count"])
+    writer.writerow(["Bay, East", 4])
+    writer.writerow(["Hill", 0])
+with path.open(encoding="utf-8", newline="") as source:
+    reader = csv.reader(source)
+    print(next(reader, None))
+    for row in reader:
+        print(row, int(row[1]) + 1)</pre>
+<p>The first line shows the two column names. The next line contains <code>['Bay, East', '4']</code> and 5. Hill's count becomes 1 in the calculation. The file still holds the original counts. Empty newline handling lets the CSV module manage line endings.</p>
+<h2>15–20 min · Read what was written</h2>
+<p>Inspect the file in a plain text editor. Find the quotes that protect the comma. The reader removes the surrounding CSV quotes and returns strings. The call <code>next(reader, None)</code> consumes the header or returns None if no record exists. A header alone leaves zero rows for the loop.</p>
+<h2>20–28 min · Validate a delivery</h2>
+<p>Copy just the reading part with its imports and path into a second file. Verify the header equals <code>["branch", "count"]</code>. Before indexing each data row, check its length is two. Convert the second field inside a ValueError handler. Track how many rows you skip. Try a short row and a nonnumeric count in a practice copy. Check that later valid records survive.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why the comma in Bay, East stays inside one field and why adding 1 requires a conversion. Which comparison would catch a swapped header?</p>
+<p>Save your answer as <code>lesson_032_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/csv.html#csv.reader">Python Standard Library · csv.reader</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

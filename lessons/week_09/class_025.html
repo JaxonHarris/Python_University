@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L025 · Classes and instances</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 09</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L025 · Classes and instances</h1>
+<p>Thursday, Jan 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a record</h2>
+<p>Two devices sit at the Meridian Library desk. How would you record their IDs and availability with dictionaries? What happens if you give one dictionary two names? Today you will build two independent devices, read their attributes and predict which one changes.</p>
+<h2>3–8 min · Give each device a starting state</h2>
+<p>A class defines a kind of object. Each particular device is an instance. Calling <code>Device("M1")</code> makes an instance and Python calls its initializer, <code>__init__</code>, to set starting values. The double underscores are part of the name.</p>
+<p>The first parameter, conventionally named <code>self</code>, refers to the new device here. Python supplies it. You supply the tag. In <code>self.tag = tag</code> the right side reads the local parameter. The left side saves an attribute on this device so another line can read it after the initializer finishes.</p>
+<h2>8–14 min · Two calls, two objects</h2>
+<pre>class Device:
+    def __init__(self, tag):
+        self.tag = tag
+        self.available = True
+first = Device("M1")
+second = Device("M2")
+first.available = False
+print(first.tag, first.available)
+print(second.tag, second.available)</pre>
+<p>Draw two boxes. Put the tag and Boolean inside each. Cross out only the value targeted by the assignment. You should see <code>M1 False</code> and <code>M2 True</code>. The names on the left of the dots tell you which box to inspect.</p>
+<h2>14–20 min · Follow an alias</h2>
+<p>Add <code>desk = second</code> and then <code>desk.available = False</code>. Predict both print lines if you repeat them. Assignment gives the existing device another name. Draw a second arrow pointing to its box. Now replace the assignment to desk with <code>desk = Device("M2")</code> in a fresh run. Count the boxes even when the tags match.</p>
+<h2>20–28 min · Build a locker</h2>
+<p>Define <code>Locker</code> with a number and a starting <code>locked</code> value of <code>True</code>. Construct lockers 4 and 5. Unlock only 5. Print both numbers and states. Try a third locker numbered 5. Verify that it starts locked. Explain why checking uniqueness would need information about other lockers.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain to a desk volunteer why two names can show the same change. Which expression in your program makes a fresh locker, and where does its number live after initialization?</p>
+<p>Save your answer as <code>lesson_025_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-objects">Python Tutorial · Class Objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_025_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

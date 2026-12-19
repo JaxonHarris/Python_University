@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L038 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L038 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L038 · Exception order and cleanup</h1>
+<p>Tuesday, Feb 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a rejected quantity</h2>
+<p>One shelf code has no number. Another has a number outside the permitted range. Which two outcomes would you like a desk report to distinguish? Today you will define a specific error, choose a handler and account for every attempt.</p>
+<h2>3–8 min · Name the failure</h2>
+<p>Create a subclass of ValueError when the value has the wrong meaning for your application. A caller can then handle this case specifically or group it with other value errors. A raised exception travels up the active calls until a matching handler takes it. Python tries the handlers in order and runs only the first match.</p>
+<h2>8–15 min · Predict the path</h2>
+<pre>class ShelfRangeError(ValueError):
+    pass
+def shelf(raw):
+    n = int(raw)
+    if not 1 &lt;= n &lt;= 9:
+        raise ShelfRangeError("outside shelf range")
+    return n
+attempts = 0
+for raw in ["3", "0", "?"]:
+    try:
+        number = shelf(raw)
+    except ShelfRangeError as error:
+        print(type(error).__name__, error.args[0])
+    except ValueError:
+        print("invalid number")
+    else:
+        print("shelf", number)
+    finally:
+        attempts += 1
+print("attempts", attempts)</pre>
+<p>The first call reaches else and prints shelf 3. The second prints ShelfRangeError and its fixed message. The third fails inside int and prints invalid number. Each route passes through finally, giving three attempts. The exception object exposes its class and arguments. Use fixed descriptions when input might be private.</p>
+<h2>15–20 min · Move the broad handler</h2>
+<p>On paper swap the two except clauses. Which outcome disappears from the report? A ShelfRangeError is also a ValueError. The reverse need not hold. Now remove the ValueError handler instead. The final input still increments attempts in finally before the unmatched exception escapes. The print after the loop is never reached.</p>
+<h2>20–28 min · Track accepted work</h2>
+<p>In a fresh copy add a list of accepted shelf numbers. Append only after a successful conversion and range check. Try 9, 10, an empty string and 1 as text. Check the accepted values and attempts separately. Write a unittest that requires ShelfRangeError for 10. Why would checking only ValueError give weaker evidence?</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain where to put an action needed only on success and an action needed on every attempt. Give one reason to let an unexpected exception reach the caller.</p>
+<p>Save your answer as <code>lesson_038_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions">Python Tutorial · Defining Clean-up Actions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L042 · Structural interfaces</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 14</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L042 · Structural interfaces</h1>
+<p>Tuesday, Feb 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a substitute</h2>
+<p>A partner library already has a renderer with the right behavior. Its class belongs to another team. Must they change the inheritance tree for our desk to use it? Today you will specify a small protocol and test an independent implementation against the same expectations.</p>
+<h2>3–8 min · Describe what the caller needs</h2>
+<p>A protocol describes the operations a caller depends on. Structural typing means a type checker can recognize a compatible implementation by its members, even when the class never inherits from the protocol. The actual call uses ordinary Python method lookup.</p>
+<p>Our desk needs exactly one operation. It supplies a count and expects a string. The ellipsis in the protocol method stands in for an implementation. The independent classes below do the work.</p>
+<h2>8–15 min · Switch providers</h2>
+<pre>from typing import Protocol
+class Renderer(Protocol):
+    def render(self, count: int) -&gt; str:
+        ...
+class Compact:
+    def render(self, count: int) -&gt; str:
+        return str(count)
+class Partner:
+    def render(self, count: int) -&gt; str:
+        return "Total " + str(count)
+def ticket(provider: Renderer, count: int) -&gt; str:
+    return "[" + provider.render(count) + "]"
+print(ticket(Compact(), 0))
+print(ticket(Partner(), 5))</pre>
+<p>Expect <code>[0]</code> and <code>[Total 5]</code>. Neither implementation declares Renderer as a base. Both support the call. An abstract base remains useful for a family that shares validation code. A protocol lets a consumer accept a separate family too.</p>
+<h2>15–20 min · Distinguish shape from behavior</h2>
+<p>Change Partner in a practice copy so it always returns <code>"Total 1"</code>. The signature and return type still fit. Which input could let a weak test pass? Which two inputs would expose the mistake? The annotation itself runs no validation. An optional runtime_checkable protocol checks for members without confirming their full signatures or results.</p>
+<h2>20–28 min · Write a recording substitute</h2>
+<p>Build a Recorder with an instance list and a compatible render method. Store each count before returning its text. Call ticket twice with the same recorder. Check the exact output strings and the order of recorded counts. Then create a second recorder and show its history starts empty. Explain why storing history on the class would spoil this test.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State the smallest promise ticket needs. Give one failure a type checker could flag and another that requires an example with a known result. When would you choose a shared implementation as well as a protocol?</p>
+<p>Save your answer as <code>lesson_042_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/typing.html#typing.Protocol">Python Standard Library · typing.Protocol</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_042_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

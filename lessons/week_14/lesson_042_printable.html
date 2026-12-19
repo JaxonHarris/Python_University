@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L042 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L042 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L042 · Structural interfaces</h1>
+<p>Tuesday, Feb 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a substitute</h2>
+<p>A partner library already has a renderer with the right behavior. Its class belongs to another team. Must they change the inheritance tree for our desk to use it? Today you will specify a small protocol and test an independent implementation against the same expectations.</p>
+<h2>3–8 min · Describe what the caller needs</h2>
+<p>A protocol describes the operations a caller depends on. Structural typing means a type checker can recognize a compatible implementation by its members, even when the class never inherits from the protocol. The actual call uses ordinary Python method lookup.</p>
+<p>Our desk needs exactly one operation. It supplies a count and expects a string. The ellipsis in the protocol method stands in for an implementation. The independent classes below do the work.</p>
+<h2>8–15 min · Switch providers</h2>
+<pre>from typing import Protocol
+class Renderer(Protocol):
+    def render(self, count: int) -&gt; str:
+        ...
+class Compact:
+    def render(self, count: int) -&gt; str:
+        return str(count)
+class Partner:
+    def render(self, count: int) -&gt; str:
+        return "Total " + str(count)
+def ticket(provider: Renderer, count: int) -&gt; str:
+    return "[" + provider.render(count) + "]"
+print(ticket(Compact(), 0))
+print(ticket(Partner(), 5))</pre>
+<p>Expect <code>[0]</code> and <code>[Total 5]</code>. Neither implementation declares Renderer as a base. Both support the call. An abstract base remains useful for a family that shares validation code. A protocol lets a consumer accept a separate family too.</p>
+<h2>15–20 min · Distinguish shape from behavior</h2>
+<p>Change Partner in a practice copy so it always returns <code>"Total 1"</code>. The signature and return type still fit. Which input could let a weak test pass? Which two inputs would expose the mistake? The annotation itself runs no validation. An optional runtime_checkable protocol checks for members without confirming their full signatures or results.</p>
+<h2>20–28 min · Write a recording substitute</h2>
+<p>Build a Recorder with an instance list and a compatible render method. Store each count before returning its text. Call ticket twice with the same recorder. Check the exact output strings and the order of recorded counts. Then create a second recorder and show its history starts empty. Explain why storing history on the class would spoil this test.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State the smallest promise ticket needs. Give one failure a type checker could flag and another that requires an example with a known result. When would you choose a shared implementation as well as a protocol?</p>
+<p>Save your answer as <code>lesson_042_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/typing.html#typing.Protocol">Python Standard Library · typing.Protocol</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

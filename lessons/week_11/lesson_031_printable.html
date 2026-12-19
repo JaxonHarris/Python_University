@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L031 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L031 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L031 · Importing a module</h1>
+<p>Friday, Jan 29, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a function call</h2>
+<p>Meridian Library packs returns into crates. Each crate holds six books. How many crates hold 12 books? What changes at 13? Today you will reuse a function from a second file and keep the demonstration quiet during import.</p>
+<h2>3–8 min · Where names come from</h2>
+<p>A module gives code its own collection of names, called a namespace. A Python source file can be a module. The standard library supplies others. With <code>import math</code>, use <code>math.ceil</code> to round upward to the nearest integer. With <code>from math import ceil</code>, the name <code>ceil</code> becomes available directly. The second form alone does not bind the name <code>math</code>.</p>
+<p>Create a fresh practice folder. Save this example there as <code>crates.py</code>. Avoid naming a file <code>math.py</code> or <code>csv.py</code> because local files can hide modules you meant to import.</p>
+<h2>8–14 min · Run the file directly</h2>
+<pre>import math
+def crates_needed(books):
+    return math.ceil(books / 6)
+def main():
+    for count in [0, 12, 13]:
+        print(count, crates_needed(count))
+if __name__ == "__main__":
+    main()</pre>
+<p>Assume small, nonnegative integer counts. From that folder run <code>python3 crates.py</code>. Expect the pairs <code>0 0</code>, <code>12 2</code> and <code>13 3</code>. Running the file directly sets its special name to <code>"__main__"</code>. The guard at the bottom then calls the demonstration.</p>
+<h2>14–20 min · Import the same code</h2>
+<p>Save <code>import crates</code> followed on a new line by <code>print(crates.crates_needed(7))</code> in <code>desk.py</code> alongside crates.py. Run <code>python3 desk.py</code>. Predict how many lines appear.</p>
+<p>On first import, Python runs the module's top-level statements, including the definitions. Inside the imported file, <code>__name__</code> is now <code>"crates"</code>. The guard skips the demonstration. Only the caller's line prints, showing 2. A print outside the guard would still run during import.</p>
+<h2>20–28 min · Give the caller a choice</h2>
+<p>Change desk.py to use <code>from crates import crates_needed</code>. Update the call to match. Add cases for 6 and 7. Then add a function in crates.py that computes unused spaces. Call it from the desk and show that direct execution still produces the original three lines. Trace both paths on paper if needed.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A teammate sees the demo every time they start a new program that imports crates. Which statement would you look for outside the guard, and why should the function definitions remain outside it?</p>
+<p>Save your answer as <code>lesson_031_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts">Python Tutorial · Executing modules as scripts</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

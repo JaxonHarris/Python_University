@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L046 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L046 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L046 · Building classes with type</h1>
+<p>Monday, Feb 22, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall where attributes live</h2>
+<p>A printed label says East M7. Which part could a whole branch share, and which part belongs to one item? Sketch a class with a branch attribute and a code set in its initializer. Today you will build that same kind of class from a dictionary and identify exactly when an instance appears.</p>
+<h2>3–8 min · Read the two forms of type</h2>
+<p>With one argument, <code>type(value)</code> reports the object's class. With three, <code>type(name, bases, namespace)</code> creates a class. Supply a name string, a tuple of base classes and a dictionary of attributes. The dictionary can contain ordinary functions. Accessing one through an instance binds that instance as the first argument. This is how a separately written function can become a method.</p>
+<h2>8–16 min · Make a branch label</h2>
+<p>Meridian Library has a fixed list of approved branch names. Trace the code in three steps. Mark the line that makes a class, the one that makes a label and the one that retrieves a bound method.</p>
+<pre>class Label:
+    def __init__(self, code):
+        self.code = code
+def render(self):
+    return f"{self.branch} {self.code}"
+fields = {"branch": "East", "show": render}
+EastLabel = type("EastLabel", (Label,), fields)
+ticket = EastLabel("M7")
+print(type(ticket) is EastLabel, type(EastLabel) is type)
+print(ticket.show(), isinstance(ticket, Label))
+fields["branch"] = "West"
+print(EastLabel.branch)</pre>
+<p>Both identity checks succeed. The new class inherits Label's initializer. Python supplies ticket when calling show. The class still says East after the dictionary entry changes because type copied the namespace. Objects inside that dictionary can still be shared.</p>
+<h2>16–21 min · Diagnose a missing comma</h2>
+<p>Replace <code>(Label,)</code> with <code>(Label)</code> in a scratch copy. Predict the failure before running. Parentheses alone group an expression. The comma makes a one-element tuple. Restore it, then give EastLabel a second instance. Change one code and show why the second instance keeps its own value.</p>
+<h2>21–28 min · Build two classes</h2>
+<p>Write a function that accepts a trusted branch string and returns a new subclass of Label with that branch and show. Generate Hill and Lake in a loop. Check both results after the loop. Reading self.branch avoids a method that closes over one changing loop variable. Explain when a single class taking branch as an instance argument would be simpler.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Name one inherited attribute and one newly supplied attribute. Explain why calling type with three arguments created no ticket.</p>
+<p>Save your answer as <code>lesson_046_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/functions.html#type">Python Built-in Functions · type</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L036 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L036 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L036 · Cumulative report review</h1>
+<p>Friday, Feb 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the pipeline</h2>
+<p>A desk receives two updates for one title. Should the second replace the first, add to it or trigger rejection? State the rule before writing code. Today you will trace a small report from text to a ranked list and design a check for a regression.</p>
+<h2>3–8 min · Separate the decisions</h2>
+<p>Meridian Library counts requests. Each valid row adds a quantity to its title. Malformed or negative rows count as rejected and processing continues. Rank titles by descending total. Preserve the first valid appearance when totals tie.</p>
+<p>For this example the reader has already parsed the CSV. Each row contains exactly two strings with a clean, nonblank ID. The lab will move those checks back into your program.</p>
+<h2>8–15 min · Work through one batch</h2>
+<pre>def by_count(pair):
+    return pair[1]
+def ranking(rows: list[list[str]]) -&gt; tuple[list[tuple[str, int]], int]:
+    totals = {}
+    rejected = 0
+    for tag, text in rows:
+        try:
+            n = int(text)
+        except ValueError:
+            rejected += 1
+            continue
+        if n &lt; 0:
+            rejected += 1
+            continue
+        totals[tag] = totals.get(tag, 0) + n
+    return sorted(totals.items(), key=by_count, reverse=True), rejected
+batch = [["Z", "2"], ["A", "3"], ["Z", "1"], ["M", "?"]]
+print(ranking(batch))</pre>
+<p>Expect <code>([('Z', 3), ('A', 3)], 1)</code>. The outer tuple holds a list and an integer. Dictionary insertion order preserves the first valid appearance. Updating Z keeps its place. A stable sort by count preserves that order across a tie.</p>
+<h2>15–20 min · Look for hidden defects</h2>
+<p>Replace the first Z count with a negative. Trace which title now appears first and count the rejections. Then try rows A with 1, Z with 2 and A with 1. Could an alphabetical tie rule pass this second case accidentally? Which original row order would expose it?</p>
+<h2>20–28 min · Connect earlier skills</h2>
+<p>Write a unittest method checking the original result, including order. Add a second for a batch with only invalid quantities. Name the smallest change that makes each fail. Finally, decide whether binary search by title would work on the ranked list. State which property would have to hold first.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain to a branch manager why a rejected row differs from a valid zero. Name one place where your test checks a business rule and one assumption about the input that still needs a separate check.</p>
+<p>Save your answer as <code>lesson_036_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">Python Sorting HOWTO · Sort Stability and Complex Sorts</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

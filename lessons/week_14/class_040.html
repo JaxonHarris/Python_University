@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L040 · Abstract base classes</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 14</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L040 · Abstract base classes</h1>
+<p>Thursday, Feb 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a method call</h2>
+<p>Meridian Library prints the same checkout count on a receipt and a noticeboard. Both need a render method. If one class forgets the method, when would an ordinary caller discover the mistake? Today you will move that failure to construction and identify one mistake that still slips through.</p>
+<h2>3–8 min · Mark an unfinished operation</h2>
+<p>An abstract base class describes a family of related classes. Inherit from <code>ABC</code> and place <code>@abstractmethod</code> directly above a method that concrete members must supply. The line beginning with @ is a decorator. Here it marks the method as abstract when Python defines the class.</p>
+<p>The class definition can succeed while constructing an instance fails. A subclass can also remain abstract. A completed implementation can be inherited from an intermediate class.</p>
+<h2>8–15 min · Try two implementations</h2>
+<pre>from abc import ABC, abstractmethod
+class Report(ABC):
+    @abstractmethod
+    def render(self, count: int) -&gt; str:
+        pass
+class Draft(Report):
+    pass
+class Receipt(Report):
+    def render(self, count: int) -&gt; str:
+        return "Loans " + str(count)
+try:
+    Draft()
+except TypeError:
+    print("unfinished")
+print(Receipt().render(3))</pre>
+<p>Expect unfinished and then Loans 3. Draft still has an abstract method. Receipt supplies a concrete one. The pass statement by itself does not require an override. The decorator and ABC machinery give it that meaning.</p>
+<h2>15–20 min · Find the limit</h2>
+<p>In a practice copy replace the entire Receipt method with <code>def render(self): return "ready"</code>. Put construction and the call on separate lines. Predict which line fails. Construction works because the abstract name has a concrete replacement. Passing 3 then raises TypeError because the replacement accepts no count. A separate type checker could flag this incompatible override.</p>
+<h2>20–28 min · Design a second format</h2>
+<p>Restore Receipt. Build Board so a count of 3 produces <code>3 checked out</code>. Put one instance of each concrete class in a list and call render with 0 and 3. Record four exact strings before running. Write a unittest that expects TypeError from constructing Report. Keep the call to render outside that exception test so an argument error cannot make it pass.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A teammate says successful construction proves a renderer is correct. Give one counterexample and a test that would reveal it. Explain when your abstract base actually helps.</p>
+<p>Save your answer as <code>lesson_040_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/abc.html#abc.abstractmethod">Python Standard Library · abc.abstractmethod</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_040_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L039 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L039 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L039 · Multiple inheritance and method lookup</h1>
+<p>Wednesday, Feb 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall an override</h2>
+<p>In a single inheritance example, what did <code>super().label()</code> do? Today you will predict which implementation runs next when two classes share one base and explain how changing their order changes a library label.</p>
+<h2>3–8 min · Draw a diamond</h2>
+<p>Draw Ticket at the top. Beneath it put Stamp and Trim, both derived from Ticket. At the bottom draw Desk inheriting from both. Python computes a method resolution order, or MRO, for Desk. Lookup follows this ordered list of classes. Inspect it instead of guessing from the picture.</p>
+<h2>8–15 min · Follow the same instance</h2>
+<pre>class Ticket:
+    def label(self, text):
+        return text
+class Stamp(Ticket):
+    def label(self, text):
+        return super().label("#" + text)
+class Trim(Ticket):
+    def label(self, text):
+        return super().label(text.strip())
+class Desk(Trim, Stamp):
+    pass
+desk = Desk()
+print([cls.__name__ for cls in Desk.__mro__])
+print(repr(desk.label(" A ")))
+print(isinstance(desk, Ticket), type(desk) is Ticket)</pre>
+<p>The order is Desk, Trim, Stamp, Ticket, object. Desk inherits label from Trim. On this desk, super inside Trim continues at Stamp. The spaces disappear before the prefix goes on, giving <code>'#A'</code>. The last line prints True then False. A Desk qualifies as a Ticket while its exact type is Desk.</p>
+<h2>15–20 min · Reverse the bases</h2>
+<p>Change the declaration to <code>class Desk(Stamp, Trim):</code>. Trace the text passed into each method. The prefix now shields the leading space from strip, giving <code>'# A'</code>. The shared Ticket occurs once in each order. Calling Ticket.label directly inside the first step would skip a transformation.</p>
+<h2>20–28 min · Add a third behavior</h2>
+<p>Define an Upper subclass of Ticket. Its label method should pass uppercased text onward using super. Construct a new desk with Trim, Upper and Stamp as bases in that order. Predict the MRO, then inspect it. Try a lowercase label with spaces. Keep each method's parameters compatible and call the next step once. Ticket supplies the final result.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why the same call inside Trim can reach Ticket on a plain Trim instance and Stamp on the original Desk. Which observation would reveal a missing cooperative call?</p>
+<p>Save your answer as <code>lesson_039_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#multiple-inheritance">Python Tutorial · Multiple Inheritance</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

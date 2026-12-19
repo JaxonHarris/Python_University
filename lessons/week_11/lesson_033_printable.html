@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L033 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L033 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L033 · Command-line arguments</h1>
+<p>Tuesday, Feb 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the entry point</h2>
+<p>Why should a program wait until its main function runs before reading commands from a user? Today you will define a command-line interface, predict how text becomes a number and test a command without reopening Terminal.</p>
+<h2>3–8 min · Describe the inputs</h2>
+<p>A command-line interface lets the caller supply values when launching a program. The standard library module <code>argparse</code> can turn the words after the script name into named attributes. A positional argument gets its meaning from its place. An option begins with a flag such as <code>--minimum</code>.</p>
+<p>Use a parser for the input rules. Keep the calculation separate so another program can call it without supplying command-line words.</p>
+<h2>8–15 min · Rehearse a command</h2>
+<pre>import argparse
+def qualifies(count, minimum):
+    return count &gt;= minimum
+def main(argv):
+    parser = argparse.ArgumentParser(description="Check one delivery")
+    parser.add_argument("branch")
+    parser.add_argument("count", type=int)
+    parser.add_argument("--minimum", type=int, default=3)
+    args = parser.parse_args(argv)
+    if args.count &lt; 0 or args.minimum &lt; 0:
+        parser.error("counts must be nonnegative")
+    print(args.branch, qualifies(args.count, args.minimum))
+if __name__ == "__main__":
+    main(["Bay East", "2"])
+    main(["Hill", "3", "--minimum", "3"])</pre>
+<p>The first call uses the default. Expect <code>Bay East False</code> then <code>Hill True</code>. The strings in each list stand for the arguments after the script name. A space inside one string stays part of one argument. Conversion by <code>type=int</code> accepts negative integers too, so the program checks that rule separately.</p>
+<h2>15–20 min · Switch to real arguments</h2>
+<p>Save as <code>delivery.py</code>. Replace both calls inside the guard with one indented <code>main(None)</code>. Passing None to parse_args reads the program's actual arguments. Try <code>python3 delivery.py --help</code> and then <code>python3 delivery.py "Bay East" 2 --minimum 2</code>. The quotes keep the branch together. What changed at the threshold?</p>
+<h2>20–28 min · Separate two errors</h2>
+<p>Try the counts <code>many</code> and <code>-2</code> in separate runs. Which error comes from conversion? Which reaches your rule? The default parser reports an invalid argument and stops that run. Now add an optional <code>--unit</code> with <code>choices=["books", "kits"]</code> and a default of <code>"books"</code>. Display the chosen unit. Test both allowed values and one typo.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Write a list of argument strings that represents a branch with a space, a count of zero and a minimum of zero. Predict the result and explain why importing the file should never parse those arguments.</p>
+<p>Save your answer as <code>lesson_033_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.parse_args">Python Standard Library · ArgumentParser.parse_args</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

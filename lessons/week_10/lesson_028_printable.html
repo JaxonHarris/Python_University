@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L028 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L028 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L028 · Inheritance and overriding</h1>
+<p>Tuesday, Jan 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the receiver</h2>
+<p>When you call <code>reader.label()</code>, which object becomes <code>self</code>? Today you will reuse a base class, override one method and predict the result of calling it on two different kinds of library item.</p>
+<h2>3–8 min · Choose a relationship</h2>
+<p>Every loan kit is a library item. Both have a tag. Only the kit needs a piece count. Write the common behavior once in a base class. The subclass names that base in parentheses and can supply a more specific version of a method. This is overriding.</p>
+<p>A kit also has a list of parts. A kit is not a list. Storing a list as an attribute is a separate design choice called composition. Ask whether a caller expecting a library item could use your new object in its place.</p>
+<h2>8–15 min · Follow the call</h2>
+<pre>class Item:
+    def __init__(self, tag):
+        self.tag = tag
+    def label(self):
+        return self.tag
+    def ticket(self):
+        return "Loan " + self.label()
+class Kit(Item):
+    def __init__(self, tag, pieces):
+        super().__init__(tag)
+        self.pieces = pieces
+    def label(self):
+        return super().label() + " x" + str(self.pieces)
+for item in [Item("B4"), Kit("K2", 3)]:
+    print(item.ticket())</pre>
+<p>Expect <code>Loan B4</code> then <code>Loan K2 x3</code>. Both objects use the same ticket method. Inside it, <code>self</code> is still the object that received the call. Python therefore finds the kit's version of label for the second ticket.</p>
+<h2>15–20 min · Find the missing setup</h2>
+<p>In this single inheritance example <code>super()</code> lets the kit continue lookup in Item on the same instance. The kit defines its own initializer so it explicitly requests the tag setup. Cover that call on paper. Which line would first try to read a missing attribute? If Kit defined no initializer at all, it would inherit the one accepting just a tag.</p>
+<h2>20–28 min · Print a different ticket</h2>
+<p>Add a <code>Reference(Item)</code> subclass. Keep the inherited initializer. Override label to append <code>" desk only"</code> to the base label. Add one reference to the loop. Verify the other two tickets are unchanged. Explain why calling <code>self.label()</code> inside your override instead of <code>super().label()</code> would repeat the same call.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Trace a kit ticket from the loop to the tag and back. Which methods did Kit inherit, override and explicitly call on the base implementation?</p>
+<p>Save your answer as <code>lesson_028_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#inheritance">Python Tutorial · Inheritance</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

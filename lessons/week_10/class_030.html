@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L030 · Raising and catching exceptions</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 10</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L030 · Raising and catching exceptions</h1>
+<p>Thursday, Jan 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a bad row</h2>
+<p>What happens when <code>int</code> receives the text <code>"two"</code>? Should a valid row after it be ignored? Today you will reject an invalid value, recover at the right level and distinguish an empty input from a missing file.</p>
+<h2>3–8 min · Separate detection from recovery</h2>
+<p>An exception interrupts the usual sequence of statements. A function can use <code>raise</code> to report a problem to its caller. Python looks for a matching handler. With no match, the exception travels outward and may end the program with a traceback.</p>
+<p>Put the operation you expect might fail inside <code>try</code>. Use <code>except</code> to name the failure you know how to handle. A conversion can fail even before your own rule runs. Both failures below mean the current quantity is unsuitable.</p>
+<h2>8–14 min · Reject one row at a time</h2>
+<pre>def quantity(text):
+    n = int(text)
+    if n &lt; 0:
+        raise ValueError("negative quantity")
+    return n
+for raw in ["2", "-1", "two", "0"]:
+    try:
+        count = quantity(raw)
+    except ValueError:
+        print("rejected")
+    else:
+        print("accepted", count)</pre>
+<p>Expect accepted 2, two rejections, then accepted 0. The <code>else</code> suite runs only when the try suite completes normally. A failed conversion never reuses an earlier count here. Move the try outside the loop on paper. Which rows would you lose?</p>
+<h2>14–20 min · Handle a missing file</h2>
+<pre>def read_batch(path):
+    try:
+        with open(path, encoding="utf-8") as source:
+            return source.read().splitlines()
+    except FileNotFoundError:
+        return None
+rows = read_batch("meridian_demo_missing_030.txt")
+if rows is None:
+    print("No batch received")
+else:
+    print("Rows", len(rows))</pre>
+<p>Use a fresh practice folder. With the file absent you see <code>No batch received</code>. Create an empty file with that exact name and repeat. You should see <code>Rows 0</code>. The with block closes the opened file even on return. Other failures, such as denied access, remain visible.</p>
+<h2>20–28 min · Combine the decisions</h2>
+<p>In a fresh practice file put 4, bad, -3 and 2 on separate lines. Pass its filename to read_batch. When present, process the lines with quantity and count rejected rows separately. Predict a total and a rejection count first. Check missing, empty and all-invalid cases. Never print a raw row or path in the summary.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why a broad handler that turns every error into an empty list could mislead a manager. Where should the quantity handler go if the next row must still be processed?</p>
+<p>Save your answer as <code>lesson_030_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions">Python Tutorial · Handling Exceptions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_030_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

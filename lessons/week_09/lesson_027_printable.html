@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L027 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L027 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L027 · Independent histories</h1>
+<p>Monday, Jan 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall an alias</h2>
+<p>If two names refer to one list and you append through the first, what does the second show? Today you will diagnose a shared history bug and prove two devices can record events independently.</p>
+<h2>3–8 min · Decide what belongs together</h2>
+<p>A class body runs when Python defines the class. An assignment there creates a class attribute. A shared library name is useful. A shared borrowing history would put one device's activity on another's record.</p>
+<p>For the ordinary data attributes here, Python looks on the instance first and then on its class. Appending changes the list it finds. It does not create a list on the instance.</p>
+<h2>8–14 min · Reproduce the fault</h2>
+<pre>class Device:
+    branch = "Bay"
+    history = []
+a = Device()
+b = Device()
+a.history.append("out")
+print(b.branch, b.history)
+print(a.history is b.history)</pre>
+<p>The idle device shows <code>Bay ['out']</code>. The <code>is</code> operator tests whether both expressions refer to the very same object. Here it prints <code>True</code>. Equality alone cannot diagnose this problem because two fresh empty lists also compare equal.</p>
+<h2>14–20 min · Change when the list is made</h2>
+<pre>class Device:
+    branch = "Bay"
+    def __init__(self):
+        self.history = []
+    def record(self, event):
+        self.history.append(event)
+a = Device()
+b = Device()
+print(a.history == b.history, a.history is b.history)
+a.record("out")
+print(a.history, b.history)</pre>
+<p>Expect <code>True False</code>, then <code>['out'] []</code>. Trace each initialization separately. Now assign <code>b.branch = "Hill"</code>. Predict the values of <code>a.branch</code>, <code>b.branch</code> and <code>Device.branch</code>. Which lookup stops at the instance?</p>
+<h2>20–28 min · Keep a truthful record</h2>
+<p>Combine the checkout method from L026 with a fresh list per device. Record only successful checkouts. Try two checkouts on A before touching B. Then borrow B. Write the exact histories after each step. Explain why inspecting only the final lists could hide an error if you checked just their equality.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Show how one append can expose a shared list even when the two devices are separate objects. Name one attribute that makes sense on this class and one that belongs on each instance.</p>
+<p>Save your answer as <code>lesson_027_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">Python Tutorial · Class and Instance Variables</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

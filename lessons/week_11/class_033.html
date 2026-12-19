@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L033 · Command-line arguments</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 11</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L033 · Command-line arguments</h1>
+<p>Tuesday, Feb 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the entry point</h2>
+<p>Why should a program wait until its main function runs before reading commands from a user? Today you will define a command-line interface, predict how text becomes a number and test a command without reopening Terminal.</p>
+<h2>3–8 min · Describe the inputs</h2>
+<p>A command-line interface lets the caller supply values when launching a program. The standard library module <code>argparse</code> can turn the words after the script name into named attributes. A positional argument gets its meaning from its place. An option begins with a flag such as <code>--minimum</code>.</p>
+<p>Use a parser for the input rules. Keep the calculation separate so another program can call it without supplying command-line words.</p>
+<h2>8–15 min · Rehearse a command</h2>
+<pre>import argparse
+def qualifies(count, minimum):
+    return count &gt;= minimum
+def main(argv):
+    parser = argparse.ArgumentParser(description="Check one delivery")
+    parser.add_argument("branch")
+    parser.add_argument("count", type=int)
+    parser.add_argument("--minimum", type=int, default=3)
+    args = parser.parse_args(argv)
+    if args.count &lt; 0 or args.minimum &lt; 0:
+        parser.error("counts must be nonnegative")
+    print(args.branch, qualifies(args.count, args.minimum))
+if __name__ == "__main__":
+    main(["Bay East", "2"])
+    main(["Hill", "3", "--minimum", "3"])</pre>
+<p>The first call uses the default. Expect <code>Bay East False</code> then <code>Hill True</code>. The strings in each list stand for the arguments after the script name. A space inside one string stays part of one argument. Conversion by <code>type=int</code> accepts negative integers too, so the program checks that rule separately.</p>
+<h2>15–20 min · Switch to real arguments</h2>
+<p>Save as <code>delivery.py</code>. Replace both calls inside the guard with one indented <code>main(None)</code>. Passing None to parse_args reads the program's actual arguments. Try <code>python3 delivery.py --help</code> and then <code>python3 delivery.py "Bay East" 2 --minimum 2</code>. The quotes keep the branch together. What changed at the threshold?</p>
+<h2>20–28 min · Separate two errors</h2>
+<p>Try the counts <code>many</code> and <code>-2</code> in separate runs. Which error comes from conversion? Which reaches your rule? The default parser reports an invalid argument and stops that run. Now add an optional <code>--unit</code> with <code>choices=["books", "kits"]</code> and a default of <code>"books"</code>. Display the chosen unit. Test both allowed values and one typo.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Write a list of argument strings that represents a branch with a space, a count of zero and a minimum of zero. Predict the result and explain why importing the file should never parse those arguments.</p>
+<p>Save your answer as <code>lesson_033_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.parse_args">Python Standard Library · ArgumentParser.parse_args</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_033_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

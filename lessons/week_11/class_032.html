@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L032 · Paths and CSV records</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 11</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L032 · Paths and CSV records</h1>
+<p>Monday, Feb 01, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a delimiter</h2>
+<p>A delivery comes from a branch named <code>Bay, East</code>. Why might splitting every line on a comma create a third column? Today you will write two CSV records and recover the original names and numeric counts.</p>
+<h2>3–8 min · Decide what a path means</h2>
+<p><code>Path</code> represents a location. Making a Path does not create a file. A relative path such as <code>Path("deliveries.csv")</code> is interpreted from the working directory when opened. Check <code>Path.cwd()</code> before you run. You can join a folder and filename with <code>folder / "deliveries.csv"</code> when folder is a Path.</p>
+<p>Use a new practice folder. Mode <code>"x"</code> creates a file only if that name is free. A repeat run raises <code>FileExistsError</code> to protect your first copy. Use a fresh filename if you repeat the demonstration.</p>
+<h2>8–15 min · Round-trip two records</h2>
+<pre>from pathlib import Path
+import csv
+path = Path("deliveries.csv")
+with path.open("x", encoding="utf-8", newline="") as out:
+    writer = csv.writer(out)
+    writer.writerow(["branch", "count"])
+    writer.writerow(["Bay, East", 4])
+    writer.writerow(["Hill", 0])
+with path.open(encoding="utf-8", newline="") as source:
+    reader = csv.reader(source)
+    print(next(reader, None))
+    for row in reader:
+        print(row, int(row[1]) + 1)</pre>
+<p>The first line shows the two column names. The next line contains <code>['Bay, East', '4']</code> and 5. Hill's count becomes 1 in the calculation. The file still holds the original counts. Empty newline handling lets the CSV module manage line endings.</p>
+<h2>15–20 min · Read what was written</h2>
+<p>Inspect the file in a plain text editor. Find the quotes that protect the comma. The reader removes the surrounding CSV quotes and returns strings. The call <code>next(reader, None)</code> consumes the header or returns None if no record exists. A header alone leaves zero rows for the loop.</p>
+<h2>20–28 min · Validate a delivery</h2>
+<p>Copy just the reading part with its imports and path into a second file. Verify the header equals <code>["branch", "count"]</code>. Before indexing each data row, check its length is two. Convert the second field inside a ValueError handler. Track how many rows you skip. Try a short row and a nonnumeric count in a practice copy. Check that later valid records survive.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why the comma in Bay, East stays inside one field and why adding 1 requires a conversion. Which comparison would catch a swapped header?</p>
+<p>Save your answer as <code>lesson_032_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/csv.html#csv.reader">Python Standard Library · csv.reader</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_032_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

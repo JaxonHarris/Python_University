@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L043 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L043 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L043 · Higher-order functions and closures</h1>
+<p>Wednesday, Feb 17, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a callable</h2>
+<p>Meridian Library needs independent ticket numbers at two desks. On paper, distinguish passing <code>print</code> to a helper from passing <code>print("East")</code>. Which value could the helper call later? Today you will pass a function into another function and return one that remembers a desk's state.</p>
+<h2>3–7 min · Choose where state lives</h2>
+<p>A higher-order function accepts a callable or returns one. Here a factory creates a small function for each desk. The inner function refers to names in the enclosing function. Those bindings stay available after the factory returns. This combination of function and retained bindings is a closure. Each factory call gets a fresh set. Two references to the same returned function share its bindings.</p>
+<h2>7–15 min · Trace three tickets</h2>
+<p>Draw columns for East and West. Predict which column changes on each call. The helper receives a callable and uses it once per item.</p>
+<pre>def make_ticket(desk):
+    issued = 0
+    def ticket(item):
+        nonlocal issued
+        issued += 1
+        return f"{desk}-{issued} {item}"
+    return ticket
+def print_batch(issue, items):
+    for item in items:
+        print(issue(item))
+east = make_ticket("East")
+west = make_ticket("West")
+alias = east
+print_batch(east, ["Map"])
+print_batch(west, ["Atlas"])
+print_batch(alias, ["Guide"])</pre>
+<p>East issues 1 and 2 around West's first ticket. The alias assignment creates no new counter. The inner function reads desk directly. Rebinding issued requires <code>nonlocal</code> to select the nearest enclosing function binding. The closure sees its current value on each call.</p>
+<h2>15–20 min · Diagnose a missing declaration</h2>
+<p>Remove <code>nonlocal issued</code> in your scratch copy. Predict where the first error occurs. Assignment makes issued local to ticket, so the increment tries to read a local before it has a value. Restore the declaration after observing UnboundLocalError. Explain why initializing issued inside ticket would restart numbering on every call.</p>
+<h2>20–28 min · Design a second desk</h2>
+<p>Build make_stamp with a prefix and a starting integer. Its returned function accepts one item and uses the starting number on the first stamp. Pass it to print_batch twice, first with an empty list and then with two items. Demonstrate that another stamp with the same prefix starts independently. Record predictions alongside actual output.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why a shared global counter would change the West result. Show which line creates a fresh closure and which line gives one closure two names.</p>
+<p>Save your answer as <code>lesson_043_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/reference/simple_stmts.html#the-nonlocal-statement">Python Language Reference · The nonlocal statement</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

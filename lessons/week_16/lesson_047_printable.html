@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L047 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L047 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L047 · Cooperative subclass hooks</h1>
+<p>Tuesday, Feb 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the creation boundary</h2>
+<p>Sketch two events for a label factory. When does a branch class first exist? When does its first instance exist? Meridian wants to validate a branch once when the class is built. Today you will configure a subclass and pass unused options along the method resolution order.</p>
+<h2>3–8 min · Meet the hook</h2>
+<p>Define <code>__init_subclass__</code> on a parent to act on future subclasses. Python treats this hook as a class method automatically. Its cls argument is the new subclass. The parent can ask for a keyword in the class header. A cooperative hook consumes its own options and passes the remainder to <code>super().__init_subclass__</code>. Remember that super follows the new class's method resolution order.</p>
+<h2>8–16 min · Trace two owners</h2>
+<p>Which class receives branch? Which receives width? Predict the order of the two messages and how many times they appear.</p>
+<pre>class Branch:
+    def __init_subclass__(cls, *, branch, **options):
+        if not branch.strip():
+            raise ValueError("blank branch")
+        super().__init_subclass__(**options)
+        cls.branch = branch.strip()
+        print("branch", cls.__name__)
+class Width:
+    def __init_subclass__(cls, *, width, **options):
+        super().__init_subclass__(**options)
+        cls.width = width
+        print("width", cls.__name__)
+class Card(Branch, Width, branch=" Hill ", width=12):
+    pass
+print("ready")
+first, second = Card(), Card()
+print(first.branch, second.width)</pre>
+<p>Branch receives Card and forwards width to Width. Width reaches object with an empty dictionary. Its message prints as the chain unwinds, followed by Branch's message. Both appear before ready. The two instance calls add no hook messages.</p>
+<h2>16–21 min · Test a misspelling</h2>
+<p>Add an extra <code>colour="blue"</code> option. Neither hook consumes it. The default hook on object rejects leftover arguments with TypeError. Remove the extra option and try a space-only branch. Which line prevents Width from running? Describe the risk of silently discarding options at the first hook.</p>
+<h2>21–28 min · Extend the chain</h2>
+<p>Create a third parent that accepts a keyword named copies and requires a positive integer. Reject booleans too. Put it between Branch and Width. Demonstrate a good card, a zero and a forgotten width. Predict which failures occur during the class statement. Keep each failing definition in its own try block so the experiment can continue.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why creating fifty Card instances adds no messages. If a subclass of Card supplies no keywords, which required option does the first hook look for?</p>
+<p>Save your answer as <code>lesson_047_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__">Python Data Model · Customizing class creation</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L037 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L037 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L037 · Unicode and UTF-8 budgets</h1>
+<p>Monday, Feb 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the file boundary</h2>
+<p>When you open a CSV file with UTF-8 encoding, what type does the reader return for a field? Meridian Library needs to print shelf labels on a device with a byte limit. Today you will count code points and bytes and predict whether a label fits.</p>
+<h2>3–8 min · Choose the right unit</h2>
+<p>A Python string is a sequence of Unicode code points. Use <code>ord</code> to turn one character into its code point number and <code>chr</code> for the reverse. ASCII covers numbers 0 through 127. UTF-8 encodes each of those values with one byte. Other Unicode characters take more bytes.</p>
+<p>A printed symbol can also contain several code points. A display width, a string length and a storage length answer different questions.</p>
+<h2>8–14 min · Count before encoding</h2>
+<pre>for label in ["A", "é", "e\u0301", "Ω7"]:
+    data = label.encode("utf-8")
+    print(len(label), len(data), data.decode("utf-8") == label)
+print(ord("A"), chr(65))</pre>
+<p>Expect length pairs 1 and 1, 1 and 2, 2 and 3, then 2 and 3. Every round trip is True. The last line prints 65 and A. The escape <code>\u0301</code> adds a combining acute accent to the preceding e. The two accented labels can look alike while containing different sequences.</p>
+<h2>14–20 min · Trace a transformation</h2>
+<pre>label = "  Bay-A  "
+clean = label.strip().replace("-", "")
+print(repr(label), clean)
+print(clean.find("B"), clean.find("Z"), clean.count("a"))
+print(clean.isalpha(), clean.isascii())</pre>
+<p>The original retains its spaces because strings are immutable. The cleaned text is BayA. The searches give 0 for the first position and -1 for absence. The count is 1 because case matters. Both classification checks return True. An alphabetic string can also contain letters outside ASCII.</p>
+<h2>20–28 min · Check a printer limit</h2>
+<p>Write a function that strips outer whitespace and accepts a nonempty label of at most four UTF-8 bytes. Preserve the remaining sequence exactly. Test <code>"ABCD"</code>, <code>"éAB"</code>, <code>"e\u0301AB"</code> and a blank label. Record both lengths before deciding. Reject an oversized label in full because slicing its bytes could cut through a character.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give two strings that look alike but differ under the printer rule. Explain which measurement should decide and why the original text survives strip.</p>
+<p>Save your answer as <code>lesson_037_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/howto/unicode.html#the-string-type">Python Unicode HOWTO · The String Type</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

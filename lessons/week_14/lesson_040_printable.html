@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L040 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L040 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L040 · Abstract base classes</h1>
+<p>Thursday, Feb 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a method call</h2>
+<p>Meridian Library prints the same checkout count on a receipt and a noticeboard. Both need a render method. If one class forgets the method, when would an ordinary caller discover the mistake? Today you will move that failure to construction and identify one mistake that still slips through.</p>
+<h2>3–8 min · Mark an unfinished operation</h2>
+<p>An abstract base class describes a family of related classes. Inherit from <code>ABC</code> and place <code>@abstractmethod</code> directly above a method that concrete members must supply. The line beginning with @ is a decorator. Here it marks the method as abstract when Python defines the class.</p>
+<p>The class definition can succeed while constructing an instance fails. A subclass can also remain abstract. A completed implementation can be inherited from an intermediate class.</p>
+<h2>8–15 min · Try two implementations</h2>
+<pre>from abc import ABC, abstractmethod
+class Report(ABC):
+    @abstractmethod
+    def render(self, count: int) -&gt; str:
+        pass
+class Draft(Report):
+    pass
+class Receipt(Report):
+    def render(self, count: int) -&gt; str:
+        return "Loans " + str(count)
+try:
+    Draft()
+except TypeError:
+    print("unfinished")
+print(Receipt().render(3))</pre>
+<p>Expect unfinished and then Loans 3. Draft still has an abstract method. Receipt supplies a concrete one. The pass statement by itself does not require an override. The decorator and ABC machinery give it that meaning.</p>
+<h2>15–20 min · Find the limit</h2>
+<p>In a practice copy replace the entire Receipt method with <code>def render(self): return "ready"</code>. Put construction and the call on separate lines. Predict which line fails. Construction works because the abstract name has a concrete replacement. Passing 3 then raises TypeError because the replacement accepts no count. A separate type checker could flag this incompatible override.</p>
+<h2>20–28 min · Design a second format</h2>
+<p>Restore Receipt. Build Board so a count of 3 produces <code>3 checked out</code>. Put one instance of each concrete class in a list and call render with 0 and 3. Record four exact strings before running. Write a unittest that expects TypeError from constructing Report. Keep the call to render outside that exception test so an argument error cannot make it pass.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A teammate says successful construction proves a renderer is correct. Give one counterexample and a test that would reveal it. Explain when your abstract base actually helps.</p>
+<p>Save your answer as <code>lesson_040_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/abc.html#abc.abstractmethod">Python Standard Library · abc.abstractmethod</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

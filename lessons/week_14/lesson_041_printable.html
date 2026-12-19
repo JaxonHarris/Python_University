@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L041 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L041 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L041 · Shared validation and template methods</h1>
+<p>Friday, Feb 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a boundary</h2>
+<p>Two renderers once disagreed about whether zero checkouts was valid. Where should that rule live? Today you will put validation in a shared method and show that a rejected value never reaches the formatting step.</p>
+<h2>3–8 min · Fix the sequence</h2>
+<p>The Template Method pattern puts the sequence of steps in a base method. It delegates a particular step to a method the subclass implements. Here the sequence is to check the input, request a body and attach the library name.</p>
+<p>A leading underscore marks an internal helper by convention. Clients should use the public method. A caller that deliberately calls the helper can bypass the shared checks.</p>
+<h2>8–15 min · Trace both paths</h2>
+<pre>from abc import ABC, abstractmethod
+class Report(ABC):
+    def render(self, count: int) -&gt; str:
+        if type(count) is not int:
+            raise TypeError("integer required")
+        if count &lt; 0:
+            raise ValueError("negative count")
+        return "Meridian | " + self._body(count)
+    @abstractmethod
+    def _body(self, count: int) -&gt; str:
+        pass
+class Board(Report):
+    def _body(self, count: int) -&gt; str:
+        return str(count) + " loans"
+board = Board()
+for value in [0, -1, True, 4]:
+    try:
+        print(board.render(value))
+    except (TypeError, ValueError) as error:
+        print(type(error).__name__)</pre>
+<p>Read the four results in order. Zero produces a full report. The negative raises ValueError. True raises TypeError. Four produces another full report. A tuple of exception types lets this demonstration handle either anticipated failure. Other exceptions propagate.</p>
+<h2>15–20 min · Test the exact type rule</h2>
+<p>Python treats bool as a subclass of int. This printer accepts only plain integers. Compare <code>isinstance(True, int)</code> with <code>type(True) is int</code>. The exact check excludes other int subclasses too. Decide whether this is desirable before reusing it elsewhere.</p>
+<h2>20–28 min · Observe delegation</h2>
+<p>Create a RecordingBoard subclass. Start a fresh calls list on each instance. Override _body to append the input and then delegate to the inherited Board implementation with super. Run the same four requests. Compare your recorded list with the four outputs. Would a test checking only the final text prove the invalid calls never reached _body?</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Why would overriding render in each subclass make a later policy change harder? Explain which two tests protect the boundary. The optional <code>@final</code> marker can warn a type checker about overriding a method. Python still permits an override at runtime.</p>
+<p>Save your answer as <code>lesson_041_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/typing.html#typing.final">Python Standard Library · typing.final</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

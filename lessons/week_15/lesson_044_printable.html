@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L044 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L044 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L044 · Decorators and argument forwarding</h1>
+<p>Thursday, Feb 18, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the two calls</h2>
+<p>A factory returns a ticket function. What happens if the factory returns <code>ticket()</code> instead? Sketch the difference between passing a function around and asking for a result. Today you will add a trace to a library lookup while preserving its calling behavior.</p>
+<h2>3–7 min · Read the decoration</h2>
+<p>A function decorator receives a function and returns a replacement. In this example <code>@trace</code> above lookup acts like defining lookup and then assigning <code>lookup = trace(lookup)</code>. Decoration happens when Python executes the definition. The wrapper runs later, once per call. Its closure keeps a reference to the original function.</p>
+<h2>7–15 min · Follow the arguments</h2>
+<p>Write down what args and kwargs contain for the first call. Then predict which lines print on the failing path.</p>
+<pre>from functools import wraps
+def trace(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        print("start", fn.__name__)
+        value = fn(*args, **kwargs)
+        print("found")
+        return value
+    return wrapper
+@trace
+def lookup(code, *, branch):
+    """Locate one title."""
+    if not code:
+        raise ValueError("missing code")
+    return (branch, code)
+print(lookup("M7", branch="Hill"))
+try:
+    lookup("", branch="Hill")
+except ValueError as error:
+    print(error)
+print(lookup.__name__, lookup.__doc__)</pre>
+<p>In a definition, the stars collect positional arguments into a tuple and keywords into a dictionary. At the call site they expand those collections. The original function still checks its keyword-only parameter. The first result reaches print unchanged. The second call leaves the wrapper before found can print. The caller handles the error.</p>
+<h2>15–20 min · Check the label</h2>
+<p>Remove <code>@wraps(fn)</code> from the scratch example and compare the final line. Restore it and inspect <code>lookup.__wrapped__.__name__</code>. wraps copies selected metadata and provides access to the wrapped callable. Forwarding arguments and returning the value remain your responsibility. Try removing just <code>return value</code> and predict what the caller receives.</p>
+<h2>20–28 min · Record attempts</h2>
+<p>Create a decorator that appends the function name to a scratch list before each attempt. Apply it to a function with a default keyword and an explicit failure case. Check one default call, one override and one error. Verify the list length, both results, the propagated exception and the name visible to help tools.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Why does <code>fn(args, kwargs)</code> change the lookup call? Identify the two return statements in trace and explain when each executes.</p>
+<p>Save your answer as <code>lesson_044_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/functools.html#functools.wraps">Python Standard Library · functools.wraps</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

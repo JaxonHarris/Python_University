@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L034 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L034 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L034 · Type hints and validation</h1>
+<p>Wednesday, Feb 03, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the input</h2>
+<p>A CSV reader gives you the fields <code>"Hill"</code> and <code>"12"</code>. Which one can you add to a numeric total immediately? Today you will describe input and output types, then demonstrate why a conversion and a range check still matter.</p>
+<h2>3–8 min · Read a signature</h2>
+<p>In Python 3.9 or newer, <code>list[str]</code> describes a list of strings. Read <code>dict[str, int]</code> as a dictionary with string keys and integer values. The part after the arrow describes the intended return type. These annotations communicate expectations to readers and optional checking tools. You need no extra tools for this lesson.</p>
+<h2>8–14 min · Follow the values</h2>
+<pre>def branch_totals(rows: list[list[str]]) -&gt; dict[str, int]:
+    totals: dict[str, int] = {}
+    for name, raw in rows:
+        count = int(raw)
+        if count &lt; 0:
+            raise ValueError("negative count")
+        totals[name] = totals.get(name, 0) + count
+    return totals
+print(branch_totals([["Hill", "2"], ["Hill", "3"]]))
+print(branch_totals([]))</pre>
+<p>Expect <code>{'Hill': 5}</code> and then <code>{}</code>. The outer list holds rows and each inner list holds text. The annotation allows any number of strings in each row. Unpacking into two names adds a requirement that the hint alone leaves unstated.</p>
+<h2>14–20 min · Challenge a promise</h2>
+<pre>def twice(count: int) -&gt; int:
+    return count * 2
+print(twice(4))
+print(twice("4"))</pre>
+<p>The second call deliberately violates the hint. Predict both lines before running it. Python prints 8 and then 44 because multiplying a string by an integer repeats the string. The annotation never performed a conversion. A type checker could flag the call before execution.</p>
+<h2>20–28 min · Specify a boundary</h2>
+<p>Write <code>read_counts</code> to accept a list of strings and return a list of integers. Annotate both sides. Reject a negative count with ValueError. Try an empty list, a zero, a negative and a word in separate calls. Identify which failures come from int and which from your own rule. Explain why an integer hint alone cannot exclude a negative value.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Annotate a function that takes branch names and returns a dictionary of occurrence counts. Give an example of an input that fits your hint but should still fail a library rule.</p>
+<p>Save your answer as <code>lesson_034_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/typing.html">Python Standard Library · typing</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

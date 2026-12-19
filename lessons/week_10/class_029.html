@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L029 · Readable objects and length</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 10</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L029 · Readable objects and length</h1>
+<p>Wednesday, Jan 27, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a method result</h2>
+<p>What does a label method return? How is that different from printing the label inside the method? Today you will make a custom object work with <code>str</code> and <code>len</code> and predict its truth value when empty.</p>
+<h2>3–8 min · Speak the caller's language</h2>
+<p>Python gives certain method names a special role. The double underscores on both ends explain the nickname “dunder”. Define these methods on the class. Use the familiar built-in functions at the call site.</p>
+<p>When asked for a readable description, <code>__str__</code> must return a string. When asked for a size, <code>__len__</code> must return a nonnegative integer. Decide what one unit means before you write the code. A cart containing three tags could hold many more than three individual book pages.</p>
+<h2>8–15 min · Predict three columns</h2>
+<pre>class Cart:
+    def __init__(self):
+        self.tags = []
+    def __len__(self):
+        return len(self.tags)
+    def __str__(self):
+        return "Cart count " + str(len(self))
+cart = Cart()
+print(cart, len(cart), bool(cart))
+cart.tags.append("K4")
+print(cart, len(cart), bool(cart))</pre>
+<p>Expect <code>Cart count 0 0 False</code> followed by <code>Cart count 1 1 True</code>. Printing asks for text. The text calculation asks for the cart's length. That method asks for the length of a different object, the list. Trace this last step carefully. Calling <code>len(self)</code> inside this length method would start the same question over again.</p>
+<h2>15–20 min · Empty or absent?</h2>
+<p>Without a custom <code>__bool__</code>, Python can use length for a truth check. A cart with zero tags still exists even though <code>if cart</code> skips its body. Use <code>cart is None</code> when you need to distinguish absence from emptiness. A length method alone supplies no instructions for looping through tags. Loop over <code>cart.tags</code> here.</p>
+<h2>20–28 min · Count the work</h2>
+<p>Write a <code>Tray</code> with a list of synthetic request IDs. Its length counts all requests including repeats. Its string displays only the count and a short caption. Try an empty tray, then add the same request twice. Save <code>str(tray)</code> in a variable, add another request and print both the saved string and the tray. Explain why the counts differ.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Describe the chain of calls behind printing an empty tray. Why would printing a caption inside its string method and returning nothing break the caller's expectation?</p>
+<p>Save your answer as <code>lesson_029_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#object.__len__">Python Data Model · object.__len__</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_029_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

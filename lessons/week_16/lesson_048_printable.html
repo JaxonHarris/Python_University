@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L048 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L048 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L048 · Metaclasses and class keywords</h1>
+<p>Wednesday, Feb 24, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a class option</h2>
+<p>A parent receives branch through <code>__init_subclass__</code>. What would happen if every option reached object? Meridian now wants to reserve an attribute and supply it before any parent hook can inspect the new class. Today you will trace that earlier step.</p>
+<h2>3–8 min · Locate the metaclass</h2>
+<p>A metaclass is the class of a class. Python usually uses type. For an ordinary class statement Python selects a compatible metaclass, prepares a namespace and runs the class body in it. The metaclass then receives the name, bases, populated namespace and extra class keywords. Its <code>__new__</code> can check that namespace before delegating to type. The special metaclass selection keyword itself stays out of the subclass hooks.</p>
+<h2>8–17 min · Stamp the namespace</h2>
+<p>Predict which message comes first. Identify which layer consumes edition and which consumes branch.</p>
+<pre>class Stamp(type):
+    def __new__(mcls, name, bases, namespace, *, edition, **options):
+        print("before", name)
+        if "stamp" in namespace:
+            raise ValueError("reserved")
+        namespace["stamp"] = edition
+        result = super().__new__(mcls, name, bases, namespace, **options)
+        print("after", name)
+        return result
+class Branch:
+    def __init_subclass__(cls, *, branch, **options):
+        super().__init_subclass__(**options)
+        cls.branch = branch
+        print("hook", cls.stamp)
+class Card(Branch, metaclass=Stamp, edition=2, branch="Bay"):
+    print("body")
+print(type(Card).__name__, Card().branch)</pre>
+<p>The body prints first. Stamp writes the edition before delegating. During that delegation type creates Card and triggers the parent hook, which already sees 2. Stamp then finishes. The final line reports Stamp and Bay. Forward the original namespace intact, including any special entries Python supplies for methods using super.</p>
+<h2>17–22 min · Break the contract</h2>
+<p>Add <code>stamp = 9</code> in Card's body. Does the parent hook run? Restore the example, then remove <code>**options</code> from the delegation call only. Trace why the required branch disappears. Repair the call before continuing.</p>
+<h2>22–28 min · Decide who owns a rule</h2>
+<p>Require edition to be a positive integer, excluding booleans. Add validation before delegation. Predict and check results for True, zero and 3. Record which definitions reach the hook. If the only requirement were to save a branch name on future subclasses, explain how a parent hook alone could do it.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give the type of Card and the type of Card(). Name the precise operation during which Branch sees the new class.</p>
+<p>Save your answer as <code>lesson_048_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#creating-the-class-object">Python Data Model · Creating the class object</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

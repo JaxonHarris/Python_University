@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L035 · Repeatable tests</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 12</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L035 · Repeatable tests</h1>
+<p>Thursday, Feb 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a boundary</h2>
+<p>For a rule accepting zero and rejecting negatives, choose two neighboring inputs that would expose an accidental change from less than to less than or equal. Today you will turn those examples into repeatable checks with the standard library.</p>
+<h2>3–8 min · Choose the evidence</h2>
+<p>A test sets up an input, calls the code under study and checks an observable result. Work out the expectation independently. Copying the calculation into the test could repeat the same mistake twice.</p>
+<p>The unittest runner recognizes methods whose names start with <code>test</code> on a <code>unittest.TestCase</code> subclass. Give each method a name that tells the reader which promise failed. Save this as <code>test_quantity.py</code> in a practice folder.</p>
+<h2>8–15 min · Read two different checks</h2>
+<pre>import unittest
+def quantity(raw: str) -&gt; int:
+    count = int(raw)
+    if count &lt; 0:
+        raise ValueError("negative count")
+    return count
+class QuantityTests(unittest.TestCase):
+    def test_zero_allowed(self):
+        self.assertEqual(quantity("0"), 0)
+    def test_negative_rejected(self):
+        with self.assertRaises(ValueError):
+            quantity("-1")
+if __name__ == "__main__":
+    unittest.main()</pre>
+<p>Run <code>python3 test_quantity.py -v</code>. Expect two tests and OK. The first compares the result with zero. The second passes when the indented call raises ValueError or a subclass. Returning a sentinel such as -1 instead would fail the check. A different unexpected exception appears as an error.</p>
+<h2>15–20 min · Watch a check fail</h2>
+<p>In a practice copy, temporarily change the condition to <code>count &lt;= 0</code>. Predict the affected method and run again. The valid case now raises an unexpected exception. Restore the original comparison. Then change the expected zero to 1. Notice how the runner reports a failed comparison. Restore the expectation too.</p>
+<h2>20–28 min · Add evidence</h2>
+<p>Write separate methods for a positive count and for nonnumeric text. Keep only the call you expect to fail inside the exception check. Run the file directly and then run <code>python3 -m unittest -v test_quantity</code> from its folder. Both runs should find four tests. Which line keeps importing the file from starting a second runner?</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Describe a defect that a positive example alone could miss. Write the name and assertion for a test that detects it. Why is a run reporting zero tests insufficient evidence?</p>
+<p>Save your answer as <code>lesson_035_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/unittest.html#basic-example">Python Standard Library · Basic example</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_035_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>
