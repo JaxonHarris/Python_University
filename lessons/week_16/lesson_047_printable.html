@@ -19,17 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L047 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L047 · Cooperative subclass hooks</h1>
-<p>Tuesday, Feb 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the creation boundary</h2>
-<p>Sketch two events for a label factory. When does a branch class first exist? When does its first instance exist? Meridian wants to validate a branch once when the class is built. Today you will configure a subclass and pass unused options along the method resolution order.</p>
-<h2>3–8 min · Meet the hook</h2>
-<p>Define <code>__init_subclass__</code> on a parent to act on future subclasses. Python treats this hook as a class method automatically. Its cls argument is the new subclass. The parent can ask for a keyword in the class header. A cooperative hook consumes its own options and passes the remainder to <code>super().__init_subclass__</code>. Remember that super follows the new class's method resolution order.</p>
-<h2>8–16 min · Trace two owners</h2>
-<p>Which class receives branch? Which receives width? Predict the order of the two messages and how many times they appear.</p>
+<div>
+  <p>Python University · Pack 16 · Lesson 047 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 047: Cooperative subclass hooks</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_047_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Feb 23, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 046 (building classes with type), Lesson 039 (<code>super()</code> and the method resolution order) and Lesson 044 (forwarding <code>**kwargs</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Write an <code>__init_subclass__</code> hook that runs for each new subclass.</li>
+    <li>Pass options to a parent through keywords in the class header.</li>
+    <li>Make a hook cooperative: take its own option and forward the rest with <code>super()</code>.</li>
+    <li>Predict the order of hook messages from the method resolution order.</li>
+    <li>Explain why a leftover or misspelled option raises <code>TypeError</code>.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 046, when did the class <code>EastLabel</code> first exist, and when did its first instance exist?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: check a branch once</h2>
+  <p>Meridian wants every card class to carry a cleaned branch name and a print width. It also wants a blank branch rejected <strong>once</strong>, when the class is built, not every time a card is made. Lesson 046 drew the line between making a class and making an instance; today's check lives on the class side of that line.</p>
+  <p>Today you'll configure a subclass with keywords in its class header, and pass the options it doesn't use along the method resolution order from Lesson 039.</p>
+  <h2>1 · Meet the hook</h2>
+  <p>Define <code>__init_subclass__</code> on a parent class, and Python calls it each time a <strong>future subclass</strong> of that parent is created. Three facts make it work:</p>
+  <ul>
+    <li>Python treats the hook as a class method automatically, so its first argument, <code>cls</code>, is the <strong>new subclass</strong>, not the parent.</li>
+    <li>A subclass passes options as keywords in its class header, such as <code>class Card(Branch, branch="Hill"):</code>, and Python hands them to the hook.</li>
+    <li>A <strong>cooperative</strong> hook takes the options it owns and passes the rest to <code>super().__init_subclass__(**options)</code>. That <code>super()</code> follows the new class's method resolution order, so the next hook in line receives the rest.</li>
+  </ul>
+  <p>At the end of the line sits <code>object.__init_subclass__</code>. It does nothing, but raises an error if it receives any arguments at all.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Inside <code>Branch.__init_subclass__</code>, what is <code>cls</code>?</p>
+      <span class="opt">The new subclass being created, such as <code>Card</code></span>
+      <span class="opt"><code>Branch</code> itself</span>
+      <span class="opt">The first instance of the new subclass</span>
+      
+    </div>
+    <div class="q">
+      <p>A hook is written <code>def __init_subclass__(cls, *, branch, **options)</code>, and the class header passes <code>branch=" Hill ", width=12</code>. What is <code>options</code> inside the hook?</p>
+      <span class="opt"><code>{"width": 12}</code></span>
+      <span class="opt"><code>{"branch": " Hill ", "width": 12}</code></span>
+      <span class="opt">An empty dictionary</span>
+      
+    </div>
+  <h2>2 · Trace two owners</h2>
+  <p>Which class receives <code>branch</code>? Which receives <code>width</code>? Predict the order of the two messages, and how many times each one appears.</p>
 <pre>class Branch:
     def __init_subclass__(cls, *, branch, **options):
         if not branch.strip():
@@ -47,16 +88,101 @@ class Card(Branch, Width, branch=" Hill ", width=12):
 print("ready")
 first, second = Card(), Card()
 print(first.branch, second.width)</pre>
-<p>Branch receives Card and forwards width to Width. Width reaches object with an empty dictionary. Its message prints as the chain unwinds, followed by Branch's message. Both appear before ready. The two instance calls add no hook messages.</p>
-<h2>16–21 min · Test a misspelling</h2>
-<p>Add an extra <code>colour="blue"</code> option. Neither hook consumes it. The default hook on object rejects leftover arguments with TypeError. Remove the extra option and try a space-only branch. Which line prevents Width from running? Describe the risk of silently discarding options at the first hook.</p>
-<h2>21–28 min · Extend the chain</h2>
-<p>Create a third parent that accepts a keyword named copies and requires a positive integer. Reject booleans too. Put it between Branch and Width. Demonstrate a good card, a zero and a forgotten width. Predict which failures occur during the class statement. Keep each failing definition in its own try block so the experiment can continue.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why creating fifty Card instances adds no messages. If a subclass of Card supplies no keywords, which required option does the first hook look for?</p>
-<p>Save your answer as <code>lesson_047_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p><code>Card</code>'s method resolution order is <code>Card</code>, <code>Branch</code>, <code>Width</code>, <code>object</code>. Python calls the first hook in that order, <code>Branch</code>'s, with both keywords. <code>Branch</code> checks and keeps <code>branch</code>, then forwards <code>width</code> to <code>Width</code>, whose hook keeps it and forwards an <strong>empty</strong> dictionary to <code>object</code>. Each hook prints <strong>after</strong> its <code>super()</code> call returns, so the messages appear as the chain unwinds: <code>width Card</code>, then <code>branch Card</code>.</p>
+  <p>Both messages appear before <code>ready</code>. The two instance calls add no hook messages.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Where does <code>Width</code>'s <code>super().__init_subclass__(**options)</code> call go, and with what?</p>
+      <span class="opt">To <code>object.__init_subclass__</code>, with no options left</span>
+      <span class="opt">Back to <code>Branch</code>, with <code>width</code></span>
+      <span class="opt">Nowhere: <code>Width</code> is the last parent, so the call is skipped</span>
+      
+    </div>
+    <div class="q">
+      <p>If <code>print("branch", cls.__name__)</code> moved above the <code>super()</code> call in <code>Branch</code>'s hook, which message would print first?</p>
+      <span class="opt"><code>branch Card</code></span>
+      <span class="opt"><code>width Card</code></span>
+      <span class="opt">Neither: the class statement would fail</span>
+      
+    </div>
+  <h2>3 · Test a misspelling</h2>
+  <p>Add an extra option, <code>colour="blue"</code>, to <code>Card</code>'s header. Neither hook takes it, so it travels down the chain to <code>object.__init_subclass__</code>, which rejects leftover keywords with <code>TypeError</code>: the message says <code>__init_subclass__() takes no keyword arguments</code>. The class statement fails, and <code>Card</code> is never created.</p>
+  <p>Remove the extra option, and try a branch made only of spaces. Which line stops <code>Width</code>'s hook from running? Then describe the risk if the first hook quietly discarded the options it doesn't use, instead of forwarding them.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>colour="blue"</code> added, which hook raises the <code>TypeError</code>?</p>
+      <span class="opt"><code>object.__init_subclass__</code>, which accepts no leftover keywords</span>
+      <span class="opt"><code>Branch</code>'s hook, because it runs first</span>
+      <span class="opt"><code>Width</code>'s hook, because it receives <code>colour</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>branch="  "</code>, which hook messages print?</p>
+      <span class="opt">None: <code>Branch</code> raises before it forwards anything</span>
+      <span class="opt">Only <code>width Card</code></span>
+      <span class="opt">Both messages, and then the error</span>
+      
+    </div>
+  <h2>4 · Worked example: the same hooks, bases in both orders</h2>
+  <p>Each hook now also prints the options it is about to forward. <code>HillCard</code> lists <code>Branch</code> first, and <code>LakeCard</code> lists <code>Width</code> first. Predict all ten lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the same two hooks, bases in both orders
+class Branch:
+    def __init_subclass__(cls, *, branch, **options):
+        print(&quot;Branch forwards&quot;, sorted(options))
+        super().__init_subclass__(**options)
+        cls.branch = branch.strip()
+        print(&quot;branch&quot;, cls.__name__)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__">Python Data Model · Customizing class creation</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+class Width:
+    def __init_subclass__(cls, *, width, **options):
+        print(&quot;Width forwards&quot;, sorted(options))
+        super().__init_subclass__(**options)
+        cls.width = width
+        print(&quot;width&quot;, cls.__name__)
+
+class HillCard(Branch, Width, branch=&quot; Hill &quot;, width=12):
+    pass
+
+class LakeCard(Width, Branch, branch=&quot;Lake&quot;, width=8):
+    pass
+
+print([c.__name__ for c in LakeCard.__mro__])
+print(HillCard.branch, HillCard.width, LakeCard.branch, LakeCard.width)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The order of the bases decides which hook goes first. In <code>HillCard</code>, <code>Branch</code> comes first in the method resolution order, takes <code>branch</code> and forwards <code>width</code>. In <code>LakeCard</code>, <code>Width</code> comes first and forwards <code>branch</code>. Either way, each hook forwards only what it doesn't own, <code>object</code> receives nothing, and the finished messages print in the reverse of the call order. Both classes end up with the same two attributes.</p>
+  <p>Now add a third class, <code>class BayCard(Branch, Width, width=5, branch="Bay"):</code> with a <code>pass</code> body, its keywords in the other order. Predict whether its four lines follow <code>HillCard</code>'s pattern or <code>LakeCard</code>'s.</p>
+  <h2>5 · Subclass hooks on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What happens if <code>Branch</code>'s hook calls <code>super().__init_subclass__()</code> with no arguments?</p>
+      <span class="opt"><code>Width</code>'s hook raises <code>TypeError</code>, because its required <code>width</code> never arrives</span>
+      <span class="opt"><code>Card</code> is created without a width</span>
+      <span class="opt">Nothing changes: <code>super()</code> forwards the options by itself</span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>Job</th></tr>
+    <tr><td>the hook</td><td><code>def __init_subclass__(cls, *, branch, **options)</code></td><td>runs when a subclass is created; <code>cls</code> is that subclass</td></tr>
+    <tr><td>class keywords</td><td><code>class Card(Branch, Width, branch=" Hill ", width=12)</code></td><td>go to the first hook in the method resolution order</td></tr>
+    <tr><td>forwarding</td><td><code>super().__init_subclass__(**options)</code></td><td>hands the remaining options to the next hook</td></tr>
+    <tr><td>the last stop</td><td><code>object.__init_subclass__</code></td><td>does nothing, and rejects any leftover option</td></tr>
+  </table>
+  <p>The rule for the day: <strong>each hook takes its own option and forwards the rest with <code>super()</code>. Whatever reaches <code>object</code> must be nothing.</strong></p>
+  <p><strong>Independent practice</strong> Create a third parent whose hook accepts a keyword named <code>copies</code> and requires a positive integer; reject booleans too. Put it between <code>Branch</code> and <code>Width</code>. Demonstrate a good card, a zero and a forgotten width, and predict which failures happen during the class statement. Keep each failing definition in its own <code>try</code> block, so the experiment can continue.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why creating fifty <code>Card</code> instances adds no messages. If a subclass of <code>Card</code> supplies no keywords, which required option does the first hook look for?</strong> Save your answer to <code>submissions/lesson_047_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__"><code>object.__init_subclass__</code></a> in the Python data model. Compare its <code>Philosopher</code> example with today's hooks, and find the note on the <code>metaclass</code> keyword, which Lesson 048 uses. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-019, a branch label factory, is due <strong>Thu Feb 25, 11:59 p.m. CT</strong>. On Wed Feb 24, finish the pack with <a href="class_048.html">Lesson 048: metaclasses and class keywords</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__">Python Data Model · Customizing class creation</a></p>
+</div>
+
+
+</body></html>

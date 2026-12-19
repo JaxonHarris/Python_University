@@ -6,6 +6,10 @@ Meridian Library needs branch labels and a registry of approved card classes. Tr
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Mon Feb 22 | [L046 · Building classes with type](class_046.html) | [Print](lesson_046_printable.html) | [Built-in type](https://docs.python.org/3/library/functions.html#type) |
