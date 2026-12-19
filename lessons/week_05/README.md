@@ -33,7 +33,7 @@ Save each exit ticket in your own working folder.
 |---|---|---|
 | Thu Jan 7 by 11:59 p.m. CT | [HW-008 · Branch returns](hw_008.py) | 30 minutes, open-book |
 | Sat Jan 16 | [Lab · Meridian inventory reconciliation](lab_week_05.py) | Flexible 60–90 minutes, open-book |
-| Sat Jan 16 after the lab | [Quiz · 10 questions](quiz_week_05.md) | 30 minutes, timed, closed-book |
+| Sat Jan 16 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_05.html) ([paper copy](quiz_week_05.md)) | 30 minutes, timed, closed-book |
 
 Sat Jan 9 belongs to Pack 4. Sundays remain clear. Use [the 12-card deck](flashcards_week_05.tsv)
 or [the study desk](../../dashboard/index.html#review) to review after class.

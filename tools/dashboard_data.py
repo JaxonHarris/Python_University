@@ -29,6 +29,8 @@ def content():
             week = int(uid.split('-')[1])
             ext = 'md' if kind=='quiz' else 'py'
             row['path'] = f'lessons/week_{week:02}/{kind}_week_{week:02}.{ext}'
+            if kind=='quiz' and (ROOT/row['path']).with_suffix('.html').is_file():
+                row['path'] = row['path'][:-3]+'.html'
         if not (ROOT/row['path']).is_file(): raise ValueError(row['path'])
     decks = {}
     for path in sorted((ROOT/'lessons').glob('week_*/flashcards_week_*.tsv')):

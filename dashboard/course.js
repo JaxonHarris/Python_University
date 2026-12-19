@@ -395,7 +395,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 5 lab. Timed and closed-book.",
    "id": "quiz-Week-5",
-   "path": "lessons/week_05/quiz_week_05.md"
+   "path": "lessons/week_05/quiz_week_05.html"
   },
   {
    "date": "2027-01-19",
