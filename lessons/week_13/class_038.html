@@ -1,29 +1,109 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L038 · Exception order and cleanup</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L038 · Exception order and cleanup</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 13</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L038 · Exception order and cleanup</h1>
-<p>Tuesday, Feb 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a rejected quantity</h2>
-<p>One shelf code has no number. Another has a number outside the permitted range. Which two outcomes would you like a desk report to distinguish? Today you will define a specific error, choose a handler and account for every attempt.</p>
-<h2>3–8 min · Name the failure</h2>
-<p>Create a subclass of ValueError when the value has the wrong meaning for your application. A caller can then handle this case specifically or group it with other value errors. A raised exception travels up the active calls until a matching handler takes it. Python tries the handlers in order and runs only the first match.</p>
-<h2>8–15 min · Predict the path</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 13 · Lesson 038 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 038: Exception order and cleanup</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_038_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Feb 9, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 037 (code points and bytes), Lesson 030 (<code>try</code>, <code>except</code> and <code>else</code>) and Lesson 028 (subclasses). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define your own exception as a <strong>subclass</strong> of <code>ValueError</code>.</li>
+    <li>Order <code>except</code> clauses from the most specific to the most general, and predict which one runs.</li>
+    <li>Use <code>else</code> for work that should happen only on success, and <code>finally</code> for work that must happen every time.</li>
+    <li>Read an exception object's class name and message.</li>
+    <li>Decide when an unexpected exception should be allowed to reach the caller.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;byte|encode&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 037, <code>"é"</code> and <code>"e\u0301"</code> look the same. How do they differ, and which measurement should a four-byte printer use?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>"é"</code> is one code point stored in two bytes; <code>"e\u0301"</code> is two code points, an <code>e</code> plus a combining accent, stored in three bytes. The printer's limit is about storage, so it should count <strong>bytes</strong>: <code>len(label.encode("utf-8"))</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: two ways to be wrong</h2>
+  <p>Recall Lesson 030's <code>quantity</code>, which rejected both <code>"two"</code> and <code>"-1"</code> with <code>ValueError</code>. Now one shelf code has no number at all, and another has a number outside the permitted range, 1 to 9. Which two outcomes would a desk report want to tell apart?</p>
+  <p>A <strong>format</strong> problem, no number at all, usually means a typing mistake. A <strong>range</strong> problem means a real number that the library doesn't use. A report should count them separately. Today you'll define a specific error for the range problem, choose the order of the handlers, and account for every attempt.</p>
+  <h2>1 · Name the failure</h2>
+  <p>Create a subclass of <code>ValueError</code> when a value has the wrong <strong>meaning</strong> for your application. Because it inherits from <code>ValueError</code>, a caller can handle this case specifically, or group it with every other value error. Its body can be just <code>pass</code>: the name is the point.</p>
+  <p>A raised exception travels up through the active calls until a matching handler takes it. Within one <code>try</code>, Python checks the <code>except</code> clauses <strong>in order</strong> and runs only the <strong>first</strong> match.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>After <code>class ShelfRangeError(ValueError): pass</code>, is a <code>ShelfRangeError</code> also a <code>ValueError</code>?</p>
+      <span class="opt" data-correct="1">Yes: it's a subclass, so <code>except ValueError</code> would catch it too</span>
+      <span class="opt">No: it's a separate class</span>
+      <span class="opt">Only if its message says so</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A <code>try</code> has two <code>except</code> clauses, and both could match the exception. Which runs?</p>
+      <span class="opt" data-correct="1">Only the first one that matches</span>
+      <span class="opt">Both, in order</span>
+      <span class="opt">The more specific one, wherever it is</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Predict the path</h2>
 <pre>class ShelfRangeError(ValueError):
     pass
 def shelf(raw):
@@ -44,38 +124,216 @@ for raw in ["3", "0", "?"]:
     finally:
         attempts += 1
 print("attempts", attempts)</pre>
-<p>The first call reaches else and prints shelf 3. The second prints ShelfRangeError and its fixed message. The third fails inside int and prints invalid number. Each route passes through finally, giving three attempts. The exception object exposes its class and arguments. Use fixed descriptions when input might be private.</p>
-<h2>15–20 min · Move the broad handler</h2>
-<p>On paper swap the two except clauses. Which outcome disappears from the report? A ShelfRangeError is also a ValueError. The reverse need not hold. Now remove the ValueError handler instead. The final input still increments attempts in finally before the unmatched exception escapes. The print after the loop is never reached.</p>
-<h2>20–28 min · Track accepted work</h2>
-<p>In a fresh copy add a list of accepted shelf numbers. Append only after a successful conversion and range check. Try 9, 10, an empty string and 1 as text. Check the accepted values and attempts separately. Write a unittest that requires ShelfRangeError for 10. Why would checking only ValueError give weaker evidence?</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain where to put an action needed only on success and an action needed on every attempt. Give one reason to let an unexpected exception reach the caller.</p>
-<p>Save your answer as <code>lesson_038_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions">Python Tutorial · Defining Clean-up Actions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_038_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script></body></html>
+  <p>The first call reaches <code>else</code> and prints <code>shelf 3</code>. The second raises <code>ShelfRangeError</code>, and the first handler catches it: <code>type(error).__name__</code> gives the class name, and <code>error.args[0]</code> gives the message the code raised it with. The third fails inside <code>int</code>, which raises a plain <code>ValueError</code>. That doesn't match the first handler, so the second one prints <code>invalid number</code>. Every route passes through <code>finally</code>, giving <code>attempts 3</code>.</p>
+  <p><code>except ShelfRangeError as error</code> names the exception object, as in Lesson 034. The message is a fixed description written in the code, never the raw input, which keeps private values out of reports.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What would the loop print for the raw value <code>"12"</code>?</p>
+      <span class="opt" data-correct="1"><code>ShelfRangeError outside shelf range</code></span>
+      <span class="opt"><code>invalid number</code></span>
+      <span class="opt"><code>shelf 12</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>For the raw value <code>"?"</code>, which parts of the <code>try</code> statement run after the failed call?</p>
+      <span class="opt" data-correct="1">The second <code>except</code>, then <code>finally</code></span>
+      <span class="opt"><code>else</code>, then <code>finally</code></span>
+      <span class="opt">Only <code>finally</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Move the broad handler</h2>
+  <p>On paper, swap the two <code>except</code> clauses so that <code>except ValueError</code> comes first. Now the range problem disappears from the report: a <code>ShelfRangeError</code> is also a <code>ValueError</code>, so the first clause catches it and prints <code>invalid number</code>. The reverse isn't true: a plain <code>ValueError</code> from <code>int</code> is not a <code>ShelfRangeError</code>.</p>
+  <p>Now remove the <code>ValueError</code> handler instead. The <code>"?"</code> attempt still runs <code>finally</code>, so <code>attempts</code> still reaches 3, but then the unmatched exception escapes the loop, and the final print is never reached.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With <code>except ValueError</code> moved first, what does the <code>"0"</code> attempt print?</p>
+      <span class="opt" data-correct="1"><code>invalid number</code></span>
+      <span class="opt"><code>ShelfRangeError outside shelf range</code></span>
+      <span class="opt"><code>shelf 0</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>With the <code>ValueError</code> handler removed, what's the last thing the <code>"?"</code> attempt does before the program stops?</p>
+      <span class="opt" data-correct="1">Runs <code>finally</code>, adding 1 to <code>attempts</code></span>
+      <span class="opt">Prints <code>invalid number</code></span>
+      <span class="opt">Prints <code>attempts 3</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: every route through <code>try</code></h2>
+  <p>This loop prints a line from every part of the <code>try</code> statement that runs, so you can see each attempt's route. Predict all eleven lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: the order in which each part runs
+class ShelfRangeError(ValueError):
+    pass
+
+def shelf(raw):
+    n = int(raw)
+    if not 1 &lt;= n &lt;= 9:
+        raise ShelfRangeError("outside shelf range")
+    return n
+
+for raw in ["9", "10", ""]:
+    print("try", repr(raw))
+    try:
+        number = shelf(raw)
+        print("  converted")
+    except ShelfRangeError:
+        print("  range handler")
+    except ValueError:
+        print("  format handler")
+    else:
+        print("  else: shelf", number)
+    finally:
+        print("  finally")</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Read the indented lines as each attempt's route. The line after <code>shelf(raw)</code> runs only when the call returned, so <code>converted</code> appears once. A failed attempt skips the rest of the <code>try</code> part and jumps to the first matching handler. <code>else</code> runs only after a <code>try</code> part that finished, and <code>finally</code> runs last, every time.</p>
+  <p>Now add <code>"x9"</code> and <code>" 4"</code> to the list, and predict their routes before you run it.</p>
+  <h2>5 · The <code>try</code> statement on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>In <code>except ShelfRangeError as error:</code>, what is <code>error.args[0]</code>?</p>
+      <span class="opt" data-correct="1">The message it was raised with, <code>'outside shelf range'</code></span>
+      <span class="opt">The raw input that failed</span>
+      <span class="opt">The name of the class</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Part</th><th>Runs when</th><th>Use it for</th></tr>
+    <tr><td><code>try:</code></td><td>always, until something raises</td><td>the step that might fail</td></tr>
+    <tr><td><code>except ShelfRangeError:</code></td><td>it matches, and no earlier clause did</td><td>the specific case, listed first</td></tr>
+    <tr><td><code>except ValueError:</code></td><td>any other value error</td><td>the general case, listed after</td></tr>
+    <tr><td><code>else:</code></td><td>the <code>try</code> part finished without an exception</td><td>work needed only on success</td></tr>
+    <tr><td><code>finally:</code></td><td>every time, even when an exception escapes</td><td>work needed on every attempt</td></tr>
+  </table>
+  <p>The rule for the day: <strong>specific handlers first, general ones after; success work in <code>else</code>, every-attempt work in <code>finally</code>.</strong></p>
+  <p><strong>Independent practice</strong> In a fresh copy, add a list of accepted shelf numbers, appended only after a successful conversion and range check. Try <code>"9"</code>, <code>"10"</code>, an empty string and <code>"1"</code>, and check the accepted values and the attempts separately. Then write a <code>unittest</code> test that requires <code>ShelfRangeError</code> for <code>"10"</code>. Why would checking only for <code>ValueError</code> give weaker evidence?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain where to put an action needed only on success, and an action needed on every attempt. Give one reason to let an unexpected exception reach the caller.</strong> Save your answer to <code>submissions/lesson_038_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Defining Clean-up Actions</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions">docs.python.org/3/tutorial/errors.html</a>, and the section before it, <strong>User-defined Exceptions</strong>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-016 is due <strong>Thu Feb 11, 11:59 p.m. CT</strong>; it uses two ordered handlers, <code>else</code> and <code>finally</code>, just as today's code does. On Wed Feb 10, finish the pack with <a href="class_039.html">Lesson 039: multiple inheritance and method lookup</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions">Python Tutorial · Defining Clean-up Actions</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "038";
+  const traces = ["try '9'\n  converted\n  else: shelf 9\n  finally\ntry '10'\n  range handler\n  finally\ntry ''\n  format handler\n  finally\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+</body></html>

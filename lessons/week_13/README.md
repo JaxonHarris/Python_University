@@ -6,6 +6,10 @@ Prepare for the Stage 2 assessment by tracing the exact values that reach a fict
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 16, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Mon Feb 8 | [L037 · Unicode and UTF-8 budgets](class_037.html) | [Print](lesson_037_printable.html) | [The String Type](https://docs.python.org/3/howto/unicode.html#the-string-type) |
