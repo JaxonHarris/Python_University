@@ -3,8 +3,10 @@ from unittest import TestCase
 
 from checks.test_packs import reviewed, ROOT
 from checks import test_s3_workshops as prior
+from checks.private_material import needs_private_material
 
 
+@needs_private_material
 class SystemsChecks(TestCase):
     exercise = prior.WorkshopChecks.exercise
 

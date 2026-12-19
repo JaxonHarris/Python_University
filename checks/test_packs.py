@@ -9,6 +9,7 @@ from unittest import TestCase
 from tools.course_calendar import ROOT, read_schedule
 from tools.packs import PACKS
 from tools.study_lesson import render
+from checks.private_material import needs_private_material
 
 EXAMPLES={
     145: ('7f052924bcfde28991dca923e4203535ca800cbf6ceba7c0c7878efde6ba4e80',["C1 ['E2']\nC2 []"]),
@@ -173,6 +174,7 @@ def run(code, executable=sys.executable):
                               capture_output=True,text=True,check=True).stdout.rstrip()
 
 
+@needs_private_material
 class PackTests(TestCase):
     def test_publish(self):
         rows=read_schedule()

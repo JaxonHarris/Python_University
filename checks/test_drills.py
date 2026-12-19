@@ -4,10 +4,12 @@ from unittest import TestCase
 from tools import drills, release
 from tools.exam_page import read
 from checks.test_pcap import OBJECTIVES, FORMS
+from checks.private_material import needs_private_material
 
 ROOT=drills.ROOT
 
 
+@needs_private_material
 class DrillTests(TestCase):
     def test_coverage(self):
         data=drills.read()
@@ -64,6 +66,7 @@ class DrillTests(TestCase):
         self.assertEqual((bytes(copy),raw),(b'ZB',b'AB'))
 
 
+@needs_private_material
 class ProfessionalDrills(TestCase):
     def test_bank(self):
         from checks.test_pcpp1 import OBJECTIVES as mapping, FORMS as papers
@@ -136,6 +139,7 @@ class ProfessionalDrills(TestCase):
         self.assertEqual(Template('$name / $zone').safe_substitute(name='Luna'),'Luna / $zone')
 
 
+@needs_private_material
 class SystemsDrills(TestCase):
     def test_bank(self):
         from checks.test_pcpp2 import OBJECTIVES as mapping, FORMS as papers
@@ -196,6 +200,7 @@ class SystemsDrills(TestCase):
         self.assertEqual((2000+0.05*20000)*600,1800000)
 
 
+@needs_private_material
 class CapstonePracticeTests(TestCase):
     def test_stage5(self):
         questions=drills.read(5)
@@ -228,6 +233,7 @@ class CapstonePracticeTests(TestCase):
                 self.assertNotIn(drills.inline(feedback[uid]),page)
 
 
+@needs_private_material
 class EntryPracticeTests(TestCase):
     def test_stage1(self):
         from checks.test_pcep import OBJECTIVES, FORMS

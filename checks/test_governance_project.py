@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from tools.course_calendar import ROOT
+from checks.private_material import needs_private_material
 
 
 PINS = {
@@ -19,6 +20,7 @@ PINS = {
 }
 
 
+@needs_private_material
 class GovernanceChecks(TestCase):
     def setUp(self):
         self.exe = sys.executable if sys.version_info >= (3, 12) else os.environ.get("COURSE_PY312")

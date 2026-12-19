@@ -6,8 +6,10 @@ from unittest import TestCase
 from tools.exam_page import PAPERS, ROOT, read, render
 from tools.release import PUBLIC, PRIVATE
 from checks.test_packs import reviewed, run
+from checks.private_material import needs_private_material
 
 
+@needs_private_material
 class TimedPapers(TestCase):
     def test_paper_contract(self):
         seen=set()

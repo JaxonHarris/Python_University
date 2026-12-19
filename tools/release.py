@@ -93,6 +93,10 @@ TYPES={'student':PUBLIC,'private':PUBLIC|PRIVATE}
 
 
 def student_view(name,content):
+    if name=='dashboard/docs.js':
+        # The reader bundle is rebuilt from the student views of public pages only.
+        from tools.build_course_home import student_bundle
+        content=student_bundle(PUBLIC).encode('utf-8')
     text=content.decode('utf-8')
     if name.endswith('/README.md'):
         text=text.split('## Instructor materials')[0].rstrip()+'\n'
