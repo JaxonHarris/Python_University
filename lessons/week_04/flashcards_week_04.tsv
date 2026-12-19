@@ -1,0 +1,13 @@
+front	back
+"What happens when you call open(""file.txt"", ""w"") on a file that already has content?"	"It erases everything in the file immediately — opening with ""w"" mode starts from an empty file."
+What does open() return when called without a second argument?	A file object — a connection to the file, not its contents yet. You pull data out with .read(), .readline(), or a for loop.
+How do you know you've reached the end of a file using readline()?	"readline() returns an empty string ("""") when there are no more lines to read."
+"What is the difference between ""w"" mode and ""a"" mode when writing?"	"""w"" erases the existing file before writing; ""a"" keeps the existing content and adds new text to the end."
+Why does the with block matter more for writing than for reading?	Closing a write file flushes its internal buffer to disk. If you don't close it, buffered text can be lost — with closes (and flushes) automatically.
+When using .write(), who is responsible for adding newlines?	"You are — .write(text) does not add a newline for you. You must include ""\n"" in the string yourself."
+What does .strip() do to a line read from a file with readline()?	It removes the trailing newline character (and any leading/trailing whitespace), so you can work with clean fields.
+"What is unpacking and how does it relate to .split("", "")?"	"split("", "") returns a list; unpacking assigns each item of that list to separate variable names in one line, like: device, sector, status = line.strip().split("", "")."
+In the with block for writing, when does Python flush (save) the data to disk?	When execution leaves the with block — whether normally or because of an error — the file is closed and its buffer is flushed to disk.
+What is the two-step shape of building a long output string from many pieces?	"Start with lines = [], .append() each finished line (with ""\n""), then """".join(lines) stitches them into one big string."
+"What does ""def"" do and how does it differ from ""return""?"	def gives a block of code a name but nothing in the body runs until you call the function; return sends a value back to the caller, handing the result to the calling code so it can be used further.
+In a read → transform → write pipeline, what are the three stages?	"Read: open a file and pull its lines into memory (for line in f or readline()). Transform: process each line (strip, split, compute). Write: save the result to a new file with open(..., ""w"") and .write()."

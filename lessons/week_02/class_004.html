@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 004 — Decisions with if / elif / else</title>
+<style>
+  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Week 2 · Lesson 004 · <span class="badge">30 min</span>
+  <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 004: Decisions — <code>if</code>, <code>elif</code>, <code>else</code></h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_004_printable.html">Print lesson</a></p>
+  <p class="meta">Fri Dec 18, 2026, 8:30–9:00 p.m. CT. Prerequisites: Week 1 lessons (types, arithmetic,
+  variables). <strong>Open-book. Predict first and trace each example.</strong></p>
+
+  <div class="card">
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Write a working <code>if</code> / <code>elif</code> / <code>else</code> chain.</li>
+      <li>Explain what a <strong>condition</strong> is and why it must be a <code>bool</code>.</li>
+      <li>Spot the two classic indentation mistakes that change a program's meaning.</li>
+      <li>Trace a 4-branch chain by hand: which branch runs, and why the others don't.</li>
+    </ul>
+  </div>
+
+  <p><strong>Recall · 2 minutes</strong> Which operator tests equality?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p><div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off — the checks won't run. Read on; the content is complete without it.
+  </div>
+
+  <h2>1 · The condition</h2>
+  <p>Python can make decisions. The core shape is one line of code plus an
+  <strong>indented block</strong> that runs only when the condition is <code>True</code>:</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> temp = 31
+<span class="prompt">&gt;&gt;&gt;</span> if temp > 30:
+...     print("It's hot")
+It's hot</pre>
+  <p>Three rules, and they are not optional:
+  (1) the condition must evaluate to a <strong>bool</strong> (or something Python treats as one);
+  (2) the line ends with a <strong>colon</strong>;
+  (3) the block is <strong>indented</strong> — indentation is syntax, not decoration.
+  In C or Java, braces do the grouping. In Python, the spaces do.</p>
+
+  <h2>2 · if / elif / else</h2>
+  <p>Most real decisions have more than two outcomes. Python chains them:</p>
+  <pre>score = 82
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+else:
+    print("F")</pre>
+  <p>How it executes: Python checks each condition <strong>top to bottom</strong> and runs the
+  <strong>first</strong> block whose condition is <code>True</strong> — then skips the rest.
+  <code>else</code> runs only if every condition above was <code>False</code>.
+  The <em>order</em> matters: <code>if score >= 70</code> before <code>if score >= 90</code>
+  would print "C" for a 95.</p>
+  <div class="card">
+    <strong>Predict, then check.</strong>
+    <div class="q" data-q="branch">
+      <code>score = 82</code> in the chain above prints…
+      <span class="opt" data-v="B">"B"</span>
+      <span class="opt" data-v="C">"C"</span>
+      <span class="opt" data-v="BC">"B" and "C" (both blocks run)</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="order">
+      If the chain were reordered to <code>if score >= 70</code> first, a score of 95 would print…
+      <span class="opt" data-v="C">"C" (first True wins)</span>
+      <span class="opt" data-v="A">"A" (Python picks the best match)</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <h2>3 · The two classic mistakes</h2>
+  <table>
+    <tr><th>Mistake</th><th>What happens</th></tr>
+    <tr><td>Missing the colon: <code>if x > 5</code></td>
+        <td><code>SyntaxError: expected ':'</code> — Python stops before running anything.</td></tr>
+    <tr><td>Wrong indentation</td>
+        <td><code>IndentationError</code> — or, worse, no error at all: a block that looks
+        indented but isn't part of the <code>if</code> runs unconditionally. The program does
+        something you didn't intend, and there is no traceback to point at.</td></tr>
+  </table>
+  <p>Rule of thumb: <strong>the indentation of the block tells you which lines belong to the
+  condition.</strong> When you write one, keep every line of the block aligned with the first.</p>
+  <div class="card">
+    <strong>Predict the output, then check the supplied example.</strong>
+    <div class="q" data-q="indent">
+      <pre style="background:transparent;color:var(--ink)">x = 10
+if x > 5:
+    print("big")
+print("done")</pre>
+      <span class="opt" data-v="both">"big" then "done"</span>
+      <span class="opt" data-v="big">"big" only</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="dedent">
+      <pre style="background:transparent;color:var(--ink)">x = 3
+if x > 5:
+    print("big")
+print("done")</pre>
+      <span class="opt" data-v="done">"done" only</span>
+      <span class="opt" data-v="both">"big" then "done"</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <h2>4 · Trace a chain by hand</h2>
+  <div class="card">
+    <p>For each value of <code>n</code>, write which line runs:
+    <pre style="background:transparent;color:var(--ink);border:1px dashed var(--line)">n = __
+if n < 0:
+    print("negative")
+elif n == 0:
+    print("zero")
+elif n % 2 == 0:
+    print("positive even")
+else:
+    print("positive odd")</pre>
+    <p>Values: <code>n = -3</code>, <code>n = 0</code>, <code>n = 8</code>, <code>n = 7</code>.
+    Then check yourself in the example.</p>
+    <div id="runbox">
+      <textarea spellcheck="false">def classify(n):
+    if n < 0:
+        print("negative")
+    elif n == 0:
+        print("zero")
+    elif n % 2 == 0:
+        print("positive even")
+    else:
+        print("positive odd")
+
+for n in (-3, 0, 8, 7):
+    classify(n)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  </div>
+
+  <p><strong>Independent practice</strong> Write a three-way decision for low, normal and high readings. Pick two cutoffs and test equality at each one.</p>
+  <h2>5 · Exit ticket</h2>
+  <div class="card">
+    <p>In two sentences: <strong>Why must an <code>if</code> condition be a bool (or something
+    Python treats as one)? What does Python do when a condition is <code>False</code>?</strong>
+    Save your answer to <code>submissions/lesson_004_exit.txt</code>.</p>
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+
+  <h2>6 · What's next</h2>
+  <div class="card">
+    <p>Monday, Dec 21 — <strong>Lesson 005 — comparisons &amp; boolean logic</strong>
+    (<code>&amp;&amp;</code> becomes <code>and</code>, <code>||</code> becomes <code>or</code>,
+    <code>!</code> becomes <code>not</code>). Tuesday, Dec 22 — <strong>Lesson 006 — input validation</strong>.
+    Full week details in the <a href="README.md">Week 2 pack</a>.</p>
+  </div>
+</div>
+
+<script>
+document.querySelector('[data-q="branch"] .opt[data-v="B"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="order"] .opt[data-v="C"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="indent"] .opt[data-v="both"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="dedent"] .opt[data-v="done"]').setAttribute('data-correct','1');
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "004";
+  const traces = ["negative\nzero\npositive even\npositive odd"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+</script>
+</body></html>

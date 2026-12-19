@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 005 — Comparisons &amp; boolean logic</title>
+<style>
+  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Week 2 · Lesson 005 · <span class="badge">30 min</span>
+  <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 005: Comparisons &amp; Boolean Logic</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_005_printable.html">Print lesson</a></p>
+  <p class="meta">Mon Dec 21, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 004
+  (<a href="class_004.html">if / elif / else</a>) and Week 1 (types, arithmetic, variables).
+  <strong>Open-book. Predict first and trace each example.</strong></p>
+
+  <div class="card">
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Read the six comparison operators and write each as a Python expression.</li>
+      <li>Combine conditions with <code>and</code>, <code>or</code>, <code>not</code> — and predict the result.</li>
+      <li>Explain short-circuit evaluation and why it can prevent an error.</li>
+      <li>Use <code>in</code> and <code>not in</code> for membership tests.</li>
+      <li>Translate a real rule (like "valid age") into one compound condition.</li>
+    </ul>
+  </div>
+
+  <p><strong>Recall · 2 minutes</strong> What happens after the first true branch of an if and elif chain?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p><div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off — the checks won't run. Read on; the content is complete without it.
+  </div>
+
+  <h2>1 · The six comparison operators</h2>
+  <p>Each comparison is an <strong>expression</strong> that returns a <code>bool</code> —
+  the very thing an <code>if</code> condition needs (Lesson 004).</p>
+  <table>
+    <tr><th>Symbol</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+    <tr><td><code>==</code></td><td>equals</td><td><code>5 == 5</code></td><td><code>True</code></td></tr>
+    <tr><td><code>!=</code></td><td>not equal</td><td><code>5 == 6</code></td><td><code>False</code></td></tr>
+    <tr><td><code>&lt;</code></td><td>less than</td><td><code>3 &lt; 4</code></td><td><code>True</code></td></tr>
+    <tr><td><code>&gt;</code></td><td>greater than</td><td><code>3 &gt; 4</code></td><td><code>False</code></td></tr>
+    <tr><td><code>&lt;=</code></td><td>less or equal</td><td><code>4 &lt;= 4</code></td><td><code>True</code></td></tr>
+    <tr><td><code>&gt;=</code></td><td>greater or equal</td><td><code>5 &gt;= 4</code></td><td><code>True</code></td></tr>
+  </table>
+  <p>Two traps:
+  (1) <code>=</code> is <strong>assignment</strong>, not comparison — one symbol changes everything
+  (Lesson 003 section 3).
+  (2) <strong>Chaining works in Python but not in C/Java:</strong>
+  <code>1 &lt;= x &lt;= 10</code> is valid Python and means
+  <code>(1 &lt;= x) and (x &lt;= 10)</code>. It reads the way the math does.</p>
+  <div class="card">
+    <strong>Predict, then check in the example.</strong>
+    <div class="q" data-q="cmp1">
+      <code>3 &lt;= 4 &lt;= 3 + 1</code>
+      <span class="opt" data-v="True">True</span>
+      <span class="opt" data-v="False">False</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="cmp2">
+      <code>2 &lt; 3 &lt; 2</code>
+      <span class="opt" data-v="False">False</span>
+      <span class="opt" data-v="True">True</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <h2>2 · Combining conditions: <code>and</code>, <code>or</code>, <code>not</code></h2>
+  <p>Where other languages write <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>,
+  Python writes words:</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> age = 20
+<span class="prompt">&gt;&gt;&gt;</span> age >= 18 and age &lt; 65
+True
+<span class="prompt">&gt;&gt;&gt;</span> age &gt;= 18 or age &lt; 13
+True
+<span class="prompt">&gt;&gt;&gt;</span> not (age &gt;= 18)
+False</pre>
+  <table>
+    <tr><th>Operator</th><th>True when…</th><th>Memory hook</th></tr>
+    <tr><td><code>and</code></td><td><strong>both</strong> sides are True</td><td>"both, and no more"</td></tr>
+    <tr><td><code>or</code></td><td><strong>at least one</strong> side is True</td><td>"either one counts"</td></tr>
+    <tr><td><code>not</code></td><td>flips True ↔ False</td><td>"the opposite"</td></tr>
+  </table>
+  <div class="card">
+    <strong>Truth tables.</strong>
+    <table>
+      <tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr>
+      <tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr>
+      <tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr>
+      <tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr>
+      <tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr>
+    </table>
+  </div>
+  <p><strong>Precedence:</strong> <code>not</code> binds tightest, then <code>and</code>,
+  then <code>or</code>. So <code>a or b and c</code> means <code>a or (b and c)</code>.
+  When a condition gets long, add <strong>parentheses anyway</strong> — they cost nothing
+  and remove the ambiguity for the next reader (including future you).</p>
+  <div class="card">
+    <strong>Predict.</strong>
+    <div class="q" data-q="and1">
+      <code>True and False</code>
+      <span class="opt" data-v="True">True</span>
+      <span class="opt" data-v="False">False</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="or1">
+      <code>False or True</code>
+      <span class="opt" data-v="True">True</span>
+      <span class="opt" data-v="False">False</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="not1">
+      <code>not False</code>
+      <span class="opt" data-v="True">True</span>
+      <span class="opt" data-v="False">False</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <h2>3 · Short-circuit evaluation</h2>
+  <p>Python evaluates <strong>left to right and stops as soon as the answer is known</strong>:</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> False and print("never runs")
+False
+<span class="prompt">&gt;&gt;&gt;</span> True or print("never runs")
+True</pre>
+  <p>Why this matters: <code>False and (&lt;anything&gt;)</code> is False no matter what the
+  right side is — so Python <em>skips it entirely</em>. Same for <code>True or (&lt;anything&gt;)</code>.
+  The classic use is a <strong>guard condition</strong>:</p>
+  <pre>if name and name[0].isalpha():
+    print(name[0].upper())</pre>
+  <p>If <code>name</code> is an empty string, the first test is <code>False</code>, so the
+  <code>name[0]</code> on the right is never evaluated — no <code>IndexError</code>.
+  (Strings have a truth value: non-empty strings are "truthy", the empty string is "falsy" —
+  a topic that returns in Week 4.)</p>
+  <div class="card">
+    <strong>Predict, then check in the example.</strong>
+    <div class="q" data-q="sc1">
+      <code>False and 1/0</code>
+      <span class="opt" data-v="false">False — the division never runs</span>
+      <span class="opt" data-v="err">ZeroDivisionError</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="sc2">
+      <code>True or 1/0</code>
+      <span class="opt" data-v="true">True — the division never runs</span>
+      <span class="opt" data-v="err">ZeroDivisionError</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <h2>4 · <code>in</code> and <code>not in</code></h2>
+  <p>Membership tests read almost like English:</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> "a" in "banana"
+True
+<span class="prompt">&gt;&gt;&gt;</span> "z" not in "banana"
+True
+<span class="prompt">&gt;&gt;&gt;</span> 3 in [1, 2, 3]
+True</pre>
+  <p><code>in</code> works on strings (substring) and on lists (element) — lists arrive
+  in Week 3. Today you just need to know the shape: <code>value in container</code> → bool.</p>
+  <div class="card">
+    <strong>Predict.</strong>
+    <div class="q" data-q="in1">
+      <code>"an" in "banana"</code>
+      <span class="opt" data-v="True">True</span>
+      <span class="opt" data-v="False">False</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="in2">
+      <code>"n" not in "banana"</code>
+      <span class="opt" data-v="False">False</span>
+      <span class="opt" data-v="True">True</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <h2>5 · Translating a rule into one condition</h2>
+  <div class="card">
+    <p>Rule: <em>"A visitor may enter the pool if they are 18 or older, or if they are
+    younger than 18 <strong>and</strong> are accompanied by a guardian."</em></p>
+    <p>Write it as one condition in the box, then test it with three visitors:
+    <code>(25, False)</code>, <code>(14, True)</code>, <code>(14, False)</code>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false">visitors = [(25, False), (14, True), (14, False)]
+for age, guardian in visitors:
+    allowed = age >= 18 or (age < 18 and guardian)
+    print(age, guardian, allowed)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+    <p class="hint">Expected: <code>25 False True</code>, <code>14 True True</code>,
+    <code>14 False False</code>.</p>
+  </div>
+
+  <p><strong>Independent practice</strong> Write a condition requiring an active pass and either an open desk or a staffed kiosk. Test one case that changes if you remove the parentheses.</p>
+  <h2>6 · Exit ticket</h2>
+  <div class="card">
+    <p>In two sentences: <strong>What does short-circuit evaluation mean, and why can it
+    prevent an error? Which operator — <code>and</code> or <code>or</code> — is the
+    one that skips its right-hand side?</strong>
+    Save your answer to <code>submissions/lesson_005_exit.txt</code>.</p>
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+
+  <h2>7 · What's next</h2>
+  <div class="card">
+    <p>Tuesday, Dec 22 — <strong>Lesson 006 — input validation</strong>: using <code>input()</code>,
+    converting text to numbers, and the retry loop that makes a program polite.
+    Full week details in the <a href="README.md">Week 2 pack</a>.</p>
+  </div>
+</div>
+
+<script>
+document.querySelector('[data-q="cmp1"] .opt[data-v="True"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="cmp2"] .opt[data-v="False"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="and1"] .opt[data-v="False"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="or1"] .opt[data-v="True"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="not1"] .opt[data-v="True"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="sc1"] .opt[data-v="false"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="sc2"] .opt[data-v="true"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="in1"] .opt[data-v="True"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="in2"] .opt[data-v="False"]').setAttribute('data-correct','1');
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "005";
+  const traces = ["25 False True\n14 True True\n14 False False"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+</script>
+</body></html>

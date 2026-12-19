@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L004 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L004 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+<div>
+  <p>Python University · Week 2 · Lesson 004 · <span>30 min</span>
+  <span>class 1 of 3</span></p>
+  <h1>Lesson 004: Decisions — <code>if</code>, <code>elif</code>, <code>else</code></h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_004_printable.html">Print lesson</a></p>
+  <p>Fri Dec 18, 2026, 8:30–9:00 p.m. CT. Prerequisites: Week 1 lessons (types, arithmetic,
+  variables). <strong>Open-book. Predict first and trace each example.</strong></p>
+
+  <div>
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Write a working <code>if</code> / <code>elif</code> / <code>else</code> chain.</li>
+      <li>Explain what a <strong>condition</strong> is and why it must be a <code>bool</code>.</li>
+      <li>Spot the two classic indentation mistakes that change a program's meaning.</li>
+      <li>Trace a 4-branch chain by hand: which branch runs, and why the others don't.</li>
+    </ul>
+  </div>
+
+  <p><strong>Recall · 2 minutes</strong> Which operator tests equality?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+
+  <h2>1 · The condition</h2>
+  <p>Python can make decisions. The core shape is one line of code plus an
+  <strong>indented block</strong> that runs only when the condition is <code>True</code>:</p>
+  <pre><span>&gt;&gt;&gt;</span> temp = 31
+<span>&gt;&gt;&gt;</span> if temp &gt; 30:
+...     print("It's hot")
+It's hot</pre>
+  <p>Three rules, and they are not optional:
+  (1) the condition must evaluate to a <strong>bool</strong> (or something Python treats as one);
+  (2) the line ends with a <strong>colon</strong>;
+  (3) the block is <strong>indented</strong> — indentation is syntax, not decoration.
+  In C or Java, braces do the grouping. In Python, the spaces do.</p>
+
+  <h2>2 · if / elif / else</h2>
+  <p>Most real decisions have more than two outcomes. Python chains them:</p>
+  <pre>score = 82
+if score &gt;= 90:
+    print("A")
+elif score &gt;= 80:
+    print("B")
+elif score &gt;= 70:
+    print("C")
+else:
+    print("F")</pre>
+  <p>How it executes: Python checks each condition <strong>top to bottom</strong> and runs the
+  <strong>first</strong> block whose condition is <code>True</strong> — then skips the rest.
+  <code>else</code> runs only if every condition above was <code>False</code>.
+  The <em>order</em> matters: <code>if score &gt;= 70</code> before <code>if score &gt;= 90</code>
+  would print "C" for a 95.</p>
+  <div>
+    <strong>Predict, then check.</strong>
+    <div class="q">
+      <code>score = 82</code> in the chain above prints…
+      <span class="opt">"B"</span>
+      <span class="opt">"C"</span>
+      <span class="opt">"B" and "C" (both blocks run)</span>
+      
+    </div>
+    <div class="q">
+      If the chain were reordered to <code>if score &gt;= 70</code> first, a score of 95 would print…
+      <span class="opt">"C" (first True wins)</span>
+      <span class="opt">"A" (Python picks the best match)</span>
+      
+    </div>
+  </div>
+
+  <h2>3 · The two classic mistakes</h2>
+  <table>
+    <tr><th>Mistake</th><th>What happens</th></tr>
+    <tr><td>Missing the colon: <code>if x &gt; 5</code></td>
+        <td><code>SyntaxError: expected ':'</code> — Python stops before running anything.</td></tr>
+    <tr><td>Wrong indentation</td>
+        <td><code>IndentationError</code> — or, worse, no error at all: a block that looks
+        indented but isn't part of the <code>if</code> runs unconditionally. The program does
+        something you didn't intend, and there is no traceback to point at.</td></tr>
+  </table>
+  <p>Rule of thumb: <strong>the indentation of the block tells you which lines belong to the
+  condition.</strong> When you write one, keep every line of the block aligned with the first.</p>
+  <div>
+    <strong>Predict the output, then check the supplied example.</strong>
+    <div class="q">
+      <pre>x = 10
+if x &gt; 5:
+    print("big")
+print("done")</pre>
+      <span class="opt">"big" then "done"</span>
+      <span class="opt">"big" only</span>
+      
+    </div>
+    <div class="q">
+      <pre>x = 3
+if x &gt; 5:
+    print("big")
+print("done")</pre>
+      <span class="opt">"done" only</span>
+      <span class="opt">"big" then "done"</span>
+      
+    </div>
+  </div>
+
+  <h2>4 · Trace a chain by hand</h2>
+  <div>
+    <p>For each value of <code>n</code>, write which line runs:
+    <pre>n = __
+if n &lt; 0:
+    print("negative")
+elif n == 0:
+    print("zero")
+elif n % 2 == 0:
+    print("positive even")
+else:
+    print("positive odd")</pre>
+    <p>Values: <code>n = -3</code>, <code>n = 0</code>, <code>n = 8</code>, <code>n = 7</code>.
+    Then check yourself in the example.</p>
+    <div>
+      <pre>def classify(n):
+    if n &lt; 0:
+        print(&quot;negative&quot;)
+    elif n == 0:
+        print(&quot;zero&quot;)
+    elif n % 2 == 0:
+        print(&quot;positive even&quot;)
+    else:
+        print(&quot;positive odd&quot;)
+
+for n in (-3, 0, 8, 7):
+    classify(n)</pre>
+      <div> </div>
+      
+    </div>
+  </div>
+
+  <p><strong>Independent practice</strong> Write a three-way decision for low, normal and high readings. Pick two cutoffs and test equality at each one.</p>
+  <h2>5 · Exit ticket</h2>
+  <div>
+    <p>In two sentences: <strong>Why must an <code>if</code> condition be a bool (or something
+    Python treats as one)? What does Python do when a condition is <code>False</code>?</strong>
+    Save your answer to <code>submissions/lesson_004_exit.txt</code>.</p>
+    <div class="write"></div>
+    
+  </div>
+
+  <h2>6 · What's next</h2>
+  <div>
+    <p>Monday, Dec 21 — <strong>Lesson 005 — comparisons &amp; boolean logic</strong>
+    (<code>&amp;&amp;</code> becomes <code>and</code>, <code>||</code> becomes <code>or</code>,
+    <code>!</code> becomes <code>not</code>). Tuesday, Dec 22 — <strong>Lesson 006 — input validation</strong>.
+    Full week details in the <a href="README.md">Week 2 pack</a>.</p>
+  </div>
+</div>
+
+
+</body></html>

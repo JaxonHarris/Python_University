@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L023 · Key functions and stable ties</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 08</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L023 · Key functions and stable ties</h1>
+<p>Tuesday, Jan 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Set a tie rule</h2>
+<p>Meridian Library holds arrive as pairs of reservation ID and waiting days. The desk serves longer waits first. For equal waits it keeps arrival order. Imagine Z9 arrived before A1 and both waited six days. Which one should appear first?</p>
+<p>Today you will use a named function to select a sorting key, predict the order of tied records and explain when an extra key changes the service rule.</p>
+<h2>3–9 min · Choose the comparison value</h2>
+<pre>def waiting_days(record):
+    ticket, days = record
+    return days
+holds = [("Z9", 6), ("M4", 2), ("A1", 6)]
+print(waiting_days(holds[0]))
+print(sorted(holds, key=waiting_days))</pre>
+<p>The first print calls the function on a single pair and displays 6. The second passes the function itself as the key. Python calls it once per record to obtain the comparison values. It returns an ordered list of complete records, so the ticket labels travel with their waiting times.</p>
+<p>Notice the absence of parentheses after waiting_days in the key argument. Writing <code>key=waiting_days()</code> would call it immediately with no record. A built-in function can also be a key. Try <code>sorted(["20", "3"], key=int)</code> to compare numeric values while retaining the original text labels. A key function must return the comparison value. Printing the value alone leaves Python without a useful key.</p>
+<h2>9–15 min · Respect arrival order</h2>
+<pre>def age(row):
+    return row[1]
+queue = [("Z9", 6), ("M4", 2), ("A1", 6)]
+ranked = sorted(queue, key=age, reverse=True)
+print(ranked)
+print(queue)</pre>
+<p>The two six-day requests now lead the list. Z9 remains ahead of A1. Python's sorting is stable, which means records with equal keys keep their relative input order. Descending order also preserves ties. The original arrival list remains available for the supervisor.</p>
+<p>Swap just the positions of Z9 and A1 in the input. Write the predicted output before running. Would this rule recover the true arrival order if a previous step had already sorted the input by ticket label?</p>
+<h2>15–21 min · When a second field matters</h2>
+<pre>def by_branch_then_id(row):
+    ticket, branch = row
+    return branch, ticket
+items = [("Z9", "Bay"), ("M4", "Hill"), ("A1", "Bay")]
+print(sorted(items, key=by_branch_then_id))</pre>
+<p>Python compares tuple keys from left to right. It compares branch names first and looks at ticket labels only for equal branches. Both Bay records precede Hill. Within Bay, A1 precedes Z9 because the complete keys now differ. This is useful for a shelf list. It would be the wrong rule for resolving equal waits by arrival order.</p>
+<p>Try returning only the branch. Compare the result with the two-field key. Explain the difference without using the phrase “Python just knows.”</p>
+<h2>21–28 min · Make the rule observable</h2>
+<p>Write a function that returns requests in descending order of boxes requested. Each record contains a ticket, a branch and a box count. Use a separate named key function. Keep tied requests in arrival order and leave the input unchanged.</p>
+<p>Create a case where three records tie and their ticket labels arrive in reverse alphabetical order. Add a fourth record with a higher count. Predict the ticket sequence and check it. Explain why testing only distinct box counts would miss an incorrect tie rule.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain the difference between passing a function and calling it. Give a pair of tied records for which adding a ticket label to the comparison key changes the outcome.</p>
+<p>Save your answer as <code>lesson_023_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">Python Sorting HOWTO · Sort Stability and Complex Sorts</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_023_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

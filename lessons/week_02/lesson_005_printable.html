@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L005 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L005 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+<div>
+  <p>Python University · Week 2 · Lesson 005 · <span>30 min</span>
+  <span>class 2 of 3</span></p>
+  <h1>Lesson 005: Comparisons &amp; Boolean Logic</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_005_printable.html">Print lesson</a></p>
+  <p>Mon Dec 21, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 004
+  (<a href="class_004.html">if / elif / else</a>) and Week 1 (types, arithmetic, variables).
+  <strong>Open-book. Predict first and trace each example.</strong></p>
+
+  <div>
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Read the six comparison operators and write each as a Python expression.</li>
+      <li>Combine conditions with <code>and</code>, <code>or</code>, <code>not</code> — and predict the result.</li>
+      <li>Explain short-circuit evaluation and why it can prevent an error.</li>
+      <li>Use <code>in</code> and <code>not in</code> for membership tests.</li>
+      <li>Translate a real rule (like "valid age") into one compound condition.</li>
+    </ul>
+  </div>
+
+  <p><strong>Recall · 2 minutes</strong> What happens after the first true branch of an if and elif chain?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+
+  <h2>1 · The six comparison operators</h2>
+  <p>Each comparison is an <strong>expression</strong> that returns a <code>bool</code> —
+  the very thing an <code>if</code> condition needs (Lesson 004).</p>
+  <table>
+    <tr><th>Symbol</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+    <tr><td><code>==</code></td><td>equals</td><td><code>5 == 5</code></td><td><code>True</code></td></tr>
+    <tr><td><code>!=</code></td><td>not equal</td><td><code>5 == 6</code></td><td><code>False</code></td></tr>
+    <tr><td><code>&lt;</code></td><td>less than</td><td><code>3 &lt; 4</code></td><td><code>True</code></td></tr>
+    <tr><td><code>&gt;</code></td><td>greater than</td><td><code>3 &gt; 4</code></td><td><code>False</code></td></tr>
+    <tr><td><code>&lt;=</code></td><td>less or equal</td><td><code>4 &lt;= 4</code></td><td><code>True</code></td></tr>
+    <tr><td><code>&gt;=</code></td><td>greater or equal</td><td><code>5 &gt;= 4</code></td><td><code>True</code></td></tr>
+  </table>
+  <p>Two traps:
+  (1) <code>=</code> is <strong>assignment</strong>, not comparison — one symbol changes everything
+  (Lesson 003 section 3).
+  (2) <strong>Chaining works in Python but not in C/Java:</strong>
+  <code>1 &lt;= x &lt;= 10</code> is valid Python and means
+  <code>(1 &lt;= x) and (x &lt;= 10)</code>. It reads the way the math does.</p>
+  <div>
+    <strong>Predict, then check in the example.</strong>
+    <div class="q">
+      <code>3 &lt;= 4 &lt;= 3 + 1</code>
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+    <div class="q">
+      <code>2 &lt; 3 &lt; 2</code>
+      <span class="opt">False</span>
+      <span class="opt">True</span>
+      
+    </div>
+  </div>
+
+  <h2>2 · Combining conditions: <code>and</code>, <code>or</code>, <code>not</code></h2>
+  <p>Where other languages write <code>&amp;&amp;</code>, <code>||</code>, <code>!</code>,
+  Python writes words:</p>
+  <pre><span>&gt;&gt;&gt;</span> age = 20
+<span>&gt;&gt;&gt;</span> age &gt;= 18 and age &lt; 65
+True
+<span>&gt;&gt;&gt;</span> age &gt;= 18 or age &lt; 13
+True
+<span>&gt;&gt;&gt;</span> not (age &gt;= 18)
+False</pre>
+  <table>
+    <tr><th>Operator</th><th>True when…</th><th>Memory hook</th></tr>
+    <tr><td><code>and</code></td><td><strong>both</strong> sides are True</td><td>"both, and no more"</td></tr>
+    <tr><td><code>or</code></td><td><strong>at least one</strong> side is True</td><td>"either one counts"</td></tr>
+    <tr><td><code>not</code></td><td>flips True ↔ False</td><td>"the opposite"</td></tr>
+  </table>
+  <div>
+    <strong>Truth tables.</strong>
+    <table>
+      <tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr>
+      <tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr>
+      <tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr>
+      <tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr>
+      <tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr>
+    </table>
+  </div>
+  <p><strong>Precedence:</strong> <code>not</code> binds tightest, then <code>and</code>,
+  then <code>or</code>. So <code>a or b and c</code> means <code>a or (b and c)</code>.
+  When a condition gets long, add <strong>parentheses anyway</strong> — they cost nothing
+  and remove the ambiguity for the next reader (including future you).</p>
+  <div>
+    <strong>Predict.</strong>
+    <div class="q">
+      <code>True and False</code>
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+    <div class="q">
+      <code>False or True</code>
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+    <div class="q">
+      <code>not False</code>
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+  </div>
+
+  <h2>3 · Short-circuit evaluation</h2>
+  <p>Python evaluates <strong>left to right and stops as soon as the answer is known</strong>:</p>
+  <pre><span>&gt;&gt;&gt;</span> False and print("never runs")
+False
+<span>&gt;&gt;&gt;</span> True or print("never runs")
+True</pre>
+  <p>Why this matters: <code>False and (&lt;anything&gt;)</code> is False no matter what the
+  right side is — so Python <em>skips it entirely</em>. Same for <code>True or (&lt;anything&gt;)</code>.
+  The classic use is a <strong>guard condition</strong>:</p>
+  <pre>if name and name[0].isalpha():
+    print(name[0].upper())</pre>
+  <p>If <code>name</code> is an empty string, the first test is <code>False</code>, so the
+  <code>name[0]</code> on the right is never evaluated — no <code>IndexError</code>.
+  (Strings have a truth value: non-empty strings are "truthy", the empty string is "falsy" —
+  a topic that returns in Week 4.)</p>
+  <div>
+    <strong>Predict, then check in the example.</strong>
+    <div class="q">
+      <code>False and 1/0</code>
+      <span class="opt">False — the division never runs</span>
+      <span class="opt">ZeroDivisionError</span>
+      
+    </div>
+    <div class="q">
+      <code>True or 1/0</code>
+      <span class="opt">True — the division never runs</span>
+      <span class="opt">ZeroDivisionError</span>
+      
+    </div>
+  </div>
+
+  <h2>4 · <code>in</code> and <code>not in</code></h2>
+  <p>Membership tests read almost like English:</p>
+  <pre><span>&gt;&gt;&gt;</span> "a" in "banana"
+True
+<span>&gt;&gt;&gt;</span> "z" not in "banana"
+True
+<span>&gt;&gt;&gt;</span> 3 in [1, 2, 3]
+True</pre>
+  <p><code>in</code> works on strings (substring) and on lists (element) — lists arrive
+  in Week 3. Today you just need to know the shape: <code>value in container</code> → bool.</p>
+  <div>
+    <strong>Predict.</strong>
+    <div class="q">
+      <code>"an" in "banana"</code>
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+    <div class="q">
+      <code>"n" not in "banana"</code>
+      <span class="opt">False</span>
+      <span class="opt">True</span>
+      
+    </div>
+  </div>
+
+  <h2>5 · Translating a rule into one condition</h2>
+  <div>
+    <p>Rule: <em>"A visitor may enter the pool if they are 18 or older, or if they are
+    younger than 18 <strong>and</strong> are accompanied by a guardian."</em></p>
+    <p>Write it as one condition in the box, then test it with three visitors:
+    <code>(25, False)</code>, <code>(14, True)</code>, <code>(14, False)</code>.</p>
+    <div>
+      <pre>visitors = [(25, False), (14, True), (14, False)]
+for age, guardian in visitors:
+    allowed = age &gt;= 18 or (age &lt; 18 and guardian)
+    print(age, guardian, allowed)</pre>
+      <div> </div>
+      
+    </div>
+    <p>Expected: <code>25 False True</code>, <code>14 True True</code>,
+    <code>14 False False</code>.</p>
+  </div>
+
+  <p><strong>Independent practice</strong> Write a condition requiring an active pass and either an open desk or a staffed kiosk. Test one case that changes if you remove the parentheses.</p>
+  <h2>6 · Exit ticket</h2>
+  <div>
+    <p>In two sentences: <strong>What does short-circuit evaluation mean, and why can it
+    prevent an error? Which operator — <code>and</code> or <code>or</code> — is the
+    one that skips its right-hand side?</strong>
+    Save your answer to <code>submissions/lesson_005_exit.txt</code>.</p>
+    <div class="write"></div>
+    
+  </div>
+
+  <h2>7 · What's next</h2>
+  <div>
+    <p>Tuesday, Dec 22 — <strong>Lesson 006 — input validation</strong>: using <code>input()</code>,
+    converting text to numbers, and the retry loop that makes a program polite.
+    Full week details in the <a href="README.md">Week 2 pack</a>.</p>
+  </div>
+</div>
+
+
+</body></html>

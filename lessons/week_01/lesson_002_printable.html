@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L002 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L002 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+<div>
+  <p>Python University · Week 1 · Lesson 002 · <span>30 min</span>
+  <span>class 2 of 3</span></p>
+  <h1>Lesson 002: Types, arithmetic &amp; your first errors</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_002_printable.html">Print lesson</a></p>
+  <p>Weekdays except holidays, 8:30–9:00 p.m. CT. This is <strong>Wednesday, Dec 16, 2026</strong>.
+  Prerequisite: Lesson 001 (<a href="../lesson_001/index.html">print, strings &amp; integers</a>).
+  Prerequisite: <a href="../lesson_000/index.html">Lesson 000</a> — your first Python file on a Mac.
+  HW-001 was submitted and passed.</p>
+
+  <div>
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Name the five basic types you'll use every day: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, and <code>NoneType</code> — and tell them apart.</li>
+      <li>Use <code>type()</code> to ask Python what a value actually is.</li>
+      <li>Use every arithmetic operator, including <code>//</code>, <code>%</code>, and <code>**</code>.</li>
+      <li>Read a <code>Traceback</code> and find the exact line that failed.</li>
+      <li>Explain, in one sentence, why each of the classic beginner errors happens.</li>
+    </ul>
+  </div>
+
+  
+  <p><strong>Recall · 2 minutes</strong> What happens when you add two strings of digits?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+
+  
+
+  
+  <h2>1 · The five types you'll live with</h2>
+  <p>Python values have <strong>types</strong>. A type tells Python how to treat the value.
+  The five you will meet constantly:</p>
+  <table>
+    <tr><th>Type</th><th>Example</th><th>What it is</th></tr>
+    <tr><td><code>int</code></td><td><code>42</code>, <code>-7</code>, <code>0</code></td><td>A whole number (any size — Python ints don't overflow)</td></tr>
+    <tr><td><code>float</code></td><td><code>3.14</code>, <code>-0.5</code>, <code>1e6</code></td><td>A decimal number, stored approximately</td></tr>
+    <tr><td><code>str</code></td><td><code>"hello"</code>, <code>"42"</code></td><td>Text (you already know this)</td></tr>
+    <tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>A yes/no value. (Yes: it's a <em>type</em>, not just a word.)</td></tr>
+    <tr><td><code>NoneType</code></td><td><code>None</code></td><td>The "nothing here" value. One value, one type.</td></tr>
+  </table>
+  <p>Ask Python with <code>type()</code>:</p>
+  <pre><span>&gt;&gt;&gt;</span> type(42)
+&lt;class 'int'&gt;
+<span>&gt;&gt;&gt;</span> type(3.14)
+&lt;class 'float'&gt;
+<span>&gt;&gt;&gt;</span> type("3.14")
+&lt;class 'str'&gt;
+<span>&gt;&gt;&gt;</span> type(True)
+&lt;class 'bool'&gt;
+<span>&gt;&gt;&gt;</span> type(None)
+&lt;class 'NoneType'&gt;</pre>
+  <div>
+    <strong>Predict, then check.</strong>
+    <div class="q">
+      What does <code>type("3.14")</code> return?
+      <span class="opt">a float</span>
+      <span class="opt">a str</span>
+      
+    </div>
+    <div class="q">
+      What does <code>type(True)</code> return?
+      <span class="opt">an int</span>
+      <span class="opt">a bool</span>
+      
+    </div>
+  </div>
+
+  
+  <h2>2 · int vs float: the one that surprises everyone</h2>
+  <p>Some operations quietly switch your <code>int</code> to a <code>float</code>:</p>
+  <pre><span>&gt;&gt;&gt;</span> type(10 / 3)      # float  → 3.3333333333333335
+<span>&gt;&gt;&gt;</span> type(10 // 3)     # int    → 3   (floor division)
+<span>&gt;&gt;&gt;</span> 0.1 + 0.2
+0.30000000000000004   # not 0.3 — floats are approximations</pre>
+  <p>Two rules to remember:
+  <strong>True division <code>/</code> always returns a float</strong> (even <code>6/2</code> gives <code>3.0</code>),
+  and <strong>floats are approximations</strong>, so never compare decimals with <code>==</code> when you can avoid it.
+  (We'll do this properly in Week 2.)</p>
+  <div>
+    <strong>Predict.</strong> What does <code>print(6 / 2)</code> show?
+    <div class="q">
+      <span class="opt">3</span>
+      <span class="opt">3.0</span>
+      
+    </div>
+    <div class="q">
+      Is <code>0.1 + 0.2 == 0.3</code> <code>True</code> or <code>False</code>?
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+  </div>
+
+  
+  <h2>3 · All the arithmetic operators</h2>
+  <table>
+    <tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr>
+    <tr><td><code>+</code></td><td>add</td><td><code>2 + 3</code></td><td><code>5</code></td></tr>
+    <tr><td><code>-</code></td><td>subtract</td><td><code>2 - 3</code></td><td><code>-1</code></td></tr>
+    <tr><td><code>*</code></td><td>multiply</td><td><code>2 * 3</code></td><td><code>6</code></td></tr>
+    <tr><td><code>/</code></td><td>true divide (always float)</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+    <tr><td><code>//</code></td><td>floor division (whole part)</td><td><code>7 // 2</code></td><td><code>3</code></td></tr>
+    <tr><td><code>%</code></td><td>remainder</td><td><code>7 % 2</code></td><td><code>1</code></td></tr>
+    <tr><td><code>**</code></td><td>power</td><td><code>2 ** 10</code></td><td><code>1024</code></td></tr>
+  </table>
+  <p><strong>Precedence</strong> (what Python does first): <code>**</code>, then unary <code>-</code>,
+  then <code>* / // %</code> (left to right), then <code>+ -</code>. Parentheses always win.
+  When in doubt, use parentheses — they are the cheapest tool you have.</p>
+  <div>
+    <strong>Predict each one, then verify in the example.</strong>
+    <div class="q">
+      What does <code>7 // 2</code> give?
+      <span class="opt">3</span>
+      <span class="opt">3.5</span>
+      
+    </div>
+    <div class="q">
+      What does <code>8 % 3</code> give?
+      <span class="opt">2</span>
+      <span class="opt">2.66…</span>
+      
+    </div>
+    <div class="q">
+      What does <code>2 + 3 * 4</code> give?
+      <span class="opt">20</span>
+      <span class="opt">14</span>
+      
+    </div>
+    <div class="q">
+      What does <code>2 + 3 ** 2</code> give?
+      <span class="opt">25</span>
+      <span class="opt">11</span>
+      
+    </div>
+    <div class="q">
+      <code>10 % 2</code> is <code>0</code>. What does that tell you about 10?
+      <span class="opt">It is even (divides evenly by 2)</span>
+      <span class="opt">It is odd</span>
+      
+    </div>
+  </div>
+  <div>
+    <strong>Try it.</strong> Predict the output of each line, then check the example output:
+    <div>
+      <pre>print(7 // 2)
+print(7 % 2)
+print(2 + 3 * 4)
+print(2 + 3 ** 2)
+print(10 / 4)
+print(10 // 4)
+print(10 % 4)</pre>
+      <div> </div>
+      
+    </div>
+  </div>
+
+  
+  <h2>4 · Your first errors (read the traceback)</h2>
+  <p>Errors are not failures — they are Python telling you exactly what it expected.
+  You will see these four every single day for the rest of your life. Learn to read them cold.</p>
+  <pre><span>Traceback (most recent call last):</span>
+  File "program.py", line <strong>3</strong>, in &lt;module&gt;
+    total = price + tax
+TypeError: unsupported operand type(s) for +: 'int' and 'str'</pre>
+  <p>Read bottom-up: <strong>the last line is the diagnosis</strong> (<code>TypeError</code> — you tried to add
+  an <code>int</code> and a <code>str</code>), and <strong>the line number points at where</strong> (line 3).
+  Fix the <em>type</em>, not the symptom.</p>
+  <table>
+    <tr><th>Error</th><th>What it means</th><th>Typical fix</th></tr>
+    <tr><td><code>TypeError</code></td><td>Right operation, wrong types</td><td>Convert with <code>int()</code>/<code>str()</code></td></tr>
+    <tr><td><code>ValueError</code></td><td>Right type, wrong value</td><td><code>int("abc")</code> — not digits; validate input first (Week 2)</td></tr>
+    <tr><td><code>NameError</code></td><td>A name was never defined (or misspelled)</td><td>Check spelling; define it first</td></tr>
+    <tr><td><code>ZeroDivisionError</code></td><td>Dividing by zero</td><td>Guard: check the denominator is not 0 (Week 2)</td></tr>
+  </table>
+  <div>
+    <strong>Predict the error type.</strong>
+    <div class="q">
+      What error does <code>int("abc")</code> raise?
+      <span class="opt">ValueError</span>
+      <span class="opt">TypeError</span>
+      
+    </div>
+    <div class="q">
+      What error does <code>print(x1)</code> raise, if <code>x1</code> was never defined?
+      <span class="opt">NameError</span>
+      <span class="opt">TypeError</span>
+      
+    </div>
+    <div class="q">
+      What error does <code>10 / 0</code> raise?
+      <span class="opt">ZeroDivisionError</span>
+      <span class="opt">ValueError</span>
+      
+    </div>
+  </div>
+
+  
+  <p><strong>Independent practice</strong> Use 23 tickets and groups of five. Write two expressions for complete groups and leftover tickets. Explain your choices.</p>
+  <h2>5 · Exit ticket</h2>
+  <div>
+    <p>In two or three sentences: <strong>A colleague writes <code>total = price + tax</code> where
+    <code>price = 5</code> and <code>tax = "0.08"</code>, and gets a <code>TypeError</code>.
+    Explain what happened and show the fixed line.</strong>
+    Write your answer in the box, then save it to <code>submissions/lesson_002_exit.txt</code>.</p>
+    <div class="write"></div>
+    
+  </div>
+
+  <h2>6 · Assigned reading (official, free)</h2>
+  <p>From the Python tutorial:
+  <a href="https://docs.python.org/3/tutorial/introduction.html">"An Interactive Introduction to Python"</a> —
+  read <strong>3.1.1 Numbers</strong> and <strong>3.1.2 Text</strong> (about 15 minutes).
+  Section names verified against the live page on 2026-12-12.
+  <span>Checked: 2026-12-12.</span></p>
+
+  <h2>7 · What's next</h2>
+  <div>
+    <p>Thursday, Dec 17 — <strong>Lesson 003 — variables &amp; assignment</strong>.
+    After Lesson 003, allow 30 minutes for <strong>HW-002</strong>
+    (see <a href="../week_01/README.md">the Week 1 pack</a>).
+    It is due <strong>Fri, Dec 18, 2026, 11:59 p.m. CT</strong>.</p>
+  </div>
+</div>
+
+
+</body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L021 · Probe counts and Big O</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 07</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L021 · Probe counts and Big O</h1>
+<p>Thursday, Jan 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Compare the work</h2>
+<p>Recall the two searches. On a catalog of seven increasing IDs, where would you put a target so a linear search finds it on its first probe? Where would you put it to give binary search the same advantage?</p>
+<p>By the end you will measure probes on deliberately chosen inputs, distinguish a worst case from an individual run and explain growth to someone deciding how to organize a catalog.</p>
+<h2>3–9 min · Decide what you measure</h2>
+<p>Let n be the number of IDs. One probe reads one list position selected by the search. Count that read once even if the program checks both equality and order. Never count a position the search did not reach. An empty list costs zero probes in either algorithm.</p>
+<p>For an absent target, a linear scan checks n entries. Binary search on a sorted list discards about half the possible positions after every failed probe. Trace the remaining sizes on the rightmost path for 15 entries. The sequence is 15, 7, 3, 1, 0. That is four probes, since the zero at the end means there is no next probe.</p>
+<h2>9–15 min · Model a difficult miss</h2>
+<pre>for n in [7, 15, 31]:
+    remaining = n
+    probes = 0
+    while remaining &gt; 0:
+        remaining = remaining // 2
+        probes += 1
+    print(n, probes)</pre>
+<p>The program models how the larger remaining half shrinks for a miss above the maximum with the lower-middle rule. It prints sizes 7, 15 and 31 paired with 3, 4 and 5. The first column also gives the probe count for a linear miss. This model counts steps without actually searching for any ID.</p>
+<p>Extend the list of sizes to include 0, 1, 2 and 8. Draw the intervals for eight IDs and check exactly when the fourth probe becomes necessary. Avoid assuming that one example covers all targets.</p>
+<h2>15–21 min · Name the growth</h2>
+<p>Big O describes an upper bound on growth as the input grows. We use a close bound for each worst case. Linear search takes O(n) probes. Roughly doubling the number of entries doubles its worst-case work. Binary search uses O(log n) probes. Here log base two describes repeated halving. Doubling a nonempty catalog adds just one probe to its worst-case bound.</p>
+<p>Finding the middle entry immediately is a constant amount of work, O(1), even in a very large catalog. A single fast result cannot establish the worst case. Probe counts also omit the time to create, sort or validate the list and the cost of individual Python operations. No elapsed time in seconds follows directly from a Big O label.</p>
+<h2>21–28 min · Advise the branch</h2>
+<p>Compare two situations. A volunteer needs one lookup in a short, unsorted donation list. A clerk makes hundreds of lookups against a catalog that arrives sorted and is verified once. Pick a search for each. Include the cost of preparing the data and whether the original position matters.</p>
+<p>For evidence, draw a table with columns for target, linear probes and binary probes. Use the L020 catalog. Try the first, middle and last IDs, then a missing ID beyond the end. Compare your trace with the step-through view in the pack guide.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain in two sentences why a search can use fewer probes overall yet lose to a linear scan on a particular request. State one cost your probe table does not measure.</p>
+<p>Save your answer as <code>lesson_021_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/bisect.html#performance-notes">Python Standard Library · bisect Performance Notes</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_021_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

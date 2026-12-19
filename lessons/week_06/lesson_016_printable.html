@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L016 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L016 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L016 · Totals by key</h1>
+<p>Thursday, Jan 07, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Which number did the manager ask for?</h2>
+<p>Meridian Library receives batches of checkout slips. North sends five slips in the morning and two in the afternoon. West sends three at noon. The manager asks how many deliveries arrived and how many loans each branch reported. Write your two predictions before continuing.</p>
+<p>Recall why Pack 5 kept repeated scans in a list. Today you will use those repeated records to build a dictionary, distinguish counting from summing and explain what a missing key means.</p>
+<h2>3–8 min · See what a key can hold</h2>
+<pre>latest = {"North": 5, "West": 3, "North": 2}
+print(latest["North"])
+print(len(latest))
+print(latest.get("East", 0))
+print("East" in latest)</pre>
+<p>A dictionary can store just one value per key at a time. The second North entry replaces the first before you even start a loop. North now maps to 2 and the dictionary has two keys. The first five slips can no longer be recovered from this dictionary.</p>
+<p>A lookup with get returns the supplied default when the key is absent. Asking for East yields zero here. That lookup alone adds no entry, so the membership check is false. A recorded zero and an absent report can look identical in a numeric summary. Keep that distinction in mind.</p>
+<h2>8–15 min · Accumulate one batch at a time</h2>
+<pre>batches = [("North", 5), ("West", 3), ("North", 2)]
+totals = {}
+for branch, loans in batches:
+    previous = totals.get(branch, 0)
+    totals[branch] = previous + loans
+    print(branch, previous, totals[branch])</pre>
+<p>Trace three columns on paper. At the first North row the previous value is zero and the new value is five. West gets a separate entry. When North reappears, the lookup recovers five. The addition produces seven and assignment stores it for the next pass.</p>
+<p>After every pass each key holds the sum of the batches seen so far for that branch. That claim gives you a way to check the loop before it finishes. Move the empty dictionary inside the loop on paper. Which row first shows the damage?</p>
+<h2>15–21 min · Count instead of adding quantities</h2>
+<pre>batches = [("West", 0), ("North", 4), ("West", 6)]
+deliveries = {}
+for branch, loans in batches:
+    deliveries[branch] = deliveries.get(branch, 0) + 1
+for branch, count in deliveries.items():
+    print(branch, count)</pre>
+<p>The increment is one per record. West reported twice even though one delivery contained zero loans. The items method lets the loop unpack each key and its current value. Dictionaries preserve insertion order. Updating West does not move it behind North.</p>
+<p>Change the program to print the total loans per branch instead. Trace the two West updates and explain how a clerk could see two deliveries and six loans on the same report.</p>
+<h2>21–28 min · Build a summary function</h2>
+<p>Write <code>branch_totals(batches)</code> to return a new dictionary of loan totals. Use a list of pairs. Keep the input list unchanged. Call it twice to check that the second run starts clean.</p>
+<p>Check an empty list, a branch reporting only zero and two nonadjacent rows for the same branch. For each case predict the dictionary first. As a second check, total the original quantities in one loop and the dictionary values in another. When should those totals agree?</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain how counting batches differs from summing loans. Describe a situation in which showing zero for a missing branch might mislead a supervisor.</p>
+<p>Save your answer as <code>lesson_016_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">Python Tutorial · Dictionaries</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

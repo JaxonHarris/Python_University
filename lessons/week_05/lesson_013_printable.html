@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L013 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L013 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L013 · List aliases and shallow copies</h1>
+<p>Monday, Jan 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Predict a change</h2>
+<p>Meridian Library records the book IDs in a return bin before a second shift arrives. Yesterday's file is safe on disk, but the team also needs an unchanged list in memory. Recall what assignment did when two names referred to the same number. Will it work the same way when you add an item to a list?</p>
+<p>By the end, draw which names share a list, preserve a snapshot of a flat list and explain the limit of a shallow copy. Start with your L012 distinction between returning a value and printing it.</p>
+<h2>3–9 min · Two names for one list</h2>
+<pre>start = ["B7", "B2"]
+working = start
+working.append("B5")
+print(start)
+print(working)</pre>
+<p>On paper, draw one rectangle containing two IDs. Draw an arrow from each name to that rectangle. The assignment binds a second name to the existing list. Both names are aliases. Appending changes the contents of that one rectangle, so both prints include B5.</p>
+<p>Now replace the append line with <code>working = ["B5"]</code>. Draw a second rectangle. Move only the arrow from working. This assignment changes which list working names. Predict the two printouts and check your drawing.</p>
+<h2>9–15 min · Preserve an earlier state</h2>
+<pre>received = ["R8", "R3"]
+snapshot = received.copy()
+received.append("R4")
+received[0] = "R9"
+print(snapshot)
+print(received)</pre>
+<p>A copy has its own outer list. At first both lists hold references to the same strings. Appending a string or replacing a slot in received leaves the snapshot's slots alone. The first line therefore shows R8 and R3. The second shows R9, R3 and R4. Removing the call to copy would lose both pieces of history.</p>
+<p>A common mistake is to assign the result of append back to the list name. Append changes the list in place and returns <code>None</code>. If the variable now prints None, look for that assignment before examining the loop.</p>
+<h2>15–21 min · Find the shared inner list</h2>
+<pre>bins = [["A1"], ["B2"]]
+earlier = bins.copy()
+bins[0].append("A3")
+print(earlier[0])</pre>
+<p>Trace the outer lists and the two inner lists separately. Each outer list still points to the same first inner list. The new ID is visible through either path. This is why copy is called shallow. Replace the append line with <code>bins[0] = ["A3"]</code>, start from the top and predict again. Which arrow moved?</p>
+<p>For today's flat file of string IDs, copying the outer list is sufficient. For independent bins you would need to copy each inner list as well. Choose your approach based on what will change.</p>
+<h2>21–28 min · Build an intake preview</h2>
+<p>Write a function named <code>preview(ids, incoming)</code> that returns a list containing the original IDs followed by one incoming ID. Leave the caller's list unchanged. Preserve repeated IDs because the desk is counting scan events.</p>
+<p>Try a list containing two identical values and then an empty list. For each call, print both the return value and the original argument. Append another ID to the result. If the original changes, redraw your arrows and find the shared list.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain the difference between assigning a new list to working and appending to working. Give one example where a shallow copy is sufficient and one where an inner object would still be shared.</p>
+<p>Save your answer as <code>lesson_013_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

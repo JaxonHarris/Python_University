@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L011 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L011 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+<div>
+  <p>Python University · Week 4 · Lesson 011 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 011: Writing Files — <code>open(..., "w")</code>, <code>write()</code>, and the Read-Transform-Write Pipeline</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_011_printable.html">Print lesson</a></p>
+    <p>Wed Dec 30, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 010 (<code>open()</code>, <code>readline()</code>, <code>for line in f</code>, <code>.strip()</code>, <code>.split(", ")</code>, <code>with</code> blocks), Lesson 008 (<code>.split()</code>, <code>.strip()</code>, <code>.upper()</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Create or overwrite a text file with <code>open("name.txt", "w")</code> — and explain what "w" mode does to a file that already exists.</li>
+    <li>Write text to a file with <code>.write()</code>, including newlines you add yourself.</li>
+    <li>Append to a file with <code>"a"</code> mode, and tell it apart from <code>"w"</code> mode.</li>
+    <li>Use the <code>with</code> block to open a file for writing so it always closes (and saves) properly.</li>
+    <li>Build a <strong>read → transform → write</strong> pipeline: read a file line by line, change each line, and write a new file — the shape of nearly every data-processing program.</li>
+  </ul>
+
+
+  <p><strong>Recall · 2 minutes</strong> What does a read at end of file return?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+
+    <h2>0 · The scenario: the shift supervisor's report file</h2>
+  <p>Back at <strong>Meridian Utilities</strong> — all names, numbers, and events in this course are <strong>synthetic</strong>. Yesterday you learned to <strong>read</strong> the shift roster file line by line and print the processed report to the screen. Today's task: the shift supervisor doesn't want to watch your program print — they want a <strong>report file</strong> they can open, print, or hand to the next shift. So today you learn to <strong>write</strong>: create <code>roster_report.txt</code> on disk, one processed line at a time, from the same roster file you read yesterday.</p>
+  <p>The roster file is the same as Lesson 010, one entry per line:</p>
+<pre>meter 42, sector 7, online
+pump 11, sector 2, offline
+gate 3, sector 5, online
+pump 8, sector 2, offline
+valve 15, sector 9, online</pre>
+  <p>Today's program will <strong>read that file, transform each line</strong> (prefix offline entries with <code>OFFLINE:</code>), <strong>and write the result to a new file</strong> — plus a summary line at the bottom. Read, transform, write: that three-step pipeline is the whole shape of this lesson.</p>
+  <h2>1 · The mode: how <code>open()</code> decides what to do with a file</h2>
+  <p>Remember from Lesson 010: <code>open("roster.txt")</code> opens a file for <strong>reading</strong> — the mode argument is optional, and the default is read. To <strong>write</strong>, you pass a <strong>mode</strong> as the second argument. The two modes you need this week:</p>
+  <table>
+    <tr><th>Mode</th><th>What it does</th><th>If the file already exists</th></tr>
+    <tr><td><code>"r"</code> (default)</td><td>open for <strong>reading</strong></td><td>reads it; error if the file is missing</td></tr>
+    <tr><td><code>"w"</code></td><td>open for <strong>writing</strong></td><td><strong>erases it</strong> — you start from an empty file; created if missing</td></tr>
+  </table>
+  <p>That <code>"w"</code> row is the one to memorize, because it contains this week's classic bug: <strong>opening an existing file in <code>"w"</code> mode deletes everything already in it</strong>, before you write a single character. Want to add to a file without erasing it? That's <code>"a"</code> (append) mode, Section 5. One more fact: the <code>"w"</code> file object you get back from <code>open()</code> has a <strong><code>.write()</code></strong> method instead of <code>.read()</code> — you push text <em>into</em> the file instead of pulling it out.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>open("report.txt", "w")</code> on a file that already contains 50 lines — what happens to those 50 lines?</p>
+      <span class="opt">Nothing — you write after them</span>
+      <span class="opt">They're erased the moment the file opens; you start with an empty file</span>
+      <span class="opt">An error, because the file exists</span>
+      
+    </div>
+    <div class="q">
+      <p><code>open("new_report.txt", "w")</code> when <code>new_report.txt</code> does not exist yet — what happens?</p>
+      <span class="opt">An error — you must create the file first</span>
+      <span class="opt">A brand-new empty file is created, ready to be written</span>
+      <span class="opt">It opens as an empty read-only file</span>
+      
+    </div>
+  <h2>2 · <code>.write()</code>: putting text into the file</h2>
+  <p>The write side of the pair. <code>f.write("text")</code> puts the given text into the file — and that's all it does: <strong>no newline is added for you</strong>. (When you <em>read</em> lines, the newlines came from the file; when you <em>write</em>, you type them yourself.)</p>
+<pre>report = open("roster_report.txt", "w")
+report.write("Meridian Utilities — shift report")
+report.write("\n")
+report.write("meter 42, sector 7, online")
+report.write("\n")
+report.close()</pre>
+  <p>Notice the rhythm: <code>write(text)</code>, then <code>write("\n")</code> — every line you want in the file needs its own newline, or two lines will run together. (On disk, <code>print()</code>-style convenience exists as <code>print(..., file=f)</code>, but this week we stick to <code>.write()</code> + <code>"\n"</code> so the mechanism is visible.) And <code>.write()</code> returns the number of characters written — handy to know, rarely used.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>f.write("gate 3")</code> then <code>f.write("sector 5")</code> with no newline in between — what does the file contain?</p>
+      <span class="opt"><code>gate 3</code> on one line, <code>sector 5</code> on the next</span>
+      <span class="opt"><code>gate 3sector 5</code> — one line; <code>.write()</code> adds no newline by itself</span>
+      <span class="opt">An error — two writes to one file aren't allowed</span>
+      
+    </div>
+    <div class="q">
+      <p><code>n = f.write("hello")</code> — what is <code>n</code>?</p>
+      <span class="opt"><code>None</code></span>
+      <span class="opt"><code>5</code> — the number of characters written</span>
+      <span class="opt">The string <code>"hello"</code></span>
+      
+    </div>
+  <h2>3 · The <code>with</code> block for writing</h2>
+  <p>Same rule as Lesson 010, now on the write side: <strong>every <code>open()</code> gets a <code>with</code> block.</strong> The stakes are slightly different for writing. When you close a file you've been writing to, Python <strong>flushes</strong> (saves) whatever text is still sitting in its internal buffer to the disk. If your program crashes <em>before</em> the <code>.close()</code>, buffered text that never got flushed is lost — the file ends up shorter than you expected, or empty. The <code>with</code> block closes the file when the block ends, <strong>even if the code inside raises an error</strong>, so the close-and-flush can't be skipped:</p>
+<pre>with open("roster_report.txt", "w") as report:
+    report.write("Meridian Utilities — shift report\n")
+    report.write("meter 42, sector 7, online\n")
+# report is closed (and flushed) here, automatically</pre>
+  <p>The shape of every program you write this week: <em>open with <code>with</code>, write, leave the block — done.</em></p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>with open("report.txt", "w") as f:</code> — the block runs, writes 3 lines, then a line inside the block raises an error. What happens to the file?</p>
+      <span class="opt">The file keeps the 3 lines — the error skips the close, but the data was saved</span>
+      <span class="opt">The file is still closed and flushed — <code>with</code> closes it even when the block raises</span>
+      <span class="opt">The file is deleted, because the program crashed</span>
+      
+    </div>
+    <div class="q">
+      <p>Why does closing a file you wrote to matter at all?</p>
+      <span class="opt">Closing is just politeness — the text saves as you go</span>
+      <span class="opt">The text waits in a buffer; closing is what flushes it to disk, so an un-closed file can lose unsaved text</span>
+      <span class="opt">Closing deletes the file</span>
+      
+    </div>
+  <h2>4 · Building the text up as you go</h2>
+  <p>Before we open a file, one question: <em>where does the text come from?</em> In the report, each output line is <strong>derived</strong> from an input line. Two ways to build it up, both useful:</p>
+  <table>
+    <tr><th>Tool</th><th>Shape</th><th>When to reach for it</th></tr>
+    <tr><td>string + <code>+</code></td><td><code>text = text + line</code></td><td>simple; each <code>+</code> makes a brand-new string</td></tr>
+    <tr><td>list + <code>.append()</code> + <code>"".join(...)</code></td><td><code>lines.append(line)</code> … <code>"".join(lines)</code></td><td>many pieces — the list is the faster, more common pattern</td></tr>
+  </table>
+  <p>The list pattern in full: start with an empty list, <code>.append()</code> each finished line (newline included), then use the glue string <code>""</code> with <code>join</code> — <code>"".join(lines)</code> stitches the pieces into one big string, which you hand to a single <code>.write()</code>. One <code>.write()</code> of the whole report, instead of one per line.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>lines = ["a\n", "b\n", "c\n"]</code> then <code>text = "".join(lines)</code> — what is <code>text</code>?</p>
+      <span class="opt"><code>"a b c"</code> — the newline characters are removed</span>
+      <span class="opt"><code>"a\nb\nc"</code> — each piece is stitched together exactly as stored, newlines included</span>
+      <span class="opt"><code>["a\n", "b\n", "c\n"]</code> — <code>join</code> returns a list</span>
+      
+    </div>
+    <div class="q">
+      <p><code>lines = []</code> then <code>lines.append("x\n")</code> three times in a loop — what is <code>lines</code>?</p>
+      <span class="opt"><code>["xxx\n"]</code> — the appends merge into one string</span>
+      <span class="opt"><code>["x\n", "x\n", "x\n"]</code> — three separate items in the list</span>
+      <span class="opt">An error — <code>.append()</code> needs two arguments</span>
+      
+    </div>
+  <h2>5 · <code>"a"</code> mode: append, the other write mode</h2>
+  <p>One more mode, because you'll meet it when a program needs to <strong>add to a log</strong> without erasing the past. <code>open("log.txt", "a")</code> opens the file for writing but keeps everything already in it: new text goes <strong>to the end</strong>. Same <code>.write()</code> method, same <code>with</code> rule — only the starting point differs: <code>"w"</code> starts from an empty file, <code>"a"</code> starts after the last existing character. The week's rule of thumb: <strong>report I'm rebuilding from scratch → <code>"w"</code>; log I'm adding to → <code>"a"</code>.</strong></p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>log.txt</code> contains <code>shift 1\n</code>. You run <code>with open("log.txt", "a") as f: f.write("shift 2\n")</code>. What does the file contain now?</p>
+      <span class="opt"><code>shift 2\n</code> — the old content was erased</span>
+      <span class="opt"><code>shift 1\nshift 2\n</code> — the new text was added after the old content</span>
+      <span class="opt">An error — you can't write to a file that exists</span>
+      
+    </div>
+  <h2>6 · The full pipeline: read → transform → write (in-browser: simulated)</h2>
+  <p>One honest note, same as Lesson 010: <strong>this example does not read or write your disk</strong> — a web page can't reach files on your machine. So in-browser we simulate both ends: the input file is a string we <code>.split("\n")</code> into lines (exactly what <code>open()</code> + <code>for line in f</code> would hand you), and the output file is a <strong>list we <code>.append()</code> into and print</strong> (exactly the text a <code>.write()</code> would put on disk). On your own computer, the same pipeline runs against real files: <code>with open("roster.txt") as roster:</code> on the read side, <code>with open("roster_report.txt", "w") as report:</code> on the write side — that's the homework and the lab.</p>
+  <p>Write a program that: (1) "reads" the roster below line by line; (2) strips and splits each line into <code>device, sector, status</code>; (3) appends <code>"OFFLINE: " + line</code> for offline entries, the plain line otherwise, each with a <code>"\n"</code>; (4) appends a summary line; (5) joins the list and prints the finished "file". (On disk, step 5 becomes one <code>report.write("".join(report_lines))</code> inside a <code>with open(..., "w")</code> block.)</p>
+    <div>
+      <pre># Worked example — Meridian roster report, written to a new file
+# In the browser we simulate the input file with a string and the output
+# file with a list (real version: &quot;with open(&quot;roster.txt&quot;) as roster:&quot;
+# and &quot;with open(&quot;roster_report.txt&quot;, &quot;w&quot;) as report:&quot;).
+roster_text = &quot;&quot;&quot;meter 42, sector 7, online
+pump 11, sector 2, offline
+gate 3, sector 5, online
+pump 8, sector 2, offline
+valve 15, sector 9, online&quot;&quot;&quot;
+offline = 0
+report_lines = []
+for line in roster_text.split(&quot;\n&quot;):
+    device, sector, status = line.strip().split(&quot;, &quot;)
+    if status == &quot;offline&quot;:
+        report_lines.append(&quot;OFFLINE: &quot; + line.strip() + &quot;\n&quot;)
+        offline = offline + 1
+    else:
+        report_lines.append(line.strip() + &quot;\n&quot;)
+report_lines.append(&quot;total offline: &quot; + str(offline) + &quot;\n&quot;)
+report_text = &quot;&quot;.join(report_lines)
+print(report_text)</pre>
+      <div> </div>
+      
+    </div>
+  <p><em>Expected output: <code>meter 42, sector 7, online</code>, <code>OFFLINE: pump 11, sector 2, offline</code>, <code>gate 3, sector 5, online</code>, <code>OFFLINE: pump 8, sector 2, offline</code>, <code>valve 15, sector 9, online</code>, then <code>total offline: 2</code> — the exact text that would land in <code>roster_report.txt</code> on disk.</em></p>
+  <h2>7 · Reading and writing, side by side</h2>
+  <p>Two sides of the same mechanism, one table to keep on the wall:</p>
+  <table>
+    <tr><th></th><th>Reading (Lesson 010)</th><th>Writing (today)</th></tr>
+    <tr><td>Open</td><td><code>open("roster.txt")</code> — mode <code>"r"</code> is the default</td><td><code>open("report.txt", "w")</code> — <code>"a"</code> to append</td></tr>
+    <tr><td>Method</td><td><code>.read()</code>, <code>.readline()</code>, <code>for line in f</code></td><td><code>.write(text)</code></td></tr>
+    <tr><td>Newlines</td><td>the file's newlines come along — <code>.strip()</code> them</td><td>you add them — <code>write("text\n")</code></td></tr>
+    <tr><td>Existing file</td><td>read as-is; error if missing</td><td><code>"w"</code> erases it; <code>"a"</code> keeps it and adds at the end</td></tr>
+    <tr><td>Close</td><td><code>with</code> — always</td><td><code>with</code> — always (closes <em>and</em> flushes to disk)</td></tr>
+  </table>
+  <p>The pipeline shape you'll reuse all week: <em>open the input (with), loop over lines, strip + split, transform, collect the output, write it (with) — close, automatically.</em></p>
+  <p><strong>Independent practice</strong> Draft a two-line report in a new scratch file. Compare the expected result after two runs in replace mode and in append mode.</p>
+  <h2>8 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>What does opening a file in <code>"w"</code> mode do to a file that already exists, and why does that make <code>"a"</code> mode the right choice for a log? And why does the <code>with</code> block matter more for writing than for reading?</strong> Save your answer to <code>submissions/lesson_011_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>9 · Before next class</h2>
+  <div>
+  <p><strong>Reading</strong> (free, official, about 20–30 minutes): from the Python tutorial at <a href="https://docs.python.org/3/tutorial/">docs.python.org/3/tutorial/</a> —</p>
+    <ul>
+      <li><strong>Chapter 7, "Input and Output"</strong> — <a href="https://docs.python.org/3/tutorial/inputoutput.html">inputoutput.html</a>: section <strong>7.2</strong>, "Reading and Writing Files" (<code>open()</code> with modes, <code>.write()</code>, <code>.close()</code>, <code>with</code> blocks) and section <strong>7.2.1</strong>, "Methods of File Objects" (including <code>.readline()</code> and <code>.write()</code>). Pairs with Sections 1–5.</li>
+      <li><strong>Chapter 5, "Data Structures"</strong> — <a href="https://docs.python.org/3/tutorial/datastructures.html">datastructures.html</a>: skim section <strong>5.1</strong>, "More on Lists" (<code>.append()</code>) and <a href="https://docs.python.org/3/library/stdtypes.html#str.join"><code>str.join()</code></a> — the list-then-join pattern behind today's report builder. Pairs with Section 4.</li>
+    </ul>
+  <p><strong>Due dates</strong> · Today’s disk exercise is optional practice. The graded assignment is <a href="hw_007.py">HW-007</a> after Lesson 012, due Fri Jan 8 at 11:59 p.m. CT. Complete the Week 4 lab on <strong>Sat Jan 9</strong>, then take the quiz that same day. Next class (Thu Dec 31): Week 4, class 3 — putting it together: functions and the full Meridian pipeline.</p>
+  </div>
+</div>
+
+
+</body></html>

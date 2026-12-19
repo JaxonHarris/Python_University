@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 003 — Variables &amp; assignment</title>
+<style>
+  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);
+       margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;
+       padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);
+       border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);
+       border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;
+         background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Week 1 · Lesson 003 · <span class="badge">30 min</span>
+  <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 003: Variables &amp; assignment</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_003_printable.html">Print lesson</a></p>
+  <p class="meta">Weekdays except holidays, 8:30–9:00 p.m. CT. This is <strong>Thursday, Dec 17, 2026</strong>.
+  Prerequisites: <a href="../lesson_000/index.html">Lesson 000</a> (your first Python file on a Mac),
+  Lesson 001 (<a href="../lesson_001/index.html">print, strings &amp; integers</a>) and
+  Lesson 002 (<a href="class_002.html">types, arithmetic &amp; first errors</a>).</p>
+
+  <div class="card">
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Explain what a <em>variable</em> really is: a <strong>name bound to a value</strong> — not a box, not a container.</li>
+      <li>Write legal names and know why <code>2x</code>, <code>my-var</code>, and <code>class</code> are not.</li>
+      <li>Use <code>=</code> for assignment and <code>==</code> for comparison, and explain the difference in one sentence.</li>
+      <li>Swap two variables without losing a value.</li>
+      <li>Trace a short program by hand: after each line, what does each name refer to?</li>
+    </ul>
+  </div>
+
+  <!-- TIMER -->
+  <p><strong>Recall · 2 minutes</strong> What type does input give you?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p><div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started. The clock is yours to control.</span>
+    </div>
+  </div>
+
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off, so the interactive checks won't run. That's fine — read on and do the
+    exercises on paper. The content is complete without it.
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2>1 · A variable is a name, not a box</h2>
+  <p>In most languages you picture a variable as a labeled box that holds a value. Python does
+  something subtly different: <strong>a variable is a <em>name</em>, and the name is
+  <em>bound</em> to a value.</strong> The value is a real object living in memory; the name is
+  just a tag you've stuck on it.</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> x = 41
+<span class="prompt">&gt;&gt;&gt;</span> x = x + 1        # x now points to a <em>new</em> object: 42
+<span class="prompt">&gt;&gt;&gt;</span> y = x            # y and x point to the <em>same</em> object
+<span class="prompt">&gt;&gt;&gt;</span> x = 100          # x moves on; y is untouched
+<span class="prompt">&gt;&gt;&gt;</span> x, y
+(100, 42)</pre>
+  <p>Two consequences that matter for the rest of the course:
+  (1) <code>=</code> <strong>creates or rebinds a name</strong> — it does not "put a value in a box";
+  (2) two names can point at the same object, and <strong>integers and floats are immutable</strong>,
+  so rebinding one name never changes the other. (Strings behave the same way; lists do not —
+  we'll hit that wall in Week 3, and it will be a good one.)</p>
+  <div class="card">
+    <strong>Predict, then check.</strong>
+    <div class="q" data-q="same-obj">
+      After <code>a = 5</code> then <code>b = a</code> then <code>a = 9</code>, what is <code>b</code>?
+      <span class="opt" data-v="5">5 (b still points at the old value)</span>
+      <span class="opt" data-v="9">9 (b changed with a)</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="rebind">
+      After <code>s = "hi"</code> then <code>s = s + "!"</code>, what does <code>s</code> hold?
+      <span class="opt" data-v="hi!">"hi!" (a brand-new string object)</span>
+      <span class="opt" data-v="inplace">the same object, now longer</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2>2 · Legal names</h2>
+  <p>A name must start with a letter or underscore, contain only letters, digits, and underscores,
+  and must not be a <strong>keyword</strong> (a word Python itself uses: <code>if</code>, <code>for</code>,
+  <code>class</code>, <code>import</code>, …). It is also case-sensitive: <code>Name</code> and
+  <code>name</code> are different names.</p>
+  <table>
+    <tr><th>Name</th><th>Legal?</th><th>Why</th></tr>
+    <tr><td><code>total_price</code></td><td>Yes</td><td>Letters + underscore</td></tr>
+    <tr><td><code>total2</code></td><td>Yes</td><td>May contain digits — just not start with one</td></tr>
+    <tr><td><code>_hidden</code></td><td>Yes</td><td>May start with underscore (convention: "internal")</td></tr>
+    <tr><td><code>2x</code></td><td>No</td><td>Starts with a digit → Python reads it as a number</td></tr>
+    <tr><td><code>my-var</code></td><td>No</td><td><code>-</code> is the minus operator; this parses as <code>my minus var</code></td></tr>
+    <tr><td><code>class</code></td><td>No</td><td>Reserved keyword — use <code>kind</code> or <code>cls</code> instead</td></tr>
+    <tr><td><code>True</code></td><td>No (bad idea)</td><td>It's a built-in value; never shadow it</td></tr>
+  </table>
+  <p>Style (PEP 8, the official style guide): <strong>lowercase words joined by underscores</strong> —
+  <code>total_price</code>, <code>max_retries</code>. Not camelCase, not ALL_CAPS (those are for
+  constants, later).</p>
+  <div class="card">
+    <strong>Predict which are legal.</strong>
+    <div class="q" data-q="name-underscore">
+      <code>_count</code>
+      <span class="opt" data-v="legal">Legal</span>
+      <span class="opt" data-v="illegal">Illegal</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="name-digit">
+      <code>7lives</code>
+      <span class="opt" data-v="legal">Legal</span>
+      <span class="opt" data-v="illegal">Illegal</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="name-case">
+      <code>Name</code> and <code>name</code>
+      <span class="opt" data-v="different">Two different names</span>
+      <span class="opt" data-v="same">The same name (Python ignores case)</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <h2>3 · <code>=</code> vs <code>==</code> (the classic confusion)</h2>
+  <p>These two symbols look alike and do opposite jobs:</p>
+  <table>
+    <tr><th>Symbol</th><th>Job</th><th>Example</th></tr>
+    <tr><td><code>=</code></td><td><strong>Assignment</strong> — bind a name to a value. A statement; it has no result.</td><td><code>x = 5</code></td></tr>
+    <tr><td><code>==</code></td><td><strong>Comparison</strong> — ask "are these equal?". An expression; it returns a <code>bool</code>.</td><td><code>x == 5</code> → <code>True</code></td></tr>
+  </table>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> x = 5          # assignment (no output)
+<span class="prompt">&gt;&gt;&gt;</span> x == 5         # comparison → True
+<span class="prompt">&gt;&gt;&gt;</span> x = 5 == 5     # legal, and a trap: this binds x to the <em>result</em> of the comparison
+<span class="prompt">&gt;&gt;&gt;</span> x
+True</pre>
+  <p>That last example is why <code>=</code> and <code>==</code> are not interchangeable.
+  From Week 2 on, comparisons will drive your <code>if</code> statements — today you just need
+  to tell the two apart instantly.</p>
+  <div class="card">
+    <strong>Predict.</strong>
+    <div class="q" data-q="eq-assign">
+      After <code>x = 5 == 5</code>, what is <code>x</code>?
+      <span class="opt" data-v="True">True</span>
+      <span class="opt" data-v="5">5</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="eq-float">
+      Is <code>0.1 + 0.2 == 0.3</code> <code>True</code> or <code>False</code>? (Remember Lesson 002.)
+      <span class="opt" data-v="True">True</span>
+      <span class="opt" data-v="False">False</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2>4 · Swapping two variables</h2>
+  <p>The classic interview puzzle: swap <code>a</code> and <code>b</code> without a third variable
+  (in math) — and the Pythonic way, which <em>does</em> use a temporary, but you never have to
+  name it yourself:</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> a = 1
+<span class="prompt">&gt;&gt;&gt;</span> b = 2
+<span class="prompt">&gt;&gt;&gt;</span> a, b = b, a     # Python builds the right side first, then binds both names
+<span class="prompt">&gt;&gt;&gt;</span> a, b
+(2, 1)</pre>
+  <p>The right-hand side is evaluated <em>completely first</em> — both old values exist at the same
+  time — and then the two names are bound. You can chain this:
+  <code>a, b, c = c, a, b</code> rotates three values.</p>
+  <div class="card">
+    <strong>Trace by hand, then check in the example.</strong>
+    <div class="q" data-q="swap">
+      After <code>a = 1</code>, <code>b = 2</code>, <code>a, b = b, a</code> — what are <code>a</code> and <code>b</code>?
+      <span class="opt" data-v="2-1">a = 2, b = 1</span>
+      <span class="opt" data-v="1-1">a = 1, b = 1 (b got lost)</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="rotate">
+      After <code>a = 1</code>, <code>b = 2</code>, <code>c = 3</code>, then <code>a, b, c = c, a, b</code> — what are they?
+      <span class="opt" data-v="3-1-2">a = 3, b = 1, c = 2</span>
+      <span class="opt" data-v="1-2-3">Unchanged</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+  <div class="card">
+    <strong>Try it.</strong> Predict each output, then check the example output:
+    <div id="runbox">
+      <textarea spellcheck="false">x = 10
+y = x
+x = 20
+print(x, y)
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+n = 7
+n, m = m, n   # careful: what happens here?
+print(n, m)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+    <p class="hint">Last block: <code>m</code> has never been defined. Predict the <em>error type</em>
+    before you run it — Lesson 002 tells you which one.</p>
+  </div>
+
+  <!-- SECTION 5 -->
+  <h2>5 · Tracing: what each name points to</h2>
+  <div class="card">
+    <strong>Trace this program on paper.</strong> After each line, write down what <code>a</code> and
+    <code>b</code> refer to:
+    <pre style="background:transparent;color:var(--ink);border:1px dashed var(--line)">a = 3
+b = 5
+a, b = b, a
+a = a * 2
+b = a
+print(a, b)</pre>
+    <p>When you're done, compare with the example output below.</p>
+    <div id="runbox2">
+      <textarea spellcheck="false">a = 3
+b = 5
+a, b = b, a
+a = a * 2
+b = a
+print(a, b)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  </div>
+
+  <!-- EXIT TICKET -->
+  <p><strong>Independent practice</strong> Write a three-name rotation and check it by tracing each assignment. Choose starting values that make a lost value visible.</p>
+  <h2>6 · Exit ticket</h2>
+  <div class="card">
+    <p>In two or three sentences: <strong>A colleague says "a variable is a box that holds a value,
+    and when I do <code>x = 5</code> the value 5 goes into the box." Where is that picture
+    incomplete, and what does the name <code>x</code> actually do?</strong>
+    Write your answer in the box, then save it to <code>submissions/lesson_003_exit.txt</code>.</p>
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+
+  <h2>7 · What's next</h2>
+  <div class="card">
+    <p><strong>HW-002</strong> is due <strong>Fri Dec 18, 11:59 p.m. CT</strong>.
+    On Sat Dec 19, complete the <strong>Weekend Lab</strong> (60–90 min, flexible), then take the
+    <strong>Week 1 Quiz</strong> (30 min, timed, closed-book). Sunday is clear.
+    Full details, the reading list, and the flashcards are in the
+    <a href="README.md">Week 1 pack</a>.
+    Next class: <strong>Fri Dec 18 — Lesson 004, decisions (<code>if</code>)</strong>.</p>
+  </div>
+</div>
+
+<script>
+document.querySelector('[data-q="same-obj"] .opt[data-v="5"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="rebind"] .opt[data-v="hi!"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="name-underscore"] .opt[data-v="legal"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="name-digit"] .opt[data-v="illegal"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="name-case"] .opt[data-v="different"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="eq-assign"] .opt[data-v="True"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="eq-float"] .opt[data-v="False"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="swap"] .opt[data-v="2-1"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="rotate"] .opt[data-v="3-1-2"]').setAttribute('data-correct','1');
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "003";
+  const traces = ["20 10\n2 1\nNameError: name 'm' is not defined", "10 10"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+</script>
+</body></html>

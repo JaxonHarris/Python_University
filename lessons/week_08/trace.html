@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prefix totals · Call trace</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 system-ui;color:#173935;background:#f8f8f3;margin:0}main{width:min(850px,92%);margin:28px auto}h1,h2{font:700 38px/1.08 Georgia,serif;letter-spacing:-.03em}h2{font-size:24px}a{color:#194b41}
+header,.controls,.strip,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+button,select{padding:10px 14px;font:600 16px system-ui;border:1px solid #426458;border-radius:9px;background:white;color:#173935;cursor:pointer}
+#next{background:#17443b;color:white}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #cd6939}
+.cell{border-radius:9px;background:#dcebe1;display:grid;min-width:74px;text-align:center;padding:8px;font:700 22px/1.6 monospace}.cell small{font:13px system-ui}.excluded{background:#eee;color:#696969}.used{background:#ffcd9b;color:#5d3517}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+article{background:white;padding:0 18px 16px;border:1px solid #d7ded6;border-radius:14px}
+.row{padding:9px 0;border-bottom:1px solid #d7ded6;font:15px/1.4 monospace}
+#message{background:#164139;color:white;border-radius:12px;padding:18px;min-height:92px}
+.controls{margin-top:20px}.strip{gap:8px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:32px}.controls{gap:7px}button,select{padding:9px}.cell{min-width:60px}}
+</style></head>
+<body><main>
+<header><a href="README.md">← Pack 8</a><strong>L024 · Recursion</strong></header>
+<h1>Where does the subtotal go?</h1>
+<p>Select the number of requests in the prefix. Before each step, predict whether the function will make another call or return a value. Gray entries are outside the prefix.</p>
+<div class="strip" id="strip"></div>
+<div class="controls"><label>Length <select id="length"><option>0</option><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<button id="prev">Back</button><button id="next">Next step →</button><button id="reset">Reset</button></div>
+<p id="message" aria-live="polite"></p>
+<div class="grid">
+<article><h2>Open calls</h2><p>The newest call is at the top.</p><div id="stack"></div></article>
+<article><h2>Returned values</h2><p>Each caller receives one subtotal.</p><div id="returns"></div></article>
+</div>
+<p>For a nonempty prefix, compute the total of the first n − 1 entries, then add the entry at index n − 1. The orange cell is the current addition. The empty prefix returns zero without reading an entry.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),values=[3,5,9,2];
+let frames=[],step=0;
+function prepare(){
+ const n=Number($('length').value),pending=[],finished=[];
+ let total=0;
+ frames=[];step=0;
+ function capture(message,used=-1){
+   frames.push({pending:pending.slice(),finished:finished.slice(),message,used});
+ }
+ capture('Start with a prefix of length '+n+'. Predict the final sum.');
+ for(let k=n;k>=0;k--){
+   pending.unshift(k);
+   capture(k===0?'Enter n = 0. The base case needs no further call.':'Enter n = '+k+'. Wait for the total of the first '+(k-1)+' entries.');
+ }
+ while(pending.length){
+   const k=pending.shift(),before=total;
+   if(k)total+=values[k-1];
+   finished.push([k,total]);
+   capture((k?'Return from n = '+k+'. '+before+' + '+values[k-1]+' = '+total+'.':'The empty prefix returns 0.')+(pending.length?'':' Final total '+total+'.'),k-1);
+ }
+ draw();
+}
+function row(a,b){
+ const r=document.createElement('div');r.className='row';
+ for(const t of [a,b]){const text=document.createElement('span');text.textContent=t;r.append(text);}
+ return r;
+}
+function draw(){
+ const f=frames[step];
+ $('strip').replaceChildren(...values.map((v,i)=>{
+   const box=document.createElement('div');box.className='cell '+(i>=Number($('length').value)?'excluded':i===f.used?'used':'');
+   box.innerHTML='<small>index '+i+'</small>'+v;return box;
+ }));
+ $('message').textContent='Step '+step+' of '+(frames.length-1)+' · '+f.message;
+ $('stack').replaceChildren(...f.pending.map((n,i)=>row('n = '+n,n===0?'base case':i===0&&f.finished.length?'ready to add':'waiting for n = '+(n-1))));
+ $('returns').replaceChildren(...f.finished.map(([n,sum])=>row('n = '+n,'returns '+sum)));
+ $('prev').disabled=step===0;$('next').disabled=step===frames.length-1;
+}
+$('length').onchange=prepare;$('reset').onclick=prepare;
+$('prev').onclick=()=>{step--;draw();};$('next').onclick=()=>{step++;draw();};
+prepare();
+</script></body></html>

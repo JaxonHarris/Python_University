@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L022 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L022 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L022 · Sorting without losing the log</h1>
+<p>Friday, Jan 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Keep the arrival log</h2>
+<p>Meridian Library receives reservation IDs in this order: 42, 17, 31, 17. A clerk needs an ordered copy for lookups. A supervisor needs the arrival sequence to investigate a duplicate. Which index should a lookup of 17 return in each view if you want the first occurrence?</p>
+<p>Recall what happened when you changed a list through a second name in Pack 5. Today you will choose between two sorting operations, predict their return values and keep an arrival log intact.</p>
+<h2>3–9 min · Ask for a separate ordering</h2>
+<pre>arrivals = [42, 17, 31, 17]
+by_id = sorted(arrivals)
+print(arrivals)
+print(by_id)
+by_id.append(50)
+print(len(arrivals), len(by_id))</pre>
+<p>The built-in sorted function reads the input and produces a new list in ascending order by default. The first print still starts with 42. The second starts with two copies of 17. Sorting preserves duplicates. Converting to a set would hide a scan the supervisor needs.</p>
+<p>The new list is mutable. Appending 50 changes only its length. Like a shallow copy, the new outer list still refers to the original elements. Sorting alone would not protect mutable objects inside a list from later edits.</p>
+<h2>9–15 min · Reorder the list itself</h2>
+<pre>cart = [42, 17, 31]
+alias = cart
+result = cart.sort()
+print(result)
+print(alias)
+print(cart)</pre>
+<p>The list method sort changes the order inside the existing list and returns None. The two names still refer to that list, so both now show the ordered IDs. The name result holds None. Saying that sort works in place describes which list changes. The algorithm may still use temporary working memory.</p>
+<p>Write down what would happen if you replaced the assignment to result with <code>cart = cart.sort()</code>. Explain what alias would show and why cart would no longer be useful as a list.</p>
+<h2>15–21 min · Decide what ascending means</h2>
+<pre>labels = ["20", "3", "11"]
+print(sorted(labels))
+numbers = [int(label) for label in labels]
+print(sorted(numbers, reverse=True))</pre>
+<p>Strings compare by their characters. The first characters here put 11 before 20 before 3. The second view converts the labels to integers and requests descending order with the named argument reverse. True means the largest number comes first.</p>
+<p>Try labels 02 and 2. Decide whether they represent separate codes or the same quantity before converting them. If leading zeros carry meaning, converting the identifiers themselves could erase a distinction.</p>
+<h2>21–28 min · Test two views</h2>
+<p>Write a function that accepts a list of integer IDs and returns a pair containing ascending and descending views. The caller must retain the original arrival order. Predict then check both views for an empty list, two equal values and an already ordered list.</p>
+<p>Compare the original with a copy you took before the call. Then add a value to one returned view. Which lists should change? Relate this to Pack 7. A position found by binary search in the ordered view identifies a position in that view only.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Describe one case where you would choose list.sort and one where you would choose sorted. Explain the bug in assigning the result of list.sort back to the list name.</p>
+<p>Save your answer as <code>lesson_022_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sorting-basics">Python Sorting HOWTO · Sorting Basics</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

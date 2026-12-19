@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search desk · Meridian Library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f2;color:#173935;font:16px/1.55 system-ui}main{width:min(920px,94%);margin:32px auto}a{color:#21544a}h1,h2{font:700 42px/1.1 Georgia,serif;letter-spacing:-.03em;margin:19px 0}h2{font-size:26px;margin:0}
+header,form,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between}small{color:#455f59}button,input{font:600 16px system-ui;padding:10px 13px;border-radius:8px;border:1px solid #66877c;color:#173935;background:white}button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #c15224;outline-offset:3px}
+#step{background:#173935;color:white}input{width:94px}form{margin:22px 0}
+article{margin:16px 0;background:white;border:1px solid #d3ddd5;padding:20px;border-radius:14px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:18px 0 12px}
+.cell{background:#e2eee6;display:grid;text-align:center;padding:10px 0;border:2px solid transparent;border-radius:8px;font:700 22px/1.55 monospace}
+.cell small{font:13px system-ui}.out{background:#f0f0ed;color:#626863;text-decoration:line-through}
+.probed{background:#ffcfab;border-color:#ab461d;color:#703519}.hit{background:#164b3f;color:white}.hit small{color:white}
+p{margin:8px 0}.count{font:bold 15px monospace}#prompt{background:#fff0dd;padding:12px;border-radius:9px}
+@media(max-width:550px){article{padding:12px}.strip{gap:3px}.cell{font-size:18px}.cell small{font-size:11px}h1{font-size:34px}}
+</style></head>
+<body><main>
+<header><a href="README.md">← Pack 7</a><small>Meridian Library · L020–021</small></header>
+<h1>Two searches, one catalog</h1>
+<p>Choose an integer from 0 to 32. Predict which ID each search will inspect next. Each step gives both unfinished searches one probe.</p>
+<form id="controls">
+<label>Target ID <input type="number" min="0" max="32" step="1" id="target" value="20" required></label>
+<button id="step">Next probe →</button><button id="reset" type="button">Start over</button>
+</form>
+<div class="controls"><small>Try</small><button type="button" data-v="4">First ID</button><button type="button" data-v="16">Middle ID</button><button type="button" data-v="21">Missing ID</button></div>
+<p id="prompt">The small number is the index. Orange marks the latest miss, a strike marks an excluded ID and dark green marks a match. Read the trace below each row for the same information.</p>
+<div aria-live="polite" id="views"></div>
+<p id="result" role="status"></p>
+<p><small>Both searches start with the same unique IDs in ascending order. The count excludes catalog preparation. Change the target to start a new trial.</small></p>
+</main>
+<script>
+const ids=[4,8,12,16,20,24,28], byId=id=>document.getElementById(id);
+let states=[];
+function reset(){
+  states=['Linear search','Binary search'].map(name=>({name,lo:0,hi:ids.length-1,trace:[],message:'All indexes 0–6 are possible.',done:false,hit:false}));
+  render();
+}
+function render(){
+  const views=byId('views');views.replaceChildren();
+  states.forEach((s,k)=>{
+    const group=document.createElement('article');
+    group.innerHTML='<header><h2></h2><span class="count"></span></header><div class="strip" aria-hidden="true"></div><p></p><small></small>';
+    group.querySelector('h2').textContent=s.name;
+    group.querySelector('.count').textContent='Probes · '+s.trace.length;
+    ids.forEach((id,i)=>{
+      const item=document.createElement('span');
+      const latest=i===s.trace[s.trace.length-1];
+      item.className='cell '+(latest?(s.hit?'hit':'probed'):(i<s.lo||i>s.hi?'out':''));
+      item.innerHTML='<small>'+i+'</small>'+id;
+      group.querySelector('.strip').append(item);
+    });
+    group.querySelector('p').textContent=s.message;
+    group.querySelector('article > small').textContent='IDs inspected · '+(s.trace.map(i=>ids[i]).join(' → ')||'None yet');
+    views.append(group);
+  });
+  const done=states.every(s=>s.done);
+  byId('step').disabled=done;
+  byId('result').textContent=done?'Trial complete. Linear used '+states[0].trace.length+' probes and binary used '+states[1].trace.length+'. Try a different target.':'';
+}
+byId('controls').onsubmit=e=>{
+  e.preventDefault();const target=byId('target').valueAsNumber;
+  states.forEach((s,k)=>{
+    if(s.done)return;
+    const i=k===0?s.lo:Math.floor((s.lo+s.hi)/2);
+    s.trace.push(i);
+    const value=ids[i];
+    if(value===target){
+      s.hit=s.done=true;s.message='Found '+value+' at index '+i+'.';return;
+    }
+    if(k===0||value<target)s.lo=i+1;else s.hi=i-1;
+    s.done=s.lo>s.hi;
+    s.message='Index '+i+' holds '+value+'. '+(s.done?'No candidates remain. Target absent.':'Remaining indexes '+s.lo+' through '+s.hi+'.');
+  });
+  render();
+};
+byId('target').oninput=reset;
+byId('reset').onclick=reset;
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>{byId('target').value=b.dataset.v;reset();};
+reset();
+</script></body></html>

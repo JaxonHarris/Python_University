@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 001 — print, strings &amp; integers</title>
+<style>
+  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);
+       margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;
+       padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);
+       border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);
+       border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;
+         background:#eef;font-color:#2f6df6;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Week 0 · Lesson 001 · <span class="badge">30 min</span> <span class="badge">no install</span></p>
+  <h1>Lesson 001: print, strings &amp; integers</h1>
+  <p class="meta">Tonight's orientation lesson. You need nothing installed to start — every exercise
+  below runs in your browser. The timer does <strong>not</strong> start until you press <em>Start</em>.
+  Prerequisite: <a href="../lesson_000/index.html">Lesson 000</a> (your first Python file on a Mac) —
+  Terminal and your editor must work before you begin.</p>
+
+  <div class="card">
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Explain what a <code>string</code> and an <code>integer</code> are, and why Python treats them differently.</li>
+      <li>Use <code>print()</code> to show values, and combine text and numbers safely.</li>
+      <li>Convert between strings and integers with <code>int()</code> and <code>str()</code>.</li>
+      <li>Run a small program that asks for input and does a little arithmetic.</li>
+    </ul>
+  </div>
+
+  <!-- TIMER -->
+  <p><strong>Recall · 2 minutes</strong> What would you expect a computer to do with a quoted number?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p><div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started. The clock is yours to control.</span>
+    </div>
+  </div>
+
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off, so the interactive timer and checks won't run. That's fine — read on and do
+    the exercises on paper. The content is complete without it.
+  </div>
+
+  <!-- DIAGNOSTIC -->
+  <h2>0 · Quick diagnostic (low-stakes, no grading)</h2>
+  <p>This just tells us where to start. There are no wrong answers and no penalty. Answer honestly.</p>
+  <div id="diag"></div>
+
+  <!-- SECTION 1 -->
+  <h2>1 · What is a string?</h2>
+  <p>A <strong>string</strong> is a piece of text, written between quotes. Quotes can be single or double.</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> "hello"
+<span class="prompt">&gt;&gt;&gt;</span> 'hello'
+<span class="prompt">&gt;&gt;&gt;</span> "hello world"   # a space is just another character</pre>
+  <p>Python does not know the difference between <code>"42"</code> (the text four-two) and <code>42</code> (the number).
+  One is a string; the other is an integer. That distinction is the heart of this lesson.</p>
+
+  <div class="card">
+    <strong>Try it</strong> — predict the output of the supplied example, then check it:
+    <div id="runbox">
+      <textarea spellcheck="false">print("hello")
+print(42)
+print("42")</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>Predict, then check.</strong> What does each line print? (Pick one, then check the example output to see.)
+    <div class="q" data-q="print('2 + 2')">
+      <code>print("2 + 2")</code>
+      <span class="opt" data-v="text">the text 2 + 2</span>
+      <span class="opt" data-v="4">the number 4</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="print(2 + 2)">
+      <code>print(2 + 2)</code>
+      <span class="opt" data-v="4">the number 4</span>
+      <span class="opt" data-v="text">the text 2 + 2</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2>2 · Why "4" + "2" is not 6</h2>
+  <p>When you put quotes around the numbers, Python sees <em>text</em>. Text <code>+</code> text is
+  <strong>concatenation</strong> — it glues them together. It does not add them.</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> "4" + "2"     # '42'  (text glued together)
+<span class="prompt">&gt;&gt;&gt;</span> 4 + 2         # 6     (numbers added)</pre>
+  <div class="card">
+    <strong>Predict.</strong> What does <code>print("4" + "2")</code> show?
+    <div class="q" data-q="concat">
+      <span class="opt" data-v="text">42 (the text)</span>
+      <span class="opt" data-v="6">6</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <h2>3 · Converting between the two</h2>
+  <p>Use <code>int()</code> to turn a string of digits into a number, and <code>str()</code> to turn a number into text.</p>
+  <pre><span class="prompt">&gt;&gt;&gt;</span> int("4") + int("2")   # 6
+<span class="prompt">&gt;&gt;&gt;</span> str(4) + str(2)       # '42'
+<span class="prompt">&gt;&gt;&gt;</span> str(4 + 2)            # '6'  (add first, then convert)</pre>
+  <div class="card">
+    <strong>Guided practice.</strong> Rewrite the line so it prints the number <code>6</code> (not the text <code>"6"</code>):
+    <div id="runbox2">
+      <textarea spellcheck="false">a = "4"
+b = "2"
+print(a + b)   # fix me: I want the number 6</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2>4 · Your first real program</h2>
+  <p>This program asks for two whole numbers, adds them, and reports the total. It is the seed of your
+  first portfolio project. Complete it so it works for any two inputs.</p>
+  <p>For the original trace use 4 and 2 as inputs. Only printed results are shown.</p><div id="runbox3">
+    <textarea spellcheck="false" id="prog">first = input("First whole number: ")
+second = input("Second whole number: ")
+# TODO: turn both into integers, add them, and print the total.
+print(first + second)</textarea>
+    <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+    <pre id="runout3" style="background:#0d1117">Predict the output first.</pre>
+  </div>
+
+  <!-- EXIT TICKET -->
+  <p><strong>Independent practice</strong> Change the addition program to accept two different numbers. Predict and test a case containing zero.</p>
+  <h2>5 · Exit ticket</h2>
+  <div class="card">
+    <p>In one or two sentences: <strong>Why does <code>"4" + "2"</code> give <code>"42"</code> but
+    <code>int("4") + int("2")</code> give <code>6</code>?</strong> Write your answer in the box, then save it
+    to <code>submissions/lesson_001_exit.txt</code>.</p>
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+
+  <h2>6 · Assigned reading (official, free)</h2>
+  <p>From the Python tutorial: <a href="https://docs.python.org/3/tutorial/introduction.html">
+  "An Interactive Introduction to Python"</a> — read <strong>3.1.1 Numbers</strong> and
+  <strong>3.1.2 Text</strong> (about 10 minutes). It is the authoritative source for everything above.
+  <span class="meta">Checked: 2026-12-12.</span></p>
+
+  <h2>7 · Homework (graded)</h2>
+  <p><strong>HW-001</strong> — write a program that asks for a person's name and age (as a whole number),
+  then prints: <code>Hello, NAME. In 5 years you will be AGE+5.</code>
+  <strong>Submitted and passed.</strong> This exercise is here for review.</p>
+
+  <div class="card" style="background:#eef">
+    Continue with <a href="../week_01/class_002.html">Lesson 002 on Wednesday, Dec 16</a>.
+  </div>
+</div>
+
+<script>
+// ---- Diagnostic (low-stakes, no grading) ----
+(function(){
+  var qs=[
+    {t:"Have you written any Python since 2021?",o:["Yes, recently","A little, long ago","Not since 2021","Never"]},
+    {t:"How comfortable do you feel with variables and basic arithmetic in any language?",o:["Very","Somewhat","Not at all"]},
+    {t:"Do you have a Python environment set up on this Mac right now?",o:["Yes","Not sure","No"]}
+  ];
+  var box=document.getElementById('diag');
+  qs.forEach(function(q,i){
+    var d=document.createElement('div');d.className='q';
+    d.innerHTML='<strong>'+q.t+'</strong>';
+    q.o.forEach(function(o){var s=document.createElement('span');s.className='opt';s.textContent=o;
+      s.onclick=function(){d.querySelectorAll('.opt').forEach(function(x){x.style.borderColor='';});
+        s.style.borderColor='#2f6df6';};d.appendChild(s);});
+    box.appendChild(d);
+  });
+})();
+
+document.querySelector('[data-q="print(\'2 + 2\')"] .opt[data-v="text"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="print(2 + 2)"] .opt[data-v="4"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="concat"] .opt[data-v="text"]').setAttribute('data-correct','1');
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "001";
+  const traces = ["hello\n42\n42", "42", "42"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+</script>
+</body></html>

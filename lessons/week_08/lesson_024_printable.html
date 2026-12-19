@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L024 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L024 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L024 · Recursion and prefix totals</h1>
+<p>Wednesday, Jan 20, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A subtotal at closing</h2>
+<p>A librarian wants the total number of books in the first two requests of a queue containing quantities 3, 5 and 9. A prefix means the first part of a sequence. Which item belongs to the end of a prefix of length two? What should an empty prefix contribute?</p>
+<p>Today you will trace a function calling itself, show why it stops and compare its memory use with a loop. Use only short lists for this exercise.</p>
+<h2>3–9 min · Make the question smaller</h2>
+<p>To total the first three quantities, ask for the total of the first two and add the third. To total the first two, ask for the first one and add the second. Eventually you ask for zero quantities. Their sum is zero. This directly solvable case is called the base case.</p>
+<p>The second ingredient is progress. Each recursive call must move closer to the base case. For this function the input agreement is an integer n between zero and the length of the list, inclusive. Keep the same list on every call. Only the number of entries under consideration changes.</p>
+<h2>9–16 min · Trace calls and returns</h2>
+<pre>def prefix_total(values, n):
+    if n == 0:
+        return 0
+    earlier = prefix_total(values, n - 1)
+    return earlier + values[n - 1]
+books = [3, 5, 9]
+print(prefix_total(books, 2))
+print(prefix_total(books, 3))</pre>
+<p>Trace the first call on paper. The call with n equal to 2 waits for the one with n equal to 1. That call waits for n equal to 0. The base case returns 0. The waiting call with n equal to 1 adds the value at index 0 and returns 3. The outer call adds the value at index 1 and returns 8. The final 9 is outside this prefix.</p>
+<p>Each call has its own local n. Returning a value lets the waiting caller finish its addition. For the full list, write the four n values in call order and the four totals in return order. Verify that the last return is 17.</p>
+<h2>16–21 min · Check the stopping rule</h2>
+<pre>def trace(n):
+    print("enter", n)
+    if n == 0:
+        return 0
+    result = trace(n - 1) + 1
+    print("leave", n)
+    return result
+print(trace(2))</pre>
+<p>There are three enter lines but only two leave lines because the base case returns before the second print. Describe why the first leave line refers to 1. On paper, imagine passing n unchanged in the recursive call. No call could reach zero from a positive starting value. Python limits recursion depth and can raise RecursionError. Do not run a deliberately unbounded version.</p>
+<h2>21–28 min · Replace the call chain</h2>
+<p>Write a loop that starts with zero and adds entries at indexes from zero through n minus one. Compare it with prefix_total at lengths 0, 1, 2 and 3. Use an empty list with n equal to zero as another check.</p>
+<p>Each method adds n quantities, giving linear work for these small integers. The recursive method keeps a chain of waiting calls proportional to n. The loop needs only a running total and index beyond its input. Prefer the loop for long flat queues. The recursive version is useful here because the smaller question is easy to describe and trace.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why a prefix of length n ends at index n minus one. Describe the base case and the progress step separately. Give one reason to use the loop for a busy branch.</p>
+<p>Save your answer as <code>lesson_024_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python Tutorial · Defining Functions, local names in recursive calls</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

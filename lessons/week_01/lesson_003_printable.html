@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L003 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L003 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+<div>
+  <p>Python University · Week 1 · Lesson 003 · <span>30 min</span>
+  <span>class 3 of 3</span></p>
+  <h1>Lesson 003: Variables &amp; assignment</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_003_printable.html">Print lesson</a></p>
+  <p>Weekdays except holidays, 8:30–9:00 p.m. CT. This is <strong>Thursday, Dec 17, 2026</strong>.
+  Prerequisites: <a href="../lesson_000/index.html">Lesson 000</a> (your first Python file on a Mac),
+  Lesson 001 (<a href="../lesson_001/index.html">print, strings &amp; integers</a>) and
+  Lesson 002 (<a href="class_002.html">types, arithmetic &amp; first errors</a>).</p>
+
+  <div>
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Explain what a <em>variable</em> really is: a <strong>name bound to a value</strong> — not a box, not a container.</li>
+      <li>Write legal names and know why <code>2x</code>, <code>my-var</code>, and <code>class</code> are not.</li>
+      <li>Use <code>=</code> for assignment and <code>==</code> for comparison, and explain the difference in one sentence.</li>
+      <li>Swap two variables without losing a value.</li>
+      <li>Trace a short program by hand: after each line, what does each name refer to?</li>
+    </ul>
+  </div>
+
+  
+  <p><strong>Recall · 2 minutes</strong> What type does input give you?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+
+  
+
+  
+  <h2>1 · A variable is a name, not a box</h2>
+  <p>In most languages you picture a variable as a labeled box that holds a value. Python does
+  something subtly different: <strong>a variable is a <em>name</em>, and the name is
+  <em>bound</em> to a value.</strong> The value is a real object living in memory; the name is
+  just a tag you've stuck on it.</p>
+  <pre><span>&gt;&gt;&gt;</span> x = 41
+<span>&gt;&gt;&gt;</span> x = x + 1        # x now points to a <em>new</em> object: 42
+<span>&gt;&gt;&gt;</span> y = x            # y and x point to the <em>same</em> object
+<span>&gt;&gt;&gt;</span> x = 100          # x moves on; y is untouched
+<span>&gt;&gt;&gt;</span> x, y
+(100, 42)</pre>
+  <p>Two consequences that matter for the rest of the course:
+  (1) <code>=</code> <strong>creates or rebinds a name</strong> — it does not "put a value in a box";
+  (2) two names can point at the same object, and <strong>integers and floats are immutable</strong>,
+  so rebinding one name never changes the other. (Strings behave the same way; lists do not —
+  we'll hit that wall in Week 3, and it will be a good one.)</p>
+  <div>
+    <strong>Predict, then check.</strong>
+    <div class="q">
+      After <code>a = 5</code> then <code>b = a</code> then <code>a = 9</code>, what is <code>b</code>?
+      <span class="opt">5 (b still points at the old value)</span>
+      <span class="opt">9 (b changed with a)</span>
+      
+    </div>
+    <div class="q">
+      After <code>s = "hi"</code> then <code>s = s + "!"</code>, what does <code>s</code> hold?
+      <span class="opt">"hi!" (a brand-new string object)</span>
+      <span class="opt">the same object, now longer</span>
+      
+    </div>
+  </div>
+
+  
+  <h2>2 · Legal names</h2>
+  <p>A name must start with a letter or underscore, contain only letters, digits, and underscores,
+  and must not be a <strong>keyword</strong> (a word Python itself uses: <code>if</code>, <code>for</code>,
+  <code>class</code>, <code>import</code>, …). It is also case-sensitive: <code>Name</code> and
+  <code>name</code> are different names.</p>
+  <table>
+    <tr><th>Name</th><th>Legal?</th><th>Why</th></tr>
+    <tr><td><code>total_price</code></td><td>Yes</td><td>Letters + underscore</td></tr>
+    <tr><td><code>total2</code></td><td>Yes</td><td>May contain digits — just not start with one</td></tr>
+    <tr><td><code>_hidden</code></td><td>Yes</td><td>May start with underscore (convention: "internal")</td></tr>
+    <tr><td><code>2x</code></td><td>No</td><td>Starts with a digit → Python reads it as a number</td></tr>
+    <tr><td><code>my-var</code></td><td>No</td><td><code>-</code> is the minus operator; this parses as <code>my minus var</code></td></tr>
+    <tr><td><code>class</code></td><td>No</td><td>Reserved keyword — use <code>kind</code> or <code>cls</code> instead</td></tr>
+    <tr><td><code>True</code></td><td>No (bad idea)</td><td>It's a built-in value; never shadow it</td></tr>
+  </table>
+  <p>Style (PEP 8, the official style guide): <strong>lowercase words joined by underscores</strong> —
+  <code>total_price</code>, <code>max_retries</code>. Not camelCase, not ALL_CAPS (those are for
+  constants, later).</p>
+  <div>
+    <strong>Predict which are legal.</strong>
+    <div class="q">
+      <code>_count</code>
+      <span class="opt">Legal</span>
+      <span class="opt">Illegal</span>
+      
+    </div>
+    <div class="q">
+      <code>7lives</code>
+      <span class="opt">Legal</span>
+      <span class="opt">Illegal</span>
+      
+    </div>
+    <div class="q">
+      <code>Name</code> and <code>name</code>
+      <span class="opt">Two different names</span>
+      <span class="opt">The same name (Python ignores case)</span>
+      
+    </div>
+  </div>
+
+  
+  <h2>3 · <code>=</code> vs <code>==</code> (the classic confusion)</h2>
+  <p>These two symbols look alike and do opposite jobs:</p>
+  <table>
+    <tr><th>Symbol</th><th>Job</th><th>Example</th></tr>
+    <tr><td><code>=</code></td><td><strong>Assignment</strong> — bind a name to a value. A statement; it has no result.</td><td><code>x = 5</code></td></tr>
+    <tr><td><code>==</code></td><td><strong>Comparison</strong> — ask "are these equal?". An expression; it returns a <code>bool</code>.</td><td><code>x == 5</code> → <code>True</code></td></tr>
+  </table>
+  <pre><span>&gt;&gt;&gt;</span> x = 5          # assignment (no output)
+<span>&gt;&gt;&gt;</span> x == 5         # comparison → True
+<span>&gt;&gt;&gt;</span> x = 5 == 5     # legal, and a trap: this binds x to the <em>result</em> of the comparison
+<span>&gt;&gt;&gt;</span> x
+True</pre>
+  <p>That last example is why <code>=</code> and <code>==</code> are not interchangeable.
+  From Week 2 on, comparisons will drive your <code>if</code> statements — today you just need
+  to tell the two apart instantly.</p>
+  <div>
+    <strong>Predict.</strong>
+    <div class="q">
+      After <code>x = 5 == 5</code>, what is <code>x</code>?
+      <span class="opt">True</span>
+      <span class="opt">5</span>
+      
+    </div>
+    <div class="q">
+      Is <code>0.1 + 0.2 == 0.3</code> <code>True</code> or <code>False</code>? (Remember Lesson 002.)
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+  </div>
+
+  
+  <h2>4 · Swapping two variables</h2>
+  <p>The classic interview puzzle: swap <code>a</code> and <code>b</code> without a third variable
+  (in math) — and the Pythonic way, which <em>does</em> use a temporary, but you never have to
+  name it yourself:</p>
+  <pre><span>&gt;&gt;&gt;</span> a = 1
+<span>&gt;&gt;&gt;</span> b = 2
+<span>&gt;&gt;&gt;</span> a, b = b, a     # Python builds the right side first, then binds both names
+<span>&gt;&gt;&gt;</span> a, b
+(2, 1)</pre>
+  <p>The right-hand side is evaluated <em>completely first</em> — both old values exist at the same
+  time — and then the two names are bound. You can chain this:
+  <code>a, b, c = c, a, b</code> rotates three values.</p>
+  <div>
+    <strong>Trace by hand, then check in the example.</strong>
+    <div class="q">
+      After <code>a = 1</code>, <code>b = 2</code>, <code>a, b = b, a</code> — what are <code>a</code> and <code>b</code>?
+      <span class="opt">a = 2, b = 1</span>
+      <span class="opt">a = 1, b = 1 (b got lost)</span>
+      
+    </div>
+    <div class="q">
+      After <code>a = 1</code>, <code>b = 2</code>, <code>c = 3</code>, then <code>a, b, c = c, a, b</code> — what are they?
+      <span class="opt">a = 3, b = 1, c = 2</span>
+      <span class="opt">Unchanged</span>
+      
+    </div>
+  </div>
+  <div>
+    <strong>Try it.</strong> Predict each output, then check the example output:
+    <div>
+      <pre>x = 10
+y = x
+x = 20
+print(x, y)
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+n = 7
+n, m = m, n   # careful: what happens here?
+print(n, m)</pre>
+      <div> </div>
+      
+    </div>
+    <p>Last block: <code>m</code> has never been defined. Predict the <em>error type</em>
+    before you run it — Lesson 002 tells you which one.</p>
+  </div>
+
+  
+  <h2>5 · Tracing: what each name points to</h2>
+  <div>
+    <strong>Trace this program on paper.</strong> After each line, write down what <code>a</code> and
+    <code>b</code> refer to:
+    <pre>a = 3
+b = 5
+a, b = b, a
+a = a * 2
+b = a
+print(a, b)</pre>
+    <p>When you're done, compare with the example output below.</p>
+    <div>
+      <pre>a = 3
+b = 5
+a, b = b, a
+a = a * 2
+b = a
+print(a, b)</pre>
+      <div> </div>
+      <pre>Predict the output first.</pre>
+    </div>
+  </div>
+
+  
+  <p><strong>Independent practice</strong> Write a three-name rotation and check it by tracing each assignment. Choose starting values that make a lost value visible.</p>
+  <h2>6 · Exit ticket</h2>
+  <div>
+    <p>In two or three sentences: <strong>A colleague says "a variable is a box that holds a value,
+    and when I do <code>x = 5</code> the value 5 goes into the box." Where is that picture
+    incomplete, and what does the name <code>x</code> actually do?</strong>
+    Write your answer in the box, then save it to <code>submissions/lesson_003_exit.txt</code>.</p>
+    <div class="write"></div>
+    
+  </div>
+
+  <h2>7 · What's next</h2>
+  <div>
+    <p><strong>HW-002</strong> is due <strong>Fri Dec 18, 11:59 p.m. CT</strong>.
+    On Sat Dec 19, complete the <strong>Weekend Lab</strong> (60–90 min, flexible), then take the
+    <strong>Week 1 Quiz</strong> (30 min, timed, closed-book). Sunday is clear.
+    Full details, the reading list, and the flashcards are in the
+    <a href="README.md">Week 1 pack</a>.
+    Next class: <strong>Fri Dec 18 — Lesson 004, decisions (<code>if</code>)</strong>.</p>
+  </div>
+</div>
+
+
+</body></html>

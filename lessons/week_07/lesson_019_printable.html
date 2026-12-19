@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L019 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L019 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L019 · Linear search</h1>
+<p>Tuesday, Jan 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Find the first scan</h2>
+<p>Meridian Library recorded book IDs in arrival order. A clerk wants to know where ID 20 first appeared in the log 10, 20, 30, 20. Before writing code, give its zero-based position and the number of entries you would inspect. Why do those two numbers differ?</p>
+<p>By the end you will write a first-match search, handle an absent target safely and distinguish an index from the cost of finding it.</p>
+<h2>3–8 min · Define the promise</h2>
+<p>A search needs an agreement about its inputs and results. Here the input is a list of integer IDs in any order plus one target. Return a pair containing the first matching index and the number of list entries inspected. Call one inspection a probe. If no ID matches, put -1 in the index slot.</p>
+<p>Python's list.index method also finds the first match, but a missing target raises ValueError. Our function gives us an explicit miss and a count. Do not use a returned -1 as an index. On a nonempty list it would retrieve the last element and make an unsuccessful search look successful.</p>
+<h2>8–15 min · Walk the log</h2>
+<pre>def first_scan(ids, target):
+    probes = 0
+    for i in range(len(ids)):
+        probes += 1
+        if ids[i] == target:
+            return i, probes
+    return -1, probes
+log = [10, 20, 30, 20]
+print(first_scan(log, 20))
+print(first_scan(log, 40))
+print(first_scan([], 10))</pre>
+<p>At index 0 the count reaches one and the ID is 10. At index 1 the count reaches two and 20 matches. The return ends the whole call. The later 20 never enters the count. Looking for 40 visits all four positions. An empty list provides no positions, so the final pair is (-1, 0).</p>
+<p>The indentation of the miss return is part of the algorithm. One unequal item only tells you to look farther. A miss is established once the loop has exhausted every position. Before any pass at index i, every earlier entry has been checked and none matched.</p>
+<h2>15–21 min · Use a result without losing index zero</h2>
+<pre>ids = [17, 23, 31]
+position, probes = (0, 1)
+if position != -1:
+    print("Found", ids[position], "after", probes)
+else:
+    print("No match")</pre>
+<p>Replace the pair with (-1, 3). Predict what the program prints. Now consider changing the condition to just <code>if position</code>. Zero is false in a condition and -1 is true. That shorter test would reverse both cases. Use a comparison that matches the search agreement.</p>
+<h2>21–28 min · Find the last scan</h2>
+<p>In a separate function, return the last matching index instead of the first. Work from left to right. Decide what you need to remember when you see a match and whether it is safe to return immediately. Preserve the same two-field result and count every inspected entry.</p>
+<p>Try a duplicated target, a first-position-only hit, a missing target and empty input. Record the predicted pair before each call. Compare the effort with the first-match version on the opening log.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why the first match is safe to return immediately and the first mismatch is not. Give a test that would expose an incorrectly indented miss return.</p>
+<p>Save your answer as <code>lesson_019_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists, list.index</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

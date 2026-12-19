@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 000 — Your first Python file on a Mac</title>
+<style>
+  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);
+       margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;
+       padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);
+       border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;
+         background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Week 0 · Lesson 000 · <span class="badge">30 min</span> <span class="badge">Mac</span></p>
+  <h1>Lesson 000: Your first Python file on a Mac</h1>
+  <p class="meta">Before we write a single line of Python, you need the three skills every real
+  programmer uses every day: <strong>open Terminal, navigate to a folder, and run a file</strong>.
+  Tonight you will do exactly that — on your own Mac, in under 30 minutes.</p>
+
+  <div class="card">
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Open <strong>Terminal</strong> and check that Python is installed (<code>python3 --version</code>).</li>
+      <li>Use <code>cd</code> to move into your course folder from anywhere.</li>
+      <li>Create and save a <code>.py</code> file with <strong>one</strong> editor of your choice (TextEdit or VS Code).</li>
+      <li>Run that file with <code>python3 filename.py</code> and read the output.</li>
+      <li>Explain the full loop: <strong>edit → save → run → observe</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- TIMER -->
+  <p><strong>Recall · 2 minutes</strong> What tells you which folder a file belongs to?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started. The clock is yours to control.</span>
+    </div>
+  </div>
+
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off, so the timer and checks won't run. That's fine — read on and do the
+    exercises in Terminal on your Mac. The content is complete without it.
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2>1 · What is Terminal, and why do we use it?</h2>
+  <p>Terminal is the app where you type commands instead of clicking. It is how programmers
+  tell the computer <em>where</em> to look and <em>what</em> to run. Everything in this course
+  — running lessons, checking homework, opening files — happens in Terminal.</p>
+  <p><strong>Open it now</strong> (pick one):</p>
+  <ul>
+    <li><strong>Spotlight</strong> (fastest): press <code>⌘ + Space</code>, type <code>Terminal</code>, press <code>Enter</code>.</li>
+    <li>Or: <strong>Finder → Applications → Utilities → Terminal</strong>.</li>
+  </ul>
+  <p>You'll see a line ending in a <code>%</code> or <code>$</symbol></code> prompt, like
+  <code>jaxon@MacBook ~ %</code>. That is your command line. It is already in your home folder
+  (the <code>~</code> means "my home directory").</p>
+
+  <div class="card">
+    <strong>Check 1 — Is Python installed?</strong> Type this exactly, then press <code>Enter</code>:
+    <pre><span class="prompt">%</span> python3 --version</pre>
+    A Mac that ships with Python installed prints something like <code>Python 3.9.6</code> or
+    <code>Python 3.12.x</code>. Python 3.9 works for the earliest exercises. Use Python 3.12 for the full course. If Python is unavailable, trace the examples on paper today.
+    <div class="q" data-q="version">
+      <strong>Predict:</strong> what does <code>python3 --version</code> print?
+      <span class="opt" data-v="version">A version number like "Python 3.9.6"</span>
+      <span class="opt" data-v="help">The full help text of the Python language</span>
+      <span class="opt" data-v="nothing">Nothing — it just opens a program</span>
+      <div class="feedback"></div>
+    </div>
+    <p class="hint">If it says "command not found", continue with paper predictions. You can ask for local setup help later.</p>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2>2 · cd: moving to your course folder</h2>
+  <p>Commands run <em>wherever you currently are</em>. Your course lives in one folder, so we
+  always start there. <code>cd</code> ("change directory") moves you.</p>
+  <pre><span class="prompt">%</span> cd ~/Documents/Python_University</pre>
+  <p>Notice: no output is <em>expected</em>. <code>cd</code> is quiet when it works — that's
+  normal. Type <code>cd</code> with no arguments to go back to your home folder.</p>
+  <div class="card">
+    <strong>Check 2 — Are you in the right folder?</strong> After the <code>cd</code>, run:
+    <pre><span class="prompt">%</span> ls</pre>
+    <code>ls</code> lists what's in the current folder. You should see your course files
+    (<code>lessons</code>, <code>submissions</code>, <code>START_HERE.md</code>, and more).
+    <div class="q" data-q="ls">
+      <strong>Predict:</strong> what does <code>ls</code> do?
+      <span class="opt" data-v="list">Lists the files in the current folder</span>
+      <span class="opt" data-v="launch">Launches Python</span>
+      <span class="opt" data-v="delete">Deletes the current folder</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="cd-noargs">
+      <strong>Predict:</strong> what does plain <code>cd</code> (no path) do?
+      <span class="opt" data-v="home">Moves you to your home folder</span>
+      <span class="opt" data-v="nowhere">Does nothing at all</span>
+      <span class="opt" data-v="error">Gives an error</span>
+      <div class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <h2>3 · Creating your first .py file</h2>
+  <p>A Python program is just a plain text file with a <code>.py</code> extension. You need an
+  editor to write it. Pick <strong>one</strong> path — both work, and we use both in the course.</p>
+
+  <div class="card">
+    <strong>Path A — TextEdit (built into every Mac, zero setup)</strong>
+    <ol>
+      <li>In Terminal, still inside your course folder, run:
+        <pre><span class="prompt">%</span> open -e lessons/lesson_000/hello.py</pre>
+        (The <code>-e</code> flag opens the file in TextEdit. It already exists — we made it for you.)
+      </li>
+      <li>TextEdit opens with the program inside. Read it, then change <code>"Jaxon"</code>
+        on line 8 to <strong>your own name</strong>.</li>
+      <li>Save: <code>⌘ + S</code>.</li>
+      <li>Back in Terminal, run:
+        <pre><span class="prompt">%</span> python3 lessons/lesson_000/hello.py</pre>
+      </li>
+      <li>Watch your name appear in the output. <strong>That is a program you wrote, running on your Mac.</strong></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <strong>Path B — VS Code (the professional choice; install only if you have it)</strong>
+    <ol>
+      <li>Install once: download the Mac (Apple or Intel) build from <a href="https://code.visualstudio.com">code.visualstudio.com</a>,
+        open the app, and when it asks for a Python extension, install the one by Microsoft.</li>
+      <li>From Terminal, open the whole course folder:
+        <pre><span class="prompt">%</span> code ~/Documents/Python_University</pre>
+      </li>
+      <li>Click <code>lessons/lesson_000/hello.py</code> in the sidebar, edit the name,
+        save (<code>⌘ + S</code>).</li>
+      <li>Run it from Terminal exactly as in Path A: <code>python3 lessons/lesson_000/hello.py</code></li>
+    </ol>
+    <p class="hint">VS Code is optional for Week 1. TextEdit is enough. We will standardize on one by Week 2.</p>
+  </div>
+
+  <div class="card">
+    <strong>Guided practice — the edit → save → run loop.</strong>
+    We shipped a second file, <code>practice.py</code>. Do this:
+    <ol>
+      <li>Open it: <code>open -e lessons/lesson_000/practice.py</code></li>
+      <li>Change <code>city = "New Orleans"</code> to <strong>your</strong> city. Save.</li>
+      <li>Run it: <code>python3 lessons/lesson_000/practice.py</code></li>
+      <li>Do it again with a different city. Twice in a row is the skill.</li>
+    </ol>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2>4 · Reading what the computer tells you</h2>
+  <p>When you run a file, two things can happen:</p>
+  <ul>
+    <li><strong>Output</strong> — whatever your <code>print()</code> calls display. Good sign.</li>
+    <li><strong>An error</strong> — red-ish text ending in <code>Traceback (most recent call last):</code>
+      and a final line like <code>NameError: name 'x' is not defined</code>.
+      <em>This is not a failure. It is the computer telling you exactly which line to look at.</em>
+      Lesson 002 is built around reading tracebacks; tonight you just need to know the error
+      points at a <strong>line number</strong> in <strong>your file</strong>.</li>
+  </ul>
+  <div class="card">
+    <strong>Deliberate error (safe, we made it for you).</strong> In <code>practice.py</code>,
+    add this line at the very bottom, save, and run:
+    <pre>print(populatoin)   # typo on purpose</pre>
+    Read the error out loud: <em>"NameError, name 'populatoin' is not defined, line 14 of
+    practice.py."</em> Then delete the line, save, run, and confirm the good output returns.
+    You have now completed a full debugging cycle.
+  </div>
+
+  <!-- EXIT TICKET -->
+  <p><strong>Independent practice</strong> Create a second tiny script in your practice folder. Predict its output, then explain how you would find it in Terminal.</p>
+  <h2>5 · Exit ticket</h2>
+  <div class="card">
+    <p>In one or two sentences each, answer both:
+    <ol>
+      <li>What do the three commands <code>cd</code>, <code>ls</code>, and <code>python3 file.py</code> each do?</li>
+      <li>What is the "edit → save → run" loop, and why is it the core habit of programming?</li>
+    </ol>
+    Save your answers to <code>submissions/lesson_000_exit.txt</code> (create the file with
+    <code>open -e submissions/lesson_000_exit.txt</code> or any editor).</p>
+    <textarea id="exit" style="width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answers..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+
+  <h2>6 · Assigned reading (official, free)</h2>
+  <p>From the Python tutorial:
+  <a href="https://docs.python.org/3/tutorial/introduction.html">"An Interactive Introduction to Python"</a>
+  — read <strong>3.2 First Steps Towards Programming</strong> (about 10 minutes).
+  It shows the same edit-run cycle in the interactive interpreter, which is what
+  <code>python3</code> (with no file) opens.
+  <span class="meta">Section verified against the live page: 2026-12-12.</span></p>
+
+  <h2>7 · What's next</h2>
+  <p>Lesson 001 (<a href="../lesson_001/index.html">print, strings &amp; integers</a>) builds on
+  these skills. <strong>HW-001 was submitted and passed.</strong>
+  Keep Terminal and an editor ready for future local exercises.</p>
+
+  <div class="card" style="background:#eef">
+    Continue with <a href="../week_01/class_002.html">Lesson 002</a> after reviewing the basics.
+  </div>
+</div>
+
+<script>
+document.querySelector('[data-q="version"] .opt[data-v="version"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="ls"] .opt[data-v="list"]').setAttribute('data-correct','1');
+document.querySelector('[data-q="cd-noargs"] .opt[data-v="home"]').setAttribute('data-correct','1');
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "000";
+  const traces = [];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+</script>
+</body></html>

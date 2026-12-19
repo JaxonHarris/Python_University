@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L020 · Binary search</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 07</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L020 · Binary search</h1>
+<p>Wednesday, Jan 13, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · What does order buy you?</h2>
+<p>A branch keeps a separate catalog of unique IDs in increasing order. It contains 4, 8, 12, 16, 20, 24 and 28. You want 20. If the middle ID is 16, which part of the catalog can you cross out? Would the same decision work on yesterday's unsorted arrival log?</p>
+<p>Today you will trace a binary search, explain why a failed probe shrinks the search interval and identify when the algorithm is unsafe to use.</p>
+<h2>3–8 min · Track the remaining candidates</h2>
+<p>Use two inclusive indexes, low and high. Both endpoints are still possible. Initially low is zero and high is the last index. While low is at most high, at least one candidate remains. At equality, there is exactly one candidate left to check.</p>
+<p>Choose the middle with <code>(low + high) // 2</code>. Floor division selects the lower middle for an even number of candidates. On a miss the ordering lets you eliminate the middle itself and every position on one side. The rule to preserve is simple. If the target exists and has not yet been found, it must still lie between the endpoints.</p>
+<h2>8–16 min · Follow both directions</h2>
+<pre>def locate(ids, target):
+    low = 0
+    high = len(ids) - 1
+    probes = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        value = ids[mid]
+        probes += 1
+        if value == target:
+            return mid, probes
+        if value &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, probes
+catalog = [4, 8, 12, 16, 20, 24, 28]
+print(locate(catalog, 20))
+print(locate(catalog, 21))</pre>
+<p>For 20 the first probe is index 3, value 16. Keep indexes 4 through 6. Index 5 holds 24, so only index 4 remains. It holds 20. The result is (4, 3). For 21 the same three values are inspected. The final comparison moves low to 5 while high is 4. The empty interval proves the miss.</p>
+<p>A probe counts one inspected position even when two comparisons use its value. For this lesson the input is already sorted and unique. With duplicate IDs this code can return a match other than the first.</p>
+<h2>16–21 min · Diagnose a stuck search</h2>
+<p>Take the two IDs 4 and 8 and seek 8. The lower middle is index 0. Suppose the smaller-value branch used <code>low = mid</code>. The next pass would begin with exactly the same bounds. Trace that mistake on paper only. The +1 removes a position you already know cannot match. The -1 on the opposite side has the same purpose.</p>
+<p>Use the step-through page linked from the pack guide or draw seven boxes on paper. Find the last ID, then try an ID below the smallest. Mark the bounds before every probe.</p>
+<h2>21–28 min · Test the agreement</h2>
+<p>Try the function with an empty catalog, a one-item hit and a one-item miss. Predict each pair before running. Next, trace a search for 2 in [2, 9, 1]. Explain which discarded part contained the answer and which assumption failed.</p>
+<p>Write a separate loop that checks whether each ID is strictly greater than its predecessor. Start at index 1. Explain why it can make sense to validate once when a catalog arrives instead of before every search.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why low equal to high still requires a probe. Give one counterexample to using binary search on a log ordered by arrival time.</p>
+<p>Save your answer as <code>lesson_020_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/bisect.html#searching-sorted-lists">Python Standard Library · Searching Sorted Lists</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_020_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

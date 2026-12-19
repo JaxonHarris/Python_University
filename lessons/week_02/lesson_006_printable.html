@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L006 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L006 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+<div>
+  <p>Python University · Week 2 · Lesson 006 · <span>30 min</span>
+  <span>class 3 of 3</span></p>
+  <h1>Lesson 006: Input Validation</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_006_printable.html">Print lesson</a></p>
+  <p>Tue Dec 22, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 005
+  (comparisons, <code>and</code>/<code>or</code>/<code>not</code>) and Week 1
+  (<code>int()</code>/<code>float()</code>/<code>str()</code>, <code>input()</code>).
+  <strong>Open-book. Predict first and trace each example.</strong></p>
+
+  <div>
+    <strong>What you'll be able to do after this lesson</strong>
+    <ul>
+      <li>Explain why <code>int(user_text)</code> can crash, and what the crash means.</li>
+      <li>Write a <strong>retry loop</strong> that keeps asking until the input is valid.</li>
+      <li>Combine <code>and</code>/<code>or</code> to express "in range" rules cleanly.</li>
+      <li>Explain <code>while</code> loops and the <strong>infinite loop</strong> they can cause.</li>
+      <li>Put it all together: a small program that collects two validated inputs.</li>
+    </ul>
+  </div>
+
+  <p><strong>Recall · 2 minutes</strong> Which side of an and expression should check whether conversion is safe?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+
+  <h2>1 · The crash: <code>int()</code> on bad text</h2>
+  <p><code>input()</code> always returns a <strong>string</strong> (Week 1).
+  <code>int()</code> turns a string of digits into a number — <em>or explodes</em>:</p>
+  <pre><span>&gt;&gt;&gt;</span> int("42")
+42
+<span>&gt;&gt;&gt;</span> int("hello")
+<span>Traceback (most recent call last):
+  File "&lt;stdin&gt;", line 1, in &lt;module&gt;
+ValueError: invalid literal for int() with base 10: 'hello'</span></pre>
+  <p>That <code>ValueError</code> is not a mystery: Python is saying
+  "<em>you asked me to make a number out of text that is not a number.</em>"
+  The fix is not to hope the user is careful — it is to <strong>check before you convert</strong>.</p>
+  <div>
+    <strong>Predict.</strong>
+    <div class="q">
+      <code>int("7")</code>
+      <span class="opt">7</span>
+      <span class="opt">ValueError</span>
+      
+    </div>
+    <div class="q">
+      <code>int("7.5")</code>
+      <span class="opt">ValueError</span>
+      <span class="opt">7.5</span>
+      
+    </div>
+    <div class="q">
+      <code>int("  7 ")</code>   (spaces around the digits)
+      <span class="opt">7</span>
+      <span class="opt">ValueError</span>
+      
+    </div>
+  </div>
+
+  <h2>2 · The guard: test before you convert</h2>
+  <p>Strings have a handy method: <code>"7".isdigit()</code> → <code>True</code>.
+  So we can <strong>check first</strong> and only convert when safe:</p>
+  <pre>text = "42"
+if text.isdigit():
+    n = int(text)
+    print("You entered", n)
+else:
+    print("That is not a whole number.")</pre>
+  <p>This is the same <code>if</code> shape from Lesson 004 — the condition is just
+  a method call that returns a bool. (Caveat, for later: <code>isdigit()</code>
+  does not catch negatives or decimals. Today that is fine; Week 4 gives us the
+  full toolkit.)</p>
+  <div>
+    <strong>Predict.</strong>
+    <div class="q">
+      <code>"123".isdigit()</code>
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+    <div class="q">
+      <code>"-12".isdigit()</code>
+      <span class="opt">False</span>
+      <span class="opt">True</span>
+      
+    </div>
+    <div class="q">
+      <code>"12a".isdigit()</code>
+      <span class="opt">False</span>
+      <span class="opt">True</span>
+      
+    </div>
+  </div>
+
+  <h2>3 · The retry loop: keep asking until it's right</h2>
+  <p>A one-time check still lets the user fail once. Polite programs <strong>loop</strong>:
+  ask, check, and if bad, ask again. The loop that repeats "while a condition is true"
+  is the <code>while</code> loop:</p>
+  <pre>while &lt;condition&gt;:
+    &lt;do the body&gt;</pre>
+  <p>The body runs, then the condition is re-checked, and so on — <strong>until it is False</strong>.
+  To "ask until valid", we loop <em>while the input is NOT valid</em>:</p>
+  <pre>text = input("Enter a whole number: ")
+while not text.isdigit():
+    print("That is not a whole number. Try again.")
+    text = input("Enter a whole number: ")
+n = int(text)
+print("You entered", n)</pre>
+  <p>Trace it: bad input → condition True → re-ask → bad again → re-ask…
+  good input → condition False → loop ends → <code>int()</code> is safe.
+  This pattern — <em>check, loop on failure, use on success</em> — is the
+  <strong>validation idiom</strong> you'll use all semester.</p>
+  <div>
+    <strong>Trace it by hand first</strong> (write each value of <code>text</code> and
+    whether the loop body runs), then check:
+    <div class="q">
+      User types <code>"abc"</code>, then <code>"10"</code>. How many times does the
+      loop body run?
+      <span class="opt">1 time</span>
+      <span class="opt">2 times</span>
+      <span class="opt">Forever</span>
+      
+    </div>
+    <div class="q">
+      User types <code>"10"</code> on the first try. How many times does the body run?
+      <span class="opt">0 times</span>
+      <span class="opt">1 time</span>
+      <span class="opt">Forever</span>
+      
+    </div>
+  </div>
+
+  <h2>4 · Ranges: combining conditions with <code>and</code></h2>
+  <p>"Valid age" means <strong>both</strong> <code>age &gt;= 0</code> <strong>and</strong>
+  <code>age &lt;= 120</code>. In Python that's one <code>and</code> (Lesson 005) —
+  or, more readably, a <strong>chained comparison</strong>:</p>
+  <pre>age = int(input("How old are you? "))
+while not (0 &lt;= age &lt;= 120):
+    print("That age is not possible. Try again.")
+    age = int(input("How old are you? "))
+print("Got it, you are", age, "years old.")</pre>
+  <div>
+    <strong>Predict.</strong>
+    <div class="q">
+      <code>0 &lt;= 150 &lt;= 120</code>
+      <span class="opt">False</span>
+      <span class="opt">True</span>
+      
+    </div>
+    <div class="q">
+      <code>0 &lt;= 30 &lt;= 120</code>
+      <span class="opt">True</span>
+      <span class="opt">False</span>
+      
+    </div>
+  </div>
+
+  <h2>5 · The infinite loop: the one real danger</h2>
+  <p>A <code>while</code> loop runs forever if its condition <strong>never becomes False</strong>.</p>
+  <pre>while True:
+    print("still running...")</pre>
+  <p>Nothing inside the body ever changes the condition, so it never stops.
+  <strong>How to stop a runaway loop in a terminal: press <code>Ctrl+C</code>.</strong>
+  Every loop you write this semester should have a <em>path to False</em> —
+  some line that makes the condition flip. When you write a loop, ask:
+  <em>"what makes this stop?"</em></p>
+  <div>
+    <strong>Spot the bug.</strong> Which of these loops runs forever?
+    <div class="q">
+      <code>x = 0; while x &lt; 5: x = x + 1; print(x)</code>
+      <span class="opt">Stops after 5 iterations</span>
+      <span class="opt">Runs forever</span>
+      
+    </div>
+    <div class="q">
+      <code>x = 0; while x &lt; 5: print(x)</code>
+      <span class="opt">Runs forever — x never changes</span>
+      <span class="opt">Stops after 5 iterations</span>
+      
+    </div>
+  </div>
+
+  <h2>6 · Put it together: a two-input program</h2>
+  <div>
+    <p>Write a program that:</p>
+    <ol>
+      <li>Asks for a <strong>whole number between 1 and 10</strong> (retry until valid).</li>
+      <li>Asks for a <strong>name</strong> (retry until it is non-empty).</li>
+      <li>Prints a greeting: <code>Hello, &lt;name&gt;! You picked &lt;number&gt;.</code></li>
+    </ol>
+    <p>For the original trace type x, then 6, then a blank name, then Ava. The trace omits prompts and echoes.</p><div>
+      <pre># Worked example
+text = input(&quot;Pick a number 1-10: &quot;)
+while not (text.isdigit() and 1 &lt;= int(text) &lt;= 10):
+    print(&quot;That is not a number 1-10. Try again.&quot;)
+    text = input(&quot;Pick a number 1-10: &quot;)
+n = int(text)
+
+name = input(&quot;What is your name? &quot;)
+while name == &quot;&quot;:
+    print(&quot;A name cannot be empty. Try again.&quot;)
+    name = input(&quot;What is your name? &quot;)
+
+print(&quot;Hello, &quot; + name + &quot;! You picked &quot; + str(n) + &quot;.&quot;)</pre>
+      <div> </div>
+      
+    </div>
+    <p>Note the two conditions from earlier lessons:
+    <code>text.isdigit() and 1 &lt;= int(text) &lt;= 10</code> — a guard <em>and</em> a range.
+    (In a real Python, the <code>input()</code> lines wait for you to type.)</p>
+  </div>
+
+  <p><strong>Independent practice</strong> Write a fresh retry loop for numbers from 3 through 8. Trace an empty input, 9 and 3 in that order.</p>
+  <h2>7 · Exit ticket</h2>
+  <div>
+    <p>In two or three sentences: <strong>What is the validation idiom, and why does a
+    <code>while</code> loop need a "path to False"?</strong>
+    Save your answer to <code>submissions/lesson_006_exit.txt</code>.</p>
+    <div class="write"></div>
+    
+  </div>
+
+  <h2>8 · Week 2 wrap-up</h2>
+  <div>
+    <p>In this pack you went from "the computer does exactly what I say" to
+    <strong>"the computer decides, I decide the rules"</strong>:</p>
+    <ul>
+      <li><strong>Lesson 004</strong> — <code>if</code>/<code>elif</code>/<code>else</code>: branch on a condition.</li>
+      <li><strong>Lesson 005</strong> — comparisons, <code>and</code>/<code>or</code>/<code>not</code>, short-circuit, <code>in</code>.</li>
+      <li><strong>Lesson 006</strong> — <code>input()</code> + <code>int()</code> + <code>while</code>: the validation idiom.</li>
+    </ul>
+    <p><strong>HW-003</strong> (<code>submissions/hw_003/hw_003.py</code>) is due Thu Dec 24 at 11:59 p.m. CT.
+    On Sat Dec 26, complete the <strong>Week 2 lab</strong> (<code>submissions/lab_week_02/lab_week_02.py</code>),
+    then take the <a href="quiz_week_02.md">Week 2 quiz</a>.
+    The Week 3 pack starts Wed Dec 23 with <strong>while loops for real</strong>.</p>
+  </div>
+</div>
+
+
+</body></html>

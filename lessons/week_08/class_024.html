@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L024 · Recursion and prefix totals</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 08</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L024 · Recursion and prefix totals</h1>
+<p>Wednesday, Jan 20, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A subtotal at closing</h2>
+<p>A librarian wants the total number of books in the first two requests of a queue containing quantities 3, 5 and 9. A prefix means the first part of a sequence. Which item belongs to the end of a prefix of length two? What should an empty prefix contribute?</p>
+<p>Today you will trace a function calling itself, show why it stops and compare its memory use with a loop. Use only short lists for this exercise.</p>
+<h2>3–9 min · Make the question smaller</h2>
+<p>To total the first three quantities, ask for the total of the first two and add the third. To total the first two, ask for the first one and add the second. Eventually you ask for zero quantities. Their sum is zero. This directly solvable case is called the base case.</p>
+<p>The second ingredient is progress. Each recursive call must move closer to the base case. For this function the input agreement is an integer n between zero and the length of the list, inclusive. Keep the same list on every call. Only the number of entries under consideration changes.</p>
+<h2>9–16 min · Trace calls and returns</h2>
+<pre>def prefix_total(values, n):
+    if n == 0:
+        return 0
+    earlier = prefix_total(values, n - 1)
+    return earlier + values[n - 1]
+books = [3, 5, 9]
+print(prefix_total(books, 2))
+print(prefix_total(books, 3))</pre>
+<p>Trace the first call on paper. The call with n equal to 2 waits for the one with n equal to 1. That call waits for n equal to 0. The base case returns 0. The waiting call with n equal to 1 adds the value at index 0 and returns 3. The outer call adds the value at index 1 and returns 8. The final 9 is outside this prefix.</p>
+<p>Each call has its own local n. Returning a value lets the waiting caller finish its addition. For the full list, write the four n values in call order and the four totals in return order. Verify that the last return is 17.</p>
+<h2>16–21 min · Check the stopping rule</h2>
+<pre>def trace(n):
+    print("enter", n)
+    if n == 0:
+        return 0
+    result = trace(n - 1) + 1
+    print("leave", n)
+    return result
+print(trace(2))</pre>
+<p>There are three enter lines but only two leave lines because the base case returns before the second print. Describe why the first leave line refers to 1. On paper, imagine passing n unchanged in the recursive call. No call could reach zero from a positive starting value. Python limits recursion depth and can raise RecursionError. Do not run a deliberately unbounded version.</p>
+<h2>21–28 min · Replace the call chain</h2>
+<p>Write a loop that starts with zero and adds entries at indexes from zero through n minus one. Compare it with prefix_total at lengths 0, 1, 2 and 3. Use an empty list with n equal to zero as another check.</p>
+<p>Each method adds n quantities, giving linear work for these small integers. The recursive method keeps a chain of waiting calls proportional to n. The loop needs only a running total and index beyond its input. Prefer the loop for long flat queues. The recursive version is useful here because the smaller question is easy to describe and trace.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why a prefix of length n ends at index n minus one. Describe the base case and the progress step separately. Give one reason to use the loop for a busy branch.</p>
+<p>Save your answer as <code>lesson_024_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python Tutorial · Defining Functions, local names in recursive calls</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_024_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

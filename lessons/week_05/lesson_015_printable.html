@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L015 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L015 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L015 · Sets and membership</h1>
+<p>Wednesday, Jan 06, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Count events or books?</h2>
+<p>A return bin has scans for B2, B2 and B7. How many scans were recorded? How many different books appeared? Explain which question a shift manager should ask when planning shelving work.</p>
+<p>Today you will build a set from a list, use membership to recognize a repeat and compare two groups of IDs. You will also decide when to retain the original list.</p>
+<h2>3–9 min · Identify distinct values</h2>
+<pre>scans = ["B2", "B2", "B7"]
+seen = set(scans)
+print(len(scans), len(seen))
+print("B8" in seen)
+seen.add("B8")
+seen.add("B8")
+print(len(seen))</pre>
+<p>A set holds distinct elements. Building one from scans keeps one B2 and one B7. Adding B8 changes the set the first time. Adding it again leaves the size at three. The set is mutable, but the original list still records its three original scans.</p>
+<p>An empty set is written <code>set()</code>. Empty braces create a dictionary. Use strings or numbers as elements today. A list cannot be a set element because it is mutable and unhashable. A tuple containing only strings can be used as an element.</p>
+<h2>9–15 min · Compare two collections</h2>
+<pre>expected = {"B2", "B5", "B7"}
+observed = {"B2", "B7", "Z1"}
+print(len(expected &amp; observed))
+print(expected - observed)
+print(observed - expected)</pre>
+<p>The intersection operator <code>&amp;</code> keeps values in both groups. Two books match. Difference starts with the left group and removes anything present on the right. B5 was expected but absent. Z1 appeared without being expected. Reversing the operands changes the question.</p>
+<p>A set has no guaranteed display order. Compare sets by equality or membership. A correct program should never depend on which ID a set displays first.</p>
+<h2>15–21 min · Keep a stable display</h2>
+<pre>scans = ["K8", "J1", "K8", "C3"]
+seen = set()
+first_arrivals = []
+for book in scans:
+    if book not in seen:
+        first_arrivals.append(book)
+        seen.add(book)
+print(first_arrivals)</pre>
+<p>Trace two columns after every pass. The set answers whether a book has appeared. The list preserves the order you will show the manager. When K8 appears again, the condition is false and neither collection changes.</p>
+<p>Move the second K8 to the front and predict the result. Then try an empty list. Why would converting the set back to a list lose the guarantee of arrival order?</p>
+<h2>21–28 min · Investigate a discrepancy</h2>
+<p>Write <code>missing(expected, scans)</code> to accept a set of expected IDs and a list of scan events. Return a set containing the expected IDs that were never scanned. Leave both inputs unchanged.</p>
+<p>Try zero scans, a repeated valid scan and a scan of an unexpected ID. Record the expected set before each call. Explain how you would separately count unexpected unique books without counting the same book twice.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give a pair of sets for which reversing the difference changes the result. Describe a question you can answer from the original event list that the set alone cannot answer.</p>
+<p>Save your answer as <code>lesson_015_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#sets">Python Tutorial · Sets</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

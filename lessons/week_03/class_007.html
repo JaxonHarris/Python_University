@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>While Loops &amp; Lists</title>
+<style>
+  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Week 3 · Lesson 007 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 007: While Loops &amp; Lists</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_007_printable.html">Print lesson</a></p>
+    <p>Wed Dec 23, 2026, 8:30–9:00 p.m. CT. Prerequisites: Week 2 (<code>if</code>/<code>elif</code>/<code>else</code>, <code>and</code>/<code>or</code>/<code>not</code>, the <code>while</code> retry loop, <code>int()</code>/<code>input()</code>) and Week 1 (variables, strings, numbers). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+    <ul>
+      <li>Write a <code>while</code> loop that runs <strong>while a condition is true</strong>, and trace it by hand.</li>
+      <li>Explain why a loop can run zero times or repeat indefinitely.</li>
+      <li>Use a <code>while</code> loop with a <strong>counter</strong> to repeat work a known number of times.</li>
+      <li>Create a <strong>list</strong>, read its items with <code>for</code> and by <strong>index</strong>, and change it with <code>.append()</code>.</li>
+      <li>Combine both: a <code>while</code> loop that <strong>processes items off a list one at a time</strong> — a pattern real programs use to watch a stream of events.</li>
+    </ul>
+
+  
+
+  <p><strong>Recall · 2 minutes</strong> When does a while loop test its condition?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p><div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off — the checks won't run. Read on; the content is complete without it.
+  </div>
+
+    <h2>0 · The scenario: the Meridian desk</h2>
+  <p><strong>Meridian Utilities</strong> is a small, fictional civilian security team that watches the network of a regional water and power utility. All names, numbers, and events in this course are <strong>synthetic</strong> — invented for practice, and not based on any real incident.</p>
+  <p>Today's task: their log watcher. Every minute, a new log line arrives: a timestamp and an <strong>event code</strong>. The team's rules of thumb:</p>
+    <ul>
+      <li>Codes <code>"ok"</code> — routine, no action.</li>
+      <li>Codes <code>"warn"</code> or <code>"crit"</code> — something to flag.</li>
+      <li>Any <code>"crit"</code> — the on-call engineer gets paged <em>immediately</em>.</li>
+    </ul>
+  <p>By the end of class you'll have written a program that reads a batch of log lines from a list, counts what it saw, and decides who to alert — using only <code>while</code>, <code>if</code>, and lists. That is not a coincidence: it is exactly the shape of a lot of real monitoring software.</p>
+  <h2>1 · The <code>while</code> loop, stated precisely</h2>
+  <p>You met <code>while</code> in Pack 2 as a <em>retry</em> tool (Lesson 006). Today we use it for its full power. The contract is simple:</p>
+  <pre>while &lt;condition&gt;:
+    &lt;body&gt;</pre>
+    <ol>
+      <li>Check the condition.</li>
+      <li>If <strong>True</strong> → run the whole body, then go back to step 1.</li>
+      <li>If <strong>False</strong> → stop, and continue with the line after the body.</li>
+    </ol>
+  <p>Three facts to hold onto: <strong>(a)</strong> the body may run <em>zero</em> times (condition False on the first check); <strong>(b)</strong> the condition is re-checked <em>before every</em> pass, so values that change inside the body can end the loop; <strong>(c)</strong> if nothing in the body ever changes the condition, the loop never ends — that is the <strong>infinite loop</strong> you met in Lesson 006, and <code>Ctrl+C</code> is still the escape hatch.</p>
+  <p><strong>Trace it by hand first</strong> (write each value of <code>n</code> after each pass), then check:</p>
+<div class="q" data-q="w1"><p>Start with <code>n = 0</code>. Trace <code>while n &lt; 3: print(n); n = n + 1</code>. Which numbers print?</p><span class="opt" data-correct="1">0 1 2</span><span class="opt" data-correct="0">1 2 3</span><span class="opt" data-correct="0">0 1 2 3</span><div class="feedback"></div></div>
+<div class="q" data-q="w2"><p>Start with <code>n = 5</code>. What does <code>while n &lt; 3: print(n)</code> do?</p><span class="opt" data-correct="0">Prints 5 once</span><span class="opt" data-correct="1">Prints nothing</span><span class="opt" data-correct="0">Repeats forever</span><div class="feedback"></div></div>
+  <h2>2 · The counter loop: repeat a known number of times</h2>
+  <p>Suppose you must print a status banner <strong>four</strong> times. The pattern: start a counter, loop <em>while the counter is below the target</em>, increment it <strong>inside</strong> the body:</p>
+  <pre>count = 0
+while count &lt; 4:
+    print(&quot;watcher online&quot;)
+    count = count + 1
+print(&quot;done&quot;)</pre>
+  <p>Trace it: <code>count</code> goes 0 → 1 → 2 → 3 → 4. The body runs when <code>count</code> is 0, 1, 2, 3 — <strong>four passes</strong> — and stops the moment <code>count</code> reaches 4. Notice the <em>path to False</em>: the increment line. Remove it and you have an infinite loop. Every counter loop must have one.</p>
+  <p><strong>Predict.</strong></p>
+<div class="q" data-q="c1"><p>Start count at zero. Print count and add one each time while count is less than four. How many lines print?</p><span class="opt" data-correct="0">3</span><span class="opt" data-correct="1">4</span><span class="opt" data-correct="0">5</span><div class="feedback"></div></div>
+<div class="q" data-q="c2"><p>Start count at one. Print count and add one while <code>count &lt;= 3</code>. Which numbers print?</p><span class="opt" data-correct="0">1 2</span><span class="opt" data-correct="1">1 2 3</span><span class="opt" data-correct="0">1 2 3 4</span><div class="feedback"></div></div>
+<div class="q" data-q="c3"><p>Start count at zero. The body of <code>while count &lt; 4:</code> only prints count. What happens?</p><span class="opt" data-correct="0">Stops after four lines</span><span class="opt" data-correct="1">Repeats until interrupted</span><div class="feedback"></div></div>
+  <h2>3 · Lists: a named, ordered collection</h2>
+  <p>So far your data has been one variable at a time. Real programs hold <strong>many values together</strong>. A <strong>list</strong> is an ordered, changeable collection, written with square brackets:</p>
+  <pre>colors = [&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;]
+nums = [3, 1, 4, 1, 5]
+mixed = [1, &quot;two&quot;, 3.0]   # a list may hold different types</pre>
+  <p>Lists are <strong>indexed from zero</strong>, and you read or replace an item with square brackets. Negative indexes count from the end (<code>-1</code> is the last):</p>
+  <pre>print(colors[0])    # red
+print(colors[2])    # blue
+print(colors[-1])   # blue  (last item)
+colors[1] = &quot;teal&quot;  # replace item 1
+print(colors)       # [&#x27;red&#x27;, &#x27;teal&#x27;, &#x27;blue&#x27;]</pre>
+  <p>Two built-ins you'll use constantly: <code>len(list)</code> gives the number of items, and <code>list.append(x)</code> adds <code>x</code> to the end:</p>
+  <pre>print(len(nums))        # 5
+nums.append(9)
+print(nums)             # [3, 1, 4, 1, 5, 9]</pre>
+  <p><strong>Predict.</strong></p>
+<div class="q" data-q="l1"><p>Given <code>nums = [10, 20, 30]</code>, what does <code>print(nums[1])</code> display?</p><span class="opt" data-correct="0">10</span><span class="opt" data-correct="1">20</span><span class="opt" data-correct="0">30</span><div class="feedback"></div></div>
+<div class="q" data-q="l2"><p>Given <code>nums = [10, 20, 30]</code>, what does <code>print(nums[-1])</code> display?</p><span class="opt" data-correct="0">10</span><span class="opt" data-correct="1">30</span><div class="feedback"></div></div>
+<div class="q" data-q="l3"><p>Start with <code>nums = [10, 20, 30]</code>. After <code>nums.append(40)</code>, what is <code>len(nums)</code>?</p><span class="opt" data-correct="0">3</span><span class="opt" data-correct="1">4</span><div class="feedback"></div></div>
+  <h2>4 · <code>for</code>: the loop that hands you each item</h2>
+  <p>Python's most common loop is <code>for</code>. It walks a list and hands you one item per pass — you never track an index yourself:</p>
+  <pre>codes = [&quot;ok&quot;, &quot;warn&quot;, &quot;ok&quot;, &quot;crit&quot;]
+for code in codes:
+    print(&quot;event:&quot;, code)</pre>
+  <p>Output: <code>event: ok</code>, <code>event: warn</code>, <code>event: ok</code>, <code>event: crit</code>. The variable <code>code</code> takes on each value in turn. <code>for</code> is for "do this for <em>every</em> item"; <code>while</code> is for "do this <em>while some condition holds</em>". Today's scenario needs both.</p>
+  <p><strong>Trace it.</strong></p>
+<div class="q" data-q="f1"><p>Set total to zero. For each n in <code>[1, 2, 3]</code> perform <code>total = total + n</code>. What is the final total?</p><span class="opt" data-correct="0">3</span><span class="opt" data-correct="1">6</span><span class="opt" data-correct="0">123</span><div class="feedback"></div></div>
+<div class="q" data-q="f2"><p>Which loop header assigns each element of codes directly to code?</p><span class="opt" data-correct="1"><code>for code in codes:</code></span><span class="opt" data-correct="0"><code>while codes:</code></span><div class="feedback"></div></div>
+  <h2>5 · The while + list pattern: process items one at a time</h2>
+  <p>Now the pattern that ties everything together. You have a list of items to <strong>drain</strong> — process every one, in order, and stop when the list is empty. The idiom: loop <code>while</code> the list is not empty, act on the first item, then remove it:</p>
+  <pre>queue = [&quot;ok&quot;, &quot;warn&quot;, &quot;ok&quot;, &quot;crit&quot;]
+while queue:
+    code = queue[0]          # look at the front item
+    queue = queue[1:]        # remove it (a new, shorter list)
+    print(&quot;processed:&quot;, code)</pre>
+  <p>Why does it stop? Because every pass makes the list shorter, and <strong>an empty list is False</strong> in a condition — so <code>while queue</code> means "while there is still something in the list". (That "empty things are False" rule: empty list, empty string, <code>0</code>, <code>None</code> are all falsy; anything else is truthy.) You met it in Week 2 when <code>if name:</code> checked a string; lists follow the same rule.</p>
+  <p><strong>Trace it.</strong></p>
+<div class="q" data-q="wl1"><p>Start with <code>q = ["a", "b"]</code>. While q is nonempty, print its first item then set <code>q = q[1:]</code>. What prints?</p><span class="opt" data-correct="1">a then b</span><span class="opt" data-correct="0">b then a</span><span class="opt" data-correct="0">Nothing</span><div class="feedback"></div></div>
+<div class="q" data-q="wl2"><p>Set <code>q = []</code>. What does <code>while q: print("x")</code> display?</p><span class="opt" data-correct="0">One x</span><span class="opt" data-correct="0">Repeated x values</span><span class="opt" data-correct="1">Nothing</span><div class="feedback"></div></div>
+  <h2>6 · Build the Meridian log watcher</h2>
+  <p>The batch below is a synthetic minute of the utility's log — a timestamp and one code per line. Write a program that:</p>
+    <ol>
+      <li>Drains the list with a <code>while</code> loop (the Section 5 idiom).</li>
+      <li>For each line: counts it; if the code is <code>"warn"</code> or <code>"crit"</code>, adds it to an <code>alerts</code> list; if it is <code>"crit"</code>, prints <code>PAGE on-call</code> right away.</li>
+      <li>After the loop: prints how many lines it saw and how many alerts were logged.</li>
+    </ol>
+<div id="runbox"><textarea spellcheck="false"># Worked example — Meridian log watcher
+log = [&quot;09:00 ok&quot;, &quot;09:01 warn&quot;, &quot;09:02 ok&quot;, &quot;09:03 crit&quot;]
+alerts = []
+seen = 0
+
+while log:
+    line = log[0]
+    log = log[1:]
+    seen = seen + 1
+    code = line.split(&quot; &quot;)[1]
+    if code == &quot;warn&quot; or code == &quot;crit&quot;:
+        alerts.append(code)
+    if code == &quot;crit&quot;:
+        print(&quot;PAGE on-call&quot;)
+
+print(&quot;lines seen:&quot;, seen)
+print(&quot;alerts logged:&quot;, len(alerts))</textarea><div><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div><pre id="runout">Predict the output first.</pre></div>
+  <p><em>Expected output: <code>PAGE on-call</code> on one line, then <code>lines seen: 4</code> and <code>alerts logged: 2</code>. (<code>str.split(" ")</code> — new in Week 3 — splits a string into a list of words; <code>[1]</code> picks the second word. If it feels like magic, that's fine: you'll have it properly next class.)</em></p>
+  <p><strong>Independent practice</strong> · Change the log to contain just two routine entries. Predict both totals, then write the loop again from memory without using the completed example.</p>
+
+    <h2>7 · Exit ticket</h2>
+  <div class="card">
+  <p>In two or three sentences: <strong>How does a <code>while</code> loop that drains a list know when to stop, and why must every <code>while</code> loop have a "path to False"?</strong> Save your answer to <code>submissions/lesson_007_exit.txt</code>.</p>
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      aria-label="Exit ticket" placeholder="My answer..."></textarea><button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+
+  <h2>Before next class</h2>
+  <p><strong>Reading</strong> · Allow 10 minutes. Trace the <code>while</code> example in <a href="https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming">First Steps Towards Programming</a> and review <a href="https://docs.python.org/3/tutorial/introduction.html#lists">Lists</a>. References checked Dec 17, 2026.</p>
+  <p><strong>Schedule</strong> · L008 meets Thu Dec 24 and L009 meets Mon Dec 28. HW-004 is due Wed Dec 30 by 11:59 p.m. CT. Take the lab on Sat Jan 2, 2027 and the quiz afterward. Leave Sunday clear.</p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "007";
+  const traces = ["PAGE on-call\nlines seen: 4\nalerts logged: 2"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+</script>
+</body></html>

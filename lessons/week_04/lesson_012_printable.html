@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L012 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L012 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+<div>
+  <p>Python University · Week 4 · Lesson 012 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 012: Functions — <code>def</code>, Parameters, <code>return</code>, and the Full Meridian Pipeline</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_012_printable.html">Print lesson</a></p>
+    <p>Thu Dec 31, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 011 (<code>open(..., "w")</code>, <code>.write()</code>, <code>with</code> on the write side, list + <code>"".join()</code>, the read → transform → write pipeline), Lesson 010 (<code>open()</code>, <code>for line in f</code>, <code>.strip()</code>, <code>.split(", ")</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a function with <code>def name(parameter):</code> and call it with a value in the parentheses.</li>
+    <li>Send a result back with <code>return</code> — and explain how <code>return</code> differs from <code>print</code>.</li>
+    <li>Pass the result of one function into another, and build a small pipeline of functions.</li>
+    <li>Refactor the Week 4 read → transform → write pipeline into named functions — <code>process_line</code>, <code>count_offline</code>, <code>build_report</code> — and run it end to end.</li>
+  </ul>
+
+
+  <p><strong>Recall · 2 minutes</strong> Which file mode replaces an existing report?</p><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+
+    <h2>0 · The scenario: the pipeline as a machine</h2>
+  <p>Back at <strong>Meridian Utilities</strong> — all names, numbers, and events in this course are <strong>synthetic</strong>. Yesterday you built the whole pipeline in one long block of code: read the roster, strip and split each line, prefix the offline entries, collect the lines, join, write the report. It works — and it's a <strong>wall</strong>. The shift supervisor just asked for a <em>second</em> report: the same roster, but with a <strong>count of entries per sector</strong> instead of the offline flags. Re-reading yesterday's program, you realize you'd have to copy the wall, untangle it, and hope you don't break the first report on the way. Today's tool fixes that: <strong>functions</strong>. You cut the wall into named, reusable pieces — <code>process_line</code>, <code>count_offline</code>, <code>build_report</code> — and every program this week becomes <em>small, named, and re-runnable</em>. By the end of this lesson, the full Meridian pipeline — read → transform → write — lives inside functions you can call by name.</p>
+  <p>The roster file is the same as Lessons 010 and 011, one entry per line:</p>
+<pre>meter 42, sector 7, online
+pump 11, sector 2, offline
+gate 3, sector 5, online
+pump 8, sector 2, offline
+valve 15, sector 9, online</pre>
+  <p>Today: the <strong>same data, two different reports</strong>, and one set of functions that builds both.</p>
+  <h2>1 · <code>def</code>: naming a block of code</h2>
+  <p>A <strong>function</strong> is a named block of code you can run whenever you want. The keyword is <code>def</code> (<em>define</em>); the shape is one header line, then an indented body:</p>
+<pre>def shout(word):
+    print(word.upper())</pre>
+  <p>Three parts, one each: <code>def</code> — "this is a function"; <code>shout</code> — the <strong>name</strong> you'll call it by; <code>word</code> in the parentheses — a <strong>parameter</strong>, the name the function gives to whatever value you hand it. The indented lines below are the body, and they don't run yet — <strong>defining a function just gives the code a name</strong>. Nothing in the body executes until you <strong>call</strong> the function by writing its name with arguments:</p>
+<pre>shout("hello")
+shout("meridian")</pre>
+  <p>Two calls, two runs, two lines of output: <code>HELLO</code> then <code>MERIDIAN</code>. The parameter is a <strong>placeholder</strong>: each call fills it with a different value, and inside the body <code>word</code> means whatever that call passed in. Same body, many inputs — that's the whole point of a function.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>def greet(name):</code> and an indented <code>print("hi " + name)</code> — you write the <code>def</code> line and run the program. What prints?</p>
+      <span class="opt"><code>hi name</code> — the body runs immediately</span>
+      <span class="opt">Nothing — <code>def</code> only names the block; it runs only when you <em>call</em> <code>greet(...)</code></span>
+      <span class="opt">An error — a function must have a <code>return</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>def double(n):</code> with body <code>print(n * 2)</code>. You call <code>double(4)</code> then <code>double(7)</code>. What prints?</p>
+      <span class="opt"><code>8</code> only — the second call is ignored</span>
+      <span class="opt"><code>8</code> then <code>14</code> — each call re-runs the body with its own value of <code>n</code></span>
+      <span class="opt">An error — one function can only be called once</span>
+      
+    </div>
+  <h2>2 · <code>return</code>: sending a result back</h2>
+  <p><code>print</code> shows a value on the screen — it doesn't hand it to anyone else. <code>return</code> is the tool that <strong>hands a value back to the caller</strong>, so the caller can store it, pass it on, or feed it into the next step of a pipeline:</p>
+<pre>def double(n):
+    return n * 2
+
+result = double(4)
+print(result)
+print(result + 10)</pre>
+  <p>Output: <code>8</code> then <code>18</code>. Read it as a machine: <code>double(4)</code> runs the body, hits <code>return n * 2</code>, and the expression's value — <code>8</code> — comes back where the call was written, like a value. The moment <code>return</code> runs, the function <strong>ends</strong>; anything written after it in the body never runs on that call. One more habit: a function with no <code>return</code> still "returns" — the value <code>None</code> (nothing). You'll see <code>None</code> when you print a function call that forgot its <code>return</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>def add(a, b):</code> with body <code>return a + b</code>. What is <code>x = add(2, 3)</code> — and what is <code>x</code> afterwards?</p>
+      <span class="opt"><code>x</code> is <code>None</code> — <code>return</code> just prints</span>
+      <span class="opt"><code>x</code> is <code>5</code> — <code>return</code> hands the value back to the caller</span>
+      <span class="opt"><code>x</code> is <code>"5"</code> — it's converted to a string</span>
+      
+    </div>
+    <div class="q">
+      <p><code>def label():</code> with body <code>print("done")</code> and no <code>return</code>. What is <code>y = label()</code> after the call?</p>
+      <span class="opt"><code>y</code> is <code>"done"</code> — the printed text is the result</span>
+      <span class="opt"><code>y</code> is <code>None</code> — no <code>return</code>, so the function hands back nothing</span>
+      <span class="opt">An error — every function must return</span>
+      
+    </div>
+  <h2>3 · Functions feeding functions: building a pipeline</h2>
+  <p>Because a call <em>is</em> a value, you can hand one function's result straight into another — no temporary variable needed. That's the pipeline shape, and it's the shape of everything you've built this week, just with names on the pieces:</p>
+<pre>def clean(text):
+    return text.strip()
+
+def tag(text):
+    return "[entry] " + text
+
+line = "  pump 11, sector 2, offline  "
+print(tag(clean(line)))</pre>
+  <p>Read right to left: <code>clean(line)</code> runs first and returns the stripped string; that value becomes the argument to <code>tag</code>, which returns the prefixed string; <code>print</code> shows it: <code>[entry] pump 11, sector 2, offline</code>. Two functions, one line of code, each piece <strong>named, testable, and reusable</strong>. When you want to add a third step, you add a third function — you don't untangle a wall. That's the trade the whole lesson is making: a little <code>def</code> overhead now, a hundred saved copies later.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>clean</code> returns the stripped string and <code>tag</code> prefixes it, as above. What does <code>tag(clean(line))</code> print for the <code>line</code> shown?</p>
+      <span class="opt"><code>[entry]   pump 11, sector 2, offline  </code> — the spaces survive</span>
+      <span class="opt"><code>[entry] pump 11, sector 2, offline</code> — <code>clean</code> runs first and strips before <code>tag</code> prefixes</span>
+      <span class="opt">An error — you can't call a function inside another call</span>
+      
+    </div>
+    <div class="q">
+      <p>Why write <code>tag(clean(line))</code> instead of one function that does both?</p>
+      <span class="opt">It's faster</span>
+      <span class="opt">Each step is named and reusable — <code>clean</code> can be reused in a program that never tags, and <code>tag</code> in one that never cleans</span>
+      <span class="opt">Python requires nested calls</span>
+      
+    </div>
+  <h2>4 · The Meridian pipeline as functions</h2>
+  <p>Now the capstone. Yesterday's wall, cut into three named pieces:</p>
+  <table>
+    <tr><th>Function</th><th>Takes</th><th>Returns</th><th>Does</th></tr>
+    <tr><td><code>process_line(line)</code></td><td>one raw line</td><td>the report line, with its <code>"\n"</code></td><td>strips, splits into <code>device, sector, status</code>; prefixes <code>OFFLINE: </code> when offline</td></tr>
+    <tr><td><code>count_offline(lines)</code></td><td>the list of raw lines</td><td>how many are offline</td><td>loops the lines, counts the offline ones</td></tr>
+    <tr><td><code>build_report(lines)</code></td><td>the list of raw lines</td><td>the whole report as one string</td><td>maps <code>process_line</code> over the lines, appends the summary, joins</td></tr>
+  </table>
+  <p>The full program, with the disk limitation stated up front: <strong>this example does not read or write your disk</strong> — a web page can't reach files on your machine. So in-browser the input file is a string we <code>.split("\n")</code> into lines (exactly what <code>open()</code> + <code>for line in f</code> would hand you) and the output is printed (exactly the text a <code>.write()</code> would put on disk). On your own computer, the <em>same functions</em> run against real files — that's the homework and the lab. Run it, then read it top to bottom: <code>def</code> first (name the machines), then the calls (run them).</p>
+    <div>
+      <pre># Worked example — the full Meridian pipeline, as functions
+# In the browser we simulate the input file with a string and print the
+# output (real version: &quot;with open(&quot;roster.txt&quot;) as roster:&quot; on the read
+# side, &quot;with open(&quot;roster_report.txt&quot;, &quot;w&quot;) as report:&quot; on the write side).
+
+def process_line(line):
+    device, sector, status = line.strip().split(&quot;, &quot;)
+    if status == &quot;offline&quot;:
+        return &quot;OFFLINE: &quot; + line.strip() + &quot;\n&quot;
+    else:
+        return line.strip() + &quot;\n&quot;
+
+def count_offline(lines):
+    offline = 0
+    for line in lines:
+        device, sector, status = line.strip().split(&quot;, &quot;)
+        if status == &quot;offline&quot;:
+            offline = offline + 1
+    return offline
+
+def build_report(lines):
+    report_lines = []
+    for line in lines:
+        report_lines.append(process_line(line))
+    report_lines.append(&quot;total offline: &quot; + str(count_offline(lines)) + &quot;\n&quot;)
+    return &quot;&quot;.join(report_lines)
+
+roster_text = &quot;&quot;&quot;meter 42, sector 7, online
+pump 11, sector 2, offline
+gate 3, sector 5, online
+pump 8, sector 2, offline
+valve 15, sector 9, online&quot;&quot;&quot;
+lines = roster_text.split(&quot;\n&quot;)
+print(build_report(lines))</pre>
+      <div> </div>
+      
+    </div>
+  <p><em>Expected output: <code>meter 42, sector 7, online</code>, <code>OFFLINE: pump 11, sector 2, offline</code>, <code>gate 3, sector 5, online</code>, <code>OFFLINE: pump 8, sector 2, offline</code>, <code>valve 15, sector 9, online</code>, then <code>total offline: 2</code> — the exact text that would land in <code>roster_report.txt</code> on disk, now produced by three named functions instead of one wall.</em></p>
+  <p>Now read that program the way a supervisor would: <strong>the <code>def</code> blocks run first and only <em>name</em> the three machines; the calls at the bottom are where the work happens.</strong> <code>build_report(lines)</code> is the whole pipeline in one line — and notice it never opens a file itself. It takes lines, returns text. That separation is the design: <strong>the functions are pure string-to-string machines, and the file I/O lives in the small block that calls them.</strong> Want a sector-count report? Write one more function that takes the same <code>lines</code>. The pipeline grows by <em>adding</em>, never by untangling.</p>
+  <h2>5 · The on-disk version: where the files go</h2>
+  <p>Here's the same program as it runs on your own computer, with the real <code>open()</code> calls in their place. Everything between the two <code>with</code> blocks is <strong>identical</strong> to the in-browser version — the functions didn't change, only the two ends did:</p>
+<pre>def process_line(line):
+    device, sector, status = line.strip().split(", ")
+    if status == "offline":
+        return "OFFLINE: " + line.strip() + "\n"
+    else:
+        return line.strip() + "\n"
+
+def count_offline(lines):
+    offline = 0
+    for line in lines:
+        device, sector, status = line.strip().split(", ")
+        if status == "offline":
+            offline = offline + 1
+    return offline
+
+def build_report(lines):
+    report_lines = []
+    for line in lines:
+        report_lines.append(process_line(line))
+    report_lines.append("total offline: " + str(count_offline(lines)) + "\n")
+    return "".join(report_lines)
+
+with open("roster.txt") as roster:
+    lines = []
+    for line in roster:
+        lines.append(line)
+report_text = build_report(lines)
+with open("roster_report.txt", "w") as report:
+    report.write(report_text)</pre>
+  <p>Three pieces to notice: (1) <code>for line in roster: lines.append(line)</code> — the read side, collecting the file's lines into the list the functions expect; (2) <code>report_text = build_report(lines)</code> — the whole pipeline as <strong>one call</strong>, its result in a variable; (3) the <code>with open(..., "w")</code> block — the write side, one <code>.write()</code> of the finished text. On disk, run it twice: the second run <strong>erases and rebuilds</strong> <code>roster_report.txt</code> (remember <code>"w"</code>), so the report always matches the current roster.</p>
+  <h2>6 · <code>def</code> + <code>return</code> + call, side by side</h2>
+  <p>Three moments of a function's life, one table to keep on the wall:</p>
+  <table>
+    <tr><th>Moment</th><th>Code</th><th>What happens</th></tr>
+    <tr><td>Define</td><td><code>def process_line(line):</code> + indented body</td><td>gives the block a name; <strong>nothing runs yet</strong></td></tr>
+    <tr><td>Call</td><td><code>out = process_line(raw)</code></td><td>the body runs once, with <code>line</code> bound to <code>raw</code></td></tr>
+    <tr><td>Return</td><td><code>return "OFFLINE: " + line + "\n"</code></td><td>the value goes back to the caller; the function ends</td></tr>
+  </table>
+  <p>And the two tools that look alike but aren't: <code>print(value)</code> shows a value on the screen and hands back <code>None</code>; <code>return value</code> hands a value back to the caller and shows nothing. <strong>print for people, return for programs</strong> — the week's rule of thumb. The week's shape in one sentence: <em>define the machines, feed them data, collect what they return, write the result.</em></p>
+  <p><strong>Independent practice</strong> Write a function returning the last field of a synthetic roster line. Call it twice with different rows and compare the returned values.</p>
+  <h2>7 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>What is the difference between <code>print</code> and <code>return</code>, and why does that difference make <code>return</code> the tool that lets you build a pipeline of functions? Name the three functions in today's Meridian pipeline and what each one takes and returns.</strong> Save your answer to <code>submissions/lesson_012_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>8 · Before next class</h2>
+  <div>
+  <p><strong>Reading</strong> (free, official, about 15–20 minutes): from the Python tutorial at <a href="https://docs.python.org/3/tutorial/">docs.python.org/3/tutorial/</a> —</p>
+    <ul>
+      <li><strong>Chapter 4, "More Control Flow Tools"</strong> — <a href="https://docs.python.org/3/tutorial/controlflow.html">controlflow.html</a>: section <strong>4.8</strong>, "Defining Functions" (<code>def</code>, parameters, <code>return</code>; focus on the first function example and the explanation of <code>None</code>). Pairs with Sections 1–3.</li>
+    </ul>
+  <p><strong>Due dates:</strong> <strong>HW-007</strong> (today's functions + the full on-disk Meridian pipeline: <code>process_line</code>, <code>count_offline</code>, <code>build_report</code>, with real <code>open()</code> reads and writes) is due <strong>Fri Jan 8, 11:59 p.m. CT</strong>. Complete the Week 4 lab on <strong>Sat Jan 9</strong>, then take the quiz that same day. Fri Jan 1 is a holiday. On Mon Jan 4, start <a href="../week_05/class_013.html">Lesson 013 — list aliases and shallow copies</a>.</p>
+  </div>
+</div>
+
+
+</body></html>

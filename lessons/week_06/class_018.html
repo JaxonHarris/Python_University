@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L018 · Validated file reports</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 06</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L018 · Validated file reports</h1>
+<p>Monday, Jan 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Decide what can leave the desk</h2>
+<p>Meridian Library receives text rows in the form <code>branch|quantity</code>. The manager needs totals for approved branches and a count of bad records. A damaged row might contain unrelated text. What should you leave out of the manager's report?</p>
+<p>Today you will check the shape of a row before unpacking it, validate a quantity before converting it and replace a report safely in a separate file.</p>
+<h2>3–8 min · Make a small fixture</h2>
+<p>Use a new empty practice folder. The examples create or replace two files here. Put all three blocks into one local Python file in order. A fixture is a small, known input you can reuse while checking changes.</p>
+<pre>sample = "Bay|3\n Hill | 2 \n\nBay|4\nBay|bad\nOther|1\n"
+with open("practice_loans.txt", "w", encoding="utf-8") as out:
+    out.write(sample)</pre>
+<p>The newline characters separate records. UTF-8 specifies how Python translates text to bytes and back. Both sides should agree on the encoding. For this exercise assume the file itself is readable UTF-8. We will handle missing files and decoding errors in a later pack.</p>
+<h2>8–16 min · Validate before conversion</h2>
+<pre>allowed = {"Bay", "Hill"}
+totals = {}
+rejected = 0
+with open("practice_loans.txt", encoding="utf-8") as source:
+    for raw in source:
+        if not raw.strip():
+            continue
+        parts = raw.split("|")
+        if len(parts) != 2:
+            rejected += 1
+            continue
+        branch = parts[0].strip()
+        text = parts[1].strip()
+        if branch not in allowed or not text.isdecimal() or len(text) &gt; 3:
+            rejected += 1
+            continue
+        totals[branch] = totals.get(branch, 0) + int(text)
+print(totals, rejected)</pre>
+<p>A blank line contributes nothing. The field count check protects both indexes. Strip each field so padded Hill matches its approved spelling. The method isdecimal requires at least one decimal digit and accepts decimal digits from multiple writing systems. Signs, points and letters fail. The three-character limit here is a local rule for small batches. Zero remains valid.</p>
+<p>Trace the two Bay deliveries. They add to seven. Hill contributes two. The bad quantity and unrecognized site produce two rejections. Each continue ends that pass, so a line with two problems counts just once.</p>
+<h2>16–21 min · Write only the summary</h2>
+<pre>with open("practice_summary.txt", "w", encoding="utf-8") as out:
+    for branch, total in totals.items():
+        out.write(branch + "|" + str(total) + "\n")
+    out.write("Rejected|" + str(rejected) + "\n")</pre>
+<p>The first valid appearance of a branch determines its position. Only approved names, totals and a fixed label reach the output. Leaving raw records out reduces unnecessary disclosure. Even summaries can reveal information about very small groups, so check the audience before sharing.</p>
+<p>Run twice and inspect the file. Write mode replaces the previous report. Why would append mode exaggerate activity if a reader summed every line across both runs?</p>
+<h2>21–28 min · Test the guards</h2>
+<p>Change the sample string to include an extra separator, a quantity of zero, a four-digit quantity and a line with two invalid fields. Predict the rejection count before you rerun the three blocks. Then try an entirely blank file. What should the final report contain?</p>
+<p>As a second exercise, use a list comprehension on totals.items() to select branch names with at least five loans. Leave the validation loop intact. Explain why the loop is easier to inspect than a single expression that tries to validate and aggregate at once.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Describe one check that must happen before conversion and one detail you deliberately exclude from the report. Explain how you verified a second run cannot double the totals.</p>
+<p>Save your answer as <code>lesson_018_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files">Python Tutorial · Reading and writing files</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_018_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>
