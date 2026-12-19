@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L107 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L107 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L107 · Share a deadline across attempts</h1>
+<p>Tuesday, May 18, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Where did the time go?</h2>
+<p>Meridian wants an answer within 200 milliseconds. The first read used 130 and the pause before retry consumed 20. What time remains? Today you will account for the entire lookup and decide when a second attempt can still help.</p>
+<h2>3–9 min · Set the deadline once</h2>
+<p>A per-attempt timeout limits one call. An overall deadline covers all calls, pauses and local work. Choose a monotonic clock for elapsed time. Its readings do not run backward when the wall clock changes. Python’s monotonic_ns uses integer nanoseconds. For the paper simulation all times are integer milliseconds on one clock.</p>
+<p>Add the budget to the starting reading once. Before a call, subtract the current reading from the deadline. Skip a new call if the difference is zero or negative. Pass the remaining allowance to an operation that can honor it. Check time again after return. A result arriving exactly at the deadline qualifies here.</p>
+<h2>9–16 min · Check both edges</h2>
+<p>Predict which candidate attempts would run and which replies would count. The second number in each pair is the hypothetical completion reading.</p>
+<pre>deadline = 1000 + 200
+for now, finish in [(1150, 1200), (1150, 1201), (1200, 1200)]:
+    remaining = deadline - now
+    if remaining &lt;= 0:
+        print("skip")
+        continue
+    print(remaining, "usable" if finish &lt;= deadline else "late")</pre>
+<p>Both starts at 1150 leave 50 milliseconds. One reply qualifies and the other misses by one. The last attempt is skipped. Checking a clock after a blocking call can detect lateness but cannot interrupt that call. The simulation assumes the reader cooperates with its timeout.</p>
+<h2>16–22 min · Budget the pause</h2>
+<p>A delay before retry can reduce immediate pressure. If many clients retry at the same instant, they may create another burst. Varying the delay across clients can spread demand. Use fixed delays here for repeatable tests. Trace pauses of 0, 20 and 70 after a 130-millisecond first attempt. Identify any pause that consumes the entire remaining budget.</p>
+<h2>22–28 min · Build a planner</h2>
+<p>Write a function taking a deadline, a current reading, a planned pause and a per-call cap. Return the smaller of the cap and the time left after the pause, with zero as the minimum. Test a pause exactly as long as the remaining budget. Explain why a real caller should recheck the clock after waiting.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A team resets the entire budget after the first timeout. Give a two-attempt example that passes each call’s limit and fails the visitor objective.</p>
+<p>Save your answer as <code>lesson_107_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/time.html#time.monotonic_ns">Python 3.12 · monotonic_ns</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

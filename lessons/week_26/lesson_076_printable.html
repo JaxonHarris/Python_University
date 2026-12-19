@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L076 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L076 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L076 · Check an interface contract</h1>
+<p>Monday, Apr 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · What does a caller need?</h2>
+<p>Meridian Library wants a receipt printer that can accept labels from several departments. The printer calls <code>source.label(7)</code> and expects a string. Recall the difference between inheriting an implementation and promising a method. By the exit ticket you will choose an interface and show why a runtime check can miss a broken call.</p>
+<h2>3–9 min · Choose a contract</h2>
+<p>An abstract base class, or ABC, can tie a family together by explicit inheritance. This nominal relationship is useful when Meridian owns the hierarchy and supplies shared behavior. An abstract method or property left unimplemented normally prevents instantiation. Simply replacing an abstract method name with a method of the wrong signature can still permit construction.</p>
+<p>A typing.Protocol describes the operations a caller requires. A static checker can compare an unrelated class against that structure without requiring it to inherit the protocol. An ordinary annotation does not trigger that comparison at runtime. A runtime-checkable protocol allows a limited isinstance check.</p>
+<h2>9–16 min · Probe a false positive</h2>
+<p>Both implementations have a method called label. Predict the two instance checks and both method calls. The controlled exception handler keeps the example running.</p>
+<pre>from typing import Protocol, runtime_checkable
+@runtime_checkable
+class Labels(Protocol):
+    def label(self, count: int) -&gt; str: ...
+class Desk:
+    def label(self, count: int) -&gt; str:
+        return f"Desk {count}"
+class Sign:
+    def label(self) -&gt; str:
+        return "Lobby"
+for source in (Desk(), Sign()):
+    print(isinstance(source, Labels))
+    try:
+        print(source.label(7))
+    except TypeError:
+        print("call failed")</pre>
+<p>Both instance checks succeed. The check looks for the required member without validating the full signature or its return type. Sign accepts no count, so calling it with 7 raises TypeError. This example isolates a known signature error. In a real method TypeError could also come from inside the implementation.</p>
+<h2>16–22 min · Review the evidence</h2>
+<p>On paper, annotate a variable as Labels and assign a Sign instance. Explain which parameter a static checker should flag. Then imagine an implementation with the correct signature that always reports zero. Which tool or test would detect the wrong business result?</p>
+<p>An ABC can also register an unrelated class as a virtual subclass. Registration affects subclass and instance checks. It neither installs base methods nor places the ABC in that class’s method resolution order. Decide whether virtual registration alone would repair Sign.</p>
+<h2>22–28 min · Accept a wider input</h2>
+<p>Sketch a third implementation accepting any object and returning text. Can it handle every integer caller allowed by Labels? Now imagine a method accepting only one particular subclass of int. Which calls would it exclude? A replacement must accept at least the promised inputs and deliver a result compatible with the promised output.</p>
+<p>Write two small tests for a valid provider. Use different counts and check the exact text as well as the return type. State when requiring shared ABC behavior would justify introducing inheritance.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one reason to use a protocol for independently developed providers. Explain the false positive in the worked example and give one independent check for it.</p>
+<p>Save your answer as <code>lesson_076_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable">Python 3.12 · runtime_checkable</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

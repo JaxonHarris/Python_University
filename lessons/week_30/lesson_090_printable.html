@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L090 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L090 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L090 · Budget for service visibility</h1>
+<p>Friday, Apr 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Follow the slow request</h2>
+<p>A desk request takes 90 milliseconds. The catalog lookup takes 60 milliseconds inside that request. Recall why adding parent and child durations can double count work. Today you will draw a trace, estimate the cost of observing it and choose evidence that helps diagnose a delay without collecting private content.</p>
+<h2>3–9 min · Connect operations</h2>
+<p>A log records an event. A metric summarizes measurements such as the number of requests. A trace connects operations for one flow. Each span describes an operation with timing and a span ID. Related spans share a trace ID. A child records its parent’s span ID. A request label alone need not encode those relationships.</p>
+<p>In OpenTelemetry a tracer provider supplies tracers. A tracer creates spans. A sampler helps decide which observations to record or export. Span processors can batch finished spans and pass them to an exporter. For this lesson, all traces are small invented records. No collector or external account is needed.</p>
+<h2>9–16 min · Calculate the cost</h2>
+<p>The service records one root span per request and a variable number of children. A teaching policy retains two named traces in full. Separately, a debug log would format an expensive detail. Predict how many spans are kept and whether formatting happens.</p>
+<pre>import logging
+spans = {"T1": 3, "T2": 1, "T3": 4, "T4": 2}
+chosen = {"T1", "T4"}
+kept = sum(n for trace, n in spans.items() if trace in chosen)
+print(len(chosen), kept, sum(spans.values()))
+log = logging.Logger("desk", level=logging.INFO)
+work = []
+def detail():
+    work.append("formatted")
+    return "summary"
+if log.isEnabledFor(logging.DEBUG):
+    log.debug("detail %s", detail())
+print(len(work))</pre>
+<p>The retained traces contain five of ten spans. Keeping half the traces need not preserve half the spans in another workload. Debug is disabled, so the guard skips the calculation. Passing detail() as a normal argument without the guard would evaluate it before the logger could decide.</p>
+<h2>16–22 min · Preserve the connection</h2>
+<p>When one service calls another, a propagator can inject the active trace context into outgoing headers. The receiving side extracts it and starts a related span. A background worker with no incoming context can accidentally start a separate trace. Inspect trace IDs and parent IDs around the handoff. Never treat a trace header as proof of authorization.</p>
+<p>Head sampling decides early, before the final outcome is known. Tail sampling can consider completed outcomes such as latency or failure, but needs buffering and processing. A rare error may be missed by an early decision. Plan a separate way to count every failure.</p>
+<h2>22–28 min · Make a budget</h2>
+<p>Imagine 1,000 requests with three spans each. Exactly 100 traces are kept and every retained span occupies 600 bytes before indexing. Calculate the raw retained volume. List two costs this estimate omits, including one that affects request latency.</p>
+<p>A blocking log destination can slow the request path. A queue can move delivery work to another thread, but it still needs capacity, a full-queue policy and shutdown handling. Propose one low-volume operational event and one sensitive field to exclude. State what would reveal dropped events.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A branch reports missing child spans and rising response time. Give one context check, one measurement of logging overhead and a sampling decision you could defend to a manager.</p>
+<p>Save your answer as <code>lesson_090_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor">Python 3.12 · Logger.isEnabledFor</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

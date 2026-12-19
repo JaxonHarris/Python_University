@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L141 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L141 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L141 · Check evidence before a decision</h1>
+<p>Thursday, Jul 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The green report from last week</h2>
+<p>The desk referral test passed on release A. The director is considering release B. Recall what changed in the inventory. Today you will classify evidence as missing, mismatched, failed or supporting review and decide who must act next.</p>
+<h2>3–9 min · Require evidence for the proposed version</h2>
+<p>A release gate is a checkpoint before the scope of a trial can expand. The policy owner defines mandatory checks in advance. A reviewer needs the control ID, version tested, responsible role, result and a way to inspect the underlying evidence. A version label here identifies the complete configuration.</p>
+<p>Meridian stops the proposal on a confirmed failure for the proposed version. If a mandatory check lacks usable evidence, hold for follow-up. If all checks pass, send the file for human review. Even then the director can decline because of unresolved impact, staffing constraints or uncertainty outside the tests.</p>
+<h2>9–16 min · Reconcile the evidence</h2>
+<p>Assume one observation per control and only pass or fail results. Predict which concern takes priority. Keep all findings even when one decides the outcome.</p>
+<pre>required = {"scope", "review", "export"}
+records = {"scope": ("B", "pass"), "review": ("A", "pass"),
+           "export": ("B", "fail")}
+current = {key: result for key, (version, result) in records.items()
+           if version == "B" and key in required}
+failed = sorted(k for k, result in current.items() if result == "fail")
+missing = sorted(required - current.keys())
+print(failed, missing)
+print("stop" if failed else "hold" if missing else "review")</pre>
+<p>The export failure stops this proposal. The review result applies to A, leaving an evidence gap for B. Preserve the prior report for investigation. A failure from another version may still warrant attention even though this simple rule only classifies current observations.</p>
+<h2>16–22 min · Inspect the supporting record</h2>
+<p>A test report says pass but includes no case where a visitor challenges a wrong route. What does the report actually establish? Specify a missing case and an expected transition. Record the evidence owner, the independent reviewer and what would justify reconsideration.</p>
+<h2>22–28 min · Test the decision order</h2>
+<p>Write a small function mapping failed and missing sets to the three outcomes. Test all four combinations of empty and nonempty sets. Add a guard rejecting an empty mandatory checklist. Explain why a system with no required tests must not reach review by accident.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Write a two-sentence recommendation to the director that names the blocking finding, the additional evidence gap and the next responsible role. State who decides whether a later trial proceeds.</p>
+<p>Save your answer as <code>lesson_141_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

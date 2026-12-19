@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L087 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L087 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L087 · Limit concurrent tasks</h1>
+<p>Tuesday, Apr 20, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Coordinate waiting work</h2>
+<p>A desk requests status from three simulated branches. Most of the time would be spent waiting for replies. Recall the difference between overlapping waits and parallel computation. Today you will schedule coroutines, limit active operations and preserve the order of results.</p>
+<h2>3–9 min · Yield control deliberately</h2>
+<p>Calling an async def function produces a coroutine object. An event loop can run it. A task schedules a coroutine for execution. At an await that suspends, the loop can let another task proceed. Awaiting something that is already ready need not suspend. A long synchronous loop can still delay every other task on that event loop.</p>
+<p>In a standalone script, asyncio.run manages a loop for the main coroutine. In a notebook with an existing loop, await the main coroutine directly instead. Our script uses no network. A zero-duration asynchronous sleep provides an opportunity for another runnable task to proceed.</p>
+<h2>9–16 min · Bound the active work</h2>
+<p>Predict the returned order before running the example. The semaphore has two permits. The input includes a repeated branch because the caller needs one answer per request.</p>
+<pre>import asyncio
+async def lookup(code, gate):
+    async with gate:
+        await asyncio.sleep(0)
+        return code.lower()
+async def main():
+    gate = asyncio.Semaphore(2)
+    tasks = [asyncio.create_task(lookup(code, gate))
+             for code in ("WEST", "EAST", "WEST")]
+    results = await asyncio.wait_for(asyncio.gather(*tasks), timeout=2)
+    print(results)
+asyncio.run(main())</pre>
+<p>Gather returns results in input order even if completion order differs. The repeated west entry is preserved. At most two tasks can hold a permit simultaneously. All three tasks were scheduled, so the semaphore does not bound the number of waiting tasks.</p>
+<h2>16–22 min · Separate three limits</h2>
+<p>A concurrency cap restricts active operations. A rate rule restricts starts over time. A deadline limits how long a caller is prepared to wait. Two permits can still allow many short requests in one second. A rule allowing five starts per second needs time-based control as well.</p>
+<p>Here wait_for wraps the entire gather operation. A timeout requests cancellation and waits for it to settle, so elapsed time can exceed the nominal limit. Use finally or an async context manager to release resources. A timeout does not prove that an external service reversed any work it had already accepted.</p>
+<h2>22–28 min · Test a failure path</h2>
+<p>Add a synthetic branch that raises LookupError. First predict the effect of ordinary gather on the caller. Then compare gathering with <code>return_exceptions=True</code>, where an exception can occupy its request’s result position. Decide which errors the desk should report per branch and which should stop the whole operation.</p>
+<p>Sketch a test that increments an active counter after acquiring the semaphore and decrements it in finally. Track the maximum across five calls. Explain why measuring completion order is a poor substitute for this check.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Choose threads, processes or an event loop for a waiting-heavy service with asynchronous clients. Defend the choice and distinguish a two-request concurrency limit from a two-per-second rate limit.</p>
+<p>Save your answer as <code>lesson_087_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather">Python 3.12 · Running tasks concurrently</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

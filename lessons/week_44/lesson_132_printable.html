@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L132 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L132 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L132 · Compare costs and coverage</h1>
+<p>Thursday, Jun 24, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Fewer referrals at what cost?</h2>
+<p>A candidate routes more questions automatically but sometimes sends a visitor to the wrong page. Recall which cases an automatic-only matrix leaves out. Today you will measure coverage, compare two policies on identical inputs and test whether a cost assumption changes the recommendation.</p>
+<h2>3–9 min · Set the assumptions first</h2>
+<p>Coverage is automatic decisions divided by all eligible cases. For this exercise, eligible questions have true labels H or L. Predictions may also be DESK. Count a desk offer separately even if nobody accepts it. These fixtures represent invented outputs of a proposed system. We have no evidence about a deployed model.</p>
+<p>Assign one classroom cost unit per desk offer and a variable cost per wrong page. Correct routes add zero. These weights express priorities for comparison. Actual staffing costs would depend on uptake and handling time. Keep counts visible so the director can challenge the weights.</p>
+<h2>9–16 min · Compare two fixed policies</h2>
+<p>All columns below use the same case order. Predict which policy has higher coverage and which is cheaper when a wrong page costs four units.</p>
+<pre>truth = ["H", "L", "H", "L"]
+base = ["H", "DESK", "DESK", "L"]
+trial = ["H", "H", "H", "L"]
+for routes in (base, trial):
+    assert len(truth) == len(routes)
+    offers = routes.count("DESK")
+    wrong = sum(p != "DESK" and p != t for t, p in zip(truth, routes))
+    print(1 - offers / len(truth), wrong, 4 * wrong + offers)</pre>
+<p>The baseline covers half the questions with two offers and no wrong pages. The candidate covers all four with one wrong page. The scores are two and four. At one unit per wrong page, the candidate would cost one and the baseline two. This reversal makes the cost choice part of the recommendation.</p>
+<h2>16–22 min · Check alignment</h2>
+<p>Ordinary zip stops at the shorter input. The assertion documents an assumption in this fixed example. For unfamiliar inputs, reject mismatched lengths explicitly before scoring. Equal lengths still allow reordered records. Explain how matching by case ID would help, and why you must reject duplicate IDs before indexing.</p>
+<h2>22–28 min · Find a decision boundary</h2>
+<p>Write a loop over integer wrong-page costs from zero through five. Print the cheaper policy or a tie for each weight. Then try a policy that refers every case. Report automatic coverage and whether automatic accuracy can be measured. List one measurement you would need to turn a desk offer into an estimate of staff time.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Describe one priority that favors each policy. State why these four fictional predictions cannot justify adopting a real classifier.</p>
+<p>Save your answer as <code>lesson_132_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#zip">Python 3.12 · zip</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

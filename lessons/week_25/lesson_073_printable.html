@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L073 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L073 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L073 · One record for print and scan</h1>
+<p>Wednesday, Mar 31, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · One record, two readers</h2>
+<p>A branch printer needs a label like BK-007. A scanner expects the ASCII bytes for that same label. Recall how the format specification in an f-string reaches an object. Today you will implement both representations and predict when a record can acquire extra fields.</p>
+<h2>3–9 min · Separate storage from conversion</h2>
+<p>By default, an ordinary user-defined instance can store attributes in an instance dictionary. With <code>__slots__</code> a class can reserve specific storage locations. The class creates descriptors to read and write those locations. A simple slotted subclass of object has no instance dictionary unless it requests one. Assigning an existing slot can still change the record.</p>
+<p>Formatting asks the type’s <code>__format__</code> method for text. The specifier follows the colon inside the field. An empty specifier is a valid request. Calling bytes on our record invokes <code>__bytes__</code>, which must produce bytes. Decide explicitly which text encoding belongs to the scanner contract.</p>
+<h2>9–16 min · Trace the label</h2>
+<p>This example assumes an integer identifier from 0 through 999. Predict the output of each line before tracing. Watch how the scanner uses the same formatting rule as the printer.</p>
+<pre>class Book:
+    __slots__ = ("number",)
+    def __init__(self, number):
+        self.number = number
+    def __format__(self, spec):
+        if spec == "":
+            return str(self.number)
+        if spec == "label":
+            return f"BK-{self.number:03d}"
+        raise ValueError("unknown format")
+    def __bytes__(self):
+        return format(self, "label").encode("ascii")
+book = Book(7)
+print(f"{book} {book:label}", bytes(book))
+book.number = 9
+print(format(book, "label"), hasattr(book, "__dict__"))</pre>
+<p>The default presentation gives 7. The label pads the numeric field to three digits. The b prefix in the displayed bytes representation helps you recognize its type. After reassignment, the label ends in 009 even though there is no instance dictionary.</p>
+<h2>16–22 min · Follow inheritance</h2>
+<p>A subclass with no slots declaration normally gains an instance dictionary. A subclass declaring <code>__slots__ = ()</code> adds no storage and retains the parent’s restriction in this hierarchy. If a base already provides an instance dictionary, a slotted child still inherits it. Two independent bases that both add nonempty instance slot layouts can conflict during class creation.</p>
+<p>Sketch a Book subclass named Special that adds a shelf slot. Compare assigning shelf and assigning a misspelled attribute. What changes when Special omits the slots declaration entirely?</p>
+<h2>22–28 min · Compare the cost</h2>
+<p>Implement the two Special variants in separate scratch examples. Check dictionary presence and attribute writes. For a large catalog, design an experiment comparing both versions with equal inputs. Use Pack 24’s live allocation measurements and repeated access trials. Include the cost of any separate attribute dictionaries. Avoid claiming a fixed saving from the size of one object.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain how to reuse the display rule in the binary conversion. Give a counterexample to the claim that a record with slots cannot change.</p>
+<p>Save your answer as <code>lesson_073_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#object.__slots__">Python 3.12 · Object slots</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

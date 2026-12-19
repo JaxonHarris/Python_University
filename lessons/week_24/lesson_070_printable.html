@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L070 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L070 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L070 · Find the first wrong update</h1>
+<p>Friday, Mar 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Find a wrong answer without a crash</h2>
+<p>Meridian Library assigns a volunteer to the branch with the largest queue. If two queues tie, the earlier branch wins. The program sometimes chooses the wrong branch without raising an exception. Recall how a test can expose a plausible wrong result. Today you will locate the first incorrect state change and design a regression case.</p>
+<h2>3–9 min · Choose the observation</h2>
+<p>A print shows the value you requested when execution reached that line. A debugger lets you pause and ask new questions about the current state. In a normal Python 3.12 setup, <code>breakpoint()</code> invokes a hook that starts pdb by default. A configured hook may select a different debugger or disable the pause. Keep debugger commands on paper today.</p>
+<p>At a pdb prompt, <code>list</code> shows nearby source and <code>p best</code> evaluates a name in the selected frame. A frame holds one active call’s execution state. Use <code>step</code> to follow execution into a Python call or <code>next</code> to advance in the current function. A stop at a line normally occurs before that line executes.</p>
+<h2>9–16 min · Catch the first bad update</h2>
+<p>The function takes a nonempty list of queue sizes and returns a zero-based index. Write the expected winner for each case. Trace the code exactly as supplied, including its defect.</p>
+<pre>def winner(sizes):
+    best = 0
+    for i in range(1, len(sizes)):
+        if sizes[i] &gt;= sizes[best]:
+            best = i
+    return best
+for sizes in ([2, 8, 4], [8, 8, 4], [9]):
+    print(winner(sizes))</pre>
+<p>The first example selects index 1 correctly. The tie also returns 1 even though index 0 arrived first. The single entry returns 0. Starting the loop at 1 is intentional because index 0 is already the initial candidate. The equality case replaces a valid winner.</p>
+<h2>16–22 min · Pause only when needed</h2>
+<p>Number the example starting at 1 on the def line. In a paper session use <code>break 5, sizes[i] == sizes[best]</code> in this example file. Then use <code>continue</code> to run to the next stop. When the tie reaches the assignment, record i, best and the two counts. Use next and compare best again. Explain why a breakpoint on the return alone makes the cause harder to see.</p>
+<p>A plain <code>break</code> lists breakpoints. Use <code>disable 1</code> to keep breakpoint 1 but stop triggering it. Use <code>clear 1</code> to remove it. A temporary breakpoint made with tbreak removes itself after the first hit.</p>
+<h2>22–28 min · Repair the policy</h2>
+<p>In a scratch copy or on paper, change one comparison to preserve the earlier winner. Predict the result on a three-way tie and on a tie followed by a larger queue. Write tests that fail on the original and pass after repair. Explain why a test containing only distinct counts would miss this fault.</p>
+<p>Use <code>return</code> to run until the current function returns and <code>quit</code> to leave debugging. Jump changes which statement runs next and can skip required setup. It has restrictions and cannot undo prior assignments. Use a fresh run for verification.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give the smallest input that reveals the tie fault, its expected index and the first incorrect assignment. Name one command you would use to verify the state immediately before it.</p>
+<p>Save your answer as <code>lesson_070_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/pdb.html#debugger-commands">Python 3.12 · Debugger commands</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

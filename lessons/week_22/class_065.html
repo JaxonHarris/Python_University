@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L065 · Version ranges and compatible builds</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 22</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L065 · Version ranges and compatible builds</h1>
+<p>Friday, Mar 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the two launchers</h2>
+<p>Two launchers now share a Python interpreter. The report still cannot run because two components need different releases of the same package. Today you will separate a version conflict from a missing platform build and show evidence for each conclusion.</p>
+<h2>3–9 min · Read the dependency graph</h2>
+<p>A dependency is something another component needs. Meridian depends directly on catalog and receipts. Each needs the same renderer, so renderer is a transitive dependency of Meridian. Draw these four nodes and point each arrow toward a requirement. In our single environment one renderer must meet both constraints.</p>
+<p>Catalog accepts renderer 2.8 up to but excluding 3.0. Receipts accepts 2.10 up to but excluding 2.12. An inclusive lower bound permits equality. An exclusive upper bound rejects it. Compare integer pairs left to right. Text sorts "2.10" before "2.8" because the character 1 comes before 8. Our pairs model exactly two nonnegative components. Real packaging rules also handle pre-releases and other forms.</p>
+<h2>9–16 min · Find the viable builds</h2>
+<p>Each row represents a version and the target labels that have an approved prebuilt file. Our policy forbids building from source. Predict which versions satisfy both ranges, then predict which remain for arm.</p>
+<pre>builds = [((2, 8), {"arm"}), ((2, 10), {"x86"}),
+          ((2, 11), {"arm"}), ((2, 12), {"arm"})]
+for version, targets in builds:
+    catalog = (2, 8) &lt;= version &lt; (3, 0)
+    receipts = (2, 10) &lt;= version &lt; (2, 12)
+    if catalog and receipts:
+        print(version, "arm" in targets)</pre>
+<p>Both 2.10 and 2.11 meet the numeric requirements. Only 2.11 offers an approved arm build here. The labels are simplified. A real compiled extension also needs a compatible interpreter, binary interface and operating system.</p>
+<h2>16–22 min · Explain a failed search</h2>
+<p>Remove arm from 2.11. There is still a version overlap, but no approved file for that target. Now restore the original builds and change receipts to require at least 3.0 but below 4.0. Can another build of 2.11 help? Identify the earlier decision that now fails.</p>
+<p>A resolver can reconsider a previous choice when a later dependency rules it out. This is backtracking. Suppose an older receipts release still supported renderer 2.11. Explain when choosing it could be allowed and which application tests you would repeat.</p>
+<h2>22–28 min · Choose without guessing</h2>
+<p>Write a function returning all eligible version pairs for one target. Keep the original constraints, reverse the input and return sorted results. Test a target with no releases. Then add an otherwise compatible file at exactly 2.12. State why adding a file cannot override a declared upper bound.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why a list of individually installable packages can still fail as one environment. Give a different remedy for a contradictory range and a missing platform build.</p>
+<p>Save your answer as <code>lesson_065_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Python Standard Library · Common sequence operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_065_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script><!-- course-bar --><script>
+/* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
+   each class page (lessons stay self-contained: no external script files), with
+   {"at": 65, "total": 147, "pack": 22, "guide": "lessons/week_22/README.md", "prev": {"short": "L064", "title": "L064 · Which interpreter runs the report?", "path": "lessons/week_22/class_064.html"}, "next": {"short": "L066", "title": "L066 · Detecting environment drift", "path": "lessons/week_22/class_066.html"}, "task": {"short": "Week 14 lab", "path": "lessons/week_14/lab_week_14.py"}} replaced by that lesson's place in the course. */
+(()=>{
+const D={"at": 65, "total": 147, "pack": 22, "guide": "lessons/week_22/README.md", "prev": {"short": "L064", "title": "L064 · Which interpreter runs the report?", "path": "lessons/week_22/class_064.html"}, "next": {"short": "L066", "title": "L066 · Detecting environment drift", "path": "lessons/week_22/class_066.html"}, "task": {"short": "Week 14 lab", "path": "lessons/week_14/lab_week_14.py"}};
+const root='../../';
+function start(){
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const style=el('style');
+  style.textContent=`
+.pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
+.pu-bar a{color:#fff;text-decoration:none;padding:4px 0}.pu-bar a:hover{text-decoration:underline}
+.pu-bar .pu-home{display:flex;gap:8px;align-items:center;margin-right:auto}
+.pu-bar .pu-where{color:#b9d0c4;font-weight:500}
+.pu-bar .pu-dis{color:#7d9b90}
+.pu-next{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:760px;margin:40px auto 60px;padding:0 20px}
+.pu-next div{background:#fffefa;border:1px solid #d9dfd8;border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pu-next small{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#536660}
+.pu-next b{display:block;font:700 20px Georgia,serif;color:#183733}
+.pu-next span{flex:1;min-width:220px}
+.pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
+.pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
+.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+@media print{.pu-bar,.pu-next{display:none}}`;
+  document.head.append(style);
+
+  const bar=el('nav','',{class:'pu-bar','aria-label':'Course navigation'});
+  const home=el('a','',{href:root+'index.html',class:'pu-home'});
+  home.append(el('span','⌂',{'aria-hidden':'true'}),el('span','Course home'));
+  bar.append(home);
+  bar.append(el('span',`Lesson ${D.at} of ${D.total} · Pack ${D.pack}`,{class:'pu-where'}));
+  bar.append(D.prev?el('a','‹ '+D.prev.short,{href:link(D.prev.path),title:D.prev.title}):el('span','‹ Previous',{class:'pu-dis'}));
+  bar.append(el('a','Pack guide',{href:link(D.guide)}));
+  bar.append(el('a','Study desk',{href:root+'dashboard/index.html'}));
+  bar.append(D.next?el('a',D.next.short+' ›',{href:link(D.next.path),title:D.next.title}):el('span','Last lesson',{class:'pu-dis'}));
+  document.body.prepend(bar);
+
+  // Open Markdown guides in the course reader instead of as raw text.
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+    const raw=a.getAttribute('href');
+    if(/^[a-z]+:/i.test(raw))return;
+    const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
+    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+  });
+
+  // "Up next" card: the next lesson, plus homework or a lab due before it.
+  const card=el('aside','',{class:'pu-next','aria-label':'Up next'});
+  const box=el('div'), text=el('span');
+  text.append(el('small','Up next'));
+  if(D.next){
+    text.append(el('b',D.next.title));
+    box.append(text);
+    if(D.task)box.append(el('a',D.task.short,{href:link(D.task.path),class:'pu-ghost'}));
+    box.append(el('a','Next lesson →',{href:link(D.next.path)}));
+  }else{
+    text.append(el('b','You reached the last lesson. Well done!'));
+    box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  card.append(box);
+  document.body.append(card);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><!-- /course-bar --></body></html>

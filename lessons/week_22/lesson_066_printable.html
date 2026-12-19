@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L066 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L066 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L066 · Detecting environment drift</h1>
+<p>Monday, Mar 22, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Predict tomorrow’s rebuild</h2>
+<p>The library approves renderer 2.11. Next week a newer compatible build appears. If the team keeps only broad version ranges, must a fresh resolution pick the same versions? Today you will compare a reviewed selection with an observed environment and write a reproducibility decision.</p>
+<h2>3–9 min · Separate intent from evidence</h2>
+<p>A project can declare allowed dependencies in pyproject.toml. A resolver selects a compatible graph, including dependencies of dependencies. A lockfile can record resolved choices and artifact information. Some locks describe several targets using conditions. Select the applicable entries before comparing a running environment. An inventory describes what was observed.</p>
+<p>The same version label can have several files. Record target, interpreter, tool version, approved sources and artifact identifiers alongside the selection. A version comparison helps diagnose drift. It cannot prove file identity or safe behavior.</p>
+<h2>9–16 min · Compare the records</h2>
+<p>These dictionaries model one approved target after any conditions have been applied. Both map package names to exact version labels. The reporting policy asks for missing, different and unexpected entries. Predict the names in output order.</p>
+<pre>approved = {"catalog": "4.0", "renderer": "2.11", "font": "1.0"}
+observed = {"catalog": "4.0", "renderer": "2.10", "preview": "1.0"}
+for name in sorted(approved.keys() | observed.keys()):
+    if approved.get(name) != observed.get(name):
+        print(name, approved.get(name, "-"), observed.get(name, "-"))</pre>
+<p>The union includes font and preview even though each appears in only one mapping. Renderer appears once, with two values. We use None for missing lookups because every actual value is a string. Sorting keeps the report stable across insertion orders.</p>
+<h2>16–22 min · Choose a tool for a reason</h2>
+<p>venv provides isolation. pip installs Python packages and can resolve dependencies. Poetry manages Python projects and records selections in poetry.lock. uv offers project and environment workflows with uv.lock. Conda can manage a runtime and native libraries alongside Python packages. An environment.yml may specify broad requirements. Inspect its contents before claiming exact reproduction.</p>
+<p>For a Python-only team already reviewing Poetry lock changes, give one benefit of staying with its current workflow. For a second service that needs a native library, describe what evidence would justify Conda. Compare available builds, team support and the cost of maintaining separate toolchains.</p>
+<h2>22–28 min · Write the decision rule</h2>
+<p>Adapt the loop to return a list of changed names instead of printing. Compare identical mappings, empty mappings and an unexpected package. Under a strict policy, any difference holds the rebuild for review. What happens when both mappings are empty but the application must include catalog? Add that independent requirement.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A colleague copies the virtual environment folder to a different machine. Recommend a repeatable alternative. Include one check for the selected versions and one check that the service actually works.</p>
+<p>Save your answer as <code>lesson_066_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python Standard Library · Mapping types and dict.get</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

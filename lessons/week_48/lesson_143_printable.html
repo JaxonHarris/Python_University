@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L143 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L143 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L143 · Test a staffing assumption</h1>
+<p>Monday, Jul 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A referral is an offer</h2>
+<p>The proposed router offers desk help 80 times in a week. Recall why that number alone cannot predict the queue. Today you will estimate accepted cases, calculate spare staff minutes and identify the assumption that reverses a capacity decision.</p>
+<h2>3–9 min · Keep units attached</h2>
+<p>The acceptance fraction is the share of offers visitors take up. Multiply offers by that fraction to estimate accepted cases. Multiply expected cases by average handling minutes. Add fixed review time for training, escalation checks or reporting. Subtract total minutes needed from the minutes staff have available after their other duties.</p>
+<p>This signed difference is headroom. A positive number means spare minutes in this plan. Zero uses every available minute. A negative number measures a shortfall. A weekly total cannot establish that help is available during an opening-hour rush.</p>
+<h2>9–16 min · Change just one assumption</h2>
+<p>The desk has 300 minutes available for the pilot. Set aside 40 minutes for review and allow five minutes per accepted case. Predict the outcome if acceptance rises from one half to three quarters.</p>
+<pre>from fractions import Fraction
+
+for share in (Fraction(1, 2), Fraction(3, 4)):
+    accepted = 80 * share
+    needed = 40 + 5 * accepted
+    print(accepted, needed, 300 - needed)</pre>
+<p>At half uptake, 40 cases need 200 minutes plus the fixed 40. The desk has 60 spare minutes. At three quarters, 60 cases plus overhead need 340 minutes, leaving a shortage of 40. Neither fraction is a forecast based on live visitors.</p>
+<h2>16–22 min · Find the boundary</h2>
+<p>Subtract overhead from the available time. Divide the remainder by five to find how many whole cases fit. Express that count as a fraction of the 80 offers. For one more accepted case, calculate the deficit. Describe what happens if average handling time rises by a minute.</p>
+<h2>22–28 min · Build a sensitivity table</h2>
+<p>Write a loop over acceptance shares of one quarter, one half and three quarters and handling times of five and seven minutes. Print the inputs and signed headroom for each row. Use exact fractions for expected workloads. If planning for whole appointments, document any rounding before using the result.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain the difference between expected minutes and guaranteed wait time. Give the desk lead one observation that could improve the next estimate.</p>
+<p>Save your answer as <code>lesson_143_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Python 3.12 · Fraction objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L131 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L131 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L131 · Check the denominators</h1>
+<p>Wednesday, Jun 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Which group are we asking about?</h2>
+<p>Recall the difference between predicting H for a location request and predicting L for an hours request. Today you will compute precision and recall for H, recognize undefined results and explain how referrals change the population being measured.</p>
+<h2>3–9 min · Choose the denominator</h2>
+<p>Precision asks what fraction of predicted H routes really needed hours. Divide true positives by true positives plus false positives. Recall asks what fraction of actual H cases were routed to hours. Divide true positives by true positives plus false negatives. The numerator is shared. The populations are different.</p>
+<p>With no predicted H, precision has no denominator. With no actual H, recall has no denominator. Represent either undefined result as None and report the underlying counts. A measured fraction of zero means there were opportunities but none succeeded.</p>
+<h2>9–16 min · Try both empty cases</h2>
+<p>Read the three input counts as true positives, false positives and false negatives. Predict which results are zero and which are missing.</p>
+<pre>def ratio(part, total):
+    return part / total if total else None
+
+for tp, fp, fn in [(3, 1, 3), (0, 0, 2), (0, 2, 0), (0, 0, 0)]:
+    print(ratio(tp, tp + fp), ratio(tp, tp + fn))</pre>
+<p>The first row gives precision 0.75 and recall 0.5. The second has no H predictions and misses two real H cases. The third sends two location questions to hours although no hours questions were asked. The last has neither actual nor predicted H. These are different findings even though all three later rows have zero true positives.</p>
+<h2>16–22 min · Add a desk option</h2>
+<p>Suppose four true H cases yield two H, one L and one DESK. Among the three automatic cases the router finds two of three. Across all four true H cases it automatically reaches the right page twice. Report both populations explicitly. Keep the desk offer separate from a wrong page when estimating costs.</p>
+<h2>22–28 min · Test selective reporting</h2>
+<p>Write a function returning the count of true H cases and how many were routed H across all inputs, including referrals. Try an all-DESK policy and a case list with no H. Compare the results with the automatic-only matrix. Explain how referring hard cases could improve a reported fraction while fewer visitors receive automatic help.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one confusion matrix with undefined precision and measured zero recall. State the operational question each metric answers.</p>
+<p>Save your answer as <code>lesson_131_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#conditional-expressions">Python 3.12 · Conditional expressions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

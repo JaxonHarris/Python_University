@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L055 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L055 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L055 · Style and useful docstrings</h1>
+<p>Friday, Mar 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a public function</h2>
+<p>Meridian Library prints a routing slip for each book. A coworker asks whether a blank branch gets a default or raises an error. Which information should be available without reading every line? Today you will make a function easier to read and verify that a cleanup preserves its public behavior.</p>
+<h2>3–8 min · Distinguish a convention from a rule</h2>
+<p>PEP 8 recommends four spaces per indentation level, lowercase function and variable names separated by underscores, CapWords for classes and uppercase names for constants. Aim for 79 characters per code line and 72 for flowing comments and docstrings. Wrap long expressions inside parentheses. Keep related imports together. Follow established project conventions and consider existing callers before renaming a public API. A style warning alone does not make valid syntax fail.</p>
+<h2>8–16 min · Read a small contract</h2>
+<p>PEP 257 recommends triple double quotes for docstrings. A string literal in the first statement of a function becomes its docstring. For a short operation start with an action verb. For longer documentation add a blank line after the summary and explain decisions a caller needs to know.</p>
+<pre>DEFAULT_BRANCH = "Main"
+def route_label(code, branch=DEFAULT_BRANCH):
+    """Return a routing label for a book.
+     
+    Use the default branch when the supplied name is blank.
+    """
+    destination = branch.strip() or DEFAULT_BRANCH
+    return f"{destination}/{code}"
+print(route_label.__doc__.splitlines()[0])
+print(route_label("A7"), route_label("B4", branch=" Hill "))
+print(route_label("C1", "  "))</pre>
+<p>The call with a keyword shows why renaming branch could break an existing caller. The last case checks a value the summary alone leaves open. A normal comment would help a reader of the source but would never supply the function's docstring.</p>
+<h2>16–21 min · Review the layout</h2>
+<p>The compact listing above saves vertical space. In a working module separate the top-level function from surrounding definitions and statements with two blank lines. Try moving the docstring below the assignment. Inspect <code>route_label.__doc__</code> directly before calling splitlines. Restore the string to its original position.</p>
+<h2>21–28 min · Refactor with evidence</h2>
+<p>In a scratch copy replace the short-circuit expression with a clear if statement. Preserve the signature and original strings. Write three assertions covering an omitted branch, a padded name and whitespace alone. Check both implementations. Add one sentence describing how the code argument is used.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one change that affects readability only and one that could break callers. Explain what an inspection of __doc__ can establish and what requires a behavior test.</p>
+<p>Save your answer as <code>lesson_055_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#documentation-strings">Python Tutorial · Documentation strings</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

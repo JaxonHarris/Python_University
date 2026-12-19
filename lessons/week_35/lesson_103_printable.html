@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L103 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L103 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L103 · Count the right requests</h1>
+<p>Wednesday, May 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · How reliable is the sign?</h2>
+<p>Yesterday the queue rejected two requests. Neither reached the reader. If the reader reports perfect performance, what did the visitors see? Today you will define a service measure that includes every eligible request and classify a small window by hand.</p>
+<h2>3–9 min · Start at the visitor’s request</h2>
+<p>A service level indicator, or SLI, is a measurement of service quality. A service level objective, or SLO, specifies the target for that indicator over a defined window. Meridian chooses the fraction of public lookups that return a correct result within 200 milliseconds. The internal target is at least 99.5 percent for each fixed reporting window. These are classroom choices.</p>
+<p>Count each public request once at entry. Internal attempts to answer the same request share that request ID. Exclude maintenance probes by definition before collecting this sample. A valid answer saying the branch is full is a success. An unknown sign, wrong answer, rejection, timeout or late response is a bad outcome.</p>
+<h2>9–16 min · Keep failures in view</h2>
+<p>Assume each entry below represents one eligible request with a verified outcome. Predict the good request numbers. What if the filter removed rows without a duration first?</p>
+<pre>outcomes = [("ok", 200), ("timeout", None), ("ok", 201),
+            ("rejected", None), ("ok", 50)]
+good = []
+for number, (status, ms) in enumerate(outcomes, start=1):
+    if status == "ok" and ms &lt;= 200:
+        good.append(number)
+print(good, len(good), len(outcomes))</pre>
+<p>Requests 1 and 5 qualify. Two out of five is 40 percent. Short-circuit evaluation skips the duration comparison for the timeout and rejection. They still count in the denominator. Filtering them out would report two successes out of three.</p>
+<h2>16–22 min · Write the measurement rules</h2>
+<p>Draw columns for request ID, final result and elapsed milliseconds. Trace one lookup that succeeds after a second internal attempt. The visitor waited across both attempts. Decide where the timer starts and stops. Explain why counting the attempts as two separate visitor requests changes the question.</p>
+<h2>22–28 min · Implement a small indicator</h2>
+<p>Write a function returning the pair of counts for good and eligible using the sample format. Add a wrong answer returned in one millisecond and a full branch returned correctly in 200 milliseconds. Check the boundary. For no requests, keep both counts at zero and defer any ratio calculation.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Define the denominator in one sentence. Explain why a reader-only log cannot establish the visitor-facing target.</p>
+<p>Save your answer as <code>lesson_103_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#enumerate">Python 3.12 · Enumerating items</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

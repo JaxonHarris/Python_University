@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L053 · Mappings and dollar templates</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 18</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L053 · Mappings and dollar templates</h1>
+<p>Wednesday, Mar 03, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a missing field</h2>
+<p>A preview card has a title and no shelf yet. A final card needs both. What should the clerk see in each case? Today you will choose between strict formatting and a preview that keeps missing information visible.</p>
+<h2>3–8 min · Compare the layouts</h2>
+<p>With <code>"{title}".format(title="Map")</code> the keyword supplies a named field. Passing <code>**record</code> supplies keywords from a dictionary. With <code>format_map(record)</code> Python uses the supplied mapping directly. A dictionary subclass can define <code>__missing__</code> to provide a fallback on lookup. A dollar template uses another grammar. Write <code>$title</code> for a field, <code>${title}s</code> to separate the name from a suffix and <code>$$</code> for one literal dollar sign. Keep the layout under your control.</p>
+<h2>8–17 min · Trace three lookups</h2>
+<p>Predict which lines display a placeholder, which display a fallback and which trigger an exception. Compare the mapping used at each step.</p>
+<pre>from string import Template
+class Preview(dict):
+    def __missing__(self, key):
+        return f"[{key} pending]"
+record = Preview(title="Map")
+layout = "{title} at {shelf}"
+print(layout.format_map(record))
+try:
+    print(layout.format(**record))
+except KeyError as error:
+    print("missing", error.args[0])
+card = Template("$title at $shelf")
+print(card.safe_substitute(dict(record)))
+record["shelf"] = "B4"
+print(card.substitute(record))</pre>
+<p>The direct lookup reaches the fallback. Keyword expansion supplies only stored entries, leaving shelf unavailable. Converting to a plain dictionary for the preview also removes the custom lookup behavior. The template keeps the unresolved dollar field visible. The last call has all required values.</p>
+<h2>17–22 min · Test a strict card</h2>
+<p>Move the last substitution before the shelf assignment and use a plain dictionary. Catch KeyError. Try the same call with the Preview object. Its fallback can hide a missing field even from substitute. For final output, explicitly check required keys and values. The method name safe_substitute describes tolerance of missing fields. It provides no HTML escaping.</p>
+<h2>22–28 min · Build a review queue</h2>
+<p>Write two functions for ordinary dictionaries. One previews title and branch with visible unresolved fields. The other raises ValueError for a missing or blank string before making the final card. Try an empty dictionary, a blank branch and a title containing dollar signs. Confirm that a supplied value is inserted once.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>When does direct mapping lookup produce a different answer from keyword expansion? Explain why a successful preview alone cannot prove a card is complete.</p>
+<p>Save your answer as <code>lesson_053_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/string.html#template-strings">Python Standard Library · Template strings</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_053_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script><!-- course-bar --><script>
+/* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
+   each class page (lessons stay self-contained: no external script files), with
+   {"at": 53, "total": 147, "pack": 18, "guide": "lessons/week_18/README.md", "prev": {"short": "L052", "title": "L052 · Field width and precision", "path": "lessons/week_18/class_052.html"}, "next": {"short": "L054", "title": "L054 · HTML text and JSON exports", "path": "lessons/week_18/class_054.html"}, "task": null} replaced by that lesson's place in the course. */
+(()=>{
+const D={"at": 53, "total": 147, "pack": 18, "guide": "lessons/week_18/README.md", "prev": {"short": "L052", "title": "L052 · Field width and precision", "path": "lessons/week_18/class_052.html"}, "next": {"short": "L054", "title": "L054 · HTML text and JSON exports", "path": "lessons/week_18/class_054.html"}, "task": null};
+const root='../../';
+function start(){
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const style=el('style');
+  style.textContent=`
+.pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
+.pu-bar a{color:#fff;text-decoration:none;padding:4px 0}.pu-bar a:hover{text-decoration:underline}
+.pu-bar .pu-home{display:flex;gap:8px;align-items:center;margin-right:auto}
+.pu-bar .pu-where{color:#b9d0c4;font-weight:500}
+.pu-bar .pu-dis{color:#7d9b90}
+.pu-next{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:760px;margin:40px auto 60px;padding:0 20px}
+.pu-next div{background:#fffefa;border:1px solid #d9dfd8;border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pu-next small{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#536660}
+.pu-next b{display:block;font:700 20px Georgia,serif;color:#183733}
+.pu-next span{flex:1;min-width:220px}
+.pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
+.pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
+.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+@media print{.pu-bar,.pu-next{display:none}}`;
+  document.head.append(style);
+
+  const bar=el('nav','',{class:'pu-bar','aria-label':'Course navigation'});
+  const home=el('a','',{href:root+'index.html',class:'pu-home'});
+  home.append(el('span','⌂',{'aria-hidden':'true'}),el('span','Course home'));
+  bar.append(home);
+  bar.append(el('span',`Lesson ${D.at} of ${D.total} · Pack ${D.pack}`,{class:'pu-where'}));
+  bar.append(D.prev?el('a','‹ '+D.prev.short,{href:link(D.prev.path),title:D.prev.title}):el('span','‹ Previous',{class:'pu-dis'}));
+  bar.append(el('a','Pack guide',{href:link(D.guide)}));
+  bar.append(el('a','Study desk',{href:root+'dashboard/index.html'}));
+  bar.append(D.next?el('a',D.next.short+' ›',{href:link(D.next.path),title:D.next.title}):el('span','Last lesson',{class:'pu-dis'}));
+  document.body.prepend(bar);
+
+  // Open Markdown guides in the course reader instead of as raw text.
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+    const raw=a.getAttribute('href');
+    if(/^[a-z]+:/i.test(raw))return;
+    const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
+    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+  });
+
+  // "Up next" card: the next lesson, plus homework or a lab due before it.
+  const card=el('aside','',{class:'pu-next','aria-label':'Up next'});
+  const box=el('div'), text=el('span');
+  text.append(el('small','Up next'));
+  if(D.next){
+    text.append(el('b',D.next.title));
+    box.append(text);
+    if(D.task)box.append(el('a',D.task.short,{href:link(D.task.path),class:'pu-ghost'}));
+    box.append(el('a','Next lesson →',{href:link(D.next.path)}));
+  }else{
+    text.append(el('b','You reached the last lesson. Well done!'));
+    box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  card.append(box);
+  document.body.append(card);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><!-- /course-bar --></body></html>

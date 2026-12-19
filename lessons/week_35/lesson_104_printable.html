@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L104 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L104 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L104 · Compute an error budget</h1>
+<p>Thursday, May 13, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Is one failure allowed?</h2>
+<p>Compare one bad result in 199 requests with one in 200. Both success rates may display as 99.5 percent at one decimal place. Today you will decide precisely which windows meet the target and how much room remains for failures.</p>
+<h2>3–9 min · Convert the objective to whole events</h2>
+<p>At least 99.5 percent good means at most 0.5 percent bad. That allowance is one event per 200 eligible requests. For a complete window containing n requests, the largest allowed number of bad events is n divided by 200, rounded down. A partial failure cannot occur in this event model.</p>
+<p>Call that allowance the error budget. Subtract observed bad events to obtain a signed balance. A negative value measures the overrun. A zero balance meets the target exactly in terms of allowed whole failures. It leaves no spare failure at this fixed volume. For small samples even a perfect run may have zero allowance.</p>
+<h2>9–16 min · Compare exact decisions</h2>
+<p>Predict which windows pass before looking at a rounded percentage. Assume valid counts and a nonempty window.</p>
+<pre>for total, bad in [(199, 1), (200, 1), (400, 1), (400, 3)]:
+    allowance = total // 200
+    balance = allowance - bad
+    meets = 200 * bad &lt;= total
+    print(total, bad, balance, meets)</pre>
+<p>The first window exceeds its allowance by one. The second uses its entire allowance. The third has one event left. The fourth exceeds its allowance by one. Multiplying both sides of the rate comparison by the positive denominator avoids a rounding decision.</p>
+<h2>16–22 min · Keep the window fixed</h2>
+<p>Suppose yesterday had 100 requests with one failure and today had 100 with none. Calculate the daily decisions and then the pooled decision. These reports answer different questions. Combining days after seeing the results can hide a missed daily target. Choose the reporting window in advance.</p>
+<h2>22–28 min · Generalize the arithmetic</h2>
+<p>Write a function for a different internal target of at least 98 percent good. Express its allowance using whole-number division. Test sizes 49, 50 and 100 with one bad event. Add guards for zero volume and for a bad count greater than the total. Explain why a zero denominator cannot prove success.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give a complete window that meets the objective with no spare failures. Describe the difference between meeting the target and having room for additional risk.</p>
+<p>Save your answer as <code>lesson_104_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations">Python 3.12 · Floor division</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

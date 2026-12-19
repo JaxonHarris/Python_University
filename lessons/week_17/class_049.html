@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L049 · Search, match and fullmatch</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 17</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L049 · Search, match and fullmatch</h1>
+<p>Thursday, Feb 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Choose the question</h2>
+<p>Meridian Library receives the note <code>return BK-072 today</code>. A clerk needs to locate a code inside that note. A scanner needs to accept only a complete code. Would the same yes or no answer help both? Today you will distinguish searching, prefix matching and validation.</p>
+<h2>3–8 min · Build a pattern</h2>
+<p>A regular expression describes text to match. In <code>r"BK-[0-9]{3}"</code> the letters and hyphen are literal. A character class selects one character from a set. The braces repeat that class exactly three times. A raw string leaves backslashes for the regex parser. For example, <code>r"\."</code> matches a literal dot. An unescaped dot normally matches any character except a newline.</p>
+<h2>8–16 min · Compare three methods</h2>
+<p>Compile the pattern once for reuse. Each method returns a match object on success and None on failure. Predict one row of three booleans for each input.</p>
+<pre>import re
+code = re.compile(r"BK-[0-9]{3}")
+for text in ["BK-072", "see BK-072", "BK-072!", "BK-072\n"]:
+    print(bool(code.search(text)), bool(code.match(text)), bool(code.fullmatch(text)))
+print(bool(re.match(r"^BK-[0-9]{3}$", "BK-072\n")))
+print(bool(re.fullmatch(r"\d", "７")), bool(re.fullmatch(r"[0-9]", "７")))</pre>
+<p>Search finds the first occurrence anywhere. Match requires a start at position zero here. Fullmatch requires the whole input. Only the first sample passes all three. A dollar anchor can also match just before a final newline, so the separate anchored check succeeds. The final line compares Unicode decimal digits with an ASCII range. The fullwidth seven passes only the first check.</p>
+<h2>16–21 min · Adjust the length</h2>
+<p>Replace the braces with <code>{2,4}</code> and test one through five digits. The bounds include both endpoints. Compare with <code>?</code> for zero or one, <code>*</code> for zero or more and <code>+</code> for one or more. Explain why a star would allow an empty numeric part.</p>
+<h2>21–28 min · Write a shelf rule</h2>
+<p>Accept one uppercase ASCII letter, a literal dot and two to four ASCII digits. Predict results for A.07, A-07, a.07, A.7 and A.12345. Add a case with a trailing newline and another with a fullwidth digit. Write assertions using fullmatch. Keep the original text unchanged.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give a string that passes match and fails fullmatch. Explain why silently stripping input would change this validation contract.</p>
+<p>Save your answer as <code>lesson_049_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.fullmatch">Python Standard Library · re.fullmatch</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_049_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script><!-- course-bar --><script>
+/* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
+   each class page (lessons stay self-contained: no external script files), with
+   {"at": 49, "total": 147, "pack": 17, "guide": "lessons/week_17/README.md", "prev": {"short": "L048", "title": "L048 · Metaclasses and class keywords", "path": "lessons/week_16/class_048.html"}, "next": {"short": "L050", "title": "L050 · Named groups and match positions", "path": "lessons/week_17/class_050.html"}, "task": {"short": "Homework HW-019", "path": "lessons/week_16/hw_019.py"}} replaced by that lesson's place in the course. */
+(()=>{
+const D={"at": 49, "total": 147, "pack": 17, "guide": "lessons/week_17/README.md", "prev": {"short": "L048", "title": "L048 · Metaclasses and class keywords", "path": "lessons/week_16/class_048.html"}, "next": {"short": "L050", "title": "L050 · Named groups and match positions", "path": "lessons/week_17/class_050.html"}, "task": {"short": "Homework HW-019", "path": "lessons/week_16/hw_019.py"}};
+const root='../../';
+function start(){
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const style=el('style');
+  style.textContent=`
+.pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
+.pu-bar a{color:#fff;text-decoration:none;padding:4px 0}.pu-bar a:hover{text-decoration:underline}
+.pu-bar .pu-home{display:flex;gap:8px;align-items:center;margin-right:auto}
+.pu-bar .pu-where{color:#b9d0c4;font-weight:500}
+.pu-bar .pu-dis{color:#7d9b90}
+.pu-next{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:760px;margin:40px auto 60px;padding:0 20px}
+.pu-next div{background:#fffefa;border:1px solid #d9dfd8;border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pu-next small{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#536660}
+.pu-next b{display:block;font:700 20px Georgia,serif;color:#183733}
+.pu-next span{flex:1;min-width:220px}
+.pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
+.pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
+.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+@media print{.pu-bar,.pu-next{display:none}}`;
+  document.head.append(style);
+
+  const bar=el('nav','',{class:'pu-bar','aria-label':'Course navigation'});
+  const home=el('a','',{href:root+'index.html',class:'pu-home'});
+  home.append(el('span','⌂',{'aria-hidden':'true'}),el('span','Course home'));
+  bar.append(home);
+  bar.append(el('span',`Lesson ${D.at} of ${D.total} · Pack ${D.pack}`,{class:'pu-where'}));
+  bar.append(D.prev?el('a','‹ '+D.prev.short,{href:link(D.prev.path),title:D.prev.title}):el('span','‹ Previous',{class:'pu-dis'}));
+  bar.append(el('a','Pack guide',{href:link(D.guide)}));
+  bar.append(el('a','Study desk',{href:root+'dashboard/index.html'}));
+  bar.append(D.next?el('a',D.next.short+' ›',{href:link(D.next.path),title:D.next.title}):el('span','Last lesson',{class:'pu-dis'}));
+  document.body.prepend(bar);
+
+  // Open Markdown guides in the course reader instead of as raw text.
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+    const raw=a.getAttribute('href');
+    if(/^[a-z]+:/i.test(raw))return;
+    const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
+    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+  });
+
+  // "Up next" card: the next lesson, plus homework or a lab due before it.
+  const card=el('aside','',{class:'pu-next','aria-label':'Up next'});
+  const box=el('div'), text=el('span');
+  text.append(el('small','Up next'));
+  if(D.next){
+    text.append(el('b',D.next.title));
+    box.append(text);
+    if(D.task)box.append(el('a',D.task.short,{href:link(D.task.path),class:'pu-ghost'}));
+    box.append(el('a','Next lesson →',{href:link(D.next.path)}));
+  }else{
+    text.append(el('b','You reached the last lesson. Well done!'));
+    box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  card.append(box);
+  document.body.append(card);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><!-- /course-bar --></body></html>

@@ -185,6 +185,6 @@ In two or three sentences: **Give the type of `Card` and the type of `Card()`. N
 
 **Reading** (free, official, about 10 minutes): [Creating the class object](https://docs.python.org/3/reference/datamodel.html#creating-the-class-object) in the Python data model. Find the numbered steps that `type.__new__` runs after it creates the class object, and the paragraph on how it copies the namespace. Pairs with Sections 2 and 4.
 
-**Coming up:** HW-019, the branch label factory, is due **{date:homework-HW-019}, 11:59 p.m. CT**. The Pack 16 lab, a Meridian card registry built with a metaclass and cooperative hooks, and the Pack 16 quiz are on **{date:lab-Week-16}**. Pack 17 starts on {date:class-L049} with Lesson 049, on search, match and fullmatch.
+**Coming up:** HW-019, the branch label factory, is due **{date:homework-HW-019}, 11:59 p.m. CT**. The Pack 16 lab, a Meridian card registry built with a metaclass and cooperative hooks, and the Pack 16 quiz are on **{date:lab-Week-16}**. Pack 17 starts on {date:class-L049} with [Lesson 049: search, match and fullmatch](../week_17/class_049.html).
 
 Python Data Model · Creating the class object | https://docs.python.org/3/reference/datamodel.html#creating-the-class-object

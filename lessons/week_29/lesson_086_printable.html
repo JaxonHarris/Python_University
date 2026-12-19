@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L086 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L086 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L086 · Move results between processes</h1>
+<p>Monday, Apr 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Split a large calculation</h2>
+<p>Meridian’s branch summaries spend most of their time running Python arithmetic. Recall the GIL constraint on ordinary CPython 3.12 threads. Today you will decide when separate processes are worthwhile and trace a result from a worker to its parent.</p>
+<h2>3–9 min · Identify the boundary</h2>
+<p>A process normally has its own address space and interpreter. Separate workers can execute Python calculations on different cores. Starting them and transferring data costs time. A tiny calculation can easily take longer in another process than in the caller.</p>
+<p>Interprocess communication, or IPC, moves information across this boundary. A Pipe connects two endpoints. A multiprocessing Queue supports coordinated messages from several producers or consumers. Sending ordinary Python objects through these interfaces uses serialization. Use only trusted local peers. A received mutable list is a reconstructed object, so editing it does not update the sender’s original list.</p>
+<h2>9–16 min · Inspect one message</h2>
+<p>This first example uses both ends of a real local pipe in one process to isolate message behavior. It is a small message, well within the pipe buffer. Predict the effect of changing the original list after send returns.</p>
+<pre>from multiprocessing import Pipe
+receive, send = Pipe(duplex=False)
+counts = [2, 5]
+try:
+    send.send(("Bay", counts))
+    counts.append(4)
+    if not receive.poll(2):
+        raise TimeoutError("missing result")
+    branch, delivered = receive.recv()
+    print(branch, sum(delivered), sum(counts))
+    print(delivered is counts)
+finally:
+    send.close()
+    receive.close()</pre>
+<p>The message carries the two original counts, totaling seven. The local total becomes eleven. Identity differs even in this single-process demonstration. A multiprocessing Queue can use a feeder thread, so avoid mutating a message after putting it on a queue.</p>
+<h2>16–22 min · Move the sender</h2>
+<p>Follow the separate worker in the pack guide. A spawn-based child imports the main module. Define the target at module level and guard process creation with the main check. Otherwise importing the script can start more workers. The parent closes its duplicate sending end, reads the result and checks the worker’s exit status.</p>
+<p>With a result queue, joining a producer before draining its output can deadlock if buffered data cannot flush. Plan the expected number of results, time limits and failure path. A timed join only limits how long the caller waits. It does not cancel the work.</p>
+<h2>22–28 min · Design the handoff</h2>
+<p>On paper divide four synthetic batches among two processes. Give every batch an ID and specify how to detect a missing result or a duplicate. Explain how to reconstruct input order if results arrive out of order. Compare sending many individual rows with sending a compact subtotal.</p>
+<p>A process pool can reuse workers for repeated jobs. Shared memory can avoid some copying for large buffers, but ownership, synchronization and cleanup become explicit responsibilities. State which option fits a small set of branch totals and which measurement could change your choice.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Why can a separate process help CPU-heavy work? Identify one cost, one reason for the main guard and one way the parent can detect an incomplete result.</p>
+<p>Save your answer as <code>lesson_086_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/multiprocessing.html#pipes-and-queues">Python 3.12 · Pipes and queues</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

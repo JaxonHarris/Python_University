@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L119 · Match fields to purposes</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 40</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L119 · Match fields to purposes</h1>
+<p>Friday, Jun 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A new use for old data</h2>
+<p>A manager proposes sending the incident trace to a staffing analyst. Recall which fields the trace contains. What does the analyst actually need to estimate demand by branch? Today you will compare the observed field set with a purpose-specific rule and report two different kinds of mismatch.</p>
+<h2>3–9 min · Separate necessity from permission</h2>
+<p>A purpose should describe a decision someone will make. For staffing, a branch and daily visit count may be essential. A broad shift label might be useful for a particular approved analysis. A request token contributes nothing to a daily total.</p>
+<p>List required fields and permitted fields independently. Every required field must also be permitted. An optional permitted field can still deserve removal when a particular report does not need it. If no rule exists, pause the transfer for owner review. Do not treat a missing rule as unrestricted permission.</p>
+<h2>9–16 min · Read the direction of subtraction</h2>
+<p>Predict both lists. Check whether omitting an optional field would change either one.</p>
+<pre>required = {"branch", "visits"}
+permitted = required | {"shift"}
+observed = {"branch", "shift", "token"}
+print(sorted(required - observed))
+print(sorted(observed - permitted))</pre>
+<p>Visits is missing. Token is extra. The first difference tests whether the analyst can do the task. The second checks whether the actual copy crosses the approved boundary. Removing shift changes neither result. Replacing token with visits solves both set differences for this example.</p>
+<h2>16–22 min · Challenge a clean result</h2>
+<p>A branch field contains a full free-text staff note. Its name still passes the field comparison. Write down a value rule that could catch the problem, such as checking membership in an approved branch directory. Consider the consequences of silently dropping every unrecognized branch from the counts.</p>
+<h2>22–28 min · Review two purposes</h2>
+<p>Build a dictionary of rules for staffing and incident diagnosis. Give the second purpose permission to use a token. Write a function to reject inconsistent rules where required fields are outside the permitted set. Try a missing purpose and a defined purpose that permits no fields. Explain why the two findings need different responses.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A transfer is missing one required field and includes two unnecessary ones. Give the owner one action for each defect. Name something the set comparison cannot verify.</p>
+<p>Save your answer as <code>lesson_119_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_119_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script><!-- course-bar --><script>
+/* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
+   each class page (lessons stay self-contained: no external script files), with
+   {"at": 119, "total": 147, "pack": 40, "guide": "lessons/week_40/README.md", "prev": {"short": "L118", "title": "L118 · Follow a field through copies", "path": "lessons/week_40/class_118.html"}, "next": {"short": "L120", "title": "L120 · Test for distinctive combinations", "path": "lessons/week_40/class_120.html"}, "task": {"short": "Week 25 lab", "path": "lessons/week_25/lab_week_25.py"}} replaced by that lesson's place in the course. */
+(()=>{
+const D={"at": 119, "total": 147, "pack": 40, "guide": "lessons/week_40/README.md", "prev": {"short": "L118", "title": "L118 · Follow a field through copies", "path": "lessons/week_40/class_118.html"}, "next": {"short": "L120", "title": "L120 · Test for distinctive combinations", "path": "lessons/week_40/class_120.html"}, "task": {"short": "Week 25 lab", "path": "lessons/week_25/lab_week_25.py"}};
+const root='../../';
+function start(){
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const style=el('style');
+  style.textContent=`
+.pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
+.pu-bar a{color:#fff;text-decoration:none;padding:4px 0}.pu-bar a:hover{text-decoration:underline}
+.pu-bar .pu-home{display:flex;gap:8px;align-items:center;margin-right:auto}
+.pu-bar .pu-where{color:#b9d0c4;font-weight:500}
+.pu-bar .pu-dis{color:#7d9b90}
+.pu-next{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:760px;margin:40px auto 60px;padding:0 20px}
+.pu-next div{background:#fffefa;border:1px solid #d9dfd8;border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pu-next small{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#536660}
+.pu-next b{display:block;font:700 20px Georgia,serif;color:#183733}
+.pu-next span{flex:1;min-width:220px}
+.pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
+.pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
+.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+@media print{.pu-bar,.pu-next{display:none}}`;
+  document.head.append(style);
+
+  const bar=el('nav','',{class:'pu-bar','aria-label':'Course navigation'});
+  const home=el('a','',{href:root+'index.html',class:'pu-home'});
+  home.append(el('span','⌂',{'aria-hidden':'true'}),el('span','Course home'));
+  bar.append(home);
+  bar.append(el('span',`Lesson ${D.at} of ${D.total} · Pack ${D.pack}`,{class:'pu-where'}));
+  bar.append(D.prev?el('a','‹ '+D.prev.short,{href:link(D.prev.path),title:D.prev.title}):el('span','‹ Previous',{class:'pu-dis'}));
+  bar.append(el('a','Pack guide',{href:link(D.guide)}));
+  bar.append(el('a','Study desk',{href:root+'dashboard/index.html'}));
+  bar.append(D.next?el('a',D.next.short+' ›',{href:link(D.next.path),title:D.next.title}):el('span','Last lesson',{class:'pu-dis'}));
+  document.body.prepend(bar);
+
+  // Open Markdown guides in the course reader instead of as raw text.
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+    const raw=a.getAttribute('href');
+    if(/^[a-z]+:/i.test(raw))return;
+    const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
+    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+  });
+
+  // "Up next" card: the next lesson, plus homework or a lab due before it.
+  const card=el('aside','',{class:'pu-next','aria-label':'Up next'});
+  const box=el('div'), text=el('span');
+  text.append(el('small','Up next'));
+  if(D.next){
+    text.append(el('b',D.next.title));
+    box.append(text);
+    if(D.task)box.append(el('a',D.task.short,{href:link(D.task.path),class:'pu-ghost'}));
+    box.append(el('a','Next lesson →',{href:link(D.next.path)}));
+  }else{
+    text.append(el('b','You reached the last lesson. Well done!'));
+    box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  card.append(box);
+  document.body.append(card);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><!-- /course-bar --></body></html>

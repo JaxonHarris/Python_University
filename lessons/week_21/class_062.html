@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L062 · Risk and decision records</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 21</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L062 · Risk and decision records</h1>
+<p>Tuesday, Mar 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the backport</h2>
+<p>The stable release needs a fix whose helper is missing. What must happen first? Today you will distinguish risks from blockers, compare alternatives and write a decision that another maintainer can revisit.</p>
+<h2>3–8 min · Name the uncertainty</h2>
+<p>A dependency is something the work relies on, such as a tested converter. An assumption is something you provisionally believe, such as every branch using the same record layout. A risk is an uncertain event with consequences. A blocker already stops a required step. Record the owner, evidence, likelihood, impact, mitigation, next check and trigger for escalation. Revisit the record as evidence changes.</p>
+<h2>8–16 min · Compare two choices</h2>
+<p>Meridian estimates time spent over one release. The direct fix costs one hour and has a one-in-four chance of eight extra hours of rework. A staged fix costs two hours and has a one-in-ten chance of five extra hours. Assume one possible rework event per option. Predict each expected total and identify the missing release condition.</p>
+<pre>def expected_hours(planned, chance, rework):
+    return planned + chance * rework
+print(expected_hours(1, 0.25, 8))
+print(expected_hours(2, 0.10, 5))
+checks = {"backup": True, "restore test": False}
+print(bool(checks) and all(checks.values()))
+print([name for name, passed in checks.items() if not passed])</pre>
+<p>The estimates are three and two and a half hours. Averages cannot guarantee a deadline. Meridian requires a successful restore test before either release. Its absence blocks the release even when an option looks attractive. The guard against an empty dictionary prevents vacuous success. A real checklist must also verify every required key is present.</p>
+<h2>16–21 min · Challenge the estimate</h2>
+<p>Change the direct option's probability to one in ten. Recalculate and explain why the preference changes. Identify evidence you would seek before trusting that estimate. Discuss how duplicated fixes across two release branches could increase future maintenance effort.</p>
+<h2>21–28 min · Write a decision record</h2>
+<p>Give the record a date and owner. State the goal, alternatives, assumption, estimate, decision, consequence and review trigger. Assign the restore test to the release engineer. If it still fails at the deadline, escalate to the release lead. Write two updates. Give maintainers the failing check and next diagnostic. Give desk staff the service impact and next update time.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Which fact blocks release right now? Which estimate could change the implementation choice? Explain why recording the rejected alternative helps the next maintainer.</p>
+<p>Save your answer as <code>lesson_062_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/functions.html#all">Python Built-in Functions · all</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_062_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script><!-- course-bar --><script>
+/* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
+   each class page (lessons stay self-contained: no external script files), with
+   {"at": 62, "total": 147, "pack": 21, "guide": "lessons/week_21/README.md", "prev": {"short": "L061", "title": "L061 · Branches and release history", "path": "lessons/week_21/class_061.html"}, "next": {"short": "L063", "title": "L063 · Reviewing AI-assisted changes", "path": "lessons/week_21/class_063.html"}, "task": null} replaced by that lesson's place in the course. */
+(()=>{
+const D={"at": 62, "total": 147, "pack": 21, "guide": "lessons/week_21/README.md", "prev": {"short": "L061", "title": "L061 · Branches and release history", "path": "lessons/week_21/class_061.html"}, "next": {"short": "L063", "title": "L063 · Reviewing AI-assisted changes", "path": "lessons/week_21/class_063.html"}, "task": null};
+const root='../../';
+function start(){
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const style=el('style');
+  style.textContent=`
+.pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
+.pu-bar a{color:#fff;text-decoration:none;padding:4px 0}.pu-bar a:hover{text-decoration:underline}
+.pu-bar .pu-home{display:flex;gap:8px;align-items:center;margin-right:auto}
+.pu-bar .pu-where{color:#b9d0c4;font-weight:500}
+.pu-bar .pu-dis{color:#7d9b90}
+.pu-next{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:760px;margin:40px auto 60px;padding:0 20px}
+.pu-next div{background:#fffefa;border:1px solid #d9dfd8;border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pu-next small{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#536660}
+.pu-next b{display:block;font:700 20px Georgia,serif;color:#183733}
+.pu-next span{flex:1;min-width:220px}
+.pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
+.pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
+.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+@media print{.pu-bar,.pu-next{display:none}}`;
+  document.head.append(style);
+
+  const bar=el('nav','',{class:'pu-bar','aria-label':'Course navigation'});
+  const home=el('a','',{href:root+'index.html',class:'pu-home'});
+  home.append(el('span','⌂',{'aria-hidden':'true'}),el('span','Course home'));
+  bar.append(home);
+  bar.append(el('span',`Lesson ${D.at} of ${D.total} · Pack ${D.pack}`,{class:'pu-where'}));
+  bar.append(D.prev?el('a','‹ '+D.prev.short,{href:link(D.prev.path),title:D.prev.title}):el('span','‹ Previous',{class:'pu-dis'}));
+  bar.append(el('a','Pack guide',{href:link(D.guide)}));
+  bar.append(el('a','Study desk',{href:root+'dashboard/index.html'}));
+  bar.append(D.next?el('a',D.next.short+' ›',{href:link(D.next.path),title:D.next.title}):el('span','Last lesson',{class:'pu-dis'}));
+  document.body.prepend(bar);
+
+  // Open Markdown guides in the course reader instead of as raw text.
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+    const raw=a.getAttribute('href');
+    if(/^[a-z]+:/i.test(raw))return;
+    const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
+    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+  });
+
+  // "Up next" card: the next lesson, plus homework or a lab due before it.
+  const card=el('aside','',{class:'pu-next','aria-label':'Up next'});
+  const box=el('div'), text=el('span');
+  text.append(el('small','Up next'));
+  if(D.next){
+    text.append(el('b',D.next.title));
+    box.append(text);
+    if(D.task)box.append(el('a',D.task.short,{href:link(D.task.path),class:'pu-ghost'}));
+    box.append(el('a','Next lesson →',{href:link(D.next.path)}));
+  }else{
+    text.append(el('b','You reached the last lesson. Well done!'));
+    box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  card.append(box);
+  document.body.append(card);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><!-- /course-bar --></body></html>

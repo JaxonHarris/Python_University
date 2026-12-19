@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L121 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L121 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L121 · Project a minimal report</h1>
+<p>Tuesday, Jun 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The smaller report</h2>
+<p>Recall the difference between an optional permitted field and a required one. Meridian needs only a branch code and visit count to staff the desk tomorrow. Today you will build a new report row that carries exactly those fields and rejects misleading values.</p>
+<h2>3–9 min · Start from the decision</h2>
+<p>Data minimization asks what information is necessary for the intended task. Start with the output the analyst needs and work backward. If daily totals suffice, the report should not carry event-level tokens. Where possible, compute totals near the source so the analyst never receives individual events.</p>
+<p>Projection selects fields. Aggregation combines observations. Selecting branch and visits from an already summarized record is projection. Counting individual visits per branch is aggregation. A projection alone cannot turn raw events into a reliable daily total.</p>
+<h2>9–16 min · Select the permitted shape</h2>
+<p>The source has already counted the visits. Predict what happens to a newly introduced source field. Then decide whether a Boolean count should pass.</p>
+<pre>def staffing(row):
+    if row.get("branch") not in ("Bay", "Hill"):
+        raise ValueError("branch")
+    count = row.get("visits")
+    if type(count) is not int or count &lt; 0:
+        raise ValueError("visits")
+    return {k: row[k] for k in ("branch", "visits")}
+
+source = {"branch": "Bay", "visits": 0, "trace": "T7"}
+report = staffing(source)
+print(report)
+print("trace" in source, "trace" in report)</pre>
+<p>Zero visits is valid. The original trace remains in the source only. Selecting fields by name keeps later additions out of this report. An exact integer check also rejects True. The new dictionary contains immutable scalar values. If you selected a whole nested dictionary, it might still carry unnecessary detail.</p>
+<h2>16–22 min · Challenge the input</h2>
+<p>Trace an absent count, the string zero and an unrecognized branch. Identify where each fails. A missing count does not mean the desk received no visits. A new legitimate branch may require an owner to update the directory. Propose a diagnostic message that identifies a failing field without printing the entire record.</p>
+<h2>22–28 min · Write a report test</h2>
+<p>Create a test that adds an unexpected field, checks the entire output dictionary and verifies that the source remains unchanged. Then test a branch whose value is a sentence. Explain why checking just the output key set would miss this error.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Distinguish projection from aggregation in one example. Give one reason the original source still needs a separate retention decision.</p>
+<p>Save your answer as <code>lesson_121_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries">Python 3.12 · Dictionary comprehensions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

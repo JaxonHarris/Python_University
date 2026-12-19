@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L133 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L133 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L133 · Compare outcomes by channel</h1>
+<p>Friday, Jun 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · One number for two desks</h2>
+<p>The FAQ router makes nine automatic choices in ten cases. Recall why this figure alone cannot establish that visitors reached the right page. Today you will break coverage down by channel and check whether a combined result hides a service gap.</p>
+<h2>3–9 min · Define a useful comparison</h2>
+<p>A subgroup is a subset selected by a stated characteristic. Meridian compares two interfaces, web and kiosk. Both offer the hours page H, the location page L and the DESK option. The channel describes how a request arrived. It supplies no evidence about a visitor’s identity.</p>
+<p>For each channel count all eligible requests, automatic routes and wrong automatic routes. Divide automatic by eligible to find coverage. Divide wrong automatic by automatic to get the error fraction among automatic choices. Keep the counts beside the rates. No automatic choices means the latter fraction is undefined.</p>
+<h2>9–16 min · Reconstruct the headline</h2>
+<p>Predict the coverage of each channel. Which channel received the only desk offer? Each row represents one eligible request.</p>
+<pre>from collections import defaultdict
+
+rows = [("web", "H")] * 8 + [("kiosk", "L"), ("kiosk", "DESK")]
+groups = defaultdict(list)
+for channel, result in rows:
+    groups[channel].append(result)
+for channel, results in sorted(groups.items()):
+    automatic = sum(r != "DESK" for r in results)
+    print(channel, automatic, len(results), automatic / len(results))</pre>
+<p>The kiosk gets one automatic choice in two cases. The web gets eight in eight. Pool the counts to recover nine in ten. Averaging the two coverage fractions equally gives 75 percent. That gives both interfaces the same weight even though their traffic differs. Neither calculation reveals whether the automatic choices were correct.</p>
+<h2>16–22 min · Look for a competing explanation</h2>
+<p>Imagine the kiosk presents a shorter menu than the web. Another possibility is that kiosk users ask more unsupported questions. Propose a paired test using the same fictional phrases on both interfaces. Compare that test with a sample reflecting each channel’s usual mix. Which question does each answer?</p>
+<h2>22–28 min · Add the reference labels</h2>
+<p>Write a function counting wrong page decisions by channel using triples of channel, reference and prediction. Exclude desk offers from wrong-page counts. Include a channel that receives only referrals. Decide how to display an expected channel with no rows.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Describe one conclusion supported by the observed channel counts and one claim about visitors that would go beyond the evidence.</p>
+<p>Save your answer as <code>lesson_133_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.defaultdict">Python 3.12 · Grouping with defaultdict</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

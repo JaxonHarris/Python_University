@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L088 · Trace two gateway contracts</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 30</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L088 · Trace two gateway contracts</h1>
+<p>Wednesday, Apr 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Follow one status check</h2>
+<p>Meridian’s catalog exposes a status page. A caller wants the bytes for the word open. Recall the difference between an HTTP status and its response body. Today you will trace the same response through two Python gateway contracts and choose a worker model for a particular workload.</p>
+<h2>3–9 min · Identify the caller</h2>
+<p>A web server handles communication with clients. A gateway interface defines how the server invokes Python application code. Under WSGI, the application receives an environment dictionary and a start_response callback. It supplies a status string and a list of string header pairs to the callback and returns an iterable yielding byte strings.</p>
+<p>A modern ASGI application is an asynchronous callable accepting scope, receive and send. For HTTP the scope describes the request. The application can await incoming events through receive and emit response events through send. A response start carries an integer status and byte header pairs. A response body event carries bytes. With no further chunks, more_body defaults to false.</p>
+<h2>9–16 min · Compare two local calls</h2>
+<p>This small harness records the fields we need. It supplies minimal dictionaries and skips request bodies for this fixed GET response. No socket opens. Predict the result types before following both paths.</p>
+<pre>import asyncio
+def wsgi(environ, start_response):
+    start_response("200 OK", [("Content-Type", "text/plain")])
+    return [b"open"]
+def start(status, headers):
+    print(status, headers[0][0])
+    return lambda chunk: None
+async def asgi(scope, receive, send):
+    await send({"type": "http.response.start", "status": 200,
+                "headers": [(b"content-type", b"text/plain")]})
+    await send({"type": "http.response.body", "body": b"open"})
+async def check():
+    events = []
+    async def send(event):
+        events.append(event)
+    async def receive():
+        return {"type": "http.request", "body": b""}
+    await asgi({"type": "http", "method": "GET"}, receive, send)
+    print(events[0]["status"], events[1]["body"])
+print(b"".join(wsgi({"REQUEST_METHOD": "GET"}, start)))
+asyncio.run(check())</pre>
+<p>The WSGI callback sees a text status and header name before the byte body is joined. The ASGI collector receives the start first, then the body. Both produce the same payload. Returning the WSGI payload as a bare bytes object would iterate integers rather than chunks of bytes.</p>
+<h2>16–22 min · Match the workload</h2>
+<p>A synchronous Gunicorn worker handles one request at a time. Several workers can serve multiple clients. This can be straightforward for an existing synchronous application with short calls. An ASGI server such as Uvicorn can run many waiting tasks on an event loop when the application cooperates.</p>
+<p>A slow blocking database call inside an async handler can stall unrelated requests on the same loop. Neither gateway makes CPU-heavy calculations disappear. Compare two designs using observed wait time, available workers and the database connection budget.</p>
+<h2>22–28 min · Trace a split response</h2>
+<p>On paper split open into two byte chunks. Use two iterable entries for WSGI. For ASGI draw a start and two body events, marking the first body with more_body set to True. Which event tells the consumer to stop? Show how a test can verify status, event order and assembled bytes independently.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Name the two WSGI arguments and three ASGI arguments. Recommend one gateway for a service with many cooperative waits and explain which blocking operation could undermine the choice.</p>
+<p>Save your answer as <code>lesson_088_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/wsgiref.html">Python 3.12 · WSGI reference utilities</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_088_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script><!-- course-bar --><script>
+/* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
+   each class page (lessons stay self-contained: no external script files), with
+   {"at": 88, "total": 147, "pack": 30, "guide": "lessons/week_30/README.md", "prev": {"short": "L087", "title": "L087 · Limit concurrent tasks", "path": "lessons/week_29/class_087.html"}, "next": {"short": "L089", "title": "L089 · Keep request context separate", "path": "lessons/week_30/class_089.html"}, "task": {"short": "Homework HW-032", "path": "lessons/week_29/hw_032.py"}} replaced by that lesson's place in the course. */
+(()=>{
+const D={"at": 88, "total": 147, "pack": 30, "guide": "lessons/week_30/README.md", "prev": {"short": "L087", "title": "L087 · Limit concurrent tasks", "path": "lessons/week_29/class_087.html"}, "next": {"short": "L089", "title": "L089 · Keep request context separate", "path": "lessons/week_30/class_089.html"}, "task": {"short": "Homework HW-032", "path": "lessons/week_29/hw_032.py"}};
+const root='../../';
+function start(){
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const style=el('style');
+  style.textContent=`
+.pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
+.pu-bar a{color:#fff;text-decoration:none;padding:4px 0}.pu-bar a:hover{text-decoration:underline}
+.pu-bar .pu-home{display:flex;gap:8px;align-items:center;margin-right:auto}
+.pu-bar .pu-where{color:#b9d0c4;font-weight:500}
+.pu-bar .pu-dis{color:#7d9b90}
+.pu-next{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:760px;margin:40px auto 60px;padding:0 20px}
+.pu-next div{background:#fffefa;border:1px solid #d9dfd8;border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pu-next small{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#536660}
+.pu-next b{display:block;font:700 20px Georgia,serif;color:#183733}
+.pu-next span{flex:1;min-width:220px}
+.pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
+.pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
+.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+@media print{.pu-bar,.pu-next{display:none}}`;
+  document.head.append(style);
+
+  const bar=el('nav','',{class:'pu-bar','aria-label':'Course navigation'});
+  const home=el('a','',{href:root+'index.html',class:'pu-home'});
+  home.append(el('span','⌂',{'aria-hidden':'true'}),el('span','Course home'));
+  bar.append(home);
+  bar.append(el('span',`Lesson ${D.at} of ${D.total} · Pack ${D.pack}`,{class:'pu-where'}));
+  bar.append(D.prev?el('a','‹ '+D.prev.short,{href:link(D.prev.path),title:D.prev.title}):el('span','‹ Previous',{class:'pu-dis'}));
+  bar.append(el('a','Pack guide',{href:link(D.guide)}));
+  bar.append(el('a','Study desk',{href:root+'dashboard/index.html'}));
+  bar.append(D.next?el('a',D.next.short+' ›',{href:link(D.next.path),title:D.next.title}):el('span','Last lesson',{class:'pu-dis'}));
+  document.body.prepend(bar);
+
+  // Open Markdown guides in the course reader instead of as raw text.
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+    const raw=a.getAttribute('href');
+    if(/^[a-z]+:/i.test(raw))return;
+    const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
+    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+  });
+
+  // "Up next" card: the next lesson, plus homework or a lab due before it.
+  const card=el('aside','',{class:'pu-next','aria-label':'Up next'});
+  const box=el('div'), text=el('span');
+  text.append(el('small','Up next'));
+  if(D.next){
+    text.append(el('b',D.next.title));
+    box.append(text);
+    if(D.task)box.append(el('a',D.task.short,{href:link(D.task.path),class:'pu-ghost'}));
+    box.append(el('a','Next lesson →',{href:link(D.next.path)}));
+  }else{
+    text.append(el('b','You reached the last lesson. Well done!'));
+    box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  card.append(box);
+  document.body.append(card);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><!-- /course-bar --></body></html>

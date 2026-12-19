@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L094 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L094 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L094 · Recognize a feed version</h1>
+<p>Thursday, Apr 29, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · One branch, two readers</h2>
+<p>Recall what the Pack 31 sign shows when a count is zero. What happens if a new reader returns two fields called capacity and held instead of free? Today you will route a record to its intended parser and reject an unsupported version without guessing a count.</p>
+<h2>3–9 min · Write down the agreement</h2>
+<p>A contract describes field names, allowed values, units and failure behavior. Version 1 reports free desks directly. Version 2 reports total desks and the number held at the same instant. A held desk consumes exactly one place. Both records refer to the same branch and exclude desks under repair from capacity.</p>
+<p>The old reader supplies untagged rows. Have its trusted adapter attach a version at the boundary. Inside the migration exercise, every row needs an explicit version. A missing tag in this tagged stream is an error. Guessing the format from the presence of free would be ambiguous during a transition when a producer might send both sets of fields.</p>
+<h2>9–16 min · Separate routing and validation</h2>
+<p>Predict the required fields for each example. Does this helper prove that a count is valid?</p>
+<pre>def required(row):
+    version = row.get("version")
+    if type(version) is not int:
+        raise ValueError("missing or invalid tag")
+    if version == 1:
+        return ("free",)
+    if version == 2:
+        return ("capacity", "held")
+    raise ValueError("unsupported version")
+
+rows = [{"version": 1, "free": 0},
+        {"version": 2, "capacity": 4}]
+for row in rows:
+    print([key for key in required(row) if key not in row])</pre>
+<p>The first list is empty. The second contains held. The list reports absence alone. A field containing None would pass this presence check. Testing truthiness would introduce another bug by treating zero as missing.</p>
+<h2>16–22 min · Trace the failure path</h2>
+<p>Try a Boolean tag, a string tag and an integer 3 on paper. Trace the first failing line for each. If a rejected record reaches a sign, show unknown through the existing public contract. Keep the reason for rejection available as a small internal category. Avoid copying raw rows into diagnostics.</p>
+<h2>22–28 min · Build an independent check</h2>
+<p>Write a function that accepts a tagged dictionary and returns True only when all required fields are present. Reuse required. Let its errors propagate. Test an extra field, an absent field and zero. Add a second check for exact nonnegative integers and explain which result changes for None.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State one rule for an old untagged source and one for a missing tag inside the new stream. Explain how silently defaulting to version 1 could hide a producer error.</p>
+<p>Save your answer as <code>lesson_094_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

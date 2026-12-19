@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L081 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L081 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L081 · Measure reuse and eviction</h1>
+<p>Monday, Apr 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Reuse a calculated label</h2>
+<p>The desk repeatedly builds display labels for the same branches. Yesterday’s iterator stopped producing results after one pass. Could caching that iterator make it reusable? Today you will predict cache hits and eviction, then decide which results are safe to share.</p>
+<h2>3–9 min · Define the cache key</h2>
+<p>Memoization retains a function result for reuse with the same arguments. functools.cache has no entry limit. An lru_cache with a positive maxsize retains a bounded number of entries. When full, adding a new key evicts the least recently used entry. Reading a cached value counts as recent use.</p>
+<p>The cache needs hashable arguments. An ordinary list raises TypeError as a key. A tuple of strings is a possible alternative if the sequence content and order fully define the calculation. A hit skips the function body, so avoid caching operations whose purpose is to perform an action every time.</p>
+<h2>9–16 min · Follow two available slots</h2>
+<p>Use a table with columns for request, hit or miss, and keys from oldest to newest. The print inside the function marks actual computations for this demonstration. Predict which labels appear twice in the computation log.</p>
+<pre>from functools import lru_cache
+@lru_cache(maxsize=2)
+def label(code):
+    print("build", code)
+    return f"Branch {code}"
+for code in ("A", "B", "A", "C", "B"):
+    label(code)
+info = label.cache_info()
+print(info.hits, info.misses, info.currsize)
+label.cache_clear()
+print(label.cache_info().currsize)</pre>
+<p>The second A is a hit. It makes B the least recently used key. C displaces B, so the last B must be computed again. The report shows one hit, four misses and two entries. Clearing releases the cache’s references and resets its statistics.</p>
+<h2>16–22 min · Make freshness explicit</h2>
+<p>Suppose a label depends on a changing catalog as well as a branch code. If only the code is in the key, an earlier result can survive a rename. Pass a meaningful revision or invalidate the cache on an accepted change. A growing sequence of revisions still consumes space until eviction or clearing.</p>
+<p>Caching a generator retains the same iterator. One caller can exhaust it for the next. A mutable cached list can also expose one caller’s changes to another. For a small reusable collection consider caching immutable values, then creating a fresh iterator for each reader.</p>
+<h2>22–28 min · Evaluate the trade</h2>
+<p>Trace A, B, A, C, B with capacity one and again with no limit. Compare the number of builds. Add an argument for the catalog revision and test two revisions for the same branch. Decide whether updating one branch should invalidate every entry.</p>
+<p>For a real decision, compare repeated work saved with lookup cost and retained objects. An entry limit is a count, not a byte budget. Use the measurement skills from Pack 24 to propose a representative benchmark and a memory check.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one example of a stale result despite a cache hit. State which input or invalidation event the design missed, then name a test that exposes it.</p>
+<p>Save your answer as <code>lesson_081_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functools.html#functools.lru_cache">Python 3.12 · functools.lru_cache</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

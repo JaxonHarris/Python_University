@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L090 · Budget for service visibility</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 30</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L090 · Budget for service visibility</h1>
+<p>Friday, Apr 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Follow the slow request</h2>
+<p>A desk request takes 90 milliseconds. The catalog lookup takes 60 milliseconds inside that request. Recall why adding parent and child durations can double count work. Today you will draw a trace, estimate the cost of observing it and choose evidence that helps diagnose a delay without collecting private content.</p>
+<h2>3–9 min · Connect operations</h2>
+<p>A log records an event. A metric summarizes measurements such as the number of requests. A trace connects operations for one flow. Each span describes an operation with timing and a span ID. Related spans share a trace ID. A child records its parent’s span ID. A request label alone need not encode those relationships.</p>
+<p>In OpenTelemetry a tracer provider supplies tracers. A tracer creates spans. A sampler helps decide which observations to record or export. Span processors can batch finished spans and pass them to an exporter. For this lesson, all traces are small invented records. No collector or external account is needed.</p>
+<h2>9–16 min · Calculate the cost</h2>
+<p>The service records one root span per request and a variable number of children. A teaching policy retains two named traces in full. Separately, a debug log would format an expensive detail. Predict how many spans are kept and whether formatting happens.</p>
+<pre>import logging
+spans = {"T1": 3, "T2": 1, "T3": 4, "T4": 2}
+chosen = {"T1", "T4"}
+kept = sum(n for trace, n in spans.items() if trace in chosen)
+print(len(chosen), kept, sum(spans.values()))
+log = logging.Logger("desk", level=logging.INFO)
+work = []
+def detail():
+    work.append("formatted")
+    return "summary"
+if log.isEnabledFor(logging.DEBUG):
+    log.debug("detail %s", detail())
+print(len(work))</pre>
+<p>The retained traces contain five of ten spans. Keeping half the traces need not preserve half the spans in another workload. Debug is disabled, so the guard skips the calculation. Passing detail() as a normal argument without the guard would evaluate it before the logger could decide.</p>
+<h2>16–22 min · Preserve the connection</h2>
+<p>When one service calls another, a propagator can inject the active trace context into outgoing headers. The receiving side extracts it and starts a related span. A background worker with no incoming context can accidentally start a separate trace. Inspect trace IDs and parent IDs around the handoff. Never treat a trace header as proof of authorization.</p>
+<p>Head sampling decides early, before the final outcome is known. Tail sampling can consider completed outcomes such as latency or failure, but needs buffering and processing. A rare error may be missed by an early decision. Plan a separate way to count every failure.</p>
+<h2>22–28 min · Make a budget</h2>
+<p>Imagine 1,000 requests with three spans each. Exactly 100 traces are kept and every retained span occupies 600 bytes before indexing. Calculate the raw retained volume. List two costs this estimate omits, including one that affects request latency.</p>
+<p>A blocking log destination can slow the request path. A queue can move delivery work to another thread, but it still needs capacity, a full-queue policy and shutdown handling. Propose one low-volume operational event and one sensitive field to exclude. State what would reveal dropped events.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A branch reports missing child spans and rising response time. Give one context check, one measurement of logging overhead and a sampling decision you could defend to a manager.</p>
+<p>Save your answer as <code>lesson_090_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor">Python 3.12 · Logger.isEnabledFor</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_090_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script><!-- course-bar --><script>
+/* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
+   each class page (lessons stay self-contained: no external script files), with
+   {"at": 90, "total": 147, "pack": 30, "guide": "lessons/week_30/README.md", "prev": {"short": "L089", "title": "L089 · Keep request context separate", "path": "lessons/week_30/class_089.html"}, "next": {"short": "L091", "title": "L091 · Separate decisions from delivery", "path": "lessons/week_31/class_091.html"}, "task": {"short": "Week 19 lab", "path": "lessons/week_19/lab_week_19.py"}} replaced by that lesson's place in the course. */
+(()=>{
+const D={"at": 90, "total": 147, "pack": 30, "guide": "lessons/week_30/README.md", "prev": {"short": "L089", "title": "L089 · Keep request context separate", "path": "lessons/week_30/class_089.html"}, "next": {"short": "L091", "title": "L091 · Separate decisions from delivery", "path": "lessons/week_31/class_091.html"}, "task": {"short": "Week 19 lab", "path": "lessons/week_19/lab_week_19.py"}};
+const root='../../';
+function start(){
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const style=el('style');
+  style.textContent=`
+.pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
+.pu-bar a{color:#fff;text-decoration:none;padding:4px 0}.pu-bar a:hover{text-decoration:underline}
+.pu-bar .pu-home{display:flex;gap:8px;align-items:center;margin-right:auto}
+.pu-bar .pu-where{color:#b9d0c4;font-weight:500}
+.pu-bar .pu-dis{color:#7d9b90}
+.pu-next{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:760px;margin:40px auto 60px;padding:0 20px}
+.pu-next div{background:#fffefa;border:1px solid #d9dfd8;border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pu-next small{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#536660}
+.pu-next b{display:block;font:700 20px Georgia,serif;color:#183733}
+.pu-next span{flex:1;min-width:220px}
+.pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
+.pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
+.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+@media print{.pu-bar,.pu-next{display:none}}`;
+  document.head.append(style);
+
+  const bar=el('nav','',{class:'pu-bar','aria-label':'Course navigation'});
+  const home=el('a','',{href:root+'index.html',class:'pu-home'});
+  home.append(el('span','⌂',{'aria-hidden':'true'}),el('span','Course home'));
+  bar.append(home);
+  bar.append(el('span',`Lesson ${D.at} of ${D.total} · Pack ${D.pack}`,{class:'pu-where'}));
+  bar.append(D.prev?el('a','‹ '+D.prev.short,{href:link(D.prev.path),title:D.prev.title}):el('span','‹ Previous',{class:'pu-dis'}));
+  bar.append(el('a','Pack guide',{href:link(D.guide)}));
+  bar.append(el('a','Study desk',{href:root+'dashboard/index.html'}));
+  bar.append(D.next?el('a',D.next.short+' ›',{href:link(D.next.path),title:D.next.title}):el('span','Last lesson',{class:'pu-dis'}));
+  document.body.prepend(bar);
+
+  // Open Markdown guides in the course reader instead of as raw text.
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+    const raw=a.getAttribute('href');
+    if(/^[a-z]+:/i.test(raw))return;
+    const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
+    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+  });
+
+  // "Up next" card: the next lesson, plus homework or a lab due before it.
+  const card=el('aside','',{class:'pu-next','aria-label':'Up next'});
+  const box=el('div'), text=el('span');
+  text.append(el('small','Up next'));
+  if(D.next){
+    text.append(el('b',D.next.title));
+    box.append(text);
+    if(D.task)box.append(el('a',D.task.short,{href:link(D.task.path),class:'pu-ghost'}));
+    box.append(el('a','Next lesson →',{href:link(D.next.path)}));
+  }else{
+    text.append(el('b','You reached the last lesson. Well done!'));
+    box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  card.append(box);
+  document.body.append(card);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><!-- /course-bar --></body></html>

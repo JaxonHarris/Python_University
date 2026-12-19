@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L054 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L054 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L054 · HTML text and JSON exports</h1>
+<p>Thursday, Mar 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall two audiences</h2>
+<p>A catalog title contains an ampersand and angle brackets. A printed inventory should show the characters. A browser needs to treat them as text. What should a separate JSON export retain? Today you will generate two outputs from one unchanged record and test each against its purpose.</p>
+<h2>3–8 min · Place the conversion</h2>
+<p>Use a fixed layout for the page and put the title only between the opening and closing paragraph tags. Call <code>html.escape</code> on the raw title at this boundary. It replaces ampersands and angle brackets with HTML character references. Its default also handles both quotation marks. This example covers ordinary HTML text content only. It provides no rules for building URLs, scripts or CSS.</p>
+<h2>8–16 min · Follow the record</h2>
+<p>Write the exact characters you expect in the first output. Then predict whether the JSON text contains the original angle brackets and whether the restored dictionary equals the original.</p>
+<pre>import html
+import json
+record = {"title": 'Maps &amp; "Rivers" &lt;East&gt;', "copies": 2}
+def paragraph(data):
+    return "&lt;p&gt;" + html.escape(data["title"]) + "&lt;/p&gt;"
+print(paragraph(record))
+payload = json.dumps(record, ensure_ascii=False)
+print(payload)
+restored = json.loads(payload)
+print(restored == record, paragraph(restored) == paragraph(record))</pre>
+<p>The paragraph contains character references. The separate JSON document uses its own quoting rules and retains the title after decoding. The two checks succeed for this dictionary of string keys, text and an integer. JSON decoding alone does not establish that required fields exist or have the intended types. Check those rules before using a record.</p>
+<h2>16–21 min · Diagnose double escaping</h2>
+<p>Evaluate <code>html.escape(html.escape("A &amp; B"))</code> on paper. The second pass converts the ampersand in the reference again. A browser would now show the literal spelling of the first reference. Compare this with an original title containing the five literal characters <code>&amp;amp;</code>. Escaping that title once must preserve what the clerk actually entered.</p>
+<h2>21–28 min · Check two outputs</h2>
+<p>Write a function that takes a nonempty title string and returns a fixed heading with escaped text plus a standalone JSON document containing the original title. Test a plain word, an accented title and a title containing both angle brackets and an ampersand. Assert exact heading markup and compare decoded data. Keep the JSON separate from the HTML.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Why would storing the escaped title damage a plain-text export? Identify the last point at which both outputs can share exactly the same data.</p>
+<p>Save your answer as <code>lesson_054_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/html.html#html.escape">Python Standard Library · html.escape</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

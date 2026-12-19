@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L101 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L101 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L101 · Trace a waiting line</h1>
+<p>Monday, May 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Who waited longest?</h2>
+<p>Recall the order of events in a tick. Two requests arrive together and a third arrives one tick later. A depth count tells us how many remain. How could we identify the oldest one? Today you will trace first-in, first-out service and calculate each completed wait.</p>
+<h2>3–9 min · Preserve order and arrival time</h2>
+<p>A deque supports adding at the right with append and removing at the left with popleft. Together these operations implement a first-in, first-out line, often called FIFO. Store the request label and arrival tick together. Within one batch, use the order supplied. The labels below are synthetic tokens with no visitor information.</p>
+<p>At completion, subtract the arrival tick from the current tick. A request still waiting at the end of the observation has no known completion time. Keep it visible in the final depth.</p>
+<h2>9–16 min · Follow the oldest token</h2>
+<p>Make columns for tick, departing label, wait, arrivals and ending queue. Predict the last line before tracing the example.</p>
+<pre>from collections import deque
+
+line = deque()
+for tick, batch in enumerate(["", "A", "BC", "", "D"]):
+    if line:
+        label, joined = line.popleft()
+        print(label, tick - joined)
+    for label in batch:
+        line.append((label, tick))
+print(list(line))</pre>
+<p>A joins at tick 1 and completes at 2. B joins at 2 and completes at 3. C also joins at 2 and completes at 4, after two ticks. D enters at 4 and is still waiting. Another empty tick would let D finish. That extra tick would extend the observation window.</p>
+<h2>16–22 min · Check a plausible mistake</h2>
+<p>Replace popleft with pop on paper. At which tick does the result first change? Compare wait lists with labels removed. A summary of bare durations can conceal who was served first. A test of FIFO must distinguish the tokens.</p>
+<h2>22–28 min · Program a second worker</h2>
+<p>Change the example to serve at most two older requests per tick. Check the line before each removal. Try the batches AB, C and an empty string. Write assertions about both departure order and waits. Confirm that the second worker never takes a newly arriving request during its arrival tick.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why the last token has no measured completed wait. Give the next tick at which it could finish under the original one-worker rule.</p>
+<p>Save your answer as <code>lesson_101_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.deque">Python 3.12 · deque objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L062 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L062 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L062 · Risk and decision records</h1>
+<p>Tuesday, Mar 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the backport</h2>
+<p>The stable release needs a fix whose helper is missing. What must happen first? Today you will distinguish risks from blockers, compare alternatives and write a decision that another maintainer can revisit.</p>
+<h2>3–8 min · Name the uncertainty</h2>
+<p>A dependency is something the work relies on, such as a tested converter. An assumption is something you provisionally believe, such as every branch using the same record layout. A risk is an uncertain event with consequences. A blocker already stops a required step. Record the owner, evidence, likelihood, impact, mitigation, next check and trigger for escalation. Revisit the record as evidence changes.</p>
+<h2>8–16 min · Compare two choices</h2>
+<p>Meridian estimates time spent over one release. The direct fix costs one hour and has a one-in-four chance of eight extra hours of rework. A staged fix costs two hours and has a one-in-ten chance of five extra hours. Assume one possible rework event per option. Predict each expected total and identify the missing release condition.</p>
+<pre>def expected_hours(planned, chance, rework):
+    return planned + chance * rework
+print(expected_hours(1, 0.25, 8))
+print(expected_hours(2, 0.10, 5))
+checks = {"backup": True, "restore test": False}
+print(bool(checks) and all(checks.values()))
+print([name for name, passed in checks.items() if not passed])</pre>
+<p>The estimates are three and two and a half hours. Averages cannot guarantee a deadline. Meridian requires a successful restore test before either release. Its absence blocks the release even when an option looks attractive. The guard against an empty dictionary prevents vacuous success. A real checklist must also verify every required key is present.</p>
+<h2>16–21 min · Challenge the estimate</h2>
+<p>Change the direct option's probability to one in ten. Recalculate and explain why the preference changes. Identify evidence you would seek before trusting that estimate. Discuss how duplicated fixes across two release branches could increase future maintenance effort.</p>
+<h2>21–28 min · Write a decision record</h2>
+<p>Give the record a date and owner. State the goal, alternatives, assumption, estimate, decision, consequence and review trigger. Assign the restore test to the release engineer. If it still fails at the deadline, escalate to the release lead. Write two updates. Give maintainers the failing check and next diagnostic. Give desk staff the service impact and next update time.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Which fact blocks release right now? Which estimate could change the implementation choice? Explain why recording the rejected alternative helps the next maintainer.</p>
+<p>Save your answer as <code>lesson_062_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/functions.html#all">Python Built-in Functions · all</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

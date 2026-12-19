@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L067 · Build roles and metadata</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 23</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L067 · Build roles and metadata</h1>
+<p>Tuesday, Mar 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Choose the right record</h2>
+<p>Meridian Library has a working environment and wants to reuse its overdue notice formatter at another branch. Recall what a lockfile tells you. Does it name the tool that will turn your own project into a wheel? By the exit ticket, identify the build roles, separate build needs from runtime needs and check two required identity fields.</p>
+<h2>3–9 min · Follow the handoff</h2>
+<p>Imagine handing a source folder to a build service. A frontend such as build reads instructions and coordinates the work. A backend such as Hatchling implements hooks that produce distributions. PEP 517 defines the handoff, including the build_wheel hook. The frontend can prepare an isolated build environment containing the backend and its requirements.</p>
+<p>In pyproject.toml, <code>[build-system]</code> gives the build requirements and backend. Under <code>[project]</code>, the metadata standardized by PEP 621 includes the distribution name, version and runtime dependencies. A runtime dependency is something the installed program needs. Requiring Hatchling to build does not by itself make it a runtime dependency.</p>
+<h2>9–16 min · Trace a missing version</h2>
+<p>Assume a project table exists. The name must be supplied directly. A version can be declared directly or marked dynamic for the backend to supply. Here dynamic means the value will come from the build process. Trace these fictional parsed dictionaries. The check detects missing declarations only.</p>
+<pre>projects = [
+    {"name": "meridian_notice", "version": "1.2"},
+    {"name": "meridian_notice", "dynamic": ["version"]},
+    {"dynamic": ["version"]},
+]
+for project in projects:
+    missing = {"name", "version"} - project.keys()
+    if "version" in project.get("dynamic", []):
+        missing.discard("version")
+    print(sorted(missing))</pre>
+<p>The first two records declare both fields by different routes. The last lacks a name. An empty result here says nothing about whether the backend can actually find the version or whether a supplied value is valid.</p>
+<h2>16–22 min · Review a build request</h2>
+<p>Read the sample TOML in the pack guide. Mark the line that chooses a backend and the one that describes what the consumer installs. If the release lead wants to derive the version from a source tag, remove the static version and declare it dynamic. The backend also needs a working source for that value. Compare the built metadata to the reviewed release tag.</p>
+<p>A legacy project may still use setup.py for configuration. Read its role before migrating it. Use a build frontend instead of asking students to execute a project’s setup script.</p>
+<h2>22–28 min · Test a stricter rule</h2>
+<p>Write a function that checks whether exactly one of the two version routes is declared. Test both routes separately, then neither and both. Add a case with no name. Predict which defect the original example missed and explain why you still need to examine the finished wheel.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Draw the path from frontend to backend to distribution. Give a runtime dependency and a build dependency for a fictional project, and explain why each belongs there.</p>
+<p>Save your answer as <code>lesson_067_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python Standard Library · Set operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_067_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script><!-- course-bar --><script>
+/* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
+   each class page (lessons stay self-contained: no external script files), with
+   {"at": 67, "total": 147, "pack": 23, "guide": "lessons/week_23/README.md", "prev": {"short": "L066", "title": "L066 · Detecting environment drift", "path": "lessons/week_22/class_066.html"}, "next": {"short": "L068", "title": "L068 · Inspecting a wheel", "path": "lessons/week_23/class_068.html"}, "task": {"short": "Homework HW-025", "path": "lessons/week_22/hw_025.py"}} replaced by that lesson's place in the course. */
+(()=>{
+const D={"at": 67, "total": 147, "pack": 23, "guide": "lessons/week_23/README.md", "prev": {"short": "L066", "title": "L066 · Detecting environment drift", "path": "lessons/week_22/class_066.html"}, "next": {"short": "L068", "title": "L068 · Inspecting a wheel", "path": "lessons/week_23/class_068.html"}, "task": {"short": "Homework HW-025", "path": "lessons/week_22/hw_025.py"}};
+const root='../../';
+function start(){
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
+  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const style=el('style');
+  style.textContent=`
+.pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
+.pu-bar a{color:#fff;text-decoration:none;padding:4px 0}.pu-bar a:hover{text-decoration:underline}
+.pu-bar .pu-home{display:flex;gap:8px;align-items:center;margin-right:auto}
+.pu-bar .pu-where{color:#b9d0c4;font-weight:500}
+.pu-bar .pu-dis{color:#7d9b90}
+.pu-next{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:760px;margin:40px auto 60px;padding:0 20px}
+.pu-next div{background:#fffefa;border:1px solid #d9dfd8;border-radius:14px;padding:20px 22px;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.pu-next small{display:block;font:600 12px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#536660}
+.pu-next b{display:block;font:700 20px Georgia,serif;color:#183733}
+.pu-next span{flex:1;min-width:220px}
+.pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
+.pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
+.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+@media print{.pu-bar,.pu-next{display:none}}`;
+  document.head.append(style);
+
+  const bar=el('nav','',{class:'pu-bar','aria-label':'Course navigation'});
+  const home=el('a','',{href:root+'index.html',class:'pu-home'});
+  home.append(el('span','⌂',{'aria-hidden':'true'}),el('span','Course home'));
+  bar.append(home);
+  bar.append(el('span',`Lesson ${D.at} of ${D.total} · Pack ${D.pack}`,{class:'pu-where'}));
+  bar.append(D.prev?el('a','‹ '+D.prev.short,{href:link(D.prev.path),title:D.prev.title}):el('span','‹ Previous',{class:'pu-dis'}));
+  bar.append(el('a','Pack guide',{href:link(D.guide)}));
+  bar.append(el('a','Study desk',{href:root+'dashboard/index.html'}));
+  bar.append(D.next?el('a',D.next.short+' ›',{href:link(D.next.path),title:D.next.title}):el('span','Last lesson',{class:'pu-dis'}));
+  document.body.prepend(bar);
+
+  // Open Markdown guides in the course reader instead of as raw text.
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+    const raw=a.getAttribute('href');
+    if(/^[a-z]+:/i.test(raw))return;
+    const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
+    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+  });
+
+  // "Up next" card: the next lesson, plus homework or a lab due before it.
+  const card=el('aside','',{class:'pu-next','aria-label':'Up next'});
+  const box=el('div'), text=el('span');
+  text.append(el('small','Up next'));
+  if(D.next){
+    text.append(el('b',D.next.title));
+    box.append(text);
+    if(D.task)box.append(el('a',D.task.short,{href:link(D.task.path),class:'pu-ghost'}));
+    box.append(el('a','Next lesson →',{href:link(D.next.path)}));
+  }else{
+    text.append(el('b','You reached the last lesson. Well done!'));
+    box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  card.append(box);
+  document.body.append(card);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script><!-- /course-bar --></body></html>

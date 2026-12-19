@@ -113,7 +113,7 @@ EXAMPLES={
     51: ('9437f610bd559b8800c457a0cd565ea19956da45754e60ceec667c9f9a56d900',["Bay\\1:07, Ax2:09,Bay\\1/10,\n['Bay\\\\1:07', 'Ax2:09', 'Bay\\\\1/10', '']"]),
     46: ('8dd2bc098ac554a146f316a059620f0758accbec820aaa0669ceca0faf987daa',["True True\nEast M7 True\nEast"]),
     47: ('72a74bbcfc9c4a0b695c5d86431332c92a9e982c1cb7e7ddc69c4e706e9288dc',["width Card\nbranch Card\nready\nHill 12"]),
-    48: ('1f01cafd276b9e7c570655514e6f117a6440abf8622c754dda927c89c3f5884c',["body\nbefore Card\nhook 2\nafter Card\nStamp Bay"]),
+    48: ('0188b3e10cb97900a38aa9b2918f620476333b6d2feb82fd2848033f69a8f4af',["body\nbefore Card\nhook 2\nafter Card\nStamp Bay"]),
     43: ('61b75f52744b6b4e3c3b3363c9e3d8f674e9375ffa32f4176df22d9c97f50ffc',['East-1 Map\nWest-1 Atlas\nEast-2 Guide']),
     44: ('c734195fc54b78ec14c0d04923616752ffe076524924ea8ea2fea7c3d79d831e',["start lookup\nfound\n('Hill', 'M7')\nstart lookup\nmissing code\nlookup Locate one title."]),
     45: ('bdb8c73b601a2a74c8e94fb1d6367248f1ad1af9ed6198b8b2a7b1267dfd3202',['make desk\nmake book\napply book\napply desk\nready\nenter desk\nenter book\ndesk(book(MAP))']),
