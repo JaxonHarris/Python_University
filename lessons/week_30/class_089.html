@@ -1,31 +1,147 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L089 · Keep request context separate</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L089 · Keep request context separate</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 30</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L089 · Keep request context separate</h1>
-<p>Friday, Apr 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Untangle two requests</h2>
-<p>Two branches request status at the same time. A shared variable holding the latest request ID causes one branch’s log entry to carry the other branch’s ID. Recall when an event loop can switch tasks. Today you will preserve a request ID through an await and restore the caller’s previous context on exit.</p>
-<h2>3–9 min · Locate the boundary</h2>
-<p>Middleware wraps an application. It can establish context before calling the app, intercept response events and clean up afterward. A request identifier should be opaque and free of personal information. Our examples use fixed synthetic IDs from a trusted test harness.</p>
-<p>Thread-local state separates threads. Several async tasks can run on the same thread. A ContextVar provides a value in the active context. An asyncio task normally receives a copy of the current context when created. Setting a value returns a token for restoring the previous binding. Prefer immutable values because copying a context does not deep-copy every referenced object.</p>
-<h2>9–16 min · Restore an earlier value</h2>
-<p>Predict both results and the final value seen by main. The wrapper deliberately yields control before reading the ID.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 30 · Lesson 089 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 089: Keep request context separate</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_089_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Apr 23, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 088 (WSGI and ASGI gateway contracts), Lesson 087 (limit concurrent tasks) and Lesson 085 (threads, locks and queues). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain why one shared variable, or thread-local storage, can mix up two async requests on the same thread.</li>
+    <li>Bind a request ID with a <code>ContextVar</code>, keep the token, and restore the caller's value in <code>finally</code>.</li>
+    <li>Predict what each task and the caller see after <code>gather</code> and after a direct <code>await</code>.</li>
+    <li>Recognize when a blocking call belongs in an async driver or a bounded worker, and what <code>asyncio.to_thread</code> carries along.</li>
+    <li>Tell a Pydantic request model, a dependency provider and the handler's own rule apart.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;environ|start_response|scope|receive|send&quot;, &quot;no|not|incomplete|promise|more|another|further&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 088, what are the arguments of a WSGI application, and of an ASGI application? A caller receives a start event and one body event with <code>more_body=True</code>, then nothing. Is the response complete?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> WSGI calls <code>app(environ, start_response)</code> and the app returns an iterable of <strong>byte strings</strong>. ASGI calls <code>await app(scope, receive, send)</code>. A body event with <code>more_body=True</code> <strong>promises another body event</strong>, so a start plus that one body is <strong>not</strong> a complete response.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: two branches, one log line</h2>
+  <p>The Hill and Lake branches ask Meridian's status endpoint for a report at the same moment. Each request gets an opaque ID, <code>R1</code> and <code>R2</code>, and every log line should carry the ID of the request that wrote it. One morning, a log line from Hill carries Lake's ID. The code kept "the current request ID" in one shared variable, and Lake's request overwrote it while Hill's was still waiting.</p>
+  <p>Recall from Lesson 087 where an event loop can switch tasks: only at an <code>await</code> that actually suspends. Today you'll keep a request ID attached to the right request through an <code>await</code>, and restore the caller's previous value on the way out, even when the request fails.</p>
+  <h2>1 · Locate the boundary</h2>
+  <p><strong>Middleware</strong> wraps an application. It receives the same call the server would make, so it can establish context <strong>before</strong> calling the app, look at or change response events <strong>while</strong> the app runs, and clean up <strong>afterward</strong>. A request identifier should be <strong>opaque</strong> (it means nothing on its own) and free of personal information: never a patron's name or card number. Our examples use fixed synthetic IDs from a trusted test harness.</p>
+  <p>Where should the middleware keep the ID so that code deep inside the handler, such as a logging helper, can read it without passing it through every call?</p>
+  <ul>
+    <li>A <strong>global variable</strong> is shared by everything. Two requests in flight overwrite each other.</li>
+    <li><strong>Thread-local storage</strong>, <code>threading.local()</code>, gives each <strong>thread</strong> its own attributes. But one event loop runs many tasks on <strong>one</strong> thread, so the tasks still share one slot.</li>
+    <li>A <strong><code>ContextVar</code></strong> holds a value in the <strong>active context</strong>. An asyncio task normally receives a <strong>copy</strong> of the current context when it is created, so each task can set its own value without disturbing the others.</li>
+  </ul>
+  <p>Watch the thread-local version go wrong. Each request stores its ID, yields to the loop once, and then logs:</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># One shared thread-local slot versus a ContextVar, two requests on one loop
+import asyncio
+import threading
+from contextvars import ContextVar
+
+slot = threading.local()
+request_id = ContextVar("request_id", default="outside")
+
+async def with_local(code):
+    slot.rid = code
+    await asyncio.sleep(0)            # the loop may switch tasks here
+    return f"{code} logged {slot.rid}"
+
+async def with_var(code):
+    request_id.set(code)              # each task has its own context copy
+    await asyncio.sleep(0)
+    return f"{code} logged {request_id.get()}"
+
+async def main():
+    print(await asyncio.gather(with_local("R1"), with_local("R2")))
+    print(await asyncio.gather(with_var("R1"), with_var("R2")))
+    print(threading.current_thread().name, request_id.get())
+
+asyncio.run(main())</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>With <code>threading.local</code>, both tasks ran on <code>MainThread</code> and shared <code>slot.rid</code>: R2 stored its ID while R1 was suspended, so R1 logged <code>R2</code>. With the <code>ContextVar</code>, each task set the value in its <strong>own</strong> context copy, so each logged its own ID, and the main task, whose context was never changed, still sees <code>outside</code>.</p>
+  <p>Prefer <strong>immutable</strong> values, such as a string ID. Copying a context copies the bindings, not the objects: if two tasks were bound to the same list, appending to it in one task would show in the other.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Two requests run as tasks on one event loop, and each stores its ID in a <code>threading.local()</code> object. Why can one log the other's ID?</p>
+      <span class="opt">Thread-local storage is cleared whenever a task awaits</span>
+      <span class="opt" data-correct="1">Both tasks run on the same thread, so they share the same thread-local slot</span>
+      <span class="opt"><code>threading.local()</code> only works inside <code>asyncio.to_thread</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A task created by <code>asyncio.gather</code> calls <code>request_id.set("R1")</code>. What does the task that called <code>gather</code> see afterwards?</p>
+      <span class="opt"><code>"R1"</code>, because all tasks share one context</span>
+      <span class="opt">Whichever ID was set last by any task</span>
+      <span class="opt" data-correct="1">Its own earlier value: the child set the ID in its own copy of the context</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Restore an earlier value</h2>
+  <p><code>request_id.set(code)</code> changes the value and <strong>returns a token</strong>, a record of the binding that was there before. <code>request_id.reset(token)</code> puts that earlier binding back. Putting the reset in <code>finally</code> means it runs whether the code inside <code>try</code> returns normally or raises.</p>
+  <p>Predict both printed lines, including the final value seen by <code>main</code>. The handler deliberately yields control with <code>asyncio.sleep(0)</code> before reading the ID, which gives the other request a chance to run in between.</p>
 <pre>import asyncio
 from contextvars import ContextVar
 request_id = ContextVar("request_id", default="outside")
@@ -41,43 +157,284 @@ async def main():
     print(answers, request_id.get())
     print(await handle("R3"), request_id.get())
 asyncio.run(main())</pre>
-<p>Gather returns the two results in input order. The main task sees outside. The final direct await also finishes with outside restored. That direct call matters because it runs inside the caller’s task. Testing only child tasks could hide a missing reset.</p>
-<h2>16–22 min · Put work in the right place</h2>
-<p>A synchronous database driver can occupy the event loop even inside async def. Prefer a suitable asynchronous driver or move appropriate blocking I/O to a bounded worker arrangement. asyncio.to_thread can carry current context into a worker. Check driver thread ownership and connection limits before moving any operation.</p>
-<p>Suppose each request waits for one 40-millisecond synchronous query on a single loop. Estimate how much loop time five such queries would occupy if called directly. Which unrelated request could be delayed? Explain why simply declaring the handler async would leave the wait in place.</p>
-<h2>22–28 min · Wrap the application</h2>
-<p>Sketch a wrapper that receives an HTTP scope and an application. Establish a trusted ID, then wrap send so that only the response start gets a new request header. Copy the event and its headers before changing them. Restore the token in finally even if the application raises.</p>
-<p>On paper distinguish three decisions in FastAPI. A Pydantic request model describes accepted fields. A dependency provider supplies a service to a handler. The handler applies the business rule. Explain why a correctly shaped request still needs an authorization decision.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why thread-local storage alone cannot distinguish both tasks in this example. Give one failure-path test that would expose an ID left in the caller’s context.</p>
-<p>Save your answer as <code>lesson_089_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/contextvars.html#contextvars.ContextVar.reset">Python 3.12 · ContextVar.reset</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_089_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first line prints <code>['R1', 'R2'] outside</code>. <code>gather</code> runs each <code>handle</code> as its own task with its own context copy, so each one reads back its own ID after the switch, and <code>gather</code> returns the results in <strong>argument order</strong>, not finishing order. The main task never set anything, so it still sees <code>outside</code>.</p>
+  <p>The second line prints <code>R3 outside</code>. This time <code>handle("R3")</code> is awaited <strong>directly</strong>, so it runs inside the caller's own task and context, with no copy. The <code>set</code> really did change <code>main</code>'s value to <code>R3</code>; only the <code>reset</code> in <code>finally</code> restored <code>outside</code>. That's why the direct call matters: a test that only runs handlers as child tasks would pass even with the reset deleted, because the copies hide the leak.</p>
+    <div id="runbox2">
+      <textarea spellcheck="false"># A direct await without reset leaks into the caller; reset fixes it
+import asyncio
+from contextvars import ContextVar
+
+request_id = ContextVar("request_id", default="outside")
+
+async def leaky(code):
+    request_id.set(code)
+    return request_id.get()
+
+async def tidy(code):
+    token = request_id.set(code)
+    try:
+        return request_id.get()
+    finally:
+        request_id.reset(token)
+
+async def main():
+    await asyncio.gather(leaky("R1"))
+    print("after child task:", request_id.get())
+    await leaky("R2")
+    print("after direct await:", request_id.get())
+    request_id.set("outside")
+    await tidy("R3")
+    print("after tidy:", request_id.get())
+
+asyncio.run(main())</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>leaky</code> never resets. As a child task its change vanished with the task's copy, but awaited directly it left <code>R2</code> behind in <code>main</code>, where the next log line would wrongly carry it. The line <code>request_id.set("outside")</code> only cleans up after the demonstration; <code>tidy</code> needs no such help.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Delete <code>request_id.reset(token)</code> from <code>handle</code> and run the original example again. What does the second line print?</p>
+      <span class="opt"><code>R3 outside</code></span>
+      <span class="opt" data-correct="1"><code>R3 R3</code></span>
+      <span class="opt"><code>outside outside</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>A middleware layer sets the ID, then the application raises. Why keep the token and reset it in <code>finally</code>?</p>
+      <span class="opt">The token is needed to read the value back with <code>get</code></span>
+      <span class="opt"><code>finally</code> makes the exception disappear</span>
+      <span class="opt" data-correct="1">The token records the previous binding, and <code>finally</code> restores it even when the request fails</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=5">
+      <p>A handler awaited directly calls <code>request_id.set("R3")</code> and returns without resetting. What does the caller's next <code>request_id.get()</code> return?</p>
+      <span class="opt"><code>"outside"</code>: the handler's context copy was thrown away</span>
+      <span class="opt" data-correct="1"><code>"R3"</code>: a direct await runs in the caller's own context</span>
+      <span class="opt">It raises <code>LookupError</code> because the token was never used</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Put work in the right place</h2>
+  <p>Writing <code>async def</code> does not make the code inside it cooperative. A <strong>synchronous</strong> database driver still blocks: while its query runs, the event loop cannot switch to any other task, as you saw in Lesson 088. Two better designs:</p>
+  <ul>
+    <li>Use a suitable <strong>asynchronous driver</strong>, whose queries are awaited, so the loop can run other requests while each one waits.</li>
+    <li>Move appropriate blocking I/O to a <strong>bounded worker arrangement</strong>, such as <code>await asyncio.to_thread(query)</code>, which runs the call in a worker thread while the loop stays free. <code>asyncio.to_thread</code> also <strong>carries the current context</strong> into the worker, so <code>request_id.get()</code> there sees the request's ID.</li>
+  </ul>
+  <p>Before moving an operation into threads, check the driver's rules. Some connections must only be used by the thread that opened them, and every extra concurrent query can hold another database connection, so the number of workers must fit the <strong>connection budget</strong>.</p>
+  <p>Now estimate. Each request waits for one 40-millisecond synchronous query on a single loop. Five such queries, called directly, occupy about 5 × 40 = <strong>200 milliseconds</strong> of loop time, one after another. During that time <strong>any</strong> request on the loop is delayed, even an unrelated status check that needs no database at all. Declaring the handler <code>async</code> changes nothing: the wait is inside the synchronous call, and there is no <code>await</code> for the loop to switch at.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>A blocking 40 ms query runs directly inside an <code>async def</code> handler. Which fix actually frees the loop while the query waits?</p>
+      <span class="opt">Adding <code>await asyncio.sleep(0)</code> just before the query</span>
+      <span class="opt" data-correct="1">Awaiting an async driver's query, or running the call with <code>await asyncio.to_thread(...)</code> within the connection budget</span>
+      <span class="opt">Declaring the helper function that runs the query <code>async def</code> as well</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a context that survives failure</h2>
+  <p>Here a small <code>with_id</code> wrapper plays the middleware. It binds an ID, awaits the application and restores the token in <code>finally</code>. <code>good</code> hands its blocking lookup to a worker thread; <code>broken</code> raises. Every log line records the ID it saw. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox3">
+      <textarea spellcheck="false"># Worked example: bind an ID, hand work to a thread, survive a failure
+import asyncio
+import threading
+from contextvars import ContextVar
+
+request_id = ContextVar("request_id", default="outside")
+log = []
+
+def note(message):
+    log.append(f"[{request_id.get()}] {message}")
+
+async def with_id(code, app):
+    token = request_id.set(code)
+    try:
+        return await app()
+    finally:
+        request_id.reset(token)
+
+def lookup():                         # blocking stand-in for a sync driver
+    where = "main" if threading.current_thread() is threading.main_thread() else "worker"
+    note(f"lookup on {where} thread")
+    return "open"
+
+async def good():
+    note("start")
+    return await asyncio.to_thread(lookup)
+
+async def broken():
+    note("start")
+    raise LookupError("catalog down")
+
+async def main():
+    print(await with_id("R1", good))
+    try:
+        await with_id("R2", broken)
+    except LookupError as error:
+        print("error:", error)
+    print("caller sees:", request_id.get())
+    print(*log, sep="\n")
+
+asyncio.run(main())</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout3" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>R1</code>'s lookup ran on a <strong>worker</strong> thread and still logged <code>[R1]</code>, because <code>to_thread</code> copied the context. <code>R2</code>'s application raised <code>LookupError</code>; <code>with_id</code> did not catch it, but its <code>finally</code> ran first and reset the ID, so the error reached <code>main</code> with the caller's value restored, and <code>caller sees: outside</code>. The middleware <strong>lets the error propagate</strong>: hiding it would turn a failed request into a silent one.</p>
+  <p>Now delete the <code>try</code> and <code>finally</code> lines in <code>with_id</code> (keep the reset after the <code>await</code>), and predict the <code>caller sees</code> line before you run it. A failure-path test like this is exactly what exposes an ID left in the caller's context.</p>
+  <p>### Wrap the application, on paper</p>
+  <p>A real ASGI middleware also changes the response. Sketch a wrapper that receives an HTTP <code>scope</code> and an application. It establishes a trusted ID, then wraps <code>send</code> so that only the <code>http.response.start</code> event gets a new request header; body events pass through untouched. <strong>Copy</strong> the event and its header list before changing them, because the application may reuse its own objects. Restore the token in <code>finally</code> even if the application raises. The Pack 30 lab asks you to write this.</p>
+  <p>On paper, also separate three decisions in a FastAPI handler:</p>
+  <ul>
+    <li>A <strong>Pydantic request model</strong>, a class built on <code>BaseModel</code>, describes the accepted fields. FastAPI uses it to validate the request body and convert values under the model's configuration, rejecting a body that doesn't fit.</li>
+    <li>A <strong>dependency provider</strong>, declared with <code>Depends</code>, supplies a service the handler needs, such as a catalog reader or repository.</li>
+    <li>The <strong>handler</strong> applies the business rule.</li>
+  </ul>
+  <p>A correctly shaped request still needs an <strong>authorization</strong> decision: a valid <code>branch</code> field says nothing about whether this caller may read that branch.</p>
+  <h2>5 · Request context on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>In a FastAPI handler, which part supplies a catalog reader to the handler?</p>
+      <span class="opt">The Pydantic request model</span>
+      <span class="opt">The ContextVar holding the request ID</span>
+      <span class="opt" data-correct="1">A dependency provider declared with <code>Depends</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Tool</th><th>What it does here</th></tr>
+    <tr><td><code>threading.local()</code></td><td>one slot per <strong>thread</strong>; tasks on one loop share it</td></tr>
+    <tr><td><code>ContextVar("request_id", default=...)</code></td><td>a value in the active context; each task starts with a copy</td></tr>
+    <tr><td><code>token = var.set(value)</code></td><td>sets the value and records the previous binding</td></tr>
+    <tr><td><code>var.reset(token)</code> in <code>finally</code></td><td>restores that binding, on success or failure</td></tr>
+    <tr><td>direct <code>await handler()</code></td><td>runs in the <strong>caller's</strong> context: leaks show here</td></tr>
+    <tr><td><code>await asyncio.to_thread(call)</code></td><td>runs a blocking call in a worker, carrying the context</td></tr>
+  </table>
+  <p>The rule for the day: <strong>Bind a request ID with a <code>ContextVar</code>, keep the token, and reset it in <code>finally</code>. Test the direct-await path and the failure path, because child tasks hide leaks.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>handle_all(codes)</code> that runs one <code>handle</code> per code with <code>gather</code> and returns the results, then a second version that awaits each <code>handle</code> directly in a loop. Write three assertions: the results are in argument order, the caller sees <code>outside</code> afterwards in both versions, and the caller still sees <code>outside</code> after a handler that raises. Then remove the reset and see which assertion catches it.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why thread-local storage alone cannot distinguish the two tasks in today's example. Give one failure-path test that would expose an ID left in the caller's context.</strong> Save your answer to <code>submissions/lesson_089_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/contextvars.html#contextvars.ContextVar.reset">ContextVar.reset</a> in the <code>contextvars</code> documentation. Read <code>set</code>, <code>reset</code> and the <code>Token</code> object, then the section on asyncio support near the end of the page. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-033, response envelope checks, is due <strong>Tue Apr 27, 11:59 p.m. CT</strong>. On Mon Apr 26, continue with <a href="class_090.html">Lesson 090: budget for service visibility</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/contextvars.html#contextvars.ContextVar.reset">Python 3.12 · ContextVar.reset</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "089";
+  const traces = ["['R1 logged R2', 'R2 logged R2']\n['R1 logged R1', 'R2 logged R2']\nMainThread outside\n", "after child task: outside\nafter direct await: R2\nafter tidy: outside\n", "open\nerror: catalog down\ncaller sees: outside\n[R1] start\n[R1] lookup on worker thread\n[R2] start\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 89, "total": 147, "pack": 30, "guide": "lessons/week_30/README.md", "prev": {"short": "L088", "title": "L088 · Trace two gateway contracts", "path": "lessons/week_30/class_088.html"}, "next": {"short": "L090", "title": "L090 · Budget for service visibility", "path": "lessons/week_30/class_090.html"}, "task": {"short": "Week 18 lab", "path": "lessons/week_18/lab_week_18.py"}} replaced by that lesson's place in the course. */

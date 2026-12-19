@@ -1,31 +1,152 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L085 · Protect shared work</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L085 · Protect shared work</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 29</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L085 · Protect shared work</h1>
-<p>Monday, Apr 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Coordinate two desks</h2>
-<p>Meridian Library receives three deliveries. Two desk workers must count each delivery exactly once. Recall why reading a value and then writing a new value can require several steps. Today you will assign work safely and explain which shared operation needs protection.</p>
-<h2>3–9 min · Decide when threads help</h2>
-<p>Concurrency lets several tasks make progress over overlapping periods. Parallelism means work actually happens at the same time. Threads share process memory. In ordinary CPython 3.12 the global interpreter lock, or GIL, generally permits only one thread at a time to run Python bytecode in the interpreter. Threads can still overlap waits for input and output. Some native routines also release the GIL.</p>
-<p>A read, calculation and write form a logical operation. Imagine two workers both reading 10. One adds 2 while the other adds 3. If each writes using its original reading, the last write can leave 12 or 13 instead of 15. A shared lock can protect the complete update.</p>
-<h2>9–16 min · Run a finite queue</h2>
-<p>All deliveries are queued before either worker starts. Predict the final summary. Do not try to predict which worker gets the first item.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 29 · Lesson 085 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 085: Protect shared work</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_085_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Apr 19, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 084 (source and dependency evidence), Lesson 071 (reading the failure path) and Lesson 072 (measuring work and allocation). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell concurrency from parallelism, and say when threads help on ordinary CPython 3.12.</li>
+    <li>Show how two workers that read the same old total can lose an update.</li>
+    <li>Protect a whole read, calculate and write step with one <code>Lock</code>.</li>
+    <li>Drain a prefilled <code>Queue</code> safely with <code>get_nowait</code> and <code>Empty</code>.</li>
+    <li>Avoid a two-lock deadlock with one consistent acquisition order.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;ink&quot;, &quot;sheet&quot;, &quot;hold&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 084, the expected set held <code>("desk", "2")</code>, <code>("sheet", "4")</code> and <code>("ink", "1")</code>, and the first run checked only <code>("desk", "2")</code> and <code>("sheet", "3")</code> with no findings. Which pairs were missing, and was the decision <code>review</code> or <code>hold</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The first run was missing <strong><code>("ink", "1")</code></strong> and <strong><code>("sheet", "4")</code></strong>: it checked sheet version 3 instead of 4 and never checked ink. Its empty findings list could not repair that gap, so the decision was <strong>hold</strong>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: two desks, three deliveries</h2>
+  <p>Meridian Library receives three deliveries of 2, 3 and 5 copies. Two desk workers share the job, and the delivery record must end with <strong>3 deliveries</strong> and <strong>10 copies</strong>, whichever worker handles which delivery. Each delivery must be counted exactly once: never skipped, never twice.</p>
+  <p>Updating a total looks like one step, but it is really three: <strong>read</strong> the old value, <strong>calculate</strong> the new one, <strong>write</strong> it back. Today you'll see what goes wrong when two workers interleave those steps, assign the deliveries with a queue, and decide which shared operation needs a lock.</p>
+  <h2>1 · Threads, the GIL and waiting</h2>
+  <p><strong>Concurrency</strong> means several tasks make progress over overlapping periods: one starts before another finishes. <strong>Parallelism</strong> means work actually happens at the same instant, for example on two processor cores. Concurrency is about structure; parallelism is about hardware doing two things at once.</p>
+  <p>A <strong>thread</strong> is a separate line of execution inside one process. All threads in a process share its memory, so two threads can read and write the same dictionary. In ordinary CPython 3.12 the <strong>global interpreter lock</strong>, or GIL, generally lets only one thread at a time run Python bytecode. Two consequences follow:</p>
+  <ul>
+    <li>A pure Python arithmetic loop split across threads usually runs no faster, because the threads take turns at the interpreter.</li>
+    <li>Threads can still overlap <strong>waits</strong>: while one thread waits for a file, a socket or a sleep, the interpreter can run another. Some native routines, such as parts of compression or hashing libraries, also release the GIL while they work.</li>
+  </ul>
+  <p>The GIL does <strong>not</strong> make your own multi-step updates safe. A thread can be paused between reading a total and writing it back.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>On ordinary CPython 3.12, which job is most likely to finish sooner with four threads instead of one?</p>
+      <span class="opt">Summing a million integers in a pure Python loop</span>
+      <span class="opt" data-correct="1">Fetching four slow replies, where each thread mostly waits</span>
+      <span class="opt">Neither: the GIL stops threads from ever overlapping</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Two threads share one dictionary, <code>record</code>. What does each thread see?</p>
+      <span class="opt">Its own private copy of <code>record</code></span>
+      <span class="opt">Only the version of <code>record</code> that existed when the thread started</span>
+      <span class="opt" data-correct="1">The same object: a change by one thread is visible to the other</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Lose an update, then protect it</h2>
+  <p>Imagine both desks read the total 10. Desk A adds 2 and Desk B adds 3. If each writes using its <strong>own original reading</strong>, the last write wins and the total is 12 or 13, not 15. Real threads make this interleaving rare and unpredictable, which is exactly why it is dangerous. This example plays the steps out by hand, in a fixed order, so you can see it every time.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Two desks update one total; the steps are interleaved by hand
+total = 10
+a_seen = total          # desk A reads 10
+b_seen = total          # desk B reads 10 before A writes
+total = a_seen + 2      # A writes 12
+total = b_seen + 3      # B writes 13 and erases A's update
+print("interleaved:", total)
+
+total = 10
+for amount in (2, 3):   # each desk reads, adds and writes as one unit
+    seen = total
+    total = seen + amount
+print("one at a time:", total)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Desk B's write used a value that was already out of date, so Desk A's <code>+2</code> vanished: a <strong>lost update</strong>. The fix is to make read, calculate and write one indivisible unit as far as other workers are concerned. A <code>threading.Lock</code> does that: inside <code>with guard:</code> only one thread at a time can hold the lock, and the lock is released when the block ends, even if it raises.</p>
+  <p>The lock protects only code that <strong>uses</strong> it. Every update to the shared record must take the same lock, and the lock must cover the whole read, calculate and write, not just the write. Even <code>record["count"] += 1</code> is a read and a write, so it belongs inside the lock too.</p>
+  <p>Two locks bring a new risk. Suppose one worker holds lock A and waits for lock B, while another holds B and waits for A. Neither can continue: a <strong>deadlock</strong>. The usual prevention is one consistent <strong>acquisition order</strong>: every worker that needs both takes A first, then B. Also keep slow work, such as a file read, <strong>outside</strong> the locked block, so other workers wait as briefly as possible.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Both desks read 10. Desk A writes <code>10 + 2</code>, then Desk B writes <code>10 + 3</code>. What is the final total?</p>
+      <span class="opt">15</span>
+      <span class="opt">12</span>
+      <span class="opt" data-correct="1">13</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Worker 1 takes <code>shelf_lock</code> and then wants <code>cart_lock</code>; worker 2 takes <code>cart_lock</code> and then wants <code>shelf_lock</code>. Which rule prevents the deadlock?</p>
+      <span class="opt">Give each worker its own copy of both locks</span>
+      <span class="opt" data-correct="1">Every worker acquires <code>shelf_lock</code> first, then <code>cart_lock</code></span>
+      <span class="opt">Hold one lock for less time, but keep the two orders</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Run a finite queue</h2>
+  <p>All three deliveries are queued <strong>before</strong> either worker starts. Predict the final summary. Do not try to predict which worker takes the first delivery: the scheduler decides, and the answer can change from run to run.</p>
 <pre>from queue import Queue, Empty
 from threading import Lock, Thread
 jobs = Queue()
@@ -53,43 +174,218 @@ for worker in workers:
     if worker.is_alive():
         raise RuntimeError("unfinished worker")
 print(record["count"], record["copies"])</pre>
-<p>Queue coordinates retrieval. The lock protects both fields of the separate record. After successful completion the result is three deliveries and ten copies. One worker might do all the work. The total should still be correct.</p>
-<h2>16–22 min · Explain the stopping rule</h2>
-<p>Checking <code>jobs.empty()</code> before a separate get is unreliable because another worker can take the last job in between. Here get_nowait either retrieves a job or raises Empty immediately. Returning on Empty works because no more jobs will arrive. For a live producer, agree on a termination signal such as one stop marker per worker after all jobs.</p>
-<p>One task_done balances each successful retrieval. A thread join waits for termination. A queue join waits for its outstanding work count to reach zero. Neither alone proves every calculation succeeded. For real work, collect failures explicitly.</p>
-<h2>22–28 min · Check the design</h2>
-<p>Change the deliveries to zero, two and two. Test with one worker and then three. Record the two totals each time. Move the work into a function that creates fresh state per call. What mistake would be hidden if the test checked only the sum?</p>
-<p>Draw a deadlock where one worker holds lock A and waits for B while another holds B and waits for A. Choose a consistent acquisition order and keep slow operations outside the protected update.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why the queue and the lock protect different things. Which assumption lets the workers exit on Empty, and how would that assumption change with a live producer?</p>
-<p>Save your answer as <code>lesson_085_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/queue.html#queue.Queue.get_nowait">Python 3.12 · Queue operations</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_085_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The <code>Queue</code> hands out each item exactly once, even to several threads, so it coordinates <strong>retrieval</strong>. The separate <code>record</code> dictionary is not part of the queue, and the lock protects <strong>both</strong> of its fields together, so no worker ever sees a count that has gone up without the copies. After successful completion the output is <code>3 10</code>. One worker might do all the work, and the total must still be right.</p>
+  <p><strong>The stopping rule.</strong> Checking <code>jobs.empty()</code> and then calling <code>get</code> is two separate steps. Between them, another worker can take the last job, and a blocking <code>get</code> would then wait forever. <code>get_nowait()</code> does both in one step: it either returns a job or raises <code>Empty</code> immediately. Returning on <code>Empty</code> is safe here <strong>only</strong> because every job was queued before the workers started, so an empty queue means the work is finished. With a live producer that keeps adding jobs, an empty queue might just mean "not yet". Then agree on a termination signal, such as one stop marker per worker, put after all real jobs.</p>
+  <p><strong>Two kinds of join.</strong> Each successful <code>get</code> is balanced by one <code>task_done()</code>, here in a <code>finally</code> so an error cannot skip it. <code>jobs.join()</code> waits until every retrieved item has been marked done. A thread's <code>join()</code> waits for that thread to end, and <code>join(timeout=2)</code> merely stops waiting after two seconds and returns <code>None</code> either way. That is why the example checks <code>is_alive()</code> afterwards. Neither join proves that every calculation <strong>succeeded</strong>; for real work, collect failures explicitly.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>What does the example print after both workers finish?</p>
+      <span class="opt" data-correct="1"><code>3 10</code></span>
+      <span class="opt"><code>3 10</code> twice, once per worker</span>
+      <span class="opt">It depends on which worker took the first delivery</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>With two consumers, why is <code>if not jobs.empty(): amount = jobs.get()</code> unreliable?</p>
+      <span class="opt"><code>empty()</code> raises an exception when the queue is shared</span>
+      <span class="opt"><code>get()</code> returns <code>None</code> when the queue is empty</span>
+      <span class="opt" data-correct="1">Another worker can take the last item between the check and the <code>get</code>, so this <code>get</code> may block forever</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: fresh state, two totals</h2>
+  <p>The lab question is: change the deliveries to 0, 2 and 2, and test with one worker and then three. This version moves the work into <code>tally</code>, which makes a <strong>fresh</strong> record on every call. The last two calls deliberately pass one module-level record instead. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox2">
+      <textarea spellcheck="false"># Worked example: fresh state per call, and a record shared by mistake
+from queue import Queue, Empty
+from threading import Lock, Thread
+
+shared = {"count": 0, "copies": 0}
+
+def tally(deliveries, workers, record=None):
+    if record is None:
+        record = {"count": 0, "copies": 0}
+    jobs = Queue()
+    for amount in deliveries:
+        jobs.put(amount)
+    guard = Lock()
+    def work():
+        while True:
+            try:
+                amount = jobs.get_nowait()
+            except Empty:
+                return
+            try:
+                with guard:
+                    record["count"] += 1
+                    record["copies"] += amount
+            finally:
+                jobs.task_done()
+    threads = [Thread(target=work) for _ in range(workers)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=2)
+        if thread.is_alive():
+            raise RuntimeError("unfinished worker")
+    return record["count"], record["copies"]
+
+for workers in (1, 3):
+    print(workers, "fresh ", tally([0, 2, 2], workers))
+for workers in (1, 3):
+    print(workers, "shared", tally([0, 2, 2], workers, shared))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>With fresh state, one worker and three workers agree: 3 deliveries, 4 copies. The shared record looks fine on its first use and then doubles, because the second call starts from the first call's totals. A test that runs only once would never notice.</p>
+  <p>Why record the <strong>count</strong> as well as the copies? The first delivery is 0 copies. A bug that skipped it, or counted it twice, would leave the copies at 4; only the count, 2 or 4 instead of 3, exposes it. Check every field you promise, not just the sum.</p>
+  <p>Now change the deliveries to 1, 2 and 3, and predict all four lines before you run it.</p>
+  <h2>5 · Shared work on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A worker updates <code>record["copies"]</code> outside <code>with guard:</code>, while every other worker uses the lock. Is the record safe?</p>
+      <span class="opt">Yes: one locked worker is enough to protect the record</span>
+      <span class="opt" data-correct="1">No: a lock protects only code that takes it, so this update can still interleave</span>
+      <span class="opt">Yes: the <code>Queue</code> already serializes all access to <code>record</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Tool</th><th>What it protects or does</th></tr>
+    <tr><td><code>Queue</code> with <code>get_nowait()</code></td><td>hands each job to exactly one worker; raises <code>Empty</code> at once when none is left</td></tr>
+    <tr><td><code>Lock</code> with <code>with guard:</code></td><td>makes one read, calculate and write step happen as a unit</td></tr>
+    <tr><td><code>task_done()</code> and <code>jobs.join()</code></td><td>count outstanding jobs down to zero</td></tr>
+    <tr><td><code>thread.join(timeout=2)</code> and <code>is_alive()</code></td><td>wait a limited time, then check whether the thread really ended</td></tr>
+    <tr><td>one acquisition order</td><td>prevents two locks from deadlocking</td></tr>
+  </table>
+  <p>The rule for the day: <strong>the queue decides who gets each job; the lock protects the shared record. Lock the whole read, calculate and write, and stop on <code>Empty</code> only when no more jobs can arrive.</strong></p>
+  <p><strong>Independent practice</strong> Add a live producer thread that puts the deliveries 4, 1 and 6 on the queue, then puts one <code>None</code> stop marker per worker. Change <code>work</code> to use a blocking <code>get()</code> and to return when it receives <code>None</code>, still calling <code>task_done()</code> for every item. Test with two and three workers, and explain why <code>get_nowait</code> would have been wrong here.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why the queue and the lock protect different things. Which assumption lets the workers exit on <code>Empty</code>, and how would that assumption change with a live producer?</strong> Save your answer to <code>submissions/lesson_085_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/queue.html#queue.Queue.get_nowait">Queue operations</a> in the <code>queue</code> documentation. Read <code>get_nowait</code>, <code>task_done</code> and <code>join</code>, and the note on why <code>empty()</code> does not guarantee that a later <code>get</code> will not block. Pairs with Section 3.</p>
+  <p><strong>Coming up:</strong> HW-032, batch result reconciliation, is due <strong>Thu Apr 22, 11:59 p.m. CT</strong>. On Tue Apr 20, continue with <a href="class_086.html">Lesson 086: move results between processes</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/queue.html#queue.Queue.get_nowait">Python 3.12 · Queue operations</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "085";
+  const traces = ["interleaved: 13\none at a time: 15\n", "1 fresh  (3, 4)\n3 fresh  (3, 4)\n1 shared (3, 4)\n3 shared (6, 8)\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 85, "total": 147, "pack": 29, "guide": "lessons/week_29/README.md", "prev": {"short": "L084", "title": "L084 · Review source and dependency evidence", "path": "lessons/week_28/class_084.html"}, "next": {"short": "L086", "title": "L086 · Move results between processes", "path": "lessons/week_29/class_086.html"}, "task": {"short": "Homework HW-031", "path": "lessons/week_28/hw_031.py"}} replaced by that lesson's place in the course. */

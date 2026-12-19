@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack 26 quiz · Interfaces and plugin factories</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+
+  .part{margin:10px 0}.part label{display:block;font-family:system-ui,sans-serif;font-size:.9rem;font-weight:600;margin-bottom:4px}
+  .part input,.part textarea{width:100%;font:1rem/1.45 monospace;padding:8px 10px;border:1px solid #8a948f;border-radius:8px}
+  .part textarea{min-height:4.5rem}.part textarea.code{min-height:8rem}
+  .mark{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:4px}
+  .mark.ok{color:#165629}.mark.bad{color:#922812}.mark.self{color:#424b52}
+  .model{border-left:4px solid #174c43;background:#f1f6f3;padding:10px 14px;border-radius:6px;margin-top:10px}
+  .selfmark{font-family:system-ui,sans-serif;font-size:.9rem;margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .selfmark button[aria-pressed=true]{outline:3px solid #995200}
+  #bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0;z-index:2;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #summary table{margin-top:8px}
+  [hidden]{display:none!important}
+  @media print{#bar,button,.selfmark{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Pack 26 · Quiz · <span class="badge">30 min</span> <span class="badge">closed-book</span></p>
+  <h1>Pack 26 Quiz: Interfaces and plugin factories</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="quiz_week_26.md">Paper copy</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Saturday, Jun 26, 2027, after the Pack 26 lab. 10 questions · 30 minutes · timed · closed-book.</p>
+  <ul>
+    <li>Close your notes, lesson files, lab and other tabs. Use no internet, AI or Python interpreter. Scratch paper is fine.</li>
+    <li>The questions appear when you start. The 30-minute timer keeps running if you switch tabs, and your answers lock when it ends.</li>
+    <li>Result fields are checked automatically when you finish. Explanations earn a point you mark yourself against the model answer. Be honest; the point is to find what to review.</li>
+    <li>Keep this page open. Reloading or closing it loses your answers. Nothing is sent anywhere. After you finish, save your answer file and submit it as <code>submissions/quiz_week_26_answers.md</code>.</li>
+  </ul>
+  <noscript><div class="nojs">JavaScript is off, so this page can't time or check the quiz. Use the <a href="quiz_week_26.md">paper copy</a> with a separate timer.</div></noscript>
+  <div id="bar">
+    <span class="timer" id="clock">30:00</span>
+    <button class="btn" id="startQuiz">Start 30-minute quiz</button>
+    <button class="btn" id="finish" hidden>Finish quiz</button>
+    <span id="confirmBox" hidden>Lock your answers now? <button class="btn" id="lockNow">Lock answers</button> <button class="btn ghost" id="keepWorking">Keep working</button></span>
+    <span class="hint" id="status" role="status">Not started.</span>
+  </div>
+  <div id="paper" hidden>
+  <h2>Interfaces: protocols and ABCs</h2>
+    <div class="card question" id="Q1">
+      <h3>Q1. Two unrelated readers</h3>
+      <p>Two unrelated reader classes already implement the same method with the required signature. Which interface approach can describe both without changing their base classes? Explain why.</p>
+      <div class="part"><label for="Q1_0">Approach</label><input id="Q1_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q1_1">Why it needs no shared base</label><textarea id="Q1_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>A protocol (<code>typing.Protocol</code>). It describes the common operation structurally, by the members a class has, so neither reader needs to inherit from it or from each other.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q2">
+      <h3>Q2. An abstract property left abstract</h3>
+      <p>An ABC declares an abstract property, and a child class leaves it abstract. When would ordinary construction fail? Contrast a child that overrides an abstract method with the wrong signature.</p>
+      <pre>from abc import ABC, abstractmethod
+
+class Reader(ABC):
+    @property
+    @abstractmethod
+    def shelf(self): ...
+    @abstractmethod
+    def render(self, code): ...
+
+class Half(Reader):          # shelf still abstract
+    def render(self, code):
+        return code
+
+class Wrong(Reader):         # render lacks code
+    shelf = "K"
+    def render(self):
+        return "?"</pre>
+      <div class="part"><label for="Q2_0">When <code>Half()</code> fails</label><input id="Q2_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q2_1">Contrast with <code>Wrong</code></label><textarea id="Q2_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>Half()</code> raises <code>TypeError</code> when you construct it, because the abstract name <code>shelf</code> is still unimplemented. <code>Wrong()</code> constructs fine: the ordinary override clears the abstract name even though its signature is incompatible, so the failure only appears later, when <code>render("B7")</code> is called and raises <code>TypeError</code>.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q3">
+      <h3>Q3. A check that passes, a call that fails</h3>
+      <p>A runtime-checkable protocol expects <code>render(code)</code>. A class supplies <code>render()</code> with no <code>code</code> parameter. Why might an instance check succeed while a call fails?</p>
+      <pre>from typing import Protocol, runtime_checkable
+
+@runtime_checkable
+class Renders(Protocol):
+    def render(self, code: str) -&gt; str: ...
+
+class Sign:
+    def render(self):
+        return "S"
+
+print(isinstance(Sign(), Renders))
+Sign().render("B7")</pre>
+      <div class="part"><label for="Q3_0">What the instance check verifies</label><input id="Q3_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q3_1">Error from the call</label><input id="Q3_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q3_2">Why the two disagree</label><textarea id="Q3_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>isinstance</code> prints <code>True</code>: a runtime check only sees that a member named <code>render</code> exists, without validating its parameter list. Passing <code>code</code> then raises <code>TypeError</code>, because <code>Sign.render</code> takes no such argument.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q4">
+      <h3>Q4. Direction of substitution</h3>
+      <p>Callers are promised a method that accepts strings. Can a method accepting any object handle those calls? Assume its return type and other parameters match. Explain the direction of substitution.</p>
+      <div class="part"><label for="Q4_0">Yes or no</label><input id="Q4_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q4_1">Direction of substitution</label><textarea id="Q4_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Yes. Every permitted string is an object, so the wider parameter accepts every call the interface allows. Parameter types may widen in a replacement (contravariance); narrowing them, for example to a subtype of <code>str</code>, could reject a valid call.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  <h2>Method order and super</h2>
+    <div class="card question" id="Q5">
+      <h3>Q5. A diamond&#x27;s MRO</h3>
+      <p><code>A</code> inherits <code>Root</code>, <code>B</code> inherits <code>Root</code>, and <code>C</code> inherits <code>A</code> then <code>B</code>. Write the ordinary MRO of <code>C</code> through <code>object</code>, and give the reason for the order.</p>
+      <pre>class Root: pass
+class A(Root): pass
+class B(Root): pass
+class C(A, B): pass</pre>
+      <div class="part"><label for="Q5_0">MRO of <code>C</code></label><textarea id="Q5_0" spellcheck="false"></textarea><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q5_1">Why <code>Root</code> comes after <code>B</code></label><textarea id="Q5_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>C, A, B, Root, object</code>. C3 keeps the direct bases in header order and defers the shared ancestor <code>Root</code> until both branches that inherit it have appeared.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q6">
+      <h3>Q6. Where super goes next</h3>
+      <p>Same classes, each with a method that calls <code>super()</code>. Inside <code>A</code>, which class is searched immediately after <code>A</code> when the receiver is a <code>C</code> instance? Contrast an <code>A</code> instance.</p>
+      <div class="part"><label for="Q6_0">Next after <code>A</code>, for a <code>C</code> instance</label><input id="Q6_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q6_1">Next after <code>A</code>, for an <code>A</code> instance</label><input id="Q6_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q6_2">Why they differ</label><textarea id="Q6_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>B</code> for a <code>C</code> instance and <code>Root</code> for an <code>A</code> instance. <code>super()</code> continues the lookup in the MRO of the concrete receiver: <code>C</code>'s MRO puts <code>B</code> after <code>A</code>, while <code>A</code>'s own MRO goes straight to <code>Root</code>.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  <h2>Class creation and registries</h2>
+    <div class="card question" id="Q7">
+      <h3>Q7. Two unrelated metaclasses</h3>
+      <p>Two metaclasses inherit directly from <code>type</code>, and neither derives from the other. Can Python automatically combine base classes that use them, without a compatible metaclass?</p>
+      <pre>class M1(type): pass
+class M2(type): pass
+class X(metaclass=M1): pass
+class Y(metaclass=M2): pass
+class Z(X, Y): pass</pre>
+      <div class="part"><label for="Q7_0">Yes or no</label><input id="Q7_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q7_1">Why not</label><textarea id="Q7_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>No. <code>class Z(X, Y)</code> raises <code>TypeError</code> (metaclass conflict): neither <code>M1</code> nor <code>M2</code> is a subclass of both required metaclasses. Their common ancestor <code>type</code> doesn't resolve it; you would need a metaclass deriving from both.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q8">
+      <h3>Q8. A namespace before the body</h3>
+      <p>Which hook could supply a custom mapping before the class body executes? Why is a class decorator too late for that job?</p>
+      <div class="part"><label for="Q8_0">Hook</label><input id="Q8_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q8_1">Why a decorator is too late</label><textarea id="Q8_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>The metaclass's <code>__prepare__</code> supplies the namespace the body fills. A class decorator only receives the finished class, after the body has already executed.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q9">
+      <h3>Q9. Consume the key</h3>
+      <p>A subclass header supplies <code>key='desk'</code>. Why should a registration hook consume <code>key</code> before delegating to the default object hook?</p>
+      <pre>class Formatter:
+    def __init_subclass__(cls, *, key, **rest):
+        super().__init_subclass__(**rest)
+        formats[key] = cls
+
+class Desk(Formatter, key="desk"):
+    pass</pre>
+      <div class="part"><label for="Q9_0">What the default hook does with an extra keyword</label><input id="Q9_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q9_1">Why consume <code>key</code> and forward the rest</label><textarea id="Q9_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>object.__init_subclass__</code> accepts no extra keywords and raises <code>TypeError</code> if <code>key</code> reaches it. Taking <code>key</code> as a named parameter consumes it, and only the remaining keywords are forwarded for other cooperative hooks.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q10">
+      <h3>Q10. One shared formatter</h3>
+      <p>A registry returns one stored formatter object for every request. What problem can arise if that object keeps a mutable history, and how would you test a repair?</p>
+      <div class="part"><label for="Q10_0">Problem</label><input id="Q10_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q10_1">A test for the repair</label><textarea id="Q10_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>History can leak between callers: one desk's codes appear in another desk's history. Repair by storing classes and constructing a fresh instance per request. Test it by requesting two instances, checking <code>a is not b</code>, and verifying that a change to one history leaves the other unchanged.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  </div>
+  <div id="results" class="card" hidden>
+    <h2>Your results</h2>
+    <p id="scoreLine" role="status"></p>
+    <p>Mark each explanation above with <strong>Yes</strong> or <strong>Not yet</strong>. Below 85% on a skill means review it before the next pack.</p>
+    <table><thead><tr><th>Skill</th><th>Points</th><th>Score</th><th>Next step</th></tr></thead><tbody id="groupRows"></tbody></table>
+    <p><button class="btn" id="saveAnswers">Save answer file</button></p>
+  </div>
+</div>
+<script>
+(() => {
+  const DATA = [{"id": "Q1", "title": "Two unrelated readers", "group": "Protocols and ABCs", "parts": [{"label": "Approach", "check": "patterns", "patterns": ["protocol|structural|duck"], "sample": "A protocol"}, {"label": "Why it needs no shared base", "explain": true}]}, {"id": "Q2", "title": "An abstract property left abstract", "group": "Protocols and ABCs", "parts": [{"label": "When `Half()` fails", "check": "patterns", "patterns": ["construct|instantiat|creat|half\\(\\)|typeerror|immediately|at once|right away"], "sample": "At construction: Half() raises TypeError"}, {"label": "Contrast with `Wrong`", "explain": true}]}, {"id": "Q3", "title": "A check that passes, a call that fails", "group": "Protocols and ABCs", "parts": [{"label": "What the instance check verifies", "check": "patterns", "patterns": ["name|exist|present|has|member|attribute|only"], "sample": "only that a member named render exists"}, {"label": "Error from the call", "check": "patterns", "patterns": ["typeerror|type error"], "sample": "TypeError"}, {"label": "Why the two disagree", "explain": true}]}, {"id": "Q4", "title": "Direction of substitution", "group": "Protocols and ABCs", "parts": [{"label": "Yes or no", "check": "patterns", "patterns": ["^\\W*yes\\b"], "sample": "Yes"}, {"label": "Direction of substitution", "explain": true}]}, {"id": "Q5", "title": "A diamond's MRO", "group": "MRO and super", "parts": [{"label": "MRO of `C`", "check": "tokens", "accept": ["C A B Root object"]}, {"label": "Why `Root` comes after `B`", "explain": true}]}, {"id": "Q6", "title": "Where super goes next", "group": "MRO and super", "parts": [{"label": "Next after `A`, for a `C` instance", "check": "patterns", "patterns": ["^\\W*(class\\W+)?b\\W*$"], "sample": "B"}, {"label": "Next after `A`, for an `A` instance", "check": "patterns", "patterns": ["^\\W*(class\\W+)?root\\W*$"], "sample": "Root"}, {"label": "Why they differ", "explain": true}]}, {"id": "Q7", "title": "Two unrelated metaclasses", "group": "Class creation and registries", "parts": [{"label": "Yes or no", "check": "patterns", "patterns": ["^\\W*no\\b"], "sample": "No"}, {"label": "Why not", "explain": true}]}, {"id": "Q8", "title": "A namespace before the body", "group": "Class creation and registries", "parts": [{"label": "Hook", "check": "patterns", "patterns": ["__prepare__|prepare"], "sample": "the metaclass's __prepare__"}, {"label": "Why a decorator is too late", "explain": true}]}, {"id": "Q9", "title": "Consume the key", "group": "Class creation and registries", "parts": [{"label": "What the default hook does with an extra keyword", "check": "patterns", "patterns": ["typeerror|type error|reject|error|raise|fail|no (extra )?keyword|accepts? no"], "sample": "It raises TypeError: it accepts no extra keywords"}, {"label": "Why consume `key` and forward the rest", "explain": true}]}, {"id": "Q10", "title": "One shared formatter", "group": "Class creation and registries", "parts": [{"label": "Problem", "check": "patterns", "patterns": ["leak|shar|mix|both|other|same|spill|carr|see"], "sample": "History leaks between callers that share the object"}, {"label": "A test for the repair", "explain": true}]}];
+  const MINUTES = 30, PACK = "26";
+  const byId = id => document.getElementById(id);
+  const paper = byId("paper"), clock = byId("clock"), startBtn = byId("startQuiz");
+  const finishBtn = byId("finish"), confirmBox = byId("confirmBox");
+  let deadline = null, timer = null, locked = false;
+  const selfMarks = {};
+
+  const norm = s => s.toLowerCase().replace(/["\u201c\u201d\u2018\u2019]/g, "'").replace(/\s+/g, "");
+  const tokens = s => new Set((s.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || []).map(t => t.toLowerCase()));
+  function passes(part, value) {
+    if (!value.trim()) return false;
+    if (part.check === "exact") return part.accept.some(a => norm(a) === norm(value) || norm(a) === norm(value).replace(/^'(.*)'$/, "$1"));
+    if (part.check === "set") {
+      const got = tokens(value), want = new Set(part.accept.map(a => a.toLowerCase()));
+      return got.size === want.size && [...want].every(t => got.has(t));
+    }
+    if (part.check === "tokens") {
+      const got = value.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || [], want = part.accept[0].match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g);
+      return got.length === want.length && want.every((t, i) => t.toLowerCase() === got[i].toLowerCase());
+    }
+    return part.patterns.every(p => new RegExp(p, "im").test(value));
+  }
+  function fmt(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+  function tick() {
+    const left = deadline - Date.now();
+    clock.textContent = fmt(left);
+    if (left <= 0) lock("Time is up. Your answers are locked.");
+  }
+  startBtn.addEventListener("click", () => {
+    paper.hidden = false;
+    startBtn.hidden = true;
+    finishBtn.hidden = false;
+    deadline = Date.now() + MINUTES * 60000;
+    timer = setInterval(tick, 250);
+    tick();
+    byId("status").textContent = "Running. The timer keeps going if you switch tabs. Reloading loses your answers.";
+    const first = paper.querySelector("input, textarea");
+    if (first) first.focus();
+  });
+  finishBtn.addEventListener("click", () => { confirmBox.hidden = false; finishBtn.hidden = true; });
+  byId("keepWorking").addEventListener("click", () => { confirmBox.hidden = true; finishBtn.hidden = false; });
+  byId("lockNow").addEventListener("click", () => lock("Finished. Your answers are locked."));
+
+  function lock(message) {
+    if (locked) return;
+    locked = true;
+    clearInterval(timer);
+    confirmBox.hidden = true;
+    finishBtn.hidden = true;
+    byId("status").textContent = message;
+    paper.querySelectorAll("input, textarea").forEach(el => el.readOnly = true);
+    DATA.forEach(q => {
+      const box = byId(q.id);
+      q.parts.forEach((part, i) => {
+        const mark = box.querySelector('[data-mark="' + i + '"]');
+        if (part.explain) { mark.textContent = "Explanation: mark it yourself against the model answer below."; mark.className = "mark self"; return; }
+        const ok = passes(part, byId(q.id + "_" + i).value);
+        mark.textContent = ok ? "\u2713 Correct" : "\u2717 Not correct";
+        mark.className = "mark " + (ok ? "ok" : "bad");
+      });
+      box.querySelector(".model").hidden = false;
+      const selfmark = box.querySelector(".selfmark");
+      if (selfmark) selfmark.hidden = false;
+    });
+    byId("results").hidden = false;
+    update();
+    byId("results").scrollIntoView();
+  }
+  const autoParts = q => q.parts.some(p => !p.explain);
+  const explains = q => q.parts.some(p => p.explain);
+  function resultPoint(q) {
+    if (!autoParts(q)) return 0;
+    return q.parts.filter(p => !p.explain).every(p => passes(p, byId(q.id + "_" + q.parts.indexOf(p)).value)) ? 1 : 0;
+  }
+  document.querySelectorAll(".selfmark button").forEach(btn => btn.addEventListener("click", () => {
+    const q = btn.closest(".question").id;
+    selfMarks[q] = Number(btn.dataset.points);
+    btn.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    update();
+  }));
+  function update() {
+    let auto = 0, self = 0, marked = 0;
+    const groups = {};
+    const autoMax = DATA.filter(autoParts).length, selfMax = DATA.filter(explains).length;
+    DATA.forEach(q => {
+      const r = resultPoint(q), s = selfMarks[q.id];
+      auto += r;
+      if (s !== undefined) { self += s; marked += 1; }
+      const g = groups[q.group] = groups[q.group] || {got: 0, max: 0};
+      g.got += r + (s || 0); g.max += (autoParts(q) ? 1 : 0) + (explains(q) ? 1 : 0);
+    });
+    const total = autoMax + selfMax;
+    byId("scoreLine").textContent = "Results (checked automatically): " + auto + " / " + autoMax +
+      (selfMax ? " \u00b7 Explanations (your marks): " + self + " / " + selfMax : "") +
+      (marked < selfMax ? " (" + (selfMax - marked) + " still to mark)" : "") +
+      " \u00b7 Total: " + (auto + self) + " / " + total + " (" + Math.round(100 * (auto + self) / total) + "%)";
+    const rows = byId("groupRows");
+    rows.textContent = "";
+    Object.entries(groups).forEach(([name, g]) => {
+      const tr = document.createElement("tr");
+      const pct = Math.round(100 * g.got / g.max);
+      [name, g.got + " / " + g.max, pct + "%", marked < selfMax ? "Mark your explanations first" : pct >= 85 ? "On track" : "Review this skill before the next pack"].forEach(text => {
+        const td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+  }
+  byId("saveAnswers").addEventListener("click", () => {
+    const lines = ["# Pack " + PACK + " quiz answers", "", byId("scoreLine").textContent, ""];
+    DATA.forEach(q => {
+      lines.push("## " + q.id + ". " + q.title, "");
+      q.parts.forEach((part, i) => {
+        const value = byId(q.id + "_" + i).value;
+        const verdict = part.explain ? "" : (passes(part, value) ? " (correct)" : " (not correct)");
+        lines.push("**" + part.label + "**" + verdict, "", "```", value, "```", "");
+      });
+      const s = selfMarks[q.id];
+      lines.push("Explanation self-mark: " + (s === undefined ? "not marked" : s + " / 1"), "");
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/markdown;charset=utf-8"}));
+    link.download = "quiz_week_" + PACK.padStart(2, "0") + "_answers.md";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+  });
+})();
+</script>
+</body></html>

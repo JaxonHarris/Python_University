@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack 28 quiz · Defensive programming and release evidence</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+
+  .part{margin:10px 0}.part label{display:block;font-family:system-ui,sans-serif;font-size:.9rem;font-weight:600;margin-bottom:4px}
+  .part input,.part textarea{width:100%;font:1rem/1.45 monospace;padding:8px 10px;border:1px solid #8a948f;border-radius:8px}
+  .part textarea{min-height:4.5rem}.part textarea.code{min-height:8rem}
+  .mark{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:4px}
+  .mark.ok{color:#165629}.mark.bad{color:#922812}.mark.self{color:#424b52}
+  .model{border-left:4px solid #174c43;background:#f1f6f3;padding:10px 14px;border-radius:6px;margin-top:10px}
+  .selfmark{font-family:system-ui,sans-serif;font-size:.9rem;margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .selfmark button[aria-pressed=true]{outline:3px solid #995200}
+  #bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0;z-index:2;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #summary table{margin-top:8px}
+  [hidden]{display:none!important}
+  @media print{#bar,button,.selfmark{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Pack 28 · Quiz · <span class="badge">30 min</span> <span class="badge">closed-book</span></p>
+  <h1>Pack 28 Quiz: Defensive programming and release evidence</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="quiz_week_28.md">Paper copy</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Saturday, Jul 10, 2027, after the Pack 28 lab. 10 questions · 30 minutes · timed · closed-book.</p>
+  <ul>
+    <li>Close your notes, lesson files, lab and other tabs. Use no internet, AI or Python interpreter. Scratch paper is fine.</li>
+    <li>The questions appear when you start. The 30-minute timer keeps running if you switch tabs, and your answers lock when it ends.</li>
+    <li>Result fields are checked automatically when you finish. Explanations earn a point you mark yourself against the model answer. Be honest; the point is to find what to review.</li>
+    <li>Keep this page open. Reloading or closing it loses your answers. Nothing is sent anywhere. After you finish, save your answer file and submit it as <code>submissions/quiz_week_28_answers.md</code>.</li>
+  </ul>
+  <noscript><div class="nojs">JavaScript is off, so this page can't time or check the quiz. Use the <a href="quiz_week_28.md">paper copy</a> with a separate timer.</div></noscript>
+  <div id="bar">
+    <span class="timer" id="clock">30:00</span>
+    <button class="btn" id="startQuiz">Start 30-minute quiz</button>
+    <button class="btn" id="finish" hidden>Finish quiz</button>
+    <span id="confirmBox" hidden>Lock your answers now? <button class="btn" id="lockNow">Lock answers</button> <button class="btn ghost" id="keepWorking">Keep working</button></span>
+    <span class="hint" id="status" role="status">Not started.</span>
+  </div>
+  <div id="paper" hidden>
+  <h2>Validating input</h2>
+    <div class="card question" id="Q1">
+      <h3>Q1. Unpickling first</h3>
+      <p>Why is checking the resulting dictionary after unpickling an unknown file too late?</p>
+      <div class="part"><label for="Q1_0">What loading can do</label><input id="Q1_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q1_1">What to do instead</label><textarea id="Q1_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Reconstructing objects can execute code during <code>pickle.load</code> itself, before any check runs. Refuse untrusted pickles before deserialization and accept a data-only format such as JSON.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q2">
+      <h3>Q2. A Boolean count</h3>
+      <p>A JSON object has the right fields but its <code>copies</code> value is <code>true</code>. Why can <code>isinstance(value, int)</code> give the wrong decision for an integer-only rule?</p>
+      <pre>import json
+value = json.loads('{"branch": "Bay", "copies": true}')["copies"]
+print(isinstance(value, int))</pre>
+      <div class="part"><label for="Q2_0">Printed value</label><input id="Q2_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q2_1">Correct check</label><input id="Q2_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q2_2">Why</label><textarea id="Q2_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>It prints <code>True</code>: JSON <code>true</code> decodes to <code>True</code>, and <code>bool</code> is a subclass of <code>int</code>. For an integer-only rule check the exact type, <code>type(value) is int</code> (or reject <code>bool</code> explicitly).</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q3">
+      <h3>Q3. An apostrophe in a query</h3>
+      <p>A branch name contains an apostrophe. How should it enter a SQLite query, and what separate decision still belongs to application policy?</p>
+      <div class="part"><label for="Q3_0">How it enters the query</label><input id="Q3_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q3_1">What policy still decides</label><textarea id="Q3_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Bind it as a parameter with a <code>?</code> placeholder. The application still validates that the name is a permitted branch (and the count's range) and authorizes the request.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  <h2>Choosing a verification mechanism</h2>
+    <div class="card question" id="Q4">
+      <h3>Q4. Hash or encrypt</h3>
+      <p>Why should a service that only needs to verify passwords prefer an adaptive password hash to reversible encryption?</p>
+      <div class="part"><label for="Q4_0">Does verification need the original back?</label><input id="Q4_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q4_1">Why</label><textarea id="Q4_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>No: verification never needs the original password. An adaptive password hash such as Argon2id is one-way and adds adjustable work, while reversible storage means anyone holding the key can recover every password.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q5">
+      <h3>Q5. Separate salts</h3>
+      <p>Two enrollment records use identical password inputs. What purpose does a separate random salt serve for each?</p>
+      <div class="part"><label for="Q5_0">Effect on the two records</label><input id="Q5_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q5_1">Why</label><textarea id="Q5_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Independent salts make the two records different even though the inputs match, which prevents straightforward reuse of precomputed results across records.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q6">
+      <h3>Q6. Outdated parameters</h3>
+      <p>After a successful password verification, the library reports that the stored configuration is outdated. What is the next step? Contrast a mismatch.</p>
+      <div class="part"><label for="Q6_0">Next step</label><input id="Q6_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q6_1">Contrast with a mismatch</label><textarea id="Q6_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Hash the verified candidate with the current settings and replace the record through the authorized update path. A mismatch denies access and must never authorize a replacement.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q7">
+      <h3>Q7. What compare_digest proves</h3>
+      <p>Does a successful <code>compare_digest</code> call prove that a particular organization created either input? Explain its actual role.</p>
+      <div class="part"><label for="Q7_0">Yes or no</label><input id="Q7_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q7_1">Its actual role</label><textarea id="Q7_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>No. It compares two compatible values for equality while avoiding content-dependent early exit. It does not establish where either value came from.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q8">
+      <h3>Q8. Recovering a report</h3>
+      <p>An archive owner must recover a report. Which property of authenticated encryption supports this need, and who must protect the key?</p>
+      <div class="part"><label for="Q8_0">Property</label><input id="Q8_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q8_1">Who protects the key</label><input id="Q8_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q8_2">Why</label><textarea id="Q8_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>It is reversible for an authorized key holder, who can decrypt and also verify integrity. The service owner must control key access, storage and rotation.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  <h2>Release evidence</h2>
+    <div class="card question" id="Q9">
+      <h3>Q9. A skipped indirect package</h3>
+      <p>A static checker has no open warnings. The lockfile contains an indirect package that was skipped by the dependency review. Can the release pass an exact-coverage policy?</p>
+      <div class="part"><label for="Q9_0">Yes or no</label><input id="Q9_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q9_1">Why</label><textarea id="Q9_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>No. Source review does not establish advisory coverage for an unexamined indirect dependency, so coverage is incomplete.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q10">
+      <h3>Q10. An incomplete scan</h3>
+      <p>The scanner returned no findings but stopped before completion. Give a decision and one item of evidence that would support reopening review.</p>
+      <div class="part"><label for="Q10_0">Decision</label><input id="Q10_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q10_1">Evidence to reopen review</label><textarea id="Q10_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Hold. Reopen review on an independently verified completed run on the intended target, preserving its coverage, findings and revision evidence.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  </div>
+  <div id="results" class="card" hidden>
+    <h2>Your results</h2>
+    <p id="scoreLine" role="status"></p>
+    <p>Mark each explanation above with <strong>Yes</strong> or <strong>Not yet</strong>. Below 85% on a skill means review it before the next pack.</p>
+    <table><thead><tr><th>Skill</th><th>Points</th><th>Score</th><th>Next step</th></tr></thead><tbody id="groupRows"></tbody></table>
+    <p><button class="btn" id="saveAnswers">Save answer file</button></p>
+  </div>
+</div>
+<script>
+(() => {
+  const DATA = [{"id": "Q1", "title": "Unpickling first", "group": "Validation at the boundary", "parts": [{"label": "What loading can do", "check": "patterns", "patterns": ["code|execut|run|invoke|call"], "sample": "Loading can execute code"}, {"label": "What to do instead", "explain": true}]}, {"id": "Q2", "title": "A Boolean count", "group": "Validation at the boundary", "parts": [{"label": "Printed value", "check": "exact", "accept": ["True"]}, {"label": "Correct check", "check": "patterns", "patterns": ["type\\s*\\(.*\\)\\s*(is|==)\\s*int|exact type|bool"], "sample": "type(value) is int"}, {"label": "Why", "explain": true}]}, {"id": "Q3", "title": "An apostrophe in a query", "group": "Validation at the boundary", "parts": [{"label": "How it enters the query", "check": "patterns", "patterns": ["placeholder|parameter|bind|bound|\\?"], "sample": "Bind it with a ? placeholder"}, {"label": "What policy still decides", "explain": true}]}, {"id": "Q4", "title": "Hash or encrypt", "group": "Verification mechanisms", "parts": [{"label": "Does verification need the original back?", "check": "patterns", "patterns": ["^\\W*no\\b|not need|never|doesn|does not"], "sample": "No"}, {"label": "Why", "explain": true}]}, {"id": "Q5", "title": "Separate salts", "group": "Verification mechanisms", "parts": [{"label": "Effect on the two records", "check": "patterns", "patterns": ["differ|different|distinct|unique|not (the )?same|separat"], "sample": "The two records differ"}, {"label": "Why", "explain": true}]}, {"id": "Q6", "title": "Outdated parameters", "group": "Verification mechanisms", "parts": [{"label": "Next step", "check": "patterns", "patterns": ["rehash|re-hash|hash .*again|new (hash|verifier|record)|replace|update"], "sample": "Rehash the verified candidate and replace the record"}, {"label": "Contrast with a mismatch", "explain": true}]}, {"id": "Q7", "title": "What compare_digest proves", "group": "Verification mechanisms", "parts": [{"label": "Yes or no", "check": "patterns", "patterns": ["^\\W*no\\b"], "sample": "No"}, {"label": "Its actual role", "explain": true}]}, {"id": "Q8", "title": "Recovering a report", "group": "Verification mechanisms", "parts": [{"label": "Property", "check": "patterns", "patterns": ["decrypt|recover|revers|read back|integrity"], "sample": "An authorized key holder can decrypt it"}, {"label": "Who protects the key", "check": "patterns", "patterns": ["owner|service|archive|key holder|administrator"], "sample": "The service owner"}, {"label": "Why", "explain": true}]}, {"id": "Q9", "title": "A skipped indirect package", "group": "Release evidence", "parts": [{"label": "Yes or no", "check": "patterns", "patterns": ["^\\W*no\\b"], "sample": "No"}, {"label": "Why", "explain": true}]}, {"id": "Q10", "title": "An incomplete scan", "group": "Release evidence", "parts": [{"label": "Decision", "check": "patterns", "patterns": ["hold|block|reject|fail|not (approve|release|pass)|do not"], "sample": "Hold"}, {"label": "Evidence to reopen review", "explain": true}]}];
+  const MINUTES = 30, PACK = "28";
+  const byId = id => document.getElementById(id);
+  const paper = byId("paper"), clock = byId("clock"), startBtn = byId("startQuiz");
+  const finishBtn = byId("finish"), confirmBox = byId("confirmBox");
+  let deadline = null, timer = null, locked = false;
+  const selfMarks = {};
+
+  const norm = s => s.toLowerCase().replace(/["\u201c\u201d\u2018\u2019]/g, "'").replace(/\s+/g, "");
+  const tokens = s => new Set((s.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || []).map(t => t.toLowerCase()));
+  function passes(part, value) {
+    if (!value.trim()) return false;
+    if (part.check === "exact") return part.accept.some(a => norm(a) === norm(value) || norm(a) === norm(value).replace(/^'(.*)'$/, "$1"));
+    if (part.check === "set") {
+      const got = tokens(value), want = new Set(part.accept.map(a => a.toLowerCase()));
+      return got.size === want.size && [...want].every(t => got.has(t));
+    }
+    if (part.check === "tokens") {
+      const got = value.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || [], want = part.accept[0].match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g);
+      return got.length === want.length && want.every((t, i) => t.toLowerCase() === got[i].toLowerCase());
+    }
+    return part.patterns.every(p => new RegExp(p, "im").test(value));
+  }
+  function fmt(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+  function tick() {
+    const left = deadline - Date.now();
+    clock.textContent = fmt(left);
+    if (left <= 0) lock("Time is up. Your answers are locked.");
+  }
+  startBtn.addEventListener("click", () => {
+    paper.hidden = false;
+    startBtn.hidden = true;
+    finishBtn.hidden = false;
+    deadline = Date.now() + MINUTES * 60000;
+    timer = setInterval(tick, 250);
+    tick();
+    byId("status").textContent = "Running. The timer keeps going if you switch tabs. Reloading loses your answers.";
+    const first = paper.querySelector("input, textarea");
+    if (first) first.focus();
+  });
+  finishBtn.addEventListener("click", () => { confirmBox.hidden = false; finishBtn.hidden = true; });
+  byId("keepWorking").addEventListener("click", () => { confirmBox.hidden = true; finishBtn.hidden = false; });
+  byId("lockNow").addEventListener("click", () => lock("Finished. Your answers are locked."));
+
+  function lock(message) {
+    if (locked) return;
+    locked = true;
+    clearInterval(timer);
+    confirmBox.hidden = true;
+    finishBtn.hidden = true;
+    byId("status").textContent = message;
+    paper.querySelectorAll("input, textarea").forEach(el => el.readOnly = true);
+    DATA.forEach(q => {
+      const box = byId(q.id);
+      q.parts.forEach((part, i) => {
+        const mark = box.querySelector('[data-mark="' + i + '"]');
+        if (part.explain) { mark.textContent = "Explanation: mark it yourself against the model answer below."; mark.className = "mark self"; return; }
+        const ok = passes(part, byId(q.id + "_" + i).value);
+        mark.textContent = ok ? "\u2713 Correct" : "\u2717 Not correct";
+        mark.className = "mark " + (ok ? "ok" : "bad");
+      });
+      box.querySelector(".model").hidden = false;
+      const selfmark = box.querySelector(".selfmark");
+      if (selfmark) selfmark.hidden = false;
+    });
+    byId("results").hidden = false;
+    update();
+    byId("results").scrollIntoView();
+  }
+  const autoParts = q => q.parts.some(p => !p.explain);
+  const explains = q => q.parts.some(p => p.explain);
+  function resultPoint(q) {
+    if (!autoParts(q)) return 0;
+    return q.parts.filter(p => !p.explain).every(p => passes(p, byId(q.id + "_" + q.parts.indexOf(p)).value)) ? 1 : 0;
+  }
+  document.querySelectorAll(".selfmark button").forEach(btn => btn.addEventListener("click", () => {
+    const q = btn.closest(".question").id;
+    selfMarks[q] = Number(btn.dataset.points);
+    btn.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    update();
+  }));
+  function update() {
+    let auto = 0, self = 0, marked = 0;
+    const groups = {};
+    const autoMax = DATA.filter(autoParts).length, selfMax = DATA.filter(explains).length;
+    DATA.forEach(q => {
+      const r = resultPoint(q), s = selfMarks[q.id];
+      auto += r;
+      if (s !== undefined) { self += s; marked += 1; }
+      const g = groups[q.group] = groups[q.group] || {got: 0, max: 0};
+      g.got += r + (s || 0); g.max += (autoParts(q) ? 1 : 0) + (explains(q) ? 1 : 0);
+    });
+    const total = autoMax + selfMax;
+    byId("scoreLine").textContent = "Results (checked automatically): " + auto + " / " + autoMax +
+      (selfMax ? " \u00b7 Explanations (your marks): " + self + " / " + selfMax : "") +
+      (marked < selfMax ? " (" + (selfMax - marked) + " still to mark)" : "") +
+      " \u00b7 Total: " + (auto + self) + " / " + total + " (" + Math.round(100 * (auto + self) / total) + "%)";
+    const rows = byId("groupRows");
+    rows.textContent = "";
+    Object.entries(groups).forEach(([name, g]) => {
+      const tr = document.createElement("tr");
+      const pct = Math.round(100 * g.got / g.max);
+      [name, g.got + " / " + g.max, pct + "%", marked < selfMax ? "Mark your explanations first" : pct >= 85 ? "On track" : "Review this skill before the next pack"].forEach(text => {
+        const td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+  }
+  byId("saveAnswers").addEventListener("click", () => {
+    const lines = ["# Pack " + PACK + " quiz answers", "", byId("scoreLine").textContent, ""];
+    DATA.forEach(q => {
+      lines.push("## " + q.id + ". " + q.title, "");
+      q.parts.forEach((part, i) => {
+        const value = byId(q.id + "_" + i).value;
+        const verdict = part.explain ? "" : (passes(part, value) ? " (correct)" : " (not correct)");
+        lines.push("**" + part.label + "**" + verdict, "", "```", value, "```", "");
+      });
+      const s = selfMarks[q.id];
+      lines.push("Explanation self-mark: " + (s === undefined ? "not marked" : s + " / 1"), "");
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/markdown;charset=utf-8"}));
+    link.download = "quiz_week_" + PACK.padStart(2, "0") + "_answers.md";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,253 @@
+{
+ "pack": 30,
+ "title": "Web gateways and service tracing",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Gateway contracts": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Request context": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Tracing and logging cost": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Gateway contracts",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "WSGI arguments and chunks",
+     "prompt": "Identify the arguments of a WSGI application and the type of each body chunk it yields.",
+     "code": "def app(environ, start_response):\n    start_response(\"200 OK\", [(\"Content-Type\", \"text/plain\")])\n    return [b\"op\", b\"en\"]",
+     "parts": [
+      {
+       "label": "The two arguments",
+       "check": "patterns",
+       "patterns": [
+        "environ",
+        "start_response|start response|start_resp|callback"
+       ],
+       "sample": "environ and start_response"
+      },
+      {
+       "label": "Type of each body chunk",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(byte|bytes|byte strings?|bytestrings?)\\W*$"
+       ],
+       "sample": "bytes"
+      },
+      {
+       "label": "What each argument is for",
+       "explain": true
+      }
+     ],
+     "model": "`environ` and `start_response`. `environ` is a dictionary describing the request; `start_response` is a callback that takes the status string and header list. Each chunk the returned iterable yields is `bytes`."
+    },
+    {
+     "id": "Q2",
+     "title": "scope, receive and send",
+     "prompt": "A modern ASGI app receives `scope`, `receive` and `send`. What does each supply or do?",
+     "parts": [
+      {
+       "label": "Which one gives the next incoming event when awaited?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*receive\\W*$"
+       ],
+       "sample": "receive"
+      },
+      {
+       "label": "What each of the three supplies or does",
+       "explain": true
+      }
+     ],
+     "model": "`scope` gives connection or request information, such as the type and method. Awaiting `receive()` returns the next incoming event, such as request body data. Awaiting `send(event)` emits an outgoing event, such as the response start or a body chunk."
+    },
+    {
+     "id": "Q3",
+     "title": "A promised body",
+     "prompt": "A caller receives a start event and then a body event with `more_body=True`, and nothing more. Is this HTTP response complete? Explain.",
+     "parts": [
+      {
+       "label": "Complete?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|not complete|incomplete|not yet)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. `more_body=True` promises at least one further body event; the response is complete only after a body event whose `more_body` is false or absent."
+    },
+    {
+     "id": "Q4",
+     "title": "Blocking inside async",
+     "prompt": "A blocking database query runs directly inside an async endpoint. How could that affect a second request on the same event loop, and what design could help?",
+     "parts": [
+      {
+       "label": "Effect on the second request",
+       "check": "patterns",
+       "patterns": [
+        "delay|wait|stall|block|stuck|slow|held|hold"
+       ],
+       "sample": "It is delayed until the query finishes"
+      },
+      {
+       "label": "A design that helps, and why",
+       "explain": true
+      }
+     ],
+     "model": "The query stalls the event loop, so the second request is delayed until it returns, even if it needs no database. Use an async driver, or move the call to an appropriate bounded worker arrangement (for example `asyncio.to_thread`) with safe connection ownership and a connection budget."
+    }
+   ]
+  },
+  {
+   "title": "Request context",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Thread-local versus context",
+     "prompt": "Why might thread-local storage confuse two concurrent async requests? Give a better option.",
+     "parts": [
+      {
+       "label": "Better option",
+       "check": "patterns",
+       "patterns": [
+        "context ?var|contextvars?"
+       ],
+       "sample": "ContextVar"
+      },
+      {
+       "label": "Why thread-local storage confuses them",
+       "explain": true
+      }
+     ],
+     "model": "Async tasks can share one thread, so they share the same thread-local slot and one request can overwrite the other's ID. Bind an immutable request ID in a `ContextVar` for each request; each task gets its own copy of the context."
+    },
+    {
+     "id": "Q6",
+     "title": "Keep the token",
+     "prompt": "A middleware layer sets a `ContextVar`. Why should it keep the returned token and reset it in `finally`?",
+     "code": "token = request_id.set(code)\ntry:\n    return await app(scope, receive, send)\nfinally:\n    request_id.reset(token)",
+     "parts": [
+      {
+       "label": "What the token identifies",
+       "check": "patterns",
+       "patterns": [
+        "previous|prior|earlier|old|before"
+       ],
+       "sample": "The previous binding"
+      },
+      {
+       "label": "Why reset in finally",
+       "explain": true
+      }
+     ],
+     "model": "The token identifies the previous binding of the variable. Resetting it in `finally` restores the caller's value even when the request fails, so no ID leaks into the caller's context."
+    },
+    {
+     "id": "Q7",
+     "title": "Model versus dependency",
+     "prompt": "Distinguish a Pydantic request model from a dependency provider in a FastAPI handler.",
+     "parts": [
+      {
+       "label": "Which one validates the request fields?",
+       "check": "patterns",
+       "patterns": [
+        "model|pydantic|basemodel"
+       ],
+       "sample": "The Pydantic model"
+      },
+      {
+       "label": "What each one does",
+       "explain": true
+      }
+     ],
+     "model": "The model validates or converts the request fields under its configuration. The provider, declared with `Depends`, supplies a handler dependency such as a repository or catalog reader."
+    }
+   ]
+  },
+  {
+   "title": "Tracing and logging cost",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Direct ancestry",
+     "prompt": "Two spans share a trace ID. Which additional field would show that one is the direct child of the other?",
+     "parts": [
+      {
+       "label": "Field",
+       "check": "patterns",
+       "patterns": [
+        "parent"
+       ],
+       "sample": "The child's parent span ID"
+      },
+      {
+       "label": "Why the trace ID is not enough",
+       "explain": true
+      }
+     ],
+     "model": "The child's parent span ID should match the parent's span ID. Trace membership alone shows both belong to one flow, but cannot establish direct ancestry."
+    },
+    {
+     "id": "Q9",
+     "title": "Head sampling and failures",
+     "prompt": "One in ten traces is kept using a decision made at the start of each trace. Must one in ten failures be retained? Explain a limitation.",
+     "parts": [
+      {
+       "label": "Must one in ten failures be kept?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|not necessarily|not guaranteed)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "The limitation",
+       "explain": true
+      }
+     ],
+     "model": "No. Head sampling chooses before outcomes are known, so it can miss rare failures. Tail sampling or a separate failure count is needed to see every failure."
+    },
+    {
+     "id": "Q10",
+     "title": "A disabled debug call",
+     "prompt": "Debug logging is disabled. Can computing a detailed argument for a debug call still consume time? Explain a mitigation.",
+     "code": "log.debug(\"detail %s\", expensive_detail())",
+     "parts": [
+      {
+       "label": "Can it consume time?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(yes|it can)\\b"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "Why, and a mitigation",
+       "explain": true
+      }
+     ],
+     "model": "Yes. Arguments are evaluated before the call, so `expensive_detail()` runs even though the record is discarded. Guard expensive work with `isEnabledFor(logging.DEBUG)` and avoid unnecessary formatting, such as f-strings in logging calls."
+    }
+   ]
+  }
+ ]
+}

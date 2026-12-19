@@ -1,31 +1,114 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L076 · Check an interface contract</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L076 · Check an interface contract</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 26</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L076 · Check an interface contract</h1>
-<p>Tuesday, Apr 06, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · What does a caller need?</h2>
-<p>Meridian Library wants a receipt printer that can accept labels from several departments. The printer calls <code>source.label(7)</code> and expects a string. Recall the difference between inheriting an implementation and promising a method. By the exit ticket you will choose an interface and show why a runtime check can miss a broken call.</p>
-<h2>3–9 min · Choose a contract</h2>
-<p>An abstract base class, or ABC, can tie a family together by explicit inheritance. This nominal relationship is useful when Meridian owns the hierarchy and supplies shared behavior. An abstract method or property left unimplemented normally prevents instantiation. Simply replacing an abstract method name with a method of the wrong signature can still permit construction.</p>
-<p>A typing.Protocol describes the operations a caller requires. A static checker can compare an unrelated class against that structure without requiring it to inherit the protocol. An ordinary annotation does not trigger that comparison at runtime. A runtime-checkable protocol allows a limited isinstance check.</p>
-<h2>9–16 min · Probe a false positive</h2>
-<p>Both implementations have a method called label. Predict the two instance checks and both method calls. The controlled exception handler keeps the example running.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 26 · Lesson 076 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 076: Check an interface contract</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_076_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Apr 6, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 040 (abstract base classes), Lesson 030 (raising and catching exceptions) and Lesson 075 (lazy module interfaces). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Choose between an abstract base class (ABC) and a <code>typing.Protocol</code> for a caller's contract.</li>
+    <li>Predict when an ABC refuses to build an instance, and when a broken override slips through.</li>
+    <li>Explain why <code>isinstance</code> with a runtime-checkable protocol can say <code>True</code> for an object whose call then fails.</li>
+    <li>Say what <code>ABC.register</code> changes and what it leaves alone.</li>
+    <li>Decide whether a replacement method accepts every input the contract promises.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;\\bno\\b|not|isn&#x27;t|doesn&#x27;t|unbuilt|never&quot;, &quot;vars|__dict__|namespace&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 075, after a module's <code>__dir__</code> lists <code>summary</code>, must the summary already be computed? Which check tells you whether it is cached, without building it?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <strong>No</strong>: <code>__dir__</code> only lists names for discovery, and the module <code>__getattr__</code> builds <code>summary</code> later, on the first read that ordinary lookup can't satisfy. <strong><code>"summary" in vars(desk)</code></strong> checks the cache without building, while <code>hasattr(desk, "summary")</code> reads the attribute and can trigger the build.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: what does a caller need?</h2>
+  <p>Meridian Library wants one receipt printer that accepts labels from several departments. The printer does exactly one thing with a department's object, <code>source.label(7)</code>, and expects a string back. The circulation desk, the lobby signs and the children's corner each wrote their own provider, and none of them share a base class.</p>
+  <p>Lesson 040 used an ABC to tie a family of classes together. Today you'll compare that with a <strong>protocol</strong>, which describes what the caller needs without any inheritance, and you'll see why a runtime check can approve a provider whose call is broken.</p>
+  <h2>1 · Choose a contract</h2>
+  <p>There are two ways to write down "has a <code>label(count)</code> method that returns text":</p>
+  <ul>
+    <li>An <strong>ABC</strong> is a <strong>nominal</strong> contract: a class takes part by inheriting from it, by name. That fits when Meridian owns the whole family and wants to share code, such as a <code>receipt</code> method that every provider inherits. An abstract method or abstract property left unimplemented prevents instantiation, with <code>TypeError</code>.</li>
+    <li>A <strong><code>typing.Protocol</code></strong> is a <strong>structural</strong> contract: it lists the members a caller uses. A static type checker, such as mypy, can compare an unrelated class against that structure, and accept it without the class ever naming the protocol. That fits independently developed providers.</li>
+  </ul>
+  <p>Two limits matter at runtime. An ABC checks only that each abstract <strong>name</strong> has been replaced: an override with the wrong parameters still lets the class be built. And an annotation such as <code>source: Labels</code> does <strong>nothing</strong> when the program runs; only a static checker reads it. Decorating a protocol with <code>@runtime_checkable</code> allows a limited <code>isinstance</code> check, which you'll probe next.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>The children's corner wrote <code>Corner</code> with a correct <code>label(self, count)</code> method, and doesn't inherit anything from Meridian. Which contract can describe it without changing its bases?</p>
+      <span class="opt">An ABC, as long as <code>Corner</code> overrides every abstract method</span>
+      <span class="opt" data-correct="1">A protocol: it compares structure, not inheritance</span>
+      <span class="opt">Neither: Python requires a shared base class for a common method</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>An ABC declares an abstract method <code>label(self, count)</code>. A child overrides it as <code>label(self)</code>, with no <code>count</code>. What happens on <code>Child()</code>?</p>
+      <span class="opt"><code>TypeError</code>: the signature doesn't match the abstract method</span>
+      <span class="opt" data-correct="1">The instance is built; the mismatch shows up only when <code>label(7)</code> is called</span>
+      <span class="opt"><code>AttributeError</code>: <code>count</code> is missing</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Probe a false positive</h2>
+  <p>Both implementations have a method called label. Predict the two instance checks and both method calls. The controlled exception handler keeps the example running.</p>
 <pre>from typing import Protocol, runtime_checkable
 @runtime_checkable
 class Labels(Protocol):
@@ -42,43 +125,240 @@ for source in (Desk(), Sign()):
         print(source.label(7))
     except TypeError:
         print("call failed")</pre>
-<p>Both instance checks succeed. The check looks for the required member without validating the full signature or its return type. Sign accepts no count, so calling it with 7 raises TypeError. This example isolates a known signature error. In a real method TypeError could also come from inside the implementation.</p>
-<h2>16–22 min · Review the evidence</h2>
-<p>On paper, annotate a variable as Labels and assign a Sign instance. Explain which parameter a static checker should flag. Then imagine an implementation with the correct signature that always reports zero. Which tool or test would detect the wrong business result?</p>
-<p>An ABC can also register an unrelated class as a virtual subclass. Registration affects subclass and instance checks. It neither installs base methods nor places the ABC in that class’s method resolution order. Decide whether virtual registration alone would repair Sign.</p>
-<h2>22–28 min · Accept a wider input</h2>
-<p>Sketch a third implementation accepting any object and returning text. Can it handle every integer caller allowed by Labels? Now imagine a method accepting only one particular subclass of int. Which calls would it exclude? A replacement must accept at least the promised inputs and deliver a result compatible with the promised output.</p>
-<p>Write two small tests for a valid provider. Use different counts and check the exact text as well as the return type. State when requiring shared ABC behavior would justify introducing inheritance.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one reason to use a protocol for independently developed providers. Explain the false positive in the worked example and give one independent check for it.</p>
-<p>Save your answer as <code>lesson_076_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable">Python 3.12 · runtime_checkable</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_076_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The output is four lines: <code>True</code>, <code>Desk 7</code>, <code>True</code>, <code>call failed</code>. Neither class names <code>Labels</code>, yet both instance checks succeed. A runtime-checkable protocol's <code>isinstance</code> only asks whether each required <strong>member exists</strong>. It does not look at the parameter list, the annotations or the return type. <code>Sign</code> has a <code>label</code>, so it passes, but <code>Sign.label</code> takes no <code>count</code>, so <code>source.label(7)</code> raises <code>TypeError</code>.</p>
+  <p>This example isolates a known signature error. In real code, a <code>TypeError</code> could also come from inside a correct method, so catching it this way can hide bugs. Treat the <code>isinstance</code> result as "has the name", never as "is safe to call".</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p><code>Sign</code> had no <code>label</code> method at all. What would <code>isinstance(Sign(), Labels)</code> give?</p>
+      <span class="opt"><code>True</code>, because <code>Labels</code> is runtime-checkable</span>
+      <span class="opt" data-correct="1"><code>False</code>: the required member is missing</span>
+      <span class="opt"><code>TypeError</code>, because protocols can't be used with <code>isinstance</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does the runtime check compare for <code>Labels</code>?</p>
+      <span class="opt" data-correct="1">Only that <code>label</code> exists on the object</span>
+      <span class="opt">The name and the number of parameters of <code>label</code></span>
+      <span class="opt">The name, the parameters and the <code>-&gt; str</code> return annotation</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Review the evidence</h2>
+  <p>On paper, write <code>source: Labels = Sign()</code>. A static checker reports that <code>Sign</code> doesn't match <code>Labels</code>, because its <code>label</code> lacks the <code>count</code> parameter the protocol promises. That's the check the runtime test couldn't do. Now imagine a provider with the <strong>right</strong> signature that always returns <code>"Desk 0"</code>. Every checker is happy, and only a <strong>test</strong> of the exact text, such as <code>assertEqual(Desk().label(7), "Desk 7")</code>, notices the wrong business result.</p>
+  <p>An ABC can also adopt an unrelated class as a <strong>virtual subclass</strong>, with a call such as <code>Source.register(Sign)</code>, where <code>Source</code> is an ABC like the one in Section 4. Registration changes only the answers of <code>isinstance</code> and <code>issubclass</code>. It does not install any of the ABC's methods on <code>Sign</code>, it does not put the ABC in <code>Sign</code>'s method resolution order, and it checks nothing about <code>Sign</code>'s methods. So registration alone can't repair <code>Sign</code>: it would only make one more check say <code>True</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A provider has the right signature, but <code>label(7)</code> returns <code>"Desk 0"</code>. What catches it?</p>
+      <span class="opt">A static checker comparing it with <code>Labels</code></span>
+      <span class="opt"><code>isinstance(source, Labels)</code></span>
+      <span class="opt" data-correct="1">A unit test that checks the exact text for a chosen count</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>After <code>Source.register(Sign)</code>, can a <code>Sign</code> instance call a concrete <code>receipt</code> method defined on <code>Source</code>?</p>
+      <span class="opt">Yes: registration adds the ABC's methods to <code>Sign</code></span>
+      <span class="opt" data-correct="1">No: registration changes <code>isinstance</code> answers, not lookup</span>
+      <span class="opt">Only if <code>Sign</code> already has every abstract method</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: what an ABC checks</h2>
+  <p><code>Source</code> is an ABC that Meridian owns. It has an abstract property, <code>branch</code>, an abstract method, <code>label</code>, and one shared method, <code>receipt</code>. Three children each make a different choice. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: what an ABC checks, and what it doesn't
+from abc import ABC, abstractmethod
+
+class Source(ABC):
+    @property
+    @abstractmethod
+    def branch(self): ...
+    @abstractmethod
+    def label(self, count): ...
+    def receipt(self, count):
+        return f"{self.branch}: {self.label(count)}"
+
+class Half(Source):
+    def label(self, count):
+        return f"Half {count}"
+
+class Lobby(Source):
+    branch = "Lake"
+    def label(self):
+        return "Lobby"
+
+class Wide(Source):
+    branch = "Bay"
+    def label(self, count: object) -&gt; str:
+        return f"Wide {count!s}"
+
+for cls in [Half, Lobby, Wide]:
+    try:
+        item = cls()
+    except TypeError as error:
+        print(cls.__name__, "not built:", error)
+        continue
+    try:
+        print(cls.__name__, "built, receipt:", item.receipt(7))
+    except TypeError as error:
+        print(cls.__name__, "built, call failed:", error)
+
+class Sign:
+    def label(self):
+        return "Sign"
+
+Source.register(Sign)
+print(isinstance(Sign(), Source), Source in Sign.__mro__, hasattr(Sign(), "receipt"))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>Half</code> left the abstract property abstract, so ordinary construction fails at once. <code>Lobby</code> replaced both abstract names, so it is built, and the wrong signature waits until <code>receipt</code> calls <code>self.label(7)</code>: the "2 arguments" are <code>self</code> and <code>7</code>. <code>Wide</code> works and inherits the shared <code>receipt</code>, which a protocol could never give it. The last line shows registration at work: <code>Sign</code> passes <code>isinstance</code>, but <code>Source</code> is not in its MRO and it has no <code>receipt</code>.</p>
+  <p><code>Wide.label</code> accepts <strong>any</strong> object, which is wider than the <code>int</code> the contract promises. That's safe: every int a caller may pass is an object, so the replacement accepts every promised call. The direction matters. A method that accepted only <code>bool</code>, a subclass of <code>int</code>, would reject <code>label(7)</code>, a call the contract allows. On the result side it goes the other way: returning a more specific <code>str</code> subclass keeps the promise, while returning an arbitrary object breaks it. Type theory calls these <strong>contravariant</strong> inputs and <strong>covariant</strong> results.</p>
+  <p>Now give <code>Half</code> a class attribute <code>branch = "Hill"</code>, and predict its new line.</p>
+  <h2>5 · Contracts on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>The contract promises <code>label(count: int) -&gt; str</code>. Which replacement can serve every caller?</p>
+      <span class="opt"><code>def label(self, count: bool) -&gt; str</code></span>
+      <span class="opt"><code>def label(self, count: int) -&gt; object</code></span>
+      <span class="opt" data-correct="1"><code>def label(self, count: object) -&gt; str</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Tool</th><th>What it checks</th><th>When</th></tr>
+    <tr><td>ABC with <code>@abstractmethod</code></td><td>every abstract name is replaced</td><td>at instantiation</td></tr>
+    <tr><td><code>Protocol</code> + static checker</td><td>names, parameters and types</td><td>before the program runs</td></tr>
+    <tr><td><code>@runtime_checkable</code> + <code>isinstance</code></td><td>each member exists</td><td>at runtime, names only</td></tr>
+    <tr><td><code>SomeABC.register(cls)</code></td><td>nothing; it changes <code>isinstance</code> answers</td><td>when called</td></tr>
+    <tr><td>a unit test</td><td>the exact result for chosen inputs</td><td>when the tests run</td></tr>
+  </table>
+  <p>The rule for the day: <strong>an ABC shares behaviour through inheritance, and a protocol describes what a caller needs. A runtime <code>isinstance</code> check only proves a name exists, so test the call itself and its exact result.</strong></p>
+  <p><strong>Independent practice</strong> Write a third provider, <code>Kiosk</code>, whose <code>label</code> accepts any object and returns <code>f"Kiosk {count}"</code>. Write two tests for it, with counts 1 and 12, that check both the exact text and that the result is a <code>str</code>. Then write one sentence on when requiring a shared ABC, rather than a protocol, would justify making the providers inherit from Meridian's class.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one reason to use a protocol for independently developed providers. Explain the false positive in the worked example of Section 2, and give one independent check that catches it.</strong> Save your answer to <code>submissions/lesson_076_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable"><code>typing.runtime_checkable</code></a> in the typing documentation. Find the note on what an <code>isinstance</code> check against a runtime-checkable protocol does <strong>not</strong> verify. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-029, the receipt chain, is due <strong>Fri Apr 9, 11:59 p.m. CT</strong>. On Wed Apr 7, continue with <a href="class_077.html">Lesson 077: trace cooperative methods</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable">Python 3.12 · runtime_checkable</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "076";
+  const traces = ["Half not built: Can't instantiate abstract class Half without an implementation for abstract method 'branch'\nLobby built, call failed: Lobby.label() takes 1 positional argument but 2 were given\nWide built, receipt: Bay: Wide 7\nTrue False False\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 76, "total": 147, "pack": 26, "guide": "lessons/week_26/README.md", "prev": {"short": "L075", "title": "L075 · Design a lazy module interface", "path": "lessons/week_25/class_075.html"}, "next": {"short": "L077", "title": "L077 · Trace cooperative methods", "path": "lessons/week_26/class_077.html"}, "task": {"short": "Homework HW-028", "path": "lessons/week_25/hw_028.py"}} replaced by that lesson's place in the course. */

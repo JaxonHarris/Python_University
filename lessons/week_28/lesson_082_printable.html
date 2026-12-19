@@ -19,18 +19,63 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L082 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L082 · Validate a record before storage</h1>
-<p>Wednesday, Apr 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Locate the boundary</h2>
-<p>Meridian Library accepts a small report from a branch. A record contains a branch name and a copy count. Recall the difference between decoding text and enforcing a business rule. Today you will decide where to reject an input and where to bind an accepted value to a database statement.</p>
-<h2>3–9 min · Choose the representation first</h2>
-<p>Pickle can reconstruct Python objects by invoking code during loading. Checking the result after loading an untrusted pickle would come too late. Meridian accepts a small JSON message instead. The standard JSON decoder produces ordinary data for this example, but decoding can still consume substantial time and memory. Limit message size before parsing and apply a schema after parsing.</p>
-<p>Assume a bounded synthetic message with unique field names. Require exactly branch and copies. Only two known names are allowed. Copies must be an integer from zero to nine. A Boolean should fail even though Python treats bool as a subclass of int.</p>
-<h2>9–16 min · Validate before writing</h2>
-<p>Predict which records reach the database. The apostrophe belongs to the branch name. A placeholder keeps a value separate from the statement text.</p>
+<div>
+  <p>Python University · Pack 28 · Lesson 082 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 082: Validate a record before storage</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_082_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Apr 14, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 081 (caching and stale results), plus earlier work with <code>json</code>, parameterized SQLite statements, sets and exception handling. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain why an untrusted pickle must be refused <strong>before</strong> loading, not checked afterwards.</li>
+    <li>Validate a decoded JSON record against a small schema: exact fields, allowed values and an integer range.</li>
+    <li>Reject a Boolean where an integer is required, even though <code>bool</code> is a subclass of <code>int</code>.</li>
+    <li>Insert an accepted value with a <code>?</code> placeholder, and say what a placeholder does <strong>not</strong> protect.</li>
+    <li>Design a rejection path that limits size first and records only a reason category.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 081, a two-entry LRU cache received A, B, A, C, B. Which key did C evict, and why that one?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a report from a branch</h2>
+  <p>Meridian Library accepts a small report from each branch. A record contains a branch name and a copy count, such as <code>{"branch": "Bay", "copies": 3}</code>, and an accepted record goes into a SQLite table.</p>
+  <p>Two different jobs happen on the way in. <strong>Decoding</strong> turns text into Python values; it knows nothing about Meridian's rules. <strong>Validation</strong> enforces the business rule: which fields, which branches, which counts. Today you'll decide where to reject an input, and where to bind an accepted value to a database statement.</p>
+  <h2>1 · Choose the representation first</h2>
+  <p>The format you accept decides how much damage a hostile message can do before you see it.</p>
+  <ul>
+    <li><strong>Pickle</strong> can reconstruct arbitrary Python objects, and it may <strong>invoke code during loading</strong>. A malicious pickle can run its payload inside <code>pickle.loads</code> itself, so checking the resulting dictionary afterwards comes too late. Refuse untrusted pickle data before deserialization.</li>
+    <li><strong>JSON</strong> decodes into ordinary data only: dicts, lists, strings, numbers, <code>True</code>, <code>False</code> and <code>None</code>. Decoding can still consume substantial time and memory on a huge input, so <strong>limit the message size before parsing</strong>, and apply a <strong>schema</strong> after parsing.</li>
+  </ul>
+  <p>Meridian's schema for this lesson assumes a bounded synthetic message with unique field names:</p>
+  <ul>
+    <li>Exactly two fields, <code>branch</code> and <code>copies</code>. A missing field or an extra field fails.</li>
+    <li><code>branch</code> must be one of the approved names.</li>
+    <li><code>copies</code> must be an <code>int</code> from 0 to 9.</li>
+  </ul>
+  <p>One trap: JSON <code>true</code> decodes to Python <code>True</code>, and <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>. For an integer-only rule, check the exact type: <code>type(value) is int</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A program loads an unknown pickle file and then checks that the result is a dict with the right fields. Why is that too late?</p>
+      <span class="opt">Pickle files are always too large to check</span>
+      <span class="opt">The check would reject valid dictionaries</span>
+      <span class="opt">Loading can already run code chosen by the file's author, before any check runs</span>
+      
+    </div>
+    <div class="q">
+      <p><code>value = json.loads("true")</code>. What does <code>isinstance(value, int)</code> return?</p>
+      <span class="opt"><code>False</code>, because <code>True</code> is a Boolean</span>
+      <span class="opt"><code>True</code>, because <code>bool</code> is a subclass of <code>int</code></span>
+      <span class="opt"><code>TypeError</code></span>
+      
+    </div>
+  <h2>2 · Validate before writing</h2>
+  <p>Predict which records reach the database. The apostrophe belongs to the branch name, <code>O'Hill</code>. A placeholder keeps a value separate from the statement text.</p>
 <pre>import json
 import sqlite3
 def valid(row):
@@ -50,17 +95,128 @@ try:
     print(db.execute("SELECT * FROM report").fetchall())
 finally:
     db.close()</pre>
-<p>Only O’Hill with zero copies is visible in this temporary connection. The first count is a Boolean. Checking truthiness would reject the valid zero and accept True. The example reads inside the same transaction and discards the temporary database on close.</p>
-<h2>16–22 min · Identify each protection</h2>
-<p>A fixed SQL statement with bound parameters prevents a submitted value from changing the statement’s structure. Binding a value cannot enforce the allowed branch list, a numeric range or permission to write. If the caller can choose a sort field, map approved choices to fixed statements. A value placeholder cannot select an arbitrary column name.</p>
-<p>On paper add one record with a missing count and another with an extra field. Trace how short-circuit evaluation prevents a missing-key access. Decide whether a production import should reject an entire batch or return a per-record rejection count.</p>
-<h2>22–28 min · Write a rejection check</h2>
-<p>Design a wrapper for a single short JSON string. Reject oversize input before decoding, handle JSONDecodeError and reject a decoded list. Test counts of zero, nine, ten, true and 2.5 in JSON. Record only a reason category when the message fails. Keep the original input out of routine logs.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name one problem prevented by a bound SQL value and another that requires schema validation. Explain why untrusted pickle data should be refused before deserialization.</p>
-<p>Save your answer as <code>lesson_082_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Only <code>[("O'Hill", 0)]</code> is printed. The Bay record has the right fields and an approved branch, but its count is the Boolean <code>True</code>, and <code>type(True) is int</code> is <code>False</code>. A truthiness check such as <code>if row["copies"]:</code> would get both records wrong: it would reject the valid zero and accept <code>True</code>.</p>
+  <p>The apostrophe needs no escaping, because the <code>?</code> placeholder sends <code>O'Hill</code> to SQLite as a value, never as part of the SQL text. The example reads inside the same transaction, and the temporary <code>:memory:</code> database disappears on <code>close</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does the O'Hill record with <code>copies</code> equal to 0 pass <code>valid</code>?</p>
+      <span class="opt">0 is falsy, so the range check is skipped</span>
+      <span class="opt">The apostrophe is removed by <code>json.loads</code></span>
+      <span class="opt"><code>type(0) is int</code> is <code>True</code> and <code>0 &lt;= 0 &lt;= 9</code>, so every condition holds</span>
+      
+    </div>
+    <div class="q">
+      <p>Suppose <code>valid</code> used <code>isinstance(row["copies"], int)</code> instead of <code>type(...) is int</code>. What would the query print?</p>
+      <span class="opt"><code>[("O'Hill", 0)]</code>, unchanged</span>
+      <span class="opt"><code>[('Bay', 1), ("O'Hill", 0)]</code>: <code>True</code> passes and SQLite stores it as 1</span>
+      <span class="opt">A <code>TypeError</code> during the insert</span>
+      
+    </div>
+  <h2>3 · Identify each protection</h2>
+  <p>A <strong>fixed SQL statement with bound parameters</strong> prevents a submitted value from changing the statement's structure: whatever the branch name contains, it stays a value. Binding is one protection, and it is not the others:</p>
+  <ul>
+    <li>It cannot enforce the <strong>allowed branch list</strong>, the <strong>numeric range</strong> or the caller's <strong>permission</strong> to write. Those belong to application policy and validation.</li>
+    <li>A placeholder stands for a <strong>value</strong> only. It cannot choose a column name or a sort direction. If the caller may choose a sort field, <strong>map approved choices to fixed statements</strong>, for example <code>{"branch": "... ORDER BY branch"}</code>, and reject anything not in the map.</li>
+  </ul>
+  <p>Now trace two more records on paper: one with a missing count, <code>{"branch": "Bay"}</code>, and one with an extra field. In both, <code>set(row) == {"branch", "copies"}</code> is <code>False</code>, and <code>and</code> <strong>short-circuits</strong>: Python never evaluates <code>row["copies"]</code>, so the missing key can't raise <code>KeyError</code>. Then decide whether a production import should reject a whole batch on one bad record, or accept the good ones and return a per-record rejection count.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A branch name contains an apostrophe. How should it enter the <code>INSERT</code>?</p>
+      <span class="opt">Build the SQL with an f-string and double the apostrophe</span>
+      <span class="opt">Remove the apostrophe before inserting</span>
+      <span class="opt">Bind it as a parameter with a <code>?</code> placeholder</span>
+      
+    </div>
+    <div class="q">
+      <p>In <code>valid({"branch": "Bay"})</code>, why is there no <code>KeyError</code> for <code>copies</code>?</p>
+      <span class="opt"><code>and</code> stops at the first false condition, the field-set check, so <code>row["copies"]</code> is never read</span>
+      <span class="opt"><code>type(row) is dict</code> catches the missing key</span>
+      <span class="opt"><code>set(row)</code> adds the missing key with value <code>None</code></span>
+      
+    </div>
+  <h2>4 · Worked example: one checked path from text to table</h2>
+  <p>This wrapper takes one short JSON string and returns either a valid row or a <strong>reason category</strong>. It rejects oversize text before decoding, handles <code>JSONDecodeError</code>, rejects a decoded list, and tests counts 0, 9, 10, <code>true</code> and <code>2.5</code>. Accepted rows are bound with placeholders, and the sort order comes from a fixed map. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one checked path from text to table
+import json
+import sqlite3
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python 3.12 · Bind values with placeholders</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+LIMIT = 64
+BRANCHES = (&quot;Bay&quot;, &quot;O&#x27;Hill&quot;)
+ORDER = {&quot;branch&quot;: &quot;SELECT * FROM report ORDER BY branch&quot;,
+         &quot;copies&quot;: &quot;SELECT * FROM report ORDER BY copies DESC&quot;}
+
+def check(text):
+    if len(text) &gt; LIMIT:
+        return &quot;too long&quot;
+    try:
+        row = json.loads(text)
+    except json.JSONDecodeError:
+        return &quot;not json&quot;
+    if type(row) is not dict or set(row) != {&quot;branch&quot;, &quot;copies&quot;}:
+        return &quot;wrong shape&quot;
+    if row[&quot;branch&quot;] not in BRANCHES:
+        return &quot;unknown branch&quot;
+    if type(row[&quot;copies&quot;]) is not int or not 0 &lt;= row[&quot;copies&quot;] &lt;= 9:
+        return &quot;bad count&quot;
+    return row
+
+messages = [&#x27;{&quot;branch&quot;:&quot;Bay&quot;,&quot;copies&quot;:0}&#x27;, &#x27;{&quot;branch&quot;:&quot;Bay&quot;,&quot;copies&quot;:9}&#x27;,
+            &#x27;{&quot;branch&quot;:&quot;Bay&quot;,&quot;copies&quot;:10}&#x27;, &#x27;{&quot;branch&quot;:&quot;Bay&quot;,&quot;copies&quot;:true}&#x27;,
+            &#x27;{&quot;branch&quot;:&quot;Bay&quot;,&quot;copies&quot;:2.5}&#x27;, &#x27;{&quot;branch&quot;:&quot;O\&#x27;Hill&quot;,&quot;copies&quot;:4}&#x27;,
+            &#x27;[1, 2]&#x27;, &#x27;{&quot;branch&quot;:&quot;Bay&quot;&#x27;, &#x27;{&quot;branch&quot;:&quot;Bay&quot;}&#x27;, &quot;x&quot; * 80]
+db = sqlite3.connect(&quot;:memory:&quot;)
+try:
+    db.execute(&quot;CREATE TABLE report (branch TEXT, copies INTEGER)&quot;)
+    reasons = {}
+    for text in messages:
+        result = check(text)
+        if isinstance(result, dict):
+            db.execute(&quot;INSERT INTO report VALUES (?, ?)&quot;,
+                       (result[&quot;branch&quot;], result[&quot;copies&quot;]))
+        else:
+            reasons[result] = reasons.get(result, 0) + 1
+    print(reasons)
+    print(db.execute(ORDER[&quot;copies&quot;]).fetchall())
+    print(db.execute(&quot;SELECT copies FROM report WHERE branch = ?&quot;,
+                     (&quot;O&#x27;Hill&quot;,)).fetchall())
+finally:
+    db.close()</pre>
+      <div> </div>
+      
+    </div>
+  <p>Three records are accepted: counts 0 and 9 for Bay, and 4 for O'Hill. The three bad counts are 10 (out of range), <code>true</code> (a <code>bool</code>) and <code>2.5</code> (a <code>float</code>). The list <code>[1, 2]</code> and the record missing <code>copies</code> both have the wrong shape; the unfinished object is not JSON; the 80-character string is refused before <code>json.loads</code> ever sees it. The log keeps only the reason categories, never the original text. The caller picked the <code>"copies"</code> sort by name, but the SQL came from the fixed map.</p>
+  <p>Now add <code>'{"branch":"Lake","copies":1}'</code> and <code>'{"branch":"Bay","copies":3,"note":"x"}'</code> to the list, and predict the new <code>reasons</code> line.</p>
+  <h2>5 · Boundaries on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which problem does a bound <code>?</code> parameter prevent on its own?</p>
+      <span class="opt">A count of 10 where the limit is 9</span>
+      <span class="opt">A branch that is not on the approved list</span>
+      <span class="opt">A submitted value changing the structure of the SQL statement</span>
+      
+    </div>
+  <table>
+    <tr><th>Step</th><th>Protects against</th><th>Does not cover</th></tr>
+    <tr><td>refuse untrusted pickle</td><td>code run while loading</td><td>anything after loading</td></tr>
+    <tr><td>size limit before <code>json.loads</code></td><td>huge inputs eating time and memory</td><td>field rules</td></tr>
+    <tr><td>schema: exact fields, <code>type(...) is int</code>, range</td><td>wrong shape, <code>True</code>, <code>2.5</code>, 10</td><td>who may write</td></tr>
+    <tr><td><code>?</code> placeholders</td><td>a value changing the SQL structure</td><td>allowed values, ranges, permission</td></tr>
+    <tr><td>fixed statement map</td><td>caller-chosen column names</td><td>values inside the statement</td></tr>
+  </table>
+  <p>The rule for the day: <strong>limit and decode, then validate against the schema, then bind. Each step blocks a different problem, and none of them replaces the others.</strong></p>
+  <p><strong>Independent practice</strong> Design your own wrapper for a single short JSON string. Reject oversize input before decoding, handle <code>JSONDecodeError</code> and reject a decoded list. Test counts of zero, nine, ten, <code>true</code> and <code>2.5</code> in JSON. Record only a reason category when the message fails, and keep the original input out of routine logs. Then write two sentences on whether a production import should reject a whole batch or return a per-record rejection count.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name one problem prevented by a bound SQL value and another that requires schema validation. Explain why untrusted pickle data should be refused before deserialization.</strong> Save your answer to <code>submissions/lesson_082_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">How to use placeholders to bind values in SQL queries</a> in the <code>sqlite3</code> documentation. Read why string formatting is unsafe, and the difference between <code>?</code> and named placeholders. Then skim the red warning at the top of the <a href="https://docs.python.org/3.12/library/pickle.html"><code>pickle</code></a> page. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-030, the batch checkpoint generator from Pack 27, is due <strong>Wed Apr 14, 11:59 p.m. CT</strong>. HW-031, branch count validation, is due <strong>Mon Apr 19, 11:59 p.m. CT</strong>; its <code>parse_count</code> builds directly on today's wrapper. On Thu Apr 15, continue with <a href="class_083.html">Lesson 083: choose a verification mechanism</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python 3.12 · Bind values with placeholders</a></p>
+</div>
+
+
+</body></html>

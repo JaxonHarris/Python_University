@@ -1,31 +1,111 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L092 · Inject a branch reader</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L092 · Inject a branch reader</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 31</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L092 · Inject a branch reader</h1>
-<p>Wednesday, Apr 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Replace a reader</h2>
-<p>Yesterday the policy worked with counts. Today the desk needs a snapshot for a branch code. Sketch how to test a timeout without disconnecting a computer. Your goal is to supply a replacement reader and verify how it was called.</p>
-<h2>3–9 min · Agree on a callable</h2>
-<p>A reader takes a branch code and returns the number of free desks, already validated upstream. Zero means full. A timeout means no current observation. Give the service the reader as an argument. This is dependency injection. Pass the function itself. Calling it first would pass a result and take away the service’s control over when and how to read.</p>
-<p>Choose the reader once when assembling the application. A dictionary lookup can stand in for a local store. A test double can also record arguments or raise a specific error on demand.</p>
-<h2>9–16 min · Watch the calls</h2>
-<p>Predict the output and the recorded arguments. The mock consumes one element from its side effect sequence per call. An exception instance in that sequence gets raised.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 31 · Lesson 092 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 092: Inject a branch reader</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_092_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Apr 28, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 091 (separating decisions from delivery), Lesson 043 (higher-order functions and closures) and Lesson 035 (repeatable tests). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Write a service that receives its reader as an argument (dependency injection).</li>
+    <li>Explain the difference between passing <code>read</code> and passing <code>read()</code>.</li>
+    <li>Drive a <code>Mock</code> with <code>side_effect</code> to return values and raise errors in sequence.</li>
+    <li>Use <code>call_args_list</code> to check what the service asked for, not only what it answered.</li>
+    <li>Keep a <code>try</code> block narrow, and catch only the failure the service knows how to represent.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;valueerror|value error|error|raise|reject|invalid&quot;, &quot;bool|exact|type|subclass|not int|isn.?t an int|not an int&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 091, what does <code>walk_in(True, 0)</code> do, and which line of the function decides it?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>walk_in(True, 0)</code> raises <strong><code>ValueError("invalid count")</code></strong>. <code>bool</code> is a subclass of <code>int</code>, so <code>True</code> would pass a plain comparison as 1, but the exact check <code>type(n) is not int</code> sees that <code>type(True)</code> is <strong><code>bool</code></strong>, not <code>int</code>, and rejects it.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: replace a reader</h2>
+  <p>Yesterday the policy worked with counts that someone handed it. Today the desk service has to <strong>fetch</strong> a snapshot for a branch code, and the real source sometimes times out. How would you test the timeout path without unplugging a computer? Sketch an idea before you read on.</p>
+  <p>The answer is to let the service receive its reader from outside. Then a test can hand it a stand-in that returns whatever the test needs, raises a timeout on demand and records every call.</p>
+  <h2>1 · Agree on a callable</h2>
+  <p>The contract: a reader is a <strong>callable</strong> that takes a branch code and returns the number of free desks, already validated upstream. Zero means full. A <code>TimeoutError</code> means there is no current observation.</p>
+  <p>Give the service the reader as a parameter. This is <strong>dependency injection</strong>: the service depends on a reader, and the caller supplies it. Pass the function <strong>itself</strong>, <code>read</code>, not the result of calling it, <code>read()</code>. A call runs immediately, before the service starts, and hands over whatever it returned: a number, which has no callable interface, so the service's own <code>read(code)</code> fails with <code>TypeError: 'int' object is not callable</code>. And if that early call times out, the error is raised outside the service's <code>try</code>, so the service never gets the chance to show "unknown".</p>
+  <p>Choose the real reader <strong>once</strong>, where the application is assembled. In tests, a dictionary's lookup method can stand in for a local store, and a test double can record its arguments or raise a chosen error.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p><code>status("Bay", source())</code> is written by mistake, where <code>source()</code> returns 0. What happens?</p>
+      <span class="opt">The service works normally and shows "full"</span>
+      <span class="opt">The service shows "unknown"</span>
+      <span class="opt" data-correct="1"><code>status</code> calls <code>0("Bay")</code> and raises <code>TypeError</code>: an <code>int</code> is not callable</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Where should the real reader be chosen?</p>
+      <span class="opt" data-correct="1">Once, where the application is assembled, and then passed in</span>
+      <span class="opt">Inside <code>status</code>, with an <code>if</code> for tests</span>
+      <span class="opt">In a global variable that each test edits</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Watch the calls</h2>
+  <p>Predict the output and the recorded arguments. The mock consumes one element from its <code>side_effect</code> sequence per call. An exception <strong>instance</strong> in that sequence gets raised instead of returned.</p>
 <pre>from unittest.mock import Mock, call
 
 def status(code, read):
@@ -41,41 +121,232 @@ for code in ("Bay", "Hill", "Bay"):
 print(source.call_args_list == [
     call("Bay"), call("Hill"), call("Bay")
 ])</pre>
-<p>The replies are full, unknown and space. The final check prints True. The second call is recorded even though it raises. A fourth call would exhaust the sequence and raise StopIteration. This is a limit of the fixture.</p>
-<h2>16–22 min · Decide what to catch</h2>
-<p>A programmer misspells a dictionary key in the reader. Should that defect become a routine timeout? Catching every exception can make broken code resemble temporary unavailability. Keep the try block small and catch the specific failure the service knows how to represent. Decide separately how an outer layer should handle unexpected failures.</p>
-<h2>22–28 min · Challenge the double</h2>
-<p>Replace the mock on paper with a dictionary’s bound lookup method. Give Bay zero free desks and Hill two. Predict what happens for an absent key using bracket lookup and then using get with its default. Which choice could silently violate the reader contract? Specify an integration test that compares the real reader with the agreement.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why checking only the reply could miss a call to the wrong branch. Give the expected call list for one request that times out.</p>
-<p>Save your answer as <code>lesson_092_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock">Python 3.12 · Mock and side_effect</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_092_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The replies are <code>full</code>, <code>unknown</code> and <code>space</code>, and the final check prints <code>True</code>. The first call returns <code>0</code>, which is falsy, so "full". The second call <strong>raises</strong> <code>TimeoutError</code>, and the service turns that into "unknown". The mock still records the second call, even though it raised. A fourth call would find the sequence exhausted and raise <code>StopIteration</code>. That's a limit of the test fixture, not a behaviour of the real reader, so give a mock exactly as many effects as the test needs.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>A mock has <code>side_effect=[1, TimeoutError()]</code>. What does its second call do?</p>
+      <span class="opt">Returns <code>None</code></span>
+      <span class="opt" data-correct="1">Raises <code>TimeoutError</code></span>
+      <span class="opt">Returns <code>1</code> again</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>After the loop above, what is <code>source.call_count</code>?</p>
+      <span class="opt">2, because the raising call doesn't count</span>
+      <span class="opt">4, counting the comparison at the end</span>
+      <span class="opt" data-correct="1">3: every call is recorded, including the one that raised</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Decide what to catch</h2>
+  <p>A programmer misspells a dictionary key inside the reader, so it raises <code>KeyError</code>. Should the service report that as "unknown", the same as a timeout?</p>
+  <p>No. A timeout is a known, temporary condition that the contract already represents. A <code>KeyError</code> from a misspelled key is a <strong>defect</strong>: catching it as "unknown" makes broken code look like a slow network, and nobody fixes it. So:</p>
+  <ul>
+    <li>keep the <code>try</code> block small: only the <code>read(code)</code> call is inside it,</li>
+    <li>catch the specific failure the service knows how to represent, <code>TimeoutError</code>,</li>
+    <li>let unexpected errors propagate, and decide separately how an outer layer should report them.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Should a timeout handler also turn an unexpected <code>KeyError</code> into "unknown"?</p>
+      <span class="opt">Yes: the visitor sees a safe answer either way</span>
+      <span class="opt" data-correct="1">No: a missing key has a different cause and may be a programming defect</span>
+      <span class="opt">Only if the key is a branch code</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why is <code>return "space" if free else "full"</code> outside the <code>try</code> block?</p>
+      <span class="opt">It must run before the read</span>
+      <span class="opt" data-correct="1">So an error in it can't be mistaken for a timeout</span>
+      <span class="opt"><code>return</code> is not allowed inside <code>try</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: what a fake can and cannot reveal</h2>
+  <p>The first part checks a buggy service that always reads <code>"Bay"</code>, using a fake that always returns 2. The second part uses a dictionary's lookup methods as readers, and the third shows what a catch-everything handler hides. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: what a fake can and cannot reveal
+from unittest.mock import Mock, call
+
+def status(code, read):
+    try:
+        free = read(code)
+    except TimeoutError:
+        return "unknown"
+    return "space" if free else "full"
+
+def buggy(code, read):
+    return status("Bay", read)          # ignores the code it was given
+
+fake = Mock(return_value=2)
+print(buggy("Hill", fake), fake.call_args_list == [call("Hill")])
+print(fake.call_args_list)
+
+desks = {"Bay": 0, "Hill": 2}
+print(status("Hill", desks.get), status("Pier", desks.get))
+try:
+    status("Pier", desks.__getitem__)
+except KeyError as error:
+    print("KeyError", error)
+
+def careless(code, read):
+    try:
+        return "space" if read(code) else "full"
+    except Exception:
+        return "unknown"
+
+print(careless("Pier", desks.__getitem__))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The buggy service answers <code>space</code> for Hill, which looks right, because the fake returns 2 <strong>whatever</strong> it's asked. Only the call list shows the wrong branch: <code>[call('Bay')]</code>. So a test that checks only the reply can't detect a wrong argument; check the recorded calls, or make the fake answer differently per branch.</p>
+  <p><code>desks.get</code> is a bound method, so it works as a reader. For the unknown branch <code>"Pier"</code> it returns <code>None</code>, which is falsy, so the sign says <code>full</code>: a missing observation silently became a fact, breaking the contract. Bracket lookup through <code>desks.__getitem__</code> raises <code>KeyError</code> instead, which is loud and honest. Finally, <code>careless</code> catches every exception, and the same <code>KeyError</code> turns into <code>unknown</code>, so the defect disappears from view.</p>
+  <p>Now change the fake to <code>Mock(side_effect=lambda code: {"Bay": 0, "Hill": 2}[code])</code> and predict the first line again.</p>
+  <h2>5 · Injection on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>One request for Hill times out. What is the expected call list?</p>
+      <span class="opt"><code>[]</code>, because the call failed</span>
+      <span class="opt" data-correct="1"><code>[call("Hill")]</code></span>
+      <span class="opt"><code>[call("Hill"), call("Hill")]</code>, because the service retries</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it means</th></tr>
+    <tr><td><code>status(code, read)</code></td><td>the caller supplies the reader</td></tr>
+    <tr><td><code>read</code> vs <code>read()</code></td><td>the function itself vs its result, computed now</td></tr>
+    <tr><td><code>Mock(side_effect=[0, TimeoutError(), 2])</code></td><td>return 0, then raise, then return 2; a fourth call raises <code>StopIteration</code></td></tr>
+    <tr><td><code>source.call_args_list</code></td><td>every call, in order, including ones that raised</td></tr>
+    <tr><td><code>except TimeoutError:</code></td><td>catch only what the contract represents</td></tr>
+  </table>
+  <p>The rule for the day: <strong>inject the reader, test both what the service answers and what it asked for, and catch only the failure you can represent honestly.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>unittest</code> test for <code>status</code> with <code>Mock(side_effect=[TimeoutError()])</code> that checks the reply is "unknown" and that the call list is exactly <code>[call("Hill")]</code>. Then write an integration test description, in a comment: which real reader you'd run, for which branch, and how you'd compare its result with the contract (an exact nonnegative <code>int</code>, or <code>TimeoutError</code>).</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why checking only the reply could miss a call to the wrong branch. Give the expected call list for one request that times out.</strong> Save your answer to <code>submissions/lesson_092_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock">Mock and side_effect</a> in the <code>unittest.mock</code> documentation. Find the three kinds of value <code>side_effect</code> can hold (a function, an exception, an iterable) and what each does. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-034, the room display policy, is due <strong>Fri Apr 30, 11:59 p.m. CT</strong>. On Thu Apr 29, finish the pack with <a href="class_093.html">Lesson 093: limit the public response</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock">Python 3.12 · Mock and side_effect</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "092";
+  const traces = ["space False\n[call('Bay')]\nspace full\nKeyError 'Pier'\nunknown\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 92, "total": 147, "pack": 31, "guide": "lessons/week_31/README.md", "prev": {"short": "L091", "title": "L091 · Separate decisions from delivery", "path": "lessons/week_31/class_091.html"}, "next": {"short": "L093", "title": "L093 · Limit the public response", "path": "lessons/week_31/class_093.html"}, "task": null} replaced by that lesson's place in the course. */

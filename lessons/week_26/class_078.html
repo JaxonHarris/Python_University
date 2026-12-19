@@ -1,31 +1,118 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L078 · Register and build a formatter</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L078 · Register and build a formatter</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 26</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L078 · Register and build a formatter</h1>
-<p>Thursday, Apr 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Who should create the formatter?</h2>
-<p>Meridian’s desk accepts a short key such as plain or badge. The caller should not need to know every formatter class. Recall how a mapping can connect a name with a callable. Today you will register classes at definition time, build a fresh instance on request and prevent a duplicate key from silently replacing an approved choice.</p>
-<h2>3–9 min · Separate registration from construction</h2>
-<p>A registry stores the association between a key and an object. Our registry holds classes. A factory function selects a class and calls it. Storing classes lets separate requests create independent instances. The registry should contain only reviewed local implementations. Never resolve an arbitrary user string into a module or executable expression.</p>
-<p>When a subclass is defined, Python calls the inherited <code>__init_subclass__</code> hook with the new class as cls. The hook receives class header keywords for that purpose. Consume the keyword this hook owns and pass the remaining keywords along the cooperative chain. The default object hook accepts no extra keywords.</p>
-<h2>9–16 min · Register a formatter</h2>
-<p>Predict which statement first changes the dictionary. Then count the number of instances made and compare their identities.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 26 · Lesson 078 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 078: Register and build a formatter</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_078_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Apr 8, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 047 (cooperative subclass hooks), Lesson 048 (metaclasses and class keywords) and Lesson 077 (cooperative methods and the MRO). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Keep three jobs apart: registering a class, constructing an instance and approving a release.</li>
+    <li>Register every new subclass at definition time with <code>__init_subclass__</code> and a class keyword.</li>
+    <li>Consume the keyword a hook owns and forward the rest to <code>object.__init_subclass__</code>.</li>
+    <li>Reject a duplicate key so the first approved class stays selected.</li>
+    <li>Choose between a metaclass, a subclass hook and a class decorator, and say when each one runs.</li>
+    <li>Design a test that tells a registry of classes apart from a registry of shared instances.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;copy\\W+branch\\W+reviewed\\W+receipt&quot;, &quot;reviewed&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 077, <code>class Copy(Branch, Reviewed)</code> where both bases inherit <code>Receipt</code>. Write the MRO of <code>Copy</code>. Inside <code>Branch</code>, which class does <code>super()</code> reach next on a <code>Copy</code> instance, and which on a plain <code>Branch</code> instance?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The MRO of <code>Copy</code> is <strong><code>Copy, Branch, Reviewed, Receipt, object</code></strong>. Inside <code>Branch</code>, <code>super()</code> on a <code>Copy</code> instance reaches <strong><code>Reviewed</code></strong> next, because lookup continues in the receiver's MRO. On a plain <code>Branch</code> instance it reaches <strong><code>Receipt</code></strong>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: who should create the formatter?</h2>
+  <p>Meridian's circulation desk prints the same item code in several styles. A short key picks the style: <code>plain</code> prints <code>B7</code> as it is, and <code>badge</code> prints <code>[B7]</code>. The desk code should only say <em>which</em> style it wants. It should not need to import or name every formatter class, and maintainers should be able to add a new style without editing the desk.</p>
+  <p>Recall how a dictionary can connect a name with a callable: <code>{"plain": str.strip}</code> lets you look a function up by its key and then call it. Today the values are <strong>classes</strong>. You'll register each class automatically when it is defined, build a fresh instance on every request, and stop a duplicate key from silently replacing a style that was already approved.</p>
+  <h2>1 · Separate registration from construction</h2>
+  <p>Two small pieces share the work:</p>
+  <ul>
+    <li>A <strong>registry</strong> stores the association between a key and an object. Ours is a plain dictionary, <code>formats</code>, whose values are classes.</li>
+    <li>A <strong>factory</strong> is a function that selects a class by key and calls it: <code>formats[key]()</code>. It creates the object the caller asked for.</li>
+  </ul>
+  <p>Storing classes, not instances, matters. Calling a class makes a new object each time, so two separate requests get two <strong>independent</strong> formatters. If the registry stored one ready-made formatter instead, every caller would share it, along with any state it keeps.</p>
+  <p>The registry should contain only reviewed, local implementations, written in the course code. The key arrives from the desk, but it is only ever used to look something up in that dictionary. Never turn an arbitrary user string into a module name, an import or an expression to evaluate. An unknown key should simply fail with <code>KeyError</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>The registry holds <code>{"badge": Badge}</code>. What does <code>formats["badge"]()</code> give you?</p>
+      <span class="opt">The class <code>Badge</code> itself</span>
+      <span class="opt" data-correct="1">A new <code>Badge</code> instance</span>
+      <span class="opt">The same <code>Badge</code> instance as the previous call</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>The desk asks for the key <code>"seal"</code>, which no class registered. What should <code>formats["seal"]()</code> do?</p>
+      <span class="opt">Import a module named <code>seal</code> and try again</span>
+      <span class="opt">Return <code>None</code> so the desk can print nothing</span>
+      <span class="opt" data-correct="1">Raise <code>KeyError</code> before any formatter is constructed</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Register a formatter</h2>
+  <p>When a class is defined, Python calls the <code>__init_subclass__</code> hook inherited from its parents, with the <strong>new class</strong> as <code>cls</code>. The hook is an implicit class method, so you write no decorator. It runs for <strong>subclasses</strong> only: defining <code>Formatter</code> itself does not call <code>Formatter.__init_subclass__</code>.</p>
+  <p>Keywords written in a class header, such as <code>key="badge"</code>, are passed to that hook. A cooperative hook names the keyword it owns, here as keyword-only <code>key</code>, and passes whatever remains in <code>**rest</code> along the chain with <code>super().__init_subclass__(**rest)</code>. The default hook, <code>object.__init_subclass__</code>, accepts <strong>no</strong> extra keywords, so anything left over makes it raise <code>TypeError</code>.</p>
+  <p>Predict which statement first changes the dictionary. Then count the number of instances made and compare their identities.</p>
 <pre>formats = {}
 class Formatter:
     def __init_subclass__(cls, *, key, **rest):
@@ -42,43 +129,292 @@ print(sorted(formats))
 a = make("badge")
 b = make("badge")
 print(a.render("B7"), a is b)</pre>
-<p>The class definition registers Badge before either request. The factory calls the stored class twice. No instance is cached. An unknown key raises KeyError before construction. The named parameter key removes that keyword from rest.</p>
-<h2>16–22 min · Compare customization points</h2>
-<p>A metaclass can supply the namespace for the class body through <code>__prepare__</code>. Its <code>__new__</code> can inspect that namespace and construct the class. With the normal type machinery, subclass hooks run during construction. The metaclass then initializes the new class through <code>__init__</code>. A class decorator is applied after creation.</p>
-<p>If only two existing classes should opt in, an explicit decorator may be easier to review. If every descendant needs the rule, a subclass hook is a direct fit. If the body needs a special namespace while it executes, a later hook is too late. Give an example of each decision.</p>
-<h2>22–28 min · Protect the first entry</h2>
-<p>Add a Plain formatter with its own key and check that both formats work. Attempt to define another class under badge inside a try block. Catch ValueError and verify that the first class remains selected. Predict what happens if you omit the key entirely.</p>
-<p>Design a test that distinguishes a class registry from a registry of shared instances. Explain how state could leak from one branch to another if the same mutable formatter were reused.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Trace the keyword key from a class header into the hook. Explain why registration, instance construction and release approval are separate decisions.</p>
-<p>Save your answer as <code>lesson_078_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#object.__init_subclass__">Python 3.12 · Subclass hooks</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_078_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The <code>class Badge</code> statement registers <code>Badge</code> before either request: the first line prints <code>['badge']</code>. <code>Formatter</code> is not in the list, because the hook never runs for the class that defines it. The factory calls the stored class twice, so two instances exist and nothing is cached. The second line prints <code>[B7] False</code>.</p>
+  <p>Trace the keyword: <code>key="badge"</code> travels from the header into the parameter <code>key</code>, so it is <strong>not</strong> in <code>rest</code>. <code>rest</code> is empty, and <code>object.__init_subclass__</code> receives nothing. An unknown key such as <code>make("seal")</code> raises <code>KeyError</code> at <code>formats[key]</code>, before any construction happens.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>When does <code>formats</code> first contain <code>"badge"</code>?</p>
+      <span class="opt">When <code>make("badge")</code> runs for the first time</span>
+      <span class="opt" data-correct="1">When the <code>class Badge</code> statement finishes running its hook</span>
+      <span class="opt">When <code>a.render("B7")</code> is called</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Why does the hook take <code>key</code> as a named parameter instead of leaving it in <code>**rest</code>?</p>
+      <span class="opt">So that <code>Badge</code> instances can read <code>self.key</code></span>
+      <span class="opt" data-correct="1">So <code>key</code> is consumed here and never reaches <code>object.__init_subclass__</code>, which accepts no extra keywords</span>
+      <span class="opt">Because class keywords must always be keyword-only</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Compare customization points</h2>
+  <p>Python offers several places to step into class creation. They run in a fixed order:</p>
+  <ul>
+    <li>A metaclass's <code>__prepare__</code> supplies the <strong>namespace</strong> the class body will fill. It runs before the body.</li>
+    <li>The class body runs and fills that namespace.</li>
+    <li>The metaclass's <code>__new__</code> can inspect the finished namespace, then calls <code>type.__new__</code> to build the class. Inside that construction, with the normal <code>type</code> machinery, the parents' <code>__init_subclass__</code> hook runs.</li>
+    <li>The metaclass's <code>__init__</code> initializes the new class.</li>
+    <li>A class decorator is applied last, to the finished class.</li>
+  </ul>
+  <p>Run this trace and compare it with the list. The line numbers in the output are the order above.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Who runs when: metaclass, subclass hook, decorator
+class Meta(type):
+    @classmethod
+    def __prepare__(mcls, name, bases, **kw):
+        print("1 prepare", name)
+        return {}
+    def __new__(mcls, name, bases, ns, **kw):
+        print("3 new sees", sorted(k for k in ns if not k.startswith("__")))
+        return super().__new__(mcls, name, bases, ns, **kw)
+    def __init__(cls, name, bases, ns, **kw):
+        print("5 init", name)
+        super().__init__(name, bases, ns, **kw)
+
+class Formatter(metaclass=Meta):
+    def __init_subclass__(cls, *, key, **rest):
+        super().__init_subclass__(**rest)
+        print("4 hook", cls.__name__, key)
+
+def reviewed(cls):
+    print("6 decorator", cls.__name__)
+    return cls
+
+@reviewed
+class Plain(Formatter, key="plain"):
+    print("2 body runs")
+    def render(self, code):
+        return code
+
+print("7 done", type(Plain).__name__, Plain().render("B7"))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The first three lines come from creating <code>Formatter</code> itself: the metaclass works on every class it makes, but there is no step 4, because <code>Formatter</code> is not a subclass of itself. For <code>Plain</code> all six steps appear in order. <code>Plain</code> names no metaclass, yet <code>Meta</code> runs, because Python picks the metaclass from the bases.</p>
+  <p>Each customization point fits a different decision:</p>
+  <ul>
+    <li><strong>Only two existing classes should opt in.</strong> An explicit decorator, such as <code>@register("plain")</code>, is easy to review: the registration is visible on the class it affects.</li>
+    <li><strong>Every descendant must follow the rule.</strong> A subclass hook is a direct fit. Subclasses inherit it, so nobody can forget to register.</li>
+    <li><strong>The body needs a special namespace while it executes</strong>, for example a mapping that rejects a name defined twice. Only <code>__prepare__</code> can do that. A hook or a decorator receives the class after the body has already run, which is too late.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A rule must catch a method name written twice in the same class body. Which hook can see the second assignment as it happens?</p>
+      <span class="opt">A class decorator</span>
+      <span class="opt"><code>__init_subclass__</code></span>
+      <span class="opt" data-correct="1">The metaclass's <code>__prepare__</code>, by supplying a custom mapping</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: protect the first entry, and keep callers apart</h2>
+  <p>This version adds <code>Plain</code>, tries to define a rival under <code>badge</code>, and builds a second dictionary, <code>shared</code>, that stores one ready-made instance per key. Every formatter keeps a <code>history</code> list of the codes it has shown. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox2">
+      <textarea spellcheck="false"># Worked example: a class registry versus a shared-instance registry
+classes, shared = {}, {}
+
+class Formatter:
+    def __init_subclass__(cls, *, key, **rest):
+        super().__init_subclass__(**rest)
+        if key in classes:
+            raise ValueError(f"duplicate format: {key}")
+        classes[key] = cls
+        shared[key] = cls()          # one stored object, reused forever
+
+    def __init__(self):
+        self.history = []
+
+    def show(self, code):
+        self.history.append(code)
+        return self.render(code)
+
+class Plain(Formatter, key="plain"):
+    def render(self, code):
+        return code
+
+class Badge(Formatter, key="badge"):
+    def render(self, code):
+        return f"[{code}]"
+
+try:
+    class Rival(Formatter, key="badge"):
+        def render(self, code):
+            return "?"
+except ValueError as err:
+    print("rejected:", err)
+
+def make(key):
+    return classes[key]()
+
+def make_shared(key):
+    return shared[key]
+
+east, west = make("badge"), make("badge")
+east.show("B7")
+print(east is west, east.history, west.history)
+
+east, west = make_shared("badge"), make_shared("badge")
+east.show("B7")
+print(east is west, east.history, west.history)
+print(sorted(classes), classes["badge"].__name__, make("plain").show("K2"))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The hook raises before it touches either dictionary, so the <code>class Rival</code> statement fails, the name <code>Rival</code> is never bound, and <code>classes["badge"]</code> is still <code>Badge</code>. Put the <code>if</code> check <strong>after</strong> the assignment and the rival would silently replace the approved class.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>In the shared registry, the East desk shows <code>B7</code>. Why does the West desk's history also contain <code>B7</code>?</p>
+      <span class="opt" data-correct="1">Both requests returned the same stored object, so they share one <code>history</code> list</span>
+      <span class="opt"><code>history</code> is a class attribute shared by every <code>Badge</code></span>
+      <span class="opt"><code>make_shared</code> copies the East formatter's history into each new instance</span>
+      <div class="feedback"></div>
+    </div>
+  <p>The two middle lines are the test that tells the registries apart. From the class registry, <code>east</code> and <code>west</code> are different objects, and a code shown by one stays out of the other's history. From the shared registry, both names point to <strong>one</strong> object, so the East desk's <code>B7</code> leaks into the West desk's history. A good test checks identity (<code>is</code>) <strong>and</strong> that a change to one result leaves the other unchanged.</p>
+  <p>Now add <code>class Bare(Formatter): pass</code> after <code>Badge</code>, and predict the error and whether <code>classes</code> changes.</p>
+  <h2>5 · Registries and factories on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p><code>class Bare(Formatter): pass</code> gives no <code>key</code>. What happens?</p>
+      <span class="opt"><code>Bare</code> is registered under the key <code>None</code></span>
+      <span class="opt">Nothing until <code>make("Bare")</code> is called</span>
+      <span class="opt" data-correct="1"><code>TypeError</code> during the class statement: the hook's required keyword-only <code>key</code> is missing</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Job</th><th>Runs</th></tr>
+    <tr><td>class header <code>key="badge"</code></td><td>names the key</td><td>when the class statement runs</td></tr>
+    <tr><td><code>__init_subclass__(cls, *, key, **rest)</code></td><td>consumes <code>key</code>, forwards <code>rest</code>, rejects duplicates, registers <code>cls</code></td><td>once per subclass, at definition</td></tr>
+    <tr><td><code>formats</code> dictionary</td><td>maps reviewed keys to classes</td><td>lookup at each request</td></tr>
+    <tr><td><code>make(key)</code></td><td>looks up a class and calls it</td><td>at each request; <code>KeyError</code> if unknown</td></tr>
+    <tr><td>release approval</td><td>a person decides the class may ship</td><td>outside the code, before it is merged</td></tr>
+  </table>
+  <p>The rule for the day: <strong>register classes when they are defined, construct a fresh instance when one is requested, and never let a later definition overwrite an approved key.</strong></p>
+  <p><strong>Independent practice</strong> Add a <code>Plain</code> formatter with its own key to the Section 2 code and check that both formats work. Attempt to define another class under <code>badge</code> inside a <code>try</code> block, catch <code>ValueError</code> and verify that <code>make("badge")</code> still builds a <code>Badge</code>. Predict what happens if you omit the key entirely, and what happens if you add <code>colour="red"</code> to a header. Then write a short test that distinguishes a class registry from a registry of shared instances, and explain in a comment how state could leak from one branch to another if the same mutable formatter were reused.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Trace the keyword <code>key</code> from a class header into the hook. Explain why registration, instance construction and release approval are separate decisions.</strong> Save your answer to <code>submissions/lesson_078_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/reference/datamodel.html#object.__init_subclass__">Customizing class creation</a> in the Python data model. Find the sentence saying the hook is an implicit class method, and the note about class keywords and <code>object.__init_subclass__</code>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-029, the receipt chain, is due <strong>Fri Apr 9, 11:59 p.m. CT</strong>. The Pack 26 lab, the Meridian formatter factory, and the Pack 26 quiz are on <strong>Sat Jun 26</strong>. Before the lab, draw the path from a class definition to a later factory call. Pack 27 starts on Fri Apr 9 with <a href="../week_27/class_079.html">Lesson 079: send values through a generator</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#object.__init_subclass__">Python 3.12 · Subclass hooks</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "078";
+  const traces = ["1 prepare Formatter\n3 new sees []\n5 init Formatter\n1 prepare Plain\n2 body runs\n3 new sees ['render']\n4 hook Plain plain\n5 init Plain\n6 decorator Plain\n7 done Meta B7\n", "rejected: duplicate format: badge\nFalse ['B7'] []\nTrue ['B7'] ['B7']\n['badge', 'plain'] Badge K2\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 78, "total": 147, "pack": 26, "guide": "lessons/week_26/README.md", "prev": {"short": "L077", "title": "L077 · Trace cooperative methods", "path": "lessons/week_26/class_077.html"}, "next": {"short": "L079", "title": "L079 · Send values through a generator", "path": "lessons/week_27/class_079.html"}, "task": {"short": "Homework HW-029", "path": "lessons/week_26/hw_029.py"}} replaced by that lesson's place in the course. */

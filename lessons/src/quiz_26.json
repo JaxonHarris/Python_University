@@ -1,0 +1,261 @@
+{
+ "pack": 26,
+ "title": "Interfaces and plugin factories",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Protocols and ABCs": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "MRO and super": [
+   "Q5",
+   "Q6"
+  ],
+  "Class creation and registries": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Interfaces: protocols and ABCs",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Two unrelated readers",
+     "prompt": "Two unrelated reader classes already implement the same method with the required signature. Which interface approach can describe both without changing their base classes? Explain why.",
+     "parts": [
+      {
+       "label": "Approach",
+       "check": "patterns",
+       "patterns": [
+        "protocol|structural|duck"
+       ],
+       "sample": "A protocol"
+      },
+      {
+       "label": "Why it needs no shared base",
+       "explain": true
+      }
+     ],
+     "model": "A protocol (`typing.Protocol`). It describes the common operation structurally, by the members a class has, so neither reader needs to inherit from it or from each other."
+    },
+    {
+     "id": "Q2",
+     "title": "An abstract property left abstract",
+     "prompt": "An ABC declares an abstract property, and a child class leaves it abstract. When would ordinary construction fail? Contrast a child that overrides an abstract method with the wrong signature.",
+     "code": "from abc import ABC, abstractmethod\n\nclass Reader(ABC):\n    @property\n    @abstractmethod\n    def shelf(self): ...\n    @abstractmethod\n    def render(self, code): ...\n\nclass Half(Reader):          # shelf still abstract\n    def render(self, code):\n        return code\n\nclass Wrong(Reader):         # render lacks code\n    shelf = \"K\"\n    def render(self):\n        return \"?\"",
+     "parts": [
+      {
+       "label": "When `Half()` fails",
+       "check": "patterns",
+       "patterns": [
+        "construct|instantiat|creat|half\\(\\)|typeerror|immediately|at once|right away"
+       ],
+       "sample": "At construction: Half() raises TypeError"
+      },
+      {
+       "label": "Contrast with `Wrong`",
+       "explain": true
+      }
+     ],
+     "model": "`Half()` raises `TypeError` when you construct it, because the abstract name `shelf` is still unimplemented. `Wrong()` constructs fine: the ordinary override clears the abstract name even though its signature is incompatible, so the failure only appears later, when `render(\"B7\")` is called and raises `TypeError`."
+    },
+    {
+     "id": "Q3",
+     "title": "A check that passes, a call that fails",
+     "prompt": "A runtime-checkable protocol expects `render(code)`. A class supplies `render()` with no `code` parameter. Why might an instance check succeed while a call fails?",
+     "code": "from typing import Protocol, runtime_checkable\n\n@runtime_checkable\nclass Renders(Protocol):\n    def render(self, code: str) -> str: ...\n\nclass Sign:\n    def render(self):\n        return \"S\"\n\nprint(isinstance(Sign(), Renders))\nSign().render(\"B7\")",
+     "parts": [
+      {
+       "label": "What the instance check verifies",
+       "check": "patterns",
+       "patterns": [
+        "name|exist|present|has|member|attribute|only"
+       ],
+       "sample": "only that a member named render exists"
+      },
+      {
+       "label": "Error from the call",
+       "check": "patterns",
+       "patterns": [
+        "typeerror|type error"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "Why the two disagree",
+       "explain": true
+      }
+     ],
+     "model": "`isinstance` prints `True`: a runtime check only sees that a member named `render` exists, without validating its parameter list. Passing `code` then raises `TypeError`, because `Sign.render` takes no such argument."
+    },
+    {
+     "id": "Q4",
+     "title": "Direction of substitution",
+     "prompt": "Callers are promised a method that accepts strings. Can a method accepting any object handle those calls? Assume its return type and other parameters match. Explain the direction of substitution.",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*yes\\b"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "Direction of substitution",
+       "explain": true
+      }
+     ],
+     "model": "Yes. Every permitted string is an object, so the wider parameter accepts every call the interface allows. Parameter types may widen in a replacement (contravariance); narrowing them, for example to a subtype of `str`, could reject a valid call."
+    }
+   ]
+  },
+  {
+   "title": "Method order and super",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "A diamond's MRO",
+     "prompt": "`A` inherits `Root`, `B` inherits `Root`, and `C` inherits `A` then `B`. Write the ordinary MRO of `C` through `object`, and give the reason for the order.",
+     "code": "class Root: pass\nclass A(Root): pass\nclass B(Root): pass\nclass C(A, B): pass",
+     "parts": [
+      {
+       "label": "MRO of `C`",
+       "check": "tokens",
+       "accept": [
+        "C A B Root object"
+       ]
+      },
+      {
+       "label": "Why `Root` comes after `B`",
+       "explain": true
+      }
+     ],
+     "model": "`C, A, B, Root, object`. C3 keeps the direct bases in header order and defers the shared ancestor `Root` until both branches that inherit it have appeared."
+    },
+    {
+     "id": "Q6",
+     "title": "Where super goes next",
+     "prompt": "Same classes, each with a method that calls `super()`. Inside `A`, which class is searched immediately after `A` when the receiver is a `C` instance? Contrast an `A` instance.",
+     "parts": [
+      {
+       "label": "Next after `A`, for a `C` instance",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(class\\W+)?b\\W*$"
+       ],
+       "sample": "B"
+      },
+      {
+       "label": "Next after `A`, for an `A` instance",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(class\\W+)?root\\W*$"
+       ],
+       "sample": "Root"
+      },
+      {
+       "label": "Why they differ",
+       "explain": true
+      }
+     ],
+     "model": "`B` for a `C` instance and `Root` for an `A` instance. `super()` continues the lookup in the MRO of the concrete receiver: `C`'s MRO puts `B` after `A`, while `A`'s own MRO goes straight to `Root`."
+    }
+   ]
+  },
+  {
+   "title": "Class creation and registries",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Two unrelated metaclasses",
+     "prompt": "Two metaclasses inherit directly from `type`, and neither derives from the other. Can Python automatically combine base classes that use them, without a compatible metaclass?",
+     "code": "class M1(type): pass\nclass M2(type): pass\nclass X(metaclass=M1): pass\nclass Y(metaclass=M2): pass\nclass Z(X, Y): pass",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why not",
+       "explain": true
+      }
+     ],
+     "model": "No. `class Z(X, Y)` raises `TypeError` (metaclass conflict): neither `M1` nor `M2` is a subclass of both required metaclasses. Their common ancestor `type` doesn't resolve it; you would need a metaclass deriving from both."
+    },
+    {
+     "id": "Q8",
+     "title": "A namespace before the body",
+     "prompt": "Which hook could supply a custom mapping before the class body executes? Why is a class decorator too late for that job?",
+     "parts": [
+      {
+       "label": "Hook",
+       "check": "patterns",
+       "patterns": [
+        "__prepare__|prepare"
+       ],
+       "sample": "the metaclass's __prepare__"
+      },
+      {
+       "label": "Why a decorator is too late",
+       "explain": true
+      }
+     ],
+     "model": "The metaclass's `__prepare__` supplies the namespace the body fills. A class decorator only receives the finished class, after the body has already executed."
+    },
+    {
+     "id": "Q9",
+     "title": "Consume the key",
+     "prompt": "A subclass header supplies `key='desk'`. Why should a registration hook consume `key` before delegating to the default object hook?",
+     "code": "class Formatter:\n    def __init_subclass__(cls, *, key, **rest):\n        super().__init_subclass__(**rest)\n        formats[key] = cls\n\nclass Desk(Formatter, key=\"desk\"):\n    pass",
+     "parts": [
+      {
+       "label": "What the default hook does with an extra keyword",
+       "check": "patterns",
+       "patterns": [
+        "typeerror|type error|reject|error|raise|fail|no (extra )?keyword|accepts? no"
+       ],
+       "sample": "It raises TypeError: it accepts no extra keywords"
+      },
+      {
+       "label": "Why consume `key` and forward the rest",
+       "explain": true
+      }
+     ],
+     "model": "`object.__init_subclass__` accepts no extra keywords and raises `TypeError` if `key` reaches it. Taking `key` as a named parameter consumes it, and only the remaining keywords are forwarded for other cooperative hooks."
+    },
+    {
+     "id": "Q10",
+     "title": "One shared formatter",
+     "prompt": "A registry returns one stored formatter object for every request. What problem can arise if that object keeps a mutable history, and how would you test a repair?",
+     "parts": [
+      {
+       "label": "Problem",
+       "check": "patterns",
+       "patterns": [
+        "leak|shar|mix|both|other|same|spill|carr|see"
+       ],
+       "sample": "History leaks between callers that share the object"
+      },
+      {
+       "label": "A test for the repair",
+       "explain": true
+      }
+     ],
+     "model": "History can leak between callers: one desk's codes appear in another desk's history. Repair by storing classes and constructing a fresh instance per request. Test it by requesting two instances, checking `a is not b`, and verifying that a change to one history leaves the other unchanged."
+    }
+   ]
+  }
+ ]
+}

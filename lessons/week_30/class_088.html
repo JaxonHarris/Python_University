@@ -1,31 +1,128 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L088 · Trace two gateway contracts</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L088 · Trace two gateway contracts</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 30</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L088 · Trace two gateway contracts</h1>
-<p>Thursday, Apr 22, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Follow one status check</h2>
-<p>Meridian’s catalog exposes a status page. A caller wants the bytes for the word open. Recall the difference between an HTTP status and its response body. Today you will trace the same response through two Python gateway contracts and choose a worker model for a particular workload.</p>
-<h2>3–9 min · Identify the caller</h2>
-<p>A web server handles communication with clients. A gateway interface defines how the server invokes Python application code. Under WSGI, the application receives an environment dictionary and a start_response callback. It supplies a status string and a list of string header pairs to the callback and returns an iterable yielding byte strings.</p>
-<p>A modern ASGI application is an asynchronous callable accepting scope, receive and send. For HTTP the scope describes the request. The application can await incoming events through receive and emit response events through send. A response start carries an integer status and byte header pairs. A response body event carries bytes. With no further chunks, more_body defaults to false.</p>
-<h2>9–16 min · Compare two local calls</h2>
-<p>This small harness records the fields we need. It supplies minimal dictionaries and skips request bodies for this fixed GET response. No socket opens. Predict the result types before following both paths.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 30 · Lesson 088 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 088: Trace two gateway contracts</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_088_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Apr 22, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 087 (limit concurrent tasks), Lesson 086 (processes and pipes) and Lesson 085 (threads, locks and queues). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Name the two arguments of a WSGI application and the three of an ASGI application, and what each one is for.</li>
+    <li>Trace a status, headers and body through both gateway contracts.</li>
+    <li>Explain why a WSGI app must return an iterable of byte strings, not bare bytes.</li>
+    <li>Use <code>more_body</code> to decide whether an ASGI response is complete.</li>
+    <li>Match a worker model to a workload, and spot the blocking call that undermines an async server.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;five|5|list|all&quot;, &quot;order|position|argument|input|place&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 087, five branches went through <code>gather(..., return_exceptions=True)</code> and one raised <code>LookupError</code>. What did <code>gather</code> return, and in what order?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>gather</code> returned a list of <strong>five</strong> items in <strong>argument order</strong>. The <code>LookupError</code> object sat in the failing branch's own position, and the four real answers kept theirs, even though the tasks finished in a different order.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: one status page, two contracts</h2>
+  <p>Meridian's catalog exposes a status page. A caller asks for it and wants a status of 200 and the bytes <code>b"open"</code>. Remember that an HTTP response has two separate parts: a <strong>status</strong> (200 means OK) with headers, and a <strong>body</strong>, the bytes themselves.</p>
+  <p>Between the network and your Python function sits a <strong>web server</strong>. Today you'll trace the same response through two Python <strong>gateway contracts</strong>, WSGI and ASGI, with no socket at all, and then choose a worker model for a particular workload.</p>
+  <h2>1 · Identify the caller</h2>
+  <p>A <strong>web server</strong> handles the clients: sockets, parsing and timeouts. A <strong>gateway interface</strong> is the agreement on how the server calls your Python application. You never call the application yourself; the server does.</p>
+  <p><strong>WSGI</strong>, the older synchronous contract, calls <code>app(environ, start_response)</code>:</p>
+  <ul>
+    <li><code>environ</code> is a dictionary describing the request, such as <code>environ["REQUEST_METHOD"]</code>.</li>
+    <li><code>start_response</code> is a callback. The app calls it with a <strong>status string</strong>, like <code>"200 OK"</code>, and a <strong>list of string header pairs</strong>, like <code>[("Content-Type", "text/plain")]</code>.</li>
+    <li>The app then <strong>returns an iterable</strong> that yields <strong>byte strings</strong>, the body chunks.</li>
+  </ul>
+  <p><strong>ASGI</strong>, the asynchronous contract, calls <code>await app(scope, receive, send)</code>:</p>
+  <ul>
+    <li><code>scope</code> is a dictionary describing the connection or request, such as <code>{"type": "http", "method": "GET"}</code>.</li>
+    <li><code>await receive()</code> returns the next <strong>incoming</strong> event, such as a piece of the request body.</li>
+    <li><code>await send(event)</code> emits an <strong>outgoing</strong> event. An <code>http.response.start</code> event carries an <strong>integer</strong> status and <strong>byte</strong> header pairs. An <code>http.response.body</code> event carries <code>body</code> bytes, and <code>more_body</code>, which defaults to <code>False</code> when it is left out.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>In ASGI, what does <code>receive</code> do?</p>
+      <span class="opt">It sends the response status back to the client</span>
+      <span class="opt" data-correct="1">Awaiting it returns the next incoming event, such as part of the request body</span>
+      <span class="opt">It holds the request's path and headers as a dictionary</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which pair is a valid WSGI status and header list?</p>
+      <span class="opt"><code>200</code> and <code>[(b"content-type", b"text/plain")]</code></span>
+      <span class="opt"><code>"200 OK"</code> and <code>{"Content-Type": "text/plain"}</code></span>
+      <span class="opt" data-correct="1"><code>"200 OK"</code> and <code>[("Content-Type", "text/plain")]</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=3">
+      <p>An ASGI body event is sent as <code>{"type": "http.response.body", "body": b"open"}</code>, with no <code>more_body</code> key. What does the server conclude?</p>
+      <span class="opt">It must wait: a missing <code>more_body</code> means more is coming</span>
+      <span class="opt" data-correct="1">This is the last body event: <code>more_body</code> defaults to <code>False</code></span>
+      <span class="opt">The event is invalid until <code>more_body</code> is added</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Compare two local calls</h2>
+  <p>This small harness plays the server's part. It supplies minimal dictionaries and skips request bodies for this fixed GET response. No socket opens. Predict the three printed lines, and the type of each value, before following both paths.</p>
 <pre>import asyncio
 def wsgi(environ, start_response):
     start_response("200 OK", [("Content-Type", "text/plain")])
@@ -47,42 +144,274 @@ async def check():
     print(events[0]["status"], events[1]["body"])
 print(b"".join(wsgi({"REQUEST_METHOD": "GET"}, start)))
 asyncio.run(check())</pre>
-<p>The WSGI callback sees a text status and header name before the byte body is joined. The ASGI collector receives the start first, then the body. Both produce the same payload. Returning the WSGI payload as a bare bytes object would iterate integers rather than chunks of bytes.</p>
-<h2>16–22 min · Match the workload</h2>
-<p>A synchronous Gunicorn worker handles one request at a time. Several workers can serve multiple clients. This can be straightforward for an existing synchronous application with short calls. An ASGI server such as Uvicorn can run many waiting tasks on an event loop when the application cooperates.</p>
-<p>A slow blocking database call inside an async handler can stall unrelated requests on the same loop. Neither gateway makes CPU-heavy calculations disappear. Compare two designs using observed wait time, available workers and the database connection budget.</p>
-<h2>22–28 min · Trace a split response</h2>
-<p>On paper split open into two byte chunks. Use two iterable entries for WSGI. For ASGI draw a start and two body events, marking the first body with more_body set to True. Which event tells the consumer to stop? Show how a test can verify status, event order and assembled bytes independently.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name the two WSGI arguments and three ASGI arguments. Recommend one gateway for a service with many cooperative waits and explain which blocking operation could undermine the choice.</p>
-<p>Save your answer as <code>lesson_088_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/wsgiref.html">Python 3.12 · WSGI reference utilities</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_088_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The WSGI line runs first. Inside <code>wsgi</code>, the call to <code>start</code> prints the <strong>text</strong> status and the first header name: <code>200 OK Content-Type</code>. Then the returned list is joined into <code>b'open'</code>. The ASGI collector receives the start event first, then the body, and prints the <strong>integer</strong> <code>200</code> and <code>b'open'</code>. Both contracts deliver the same payload, but the types differ: a string status in WSGI, an integer in ASGI; string headers in WSGI, byte headers in ASGI.</p>
+  <p>Why a list around <code>b"open"</code>? The server <strong>iterates</strong> the return value and sends each item. Iterating a bytes object yields <strong>integers</strong>, not chunks:</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># What a server sees when it iterates a WSGI return value
+def good_app(environ, start_response):
+    start_response("200 OK", [("Content-Type", "text/plain")])
+    return [b"open"]
+
+def bare_app(environ, start_response):
+    start_response("200 OK", [("Content-Type", "text/plain")])
+    return b"open"
+
+def start(status, headers):
+    return lambda chunk: None
+
+for app in (good_app, bare_app):
+    chunks = list(app({"REQUEST_METHOD": "GET"}, start))
+    print(app.__name__, chunks, type(chunks[0]).__name__)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>A real server would reject those integers, or a careless one would send one byte per chunk. Return a list of byte strings, or yield them from a generator.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=4">
+      <p>What does the first line of the gateway example print?</p>
+      <span class="opt"><code>200 b'open'</code></span>
+      <span class="opt" data-correct="1"><code>200 OK Content-Type</code></span>
+      <span class="opt"><code>b'open'</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=5">
+      <p>A WSGI app returns <code>b"open"</code> instead of <code>[b"open"]</code>. What does the server get when it iterates the result?</p>
+      <span class="opt" data-correct="1">Four integers, one per byte</span>
+      <span class="opt">One chunk, <code>b"open"</code></span>
+      <span class="opt">Four one-letter strings</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Match the workload</h2>
+  <p>A <strong>synchronous Gunicorn worker</strong> handles one request at a time; several worker processes serve several clients. That is straightforward for an existing WSGI application whose calls are short. An <strong>ASGI server such as Uvicorn</strong> runs many tasks on one event loop, which helps when requests spend most of their time <strong>waiting</strong>, and only if the application cooperates by awaiting.</p>
+  <p>A slow <strong>blocking</strong> call inside an <code>async def</code> handler stops the whole loop, exactly like the long synchronous loop in Lesson 087. Here a desk query runs beside a status check, once with a blocking sleep standing in for a synchronous database driver, and once with a cooperative wait:</p>
+    <div id="runbox2">
+      <textarea spellcheck="false"># A blocking call inside async def holds up every other task on the loop
+import asyncio
+import time
+
+async def slow_desk(blocking):
+    print("desk: query starts")
+    if blocking:
+        time.sleep(0.02)              # a synchronous driver: the loop is stuck
+    else:
+        await asyncio.sleep(0.02)     # a cooperative wait: the loop is free
+    print("desk: query ends")
+
+async def status_check():
+    print("status: open")
+
+async def main():
+    for blocking in (True, False):
+        print("blocking" if blocking else "cooperative")
+        await asyncio.gather(slow_desk(blocking), status_check())
+
+asyncio.run(main())</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>With the blocking call, the unrelated status check could not run until the query ended. With the awaited wait, it ran in the gap. The fix is an <strong>async driver</strong>, or a bounded worker arrangement for the blocking call (Lesson 089). Neither gateway makes CPU-heavy calculation disappear, either: it occupies a sync worker or the loop all the same. Compare designs using observed wait times, the number of available workers and the database <strong>connection budget</strong>, since more concurrent requests can mean more open connections.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>A blocking database query runs directly inside an async endpoint. What happens to a second request on the same event loop?</p>
+      <span class="opt">Nothing: <code>async def</code> makes the query cooperative</span>
+      <span class="opt">It runs on another core while the query waits</span>
+      <span class="opt" data-correct="1">It is delayed until the query returns, because the loop cannot switch tasks</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a split response</h2>
+  <p>The lab asks you to split <code>open</code> into two byte chunks. For WSGI that means two entries in the returned iterable. For ASGI it means one start event and <strong>two</strong> body events, the first marked <code>more_body=True</code>. A test should check the status, the event order and the assembled bytes <strong>independently</strong>. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox3">
+      <textarea spellcheck="false"># Worked example: a response split into two chunks, checked three ways
+import asyncio
+
+def wsgi(environ, start_response):
+    start_response("200 OK", [("Content-Type", "text/plain")])
+    return [b"op", b"en"]
+
+async def asgi(scope, receive, send):
+    await send({"type": "http.response.start", "status": 200,
+                "headers": [(b"content-type", b"text/plain")]})
+    await send({"type": "http.response.body", "body": b"op", "more_body": True})
+    await send({"type": "http.response.body", "body": b"en"})
+
+def assemble(events):
+    if not events or events[0]["type"] != "http.response.start":
+        return "no start"
+    body = b""
+    for event in events[1:]:
+        body += event["body"]
+        if not event.get("more_body", False):
+            return events[0]["status"], body
+    return "incomplete"
+
+async def collect():
+    events = []
+    async def send(event):
+        events.append(event)
+    async def receive():
+        return {"type": "http.request", "body": b""}
+    await asgi({"type": "http", "method": "GET"}, receive, send)
+    return events
+
+print(b"".join(wsgi({"REQUEST_METHOD": "GET"}, lambda s, h: None)))
+events = asyncio.run(collect())
+print([e["type"].split(".")[-1] for e in events])
+print(assemble(events))
+print(assemble(events[:2]))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout3" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The WSGI side joins <code>b"op"</code> and <code>b"en"</code> into <code>b'open'</code>. The ASGI events arrive as start, body, body. <code>assemble</code> keeps reading body events until one has <code>more_body</code> false; the last event left the key out, so <code>event.get("more_body", False)</code> treats it as final, and the result is <code>(200, b'open')</code>.</p>
+  <p>The last line passes only the first two events: a start and a body with <code>more_body=True</code>. That body <strong>promised</strong> another one, so the response is not complete, however reasonable <code>b"op"</code> looks. A checker that just joined whatever bodies it had would have reported <code>b"op"</code> as a finished response.</p>
+  <p>Now change the second body event to <code>"more_body": True</code> as well, and predict the third line before you run it.</p>
+  <h2>5 · Two gateway contracts on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A caller receives a start event and one body event with <code>more_body=True</code>, then nothing more. Is the response complete?</p>
+      <span class="opt">Yes: a start and a body are always a whole response</span>
+      <span class="opt">Yes, as long as the status is 200</span>
+      <span class="opt" data-correct="1">No: <code>more_body=True</code> promises at least one further body event</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th></th><th>WSGI</th><th>ASGI</th></tr>
+    <tr><td>call</td><td><code>app(environ, start_response)</code></td><td><code>await app(scope, receive, send)</code></td></tr>
+    <tr><td>request details</td><td><code>environ</code> dictionary</td><td><code>scope</code> dictionary; body through <code>receive</code></td></tr>
+    <tr><td>status</td><td>text, <code>"200 OK"</code></td><td>integer, <code>200</code></td></tr>
+    <tr><td>headers</td><td>list of <code>str</code> pairs</td><td>list of <code>bytes</code> pairs</td></tr>
+    <tr><td>body</td><td>returned iterable of <code>bytes</code> chunks</td><td><code>http.response.body</code> events; <code>more_body</code> defaults to <code>False</code></td></tr>
+    <tr><td>typical server</td><td>Gunicorn sync workers</td><td>Uvicorn event loop</td></tr>
+  </table>
+  <p>The rule for the day: <strong>WSGI returns an iterable of byte chunks after calling <code>start_response</code>; ASGI sends a start event, then body events until <code>more_body</code> is false. An async server helps only while every handler awaits instead of blocking.</strong></p>
+  <p><strong>Independent practice</strong> Write a WSGI app that yields <code>b"op"</code> and <code>b"en"</code> from a generator instead of returning a list, and check that the harness still joins <code>b'open'</code>. Then extend <code>assemble</code> to reject a body event that arrives before the start, and a second start event. Write one assertion for each of: the status, the event order and the assembled bytes.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name the two WSGI arguments and the three ASGI arguments. Recommend one gateway for a service with many cooperative waits, and explain which blocking operation could undermine the choice.</strong> Save your answer to <code>submissions/lesson_088_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/wsgiref.html">WSGI reference utilities</a>, the <code>wsgiref</code> module. Read the example application near the end of the page and the <code>wsgiref.validate</code> checker, and find where it insists on a list of header tuples and byte-string body chunks. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-033, response envelope checks, is due <strong>Tue Apr 27, 11:59 p.m. CT</strong>; its <code>unpack</code> grows out of today's <code>assemble</code>. On Fri Apr 23, continue with <a href="class_089.html">Lesson 089: keep request context separate</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/wsgiref.html">Python 3.12 · WSGI reference utilities</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "088";
+  const traces = ["good_app [b'open'] bytes\nbare_app [111, 112, 101, 110] int\n", "blocking\ndesk: query starts\ndesk: query ends\nstatus: open\ncooperative\ndesk: query starts\nstatus: open\ndesk: query ends\n", "b'open'\n['start', 'body', 'body']\n(200, b'open')\nincomplete\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 88, "total": 147, "pack": 30, "guide": "lessons/week_30/README.md", "prev": {"short": "L087", "title": "L087 · Limit concurrent tasks", "path": "lessons/week_29/class_087.html"}, "next": {"short": "L089", "title": "L089 · Keep request context separate", "path": "lessons/week_30/class_089.html"}, "task": {"short": "Homework HW-032", "path": "lessons/week_29/hw_032.py"}} replaced by that lesson's place in the course. */

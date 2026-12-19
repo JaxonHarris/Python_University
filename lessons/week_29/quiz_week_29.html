@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack 29 quiz · Coordinating threads, processes and tasks</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+
+  .part{margin:10px 0}.part label{display:block;font-family:system-ui,sans-serif;font-size:.9rem;font-weight:600;margin-bottom:4px}
+  .part input,.part textarea{width:100%;font:1rem/1.45 monospace;padding:8px 10px;border:1px solid #8a948f;border-radius:8px}
+  .part textarea{min-height:4.5rem}.part textarea.code{min-height:8rem}
+  .mark{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:4px}
+  .mark.ok{color:#165629}.mark.bad{color:#922812}.mark.self{color:#424b52}
+  .model{border-left:4px solid #174c43;background:#f1f6f3;padding:10px 14px;border-radius:6px;margin-top:10px}
+  .selfmark{font-family:system-ui,sans-serif;font-size:.9rem;margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .selfmark button[aria-pressed=true]{outline:3px solid #995200}
+  #bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0;z-index:2;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #summary table{margin-top:8px}
+  [hidden]{display:none!important}
+  @media print{#bar,button,.selfmark{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Pack 29 · Quiz · <span class="badge">30 min</span> <span class="badge">closed-book</span></p>
+  <h1>Pack 29 Quiz: Coordinating threads, processes and tasks</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="quiz_week_29.md">Paper copy</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Saturday, Jul 17, 2027, after the Pack 29 lab. 10 questions · 30 minutes · timed · closed-book.</p>
+  <ul>
+    <li>Close your notes, lesson files, lab and other tabs. Use no internet, AI or Python interpreter. Scratch paper is fine.</li>
+    <li>The questions appear when you start. The 30-minute timer keeps running if you switch tabs, and your answers lock when it ends.</li>
+    <li>Result fields are checked automatically when you finish. Explanations earn a point you mark yourself against the model answer. Be honest; the point is to find what to review.</li>
+    <li>Keep this page open. Reloading or closing it loses your answers. Nothing is sent anywhere. After you finish, save your answer file and submit it as <code>submissions/quiz_week_29_answers.md</code>.</li>
+  </ul>
+  <noscript><div class="nojs">JavaScript is off, so this page can't time or check the quiz. Use the <a href="quiz_week_29.md">paper copy</a> with a separate timer.</div></noscript>
+  <div id="bar">
+    <span class="timer" id="clock">30:00</span>
+    <button class="btn" id="startQuiz">Start 30-minute quiz</button>
+    <button class="btn" id="finish" hidden>Finish quiz</button>
+    <span id="confirmBox" hidden>Lock your answers now? <button class="btn" id="lockNow">Lock answers</button> <button class="btn ghost" id="keepWorking">Keep working</button></span>
+    <span class="hint" id="status" role="status">Not started.</span>
+  </div>
+  <div id="paper" hidden>
+  <h2>Threads, locks and queues</h2>
+    <div class="card question" id="Q1">
+      <h3>Q1. Threads and the GIL</h3>
+      <p>Why might threads improve throughput for blocking reads without speeding up a pure Python arithmetic loop on ordinary CPython 3.12?</p>
+      <div class="part"><label for="Q1_0">What limits the arithmetic loop</label><input id="Q1_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q1_1">Why blocking reads can still overlap</label><textarea id="Q1_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>On ordinary CPython 3.12 the global interpreter lock (GIL) lets only one thread at a time run Python bytecode, so a pure Python arithmetic loop gains nothing. Threads can still overlap <strong>waits</strong>: while one thread waits on a blocking read, another can run.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q2">
+      <h3>Q2. Two workers, one total</h3>
+      <p>Two workers read the same old total before adding different deliveries. What can go wrong? Specify which steps must share one lock.</p>
+      <div class="part"><label for="Q2_0">What can go wrong</label><input id="Q2_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q2_1">Steps under one lock</label><input id="Q2_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q2_2">Why</label><textarea id="Q2_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>A <strong>lost update</strong>: both read 10, one writes 12 and the other writes 13, so one delivery vanishes. The whole read, calculate and write must happen under the same lock, and every update must take that lock.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q3">
+      <h3>Q3. Checking empty first</h3>
+      <p>Why is checking <code>Queue.empty()</code> before a separate <code>get</code> unreliable with two consumers? Give a safe alternative for a prefilled queue.</p>
+      <div class="part"><label for="Q3_0">Safe alternative</label><input id="Q3_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q3_1">Why the check is unreliable</label><textarea id="Q3_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Between the <code>empty()</code> check and the <code>get</code>, the other consumer can take the last item, and a blocking <code>get</code> would then wait forever. For a fully prefilled, finite queue, call <code>get_nowait()</code> and stop when it raises <code>Empty</code>.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q4">
+      <h3>Q4. Two locks</h3>
+      <p>How could acquiring two locks in opposite orders cause a deadlock? Propose a preventive rule.</p>
+      <div class="part"><label for="Q4_0">Preventive rule</label><input id="Q4_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q4_1">How the deadlock happens</label><textarea id="Q4_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Worker 1 holds A and waits for B while worker 2 holds B and waits for A; neither can continue. Make every worker acquire the locks in one consistent order, for example always A before B.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  <h2>Processes and handoffs</h2>
+    <div class="card question" id="Q5">
+      <h3>Q5. A list after sending</h3>
+      <p>A parent appends to a list after sending it over a local <code>multiprocessing</code> <code>Pipe</code>. Why might the worker see a different list?</p>
+      <pre>from multiprocessing import Pipe
+receive, send = Pipe(duplex=False)
+counts = [2, 5]
+send.send(("Bay", counts))
+counts.append(4)
+branch, delivered = receive.recv()</pre>
+      <div class="part"><label for="Q5_0">What the pipe carries</label><input id="Q5_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q5_1">Why the append doesn't show</label><textarea id="Q5_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>The pipe sends a <strong>serialized</strong> message when <code>send</code> runs. The receiver reconstructs a new list from those bytes, holding the earlier contents; a later append to the parent's list changes only the parent's object.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q6">
+      <h3>Q6. Spawn and the main guard</h3>
+      <p>Why should process startup be guarded by the main check when using spawn? Where should the target function be defined?</p>
+      <div class="part"><label for="Q6_0">What a spawn child does with the main module</label><input id="Q6_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q6_1">Where to define the target</label><input id="Q6_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q6_2">Why the guard is needed</label><textarea id="Q6_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>A spawn child starts a fresh interpreter and <strong>imports</strong> the main module. Without <code>if __name__ == "__main__":</code>, that import would run the startup code again and try to launch more workers. Define the target at importable module (top) level so the child can find it by name.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q7">
+      <h3>Q7. After a timed join</h3>
+      <p>A timed <code>join</code> on a worker returns. What should you inspect before assuming the worker finished successfully?</p>
+      <div class="part"><label for="Q7_0">What to inspect</label><input id="Q7_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q7_1">Why join alone isn't enough</label><textarea id="Q7_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>join(timeout=...)</code> returns <code>None</code> whether or not the worker ended. Check whether it is still alive; for a process, inspect <code>exitcode</code> (0 means a normal exit) and verify the expected output arrived. For a thread, collect explicit success or error evidence.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  <h2>Async tasks and limits</h2>
+    <div class="card question" id="Q8">
+      <h3>Q8. Reverse finishing order</h3>
+      <p>Three tasks passed to <code>gather</code> complete in reverse order. How are their successful results arranged?</p>
+      <div class="part"><label for="Q8_0">Order of the results</label><input id="Q8_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q8_1">Why</label><textarea id="Q8_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>In the order of the arguments passed to <code>gather</code>, not in finishing order. <code>gather</code> places each result at its awaitable's position.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q9">
+      <h3>Q9. Two permits, many starts</h3>
+      <p>A semaphore admits two tasks simultaneously. Can the application still start 20 tasks in one second? Explain.</p>
+      <div class="part"><label for="Q9_0">Yes or no</label><input id="Q9_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q9_1">Explain</label><textarea id="Q9_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Yes. The semaphore caps <strong>active</strong> tasks, not starts over time. Fast tasks release their permits quickly and later tasks reuse them. A rate limit must count starts against a clock.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q10">
+      <h3>Q10. Timeout before retry</h3>
+      <p>A caller times out waiting for a remote operation. Can it assume that the operation never happened? What should it check before retrying?</p>
+      <div class="part"><label for="Q10_0">Can it assume that?</label><input id="Q10_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q10_1">What to check before retrying</label><input id="Q10_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q10_2">Why</label><textarea id="Q10_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>No. A timeout only ends the caller's waiting; the far side may already have accepted or finished the work. Check the operation's state, or use a documented idempotency mechanism, so a retry does not cause a duplicate effect.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  </div>
+  <div id="results" class="card" hidden>
+    <h2>Your results</h2>
+    <p id="scoreLine" role="status"></p>
+    <p>Mark each explanation above with <strong>Yes</strong> or <strong>Not yet</strong>. Below 85% on a skill means review it before the next pack.</p>
+    <table><thead><tr><th>Skill</th><th>Points</th><th>Score</th><th>Next step</th></tr></thead><tbody id="groupRows"></tbody></table>
+    <p><button class="btn" id="saveAnswers">Save answer file</button></p>
+  </div>
+</div>
+<script>
+(() => {
+  const DATA = [{"id": "Q1", "title": "Threads and the GIL", "group": "Threads, locks and queues", "parts": [{"label": "What limits the arithmetic loop", "check": "patterns", "patterns": ["\\bgil\\b|global\\s+interpreter\\s+lock|interpreter\\s+lock"], "sample": "the GIL"}, {"label": "Why blocking reads can still overlap", "explain": true}]}, {"id": "Q2", "title": "Two workers, one total", "group": "Threads, locks and queues", "parts": [{"label": "What can go wrong", "check": "patterns", "patterns": ["lost|los[ei]|overwr|overrid|erase|clobber|wip|vanish|race|wrong|incorrect|miss"], "sample": "a lost update: the later write overwrites the other"}, {"label": "Steps under one lock", "check": "patterns", "patterns": ["read", "calc|comput|add|sum|increment|new value|update", "writ|store|save|assign"], "sample": "read, calculate and write"}, {"label": "Why", "explain": true}]}, {"id": "Q3", "title": "Checking empty first", "group": "Threads, locks and queues", "parts": [{"label": "Safe alternative", "check": "patterns", "patterns": ["get_nowait|nowait|block\\s*=\\s*false", "empty"], "sample": "get_nowait() and stop on queue.Empty"}, {"label": "Why the check is unreliable", "explain": true}]}, {"id": "Q4", "title": "Two locks", "group": "Threads, locks and queues", "parts": [{"label": "Preventive rule", "check": "patterns", "patterns": ["order|sequence|same\\s+(way|first)|always\\s+(take|acquire|lock)"], "sample": "acquire both locks in one consistent order"}, {"label": "How the deadlock happens", "explain": true}]}, {"id": "Q5", "title": "A list after sending", "group": "Processes and handoffs", "parts": [{"label": "What the pipe carries", "check": "patterns", "patterns": ["seriali|pickl|cop(y|ied)|bytes|snapshot|reconstruct|rebuil|new (list|object)"], "sample": "a serialized copy, rebuilt as a new list"}, {"label": "Why the append doesn't show", "explain": true}]}, {"id": "Q6", "title": "Spawn and the main guard", "group": "Processes and handoffs", "parts": [{"label": "What a spawn child does with the main module", "check": "patterns", "patterns": ["import|re-?run|load|execut"], "sample": "imports it"}, {"label": "Where to define the target", "check": "patterns", "patterns": ["module|top|global|outside"], "sample": "at module level"}, {"label": "Why the guard is needed", "explain": true}]}, {"id": "Q7", "title": "After a timed join", "group": "Processes and handoffs", "parts": [{"label": "What to inspect", "check": "patterns", "patterns": ["alive|exit\\s*_?code|exit status|status|result|output|evidence|error"], "sample": "is_alive(), the exit code and the expected result"}, {"label": "Why join alone isn't enough", "explain": true}]}, {"id": "Q8", "title": "Reverse finishing order", "group": "Async tasks and limits", "parts": [{"label": "Order of the results", "check": "patterns", "patterns": ["argument|input|original|passed|given|request|call|same order|listed"], "sample": "in argument order"}, {"label": "Why", "explain": true}]}, {"id": "Q9", "title": "Two permits, many starts", "group": "Async tasks and limits", "parts": [{"label": "Yes or no", "check": "patterns", "patterns": ["^\\W*yes\\b"], "sample": "Yes"}, {"label": "Explain", "explain": true}]}, {"id": "Q10", "title": "Timeout before retry", "group": "Async tasks and limits", "parts": [{"label": "Can it assume that?", "check": "patterns", "patterns": ["^\\W*no\\b"], "sample": "No"}, {"label": "What to check before retrying", "check": "patterns", "patterns": ["state|status|idempot|record|ledger|confirm|exist|whether|happened|complet|result|log"], "sample": "the operation's state, or a documented idempotency key"}, {"label": "Why", "explain": true}]}];
+  const MINUTES = 30, PACK = "29";
+  const byId = id => document.getElementById(id);
+  const paper = byId("paper"), clock = byId("clock"), startBtn = byId("startQuiz");
+  const finishBtn = byId("finish"), confirmBox = byId("confirmBox");
+  let deadline = null, timer = null, locked = false;
+  const selfMarks = {};
+
+  const norm = s => s.toLowerCase().replace(/["\u201c\u201d\u2018\u2019]/g, "'").replace(/\s+/g, "");
+  const tokens = s => new Set((s.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || []).map(t => t.toLowerCase()));
+  function passes(part, value) {
+    if (!value.trim()) return false;
+    if (part.check === "exact") return part.accept.some(a => norm(a) === norm(value) || norm(a) === norm(value).replace(/^'(.*)'$/, "$1"));
+    if (part.check === "set") {
+      const got = tokens(value), want = new Set(part.accept.map(a => a.toLowerCase()));
+      return got.size === want.size && [...want].every(t => got.has(t));
+    }
+    if (part.check === "tokens") {
+      const got = value.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || [], want = part.accept[0].match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g);
+      return got.length === want.length && want.every((t, i) => t.toLowerCase() === got[i].toLowerCase());
+    }
+    return part.patterns.every(p => new RegExp(p, "im").test(value));
+  }
+  function fmt(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+  function tick() {
+    const left = deadline - Date.now();
+    clock.textContent = fmt(left);
+    if (left <= 0) lock("Time is up. Your answers are locked.");
+  }
+  startBtn.addEventListener("click", () => {
+    paper.hidden = false;
+    startBtn.hidden = true;
+    finishBtn.hidden = false;
+    deadline = Date.now() + MINUTES * 60000;
+    timer = setInterval(tick, 250);
+    tick();
+    byId("status").textContent = "Running. The timer keeps going if you switch tabs. Reloading loses your answers.";
+    const first = paper.querySelector("input, textarea");
+    if (first) first.focus();
+  });
+  finishBtn.addEventListener("click", () => { confirmBox.hidden = false; finishBtn.hidden = true; });
+  byId("keepWorking").addEventListener("click", () => { confirmBox.hidden = true; finishBtn.hidden = false; });
+  byId("lockNow").addEventListener("click", () => lock("Finished. Your answers are locked."));
+
+  function lock(message) {
+    if (locked) return;
+    locked = true;
+    clearInterval(timer);
+    confirmBox.hidden = true;
+    finishBtn.hidden = true;
+    byId("status").textContent = message;
+    paper.querySelectorAll("input, textarea").forEach(el => el.readOnly = true);
+    DATA.forEach(q => {
+      const box = byId(q.id);
+      q.parts.forEach((part, i) => {
+        const mark = box.querySelector('[data-mark="' + i + '"]');
+        if (part.explain) { mark.textContent = "Explanation: mark it yourself against the model answer below."; mark.className = "mark self"; return; }
+        const ok = passes(part, byId(q.id + "_" + i).value);
+        mark.textContent = ok ? "\u2713 Correct" : "\u2717 Not correct";
+        mark.className = "mark " + (ok ? "ok" : "bad");
+      });
+      box.querySelector(".model").hidden = false;
+      const selfmark = box.querySelector(".selfmark");
+      if (selfmark) selfmark.hidden = false;
+    });
+    byId("results").hidden = false;
+    update();
+    byId("results").scrollIntoView();
+  }
+  const autoParts = q => q.parts.some(p => !p.explain);
+  const explains = q => q.parts.some(p => p.explain);
+  function resultPoint(q) {
+    if (!autoParts(q)) return 0;
+    return q.parts.filter(p => !p.explain).every(p => passes(p, byId(q.id + "_" + q.parts.indexOf(p)).value)) ? 1 : 0;
+  }
+  document.querySelectorAll(".selfmark button").forEach(btn => btn.addEventListener("click", () => {
+    const q = btn.closest(".question").id;
+    selfMarks[q] = Number(btn.dataset.points);
+    btn.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    update();
+  }));
+  function update() {
+    let auto = 0, self = 0, marked = 0;
+    const groups = {};
+    const autoMax = DATA.filter(autoParts).length, selfMax = DATA.filter(explains).length;
+    DATA.forEach(q => {
+      const r = resultPoint(q), s = selfMarks[q.id];
+      auto += r;
+      if (s !== undefined) { self += s; marked += 1; }
+      const g = groups[q.group] = groups[q.group] || {got: 0, max: 0};
+      g.got += r + (s || 0); g.max += (autoParts(q) ? 1 : 0) + (explains(q) ? 1 : 0);
+    });
+    const total = autoMax + selfMax;
+    byId("scoreLine").textContent = "Results (checked automatically): " + auto + " / " + autoMax +
+      (selfMax ? " \u00b7 Explanations (your marks): " + self + " / " + selfMax : "") +
+      (marked < selfMax ? " (" + (selfMax - marked) + " still to mark)" : "") +
+      " \u00b7 Total: " + (auto + self) + " / " + total + " (" + Math.round(100 * (auto + self) / total) + "%)";
+    const rows = byId("groupRows");
+    rows.textContent = "";
+    Object.entries(groups).forEach(([name, g]) => {
+      const tr = document.createElement("tr");
+      const pct = Math.round(100 * g.got / g.max);
+      [name, g.got + " / " + g.max, pct + "%", marked < selfMax ? "Mark your explanations first" : pct >= 85 ? "On track" : "Review this skill before the next pack"].forEach(text => {
+        const td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+  }
+  byId("saveAnswers").addEventListener("click", () => {
+    const lines = ["# Pack " + PACK + " quiz answers", "", byId("scoreLine").textContent, ""];
+    DATA.forEach(q => {
+      lines.push("## " + q.id + ". " + q.title, "");
+      q.parts.forEach((part, i) => {
+        const value = byId(q.id + "_" + i).value;
+        const verdict = part.explain ? "" : (passes(part, value) ? " (correct)" : " (not correct)");
+        lines.push("**" + part.label + "**" + verdict, "", "```", value, "```", "");
+      });
+      const s = selfMarks[q.id];
+      lines.push("Explanation self-mark: " + (s === undefined ? "not marked" : s + " / 1"), "");
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/markdown;charset=utf-8"}));
+    link.download = "quiz_week_" + PACK.padStart(2, "0") + "_answers.md";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+  });
+})();
+</script>
+</body></html>

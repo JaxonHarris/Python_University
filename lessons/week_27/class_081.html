@@ -1,31 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L081 · Measure reuse and eviction</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L081 · Measure reuse and eviction</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 27</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L081 · Measure reuse and eviction</h1>
-<p>Tuesday, Apr 13, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Reuse a calculated label</h2>
-<p>The desk repeatedly builds display labels for the same branches. Yesterday’s iterator stopped producing results after one pass. Could caching that iterator make it reusable? Today you will predict cache hits and eviction, then decide which results are safe to share.</p>
-<h2>3–9 min · Define the cache key</h2>
-<p>Memoization retains a function result for reuse with the same arguments. functools.cache has no entry limit. An lru_cache with a positive maxsize retains a bounded number of entries. When full, adding a new key evicts the least recently used entry. Reading a cached value counts as recent use.</p>
-<p>The cache needs hashable arguments. An ordinary list raises TypeError as a key. A tuple of strings is a possible alternative if the sequence content and order fully define the calculation. A hit skips the function body, so avoid caching operations whose purpose is to perform an action every time.</p>
-<h2>9–16 min · Follow two available slots</h2>
-<p>Use a table with columns for request, hit or miss, and keys from oldest to newest. The print inside the function marks actual computations for this demonstration. Predict which labels appear twice in the computation log.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 27 · Lesson 081 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 081: Measure reuse and eviction</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_081_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Apr 13, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 080 (<code>groupby</code> and one-pass iterators), Lesson 079 (generators), plus earlier work with decorators and the measurement habits from Pack 24. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain memoization, and the difference between <code>functools.cache</code> and <code>lru_cache(maxsize=...)</code>.</li>
+    <li>Trace a small LRU cache request by request: hit or miss, and which key is evicted.</li>
+    <li>Read <code>cache_info()</code> and use <code>cache_clear()</code>.</li>
+    <li>Choose a cache key that includes everything the result depends on, such as a catalog revision.</li>
+    <li>Decide which results are unsafe to cache: actions, iterators and mutable objects.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;three|\\b3\\b&quot;, &quot;consum|exhaust|used up|one.pass|once|already read|empty&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 080, how many groups does <code>groupby</code> produce for the consecutive keys A, B, A without sorting? Why did the final <code>print(list(rows))</code> show <code>[]</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Without sorting, the keys A, B, A give <strong>three</strong> groups, because <code>groupby</code> only joins <strong>adjacent</strong> equal keys, but only <strong>two</strong> distinct branches. <code>print(list(rows))</code> showed <code>[]</code> because <code>rows</code> was a one-pass <code>starmap</code> <strong>iterator</strong> that <code>groupby</code> had already <strong>consumed</strong>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: the same label, again and again</h2>
+  <p>The desk builds display labels such as <code>Branch A</code> for the same few branches, hundreds of times a shift. Building a label is pure work: the same branch code always gives the same text, as long as the catalog doesn't change. Why not keep each result and hand it back next time?</p>
+  <p>Yesterday an iterator stopped producing results after one pass. Could keeping that iterator in a cache make it reusable? Today you'll predict cache hits and evictions, and then decide which results are safe to share between callers.</p>
+  <h2>1 · Define the cache key</h2>
+  <p><strong>Memoization</strong> keeps a function's result so that a later call with the <strong>same arguments</strong> can reuse it without running the body. <code>functools</code> gives you two decorators for it:</p>
+  <ul>
+    <li><code>@cache</code> keeps every result. It has <strong>no entry limit</strong>, so it grows as long as new arguments arrive.</li>
+    <li><code>@lru_cache(maxsize=2)</code> keeps a bounded number of entries. When it is full and a new key arrives, it <strong>evicts the least recently used</strong> entry. Reading a cached value counts as a use, so a hit makes that entry the newest.</li>
+  </ul>
+  <p>The arguments form the <strong>key</strong>, so they must be <strong>hashable</strong>. Calling a cached function with a list raises <code>TypeError: unhashable type: 'list'</code>. A tuple of strings is a possible replacement, but only if the content and the order of the sequence fully define the calculation.</p>
+  <p>A <strong>hit</strong> skips the function body entirely. That's the point for pure calculations, and a bug for functions whose job is to <strong>do</strong> something every time, such as printing a receipt or recording a checkout: the second call would silently do nothing.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A function decorated with <code>@lru_cache(maxsize=2)</code> is called as <code>label(["A", "B"])</code>. What happens?</p>
+      <span class="opt">The list is converted to a tuple and cached</span>
+      <span class="opt" data-correct="1"><code>TypeError</code>: a list is unhashable, so it can't be part of the key</span>
+      <span class="opt">The call works but is never cached</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p><code>record_checkout(code)</code> writes one line to the desk log and is decorated with <code>@cache</code>. It is called twice with <code>"M7"</code>. How many log lines appear?</p>
+      <span class="opt">Two, one per call</span>
+      <span class="opt">None: cached functions never run</span>
+      <span class="opt" data-correct="1">One: the second call is a hit, so the body doesn't run</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Follow two available slots</h2>
+  <p>Use a table with three columns: the request, hit or miss, and the keys from oldest to newest after the request. The <code>print</code> inside the function marks actual computations for this demonstration only. Predict which labels appear twice in the computation log.</p>
 <pre>from functools import lru_cache
 @lru_cache(maxsize=2)
 def label(code):
@@ -37,43 +121,243 @@ info = label.cache_info()
 print(info.hits, info.misses, info.currsize)
 label.cache_clear()
 print(label.cache_info().currsize)</pre>
-<p>The second A is a hit. It makes B the least recently used key. C displaces B, so the last B must be computed again. The report shows one hit, four misses and two entries. Clearing releases the cache’s references and resets its statistics.</p>
-<h2>16–22 min · Make freshness explicit</h2>
-<p>Suppose a label depends on a changing catalog as well as a branch code. If only the code is in the key, an earlier result can survive a rename. Pass a meaningful revision or invalidate the cache on an accepted change. A growing sequence of revisions still consumes space until eviction or clearing.</p>
-<p>Caching a generator retains the same iterator. One caller can exhaust it for the next. A mutable cached list can also expose one caller’s changes to another. For a small reusable collection consider caching immutable values, then creating a fresh iterator for each reader.</p>
-<h2>22–28 min · Evaluate the trade</h2>
-<p>Trace A, B, A, C, B with capacity one and again with no limit. Compare the number of builds. Add an argument for the catalog revision and test two revisions for the same branch. Decide whether updating one branch should invalidate every entry.</p>
-<p>For a real decision, compare repeated work saved with lookup cost and retained objects. An entry limit is a count, not a byte budget. Use the measurement skills from Pack 24 to propose a representative benchmark and a memory check.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one example of a stale result despite a cache hit. State which input or invalidation event the design missed, then name a test that exposes it.</p>
-<p>Save your answer as <code>lesson_081_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functools.html#functools.lru_cache">Python 3.12 · functools.lru_cache</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_081_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <table>
+    <tr><th>Request</th><th>Result</th><th>Keys, oldest to newest</th></tr>
+    <tr><td>A</td><td>miss, <code>build A</code></td><td>A</td></tr>
+    <tr><td>B</td><td>miss, <code>build B</code></td><td>A, B</td></tr>
+    <tr><td>A</td><td><strong>hit</strong></td><td>B, A</td></tr>
+    <tr><td>C</td><td>miss, <code>build C</code>; B evicted</td><td>A, C</td></tr>
+    <tr><td>B</td><td>miss, <code>build B</code></td><td>C, B</td></tr>
+  </table>
+  <p>The second A is a hit, and that reading makes B the least recently used key. So C displaces B, not A, and the last B must be built again. The log shows <code>build A</code>, <code>build B</code>, <code>build C</code>, <code>build B</code>, and the report line is <code>1 4 2</code>: one hit, four misses, two entries. <code>cache_clear()</code> drops the cache's references to its results and resets the statistics, so the last line prints <code>0</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>In the trace above, which key does C evict?</p>
+      <span class="opt">A, because it was inserted first</span>
+      <span class="opt" data-correct="1">B, because the hit on A made B the least recently used</span>
+      <span class="opt">Neither: the cache grows to three entries</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>A two-entry LRU cache starts empty and receives X, Y, X, Z. Which key leaves, and how many hits occurred?</p>
+      <span class="opt">X leaves; one hit</span>
+      <span class="opt">Y leaves; two hits</span>
+      <span class="opt" data-correct="1">Y leaves; one hit</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Make freshness explicit</h2>
+  <p>Suppose a label depends on a changing catalog as well as on a branch code. If only the code is in the key, an earlier result can <strong>survive a rename</strong>: the cache has a hit, and the hit is wrong. Two repairs:</p>
+  <ul>
+    <li>Pass a meaningful <strong>revision</strong> as an argument, so the new catalog gives a new key.</li>
+    <li><strong>Invalidate</strong> the cache, with <code>cache_clear()</code>, when a change is accepted.</li>
+  </ul>
+  <p>A new revision creates a distinct key, but it doesn't force older entries out right away. A growing sequence of revisions still uses space until eviction or clearing.</p>
+  <p>Some results are unsafe to share at all. Caching a <strong>generator</strong> keeps the same iterator object, so the first caller can exhaust it and the next caller gets nothing. A cached <strong>mutable list</strong> is shared too: one caller's <code>append</code> changes what every later caller sees. For a small reusable collection, cache an immutable value such as a tuple, and create a fresh iterator for each reader.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A cached function returns a generator. The first caller runs <code>list(...)</code> on it. What does a second caller with the same argument get from <code>list(...)</code>?</p>
+      <span class="opt" data-correct="1"><code>[]</code>: the hit returns the same, already exhausted iterator</span>
+      <span class="opt">The same full list, because the result is cached</span>
+      <span class="opt">A fresh generator, because generators are never cached</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A branch keeps ID <code>A</code> but is renamed in a new catalog revision. Which cache key prevents a stale label?</p>
+      <span class="opt"><code>(code,)</code>, with the cache made larger</span>
+      <span class="opt"><code>(code,)</code>, with <code>@cache</code> instead of <code>@lru_cache</code></span>
+      <span class="opt" data-correct="1"><code>(code, revision)</code>, so the new revision is a different key</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: capacity, freshness and a cached iterator</h2>
+  <p>The first part runs the same A, B, A, C, B requests with capacity 1, 2 and no limit. Then a fictional catalog renames branch A, a cached iterator is read twice, and a list is passed as an argument. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: capacity, freshness and a cached iterator
+from functools import lru_cache
+
+def trace(maxsize):
+    @lru_cache(maxsize=maxsize)
+    def label(code):
+        return f"Branch {code}"
+    for code in ("A", "B", "A", "C", "B"):
+        label(code)
+    info = label.cache_info()
+    print(maxsize, "-&gt; hits", info.hits, "misses", info.misses, "size", info.currsize)
+
+for size in (1, 2, None):
+    trace(size)
+
+names = {"A": "Annex"}
+@lru_cache(maxsize=4)
+def stale(code):
+    return names[code]
+@lru_cache(maxsize=4)
+def fresh(code, revision):
+    return names[code]
+
+print(stale("A"), fresh("A", 1))
+names["A"] = "Atrium"
+print(stale("A"), fresh("A", 2), fresh.cache_info().currsize)
+
+@lru_cache
+def codes(branch):
+    return iter(["A1", "A2"])
+print(list(codes("A")), list(codes("A")))
+try:
+    stale(["A"])
+except TypeError as err:
+    print("TypeError:", err)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>With one slot, every request replaces the previous key, so nothing is ever a hit. With no limit (<code>maxsize=None</code> behaves like <code>@cache</code>), the repeated A and B are both hits, but the cache keeps all three keys. After the rename, <code>stale("A")</code> is a hit that returns the <strong>old</strong> name, while <code>fresh("A", 2)</code> is a new key and reads the catalog again; the old revision's entry is still there, so the size is 2. The cached iterator is empty for its second reader. The list argument fails before the body runs.</p>
+  <p>Now change <code>maxsize</code> in <code>stale</code> to <code>0</code> and predict the second <code>stale("A")</code> before you run it.</p>
+  <h2>5 · Caching on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>When is a hit from a cached <code>label(code)</code> still wrong?</p>
+      <span class="opt">When the cache is full</span>
+      <span class="opt">When <code>cache_info()</code> reports more misses than hits</span>
+      <span class="opt" data-correct="1">When the label also depends on something outside the key, such as a catalog revision</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Tool or idea</th><th>What it does</th><th>Watch out for</th></tr>
+    <tr><td><code>@cache</code></td><td>keeps every result</td><td>no entry limit</td></tr>
+    <tr><td><code>@lru_cache(maxsize=n)</code></td><td>keeps <code>n</code> entries, evicts the least recently used</td><td>a hit refreshes the entry</td></tr>
+    <tr><td><code>cache_info()</code></td><td>hits, misses, maxsize, currsize</td><td><code>maxsize</code> counts entries, not bytes</td></tr>
+    <tr><td><code>cache_clear()</code></td><td>empties the cache and resets the counts</td><td>call it on an accepted change</td></tr>
+    <tr><td>the key</td><td>every argument, hashed</td><td>lists are unhashable; hidden inputs go stale</td></tr>
+  </table>
+  <p>The rule for the day: <strong>cache only pure results that are safe to share, and put everything the result depends on into the key, or clear the cache when it changes.</strong></p>
+  <p><strong>Independent practice</strong> Trace A, B, A, C, B on paper with capacity one and again with no limit, and compare the number of builds with the worked example. Add a catalog revision argument and test two revisions for the same branch. Decide whether updating one branch should invalidate every entry. Finally, for a real decision, compare the repeated work saved with the lookup cost and the objects kept alive: an entry limit is a count, not a byte budget. Using the measurement skills from Pack 24, propose a representative benchmark and a memory check.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one example of a stale result despite a cache hit. State which input or invalidation event the design missed, then name a test that exposes it.</strong> Save your answer to <code>submissions/lesson_081_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/functools.html#functools.lru_cache"><code>functools.lru_cache</code></a> in the standard library documentation. Read how <code>maxsize</code> and <code>typed</code> work, what <code>cache_info()</code> reports, and the advice about functions with side effects or mutable results. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-030, the batch checkpoint generator, is due <strong>Wed Apr 14, 11:59 p.m. CT</strong>. The Pack 27 lab, Meridian delivery runs, and the Pack 27 quiz are on <strong>Sat Jul 3</strong>. Pack 28 starts on Wed Apr 14 with <a href="../week_28/class_082.html">Lesson 082: validate a record before storage</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/functools.html#functools.lru_cache">Python 3.12 · functools.lru_cache</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "081";
+  const traces = ["1 -> hits 0 misses 5 size 1\n2 -> hits 1 misses 4 size 2\nNone -> hits 2 misses 3 size 3\nAnnex Annex\nAnnex Atrium 2\n['A1', 'A2'] []\nTypeError: unhashable type: 'list'\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 81, "total": 147, "pack": 27, "guide": "lessons/week_27/README.md", "prev": {"short": "L080", "title": "L080 · Group consecutive deliveries", "path": "lessons/week_27/class_080.html"}, "next": {"short": "L082", "title": "L082 · Validate a record before storage", "path": "lessons/week_28/class_082.html"}, "task": {"short": "Homework HW-030", "path": "lessons/week_27/hw_030.py"}} replaced by that lesson's place in the course. */

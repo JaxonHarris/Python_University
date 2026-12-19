@@ -19,18 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L081 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L081 · Measure reuse and eviction</h1>
-<p>Tuesday, Apr 13, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Reuse a calculated label</h2>
-<p>The desk repeatedly builds display labels for the same branches. Yesterday’s iterator stopped producing results after one pass. Could caching that iterator make it reusable? Today you will predict cache hits and eviction, then decide which results are safe to share.</p>
-<h2>3–9 min · Define the cache key</h2>
-<p>Memoization retains a function result for reuse with the same arguments. functools.cache has no entry limit. An lru_cache with a positive maxsize retains a bounded number of entries. When full, adding a new key evicts the least recently used entry. Reading a cached value counts as recent use.</p>
-<p>The cache needs hashable arguments. An ordinary list raises TypeError as a key. A tuple of strings is a possible alternative if the sequence content and order fully define the calculation. A hit skips the function body, so avoid caching operations whose purpose is to perform an action every time.</p>
-<h2>9–16 min · Follow two available slots</h2>
-<p>Use a table with columns for request, hit or miss, and keys from oldest to newest. The print inside the function marks actual computations for this demonstration. Predict which labels appear twice in the computation log.</p>
+<div>
+  <p>Python University · Pack 27 · Lesson 081 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 081: Measure reuse and eviction</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_081_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Apr 13, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 080 (<code>groupby</code> and one-pass iterators), Lesson 079 (generators), plus earlier work with decorators and the measurement habits from Pack 24. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain memoization, and the difference between <code>functools.cache</code> and <code>lru_cache(maxsize=...)</code>.</li>
+    <li>Trace a small LRU cache request by request: hit or miss, and which key is evicted.</li>
+    <li>Read <code>cache_info()</code> and use <code>cache_clear()</code>.</li>
+    <li>Choose a cache key that includes everything the result depends on, such as a catalog revision.</li>
+    <li>Decide which results are unsafe to cache: actions, iterators and mutable objects.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 080, how many groups does <code>groupby</code> produce for the consecutive keys A, B, A without sorting? Why did the final <code>print(list(rows))</code> show <code>[]</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: the same label, again and again</h2>
+  <p>The desk builds display labels such as <code>Branch A</code> for the same few branches, hundreds of times a shift. Building a label is pure work: the same branch code always gives the same text, as long as the catalog doesn't change. Why not keep each result and hand it back next time?</p>
+  <p>Yesterday an iterator stopped producing results after one pass. Could keeping that iterator in a cache make it reusable? Today you'll predict cache hits and evictions, and then decide which results are safe to share between callers.</p>
+  <h2>1 · Define the cache key</h2>
+  <p><strong>Memoization</strong> keeps a function's result so that a later call with the <strong>same arguments</strong> can reuse it without running the body. <code>functools</code> gives you two decorators for it:</p>
+  <ul>
+    <li><code>@cache</code> keeps every result. It has <strong>no entry limit</strong>, so it grows as long as new arguments arrive.</li>
+    <li><code>@lru_cache(maxsize=2)</code> keeps a bounded number of entries. When it is full and a new key arrives, it <strong>evicts the least recently used</strong> entry. Reading a cached value counts as a use, so a hit makes that entry the newest.</li>
+  </ul>
+  <p>The arguments form the <strong>key</strong>, so they must be <strong>hashable</strong>. Calling a cached function with a list raises <code>TypeError: unhashable type: 'list'</code>. A tuple of strings is a possible replacement, but only if the content and the order of the sequence fully define the calculation.</p>
+  <p>A <strong>hit</strong> skips the function body entirely. That's the point for pure calculations, and a bug for functions whose job is to <strong>do</strong> something every time, such as printing a receipt or recording a checkout: the second call would silently do nothing.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A function decorated with <code>@lru_cache(maxsize=2)</code> is called as <code>label(["A", "B"])</code>. What happens?</p>
+      <span class="opt">The list is converted to a tuple and cached</span>
+      <span class="opt"><code>TypeError</code>: a list is unhashable, so it can't be part of the key</span>
+      <span class="opt">The call works but is never cached</span>
+      
+    </div>
+    <div class="q">
+      <p><code>record_checkout(code)</code> writes one line to the desk log and is decorated with <code>@cache</code>. It is called twice with <code>"M7"</code>. How many log lines appear?</p>
+      <span class="opt">Two, one per call</span>
+      <span class="opt">None: cached functions never run</span>
+      <span class="opt">One: the second call is a hit, so the body doesn't run</span>
+      
+    </div>
+  <h2>2 · Follow two available slots</h2>
+  <p>Use a table with three columns: the request, hit or miss, and the keys from oldest to newest after the request. The <code>print</code> inside the function marks actual computations for this demonstration only. Predict which labels appear twice in the computation log.</p>
 <pre>from functools import lru_cache
 @lru_cache(maxsize=2)
 def label(code):
@@ -42,18 +82,126 @@ info = label.cache_info()
 print(info.hits, info.misses, info.currsize)
 label.cache_clear()
 print(label.cache_info().currsize)</pre>
-<p>The second A is a hit. It makes B the least recently used key. C displaces B, so the last B must be computed again. The report shows one hit, four misses and two entries. Clearing releases the cache’s references and resets its statistics.</p>
-<h2>16–22 min · Make freshness explicit</h2>
-<p>Suppose a label depends on a changing catalog as well as a branch code. If only the code is in the key, an earlier result can survive a rename. Pass a meaningful revision or invalidate the cache on an accepted change. A growing sequence of revisions still consumes space until eviction or clearing.</p>
-<p>Caching a generator retains the same iterator. One caller can exhaust it for the next. A mutable cached list can also expose one caller’s changes to another. For a small reusable collection consider caching immutable values, then creating a fresh iterator for each reader.</p>
-<h2>22–28 min · Evaluate the trade</h2>
-<p>Trace A, B, A, C, B with capacity one and again with no limit. Compare the number of builds. Add an argument for the catalog revision and test two revisions for the same branch. Decide whether updating one branch should invalidate every entry.</p>
-<p>For a real decision, compare repeated work saved with lookup cost and retained objects. An entry limit is a count, not a byte budget. Use the measurement skills from Pack 24 to propose a representative benchmark and a memory check.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one example of a stale result despite a cache hit. State which input or invalidation event the design missed, then name a test that exposes it.</p>
-<p>Save your answer as <code>lesson_081_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <table>
+    <tr><th>Request</th><th>Result</th><th>Keys, oldest to newest</th></tr>
+    <tr><td>A</td><td>miss, <code>build A</code></td><td>A</td></tr>
+    <tr><td>B</td><td>miss, <code>build B</code></td><td>A, B</td></tr>
+    <tr><td>A</td><td><strong>hit</strong></td><td>B, A</td></tr>
+    <tr><td>C</td><td>miss, <code>build C</code>; B evicted</td><td>A, C</td></tr>
+    <tr><td>B</td><td>miss, <code>build B</code></td><td>C, B</td></tr>
+  </table>
+  <p>The second A is a hit, and that reading makes B the least recently used key. So C displaces B, not A, and the last B must be built again. The log shows <code>build A</code>, <code>build B</code>, <code>build C</code>, <code>build B</code>, and the report line is <code>1 4 2</code>: one hit, four misses, two entries. <code>cache_clear()</code> drops the cache's references to its results and resets the statistics, so the last line prints <code>0</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In the trace above, which key does C evict?</p>
+      <span class="opt">A, because it was inserted first</span>
+      <span class="opt">B, because the hit on A made B the least recently used</span>
+      <span class="opt">Neither: the cache grows to three entries</span>
+      
+    </div>
+    <div class="q">
+      <p>A two-entry LRU cache starts empty and receives X, Y, X, Z. Which key leaves, and how many hits occurred?</p>
+      <span class="opt">X leaves; one hit</span>
+      <span class="opt">Y leaves; two hits</span>
+      <span class="opt">Y leaves; one hit</span>
+      
+    </div>
+  <h2>3 · Make freshness explicit</h2>
+  <p>Suppose a label depends on a changing catalog as well as on a branch code. If only the code is in the key, an earlier result can <strong>survive a rename</strong>: the cache has a hit, and the hit is wrong. Two repairs:</p>
+  <ul>
+    <li>Pass a meaningful <strong>revision</strong> as an argument, so the new catalog gives a new key.</li>
+    <li><strong>Invalidate</strong> the cache, with <code>cache_clear()</code>, when a change is accepted.</li>
+  </ul>
+  <p>A new revision creates a distinct key, but it doesn't force older entries out right away. A growing sequence of revisions still uses space until eviction or clearing.</p>
+  <p>Some results are unsafe to share at all. Caching a <strong>generator</strong> keeps the same iterator object, so the first caller can exhaust it and the next caller gets nothing. A cached <strong>mutable list</strong> is shared too: one caller's <code>append</code> changes what every later caller sees. For a small reusable collection, cache an immutable value such as a tuple, and create a fresh iterator for each reader.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A cached function returns a generator. The first caller runs <code>list(...)</code> on it. What does a second caller with the same argument get from <code>list(...)</code>?</p>
+      <span class="opt"><code>[]</code>: the hit returns the same, already exhausted iterator</span>
+      <span class="opt">The same full list, because the result is cached</span>
+      <span class="opt">A fresh generator, because generators are never cached</span>
+      
+    </div>
+    <div class="q">
+      <p>A branch keeps ID <code>A</code> but is renamed in a new catalog revision. Which cache key prevents a stale label?</p>
+      <span class="opt"><code>(code,)</code>, with the cache made larger</span>
+      <span class="opt"><code>(code,)</code>, with <code>@cache</code> instead of <code>@lru_cache</code></span>
+      <span class="opt"><code>(code, revision)</code>, so the new revision is a different key</span>
+      
+    </div>
+  <h2>4 · Worked example: capacity, freshness and a cached iterator</h2>
+  <p>The first part runs the same A, B, A, C, B requests with capacity 1, 2 and no limit. Then a fictional catalog renames branch A, a cached iterator is read twice, and a list is passed as an argument. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: capacity, freshness and a cached iterator
+from functools import lru_cache
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functools.html#functools.lru_cache">Python 3.12 · functools.lru_cache</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def trace(maxsize):
+    @lru_cache(maxsize=maxsize)
+    def label(code):
+        return f&quot;Branch {code}&quot;
+    for code in (&quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;C&quot;, &quot;B&quot;):
+        label(code)
+    info = label.cache_info()
+    print(maxsize, &quot;-&gt; hits&quot;, info.hits, &quot;misses&quot;, info.misses, &quot;size&quot;, info.currsize)
+
+for size in (1, 2, None):
+    trace(size)
+
+names = {&quot;A&quot;: &quot;Annex&quot;}
+@lru_cache(maxsize=4)
+def stale(code):
+    return names[code]
+@lru_cache(maxsize=4)
+def fresh(code, revision):
+    return names[code]
+
+print(stale(&quot;A&quot;), fresh(&quot;A&quot;, 1))
+names[&quot;A&quot;] = &quot;Atrium&quot;
+print(stale(&quot;A&quot;), fresh(&quot;A&quot;, 2), fresh.cache_info().currsize)
+
+@lru_cache
+def codes(branch):
+    return iter([&quot;A1&quot;, &quot;A2&quot;])
+print(list(codes(&quot;A&quot;)), list(codes(&quot;A&quot;)))
+try:
+    stale([&quot;A&quot;])
+except TypeError as err:
+    print(&quot;TypeError:&quot;, err)</pre>
+      <div> </div>
+      
+    </div>
+  <p>With one slot, every request replaces the previous key, so nothing is ever a hit. With no limit (<code>maxsize=None</code> behaves like <code>@cache</code>), the repeated A and B are both hits, but the cache keeps all three keys. After the rename, <code>stale("A")</code> is a hit that returns the <strong>old</strong> name, while <code>fresh("A", 2)</code> is a new key and reads the catalog again; the old revision's entry is still there, so the size is 2. The cached iterator is empty for its second reader. The list argument fails before the body runs.</p>
+  <p>Now change <code>maxsize</code> in <code>stale</code> to <code>0</code> and predict the second <code>stale("A")</code> before you run it.</p>
+  <h2>5 · Caching on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>When is a hit from a cached <code>label(code)</code> still wrong?</p>
+      <span class="opt">When the cache is full</span>
+      <span class="opt">When <code>cache_info()</code> reports more misses than hits</span>
+      <span class="opt">When the label also depends on something outside the key, such as a catalog revision</span>
+      
+    </div>
+  <table>
+    <tr><th>Tool or idea</th><th>What it does</th><th>Watch out for</th></tr>
+    <tr><td><code>@cache</code></td><td>keeps every result</td><td>no entry limit</td></tr>
+    <tr><td><code>@lru_cache(maxsize=n)</code></td><td>keeps <code>n</code> entries, evicts the least recently used</td><td>a hit refreshes the entry</td></tr>
+    <tr><td><code>cache_info()</code></td><td>hits, misses, maxsize, currsize</td><td><code>maxsize</code> counts entries, not bytes</td></tr>
+    <tr><td><code>cache_clear()</code></td><td>empties the cache and resets the counts</td><td>call it on an accepted change</td></tr>
+    <tr><td>the key</td><td>every argument, hashed</td><td>lists are unhashable; hidden inputs go stale</td></tr>
+  </table>
+  <p>The rule for the day: <strong>cache only pure results that are safe to share, and put everything the result depends on into the key, or clear the cache when it changes.</strong></p>
+  <p><strong>Independent practice</strong> Trace A, B, A, C, B on paper with capacity one and again with no limit, and compare the number of builds with the worked example. Add a catalog revision argument and test two revisions for the same branch. Decide whether updating one branch should invalidate every entry. Finally, for a real decision, compare the repeated work saved with the lookup cost and the objects kept alive: an entry limit is a count, not a byte budget. Using the measurement skills from Pack 24, propose a representative benchmark and a memory check.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one example of a stale result despite a cache hit. State which input or invalidation event the design missed, then name a test that exposes it.</strong> Save your answer to <code>submissions/lesson_081_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/functools.html#functools.lru_cache"><code>functools.lru_cache</code></a> in the standard library documentation. Read how <code>maxsize</code> and <code>typed</code> work, what <code>cache_info()</code> reports, and the advice about functions with side effects or mutable results. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-030, the batch checkpoint generator, is due <strong>Wed Apr 14, 11:59 p.m. CT</strong>. The Pack 27 lab, Meridian delivery runs, and the Pack 27 quiz are on <strong>Sat Jul 3</strong>. Pack 28 starts on Wed Apr 14 with <a href="../week_28/class_082.html">Lesson 082: validate a record before storage</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/functools.html#functools.lru_cache">Python 3.12 · functools.lru_cache</a></p>
+</div>
+
+
+</body></html>
