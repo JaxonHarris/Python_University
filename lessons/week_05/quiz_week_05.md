@@ -1,6 +1,6 @@
 # Pack 5 Quiz · Lists, tuples and sets
 
-**Saturday, Jan 16, 2027 · After the Pack 5 lab**  
+**Saturday, Jan 23, 2027 · After the Pack 5 lab**  
 **10 questions · 30 minutes · Timed · Closed-book**
 
 Copy this quiz into `submissions/quiz_week_05_answers.md` and leave the original

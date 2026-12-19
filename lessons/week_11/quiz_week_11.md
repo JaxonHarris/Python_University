@@ -1,6 +1,6 @@
 # Pack 11 quiz · Modules and data tools
 
-Saturday Feb 27, 2027 after lab · 30 minutes, closed-book. Set a timer. Work alone on paper or in a blank answer file without notes, interpreter, web or AI. Each item earns one point for the answer and one for reasoning. Submit the complete sheet as the Pack 11 quiz.
+Saturday Mar 6, 2027 after lab · 30 minutes, closed-book. Set a timer. Work alone on paper or in a blank answer file without notes, interpreter, web or AI. Each item earns one point for the answer and one for reasoning. Submit the complete sheet as the Pack 11 quiz.
 
 For Q1–3 use this file named `scale.py`. Each question starts in a fresh process.
 

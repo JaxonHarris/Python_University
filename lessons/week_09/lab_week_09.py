@@ -1,4 +1,4 @@
-"""Device desk · Sat Feb 13, 2027 before quiz · open-book, 60–90 min
+"""Device desk · Sat Feb 20, 2027 before quiz · open-book, 60–90 min
 Submit submissions/lab_week_09/lab_week_09.py with your trace and
 reasoning in the answer spaces. All tags are synthetic. Keep visitor data out.
 """

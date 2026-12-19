@@ -1,5 +1,5 @@
 """HW-015 · Bounded quantities · 30 minutes, open-book
-Due Mon Feb 8, 2027 by 11:59 p.m. CT. Use synthetic values.
+Due Tue Feb 9, 2027 by 11:59 p.m. CT. Use synthetic values.
 Submit submissions/hw_015/hw_015.py with your test evidence in comments.
 """
 import unittest

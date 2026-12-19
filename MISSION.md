@@ -7,8 +7,8 @@ This file is the durable mission statement for the course. It is the source of t
 ## The Goal
 
 Build a **usable, durable course** — not a single long chat. The course must:
-- Persist across sessions in `~/Documents/Python_University`
-- Be resumable from `HANDOFF.md` at any time
+- Persist across sessions in `~/Documents/Python_University` (the GitHub repo holds a partial copy; see `INDEX.md`)
+- Be resumable at any time: the student resumes from `START_HERE.md`; a build session resumes from `HANDOFF.md` when it exists, otherwise from `INDEX.md` and `START_HERE.md`
 - Deliver real, tested, original material (no filler, no exam dumps, no fabricated data)
 - Prepare the student for the Python Institute general-purpose certification track
 - Be usable tonight, even if later milestones are unfinished
@@ -46,9 +46,9 @@ Map relevant projects to **Tulane's MS in Cyber Technology** (catalog.tulane.edu
 
 ## Scheduling
 
-- Regular classes **Mon/Wed/Fri 8:30–9 p.m. America/Chicago**, starting **Dec 14, 2026**.
-- Tue/Thu homework 20–30 min each; Saturday 60–90 min flexible lab; Sunday 20–30 min review.
-- Light holiday period **Dec 24 – Jan 1**: no required meetings or deadlines.
+- Regular classes **every weekday (Mon–Fri) 8:30–9 p.m. America/Chicago**, starting **Dec 14, 2026**. `calendar/CALENDAR.csv` holds the dates.
+- Homework 20–30 min each, due on the dates in the calendar; Saturday 60–90 min flexible lab; Sunday 20–30 min review.
+- No light holiday period: the same schedule runs all year. Only US federal holidays are off days (for example Dec 25, Jan 1, MLK Day, Presidents Day, Memorial Day, Juneteenth, Independence Day); `tools/course_calendar.py` lists them in `BREAKS`.
 - Shift missed instructional slots **forward**, never compress.
 - Publish actual Central dates/times/estimated workload. Account for daylight saving. Reassess workload before graduate study begins.
 
@@ -89,7 +89,7 @@ Limit first-pass research to relevant sections; record short notes, not full pag
 - **Separate `BUILD_STATE.json` (construction progress) from `STUDENT_PROGRESS.json` (student work).**
 - Stable IDs, timestamps, append-only attempt records. Never replace real records with demos.
 - Write updates to temp files, validate, then rename; retain a prior copy.
-- After **each** small deliverable, update `HANDOFF.md` (<300 words): root, completed IDs, evidence, outstanding work, blockers, next single action, stop-by time.
+- After **each** small deliverable, update `HANDOFF.md` (<300 words; create it if missing, since it is not in the repo): root, completed IDs, evidence, outstanding work, blockers, next single action, stop-by time.
 - Reconcile a stale tracker against actual files before resuming. Never repeat completed research or full test suites without a reason.
 - Keep tool output short. Never dump books, source pages, or entire projects in chat.
 - If context usage is visible: checkpoint at 50%, finish the current small unit by 65%, then stop with a handoff. Otherwise small batches + checkpoint after every lesson. If compaction starts, prioritize saving and stopping over more work.

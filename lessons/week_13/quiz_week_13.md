@@ -1,6 +1,6 @@
 # Pack 13 quiz · Label processing
 
-Sat Mar 13, 2027 after the lab · 30 minutes, closed-book. Use a timer and a blank answer sheet. Work independently without notes, Python, AI or internet. Each question awards one point for the result and one for reasoning. Submit all responses together as the Pack 13 quiz.
+Sat Mar 20, 2027 after the lab · 30 minutes, closed-book. Use a timer and a blank answer sheet. Work independently without notes, Python, AI or internet. Each question awards one point for the result and one for reasoning. Submit all responses together as the Pack 13 quiz.
 
 ### Q1. What are the string length and UTF-8 byte length of `"Aé"`? The é is the single code point U+00E9.
 

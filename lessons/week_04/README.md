@@ -1,9 +1,9 @@
 # Week 4 Pack — Functions & the Meridian Pipeline
 
-**Pack dates** — Tue Dec 29, 2026 through Sat Jan 9, 2027. Classes meet weekdays
+**Pack dates** — Wed Dec 30, 2026 through Sat Jan 16, 2027. Classes meet weekdays
 from 8:30–9:00 p.m. CT, including Thu Dec 31. Fri Jan 1 and Sundays are clear.
 
-**Goal by Saturday, Jan 9** — define and call functions with `def` + parameters, send results back with
+**Goal by Saturday, Jan 16** — define and call functions with `def` + parameters, send results back with
 `return` (not just `print`), chain one function's output into another, and run the full read →
 transform → write pipeline end to end as named functions — `process_line`, `count_offline`,
 `build_report`.
@@ -12,9 +12,9 @@ transform → write pipeline end to end as named functions — `process_line`, `
 
 | Class | Day | Lesson | File |
 |---|---|---|---|
-| 1 | Tue Dec 29 | Lesson 010 — file I/O: reading disk files with `open()` | [`class_010.html`](class_010.html) |
-| 2 | Wed Dec 30 | Lesson 011 — writing to disk: `open(..., "w")`, `.write()`, `"a"`, `with` | [`class_011.html`](class_011.html) |
-| 3 | Thu Dec 31 | Lesson 012 — `def`, parameters, `return` vs `print`, the full Meridian pipeline | [`class_012.html`](class_012.html) |
+| 1 | Wed Dec 30 | Lesson 010 — file I/O: reading disk files with `open()` | [`class_010.html`](class_010.html) |
+| 2 | Thu Dec 31 | Lesson 011 — writing to disk: `open(..., "w")`, `.write()`, `"a"`, `with` | [`class_011.html`](class_011.html) |
+| 3 | Mon Jan 4 | Lesson 012 — `def`, parameters, `return` vs `print`, the full Meridian pipeline | [`class_012.html`](class_012.html) |
 
 Each class is 30 minutes, timed, and ends with an exit ticket you save to
 `submissions/lesson_01X_exit.txt`.
@@ -39,9 +39,9 @@ their own; the links are for checking your understanding against the source.
 
 | Item | Due | Time | Notes |
 |---|---|---|---|
-| HW-007 | Fri Jan 8, 11:59 p.m. CT | 30 min | [`hw_007.py`](hw_007.py) — functions and file I/O exercises. |
-| Weekend Lab | Sat Jan 9 | 60–90 min, flexible | [`lab_week_04.py`](lab_week_04.py) — Build a Meridian sector report generator with three named functions and real disk I/O. |
-| Week 4 Quiz | Sat Jan 9 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_04.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_04.md). |
+| HW-007 | Mon Jan 11, 11:59 p.m. CT | 30 min | [`hw_007.py`](hw_007.py) — functions and file I/O exercises. |
+| Weekend Lab | Sat Jan 16 | 60–90 min, flexible | [`lab_week_04.py`](lab_week_04.py) — Build a Meridian sector report generator with three named functions and real disk I/O. |
+| Week 4 Quiz | Sat Jan 16 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_04.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_04.md). |
 
 Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit all ten quiz responses together after the timer stops.
 

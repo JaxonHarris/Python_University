@@ -1,5 +1,5 @@
 # Python University | HW-007 | Meridian shift report
-# Due Friday, Jan 8, 2027 at 11:59 p.m. CT | 30 minutes, open-book
+# Due Monday, Jan 11, 2027 at 11:59 p.m. CT | 30 minutes, open-book
 #
 # Help the shift supervisor spot offline devices. Read roster.txt from disk
 # and write roster_report.txt with one line per device and one overall total.

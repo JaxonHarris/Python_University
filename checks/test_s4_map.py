@@ -4,6 +4,7 @@ import re
 from unittest import TestCase
 from tools import drills, release
 from checks.test_pcpp2 import OBJECTIVES, FORMS
+from checks.private_material import needs_private_material
 
 # PCPP2-32-202 v2.3 numbered subpoints, in objective order within each section.
 COUNTS = ((4,4,4,3), (5,6,3,3), (2,4,5,3), (3,3,4,3),
@@ -13,6 +14,7 @@ GUIDE = "instructor/keys/s4_verification.md"
 SHEET = "lessons/stage_04/verification.md"
 
 
+@needs_private_material
 class MapTests(TestCase):
     def test_subpoints(self):
         expected = {f"{s}.{o}": list(range(1,n+1))

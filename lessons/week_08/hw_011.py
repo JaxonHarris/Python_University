@@ -1,4 +1,4 @@
-# HW-011 | Two views of one queue | Thu Jan 21, 2027 by 11:59 p.m. CT
+# HW-011 | Two views of one queue | Fri Jan 22, 2027 by 11:59 p.m. CT
 # Open-book, 30 minutes. Work in a copy. Data is synthetic.
 # Each pair holds a ticket ID and waiting days in arrival order.
 requests = [("Z2", 3), ("P7", 5), ("A1", 3), ("B4", 1)]

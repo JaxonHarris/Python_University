@@ -4,18 +4,28 @@
 
 The desk runs locally. Export your session before closing it and keep the JSON download privately.
 
-[Open Lesson 002 · Types, arithmetic and first errors](lessons/week_01/class_002.html)
-
-You completed L001 and passed HW-001. Resume at L002 on Wednesday, Dec 16,
-2026, from 8:30 to 9:00 p.m. Central. Start the timer when you're ready.
-For each prediction, write down what you expect before you run the example.
-Use the exit ticket to explain one result in your own words.
+You completed L001 and passed HW-001, and L002 is behind you. Lesson 003
+starts today, Saturday, Dec 19, 2026, as a make-up class. After that, classes
+run every weekday. If you fall behind, open the earliest item you haven't
+finished; missed slots shift forward and never get compressed.
 
 | Date | What to open |
 |---|---|
-| Thu Dec 17 | [L003 · Variables and assignment](lessons/week_01/class_003.html) |
-| Fri Dec 18 | [L004 · Decisions](lessons/week_02/class_004.html) and [HW-002](lessons/week_01/hw_002.py), due 11:59 p.m. CT |
-| Sat Dec 19 | [Converter lab](lessons/week_01/lab_week_01.py), then [timed quiz](lessons/week_01/quiz_week_01.html) |
+| Sat Dec 19 | [L003 · Variables and assignment](lessons/week_01/class_003.html) |
+| Mon Dec 21 | [L004 · Decisions](lessons/week_02/class_004.html) and [HW-002](lessons/week_01/hw_002.py), due 11:59 p.m. CT |
+| Tue Dec 22 | [L005 · Comparisons and boolean logic](lessons/week_02/class_005.html) |
+| Wed Dec 23 | [L006 · Input validation](lessons/week_02/class_006.html) |
+| Thu Dec 24 | [L007 · while loops and lists](lessons/week_03/class_007.html) |
+| Sat Dec 26 | [Week 1 converter lab](lessons/week_01/lab_week_01.py), then [timed quiz](lessons/week_01/quiz_week_01.html) |
+| Mon Dec 28 | [L008 · for loops, range() and string methods](lessons/week_03/class_008.html) and [HW-003](lessons/week_02/hw_003.py), due 11:59 p.m. CT |
+| Tue Dec 29 | [L009 · break, continue and dictionaries](lessons/week_03/class_009.html) |
+| Wed Dec 30 | [L010 · Reading files](lessons/week_04/class_010.html) |
+| Thu Dec 31 | [L011 · Writing files](lessons/week_04/class_011.html) and [HW-004](lessons/week_03/hw_004.py), due 11:59 p.m. CT |
+| Sat Jan 2 | [Week 2 lab](lessons/week_02/lab_week_02.py), then [timed quiz](lessons/week_02/quiz_week_02.html) |
+
+Classes run 8:30 to 9:00 p.m. Central. Start the timer when you're ready.
+For each prediction, write down what you expect before you run the example.
+Use the exit ticket to explain one result in your own words.
 
 Open HTML locally in your browser. For Python starters, save a working copy in
 a separate folder and follow the comments at the top. For paper practice,
@@ -33,6 +43,8 @@ The [study desk](dashboard/index.html#review) includes the same flashcards as th
 
 Each pack groups three lessons. A new pack can begin before the previous
 pack's Saturday lab. Follow the dates in the [schedule](calendar/CALENDAR.csv).
+
+Packs 17–49 aren't in this repository yet, so they appear below without links.
 
 - [Pack 1 · Types and variables](lessons/week_01/README.md)
 - [Pack 2 · Decisions and validation](lessons/week_02/README.md)
@@ -61,50 +73,50 @@ pack's Saturday lab. Follow the dates in the [schedule](calendar/CALENDAR.csv).
 - [Pack 14 · Abstract classes and protocols](lessons/week_14/README.md)
 - [Pack 15 · Closures and decorators](lessons/week_15/README.md)
 - [Pack 16 · Class creation and metaclasses](lessons/week_16/README.md)
-- [Pack 17 · Regular expressions for catalog text](lessons/week_17/README.md)
-- [Pack 18 · Formatting and safe text output](lessons/week_18/README.md)
-- [Pack 19 · Code review and coverage](lessons/week_19/README.md)
-- [Pack 20 · Services and logging](lessons/week_20/README.md)
-- [Pack 21 · Collaborative engineering and exam review](lessons/week_21/README.md)
+- Pack 17 · Regular expressions for catalog text
+- Pack 18 · Formatting and safe text output
+- Pack 19 · Code review and coverage
+- Pack 20 · Services and logging
+- Pack 21 · Collaborative engineering and exam review
 - [Stage 3 · Cumulative midterm](lessons/stage_03/midterm.html)
 - [Stage 3 workshops](lessons/stage_03/README.md)
 - [Stage 3 · Circulation portfolio](lessons/stage_03/project.md)
 - [Stage 3 · Professional practice exams](lessons/stage_03/exam.md)
-- [Pack 22 · Repeatable Python environments](lessons/week_22/README.md)
-- [Pack 23 · From source to a reviewed release](lessons/week_23/README.md)
-- [Pack 24 · Debugging and profiling a branch report](lessons/week_24/README.md)
-- [Pack 25 · Slotted records and public modules](lessons/week_25/README.md)
-- [Pack 26 · Interfaces and plugin factories](lessons/week_26/README.md)
-- [Pack 27 · Generators, transformations and caching](lessons/week_27/README.md)
-- [Pack 28 · Defensive programming and release evidence](lessons/week_28/README.md)
-- [Pack 29 · Coordinating threads, processes and tasks](lessons/week_29/README.md)
-- [Pack 30 · Web gateways and service tracing](lessons/week_30/README.md)
+- Pack 22 · Repeatable Python environments
+- Pack 23 · From source to a reviewed release
+- Pack 24 · Debugging and profiling a branch report
+- Pack 25 · Slotted records and public modules
+- Pack 26 · Interfaces and plugin factories
+- Pack 27 · Generators, transformations and caching
+- Pack 28 · Defensive programming and release evidence
+- Pack 29 · Coordinating threads, processes and tasks
+- Pack 30 · Web gateways and service tracing
 - [Stage 4 workshops](lessons/stage_04/README.md)
 - [Stage 4 · Cumulative midterm](lessons/stage_04/midterm.html)
 - [Stage 4 · Archive pipeline portfolio](lessons/stage_04/project.md)
 - [Stage 4 · Systems engineering practice exams](lessons/stage_04/exam.md)
 - [Stage 4 · Internal exam if trial access is unavailable](lessons/stage_04/internal.html)
-- [Pack 31 · Design a branch availability service](lessons/week_31/README.md)
-- [Pack 32 · Change a service contract safely](lessons/week_32/README.md)
-- [Pack 33 · Measure the wait at the desk](lessons/week_33/README.md)
-- [Pack 34 · Plan capacity for a busy branch](lessons/week_34/README.md)
-- [Pack 35 · Set a reliability objective](lessons/week_35/README.md)
-- [Pack 36 · Bound retries and test recovery](lessons/week_36/README.md)
-- [Pack 37 · Replay a reservation safely](lessons/week_37/README.md)
-- [Pack 38 · Investigate a reader incident](lessons/week_38/README.md)
-- [Pack 39 · Rehearse a safe release](lessons/week_39/README.md)
-- [Pack 40 · Map the life of a data field](lessons/week_40/README.md)
+- Pack 31 · Design a branch availability service
+- Pack 32 · Change a service contract safely
+- Pack 33 · Measure the wait at the desk
+- Pack 34 · Plan capacity for a busy branch
+- Pack 35 · Set a reliability objective
+- Pack 36 · Bound retries and test recovery
+- Pack 37 · Replay a reservation safely
+- Pack 38 · Investigate a reader incident
+- Pack 39 · Rehearse a safe release
+- Pack 40 · Map the life of a data field
 - [Stage 5 · 200 practice questions](lessons/stage_05/drills.html)
 - [Stage 5 · Cumulative midterm](lessons/stage_05/midterm.html)
-- [Pack 41 · Minimize records and review retention](lessons/week_41/README.md)
-- [Pack 42 · Decide when a router should abstain](lessons/week_42/README.md)
-- [Pack 43 · Check the evidence behind an answer](lessons/week_43/README.md)
-- [Pack 44 · Evaluate a proposed FAQ classifier](lessons/week_44/README.md)
-- [Pack 45 · Monitor who gets a useful route](lessons/week_45/README.md)
-- [Pack 46 · Give visitors a way to challenge a route](lessons/week_46/README.md)
-- [Pack 47 · Design an AI governance review](lessons/week_47/README.md)
-- [Pack 48 · Brief the director on a proposed trial](lessons/week_48/README.md)
-- [Pack 49 · Rehearse the governance decision](lessons/week_49/README.md)
+- Pack 41 · Minimize records and review retention
+- Pack 42 · Decide when a router should abstain
+- Pack 43 · Check the evidence behind an answer
+- Pack 44 · Evaluate a proposed FAQ classifier
+- Pack 45 · Monitor who gets a useful route
+- Pack 46 · Give visitors a way to challenge a route
+- Pack 47 · Design an AI governance review
+- Pack 48 · Brief the director on a proposed trial
+- Pack 49 · Rehearse the governance decision
 - [Stage 5 · AI governance capstone and director briefing](lessons/stage_05/project.md)
 - [Stage 5 · Cumulative final](lessons/stage_05/final.html)
 - [Course roadmap](SYLLABUS.md) and [policies](POLICIES.md)
@@ -119,7 +131,7 @@ quiz when listed. Sundays are clear.
 The optional [calendar export](calendar/course.ics) is a snapshot. Preview
 it in a separate calendar and check for duplicates if you imported an older
 version. Flexible Saturday entries leave your day free on the calendar.
-Classes run through July 16, 2027. Saturday labs and quizzes continue through November 27. Check the CSV for revisions.
+Classes run through July 19, 2027. Saturday labs and quizzes continue through December 4. Check the CSV for revisions.
 
 ## Ground rules
 

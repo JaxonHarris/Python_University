@@ -1,4 +1,4 @@
-# Pack 7 | Catalog lookup study | Sat Jan 30, 2027 before the quiz
+# Pack 7 | Catalog lookup study | Sat Feb 6, 2027 before the quiz
 # 60–90 minutes, flexible, open-book. Work in a separate copy.
 # Meridian Library is deciding how to search its synthetic catalog.
 # Use increasing, unique integer IDs. Compare the SAME catalog and

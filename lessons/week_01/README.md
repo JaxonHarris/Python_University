@@ -1,6 +1,6 @@
 # Week 1 Pack — Expressions, types & variables
 
-**Pack dates** — Mon Dec 14 through Sat Dec 19, 2026. L001 is complete.
+**Pack dates** — Mon Dec 14 through Sat Dec 26, 2026. L001 is complete.
 Day 2 starts Wed Dec 16. Classes meet weekdays from 8:30–9:00 p.m. CT except holidays.
 Sundays are clear.
 
@@ -14,7 +14,7 @@ name variables legally, and trace a short program by hand.
 | 0 | Sat Dec 12 | Lesson 000 — your first Python file on a Mac (prerequisite) | `../lesson_000/index.html` |
 | 1 | Mon Dec 14 | Lesson 001 — print, strings & integers | `../lesson_001/index.html` |
 | 2 | Wed Dec 16 | Lesson 002 — types, arithmetic & first errors | [`class_002.html`](class_002.html) |
-| 3 | Thu Dec 17 | Lesson 003 — variables & assignment | [`class_003.html`](class_003.html) |
+| 3 | Sat Dec 19 | Lesson 003 — variables & assignment | [`class_003.html`](class_003.html) |
 
 Each class is 30 minutes, timed, and ends with an exit ticket you save to
 `submissions/lesson_00X_exit.txt`.
@@ -38,9 +38,9 @@ their own; the links are for checking your understanding against the source.
 | Item | Due | Time | Notes |
 |---|---|---|---|
 | HW-001 | Submitted and passed | 20–30 min | From Lesson 001. `submissions/hw_001/hw_001.py` |
-| HW-002 | Fri Dec 18, 11:59 p.m. CT | 30 min | [`hw_002.py`](hw_002.py) — types, arithmetic & variables. |
-| Weekend Lab | Sat Dec 19 | 60–90 min, flexible | [`lab_week_01.py`](lab_week_01.py) — Build & debug a small "unit converter" program. |
-| Week 1 Quiz | Sat Dec 19 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_01.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_01.md). |
+| HW-002 | Mon Dec 21, 11:59 p.m. CT | 30 min | [`hw_002.py`](hw_002.py) — types, arithmetic & variables. |
+| Weekend Lab | Sat Dec 26 | 60–90 min, flexible | [`lab_week_01.py`](lab_week_01.py) — Build & debug a small "unit converter" program. |
+| Week 1 Quiz | Sat Dec 26 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_01.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_01.md). |
 
 Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit all ten quiz responses together after the timer stops.
 

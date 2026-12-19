@@ -1,5 +1,5 @@
 """HW-013 · Tagged bins · 30 minutes, open-book
-Due Fri Jan 29, 2027 at 11:59 p.m. CT. Use synthetic tags only.
+Due Mon Feb 1, 2027 at 11:59 p.m. CT. Use synthetic tags only.
 Submit as submissions/hw_013/hw_013.py with your observations in comments.
 """
 

@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from tools.course_calendar import ROOT
 from checks.test_packs import reviewed, run
+from checks.private_material import needs_private_material
 
 PINS = {
     'packages':'488b0b60ba58f3648bd1ea4ac5d20708628e0151fccafce0c813fbbf8e548359',
@@ -22,6 +23,7 @@ PINS = {
 def demo(name):
     return reviewed(ROOT/f'lessons/stage_02/{name}.md',PINS[name])
 
+@needs_private_material
 class WorkshopTests(TestCase):
     @classmethod
     def setUpClass(cls):

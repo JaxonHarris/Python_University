@@ -1,6 +1,6 @@
 # Week 2 Quiz — 30 minutes, closed-book, timed
 
-**Saturday, Dec 26, 2026 · After the lab**
+**Saturday, Jan 2, 2027 · After the lab**
 
 Write your answers in a separate copy named `quiz_week_02_answers.md`.
 

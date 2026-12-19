@@ -1,6 +1,6 @@
 # Pack 6 quiz · Branch reporting
 
-**Saturday, Jan 23, 2027 after the lab · 30 minutes · Closed-book**
+**Saturday, Jan 30, 2027 after the lab · 30 minutes · Closed-book**
 
 Use a blank sheet or `quiz_week_06_answers.md`. Close the lesson, notes
 and browser. No interpreter, internet or AI. Set a 30-minute timer and

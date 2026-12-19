@@ -6,6 +6,7 @@ from unittest import TestCase
 
 from tools import drills, release
 from checks.test_pcap import FORMS, OBJECTIVES
+from checks.private_material import needs_private_material
 
 COUNTS = [7,7,5,5,4,5,5,4,5,4,3,5,3,5,6,5,5,4,6,4,4,5,5,3,5,4,4,5,4,4,4,4,5,5,5,5,5,5,6,6,5,6]
 WORKSHOPS = [1,1,1,1,1,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,4,4,5,4,6,6,6,7,7,7,8,8,8,8,8,8]
@@ -13,6 +14,7 @@ SHEET = "lessons/stage_02/verification.md"
 GUIDE = "instructor/keys/s2_verification.md"
 
 
+@needs_private_material
 class AssociateChecks(TestCase):
     def test_crosswalk(self):
         self.assertIn(SHEET, release.PUBLIC)

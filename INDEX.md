@@ -1,24 +1,49 @@
 # INDEX
 
-One line per folder. This file never lists a folder's files — it describes what
-each holds and gives a one-line summary of finished classes/weeks. For the
-current task, read NEXT.md (and only the files it names).
+One line per folder. This file describes what each folder holds; it doesn't
+list every file. To pick up your studies, open [START_HERE.md](START_HERE.md).
+
+## Top-level files
+- `START_HERE.md` — where to resume, the next few dates and links to every pack.
+- `MISSION.md` — durable mission, standards and continuity rules for the course.
+- `SYLLABUS.md` — full roadmap from absolute zero to professional systems engineering.
+- `PROFESSOR.md` — the instructor's operating manual.
+- `POLICIES.md` — course rules: grading, late work, mastery and integrity.
 
 ## Folders
-- `calendar/` — CALENDAR.csv (course schedule) + course.ics (importable events).
-- `checks/` — auto-check scripts (currently empty; M5 will populate).
-- `dashboard/` — student progress dashboard (currently empty; M4 will populate).
-- `data/` — machine-readable student data (gradebook.md).
-- `instructor/` — answer keys, rubrics, and remediation paths; NOT part of the student pack.
-- `lessons/` — all class content, grouped by week (lesson_000, lesson_001, week_01, week_02).
-- `submissions/` — student's work-in-progress files and per-assignment check scripts; never overwritten.
-- `archive/` — superseded versions of build files (e.g. handoff_old.md).
+- `calendar/` — `CALENDAR.csv` (the course schedule) and `course.ics` (an importable snapshot).
+- `checks/` — standard-library unit tests and browser checks for the calendar, packs, assessments, drills, projects and release. Run with `python3 -B -m unittest discover -s checks`; some tests need `instructor/` and `lessons/src/`, which are not in this repo.
+- `dashboard/` — the offline study desk (`index.html`), with JSON export/import of your record. See `dashboard/README.md`.
+- `tools/` — Python scripts that render lessons, build drills, exam pages and the calendar, and package a release. See `tools/RELEASE.md`.
+- `lessons/` — all class content: `lesson_000`, `lesson_001`, `week_01`–`week_16` and `stage_01`–`stage_05`.
 
-## One-line summaries (finished work)
-- `lessons/lesson_000/` — L000: write, run, edit a `.py` file on a Mac (Terminal/TextEdit/VS Code).
-- `lessons/week_04/` — L010 (Mon Jan 11): file I/O intro — open(), readline()/EOF, for line in f, .strip()/".split(", ")"/unpacking, close() & with blocks, Meridian roster report; exit ticket -> submissions/lesson_010_exit.txt. L011 (Wed Jan 13): writing files — open(..., "w"), .write(), "a" append mode, with on the write side, list + "".join() build-up, read-transform-write pipeline; exit ticket -> submissions/lesson_011_exit.txt. L012 (Fri Jan 15): functions — def + parameters, return vs print, functions feeding functions, the full Meridian pipeline wrapped in process_line/count_offline/build_report; in-browser evaluator extended with def/return/user-defined function calls; exit ticket -> submissions/lesson_012_exit.txt. Week pack README (classes, reading, HW-007, lab-week-04, quiz-week-04, flashcards); 10-question Week 4 quiz; 12 Anki flashcards.
-- `lessons/lesson_001/` — L001: print, strings & integers (offline index + printable).
-- `lessons/week_01/` — L002 types/arithmetic/first errors; L003 variables & assignment; HW-002, lab, quiz, flashcards.
-- `lessons/week_02/` — L004–L006 if/elif/else, and/or/not, in/not in; HW-003, access-advisor lab, quiz, flashcards.
-- `lessons/week_03/` — L007 while loops & lists (log-watcher demo); L008 for loops, range() & string methods (Meridian roster demo, in-browser evaluator); L009 break/continue & dictionaries (Meridian incident log + privilege roster, in-browser evaluator extended with break/continue and dict support); week pack README (classes, reading, HW-004, lab, quiz, flashcards); 10-question Week 3 quiz (trace/predict/write/conceptual, closed-book 30 min); 12 Anki flashcards (loops, break/continue, dictionaries).
-- `lessons/week_04/` — L010 (Mon Jan 11): file I/O intro — `open()`, `readline()`/`while` vs `for line in f`, `.strip()`/`.split(", ")`/unpacking, `close()` & `with` blocks, Meridian roster report (in-browser: simulated file via pasted string); reading: docs.python.org 7.2/7.2.1; exit ticket → submissions/lesson_010_exit.txt. L011 (Wed Jan 13): writing files — `open(..., "w")` (erases existing file), `.write()` (no newline added), `with` blocks on the write side, `"a"` append mode, list + `"".join()` build-up, read → transform → write pipeline (in-browser: simulated input string + output list); reading: docs.python.org 7.2/7.2.1 + 5.3; exit ticket → submissions/lesson_011_exit.txt. L012 (Fri Jan 15): functions — `def` + parameters, `return` vs `print`, functions feeding functions, the full Meridian pipeline wrapped in `process_line`/`count_offline`/`build_report` (in-browser: simulated input string + printed output; real `open()` I/O on disk in HW-007); reading: docs.python.org 4.3 "Defining Functions"; exit ticket → submissions/lesson_012_exit.txt.
+## Kept outside this repo
+- `instructor/` — answer keys, rubrics and remediation paths. Private by design and never part of the student pack.
+- `submissions/` — your own work. Assignments say to save copies here (for example `submissions/hw_003/hw_003.py`); keep it on your Mac.
+- `lessons/src/` — lesson sources used by the render tools.
+- `lessons/week_17`–`week_49` — linked from START_HERE but not uploaded yet.
+
+## One-line summaries (what's in the repo)
+- `lessons/lesson_000/` — L000: write, run and edit a `.py` file on a Mac (Terminal, TextEdit or VS Code).
+- `lessons/lesson_001/` — L001: print, strings and integers (offline index and printable).
+- `lessons/week_01/` — L002–L003: types, arithmetic, first errors, variables and assignment; HW-002, converter lab, quiz, flashcards.
+- `lessons/week_02/` — L004–L006: if/elif/else, boolean logic, input validation; HW-003, lab, quiz, flashcards.
+- `lessons/week_03/` — L007–L009: while/for loops, range(), string methods, break/continue, dictionaries; HW-004, lab, quiz, flashcards.
+- `lessons/week_04/` — L010–L012: reading and writing files, `with` blocks, functions and the Meridian pipeline; HW-007, lab, quiz, flashcards.
+- `lessons/week_05/` — L013–L015: lists, tuples and sets.
+- `lessons/week_06/` — L016–L018: branch reporting.
+- `lessons/week_07/` — L019–L021: search and growth, with an interactive search desk.
+- `lessons/week_08/` — L022–L024: sorting and recursion, with an interactive call trace.
+- `lessons/week_09/` — L025–L027: classes and instances.
+- `lessons/week_10/` — L028–L030: inheritance and exceptions.
+- `lessons/week_11/` — L031–L033: modules, CSV and command lines.
+- `lessons/week_12/` — L034–L036: type hints, tests and cumulative review.
+- `lessons/week_13/` — L037–L039: Unicode, exceptions and method lookup.
+- `lessons/week_14/` — L040–L042: abstract classes and protocols.
+- `lessons/week_15/` — L043–L045: closures and decorators.
+- `lessons/week_16/` — L046–L048: class creation and metaclasses.
+- `lessons/stage_01/` — PCEP stage: midterm, garden workshops, management-report portfolio, three timed PCEP practice forms, 100 drills.
+- `lessons/stage_02/` — PCAP stage: midterm, eight associate workshops, inventory portfolio, drills, three PCAP practice forms.
+- `lessons/stage_03/` — PCPP1 stage: midterm, professional workshops, circulation portfolio, drills, three PCPP1 practice forms.
+- `lessons/stage_04/` — PCPP2 stage: midterm, systems engineering workshops, archive pipeline portfolio, drills, three PCPP2 practice forms, internal exam.
+- `lessons/stage_05/` — AI governance stage: 200 drills, midterm, governance capstone project, cumulative final.
