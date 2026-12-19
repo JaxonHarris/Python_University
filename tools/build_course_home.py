@@ -31,14 +31,30 @@ def course_files():
             yield rel.as_posix()
 
 
-def build():
-    files = list(course_files())
-    docs = {name: (ROOT / name).read_text(encoding='utf-8') for name in files if name.endswith('.md')}
-    body = json.dumps(dict(files=files, docs=docs), ensure_ascii=False, separators=(',', ':'))
+def bundle(files, read=lambda name: (ROOT / name).read_text(encoding='utf-8')):
+    """Return docs.js text for the given course files; read() supplies each page's text."""
+    docs = {name: read(name) for name in files if name.endswith('.md')}
+    body = json.dumps(dict(files=list(files), docs=docs), ensure_ascii=False, separators=(',', ':'))
     # Keep the bundle safe to embed: a stray "</script>" can never close a tag.
     body = body.replace('</', '<\\/')
-    OUT.write_text('const DOCS = ' + body + ';\n', encoding='utf-8')
-    return len(files), len(docs)
+    return 'const DOCS = ' + body + ';\n'
+
+
+def student_bundle(public):
+    """docs.js for the student pack: only files in that pack, each in its student view.
+
+    Called by tools/release.py so the local copy keeps full pages (instructor notes,
+    progress) while the student pack never carries them."""
+    from tools.release import student_view
+    files = sorted(name for name in public if (ROOT / name).is_file())
+    read = lambda name: student_view(name, (ROOT / name).read_bytes()).decode('utf-8')
+    return bundle(files, read)
+
+
+def build():
+    files = list(course_files())
+    OUT.write_text(bundle(files), encoding='utf-8')
+    return len(files), sum(name.endswith('.md') for name in files)
 
 
 if __name__ == '__main__':
