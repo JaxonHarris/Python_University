@@ -217,6 +217,17 @@ class PackTests(TestCase):
                 executable = os.environ.get('COURSE_PY312', 'python3.12')
             self.assertEqual([run(code, executable) for code in snippets],results)
 
+    def test_quiz_pages(self):
+        import json
+        from tools.pack_quiz import render as quiz_page
+        specs=sorted((ROOT/'lessons/src').glob('quiz_*.json'))
+        self.assertTrue(specs)
+        for path in specs:
+            spec=json.loads(path.read_text())
+            page=ROOT/f'lessons/week_{spec["pack"]:02}/quiz_week_{spec["pack"]:02}.html'
+            self.assertEqual(quiz_page(spec),page.read_text(),path)
+            self.assertIn(f'quiz_week_{spec["pack"]:02}.html',(page.parent/'README.md').read_text())
+
     def test_deep_runboxes(self):
         for n in range(13, 3*len(PACKS)+1):
             src = (ROOT/f'lessons/src/class_{n:03}.md').read_text()

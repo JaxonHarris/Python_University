@@ -1,0 +1,51 @@
+{
+ "pack": 4,
+ "title": "Files and functions",
+ "groups": {"Reading files": ["Q1", "Q2", "Q3"], "Writing files": ["Q4", "Q5", "Q6"], "Functions and the pipeline": ["Q7", "Q8", "Q9", "Q10"]},
+ "sections": [
+  {"title": "Reading files · 8 minutes", "questions": [
+   {"id": "Q1", "title": "Three reads", "prompt": "The entire contents of `shift.txt` are `\"north\\nsouth\\n\"`. What value does each variable hold after this block? Use quoted strings with `\\n`. Explain the third result.",
+    "code": "with open(\"shift.txt\") as shift:\n    first = shift.readline()\n    second = shift.readline()\n    third = shift.readline()",
+    "parts": [{"label": "first", "check": "exact", "accept": ["\"north\\n\""]}, {"label": "second", "check": "exact", "accept": ["\"south\\n\""]}, {"label": "third", "check": "patterns", "patterns": ["^\\s*(\"\"|''|empty( string)?)\\s*$"], "sample": "\"\""}, {"label": "Why the third", "explain": true}],
+    "model": "`\"north\\n\"`, `\"south\\n\"` and `\"\"`. The third read is at the end of the file, and `readline()` returns an empty string there."},
+   {"id": "Q2", "title": "Follow the roster", "prompt": "`roster.txt` contains `pump 4, sector 8, online`, `gate 2, sector 3, offline` and `meter 6, sector 8, offline`, one per line. What appears on the screen, in order? Explain how the program decides which devices to show.",
+    "code": "with open(\"roster.txt\") as roster:\n    for line in roster:\n        device, sector, status = line.strip().split(\", \")\n        if status == \"offline\":\n            print(device)",
+    "parts": [{"label": "Output, one line per print", "check": "tokens", "accept": ["gate 2 meter 6"]}, {"label": "How it decides", "explain": true}],
+    "model": "`gate 2` then `meter 6`. Each line is stripped and split; only lines whose third field is `offline` print their device."},
+   {"id": "Q3", "title": "Find the closing point", "prompt": "At which point does Python close the file? Explain what the indentation tells you and whether you need to call `log.close()`.",
+    "code": "with open(\"shift.txt\") as log:\n    entry = log.readline()\n    label = entry.strip()\nprint(label)",
+    "parts": [{"label": "Do you need log.close()?", "check": "patterns", "patterns": ["^\\s*no\\b"], "sample": "No"}, {"label": "Where it closes and why", "explain": true}],
+    "model": "No. The `with` block closes the file when the indented block ends, just before `print(label)`."}
+  ]},
+  {"title": "Writing files · 8 minutes", "questions": [
+   {"id": "Q4", "title": "Two kinds of report", "prompt": "A daily report must replace yesterday's report; a history file must keep every previous entry. Both files exist. Which mode do you pass to `open()` for each? Explain each choice.",
+    "parts": [{"label": "Daily report mode", "check": "patterns", "patterns": ["^\\W*w\\W*$|^\\s*write\\s*$"], "sample": "\"w\""}, {"label": "History file mode", "check": "patterns", "patterns": ["^\\W*a\\W*$|^\\s*append\\s*$"], "sample": "\"a\""}, {"label": "Why", "explain": true}],
+    "model": "`\"w\"` for the daily report, because it erases the old contents. `\"a\"` for the history, because it adds at the end and keeps earlier entries."},
+   {"id": "Q5", "title": "Trace the writes", "prompt": "Before this runs, `alerts.txt` contains `\"old\\n\"`. Give the exact file contents afterwards as a quoted string with `\\n`. Explain where each line ends.",
+    "code": "with open(\"alerts.txt\", \"w\") as alerts:\n    alerts.write(\"gate\")\n    alerts.write(\" 12\\n\")\nwith open(\"alerts.txt\", \"a\") as alerts:\n    alerts.write(\"pump 5\")",
+    "parts": [{"label": "File contents", "check": "patterns", "patterns": ["^\\W*gate 12(\\\\n|\\s*\\n\\s*)pump 5\\W*$"], "sample": "\"gate 12\\npump 5\""}, {"label": "Why", "explain": true}],
+    "model": "`\"gate 12\\npump 5\"`. `\"w\"` discards `old`; the two writes join into `gate 12` plus a newline; `\"a\"` adds `pump 5` with no newline after it."},
+   {"id": "Q6", "title": "Repair a report", "prompt": "The supervisor wants one device per line, with a newline after the last device too. Rewrite only the `report.write(...)` line.",
+    "code": "devices = [\"meter 3\", \"gate 7\"]\nwith open(\"devices.txt\", \"w\") as report:\n    for device in devices:\n        report.write(device)",
+    "parts": [{"label": "Your replacement line", "code": true, "check": "patterns", "patterns": ["^\\s*report\\.write\\(\\s*(device\\s*\\+\\s*[\"']\\\\n[\"']|f[\"']\\{device\\}\\\\n[\"'])\\s*\\)\\s*$"], "sample": "report.write(device + \"\\n\")"}],
+    "model": "`report.write(device + \"\\n\")`, still inside the loop."}
+  ]},
+  {"title": "Functions and the Meridian pipeline · 14 minutes", "questions": [
+   {"id": "Q7", "title": "Definition and call", "prompt": "What prints, in order? Identify the parameter and the argument.",
+    "code": "def announce(sector):\n    print(\"Checking \" + sector)\n\nprint(\"Start\")\nannounce(\"sector 6\")",
+    "parts": [{"label": "Output, one line per print", "check": "tokens", "accept": ["Start Checking sector 6"]}, {"label": "Parameter", "check": "patterns", "patterns": ["^\\W*sector\\W*$"], "sample": "sector"}, {"label": "Argument", "check": "patterns", "patterns": ["^\\W*sector 6\\W*$"], "sample": "\"sector 6\""}],
+    "model": "`Start` then `Checking sector 6`. The parameter is `sector`; the argument is `\"sector 6\"`. Defining the function runs nothing; the call does."},
+   {"id": "Q8", "title": "A missing result", "prompt": "What two lines appear on the screen? Then rewrite the body of `clean` so that `result` holds the cleaned name and only the final `print` displays it.",
+    "code": "def clean(device):\n    print(device.strip())\n\nresult = clean(\"  valve 3  \")\nprint(result)",
+    "parts": [{"label": "Original output", "check": "tokens", "accept": ["valve 3 None"]}, {"label": "Your function body", "code": true, "check": "patterns", "patterns": ["^\\s*return\\s+device\\.strip\\(\\)\\s*$"], "sample": "    return device.strip()"}],
+    "model": "`valve 3` then `None`: the function prints and returns nothing. The new body is `return device.strip()`."},
+   {"id": "Q9", "title": "Follow the values", "prompt": "Which function runs first in the final expression? Give each returned value and the exact printed text.",
+    "code": "def sector_name(line):\n    device, sector, status = line.strip().split(\", \")\n    return sector\n\ndef heading(name):\n    return \"[\" + name.upper() + \"]\"\n\nprint(heading(sector_name(\"pump 8, sector 2, online\\n\")))",
+    "parts": [{"label": "Runs first", "check": "patterns", "patterns": ["sector_name"], "sample": "sector_name"}, {"label": "sector_name returns", "check": "exact", "accept": ["\"sector 2\""]}, {"label": "heading returns", "check": "exact", "accept": ["\"[SECTOR 2]\""]}, {"label": "Printed text", "check": "exact", "accept": ["[SECTOR 2]"]}],
+    "model": "`sector_name` runs first and returns `\"sector 2\"`; `heading` returns `\"[SECTOR 2]\"`; the screen shows `[SECTOR 2]`."},
+   {"id": "Q10", "title": "Connect the pipeline", "prompt": "`process_line`, `count_offline` and `build_report(lines)` already exist. Write only the code that reads `roster.txt` into a list of raw lines, calls `build_report` once, and replaces the contents of `roster_report.txt` with the returned text. Use a separate `with` block for each file.",
+    "parts": [{"label": "Your code", "code": true, "check": "patterns", "patterns": ["with\\s+open\\(\\s*[\"']roster\\.txt[\"']\\s*(,\\s*[\"']r[\"']\\s*)?\\)\\s+as\\s+\\w+\\s*:", "build_report\\(", "with\\s+open\\(\\s*[\"']roster_report\\.txt[\"']\\s*,\\s*[\"']w[\"']\\s*\\)\\s+as\\s+\\w+\\s*:", "\\.write\\("], "sample": "with open(\"roster.txt\") as roster:\n    lines = []\n    for line in roster:\n        lines.append(line)\nreport_text = build_report(lines)\nwith open(\"roster_report.txt\", \"w\") as report:\n    report.write(report_text)"}],
+    "model": "```\nwith open(\"roster.txt\") as roster:\n    lines = []\n    for line in roster:\n        lines.append(line)\nreport_text = build_report(lines)\nwith open(\"roster_report.txt\", \"w\") as report:\n    report.write(report_text)\n```"}
+  ]}
+ ]
+}

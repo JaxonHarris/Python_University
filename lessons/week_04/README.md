@@ -41,7 +41,7 @@ their own; the links are for checking your understanding against the source.
 |---|---|---|---|
 | HW-007 | Fri Jan 8, 11:59 p.m. CT | 30 min | [`hw_007.py`](hw_007.py) — functions and file I/O exercises. |
 | Weekend Lab | Sat Jan 9 | 60–90 min, flexible | [`lab_week_04.py`](lab_week_04.py) — Build a Meridian sector report generator with three named functions and real disk I/O. |
-| Week 4 Quiz | Sat Jan 9 after the lab | 30 min, timed, closed-book | [`quiz_week_04.md`](quiz_week_04.md) — 10 questions. No notes, no browser tabs. |
+| Week 4 Quiz | Sat Jan 9 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_04.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_04.md). |
 
 Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit all ten quiz responses together after the timer stops.
 

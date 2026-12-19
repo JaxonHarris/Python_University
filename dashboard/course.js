@@ -69,7 +69,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 1 lab. Timed and closed-book.",
    "id": "quiz-Week-1",
-   "path": "lessons/week_01/quiz_week_01.md"
+   "path": "lessons/week_01/quiz_week_01.html"
   },
   {
    "date": "2026-12-21",
@@ -140,7 +140,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 2 lab. Timed and closed-book.",
    "id": "quiz-Week-2",
-   "path": "lessons/week_02/quiz_week_02.md"
+   "path": "lessons/week_02/quiz_week_02.html"
   },
   {
    "date": "2026-12-28",
@@ -211,7 +211,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 3 lab. Timed and closed-book.",
    "id": "quiz-Week-3",
-   "path": "lessons/week_03/quiz_week_03.md"
+   "path": "lessons/week_03/quiz_week_03.html"
   },
   {
    "date": "2027-01-04",
@@ -303,7 +303,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 4 lab. Timed and closed-book.",
    "id": "quiz-Week-4",
-   "path": "lessons/week_04/quiz_week_04.md"
+   "path": "lessons/week_04/quiz_week_04.html"
   },
   {
    "date": "2027-01-11",

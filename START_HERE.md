@@ -15,7 +15,7 @@ Use the exit ticket to explain one result in your own words.
 |---|---|
 | Thu Dec 17 | [L003 · Variables and assignment](lessons/week_01/class_003.html) |
 | Fri Dec 18 | [L004 · Decisions](lessons/week_02/class_004.html) and [HW-002](lessons/week_01/hw_002.py), due 11:59 p.m. CT |
-| Sat Dec 19 | [Converter lab](lessons/week_01/lab_week_01.py), then [timed quiz](lessons/week_01/quiz_week_01.md) |
+| Sat Dec 19 | [Converter lab](lessons/week_01/lab_week_01.py), then [timed quiz](lessons/week_01/quiz_week_01.html) |
 
 Open HTML locally in your browser. For Python starters, save a working copy in
 a separate folder and follow the comments at the top. For paper practice,

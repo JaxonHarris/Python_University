@@ -1,0 +1,49 @@
+{
+ "pack": 3,
+ "title": "Loops and dictionaries",
+ "groups": {"Iteration": ["Q1", "Q2", "Q3", "Q9"], "Mapping": ["Q4", "Q5", "Q6", "Q7", "Q8", "Q10"]},
+ "sections": [
+  {"title": "Loops", "questions": [
+   {"id": "Q1", "title": "Break early", "prompt": "What does this print, in order? Give one sentence about when the loop stops.",
+    "code": "i = 0\nwhile i < 5:\n    if i == 2:\n        break\n    print(i)\n    i = i + 1",
+    "parts": [{"label": "Output, one line per print", "check": "tokens", "accept": ["0 1"]}, {"label": "When the loop stops", "explain": true}],
+    "model": "`0` then `1`. When `i` reaches 2, `break` ends the loop before that `print` runs."},
+   {"id": "Q2", "title": "Two ranges", "prompt": "What does this print, in order? Explain in one sentence why.",
+    "code": "for i in range(3):\n    print(i)\nfor i in range(1, 4):\n    print(i)",
+    "parts": [{"label": "Output, one line per print", "check": "tokens", "accept": ["0 1 2 1 2 3"]}, {"label": "Why", "explain": true}],
+    "model": "`0 1 2 1 2 3`, one per line. `range` starts at 0 unless told otherwise and always stops before its upper bound."},
+   {"id": "Q3", "title": "Skip one", "prompt": "What does this print, in order?",
+    "code": "for i in range(5):\n    if i == 2:\n        continue\n    print(i)",
+    "parts": [{"label": "Output, one line per print", "check": "tokens", "accept": ["0 1 3 4"]}],
+    "model": "`0 1 3 4`, one per line. `continue` skips the rest of the pass for 2 only."},
+   {"id": "Q9", "title": "Stop or skip", "prompt": "The Meridian team scans a log with this loop. When would you use `break` instead of letting the loop finish, and what does the `continue` line do to the scan? (2–3 sentences.)",
+    "code": "for line in log:\n    if line.startswith(\"crit\"):\n        print(\"STOP:\", line)\n        break\n    if line.startswith(\"warn\"):\n        continue\n    print(line)",
+    "parts": [{"label": "Your answer", "explain": true}],
+    "model": "Use `break` when one event ends the search, like the first critical line: nothing after it should be processed. `continue` skips the rest of the work for a warning line, and the loop carries on with the next line."}
+  ]},
+  {"title": "Dictionaries", "questions": [
+   {"id": "Q4", "title": "A missing key", "prompt": "What does the first `print` show? What happens on the second `print` line, and why?",
+    "code": "d = {\"a\": 1, \"b\": 2}\nprint(d[\"b\"])\nprint(d[\"z\"])",
+    "parts": [{"label": "First print", "check": "exact", "accept": ["2"]}, {"label": "Second print", "check": "patterns", "patterns": ["keyerror"], "sample": "KeyError"}, {"label": "Why", "explain": true}],
+    "model": "`2`, then a `KeyError: 'z'`. Square-bracket lookup fails when the key isn't in the dictionary."},
+   {"id": "Q5", "title": "Safe lookups", "prompt": "What does each line print?",
+    "code": "d = {\"a\": 1}\nprint(d.get(\"a\", 99))\nprint(d.get(\"z\", 99))\nprint(\"z\" in d)",
+    "parts": [{"label": "Line 1", "check": "exact", "accept": ["1"]}, {"label": "Line 2", "check": "exact", "accept": ["99"]}, {"label": "Line 3", "check": "exact", "accept": ["False"]}],
+    "model": "`1`, `99`, `False`. `.get` returns the default for a missing key, and `in` checks the keys."},
+   {"id": "Q6", "title": "Pairs", "prompt": "What does this print, in order?",
+    "code": "d = {\"a\": 1, \"b\": 2}\nfor k, v in d.items():\n    print(k, v)",
+    "parts": [{"label": "Output, one line per print", "check": "tokens", "accept": ["a 1 b 2"]}],
+    "model": "`a 1` then `b 2`. `.items()` gives key-value pairs in insertion order."},
+   {"id": "Q7", "title": "Replace a value", "prompt": "What is `d[\"x\"]` after these two lines, and why?",
+    "code": "d = {\"x\": 1}\nd[\"x\"] = 2",
+    "parts": [{"label": "d[\"x\"]", "check": "exact", "accept": ["2"]}, {"label": "Why", "explain": true}],
+    "model": "`2`. Assigning to an existing key replaces its value; a key appears only once."},
+   {"id": "Q8", "title": "No crash", "prompt": "Write one line that prints the value stored under key `u` in dictionary `priv`, or prints `\"no access\"` if `u` is not a key, without crashing and without an `if`.",
+    "parts": [{"label": "Your line", "code": true, "check": "patterns", "patterns": ["^\\s*print\\(\\s*priv\\.get\\(\\s*u\\s*,\\s*[\"']no access[\"']\\s*\\)\\s*\\)\\s*$"], "sample": "print(priv.get(u, \"no access\"))"}],
+    "model": "`print(priv.get(u, \"no access\"))`"},
+   {"id": "Q10", "title": "List or dictionary", "prompt": "(a) How is a list different from a dictionary in how you address its contents? (b) When would you choose a dictionary over a list, and why?",
+    "parts": [{"label": "Your answer", "explain": true}],
+    "model": "A list is addressed by position (index 0, 1, ...); a dictionary by key. Choose a dictionary when you look things up by a name, such as a role by username, so you don't have to search every position."}
+  ]}
+ ]
+}

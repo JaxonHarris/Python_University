@@ -1,86 +1,299 @@
 {
-  "pack": 5,
-  "title": "Lists, tuples and sets",
-  "groups": {"Copying": ["Q1", "Q2", "Q3"], "Records": ["Q4", "Q5", "Q6"], "Sets": ["Q7", "Q8", "Q9", "Q10"]},
-  "sections": [
-    {"title": "Lists, aliases and copies · 9 minutes", "questions": [
-      {"id": "Q1", "title": "Shared cart",
-       "prompt": "What does the last line print? Explain how many list objects are involved.",
-       "code": "a = [\"P\"]\nb = a\nb.append(\"Q\")\nprint(a)",
-       "parts": [
-         {"label": "Output", "check": "exact", "accept": ["['P', 'Q']"]},
-         {"label": "Reason", "explain": true}],
-       "model": "`['P', 'Q']`. There is one list with two names. `b = a` adds a second arrow to the same list, and `.append` changes that list."},
-      {"id": "Q2", "title": "New binding",
-       "prompt": "Predict the printed output. Which statement changes what `b` refers to, and why is `a` unaffected?",
-       "code": "a = [\"P\"]\nb = a\nb = [\"Q\"]\nprint(a, b)",
-       "parts": [
-         {"label": "Output", "check": "exact", "accept": ["['P'] ['Q']"]},
-         {"label": "Reason", "explain": true}],
-       "model": "`['P'] ['Q']`. `b = [\"Q\"]` builds a new list and moves only `b`'s arrow, so `a` still names the original list."},
-      {"id": "Q3", "title": "Two levels",
-       "prompt": "What does the last line print? Identify which list was copied and which list is still shared.",
-       "code": "a = [[\"P\"], [\"Q\"]]\nb = a.copy()\nb[0].append(\"R\")\nb[1] = [\"S\"]\nprint(a)",
-       "parts": [
-         {"label": "Output", "check": "exact", "accept": ["[['P', 'R'], ['Q']]"]},
-         {"label": "Reason", "explain": true}],
-       "model": "`[['P', 'R'], ['Q']]`. Only the outer list was copied. The first inner list is shared, so the append shows through `a`. Replacing `b[1]` changes a slot in `b`'s outer list only."}
-    ]},
-    {"title": "Tuples and unpacking · 9 minutes", "questions": [
-      {"id": "Q4", "title": "One item",
-       "prompt": "Give the length and type of each value, then explain the punctuation that matters.",
-       "code": "x = (\"East\")\ny = (\"East\",)",
-       "parts": [
-         {"label": "Length of x", "check": "exact", "accept": ["4"]},
-         {"label": "Type of x", "check": "patterns", "patterns": ["^\\s*(str|string)\\s*$"]},
-         {"label": "Length of y", "check": "exact", "accept": ["1"]},
-         {"label": "Type of y", "check": "patterns", "patterns": ["^\\s*tuple\\s*$"]},
-         {"label": "Reason", "explain": true}],
-       "model": "`x` is the string `\"East\"` with length 4; the parentheses only group it. `y` is a one-item tuple with length 1, because the trailing comma makes the tuple."},
-      {"id": "Q5", "title": "Record shape",
-       "prompt": "What happens at `book, site = (\"Z1\", \"North\", 2)`? Rewrite the line to keep all three values under separate, descriptive names, then explain the error.",
-       "parts": [
-         {"label": "What happens", "check": "patterns", "patterns": ["valueerror"]},
-         {"label": "Your rewritten line", "code": true, "check": "patterns", "patterns": ["^\\s*\\w+\\s*,\\s*\\w+\\s*,\\s*\\w+\\s*=\\s*\\(?\\s*[\"']Z1[\"']\\s*,\\s*[\"']North[\"']\\s*,\\s*2\\s*\\)?\\s*$"]},
-         {"label": "Reason", "explain": true}],
-       "model": "`ValueError` (too many values to unpack): three values can't fit two names. For example `book, site, quantity = (\"Z1\", \"North\", 2)`."},
-      {"id": "Q6", "title": "Two kinds of change",
-       "prompt": "Given `scan = (\"B1\", [\"North\"])`, consider each statement on its own. Which succeeds and which raises an error? Explain each.",
-       "code": "scan[0] = \"B2\"\nscan[1].append(\"West\")",
-       "parts": [
-         {"label": "First statement", "check": "patterns", "patterns": ["typeerror"]},
-         {"label": "Second statement", "check": "patterns", "patterns": ["succeed|works?|runs|fine|ok|no error|allowed|changes|\\['north', 'west'\\]"]},
-         {"label": "Reason", "explain": true}],
-       "model": "`scan[0] = \"B2\"` raises `TypeError`, because a tuple's slots can't be replaced. `scan[1].append(\"West\")` succeeds: the slot still points to the same list, and that list is mutable."}
-    ]},
-    {"title": "Sets and reconciliation · 12 minutes", "questions": [
-      {"id": "Q7", "title": "Two counts",
-       "prompt": "Predict the output and explain why the two counts differ.",
-       "code": "log = [\"T\", \"T\", \"S\", \"T\"]\nseen = set(log)\nseen.add(\"S\")\nprint(len(log), len(seen))",
-       "parts": [
-         {"label": "Output", "check": "exact", "accept": ["4 2"]},
-         {"label": "Reason", "explain": true}],
-       "model": "`4 2`. The list records four events. The set keeps T and S once each, and adding S again changes nothing."},
-      {"id": "Q8", "title": "Direction",
-       "prompt": "Given `expected = {\"A\", \"B\", \"C\"}` and `seen = {\"B\", \"D\"}`, write the members of each result (any order). Which result would you investigate for missing books, and why?",
-       "parts": [
-         {"label": "expected & seen", "check": "set", "accept": ["B"]},
-         {"label": "expected - seen", "check": "set", "accept": ["A", "C"]},
-         {"label": "seen - expected", "check": "set", "accept": ["D"]},
-         {"label": "Investigate", "explain": true}],
-       "model": "`{'B'}`, `{'A', 'C'}` and `{'D'}`. Investigate `expected - seen`: those books were expected but never scanned."},
-      {"id": "Q9", "title": "Stable order",
-       "prompt": "A colleague prints `list(set(scans))` to show the first appearance of each ID. What information does the conversion lose? Describe how to keep first appearance while still checking membership with a set.",
-       "parts": [
-         {"label": "What is lost", "check": "patterns", "patterns": ["order|arriv|first|sequence|position"]},
-         {"label": "Your fix", "explain": true}],
-       "model": "A set keeps no arrival order and drops repeats. Loop over the original list; when an ID is not yet in a `seen` set, append it to an output list and add it to `seen`."},
-      {"id": "Q10", "title": "Write a filter",
-       "prompt": "Write a function that accepts a list of `(book, branch)` pairs and returns the set of distinct book IDs scanned at East. Explain what it returns when every record belongs to West.",
-       "parts": [
-         {"label": "Your function", "code": true, "check": "patterns", "patterns": ["def\\s+\\w+\\s*\\(", "for\\s+\\w+\\s*,\\s*\\w+\\s+in\\b|for\\s+\\w+\\s+in\\b", "[\"']East[\"']", "set\\(|\\.add\\(|\\{", "return"]},
-         {"label": "All-West result", "explain": true}],
-       "model": "```\ndef east_ids(rows):\n    result = set()\n    for book, site in rows:\n        if site == \"East\":\n            result.add(book)\n    return result\n```\nWith only West records it returns an empty set, `set()`."}
-    ]}
+ "pack": 5,
+ "title": "Lists, tuples and sets",
+ "groups": {
+  "Copying": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Records": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Sets": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
   ]
+ },
+ "sections": [
+  {
+   "title": "Lists, aliases and copies · 9 minutes",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Shared cart",
+     "prompt": "What does the last line print? Explain how many list objects are involved.",
+     "code": "a = [\"P\"]\nb = a\nb.append(\"Q\")\nprint(a)",
+     "parts": [
+      {
+       "label": "Output",
+       "check": "exact",
+       "accept": [
+        "['P', 'Q']"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "`['P', 'Q']`. There is one list with two names. `b = a` adds a second arrow to the same list, and `.append` changes that list."
+    },
+    {
+     "id": "Q2",
+     "title": "New binding",
+     "prompt": "Predict the printed output. Which statement changes what `b` refers to, and why is `a` unaffected?",
+     "code": "a = [\"P\"]\nb = a\nb = [\"Q\"]\nprint(a, b)",
+     "parts": [
+      {
+       "label": "Output",
+       "check": "exact",
+       "accept": [
+        "['P'] ['Q']"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "`['P'] ['Q']`. `b = [\"Q\"]` builds a new list and moves only `b`'s arrow, so `a` still names the original list."
+    },
+    {
+     "id": "Q3",
+     "title": "Two levels",
+     "prompt": "What does the last line print? Identify which list was copied and which list is still shared.",
+     "code": "a = [[\"P\"], [\"Q\"]]\nb = a.copy()\nb[0].append(\"R\")\nb[1] = [\"S\"]\nprint(a)",
+     "parts": [
+      {
+       "label": "Output",
+       "check": "exact",
+       "accept": [
+        "[['P', 'R'], ['Q']]"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "`[['P', 'R'], ['Q']]`. Only the outer list was copied. The first inner list is shared, so the append shows through `a`. Replacing `b[1]` changes a slot in `b`'s outer list only."
+    }
+   ]
+  },
+  {
+   "title": "Tuples and unpacking · 9 minutes",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "One item",
+     "prompt": "Give the length and type of each value, then explain the punctuation that matters.",
+     "code": "x = (\"East\")\ny = (\"East\",)",
+     "parts": [
+      {
+       "label": "Length of x",
+       "check": "exact",
+       "accept": [
+        "4"
+       ]
+      },
+      {
+       "label": "Type of x",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(str|string)\\s*$"
+       ],
+       "sample": "str"
+      },
+      {
+       "label": "Length of y",
+       "check": "exact",
+       "accept": [
+        "1"
+       ]
+      },
+      {
+       "label": "Type of y",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*tuple\\s*$"
+       ],
+       "sample": "tuple"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "`x` is the string `\"East\"` with length 4; the parentheses only group it. `y` is a one-item tuple with length 1, because the trailing comma makes the tuple."
+    },
+    {
+     "id": "Q5",
+     "title": "Record shape",
+     "prompt": "What happens at `book, site = (\"Z1\", \"North\", 2)`? Rewrite the line to keep all three values under separate, descriptive names, then explain the error.",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "valueerror"
+       ],
+       "sample": "ValueError"
+      },
+      {
+       "label": "Your rewritten line",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*\\w+\\s*,\\s*\\w+\\s*,\\s*\\w+\\s*=\\s*\\(?\\s*[\"']Z1[\"']\\s*,\\s*[\"']North[\"']\\s*,\\s*2\\s*\\)?\\s*$"
+       ],
+       "sample": "book, site, quantity = (\"Z1\", \"North\", 2)"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "`ValueError` (too many values to unpack): three values can't fit two names. For example `book, site, quantity = (\"Z1\", \"North\", 2)`."
+    },
+    {
+     "id": "Q6",
+     "title": "Two kinds of change",
+     "prompt": "Given `scan = (\"B1\", [\"North\"])`, consider each statement on its own. Which succeeds and which raises an error? Explain each.",
+     "code": "scan[0] = \"B2\"\nscan[1].append(\"West\")",
+     "parts": [
+      {
+       "label": "First statement",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "Second statement",
+       "check": "patterns",
+       "patterns": [
+        "succeed|works?|runs|fine|ok|no error|allowed|changes|\\['north', 'west'\\]"
+       ],
+       "sample": "It succeeds"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "`scan[0] = \"B2\"` raises `TypeError`, because a tuple's slots can't be replaced. `scan[1].append(\"West\")` succeeds: the slot still points to the same list, and that list is mutable."
+    }
+   ]
+  },
+  {
+   "title": "Sets and reconciliation · 12 minutes",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Two counts",
+     "prompt": "Predict the output and explain why the two counts differ.",
+     "code": "log = [\"T\", \"T\", \"S\", \"T\"]\nseen = set(log)\nseen.add(\"S\")\nprint(len(log), len(seen))",
+     "parts": [
+      {
+       "label": "Output",
+       "check": "exact",
+       "accept": [
+        "4 2"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "`4 2`. The list records four events. The set keeps T and S once each, and adding S again changes nothing."
+    },
+    {
+     "id": "Q8",
+     "title": "Direction",
+     "prompt": "Given `expected = {\"A\", \"B\", \"C\"}` and `seen = {\"B\", \"D\"}`, write the members of each result (any order). Which result would you investigate for missing books, and why?",
+     "parts": [
+      {
+       "label": "expected & seen",
+       "check": "set",
+       "accept": [
+        "B"
+       ]
+      },
+      {
+       "label": "expected - seen",
+       "check": "set",
+       "accept": [
+        "A",
+        "C"
+       ]
+      },
+      {
+       "label": "seen - expected",
+       "check": "set",
+       "accept": [
+        "D"
+       ]
+      },
+      {
+       "label": "Investigate",
+       "explain": true
+      }
+     ],
+     "model": "`{'B'}`, `{'A', 'C'}` and `{'D'}`. Investigate `expected - seen`: those books were expected but never scanned."
+    },
+    {
+     "id": "Q9",
+     "title": "Stable order",
+     "prompt": "A colleague prints `list(set(scans))` to show the first appearance of each ID. What information does the conversion lose? Describe how to keep first appearance while still checking membership with a set.",
+     "parts": [
+      {
+       "label": "What is lost",
+       "check": "patterns",
+       "patterns": [
+        "order|arriv|first|sequence|position"
+       ],
+       "sample": "The arrival order"
+      },
+      {
+       "label": "Your fix",
+       "explain": true
+      }
+     ],
+     "model": "A set keeps no arrival order and drops repeats. Loop over the original list; when an ID is not yet in a `seen` set, append it to an output list and add it to `seen`."
+    },
+    {
+     "id": "Q10",
+     "title": "Write a filter",
+     "prompt": "Write a function that accepts a list of `(book, branch)` pairs and returns the set of distinct book IDs scanned at East. Explain what it returns when every record belongs to West.",
+     "parts": [
+      {
+       "label": "Your function",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "def\\s+\\w+\\s*\\(",
+        "for\\s+\\w+\\s*,\\s*\\w+\\s+in\\b|for\\s+\\w+\\s+in\\b",
+        "[\"']East[\"']",
+        "set\\(|\\.add\\(|\\{",
+        "return"
+       ],
+       "sample": "def east_ids(rows):\n    result = set()\n    for book, site in rows:\n        if site == \"East\":\n            result.add(book)\n    return result"
+      },
+      {
+       "label": "All-West result",
+       "explain": true
+      }
+     ],
+     "model": "```\ndef east_ids(rows):\n    result = set()\n    for book, site in rows:\n        if site == \"East\":\n            result.add(book)\n    return result\n```\nWith only West records it returns an empty set, `set()`."
+    }
+   ]
+  }
+ ]
 }

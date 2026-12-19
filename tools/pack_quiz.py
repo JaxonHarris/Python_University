@@ -48,10 +48,14 @@ QUIZ_SCRIPT = r"""
   const tokens = s => new Set((s.match(/[A-Za-z0-9_]+/g) || []).map(t => t.toLowerCase()));
   function passes(part, value) {
     if (!value.trim()) return false;
-    if (part.check === "exact") return part.accept.some(a => norm(a) === norm(value));
+    if (part.check === "exact") return part.accept.some(a => norm(a) === norm(value) || norm(a) === norm(value).replace(/^'(.*)'$/, "$1"));
     if (part.check === "set") {
       const got = tokens(value), want = new Set(part.accept.map(a => a.toLowerCase()));
       return got.size === want.size && [...want].every(t => got.has(t));
+    }
+    if (part.check === "tokens") {
+      const got = value.match(/-?[A-Za-z0-9_.]+/g) || [], want = part.accept[0].match(/-?[A-Za-z0-9_.]+/g);
+      return got.length === want.length && want.every((t, i) => t.toLowerCase() === got[i].toLowerCase());
     }
     return part.patterns.every(p => new RegExp(p, "im").test(value));
   }
@@ -97,13 +101,17 @@ QUIZ_SCRIPT = r"""
         mark.className = "mark " + (ok ? "ok" : "bad");
       });
       box.querySelector(".model").hidden = false;
-      box.querySelector(".selfmark").hidden = false;
+      const selfmark = box.querySelector(".selfmark");
+      if (selfmark) selfmark.hidden = false;
     });
     byId("results").hidden = false;
     update();
     byId("results").scrollIntoView();
   }
+  const autoParts = q => q.parts.some(p => !p.explain);
+  const explains = q => q.parts.some(p => p.explain);
   function resultPoint(q) {
+    if (!autoParts(q)) return 0;
     return q.parts.filter(p => !p.explain).every(p => passes(p, byId(q.id + "_" + q.parts.indexOf(p)).value)) ? 1 : 0;
   }
   document.querySelectorAll(".selfmark button").forEach(btn => btn.addEventListener("click", () => {
@@ -115,24 +123,25 @@ QUIZ_SCRIPT = r"""
   function update() {
     let auto = 0, self = 0, marked = 0;
     const groups = {};
+    const autoMax = DATA.filter(autoParts).length, selfMax = DATA.filter(explains).length;
     DATA.forEach(q => {
       const r = resultPoint(q), s = selfMarks[q.id];
       auto += r;
       if (s !== undefined) { self += s; marked += 1; }
       const g = groups[q.group] = groups[q.group] || {got: 0, max: 0};
-      g.got += r + (s || 0); g.max += 2;
+      g.got += r + (s || 0); g.max += (autoParts(q) ? 1 : 0) + (explains(q) ? 1 : 0);
     });
-    const total = DATA.length * 2;
-    byId("scoreLine").textContent = "Results (checked automatically): " + auto + " / " + DATA.length +
-      " \u00b7 Explanations (your marks): " + self + " / " + DATA.length +
-      (marked < DATA.length ? " (" + (DATA.length - marked) + " still to mark)" : "") +
+    const total = autoMax + selfMax;
+    byId("scoreLine").textContent = "Results (checked automatically): " + auto + " / " + autoMax +
+      (selfMax ? " \u00b7 Explanations (your marks): " + self + " / " + selfMax : "") +
+      (marked < selfMax ? " (" + (selfMax - marked) + " still to mark)" : "") +
       " \u00b7 Total: " + (auto + self) + " / " + total + " (" + Math.round(100 * (auto + self) / total) + "%)";
     const rows = byId("groupRows");
     rows.textContent = "";
     Object.entries(groups).forEach(([name, g]) => {
       const tr = document.createElement("tr");
       const pct = Math.round(100 * g.got / g.max);
-      [name, g.got + " / " + g.max, pct + "%", marked < DATA.length ? "Mark your explanations first" : pct >= 85 ? "On track" : "Review this skill before the next pack"].forEach(text => {
+      [name, g.got + " / " + g.max, pct + "%", marked < selfMax ? "Mark your explanations first" : pct >= 85 ? "On track" : "Review this skill before the next pack"].forEach(text => {
         const td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
       });
       rows.appendChild(tr);
@@ -160,6 +169,12 @@ QUIZ_SCRIPT = r"""
 """
 
 
+SELFMARK = """      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+"""
+
+
 def block(text):
     """Model answers: inline Markdown plus ``` fenced code."""
     out = []
@@ -177,14 +192,13 @@ def validate(spec):
         for q in section['questions']:
             assert q['id'] not in seen, q['id']
             seen.add(q['id'])
-            assert sum(1 for p in q['parts'] if p.get('explain')) == 1, q['id']
-            assert any(not p.get('explain') for p in q['parts']), q['id']
+            assert q['parts'] and sum(1 for p in q['parts'] if p.get('explain')) <= 1, q['id']
             for p in q['parts']:
                 if p.get('explain'):
                     continue
-                assert p['check'] in ('exact', 'set', 'patterns'), q['id']
-                for pattern in p.get('patterns', []):
-                    re.compile(pattern)
+                assert p['check'] in ('exact', 'set', 'patterns', 'tokens'), q['id']
+                if p['check'] == 'patterns':
+                    assert all(re.search(x, p['sample'], re.I | re.M) for x in p['patterns']), (q['id'], p['label'])
     grouped = [q for g in spec['groups'].values() for q in g]
     assert sorted(grouped) == sorted(seen) and len(grouped) == len(seen), 'every question needs one skill group'
     return seen
@@ -206,7 +220,7 @@ def render(spec):
             parts = []
             for i, p in enumerate(q['parts']):
                 field = f'{q["id"]}_{i}'
-                if p.get('explain') or p.get('code'):
+                if p.get('explain') or p.get('code') or p.get('check') == 'tokens':
                     cls = ' class="code"' if p.get('code') else ''
                     control = f'<textarea id="{field}"{cls} spellcheck="false"></textarea>'
                 else:
@@ -219,10 +233,7 @@ def render(spec):
       <p>{rich(q["prompt"])}</p>{code}
 {chr(10).join(parts)}
       <div class="model" hidden><strong>Model answer.</strong> {block(q["model"])}</div>
-      <div class="selfmark" hidden>Did your explanation match the model answer?
-        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
-        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
-    </div>''')
+{SELFMARK if any(p.get('explain') for p in q['parts']) else ''}    </div>''')
     n = len(data)
     minutes = spec.get('minutes', 30)
     script = (QUIZ_SCRIPT.replace('__DATA__', json.dumps(data).replace('</', '<\\/'))
@@ -244,7 +255,7 @@ def render(spec):
   <ul>
     <li>Close your notes, lesson files, lab and other tabs. Use no internet, AI or Python interpreter. Scratch paper is fine.</li>
     <li>The questions appear when you start. The {minutes}-minute timer keeps running if you switch tabs, and your answers lock when it ends.</li>
-    <li>Each question earns <strong>one point for its results</strong>, checked automatically when you finish, and <strong>one point for its explanation</strong>, which you mark yourself against the model answer. Be honest; the point is to find what to review.</li>
+    <li>Result fields are checked automatically when you finish. Explanations earn a point you mark yourself against the model answer. Be honest; the point is to find what to review.</li>
     <li>Keep this page open. Reloading or closing it loses your answers. Nothing is sent anywhere. After you finish, save your answer file and submit it as <code>submissions/quiz_week_{pack:02}_answers.md</code>.</li>
   </ul>
   <noscript><div class="nojs">JavaScript is off, so this page can't time or check the quiz. Use the <a href="quiz_week_{pack:02}.md">paper copy</a> with a separate timer.</div></noscript>
