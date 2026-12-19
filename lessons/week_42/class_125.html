@@ -1,72 +1,320 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L125 · Build a repeatable baseline</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L125 · Build a repeatable baseline</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 42</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L125 · Build a repeatable baseline</h1>
-<p>Tuesday, Jun 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · How many ways to ask?</h2>
-<p>Recall why an exact menu returns DESK for an unsupported selection. Would you expect opening hours and OPENING   HOURS to have different destinations? Today you will normalize a phrase, compare it with a small approved vocabulary and test what remains unmatched.</p>
-<h2>3–9 min · Specify every transformation</h2>
-<p>A deterministic rule gives the same result for the same input and configuration. Casefolding prepares text for case-insensitive matching. Splitting with no argument separates runs of whitespace and omits empty pieces. Joining with one space gives a consistent separator. These steps do not translate the request or determine its meaning.</p>
-<p>Use the same normalization for the approved phrases and incoming examples. If two phrases collapse to the same key with different destinations, resolve the conflict before using the table. An ordinary dictionary assignment could silently replace the earlier value.</p>
-<h2>9–16 min · Try the edge cases</h2>
-<p>Predict which inputs produce exactly the same normalized string. Inspect punctuation and the extra word carefully.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 42 · Lesson 125 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 125: Build a repeatable baseline</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_125_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jun 15, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 124 (defining the routing boundary), Lesson 010 (<code>.strip()</code> and <code>.split()</code>) and Lesson 009 (dictionaries, <code>.get()</code> and <code>in</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Normalize a phrase with <code>casefold</code>, <code>split</code> and a single-space <code>join</code>, and say what each step does.</li>
+    <li>Predict which inputs reach the same key and which still fall back to the desk.</li>
+    <li>Explain why exact matching avoids misleading prefixes such as <code>find users</code>.</li>
+    <li>Apply the same normalization to the approved phrases and to incoming text.</li>
+    <li>Detect two approved phrases that collapse to one key with different destinations.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;get|default|not (a )?key|not in|missing|unsupported|no (page|entry|key)|authority&quot;, &quot;desk&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 124, why did <code>choose("renew")</code> return <code>DESK</code>, and what does that label do?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>pages.get(selection, "DESK")</code> returns its <strong>default</strong>, <code>DESK</code>, because <code>renew</code> is not a key in <code>pages</code>. Changing a reservation is outside the router's authority, so the label only offers the <strong>desk</strong> option; it contacts no one.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: how many ways to ask?</h2>
+  <p>Lesson 124's menu compared exact keys. Now Meridian wants visitors to type a short phrase instead of picking from a list. Would you expect <code>opening hours</code> and <code>OPENING   HOURS</code> to have different destinations? No visitor would. A computer comparing strings character by character would.</p>
+  <p>Today you'll normalize a phrase, compare it with a small approved vocabulary and test what remains unmatched. The result is still a <strong>baseline</strong>: a repeatable rule that anyone can read and test, and that a later proposal must beat.</p>
+  <h2>1 · Specify every transformation</h2>
+  <p>A <strong>deterministic</strong> rule gives the same result for the same input and configuration. Today's rule has three steps, and each one has a precise job:</p>
+  <ul>
+    <li><code>casefold()</code> prepares text for case-insensitive matching. It is stronger than <code>lower()</code>: <code>"Straße".casefold()</code> is <code>"strasse"</code>.</li>
+    <li><code>split()</code> with <strong>no argument</strong> separates runs of whitespace (spaces, tabs, newlines) and omits empty pieces, including those at the ends.</li>
+    <li><code>" ".join(...)</code> puts exactly one space between the pieces that remain.</li>
+  </ul>
+  <p>None of these steps translates the request or works out its meaning. Punctuation stays exactly where it was.</p>
+  <p>Use the <strong>same</strong> normalization for the approved phrases and for the incoming examples. If the table keeps a raw <code>"Opening Hours"</code> while visitors are normalized to <code>"opening hours"</code>, the match can never happen. And if two approved phrases collapse to the same key with different destinations, resolve the conflict before using the table. An ordinary dictionary assignment would silently replace the earlier value.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What does <code>" ".join("   ".split())</code> produce?</p>
+      <span class="opt">A single space, <code>" "</code></span>
+      <span class="opt" data-correct="1">An empty string, <code>""</code></span>
+      <span class="opt">A <code>ValueError</code>, because there is nothing to join</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>What does <code>" ".join("BRANCH\tMap".casefold().split())</code> produce?</p>
+      <span class="opt"><code>"BRANCH Map"</code></span>
+      <span class="opt"><code>"branch\tmap"</code></span>
+      <span class="opt" data-correct="1"><code>"branch map"</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Try the edge cases</h2>
+  <p>Predict which inputs produce exactly the same normalized string. Inspect punctuation and the extra word carefully.</p>
 <pre>def normalize(text):
     return " ".join(text.casefold().split())
 
 routes = {"opening hours": "H", "find us": "L"}
 for text in [" Opening   HOURS ", "opening hours?", "find us", "find users"]:
     print(routes.get(normalize(text), "DESK"))</pre>
-<p>The first phrase matches H. The question mark remains attached to hours, so the next phrase falls back. The third matches L. The last phrase begins with the same characters as find us but refers to a different task. Exact matching avoids this misleading prefix.</p>
-<h2>16–22 min · Compare two policies</h2>
-<p>Try stripping a single trailing question mark after normalization. Test a lone question mark, two question marks and a space before the mark. Write the intended treatment of each before changing any code. More matches can help visitors, but every new transformation can merge previously distinct inputs.</p>
-<h2>22–28 min · Check for collisions</h2>
-<p>Write a function that takes a list of phrase and destination pairs and builds a normalized lookup table. Reject an empty key and raise ValueError if a normalized key already points elsewhere. Test two spellings of the same phrase with the same destination, then with different destinations. Keep the original list unchanged.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name a useful normalization and a case it still misses. Explain why a higher match count alone does not establish better routing.</p>
-<p>Save your answer as <code>lesson_125_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#str.casefold">Python 3.12 · String casefolding</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_125_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first phrase matches <code>H</code>: case and extra spaces disappear. The question mark stays attached to <code>hours</code>, so <code>opening hours?</code> is a different key and falls back to <code>DESK</code>. The third matches <code>L</code>. The last phrase begins with the same characters as <code>find us</code>, but it refers to a different task. A rule that matched by prefix, such as <code>startswith</code>, would send it to the location page. Exact matching avoids this misleading prefix.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Which input reaches the key <code>"opening hours"</code>?</p>
+      <span class="opt"><code>"opening hours?"</code></span>
+      <span class="opt" data-correct="1"><code>"\tOpening HOURS\n"</code></span>
+      <span class="opt"><code>"opening-hours"</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Why does <code>find users</code> go to the desk instead of the location page?</p>
+      <span class="opt"><code>casefold</code> removes the letters after <code>us</code></span>
+      <span class="opt" data-correct="1">The whole normalized phrase is compared, and <code>find users</code> is not a key</span>
+      <span class="opt"><code>split</code> treats <code>users</code> as two words</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a silent collision</h2>
+  <p>Suppose the approved list holds two entries written by different staff: <code>("Opening Hours", "H")</code> and <code>("opening  hours", "L")</code>. Build a table with a plain loop, <code>table[normalize(phrase)] = page</code>, and predict the result before you trace it.</p>
+  <p>Both phrases normalize to <code>"opening hours"</code>. The first assignment stores <code>H</code>. The second assignment <strong>replaces</strong> it with <code>L</code>, and nothing complains. The table ends as <code>{"opening hours": "L"}</code>, and the disagreement between the two staff members has disappeared.</p>
+  <p>The fix is to check before storing. If the normalized key is already present <strong>with a different page</strong>, raise <code>ValueError</code> and name the key. If it is present with the same page, the two spellings agree, and there is nothing to resolve. An empty key, such as one from an all-whitespace phrase, should be rejected too: no visitor phrase should match it on purpose.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Two approved phrases normalize to the same key and point to different pages. What should the table builder do?</p>
+      <span class="opt">Keep the later page, since it is the most recent edit</span>
+      <span class="opt">Keep both pages and choose one at random</span>
+      <span class="opt" data-correct="1">Raise <code>ValueError</code> so an owner resolves the conflict</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: compare two policies</h2>
+  <p>A colleague suggests stripping a single trailing question mark after normalization, so that <code>opening hours?</code> matches. Before changing anything, write down what you <strong>intend</strong> for a lone <code>?</code>, for two question marks and for a space before the mark. Then predict each line, and press <strong>Show example output</strong>. Each line shows the stripped key, the result without stripping and the result with it.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: the same inputs under two policies
+def normalize(text):
+    return " ".join(text.casefold().split())
+
+def strip_mark(text):
+    key = normalize(text)
+    if key.endswith("?"):
+        key = key[:-1]
+    return key
+
+routes = {"opening hours": "H", "find us": "L"}
+for text in ["opening hours?", "opening hours??", "?", "opening hours ?", "Find US"]:
+    plain = routes.get(normalize(text), "DESK")
+    stripped = routes.get(strip_mark(text), "DESK")
+    print(repr(strip_mark(text)), plain, stripped)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The new policy gains one match. Two question marks lose only one, and a lone <code>?</code> becomes an empty key, which still goes to the desk here. The space before the mark is the surprise: normalization ran <strong>first</strong>, so removing <code>?</code> leaves a trailing space that no key has. More matches can help visitors, but every new transformation can also merge inputs that used to be distinct. Decide the treatment on paper, then test it.</p>
+  <p>Now add <code>"find us?"</code> to the list and predict its line before you run it.</p>
+  <h2>5 · Normalization on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>A new rule matches more phrases than the old one. What does that show on its own?</p>
+      <span class="opt">That the new rule routes visitors better</span>
+      <span class="opt" data-correct="1">Nothing yet: the extra matches must be checked against expected destinations</span>
+      <span class="opt">That the old rule had a bug</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Step</th><th>What it does</th><th>What it leaves alone</th></tr>
+    <tr><td><code>text.casefold()</code></td><td>removes case differences</td><td>punctuation and spacing</td></tr>
+    <tr><td><code>.split()</code></td><td>separates on runs of whitespace, drops empty pieces</td><td>the characters inside each piece</td></tr>
+    <tr><td><code>" ".join(pieces)</code></td><td>puts one space between pieces</td><td>the order of the pieces</td></tr>
+    <tr><td><code>routes.get(key, "DESK")</code></td><td>matches the whole key or offers the desk</td><td>prefixes such as <code>find users</code></td></tr>
+    <tr><td>conflict check</td><td>rejects one key with two pages</td><td>agreeing spellings of one page</td></tr>
+  </table>
+  <p>The rule for the day: <strong>normalize both sides of the lookup the same way, match whole phrases only, and refuse to build a table in which one key points to two pages.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes a list of <code>(phrase, page)</code> pairs and builds a normalized lookup table. Reject an empty key, and raise <code>ValueError</code> if a normalized key already points elsewhere. Test two spellings of the same phrase with the same page, then with different pages. Check afterward that the original list is unchanged.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name one useful normalization and a case it still misses. Explain why a higher match count alone does not establish better routing.</strong> Save your answer to <code>submissions/lesson_125_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 5 minutes): the entry for <a href="https://docs.python.org/3.12/library/stdtypes.html#str.casefold"><code>str.casefold</code></a> in the string methods. Find the German example and how it differs from <code>lower()</code>. Then read the entry for <code>str.split</code> just below it, and the difference between <code>split()</code> and <code>split(" ")</code>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-045, normalize a menu choice, is due <strong>Thu Jun 17, 11:59 p.m. CT</strong>; its <code>menu</code> function uses exactly today's three steps. On Wed Jun 16, finish the pack with <a href="class_126.html">Lesson 126: abstain and offer a next step</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#str.casefold">Python 3.12 · String casefolding</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "125";
+  const traces = ["'opening hours' DESK H\n'opening hours?' DESK DESK\n'' DESK DESK\n'opening hours ' DESK DESK\n'find us' L L\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L125", "at": 125, "total": 147, "pack": 42, "guide": "lessons/week_42/README.md", "prev": {"short": "L124", "title": "L124 · Define the routing boundary", "path": "lessons/week_42/class_124.html"}, "next": {"short": "L126", "title": "L126 · Abstain and offer a next step", "path": "lessons/week_42/class_126.html"}, "task": null} replaced by that lesson's place in the course. */

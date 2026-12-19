@@ -1,0 +1,241 @@
+{
+ "pack": 45,
+ "title": "Monitor who gets a useful route",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Channel counts": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "One-case sensitivity": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Monitoring over time": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Comparing outcomes by channel",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Kiosk coverage",
+     "prompt": "A kiosk offers DESK three times in ten cases. What is its automatic coverage?",
+     "parts": [
+      {
+       "label": "Coverage",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(7\\s*/\\s*10|0?\\.7|70\\s*(%|percent)?|seven[ -]tenths|7 (out )?of 10)\\W*$"
+       ],
+       "sample": "7/10"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Seven tenths. The seven remaining cases receive page routes."
+    },
+    {
+     "id": "Q2",
+     "title": "Automatic error fraction",
+     "prompt": "A channel has six automatic decisions with two wrong pages and four referrals. What is its automatic error fraction?",
+     "parts": [
+      {
+       "label": "Error fraction",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(2\\s*/\\s*6|1\\s*/\\s*3|two[ -]sixths|one[ -]third|2 (out )?of 6|0?\\.33\\d*|33(\\.\\d+)?\\s*(%|percent)?)\\W*$"
+       ],
+       "sample": "2/6"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Two sixths. Referrals are excluded from the automatic denominator."
+    },
+    {
+     "id": "Q3",
+     "title": "Average versus pooled",
+     "prompt": "Why can averaging two channel rates differ from the pooled rate? Which of the two calculations weights each channel by its number of requests?",
+     "parts": [
+      {
+       "label": "Weighted by requests (average or pooled)",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*pool"
+       ],
+       "sample": "pooled"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "The simple average gives equal channel weight while pooling weights each by its denominator."
+    }
+   ]
+  },
+  {
+   "title": "Stress-testing a small sample",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "One changed decision",
+     "prompt": "How many percentage points can one changed decision move a rate with five fixed observations?",
+     "parts": [
+      {
+       "label": "Percentage points",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(20|twenty)\\b"
+       ],
+       "sample": "20 points"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Twenty points. One fifth of the group changed."
+    },
+    {
+     "id": "Q5",
+     "title": "Points, not percent",
+     "prompt": "A referral rate rises from 20 to 30 percent. State the change in percentage points.",
+     "parts": [
+      {
+       "label": "Percentage points",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(\\+\\s*)?(10|ten)\\b"
+       ],
+       "sample": "10 percentage points"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Ten percentage points. Subtract the original percentage from the later one."
+    },
+    {
+     "id": "Q6",
+     "title": "Keep the count",
+     "prompt": "Why keep the count of three requests beside a sparse flag?",
+     "parts": [
+      {
+       "label": "What the count shows",
+       "check": "patterns",
+       "patterns": [
+        "limit|small|sparse|few|little|weak|thin|evidence|denominator|uncertain|visib|fragile|sensitiv"
+       ],
+       "sample": "limited evidence"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "The small denominator shows the limited evidence and preserves visibility of the group."
+    },
+    {
+     "id": "Q7",
+     "title": "Sensitivity is not an interval",
+     "prompt": "Does one-case sensitivity establish a confidence interval?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. It describes a fixed perturbation without estimating sampling probabilities."
+    }
+   ]
+  },
+  {
+   "title": "Investigating a change over time",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Exactly at the threshold",
+     "prompt": "A channel rises from one offer in twenty to three in twenty. Does the example rule trigger? (Review when both windows have at least twenty eligible requests and the rise is at least ten percentage points.)",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*yes\\b"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Yes. Both windows meet minimum volume and the rise is exactly ten percentage points."
+    },
+    {
+     "id": "Q9",
+     "title": "A full deque",
+     "prompt": "What problem can remain even when a two-entry deque is full?",
+     "parts": [
+      {
+       "label": "Problem",
+       "check": "patterns",
+       "patterns": [
+        "gap|missing|miss|skip|lost|consecutive|adjacent|order|period|label|week"
+       ],
+       "sample": "The weeks may not be consecutive"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "The entries might represent nonconsecutive weeks. Check their period labels."
+    },
+    {
+     "id": "Q10",
+     "title": "Offers and accuracy",
+     "prompt": "Can a rise in DESK offers alone prove that routing accuracy fell?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. Traffic mix or collection changes can alter offers. Independent reference labels are needed to assess accuracy."
+    }
+   ]
+  }
+ ]
+}

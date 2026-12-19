@@ -19,18 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L127 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L127 · Retrieve candidate sources</h1>
-<p>Thursday, Jun 17, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Right topic, wrong branch</h2>
-<p>A visitor asks when Bay closes. The menu from the last pack selects hours. An article titled Hill hours is the first result. What has the router established, and what still needs checking? Today you will retrieve plausible sources and separate partial overlap from full coverage.</p>
-<h2>3–9 min · Separate retrieval from answering</h2>
-<p>Retrieval finds records worth inspecting. A later decision checks whether a record supports the requested fact. In a retrieval-augmented generation system, a model may compose a response using retrieved material. Its output would still need checking. Our baseline instead returns an existing fact directly so we can inspect every decision.</p>
-<p>Represent a request with a branch and a precise topic. A record may be useful for one branch only. Use labeled tags such as branch=Bay and topic=closing so two different kinds of information cannot accidentally match the same bare word.</p>
-<h2>9–16 min · Compare two selection rules</h2>
-<p>Predict the number of shared tags for each source. Then decide which source contains every required tag. Assume the request contains both required fields.</p>
+<div>
+  <p>Python University · Pack 43 · Lesson 127 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 127: Retrieve candidate sources</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_127_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jun 17, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 126 (abstain and offer the desk), Lesson 123 (set intersection) and Lesson 119 (set operations). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain the difference between retrieving a record and using it as evidence.</li>
+    <li>Use labeled tags such as <code>branch=Bay</code> so different kinds of information can't collide.</li>
+    <li>Compare an any-overlap rule with a full-coverage rule using <code>intersection</code> and <code>&lt;=</code>.</li>
+    <li>Explain why an empty request matches every record, and reject it first.</li>
+    <li>Build a sorted candidate list that doesn't depend on catalog order.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 126, a visitor selects the tags <code>open</code> and <code>renew</code>. <code>open</code> is a recognized tag. What does <code>decide</code> return, and why?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: right topic, wrong branch</h2>
+  <p>A visitor asks when Bay closes. The menu from the last pack already routes that question to the hours topic. The first article the search turns up is titled <strong>Hill hours</strong>. It's about closing times, so the topic is right, but it describes the wrong branch.</p>
+  <p>What has the router established so far, and what still needs checking? The router knows the visitor wants a closing time. It doesn't yet know which record, if any, states Bay's closing time. Today you'll retrieve plausible sources and learn to separate a <strong>partial overlap</strong> from <strong>full coverage</strong> of the request.</p>
+  <h2>1 · Retrieval is not answering</h2>
+  <p><strong>Retrieval</strong> finds records worth inspecting. A later decision checks whether a record actually supports the requested fact. Keep those two steps apart:</p>
+  <ul>
+    <li><strong>Retrieval</strong> answers "which records might be relevant?"</li>
+    <li><strong>Eligibility</strong> answers "may this record be shown as evidence for this request?" Pack 43 adds approval and date checks in Lesson 128.</li>
+  </ul>
+  <p>In a retrieval-augmented generation system, a model may compose a response from retrieved material, and its output would still need checking. Our baseline doesn't generate anything: it returns an existing approved fact directly, so you can inspect every decision it makes.</p>
+  <p>Represent a request as a <strong>branch</strong> and a precise <strong>topic</strong>. A record may be useful for one branch only. Use labeled tags such as <code>branch=Bay</code> and <code>topic=closing</code>, so two different kinds of information can't accidentally match the same bare word. A bare tag <code>Bay</code> could mean the branch, a room or a street name.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A search returns the Hill hours article for a question about Bay. What has retrieval established?</p>
+      <span class="opt">That the article answers the visitor's question</span>
+      <span class="opt">That the article is worth inspecting, nothing more</span>
+      <span class="opt">That the article is approved for public use</span>
+      <span class="opt">That Bay and Hill share a closing time</span>
+      
+    </div>
+    <div class="q">
+      <p>Why write <code>branch=Bay</code> instead of the bare word <code>Bay</code>?</p>
+      <span class="opt">Sets can only hold strings that contain <code>=</code></span>
+      <span class="opt">It makes the set smaller</span>
+      <span class="opt">The label keeps a branch name from matching some other kind of information that uses the same word</span>
+      
+    </div>
+  <h2>2 · Compare two selection rules</h2>
+  <p>Predict the number of shared tags for each source. Then decide which source contains every required tag. Assume the request contains both required fields.</p>
 <pre>wanted = {"branch=Bay", "topic=closing"}
 catalog = {
     "S1": {"branch=Hill", "topic=closing"},
@@ -40,16 +81,102 @@ catalog = {
 for source, tags in catalog.items():
     overlap = wanted.intersection(tags)
     print(source, len(overlap), wanted &lt;= tags)</pre>
-<p>S1 shares the topic, S2 shares the branch and S3 shares both. Every record passes a rule requiring any overlap. Only S3 covers the full request. That makes it a candidate. It still needs approval and date checks.</p>
-<h2>16–22 min · Test a missing requirement</h2>
-<p>Remove the branch from wanted and trace the flags again. Now use an empty set. The empty set is a subset of every set. A valid query must specify its required fields before running the subset test. Decide what clarification to offer when the visitor has supplied only a topic.</p>
-<h2>22–28 min · Build a candidate list</h2>
-<p>Write a function taking a branch, a topic and the catalog. Return a sorted list of IDs covering both tags. Reject blank inputs. Try an unknown branch and a second matching source. Explain why choosing the first match might produce different answers after a catalog reorder.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a concrete partial match and explain the difference between retrieving that record and using it as evidence for a public answer.</p>
-<p>Save your answer as <code>lesson_127_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p><code>wanted.intersection(tags)</code> keeps the tags that appear in both sets, so its length counts the overlap. <code>wanted &lt;= tags</code> asks a stricter question: is <strong>every</strong> wanted tag in this record?</p>
+  <p>S1 shares the topic, and S2 shares the branch. S3 shares both, so it prints <code>S3 2 True</code>. Every record passes a rule that only requires <strong>some</strong> overlap, which is why that rule is dangerous: it would accept the Hill article for a Bay question. Only S3 covers the full request. That makes S3 a <strong>candidate</strong>. It still needs the approval and date checks from Lesson 128 before it can support a public answer. The extra <code>public</code> tag on S3 doesn't matter to the subset test, because <code>&lt;=</code> only checks that the wanted tags are present.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which rule would accept S1, the Hill closing record, for a Bay request?</p>
+      <span class="opt"><code>wanted &lt;= tags</code></span>
+      <span class="opt">Neither rule</span>
+      <span class="opt"><code>len(wanted.intersection(tags)) &gt; 0</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does the loop print for S2?</p>
+      <span class="opt"><code>S2 2 True</code></span>
+      <span class="opt"><code>S2 1 False</code></span>
+      <span class="opt"><code>S2 1 True</code></span>
+      <span class="opt"><code>S2 0 False</code></span>
+      
+    </div>
+  <h2>3 · Diagnose a missing requirement</h2>
+  <p>In a scratch copy, remove <code>"branch=Bay"</code> from <code>wanted</code> and trace the flags again. Now <code>wanted</code> is just <code>{"topic=closing"}</code>. S1 and S3 both print <code>True</code>, and S2 still prints <code>False</code> because it is about location. The Hill record has become a "full match" only because the request stopped asking about the branch.</p>
+  <p>Next, set <code>wanted = set()</code>. The <strong>empty set is a subset of every set</strong>, so <code>wanted &lt;= tags</code> is <code>True</code> for every record, even S2. An empty request matches everything. A valid query must specify its required fields <strong>before</strong> running the subset test.</p>
+  <p>What should happen when the visitor supplies only a topic? Don't guess the branch. Ask a clarifying question, such as "Which branch would you like hours for?", and keep the desk option available as in Lesson 126.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>wanted = set()</code>, how many of the three sources print <code>True</code>?</p>
+      <span class="opt">None of them</span>
+      <span class="opt">Only S3</span>
+      <span class="opt">All three</span>
+      
+    </div>
+    <div class="q">
+      <p>A visitor asks "when do you close?" without naming a branch. What is the best next step?</p>
+      <span class="opt">Return the first closing record in the catalog</span>
+      <span class="opt">Return every branch's closing time</span>
+      <span class="opt">Ask which branch they mean, and keep the desk option visible</span>
+      
+    </div>
+  <h2>4 · Worked example: a candidate list</h2>
+  <p>This function rejects blank input, builds the labeled request and returns the sorted IDs of every record that covers it. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a candidate list that ignores catalog order
+def candidates(branch, topic, catalog):
+    if not branch.strip() or not topic.strip():
+        raise ValueError(&quot;branch and topic are both required&quot;)
+    wanted = {&quot;branch=&quot; + branch, &quot;topic=&quot; + topic}
+    return sorted(key for key, tags in catalog.items() if wanted &lt;= tags)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+catalog = {
+    &quot;S4&quot;: {&quot;branch=Bay&quot;, &quot;topic=closing&quot;},
+    &quot;S1&quot;: {&quot;branch=Hill&quot;, &quot;topic=closing&quot;},
+    &quot;S3&quot;: {&quot;branch=Bay&quot;, &quot;topic=closing&quot;, &quot;public&quot;},
+}
+flipped = dict(reversed(list(catalog.items())))
+print(candidates(&quot;Bay&quot;, &quot;closing&quot;, catalog))
+print(candidates(&quot;Bay&quot;, &quot;closing&quot;, flipped))
+print(candidates(&quot;Lake&quot;, &quot;closing&quot;, catalog))
+print(set() &lt;= {&quot;branch=Hill&quot;})
+try:
+    candidates(&quot; &quot;, &quot;closing&quot;, catalog)
+except ValueError as error:
+    print(&quot;rejected:&quot;, error)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Both catalog orders give the same list, because <code>sorted</code> puts the IDs in a fixed order. A rule that took <strong>the first match</strong> would return <code>S4</code> for one order and <code>S3</code> for the other, so a harmless catalog reorder could change a public answer. The unknown branch <code>Lake</code> gives an empty list, which is a signal to offer the desk, not an error. The <code>True</code> line is the empty-set trap from Section 3, and the blank branch is rejected before any set is built.</p>
+  <p>Now add an <code>S5</code> record tagged <code>branch=Bay</code> and <code>topic=location</code>, and predict whether the first line changes.</p>
+  <h2>5 · Candidates on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Two records cover a Bay closing request. What should the candidate step return?</p>
+      <span class="opt">Whichever record appears first in the catalog</span>
+      <span class="opt">Both IDs, in sorted order, for the later checks</span>
+      <span class="opt">Only the record with the most tags</span>
+      
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it tells you</th></tr>
+    <tr><td><code>wanted.intersection(tags)</code></td><td>the tags a record shares with the request</td></tr>
+    <tr><td><code>len(wanted.intersection(tags))</code></td><td>how much overlap there is, not whether it's enough</td></tr>
+    <tr><td><code>wanted &lt;= tags</code></td><td><code>True</code> only when every wanted tag is present</td></tr>
+    <tr><td><code>set() &lt;= tags</code></td><td>always <code>True</code>: reject an empty request first</td></tr>
+    <tr><td><code>sorted(...)</code></td><td>a candidate list that ignores catalog order</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a candidate must cover every required tag, and covering the tags only earns a closer look. Approval and dates still decide whether it can be used as evidence.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>candidates(branch, topic, catalog)</code> on your own. Return a sorted list of IDs covering both labeled tags, and raise <code>ValueError</code> for a blank branch or topic. Try an unknown branch and a catalog with a second matching source. Reverse the catalog and confirm the result doesn't change. Explain in one comment why choosing the first match might produce different answers after a catalog reorder.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a concrete partial match from today's catalog. Explain the difference between retrieving that record and using it as evidence for a public answer.</strong> Save your answer to <code>submissions/lesson_127_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">set intersection</a> in the built-in types. Read how <code>intersection</code> and <code>issubset</code>, written <code>&lt;=</code>, compare two sets. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-046, effective source dates, is due <strong>Wed Jun 23, 11:59 p.m. CT</strong>; it builds on next class. On Mon Jun 21, continue with <a href="class_128.html">Lesson 128: check scope and effective dates</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
+</div>
+
+
+</body></html>

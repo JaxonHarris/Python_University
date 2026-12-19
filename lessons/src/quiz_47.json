@@ -1,0 +1,249 @@
+{
+ "pack": 47,
+ "title": "Design an AI governance review",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "System inventory": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Risks and controls": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Evidence and decisions": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Defining the governed system",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "The fallback menu",
+     "prompt": "Meridian's inventory for the proposed FAQ classifier lists the router, notices and review queue. Why should it also include the fallback menu? Name what the menu affects, then give the reason.",
+     "parts": [
+      {
+       "label": "What the fallback menu affects",
+       "check": "patterns",
+       "patterns": [
+        "abstain|fallback|can.?t|cannot|unable|unsure|no (match|answer)|when (the )?(automation|classifier|router)|what (visitors|people|users) can do|overall|whole|service|visitor"
+       ],
+       "sample": "What visitors can do when automation abstains"
+      },
+      {
+       "label": "Why it belongs in the inventory",
+       "explain": true
+      }
+     ],
+     "model": "It affects what visitors can do when automation abstains. Its behavior changes the overall service, so it needs a version and an owner like any other component."
+    },
+    {
+     "id": "Q2",
+     "title": "Unchanged classifier, new notices",
+     "prompt": "The classifier is unchanged, but the public notices it draws on were replaced. Which check needs another look, and why?",
+     "parts": [
+      {
+       "label": "Check to repeat",
+       "check": "patterns",
+       "patterns": [
+        "source|notice|support|eligib|answer|repl|content"
+       ],
+       "sample": "Source eligibility and support for replies"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Verify source eligibility and support for replies. A content change can alter the answer even when the classifier is the same."
+    },
+    {
+     "id": "Q3",
+     "title": "Union of names",
+     "prompt": "Why compare the union of component names across the tested and proposed inventories, instead of looping over the tested names only?",
+     "parts": [
+      {
+       "label": "What a loop over the old names misses",
+       "check": "patterns",
+       "patterns": [
+        "add|new|extra|only in|proposed"
+       ],
+       "sample": "Newly added components"
+      },
+      {
+       "label": "Why the union is needed",
+       "explain": true
+      }
+     ],
+     "model": "A loop over the old names alone misses newly added components, such as a diagnostic export, and may fail with `KeyError` on removed ones. The union shows additions and removals."
+    }
+   ]
+  },
+  {
+   "title": "Connecting risks to controls",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Checking before display",
+     "prompt": "A control checks the branch before a notice is displayed. What type of control is it?",
+     "parts": [
+      {
+       "label": "Type of control",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*prevent(ive|ative|ion)?(\\s+control)?\\W*$"
+       ],
+       "sample": "Preventive"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Preventive. It aims to block the mismatch before a visitor sees it."
+    },
+    {
+     "id": "Q5",
+     "title": "A weekly sample",
+     "prompt": "A weekly sample of replies uncovers a wrong answer that was already displayed. What kind of control found it?",
+     "parts": [
+      {
+       "label": "Kind of control",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*detect(ive|ion)?(\\s+control)?\\W*$"
+       ],
+       "sample": "Detective"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Detective. The sampling process revealed an existing defect after it had happened."
+    },
+    {
+     "id": "Q6",
+     "title": "Owner versus evidence",
+     "prompt": "A control now has an assigned owner. Is that evidence that the control works? Answer Yes or No, then explain what would show that it works.",
+     "parts": [
+      {
+       "label": "Evidence that it works? (Yes/No)",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why, and what would show it works",
+       "explain": true
+      }
+     ],
+     "model": "No. Assignment establishes responsibility. A test or observation must show the expected behavior."
+    },
+    {
+     "id": "Q7",
+     "title": "Correct scope, wrong time",
+     "prompt": "A notice passed all scope checks but contains an incorrect time. What does this illustrate?",
+     "parts": [
+      {
+       "label": "What it illustrates",
+       "check": "patterns",
+       "patterns": [
+        "residual"
+       ],
+       "sample": "Residual risk"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Residual risk. Correct scope cannot guarantee that the source content is accurate."
+    }
+   ]
+  },
+  {
+   "title": "Checking evidence before a decision",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Evidence from another version",
+     "prompt": "The director is considering release B. A mandatory test passed only on version A. Does it cover B under this gate? Answer Yes or No.",
+     "parts": [
+      {
+       "label": "Covers B? (Yes/No)",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The proposed configuration needs applicable evidence for B; the A result leaves an evidence gap."
+    },
+    {
+     "id": "Q9",
+     "title": "A failure and a gap",
+     "prompt": "For release B, one current mandatory control fails and another control's record is missing. What outcome should the report show, and which findings should it list?",
+     "parts": [
+      {
+       "label": "Outcome",
+       "check": "patterns",
+       "patterns": [
+        "\\bstop"
+       ],
+       "sample": "Stop"
+      },
+      {
+       "label": "Findings to list",
+       "check": "patterns",
+       "patterns": [
+        "both|all|(fail|export).*(gap|miss|review)|(gap|miss|review).*(fail|export)"
+       ],
+       "sample": "Both: the failure and the gap"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Stop, and list both findings. Failure takes priority while the gap still needs action."
+    },
+    {
+     "id": "Q10",
+     "title": "Who authorizes",
+     "prompt": "All mandatory checks pass on the proposed version. Who can authorize the trial?",
+     "parts": [
+      {
+       "label": "Who authorizes",
+       "check": "patterns",
+       "patterns": [
+        "director"
+       ],
+       "sample": "The designated director"
+      },
+      {
+       "label": "Why not the gate itself",
+       "explain": true
+      }
+     ],
+     "model": "The designated director. The automated result only prepares the proposal for review."
+    }
+   ]
+  }
+ ]
+}

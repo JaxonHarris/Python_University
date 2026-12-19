@@ -19,34 +19,150 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L143 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L143 · Test a staffing assumption</h1>
-<p>Tuesday, Jul 13, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A referral is an offer</h2>
-<p>The proposed router offers desk help 80 times in a week. Recall why that number alone cannot predict the queue. Today you will estimate accepted cases, calculate spare staff minutes and identify the assumption that reverses a capacity decision.</p>
-<h2>3–9 min · Keep units attached</h2>
-<p>The acceptance fraction is the share of offers visitors take up. Multiply offers by that fraction to estimate accepted cases. Multiply expected cases by average handling minutes. Add fixed review time for training, escalation checks or reporting. Subtract total minutes needed from the minutes staff have available after their other duties.</p>
-<p>This signed difference is headroom. A positive number means spare minutes in this plan. Zero uses every available minute. A negative number measures a shortfall. A weekly total cannot establish that help is available during an opening-hour rush.</p>
-<h2>9–16 min · Change just one assumption</h2>
-<p>The desk has 300 minutes available for the pilot. Set aside 40 minutes for review and allow five minutes per accepted case. Predict the outcome if acceptance rises from one half to three quarters.</p>
+<div>
+  <p>Python University · Pack 48 · Lesson 143 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 143: Test a staffing assumption</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_143_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jul 13, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 142 (comparing costs over one horizon), Lesson 141 (checking evidence before a decision) and Lesson 140 (connecting risks to controls). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Turn offers into expected accepted cases with an acceptance fraction.</li>
+    <li>Compute staff minutes needed and the signed headroom that remains.</li>
+    <li>Find the boundary where spare minutes become a shortfall.</li>
+    <li>Build a sensitivity table that changes one assumption at a time.</li>
+    <li>Explain why weekly headroom can't promise short waits during a rush.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 142, at 100 lookups a week, in which week was the candidate first strictly cheaper than the baseline? Why didn't the 20-unit weekly monitoring charge change that week?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a referral is an offer</h2>
+  <p>The candidate FAQ design saves resource units, but it also changes the desk's work. The proposed router <strong>offers</strong> desk help 80 times in a week. That number alone can't predict the queue: an offer is not a case. Some visitors accept the referral and walk over, and others find their answer and leave.</p>
+  <p>The desk lead wants to know whether the staff can absorb the accepted cases, and which assumption would change that answer. Today you'll estimate accepted cases, calculate spare staff minutes and identify the assumption that reverses a capacity decision. Everything stays in <strong>staff minutes</strong>, a separate column from Lesson 142's resource units.</p>
+  <h2>1 · Keep units attached</h2>
+  <p>Build the estimate one unit at a time:</p>
+  <ul>
+    <li>The <strong>acceptance fraction</strong> is the share of offers that visitors take up. Offers times the fraction gives expected accepted cases.</li>
+    <li>Expected cases times the average <strong>handling minutes</strong> per case gives case minutes.</li>
+    <li>Add <strong>fixed review time</strong> for training, escalation checks or reporting. That total is the minutes needed.</li>
+    <li>Subtract the minutes needed from the minutes staff have <strong>available</strong> after their other duties.</li>
+  </ul>
+  <p>That signed difference is the <strong>headroom</strong>. A positive number means spare minutes in this plan. Zero means every available minute is committed. A negative number measures a shortfall. A weekly total still can't establish that help is available during an opening-hour rush: it adds minutes across the whole week and hides when they are needed.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The desk makes 60 offers and one third are accepted. How many cases enter the workload estimate?</p>
+      <span class="opt">60: every offer is a case</span>
+      <span class="opt">20: offers times the acceptance fraction</span>
+      <span class="opt">180: offers divided by the fraction</span>
+      
+    </div>
+    <div class="q">
+      <p>What does a headroom of exactly zero mean?</p>
+      <span class="opt">The plan has room for a few extra cases</span>
+      <span class="opt">The desk is short by one case</span>
+      <span class="opt">Every available minute is committed, with no margin for unexpected work</span>
+      
+    </div>
+  <h2>2 · Change just one assumption</h2>
+  <p>The desk has 300 minutes available for the pilot. Set aside 40 minutes for review, and allow five minutes per accepted case. Predict both rows if acceptance rises from one half to three quarters, then check them against the explanation.</p>
 <pre>from fractions import Fraction
 
 for share in (Fraction(1, 2), Fraction(3, 4)):
     accepted = 80 * share
     needed = 40 + 5 * accepted
     print(accepted, needed, 300 - needed)</pre>
-<p>At half uptake, 40 cases need 200 minutes plus the fixed 40. The desk has 60 spare minutes. At three quarters, 60 cases plus overhead need 340 minutes, leaving a shortage of 40. Neither fraction is a forecast based on live visitors.</p>
-<h2>16–22 min · Find the boundary</h2>
-<p>Subtract overhead from the available time. Divide the remainder by five to find how many whole cases fit. Express that count as a fraction of the 80 offers. For one more accepted case, calculate the deficit. Describe what happens if average handling time rises by a minute.</p>
-<h2>22–28 min · Build a sensitivity table</h2>
-<p>Write a loop over acceptance shares of one quarter, one half and three quarters and handling times of five and seven minutes. Print the inputs and signed headroom for each row. Use exact fractions for expected workloads. If planning for whole appointments, document any rounding before using the result.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the difference between expected minutes and guaranteed wait time. Give the desk lead one observation that could improve the next estimate.</p>
-<p>Save your answer as <code>lesson_143_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>At half uptake, 40 cases need 200 minutes plus the fixed 40, so the first row is <code>40 240 60</code>: 60 spare minutes. At three quarters, 60 cases plus overhead need 340 minutes, so the second row is <code>60 340 -40</code>, a shortage of 40. One assumption changed, and the decision flipped from "fits" to "short."</p>
+  <p><code>Fraction</code> keeps the arithmetic exact. <code>80 * Fraction(1, 2)</code> is the fraction 40, which prints as <code>40</code>, with no rounding error of the kind a float like <code>0.1</code> can carry. Neither fraction is a forecast based on live visitors: both are planning assumptions, and the note should say so.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>80 * Fraction(2, 3)</code> print?</p>
+      <span class="opt"><code>53</code></span>
+      <span class="opt"><code>160/3</code></span>
+      <span class="opt"><code>53.333333333333336</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Thirty cases take six minutes each, plus 20 fixed minutes, with 190 minutes available. What is the headroom?</p>
+      <span class="opt">-10 minutes: the plan needs 200</span>
+      <span class="opt">10 minutes spare</span>
+      <span class="opt">170 minutes spare</span>
+      
+    </div>
+  <h2>3 · Diagnose: find the boundary</h2>
+  <p>Instead of guessing shares, find the exact edge. Subtract the overhead from the available time: 300 minus 40 leaves 260 minutes for cases. Divide by five, and 52 whole cases fit. As a share of the 80 offers, that's <code>Fraction(52, 80)</code>, which is 13/20. One more accepted case, the 53rd, needs 305 minutes and leaves a deficit of 5.</p>
+  <p>Handling time matters as much as uptake. If the average case takes six minutes instead of five, every accepted case costs one more minute. At half uptake that adds 40 minutes, and the 60 spare minutes shrink to 20. A common mistake is to change both numbers at once, then fail to say which one reversed the decision. Change one assumption, record the result, then change the next.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With 260 minutes for cases and six minutes per case, how many whole cases fit?</p>
+      <span class="opt">52</span>
+      <span class="opt">44</span>
+      <span class="opt">43</span>
+      
+    </div>
+    <div class="q">
+      <p>A colleague counts all 80 offers as cases at five minutes each. What headroom does that plan report?</p>
+      <span class="opt">60</span>
+      <span class="opt">-140</span>
+      <span class="opt">0</span>
+      
+    </div>
+  <h2>4 · Worked example: a sensitivity table</h2>
+  <p>A <strong>sensitivity table</strong> shows how the answer moves as each assumption changes. This loop tries acceptance shares of one quarter, one half and three quarters, with handling times of five and seven minutes, and prints the inputs and the signed headroom for each row. Then it reports the boundary from Section 3. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a sensitivity table with exact fractions
+from fractions import Fraction
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Python 3.12 · Fraction objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+offers, available, fixed = 80, 300, 40
+for share in (Fraction(1, 4), Fraction(1, 2), Fraction(3, 4)):
+    for minutes in (5, 7):
+        accepted = offers * share
+        needed = fixed + minutes * accepted
+        print(share, minutes, accepted, needed, available - needed)
+
+fits = (available - fixed) // 5
+print(&quot;whole cases at 5 min:&quot;, fits, Fraction(fits, offers))
+print(&quot;one more case:&quot;, available - (fixed + 5 * (fits + 1)))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Only the quarter-uptake rows fit at both handling times. At half uptake, seven-minute cases already leave the desk 20 minutes short, so the plan depends on handling time as well as uptake. Every number here is exact, because these shares of 80 happen to be whole numbers. With a share like 2/3, the expected workload is <code>160/3</code> cases. If you plan in whole appointments, round deliberately and write down which way you rounded before using the result.</p>
+  <p>Now add <code>Fraction(13, 20)</code> to the shares and predict its two rows before you run it.</p>
+  <h2>5 · Staffing headroom on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The weekly headroom is positive. Why could visitors still wait?</p>
+      <span class="opt">Because <code>Fraction</code> rounds the minutes down</span>
+      <span class="opt">Because demand can arrive in bursts when fewer staff are on duty, and a weekly sum hides timing</span>
+      <span class="opt">Because positive headroom means the plan is over capacity</span>
+      
+    </div>
+  <table>
+    <tr><th>Quantity</th><th>How to get it</th><th>Unit</th></tr>
+    <tr><td>accepted cases</td><td>offers times the acceptance fraction</td><td>cases</td></tr>
+    <tr><td>minutes needed</td><td>fixed time plus cases times handling minutes</td><td>staff minutes</td></tr>
+    <tr><td>headroom</td><td>available minus needed</td><td>staff minutes, signed</td></tr>
+    <tr><td>boundary</td><td>(available minus fixed) divided by minutes per case</td><td>whole cases</td></tr>
+  </table>
+  <p>The rule for the day: <strong>an offer is not a case, and a weekly total is not a wait time. Keep the sign on headroom, and change one assumption at a time.</strong></p>
+  <p><strong>Independent practice</strong> Write a loop over acceptance shares of one quarter, one half and three quarters, and handling times of five and seven minutes. Print the inputs and the signed headroom for each row, using exact fractions for expected workloads. Then add one row for a share that doesn't give a whole number of cases, and document in a comment how you would round it if the desk books whole appointments.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain the difference between expected minutes and guaranteed wait time. Give the desk lead one observation that could improve the next estimate.</strong> Save your answer to <code>submissions/lesson_143_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Fraction objects</a> in the <code>fractions</code> module. Find the constructor forms that take two integers and a string such as <code>"3/4"</code>, and the note on what happens when you build a <code>Fraction</code> from a float. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-051, staffing headroom, is due <strong>Thu Jul 15, 11:59 p.m. CT</strong>; its <code>headroom</code> function builds on today's arithmetic and keeps a deficit visible. On Wed Jul 14, finish the pack with <a href="class_144.html">Lesson 144: write a decision brief</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Python 3.12 · Fraction objects</a></p>
+</div>
+
+
+</body></html>

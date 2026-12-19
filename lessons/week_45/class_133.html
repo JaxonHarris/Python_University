@@ -1,31 +1,121 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L133 · Compare outcomes by channel</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L133 · Compare outcomes by channel</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 45</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L133 · Compare outcomes by channel</h1>
-<p>Monday, Jun 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · One number for two desks</h2>
-<p>The FAQ router makes nine automatic choices in ten cases. Recall why this figure alone cannot establish that visitors reached the right page. Today you will break coverage down by channel and check whether a combined result hides a service gap.</p>
-<h2>3–9 min · Define a useful comparison</h2>
-<p>A subgroup is a subset selected by a stated characteristic. Meridian compares two interfaces, web and kiosk. Both offer the hours page H, the location page L and the DESK option. The channel describes how a request arrived. It supplies no evidence about a visitor’s identity.</p>
-<p>For each channel count all eligible requests, automatic routes and wrong automatic routes. Divide automatic by eligible to find coverage. Divide wrong automatic by automatic to get the error fraction among automatic choices. Keep the counts beside the rates. No automatic choices means the latter fraction is undefined.</p>
-<h2>9–16 min · Reconstruct the headline</h2>
-<p>Predict the coverage of each channel. Which channel received the only desk offer? Each row represents one eligible request.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 45 · Lesson 133 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 133: Compare outcomes by channel</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_133_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jun 28, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 132 (comparing costs and coverage), Lesson 131 (checking the denominators) and Lesson 130 (building a confusion matrix). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a subgroup by a stated characteristic, and say what that characteristic does and does not tell you.</li>
+    <li>Group eligible requests by channel with <code>defaultdict</code>, and compute coverage per channel.</li>
+    <li>Explain why a pooled rate and an equal average of channel rates can disagree.</li>
+    <li>Keep counts beside every rate, and mark an error fraction with no automatic choices as undefined.</li>
+    <li>Propose a test that separates an interface difference from a difference in the questions asked.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;wrong|incorrect|correct|right|accura|error|mistake|label|truth&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 132, the candidate policy covered all four fictional questions. Why doesn't that coverage alone show that every visitor reached the right page?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Coverage counts how often the router made an <strong>automatic</strong> choice, not how often that choice was <strong>right</strong>. The candidate in Lesson 132 covered all four questions but sent one visitor to the <strong>wrong page</strong>, so you also need the true labels to count wrong routes.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: one number for two channels</h2>
+  <p>The FAQ router at Meridian Library makes an automatic choice in nine cases out of ten. That headline sounds healthy, but Lesson 132 showed that coverage says nothing about whether a route was correct. There's a second question hiding inside the same number: did every channel get that level of service, or did one channel carry the referrals?</p>
+  <p>Requests reach the router through two fictional interfaces, the <strong>web</strong> form and the library <strong>kiosk</strong>. Today you'll break the headline down by channel and check whether a combined result hides a service gap.</p>
+  <h2>1 · Define a useful comparison</h2>
+  <p>A <strong>subgroup</strong> is a subset of requests selected by a stated characteristic. Meridian compares two interfaces, web and kiosk. Both offer the same three results:</p>
+  <ul>
+    <li><code>H</code>, a route to the hours page,</li>
+    <li><code>L</code>, a route to the location page,</li>
+    <li><code>DESK</code>, an offer of staff assistance, which is not an automatic route.</li>
+  </ul>
+  <p>The channel describes <strong>how a request arrived</strong>. It supplies no evidence about a visitor's identity, and these synthetic observations contain no visitors or personal attributes at all.</p>
+  <p>For each channel, count three things: all <strong>eligible</strong> requests, <strong>automatic</strong> routes and <strong>wrong</strong> automatic routes. Then:</p>
+  <ul>
+    <li><strong>coverage</strong> is automatic divided by eligible,</li>
+    <li>the <strong>error fraction</strong> among automatic choices is wrong automatic divided by automatic.</li>
+  </ul>
+  <p>Keep the counts beside the rates. A channel with no automatic choices has no denominator for the error fraction, so that fraction is <strong>undefined</strong>, not zero.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A channel has two eligible requests and one of them is offered DESK. What is its coverage?</p>
+      <span class="opt">Two out of two</span>
+      <span class="opt" data-correct="1">One out of two</span>
+      <span class="opt">Zero, because DESK is a failure</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>What does the channel label tell you about the person who asked?</p>
+      <span class="opt">Which visitors need more help</span>
+      <span class="opt">Whether the visitor was a regular user</span>
+      <span class="opt" data-correct="1">Nothing: it only records which interface the request came through</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Reconstruct the headline</h2>
+  <p>Predict the coverage of each channel. Which channel received the only desk offer? Each row represents one eligible request.</p>
 <pre>from collections import defaultdict
 
 rows = [("web", "H")] * 8 + [("kiosk", "L"), ("kiosk", "DESK")]
@@ -35,41 +125,212 @@ for channel, result in rows:
 for channel, results in sorted(groups.items()):
     automatic = sum(r != "DESK" for r in results)
     print(channel, automatic, len(results), automatic / len(results))</pre>
-<p>The kiosk gets one automatic choice in two cases. The web gets eight in eight. Pool the counts to recover nine in ten. Averaging the two coverage fractions equally gives 75 percent. That gives both interfaces the same weight even though their traffic differs. Neither calculation reveals whether the automatic choices were correct.</p>
-<h2>16–22 min · Look for a competing explanation</h2>
-<p>Imagine the kiosk presents a shorter menu than the web. Another possibility is that kiosk users ask more unsupported questions. Propose a paired test using the same fictional phrases on both interfaces. Compare that test with a sample reflecting each channel’s usual mix. Which question does each answer?</p>
-<h2>22–28 min · Add the reference labels</h2>
-<p>Write a function counting wrong page decisions by channel using triples of channel, reference and prediction. Exclude desk offers from wrong-page counts. Include a channel that receives only referrals. Decide how to display an expected channel with no rows.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe one conclusion supported by the observed channel counts and one claim about visitors that would go beyond the evidence.</p>
-<p>Save your answer as <code>lesson_133_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.defaultdict">Python 3.12 · Grouping with defaultdict</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_133_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p><code>defaultdict(list)</code> starts an empty list the first time a channel appears, so the loop never needs to check whether a key exists. <code>sorted</code> puts <code>kiosk</code> before <code>web</code>. The sum counts <code>True</code> as one for each result that isn't <code>DESK</code>.</p>
+  <p>The kiosk gets one automatic choice in two cases, <code>0.5</code>. The web gets eight in eight, <code>1.0</code>. Pool the counts and you recover nine in ten. Averaging the two coverage fractions <strong>equally</strong> gives 75 percent instead: that gives both interfaces the same weight even though the web carried four times as much traffic. Neither calculation reveals whether the automatic choices were correct, because these rows carry no reference labels.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What is the equal average of the two channel coverages, 1/2 and 8/8?</p>
+      <span class="opt">90 percent</span>
+      <span class="opt" data-correct="1">75 percent</span>
+      <span class="opt">50 percent</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Why is the pooled coverage, 9/10, closer to the web's rate than the kiosk's?</p>
+      <span class="opt" data-correct="1">The web supplies eight of the ten requests, so it carries more weight in the pooled count</span>
+      <span class="opt">The kiosk's rate is rounded down</span>
+      <span class="opt">Pooling always favors the higher rate</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Look for a competing explanation</h2>
+  <p>The kiosk's lower coverage has more than one possible cause. Perhaps the kiosk presents a <strong>shorter menu</strong> than the web, so the router has less to work with. Or perhaps kiosk users ask more <strong>unsupported questions</strong>, ones that no page answers.</p>
+  <p>Two kinds of test separate those stories:</p>
+  <ul>
+    <li>A <strong>paired test</strong> sends the same fictional phrases through both interfaces. If coverage still differs, the interface itself is the difference.</li>
+    <li>A <strong>usual-mix sample</strong> reflects the questions each channel actually receives. It tells you what each channel's users experience, but it can't say why.</li>
+  </ul>
+  <p>Decide which question each test answers before you run either one. And remember that two kiosk requests are very little evidence: Lesson 134 measures exactly how little.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>The same twenty fictional phrases are sent through both interfaces, and the kiosk still offers DESK more often. What does that suggest?</p>
+      <span class="opt">Kiosk users ask harder questions</span>
+      <span class="opt" data-correct="1">The interface itself changes how the router responds</span>
+      <span class="opt">Nothing, because the phrases were invented</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: one headline, three stories</h2>
+  <p>The function below reports coverage for both expected channels, then the pooled count. Scenario B uses different rows but the same headline. Scenario C has no kiosk rows at all. Predict all nine lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: one headline, three channel stories
+from collections import defaultdict
+
+def report(label, rows):
+    groups = defaultdict(list)
+    for channel, result in rows:
+        groups[channel].append(result)
+    pooled = 0
+    for channel in ("kiosk", "web"):
+        results = groups[channel]
+        automatic = sum(r != "DESK" for r in results)
+        pooled += automatic
+        shown = f"{automatic}/{len(results)}" if results else "no requests"
+        print(label, channel, shown)
+    print(label, "pooled", f"{pooled}/{len(rows)}")
+
+report("A", [("web", "H")] * 8 + [("kiosk", "L"), ("kiosk", "DESK")])
+report("B", [("web", "H")] * 5 + [("web", "DESK")] + [("kiosk", "L")] * 4)
+report("C", [("web", "H")] * 3)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Scenarios A and B share the headline <code>9/10</code>, yet the gap sits in the kiosk in A and in the web in B. The pooled number alone could never tell them apart. The loop walks a <strong>fixed list</strong> of expected channels instead of <code>groups</code>, so a channel with no rows still appears in the report. Looking up a missing key in a <code>defaultdict</code> creates an empty list, and the function prints <code>no requests</code> rather than a misleading <code>0/0</code> or a crash from dividing by zero.</p>
+  <p>Now move the single <code>DESK</code> in scenario B from the web to the kiosk. Predict the three B lines before you run it.</p>
+  <h2>5 · Channel comparisons on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>A channel has zero automatic choices and zero recorded wrong pages. What is its error fraction among automatic choices?</p>
+      <span class="opt">Zero</span>
+      <span class="opt">One</span>
+      <span class="opt" data-correct="1">Undefined: there are no automatic choices to divide by</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Measure</th><th>Numerator</th><th>Denominator</th></tr>
+    <tr><td>coverage</td><td>automatic routes</td><td>eligible requests</td></tr>
+    <tr><td>error fraction</td><td>wrong automatic routes</td><td>automatic routes</td></tr>
+    <tr><td>pooled coverage</td><td>all automatic routes</td><td>all eligible requests</td></tr>
+    <tr><td>equal average</td><td>sum of channel rates</td><td>number of channels</td></tr>
+  </table>
+  <p>The rule for the day: <strong>report each channel's counts beside its rates, list every expected channel even when it is empty, and never read a channel label as a fact about a visitor.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes triples of channel, reference and prediction, and counts wrong page decisions by channel. Exclude desk offers from wrong-page counts. Include a test where one channel receives only referrals, and decide how to display an expected channel with no rows. Then explain in one sentence why the error fraction for the referral-only channel can't be zero.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe one conclusion supported by the observed channel counts, and one claim about visitors that would go beyond the evidence.</strong> Save your answer to <code>submissions/lesson_133_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/collections.html#collections.defaultdict">defaultdict</a> in the <code>collections</code> module. Read how <code>default_factory</code> supplies a value for a missing key, and work through the grouping example that uses <code>list</code>. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-048, channel outcomes, is due <strong>Thu Jul 1, 11:59 p.m. CT</strong>; its <code>outcomes</code> function builds on today's practice. On Tue Jun 29, continue with <a href="class_134.html">Lesson 134: stress-test a small sample</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.defaultdict">Python 3.12 · Grouping with defaultdict</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "133";
+  const traces = ["A kiosk 1/2\nA web 8/8\nA pooled 9/10\nB kiosk 4/4\nB web 5/6\nB pooled 9/10\nC kiosk no requests\nC web 3/3\nC pooled 3/3\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L133", "at": 133, "total": 147, "pack": 45, "guide": "lessons/week_45/README.md", "prev": {"short": "L132", "title": "L132 · Compare costs and coverage", "path": "lessons/week_44/class_132.html"}, "next": {"short": "L134", "title": "L134 · Stress-test a small sample", "path": "lessons/week_45/class_134.html"}, "task": {"short": "Homework HW-047", "path": "lessons/week_44/hw_047.py"}} replaced by that lesson's place in the course. */

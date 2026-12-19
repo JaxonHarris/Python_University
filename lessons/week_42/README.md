@@ -6,6 +6,10 @@ Meridian Library is considering AI assistance for public FAQ navigation. Build a
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Mon Jun 14 | [L124 · Define the routing boundary](class_124.html) | [Print](lesson_124_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
@@ -22,6 +26,6 @@ Keep a table of intended route, actual route and whether a desk referral was off
 |---|---|---|
 | Thu Jun 17 by 11:59 p.m. CT | [HW-045 · Normalize a menu choice](hw_045.py) | 30 minutes, open-book |
 | Sat Oct 16 | [Lab · Meridian FAQ routing baseline](lab_week_42.py) | Flexible 60–90 minutes, open-book |
-| Sat Oct 16 after the lab | [Quiz · 10 questions](quiz_week_42.md) | 30 minutes, timed, closed-book |
+| Sat Oct 16 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_42.html) ([paper copy](quiz_week_42.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, explain the cost of a confident wrong route and the cost of too many referrals. Use the [12-card deck](flashcards_week_42.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

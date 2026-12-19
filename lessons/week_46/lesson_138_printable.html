@@ -19,18 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L138 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L138 · Learn from reviewed cases</h1>
-<p>Tuesday, Jul 06, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Three corrections in four reviews</h2>
-<p>A manager claims the router is wrong three quarters of the time because reviewers changed three of four challenged decisions. Recall which visitors enter the review queue. Today you will calculate a correction fraction, identify its population and design a follow-up test.</p>
-<h2>3–9 min · Count the cases that reached a decision</h2>
-<p>Count each case once using its latest status. A corrected case changed destination. A confirmed case kept its destination. Pending and escalated cases remain unresolved in this report. Dividing corrections by completed decisions describes the reviewed cases with outcomes. It does not describe all lookups.</p>
-<p>A visitor who notices a wrong route might challenge it. Someone else may abandon the page or find the review option difficult to use. Those differences affect who appears in the review data. Even a large review queue can miss systematic problems.</p>
-<h2>9–16 min · Inspect the denominator</h2>
-<p>Predict both the count of unresolved cases and the correction fraction. What would change if the escalated case later became a confirmation?</p>
+<div>
+  <p>Python University · Pack 46 · Lesson 138 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 138: Learn from reviewed cases</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_138_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jul 6, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 137 (trace a contested decision), Lesson 131 (check the denominators) and Lesson 130 (build a confusion matrix). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Count each case once, by its latest status, with <code>Counter</code>.</li>
+    <li>Compute a correction fraction and state its denominator: the cases with a decision.</li>
+    <li>Keep pending and escalated cases visible as unresolved work instead of dropping them.</li>
+    <li>Explain why challenged cases are a self-selected sample, not all lookups.</li>
+    <li>Plan a test for a proposed rule on examples held aside from the ones that inspired it.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 137, what did <code>follow(["request", "explain"])</code> return, and which steps were missing?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: three corrections in four reviews</h2>
+  <p>A manager claims the router is wrong three quarters of the time, because reviewers changed three of the four challenged decisions. Recall from Lessons 136 and 137 which visitors enter the review queue: only those who saw the review option and chose to request it.</p>
+  <p>Today you'll calculate a correction fraction, identify the population it describes and design a follow-up test that could support, or undercut, the manager's claim.</p>
+  <h2>1 · Count the cases that reached a decision</h2>
+  <p>Count each case <strong>once</strong>, using its latest status:</p>
+  <ul>
+    <li>A <strong>corrected</strong> case changed destination.</li>
+    <li>A <strong>confirmed</strong> case kept its destination.</li>
+    <li><strong>Pending</strong> and <strong>escalated</strong> cases remain unresolved in this report.</li>
+  </ul>
+  <p>Dividing corrections by completed decisions describes the reviewed cases with outcomes. It does <strong>not</strong> describe all lookups. A visitor who notices a wrong route might challenge it. Someone else may abandon the page, or find the review option difficult to use. Those differences affect who appears in the review data, so even a large review queue can miss systematic problems.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Two corrections, three confirmations and five unresolved cases are reported. What fraction of decisions changed?</p>
+      <span class="opt">Two tenths: two out of all ten cases</span>
+      <span class="opt">Two fifths: only five cases have a decision</span>
+      <span class="opt">Two thirds: two corrections for three confirmations</span>
+      
+    </div>
+    <div class="q">
+      <p>Why might reviewed cases differ from the general request population?</p>
+      <span class="opt">They are chosen at random by the router</span>
+      <span class="opt">Visitors choose whether to challenge, and some never reach the review option</span>
+      <span class="opt">Reviewers only look at correct routes</span>
+      
+    </div>
+  <h2>2 · Inspect the denominator</h2>
+  <p>Predict all three printed values: the decided count, the unresolved count and the correction fraction. What would change if the escalated case later became a confirmation?</p>
 <pre>from collections import Counter
 
 latest = ["corrected", "confirmed", "pending",
@@ -39,16 +79,97 @@ counts = Counter(latest)
 decided = counts["confirmed"] + counts["corrected"]
 fraction = counts["corrected"] / decided if decided else None
 print(decided, len(latest) - decided, fraction)</pre>
-<p>Four cases have decisions. Two remain unresolved. The fraction is 0.75 among the four with decisions. A later confirmation would make it three fifths. With no decisions the fraction would be undefined. A queue full of pending cases still needs attention.</p>
-<h2>16–22 min · Translate a correction into a test</h2>
-<p>Several fictional corrections involve the phrase branch directions being routed to hours. Write a synthetic example that reproduces the mismatch. Ask the content owner to verify the expected page. Test a proposed rule on the example, on nearby phrases with different meanings and on independent cases held aside for evaluation.</p>
-<h2>22–28 min · Design a review report</h2>
-<p>Write a helper that returns decided, corrected and unresolved counts for the latest status of each token. Test an empty mapping and an all-pending mapping. Add a plan for evaluating a sample of unchallenged synthetic questions. Explain why using the corrected examples both to design and to evaluate a change would overstate the evidence.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write an update for the lead that reports the observed fraction with its denominator, names the unresolved work and identifies who should test a proposed change.</p>
-<p>Save your answer as <code>lesson_138_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>It prints <code>4 2 0.75</code>. Four cases have decisions and two remain unresolved. The fraction is 0.75 <strong>among the four with decisions</strong>, not among six cases and not among all lookups. A later confirmation of the escalated case would make it three fifths.</p>
+  <p>The conditional expression guards the division. With no decisions, the fraction would be undefined, so the code returns <code>None</code> instead of raising <code>ZeroDivisionError</code>. A queue full of pending cases still needs attention: <code>None</code> is not good news.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>If the escalated case later becomes a confirmation, what does the line print?</p>
+      <span class="opt"><code>4 2 0.75</code></span>
+      <span class="opt"><code>5 1 0.75</code></span>
+      <span class="opt"><code>5 1 0.6</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>Counter(latest)["withdrawn"]</code> return for this list?</p>
+      <span class="opt"><code>0</code></span>
+      <span class="opt"><code>None</code></span>
+      <span class="opt">A <code>KeyError</code></span>
+      
+    </div>
+  <h2>3 · Translate a correction into a test</h2>
+  <p>Several fictional corrections involve the phrase "branch directions" being routed to hours, H, instead of location, L. Write a <strong>synthetic</strong> example that reproduces the mismatch, so that you test the rule without copying any visitor's words. Ask the content owner to verify the expected page.</p>
+  <p>Then test a proposed rule in three places: on the example, on nearby phrases with different meanings, such as "branch hours", and on independent cases <strong>held aside</strong> for evaluation. Cases used to design a change tend to favor it. Only examples the rule has never seen can check whether the improvement extends further.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why test an adjusted rule on examples kept aside?</p>
+      <span class="opt">Because the corrected examples might be deleted</span>
+      <span class="opt">To make the test run faster</span>
+      <span class="opt">Cases used to design the change may favor it; independent examples check whether it extends further</span>
+      
+    </div>
+    <div class="q">
+      <p>Who should confirm that "branch directions" belongs on L?</p>
+      <span class="opt">The router, by re-running itself</span>
+      <span class="opt">The content owner of those pages</span>
+      <span class="opt">The visitor who challenged the route</span>
+      
+    </div>
+  <h2>4 · Worked example: the same corrections, different denominators</h2>
+  <p><code>correction_rate</code> returns the decided count, the unresolved count and an exact <code>Fraction</code>. It runs on today's statuses, on the same cases after the escalation is confirmed, and on a queue with no decisions. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the same corrections, different denominators
+from collections import Counter
+from fractions import Fraction
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def correction_rate(latest):
+    counts = Counter(latest)
+    decided = counts[&quot;confirmed&quot;] + counts[&quot;corrected&quot;]
+    fraction = Fraction(counts[&quot;corrected&quot;], decided) if decided else None
+    return decided, len(latest) - decided, fraction
+
+today = [&quot;corrected&quot;, &quot;confirmed&quot;, &quot;pending&quot;,
+         &quot;corrected&quot;, &quot;escalated&quot;, &quot;corrected&quot;]
+later = [&quot;corrected&quot;, &quot;confirmed&quot;, &quot;pending&quot;,
+         &quot;corrected&quot;, &quot;confirmed&quot;, &quot;corrected&quot;]
+queue = [&quot;pending&quot;, &quot;pending&quot;, &quot;escalated&quot;]
+for name, latest in [(&quot;today&quot;, today), (&quot;later&quot;, later), (&quot;queue&quot;, queue)]:
+    decided, open_cases, fraction = correction_rate(latest)
+    print(name, decided, open_cases, fraction)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The number of corrections never changes: three in both <code>today</code> and <code>later</code>. Only the denominator grows, so the fraction falls from 3/4 to 3/5. The queue with no decisions reports <code>None</code> and three open cases, which is the work the lead needs to see. None of these numbers says how often the router is wrong across all lookups, because unchallenged requests never appear in the list.</p>
+  <p>Now add <code>"corrected"</code> to <code>queue</code> and predict its line before you run it.</p>
+  <h2>5 · Learning from reviews on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What is the honest way to report "three of four"?</p>
+      <span class="opt">The router is wrong 75 percent of the time</span>
+      <span class="opt">Reviewers corrected 3 of the 4 challenged cases with a decision; 2 more are unresolved</span>
+      <span class="opt">The router is right 25 percent of the time</span>
+      
+    </div>
+  <table>
+    <tr><th>Quantity</th><th>Today's example</th><th>What it describes</th></tr>
+    <tr><td>decided</td><td>4</td><td>confirmed plus corrected</td></tr>
+    <tr><td>unresolved</td><td>2</td><td>pending plus escalated, still owned by someone</td></tr>
+    <tr><td>correction fraction</td><td>3/4</td><td>corrections among decided challenged cases only</td></tr>
+    <tr><td>all lookups</td><td>unknown</td><td>needs a sample of unchallenged cases</td></tr>
+    <tr><td>held-aside cases</td><td>separate set</td><td>checks a proposed rule fairly</td></tr>
+  </table>
+  <p>The rule for the day: <strong>report a correction fraction with its denominator and its unresolved cases, and never read challenged cases as all requests.</strong></p>
+  <p><strong>Independent practice</strong> Write a helper that accepts a mapping from case token to latest status and returns the decided, corrected and unresolved counts. Test an empty mapping and an all-pending mapping. Add a comment with a plan for evaluating a sample of unchallenged synthetic questions, and explain why using the corrected examples both to design and to evaluate a change would overstate the evidence.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write an update for the lead that reports the observed fraction with its denominator, names the unresolved work and identifies who should test a proposed change.</strong> Save your answer to <code>submissions/lesson_138_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Counter objects</a> in the <code>collections</code> documentation. Check what a <code>Counter</code> returns for a missing key. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-049, a review disposition function, is due <strong>Wed Jul 7, 11:59 p.m. CT</strong>. The Pack 46 lab, a Meridian review history with transitions and counts, and the Pack 46 quiz are on <strong>Sat Nov 13</strong>. Pack 47 starts on Wed Jul 7 with <a href="../week_47/class_139.html">Lesson 139: define the governed system</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+</div>
+
+
+</body></html>

@@ -19,18 +19,53 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L132 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L132 · Compare costs and coverage</h1>
-<p>Friday, Jun 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Fewer referrals at what cost?</h2>
-<p>A candidate routes more questions automatically but sometimes sends a visitor to the wrong page. Recall which cases an automatic-only matrix leaves out. Today you will measure coverage, compare two policies on identical inputs and test whether a cost assumption changes the recommendation.</p>
-<h2>3–9 min · Set the assumptions first</h2>
-<p>Coverage is automatic decisions divided by all eligible cases. For this exercise, eligible questions have true labels H or L. Predictions may also be DESK. Count a desk offer separately even if nobody accepts it. These fixtures represent invented outputs of a proposed system. We have no evidence about a deployed model.</p>
-<p>Assign one classroom cost unit per desk offer and a variable cost per wrong page. Correct routes add zero. These weights express priorities for comparison. Actual staffing costs would depend on uptake and handling time. Keep counts visible so the director can challenge the weights.</p>
-<h2>9–16 min · Compare two fixed policies</h2>
-<p>All columns below use the same case order. Predict which policy has higher coverage and which is cheaper when a wrong page costs four units.</p>
+<div>
+  <p>Python University · Pack 44 · Lesson 132 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 132: Compare costs and coverage</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_132_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jun 25, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 131 (precision, recall and their denominators), Lesson 130 (the confusion matrix) and Lesson 126 (abstaining with a desk offer). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Compute automatic coverage, and count desk offers separately from wrong pages.</li>
+    <li>Compare two policies on identical, aligned inputs.</li>
+    <li>Turn stated cost weights into a total, and keep the counts beside it.</li>
+    <li>Find the weight at which the cheaper policy changes.</li>
+    <li>Explain why invented fixtures cannot justify adopting a real classifier.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 131, four true H cases gave two H, one L and one DESK. What was recall over the automatic decisions only, and what was it over all four hours questions?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: fewer referrals at what cost?</h2>
+  <p>A candidate router handles more questions automatically, so fewer visitors are sent to the desk. It also sometimes sends a visitor to the wrong page. Recall from Lesson 131 which cases an automatic-only matrix leaves out: the desk offers.</p>
+  <p>The director must choose between the baseline and the candidate. Today you'll measure <strong>coverage</strong>, compare the two policies on identical inputs, and test whether a cost assumption changes the recommendation. Remember that the candidate's outputs are invented for the classroom: we have no evidence about any deployed model.</p>
+  <h2>1 · Set the assumptions first</h2>
+  <p><strong>Coverage</strong> is automatic decisions divided by all eligible cases. For this exercise, eligible questions have true labels H or L, and predictions may also be DESK. Count a desk offer <strong>separately</strong>, even if nobody accepts it.</p>
+  <p>Assign one classroom cost unit per desk offer and a variable cost per wrong page. Correct routes add zero. These weights express <strong>priorities</strong> for comparison, not measured money. Real staffing costs would depend on how many visitors accept the offer and how long each takes to handle. Keep the counts visible so the director can challenge the weights.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A router makes six automatic choices in eight eligible cases. What is its coverage?</p>
+      <span class="opt">6/6, because coverage counts only automatic choices</span>
+      <span class="opt">6/8, three quarters</span>
+      <span class="opt">2/8, the share sent to the desk</span>
+      
+    </div>
+    <div class="q">
+      <p>Why keep desk offers separate from wrong automatic routes?</p>
+      <span class="opt">Because a desk offer is always free</span>
+      <span class="opt">Because desk offers can't be counted</span>
+      <span class="opt">The service declined to choose, and referral work and wrong answers can carry different costs</span>
+      
+    </div>
+  <h2>2 · Compare two fixed policies</h2>
+  <p>All three lists below use the same case order. Predict which policy has higher coverage and which is cheaper when a wrong page costs four units.</p>
 <pre>truth = ["H", "L", "H", "L"]
 base = ["H", "DESK", "DESK", "L"]
 trial = ["H", "H", "H", "L"]
@@ -39,16 +74,104 @@ for routes in (base, trial):
     offers = routes.count("DESK")
     wrong = sum(p != "DESK" and p != t for t, p in zip(truth, routes))
     print(1 - offers / len(truth), wrong, 4 * wrong + offers)</pre>
-<p>The baseline covers half the questions with two offers and no wrong pages. The candidate covers all four with one wrong page. The scores are two and four. At one unit per wrong page, the candidate would cost one and the baseline two. This reversal makes the cost choice part of the recommendation.</p>
-<h2>16–22 min · Check alignment</h2>
-<p>Ordinary zip stops at the shorter input. The assertion documents an assumption in this fixed example. For unfamiliar inputs, reject mismatched lengths explicitly before scoring. Equal lengths still allow reordered records. Explain how matching by case ID would help, and why you must reject duplicate IDs before indexing.</p>
-<h2>22–28 min · Find a decision boundary</h2>
-<p>Write a loop over integer wrong-page costs from zero through five. Print the cheaper policy or a tie for each weight. Then try a policy that refers every case. Report automatic coverage and whether automatic accuracy can be measured. List one measurement you would need to turn a desk offer into an estimate of staff time.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe one priority that favors each policy. State why these four fictional predictions cannot justify adopting a real classifier.</p>
-<p>Save your answer as <code>lesson_132_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Each printed line shows coverage, wrong pages and total cost. <code>wrong</code> adds up Booleans: <code>True</code> counts as 1, and a case counts only when the route is automatic <strong>and</strong> differs from the truth.</p>
+  <p>The baseline prints <code>0.5 0 2</code>: it covers half the questions, with two offers and no wrong pages, for a cost of two. The candidate prints <code>1.0 1 4</code>: it covers all four, but sends one location question to the hours page, for a cost of four. At <strong>one</strong> unit per wrong page, the candidate would cost one and the baseline two. The ranking reverses, so the cost choice is part of the recommendation, not a detail.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>At a wrong-page cost of four, which policy is cheaper?</p>
+      <span class="opt">The baseline: 2 units against 4</span>
+      <span class="opt">The candidate: it covers every case</span>
+      <span class="opt">They tie</span>
+      
+    </div>
+    <div class="q">
+      <p>At a wrong-page cost of one, what are the two totals?</p>
+      <span class="opt">Baseline 1, candidate 2</span>
+      <span class="opt">Both 2</span>
+      <span class="opt">Baseline 2, candidate 1</span>
+      
+    </div>
+  <h2>3 · Diagnose: check the alignment</h2>
+  <p>Ordinary <code>zip</code> stops at the <strong>shorter</strong> input, with no error. If <code>routes</code> lost its last case, the comparison would silently score three cases while the coverage line still divided by four. The <code>assert</code> documents an assumption in this fixed example. For unfamiliar inputs, reject mismatched lengths explicitly before scoring; <code>zip(..., strict=True)</code> raises <code>ValueError</code> when the lengths differ.</p>
+  <p>Equal lengths are not enough, though. Two lists of the same length can still hold records in different orders, so case 3 of the truth might be scored against case 3 of some other ordering. Matching by <strong>case ID</strong> fixes that: store each policy as a mapping from ID to route, and look each truth ID up. Before you build such a mapping, reject <strong>duplicate IDs</strong>, because a dictionary keeps only the last value for a repeated key and would silently drop a case.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>truth</code> has four labels and <code>routes</code> has three. What does ordinary <code>zip(truth, routes)</code> do?</p>
+      <span class="opt">Raises <code>ValueError</code></span>
+      <span class="opt">Pads the shorter list with <code>None</code></span>
+      <span class="opt">Stops after three pairs, without any error</span>
+      
+    </div>
+    <div class="q">
+      <p>Why must duplicate case IDs be rejected before records go into a dictionary?</p>
+      <span class="opt">Dictionaries can't store string keys twice in a row</span>
+      <span class="opt">A repeated key keeps only its last value, so one case silently disappears</span>
+      <span class="opt">Duplicates make <code>zip</code> raise an error</span>
+      
+    </div>
+  <h2>4 · Worked example: find the decision boundary</h2>
+  <p>This version counts offers and wrong pages in one loop, checks alignment with <code>strict=True</code>, and tries every integer wrong-page cost from zero through five. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: where does the cheaper policy change?
+truth = [&quot;H&quot;, &quot;L&quot;, &quot;H&quot;, &quot;L&quot;]
+base = [&quot;H&quot;, &quot;DESK&quot;, &quot;DESK&quot;, &quot;L&quot;]
+trial = [&quot;H&quot;, &quot;H&quot;, &quot;H&quot;, &quot;L&quot;]
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#zip">Python 3.12 · zip</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def cost(routes, weight):
+    offers = 0
+    wrong = 0
+    for t, p in zip(truth, routes, strict=True):
+        if p == &quot;DESK&quot;:
+            offers += 1
+        elif p != t:
+            wrong += 1
+    return weight * wrong + offers
+
+for weight in range(6):
+    b, t = cost(base, weight), cost(trial, weight)
+    cheaper = &quot;base&quot; if b &lt; t else &quot;trial&quot; if t &lt; b else &quot;tie&quot;
+    print(weight, b, t, cheaper)
+
+print(list(zip(truth, [&quot;H&quot;, &quot;H&quot;])))
+try:
+    cost([&quot;H&quot;, &quot;H&quot;], 4)
+except ValueError as error:
+    print(&quot;rejected:&quot;, error)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The baseline always costs two, because its two offers don't depend on the weight. The candidate costs exactly the weight, because it has one wrong page. Below a weight of two the candidate is cheaper, at two they tie, and above two the baseline wins. That boundary is what the director should see: the recommendation depends on how much a wrong page is assumed to cost. The last two lines show ordinary <code>zip</code> quietly dropping cases, and <code>strict=True</code> refusing the short list.</p>
+  <p>Now change the desk cost from one unit to two (<code>2 * offers</code>). Predict the new boundary before you run it.</p>
+  <h2>5 · Coverage and cost on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The cheaper policy changes when the wrong-page weight doubles. What should the director see?</p>
+      <span class="opt">Only the ranking under the larger weight, since it is more cautious</span>
+      <span class="opt">Only the cheaper total, to keep the briefing short</span>
+      <span class="opt">Both rankings, the counts and the weight assumptions behind them</span>
+      
+    </div>
+  <table>
+    <tr><th>Quantity</th><th>How to compute it</th><th>What to remember</th></tr>
+    <tr><td>coverage</td><td>automatic decisions / all eligible cases</td><td>DESK lowers it</td></tr>
+    <tr><td>desk offers</td><td>count of DESK routes</td><td>kept apart from wrong pages</td></tr>
+    <tr><td>wrong pages</td><td>automatic routes that differ from the truth</td><td>DESK is never "wrong"</td></tr>
+    <tr><td>total cost</td><td>weight × wrong + desk cost × offers</td><td>weights are priorities, not measurements</td></tr>
+    <tr><td>alignment</td><td>equal lengths, or better, matched case IDs</td><td>reject duplicates first</td></tr>
+  </table>
+  <p>The rule for the day: <strong>compare policies on the same aligned cases, keep offers and wrong pages as separate counts, and show how the ranking moves when the weights move.</strong></p>
+  <p><strong>Independent practice</strong> Extend the worked example with a third policy that refers every case to the desk. Report its automatic coverage, and say whether its automatic accuracy can be measured. Rerun the weight loop with all three policies and record the cheaper one at each weight. Finally, list one measurement you would need to turn a desk offer into an estimate of staff time.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe one priority that favors the baseline and one that favors the candidate. State why these four fictional predictions cannot justify adopting a real classifier.</strong> Save your answer to <code>submissions/lesson_132_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/functions.html#zip"><code>zip</code></a> in the built-in functions. Read the three ways it can treat inputs of different lengths, and find the example where <code>strict=True</code> raises <code>ValueError</code>. Pairs with Sections 3 and 4.</p>
+  <p><strong>Coming up:</strong> HW-047, precision and recall, is due <strong>Mon Jun 28, 11:59 p.m. CT</strong>. The Pack 44 lab, a Meridian classifier comparison matched by case ID under two cost assumptions, and the Pack 44 quiz are on <strong>Sat Oct 30</strong>. Before the lab, be ready to explain why referrals are counted separately from wrong automatic answers. Pack 45 starts on Mon Jun 28 with <a href="../week_45/class_133.html">Lesson 133: compare outcomes by channel</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#zip">Python 3.12 · zip</a></p>
+</div>
+
+
+</body></html>

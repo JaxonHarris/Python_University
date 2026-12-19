@@ -19,18 +19,61 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L130 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L130 · Build a confusion matrix</h1>
-<p>Wednesday, Jun 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A good score for the wrong reason</h2>
-<p>Imagine 95 location questions and five hours questions. A router sends everyone to the location page. How many routes are correct? How many hours questions reach their page? Today you will separate the two kinds of routing error and build a confusion matrix by hand.</p>
-<h2>3–9 min · Fix the meaning of positive</h2>
-<p>Use only questions that an independent reviewer has labeled H for hours or L for location. For this exercise every prediction is also H or L. The next lessons add desk offers. Call H positive. This is a counting convention, with no judgment about which question is more important.</p>
-<p>Draw a grid with true labels down the side and predicted labels across the top. An actual H predicted H is a true positive. An actual L predicted H is a false positive. An actual H predicted L is a false negative. An actual L predicted L is a true negative. In each name the word positive or negative describes the prediction.</p>
-<h2>9–16 min · Count the four cells</h2>
-<p>Before tracing the code, place a tally in your grid for every pair. The first item is always the reference label. The second is the prediction.</p>
+<div>
+  <p>Python University · Pack 44 · Lesson 130 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 130: Build a confusion matrix</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_130_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jun 23, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 129 (keeping claims tied to evidence), Lesson 126 (abstaining with a desk offer) and Lesson 120 (counting with <code>Counter</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Fix which label counts as positive before you count anything.</li>
+    <li>Name the four cells of a confusion matrix: true positive, false positive, false negative and true negative.</li>
+    <li>Count the cells from (reference, prediction) pairs with <code>Counter</code>, and check that they add up.</li>
+    <li>Explain why a high overall accuracy can hide a router that never finds the rare case.</li>
+    <li>Explain why reference labels must be assigned independently of the predictions.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 129, sources B1 and B2 say Bay closes at <code>18:00</code> and source B3 says <code>17:00</code>. What does <code>reply</code> return, and why doesn't the majority value win?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a good score for the wrong reason</h2>
+  <p>Meridian Library is considering a new FAQ router, and the director wants a fair comparison with the rules baseline before anything changes. The candidate predictions in this pack are <strong>invented teaching fixtures</strong>: no real model has been trained or measured.</p>
+  <p>Start with a warning. Imagine 95 location questions and five hours questions. A router sends everyone to the location page. How many routes are correct? How many hours questions reach the hours page? Write both numbers down before you read on.</p>
+  <p>The router is right 95 times out of 100, and it never helps a single visitor who asked about hours. One number hid two very different kinds of error. Today you'll separate those errors and build a <strong>confusion matrix</strong> by hand.</p>
+  <h2>1 · Fix the meaning of positive</h2>
+  <p>Use only questions that an independent reviewer has labeled <strong>H</strong> for hours or <strong>L</strong> for location. For this exercise every prediction is also H or L; the next two lessons add desk offers. Call H the <strong>positive</strong> class. That is a counting convention, not a judgment that hours questions matter more.</p>
+  <p>Draw a grid with the true labels down the side and the predicted labels across the top:</p>
+  <ul>
+    <li>An actual H predicted H is a <strong>true positive</strong> (TP).</li>
+    <li>An actual L predicted H is a <strong>false positive</strong> (FP).</li>
+    <li>An actual H predicted L is a <strong>false negative</strong> (FN).</li>
+    <li>An actual L predicted L is a <strong>true negative</strong> (TN).</li>
+  </ul>
+  <p>In each name, the word <em>positive</em> or <em>negative</em> describes the <strong>prediction</strong>, and <em>true</em> or <em>false</em> says whether the prediction matched the reference label.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>H is positive. A location question is routed to the hours page. Which cell grows?</p>
+      <span class="opt">True negative</span>
+      <span class="opt">False negative</span>
+      <span class="opt">False positive</span>
+      
+    </div>
+    <div class="q">
+      <p>An hours question is routed to the location page. Which cell grows?</p>
+      <span class="opt">False negative</span>
+      <span class="opt">False positive</span>
+      <span class="opt">True positive</span>
+      
+    </div>
+  <h2>2 · Count the four cells</h2>
+  <p>Before you trace the code, put a tally in your grid for every pair. The first item of each pair is always the <strong>reference</strong> label, and the second is the <strong>prediction</strong>.</p>
 <pre>from collections import Counter
 
 pairs = [("H", "H"), ("L", "H"), ("H", "L"),
@@ -39,16 +82,106 @@ counts = Counter(pairs)
 for actual in ("H", "L"):
     print(actual, counts[actual, "H"], counts[actual, "L"])
 print(sum(counts.values()))</pre>
-<p>The H row has two hits and one miss. The L row contains two mistaken hours routes and one correct location route. The diagonal contains three correct decisions in six cases. The off-diagonal cells describe the direction of each error. Swapping the axes would leave the diagonal unchanged but reverse the error counts.</p>
-<h2>16–22 min · Check the reference labels</h2>
-<p>Suppose an evaluator sees a candidate prediction before labeling a vague request and copies it. Explain how that could inflate the reported score. Label cases independently, document ambiguous ones and keep a separate set for final evaluation after choosing the rules.</p>
-<h2>22–28 min · Implement a matrix check</h2>
-<p>Write a function returning four counts in the order true positives, false positives, false negatives and true negatives. Test an empty list and a list containing only one kind of error. Verify that the cells sum to the number of valid input pairs. Decide how to reject an unexpected label.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Return to the 100-question opening example. Write its four counts and one sentence explaining why overall accuracy alone is inadequate.</p>
-<p>Save your answer as <code>lesson_130_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p><code>Counter(pairs)</code> counts each distinct tuple. <code>counts[actual, "H"]</code> looks up the tuple <code>(actual, "H")</code>, and a pair that never occurred counts as <code>0</code> instead of raising <code>KeyError</code>. So each printed row is one row of your grid: the actual label, then how many were predicted H, then how many were predicted L.</p>
+  <p>The H row prints <code>H 2 1</code>: two hits and one miss. The L row prints <code>L 2 1</code>: two location questions wrongly sent to hours and one correct location route. The last line prints <code>6</code>, one count per pair. The <strong>diagonal</strong> (TP and TN) holds three correct decisions in six cases. The off-diagonal cells tell you the <strong>direction</strong> of each error, which overall accuracy throws away.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In the grid from this code, how many false positives are there?</p>
+      <span class="opt">One</span>
+      <span class="opt">Two</span>
+      <span class="opt">Three</span>
+      
+    </div>
+    <div class="q">
+      <p>Why does <code>counts["L", "L"]</code> give a number even if no such pair had occurred?</p>
+      <span class="opt"><code>Counter</code> adds every possible pair when it is created</span>
+      <span class="opt">The loop only asks for keys that exist</span>
+      <span class="opt">A <code>Counter</code> returns <code>0</code> for a missing key instead of raising <code>KeyError</code></span>
+      
+    </div>
+  <h2>3 · Diagnose: two ways a matrix misleads</h2>
+  <p><strong>Swapped order.</strong> Suppose a teammate builds the pairs as (prediction, reference) instead. Count the same six decisions that way. The diagonal does not change, so the number correct is still three. The off-diagonal counts trade places, though: every false positive is reported as a false negative and the reverse. Here the code's two false positives and one false negative would be reported as one false positive and two false negatives, a different story about the router with no error message. State the order of each pair once, and keep to it.</p>
+  <p><strong>Copied labels.</strong> Suppose an evaluator sees the candidate's prediction before labeling a vague request, and simply copies it. Every copied case lands on the diagonal, so the reported score goes up without the router getting any better. To prevent that:</p>
+  <ul>
+    <li>label cases independently, before anyone sees the predictions,</li>
+    <li>document ambiguous cases instead of quietly picking an answer,</li>
+    <li>keep a separate set of cases for the final evaluation, used only after the rules are chosen.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>If the pairs were stored as (prediction, reference), what would stay the same?</p>
+      <span class="opt">The false positive count</span>
+      <span class="opt">The number of correct decisions on the diagonal</span>
+      <span class="opt">Nothing at all</span>
+      
+    </div>
+    <div class="q">
+      <p>Why should reference labels be assigned before anyone views the predictions?</p>
+      <span class="opt">So the matrix can be computed faster</span>
+      <span class="opt">Because <code>Counter</code> needs the labels in a fixed order</span>
+      <span class="opt">Seeing the proposed answer can sway the reviewer and inflate agreement</span>
+      
+    </div>
+  <h2>4 · Worked example: a checked matrix function</h2>
+  <p>This function returns the cells in a fixed order, TP, FP, FN, TN, and refuses any label other than H or L. It runs on a week of nine fixture cases, an empty list and a list of misses only. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: four cells, validated and reconciled
+from collections import Counter
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def matrix(pairs):
+    for actual, predicted in pairs:
+        if actual not in (&quot;H&quot;, &quot;L&quot;) or predicted not in (&quot;H&quot;, &quot;L&quot;):
+            raise ValueError(f&quot;unexpected pair {actual!r}, {predicted!r}&quot;)
+    counts = Counter(pairs)
+    return (counts[&quot;H&quot;, &quot;H&quot;], counts[&quot;L&quot;, &quot;H&quot;],
+            counts[&quot;H&quot;, &quot;L&quot;], counts[&quot;L&quot;, &quot;L&quot;])
+
+week = [(&quot;H&quot;, &quot;H&quot;), (&quot;L&quot;, &quot;L&quot;), (&quot;L&quot;, &quot;H&quot;), (&quot;H&quot;, &quot;L&quot;), (&quot;L&quot;, &quot;L&quot;),
+        (&quot;L&quot;, &quot;H&quot;), (&quot;L&quot;, &quot;L&quot;), (&quot;H&quot;, &quot;H&quot;), (&quot;L&quot;, &quot;L&quot;)]
+cells = matrix(week)
+print(&quot;week&quot;, cells, sum(cells) == len(week))
+print(&quot;correct&quot;, cells[0] + cells[3], &quot;of&quot;, len(week))
+print(&quot;empty&quot;, matrix([]))
+print(&quot;misses only&quot;, matrix([(&quot;H&quot;, &quot;L&quot;), (&quot;H&quot;, &quot;L&quot;)]))
+try:
+    matrix([(&quot;H&quot;, &quot;DESK&quot;)])
+except ValueError as error:
+    print(&quot;rejected:&quot;, error)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The week has two hits, two location questions sent to hours, one missed hours question and four correct location routes. The four cells add up to the nine pairs, which is the reconciliation check: if they ever disagree, some pair was dropped or counted twice. The empty list gives four zeros instead of crashing. The list of misses fills only the FN cell. <code>DESK</code> is not a valid prediction yet, so the function raises <code>ValueError</code> instead of silently ignoring it.</p>
+  <p>Now reverse each pair in <code>week</code> so that the prediction comes first, and predict the new tuple before you run it. Which two cells swap?</p>
+  <h2>5 · The confusion matrix on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A router labels all 100 cases correctly except for its five hours questions, which it sends to location. Which statement is accurate?</p>
+      <span class="opt">Accuracy is 95%, so the router serves hours questions well</span>
+      <span class="opt">Accuracy is 95%, yet it finds none of the hours questions</span>
+      <span class="opt">Accuracy can't be computed without a desk option</span>
+      
+    </div>
+  <table>
+    <tr><th>Actual</th><th>Predicted</th><th>Cell</th></tr>
+    <tr><td>H</td><td>H</td><td>true positive (TP)</td></tr>
+    <tr><td>L</td><td>H</td><td>false positive (FP)</td></tr>
+    <tr><td>H</td><td>L</td><td>false negative (FN)</td></tr>
+    <tr><td>L</td><td>L</td><td>true negative (TN)</td></tr>
+    <tr><td>any</td><td>any</td><td>TP + FP + FN + TN = number of valid pairs</td></tr>
+  </table>
+  <p>The rule for the day: <strong>fix the positive class and the order of each pair before you count. Report all four cells, not just the diagonal, and label the cases before you see the predictions.</strong></p>
+  <p><strong>Independent practice</strong> Write your own function that returns the four counts in the order TP, FP, FN, TN. Test an empty list and a list containing only one kind of error, such as two false positives. Check that the cells sum to the number of valid input pairs. Decide how to reject an unexpected label, and write one sentence explaining your choice.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Return to the 100-question opening example. Write its four counts, TP, FP, FN and TN, and explain why overall accuracy alone is inadequate.</strong> Save your answer to <code>submissions/lesson_130_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Counter objects</a> in the <code>collections</code> documentation. Find the sentence explaining that a missing element counts as zero, and look at <code>total()</code>, which could replace <code>sum(counts.values())</code>. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-047, precision and recall, is due <strong>Mon Jun 28, 11:59 p.m. CT</strong>. On Thu Jun 24, continue with <a href="class_131.html">Lesson 131: check the denominators</a>, which turns these cells into precision and recall.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+</div>
+
+
+</body></html>
