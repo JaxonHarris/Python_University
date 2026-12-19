@@ -2,7 +2,11 @@
 
 The friendliest way in is the course home: open **index.html** in the course's
 top folder. It shows what's up next, a searchable map of every stage and pack,
-and opens Markdown guides in a readable offline reader (read.html). After
+and opens Markdown guides in a readable offline reader (read.html). Homework,
+labs and other starter files open in code.html with a Save .py button. Ticks,
+quiz scores and scores you enter are kept in this browser's local storage
+(clearing site data removes them); the course home turns them into a pace
+warning, a running grade and review suggestions. After
 editing any .md file or the calendar, run `python3 tools/build_course_home.py`
 and `python3 tools/add_lesson_nav.py` so the home page and lesson bars stay current.
 
