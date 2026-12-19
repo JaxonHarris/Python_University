@@ -1,31 +1,118 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L147 · Defend a reversible decision</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L147 · Defend a reversible decision</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 49</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L147 · Defend a reversible decision</h1>
-<p>Monday, Jul 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Your final classroom review</h2>
-<p>The director asks, “What evidence would change your mind?” Recall the most consequential assumption in your staffing brief. Today you will defend a recommendation, revise it when the evidence changes and leave a clear record for a second reviewer.</p>
-<h2>3–9 min · Prepare a decision someone else can inspect</h2>
-<p>Start with the requested action and the alternative. Give one measured result with its denominator and version. Explain the consequence for visitors. State the remaining uncertainty, the owner of the next check and a condition that would reverse your recommendation.</p>
-<p>A technically accurate report can still be hard to use if the decision is buried in test output. Put the result the director needs first. Keep reproducible details in a separate evidence appendix. Avoid promising that a rehearsed fallback will work under every future condition.</p>
-<h2>9–16 min · Inspect a rehearsal brief</h2>
-<p>Predict which items will be flagged. The checklist examines whether a section has text. Decide what kind of review is needed after the list is clear.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 49 · Lesson 147 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 147: Defend a reversible decision</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_147_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jul 19, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 146 (challenging a change of version), Lesson 145 (tracing a claim to its evidence) and Lesson 144 (writing a decision brief). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Put the decision first in a briefing, and keep reproducible details in an evidence appendix.</li>
+    <li>Use <code>enumerate</code> to number checklist items and report the ones left blank.</li>
+    <li>Explain why a complete checklist doesn't prove a recommendation is defensible.</li>
+    <li>Separate historical facts about one version from claims about a new one that still need evidence.</li>
+    <li>Keep a decision log that preserves earlier decisions and the reason for each revision.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;appeal&quot;, &quot;fallback&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 146, which mandatory check was a gap on C, and which one failed? Why wasn't rerunning the gap enough?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> On C, <strong>appeal</strong> was a gap: its only pass was observed on B. <strong>Fallback</strong> had a current observation, and it failed. Rerunning the appeal check alone would close the gap but leave the known recovery problem, so the old reader still couldn't be relied on.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: your final classroom review</h2>
+  <p>This is the last lesson of the weekday sequence. In the rehearsal, the director listens to your staffing brief from Lesson 144 and asks one question: <strong>"What evidence would change your mind?"</strong> Before you read on, write down the most consequential assumption in that brief.</p>
+  <p>Today you'll defend a recommendation, revise it when the evidence changes and leave a clear record for a second reviewer. Everything is still a fictional rehearsal: no live system changes, and the director, not you, makes the decision.</p>
+  <h2>1 · Prepare a decision someone else can inspect</h2>
+  <p>Build the briefing in this order:</p>
+  <ul>
+    <li>the requested action, and the alternative,</li>
+    <li>one measured result, with its denominator and version,</li>
+    <li>the consequence for visitors,</li>
+    <li>the remaining uncertainty and the owner of the next check,</li>
+    <li>a condition that would <strong>reverse</strong> your recommendation.</li>
+  </ul>
+  <p>A technically accurate report can still be hard to use if the decision is buried in test output. Put the result the director needs first. Keep reproducible details, such as evidence IDs, case counts and versions, in a separate <strong>evidence appendix</strong> that a reviewer can follow.</p>
+  <p>Be careful with promises. A fallback that worked in rehearsal was checked under the conditions you tested. Don't promise that it will work under every future condition; say what was checked and when it should be checked again.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Which opening line best serves the director?</p>
+      <span class="opt">"We ran 20 version C examples across two interfaces and logged each route."</span>
+      <span class="opt" data-correct="1">"Hold the kiosk trial and keep the current menu: two of 20 version C examples were routed wrongly."</span>
+      <span class="opt">"The results are mixed, so more analysis may be needed."</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which statement about the fallback belongs in the briefing?</p>
+      <span class="opt">"The static menu will work under any future condition."</span>
+      <span class="opt">"The fallback is safe, so no owner is needed."</span>
+      <span class="opt" data-correct="1">"In rehearsal, the static menu opened without the reader and reached the desk option; the desk lead rechecks it before any trial."</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Inspect a rehearsal brief</h2>
+  <p>The checklist below only examines whether each section has text. Predict which items will be flagged. Then decide what kind of review is needed once the list is clear.</p>
 <pre>brief = {"decision": "Hold the kiosk trial.",
          "evidence": "Two wrong routes in 20 version C examples.",
          "alternative": "Keep the current menu.",
@@ -34,41 +121,219 @@ sections = ["decision", "evidence", "alternative", "owner", "recheck"]
 for number, name in enumerate(sections, start=1):
     if not brief.get(name, "").strip():
         print(number, name)</pre>
-<p>The fifth item is blank. A useful replacement might require the lead to rerun the two failed examples and a fresh kiosk sample before the next review. A filled field can still be vague. Another person must judge whether the check addresses the actual risk.</p>
-<h2>16–22 min · Take a challenge</h2>
-<p>Suppose both known examples now pass on D, but no fresh cases were reviewed and D’s export includes an unexpected field. Write down which claims about C remain historical facts, which claims about D need more evidence and which owner should investigate the new field. Explain why passing the two known examples is insufficient.</p>
-<h2>22–28 min · Rehearse the handoff</h2>
-<p>Write a helper that lists blank or missing sections without returning their content. Test a complete mapping and one with only whitespace in the evidence field. Then give a 60-second briefing aloud or write a short transcript. Invite a challenge about capacity, privacy or rollback. Revise one sentence and preserve the reason for the change.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write the decision you can defend today, a fact that would reverse it and the first step a reviewer could take to reproduce your evidence. Keep this ticket with your capstone preparation.</p>
-<p>Save your answer as <code>lesson_147_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#enumerate">Python 3.12 · Enumerating a sequence</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_147_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p><code>enumerate(sections, start=1)</code> pairs each name with a number starting at 1, so the numbers match how a person counts the items. <code>brief.get(name, "")</code> treats a missing section like an empty one, and <code>.strip()</code> removes spaces, so a field holding only <code>" "</code> counts as blank. Only one line prints: <code>5 recheck</code>.</p>
+  <p>The fifth item needs real content. A useful replacement might require the desk lead to rerun the two failed examples and a fresh kiosk sample before the next review. But a filled field can still be vague or wrong. "Check things again" would pass this checklist. Another person must judge whether each answer addresses the actual risk.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What would the loop print if <code>"owner"</code> were deleted from <code>brief</code> instead?</p>
+      <span class="opt">Nothing new: <code>get</code> raises no error, so the owner is skipped</span>
+      <span class="opt" data-correct="1"><code>4 owner</code> and then <code>5 recheck</code></span>
+      <span class="opt">A <code>KeyError</code> for <code>"owner"</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>The checklist prints nothing for a new brief. Does that prove the recommendation is defensible?</p>
+      <span class="opt">Yes: every section has an answer</span>
+      <span class="opt" data-correct="1">No: nonempty text can still be vague or inaccurate, so a reviewer must inspect the evidence and reasoning</span>
+      <span class="opt">Yes, as long as the owner signs it</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Take a challenge</h2>
+  <p>New evidence arrives. Both known failing examples now pass on version <strong>D</strong>. No fresh cases were reviewed, and D's export includes an <strong>unexpected field</strong>.</p>
+  <p>Sort the claims before you say anything:</p>
+  <ul>
+    <li><strong>Historical facts about C</strong> stay true: two of 20 version C examples were routed wrongly. A later version doesn't change what C did.</li>
+    <li><strong>Claims about D</strong> need more evidence. Passing the two known examples shows that the change fixed those cases. It doesn't show that the change generalizes, so a fresh, independent sample is needed.</li>
+    <li><strong>The unexpected field</strong> belongs to the privacy owner, who checks export fields. Nobody should widen the trial until that owner explains it.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Why aren't the two corrected examples enough to recommend D?</p>
+      <span class="opt" data-correct="1">The change may only fix the known examples; fresh, independent cases test whether it generalizes</span>
+      <span class="opt">Two examples are always too few for any claim</span>
+      <span class="opt">D must be tested on version C's records first</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>What happens to the statement "two of 20 version C examples were routed wrongly" now that D exists?</p>
+      <span class="opt">It should be deleted, because C is no longer proposed</span>
+      <span class="opt">It should be rewritten to describe D</span>
+      <span class="opt" data-correct="1">It stays in the record as a historical fact about C</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a decision log</h2>
+  <p>When a recommendation changes, keep the earlier entry and add a new one with its reason. This log stores each decision with a reason and a reversal condition, then prints the history with <code>enumerate</code>. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a decision log that keeps earlier decisions
+log = []
+
+def revise(decision, reason, reverse_if):
+    log.append({"decision": decision, "reason": reason,
+                "reverse_if": reverse_if})
+
+revise("Hold the kiosk trial.",
+       "Two wrong routes in 20 version C examples.",
+       "Fresh kiosk cases pass on a corrected version.")
+revise("Keep holding; review version D.",
+       "Both known examples pass on D, but no fresh cases yet.",
+       "A fresh kiosk sample passes and the export field is explained.")
+for number, entry in enumerate(log, start=1):
+    print(f"{number}. {entry['decision']} Because: {entry['reason']}")
+print("Reverse when:", log[-1]["reverse_if"])
+print(len(log), log[0]["decision"])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>revise</code> appends; it never overwrites. The first decision is still <code>log[0]</code> after the revision, so a second reviewer can see what was known at each stage and why the recommendation moved. <code>log[-1]</code> is always the current decision, and its reversal condition answers the director's question directly. Notice that the second entry is still a hold: the new evidence changed the reason, not yet the action.</p>
+  <p>Now add a third entry for the day a fresh kiosk sample passes on D. Predict the last line before you run it.</p>
+  <h2>5 · A defensible decision on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A later report changes the recommendation. Why keep the earlier decision in the log?</p>
+      <span class="opt">So the director can choose whichever decision they prefer</span>
+      <span class="opt" data-correct="1">It records what was known at each stage and explains the reason for the revision</span>
+      <span class="opt">Because deleting entries from a list raises an error</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Part of the record</th><th>What it gives a second reviewer</th></tr>
+    <tr><td>Decision first</td><td>the action the director is asked to take</td></tr>
+    <tr><td>Measured result</td><td>a count, a denominator and a version</td></tr>
+    <tr><td>Evidence appendix</td><td>IDs and inputs to reproduce the count</td></tr>
+    <tr><td>Owner and recheck</td><td>who checks what next, and when</td></tr>
+    <tr><td>Reversal condition</td><td>the fact that would change the decision</td></tr>
+    <tr><td>Decision log</td><td>earlier decisions, kept, with reasons</td></tr>
+  </table>
+  <p>The rule for the day: <strong>lead with the decision, say what would reverse it and keep every earlier decision with its reason. A complete checklist is where review starts, not where it ends.</strong></p>
+  <p><strong>Independent practice</strong> Write a helper that lists blank or missing sections by name without returning their content. Test it with a complete mapping and with one where the evidence field holds only whitespace. Then give a 60-second briefing aloud, or write a short transcript, and invite a challenge about capacity, privacy or rollback. Revise one sentence in response, and keep the reason for the change in your log.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In three sentences: <strong>Write the decision you can defend today, a fact that would reverse it and the first step a reviewer could take to reproduce your evidence.</strong> Save your answer to <code>submissions/lesson_147_exit.txt</code>, and keep it with your capstone preparation.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 5 minutes): the entry for <a href="https://docs.python.org/3.12/library/functions.html#enumerate"><code>enumerate</code></a> in the Python 3.12 built-in functions. Read what the <code>start</code> argument changes, and the equivalent generator shown in the entry. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-052, evidence references, is due <strong>Tue Jul 20, 11:59 p.m. CT</strong>. The Pack 49 lab, a Meridian decision rehearsal, and the Pack 49 quiz are on <strong>Sat Dec 4</strong>. This is the last weekday lesson of the course. After the lab and quiz, begin the <a href="../stage_05/project.md">Stage 5 capstone: should Meridian pilot an AI router?</a>, allowing eight 45–60 minute blocks, then take the <a href="../stage_05/final.html">internal cumulative final</a> on Packs 1–49.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/functions.html#enumerate">Python 3.12 · Enumerating a sequence</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "147";
+  const traces = ["1. Hold the kiosk trial. Because: Two wrong routes in 20 version C examples.\n2. Keep holding; review version D. Because: Both known examples pass on D, but no fresh cases yet.\nReverse when: A fresh kiosk sample passes and the export field is explained.\n2 Hold the kiosk trial.\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L147", "at": 147, "total": 147, "pack": 49, "guide": "lessons/week_49/README.md", "prev": {"short": "L146", "title": "L146 · Challenge a change of version", "path": "lessons/week_49/class_146.html"}, "next": null, "task": null} replaced by that lesson's place in the course. */

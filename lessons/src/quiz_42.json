@@ -1,0 +1,242 @@
+{
+ "pack": 42,
+ "title": "Decide when a router should abstain",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Scope and baseline": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Normalization": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Abstention and reporting": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "The routing boundary",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "What H means",
+     "prompt": "What decision does the menu make when it returns `H`?",
+     "parts": [
+      {
+       "label": "Decision",
+       "check": "patterns",
+       "patterns": [
+        "hours"
+       ],
+       "sample": "It selects the public hours page"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "It selects the public hours page. The menu does not determine the actual opening times."
+    },
+    {
+     "id": "Q2",
+     "title": "No visitor history",
+     "prompt": "Why exclude visitor history from this baseline?",
+     "parts": [
+      {
+       "label": "What the destination depends on",
+       "check": "patterns",
+       "patterns": [
+        "select|phrase|choice|menu|option"
+       ],
+       "sample": "The selected phrase alone"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "The destination depends on the selected phrase alone. History adds unnecessary information."
+    },
+    {
+     "id": "Q3",
+     "title": "Change a booking",
+     "prompt": "How should a request to change a booking be handled?",
+     "parts": [
+      {
+       "label": "Handling",
+       "check": "patterns",
+       "patterns": [
+        "desk"
+       ],
+       "sample": "Offer the desk option"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Offer the desk option. The router has no authority to change reservations."
+    }
+   ]
+  },
+  {
+   "title": "A repeatable baseline",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Both sides of the lookup",
+     "prompt": "Why use the same normalization on both sides of a lookup?",
+     "parts": [
+      {
+       "label": "Why",
+       "check": "patterns",
+       "patterns": [
+        "same|match|equivalent|identical"
+       ],
+       "sample": "Equivalent spellings must reach the same key"
+      },
+      {
+       "label": "What goes wrong otherwise",
+       "explain": true
+      }
+     ],
+     "model": "Equivalent spellings must reach the same key. Different processing can hide a match."
+    },
+    {
+     "id": "Q5",
+     "title": "An all-whitespace string",
+     "prompt": "What happens to an all-whitespace string after `split` without arguments and a single-space `join`?",
+     "code": "\" \".join(\"   \".split())",
+     "parts": [
+      {
+       "label": "Result",
+       "check": "patterns",
+       "patterns": [
+        "empty|^\\W*(''|\"\")\\W*$|blank|nothing"
+       ],
+       "sample": "It becomes an empty string"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "It becomes empty, `\"\"`. No non-whitespace pieces remain, so there is nothing to join."
+    },
+    {
+     "id": "Q6",
+     "title": "One phrase, two pages",
+     "prompt": "Why reject a normalized phrase assigned to two different pages?",
+     "parts": [
+      {
+       "label": "Problem",
+       "check": "patterns",
+       "patterns": [
+        "conflict|ambig|disagree|two (different )?(meanings|pages|destinations)|contradict"
+       ],
+       "sample": "The key has conflicting meanings"
+      },
+      {
+       "label": "What overwriting would do",
+       "explain": true
+      }
+     ],
+     "model": "The key has conflicting meanings. Overwriting a value would hide the disagreement."
+    }
+   ]
+  },
+  {
+   "title": "Abstaining honestly",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Aliases for one page",
+     "prompt": "Two known aliases point to one page. How many distinct destinations remain?",
+     "parts": [
+      {
+       "label": "Distinct destinations",
+       "check": "exact",
+       "accept": [
+        "1",
+        "one"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "One. A set collapses identical page IDs."
+    },
+    {
+     "id": "Q8",
+     "title": "Known plus unknown",
+     "prompt": "A known choice arrives with an unknown one. Why abstain?",
+     "parts": [
+      {
+       "label": "Why",
+       "check": "patterns",
+       "patterns": [
+        "partial|ignor|unsupported|part of|unknown|not (all )?(supported|known)"
+       ],
+       "sample": "A partial match would ignore part of the request"
+      },
+      {
+       "label": "What the rule requires",
+       "explain": true
+      }
+     ],
+     "model": "A partial match can ignore part of the request. The rule requires all choices to be supported."
+    },
+    {
+     "id": "Q9",
+     "title": "What DESK means",
+     "prompt": "Does a `DESK` label mean a staff member has been notified?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. The label offers an option and triggers no communication."
+    },
+    {
+     "id": "Q10",
+     "title": "Beyond zero errors",
+     "prompt": "A router abstains on all cases and has zero wrong automatic routes. What else should be reported?",
+     "parts": [
+      {
+       "label": "Also report",
+       "check": "patterns",
+       "patterns": [
+        "coverage|referral|desk|offer|automatic|abstain"
+       ],
+       "sample": "Coverage and referrals"
+      },
+      {
+       "label": "Why zero errors is not enough",
+       "explain": true
+      }
+     ],
+     "model": "Report coverage and referrals. With no automatic choices, the error count alone says little about usefulness."
+    }
+   ]
+  }
+ ]
+}

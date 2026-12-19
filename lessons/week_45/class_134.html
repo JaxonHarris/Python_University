@@ -1,72 +1,319 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L134 · Stress-test a small sample</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L134 · Stress-test a small sample</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 45</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L134 · Stress-test a small sample</h1>
-<p>Tuesday, Jun 29, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · How much can one case matter?</h2>
-<p>The kiosk recorded two referrals in four requests. The web recorded fifty in a hundred. Recall how to compare those fractions. Today you will quantify the effect of changing just one decision and distinguish that calculation from a prediction about future requests.</p>
-<h2>3–9 min · Hold the denominator fixed</h2>
-<p>In a group of n requests, changing one automatic route to a referral increases the referral fraction by one divided by n. This assumes an automatic case exists to change. Changing a referral back moves the same distance in the opposite direction when a referral exists. Adding a new observation instead would change the denominator too.</p>
-<p>A movement from 50 percent to 75 percent is 25 percentage points. Relative to the original 50 percent, it is a 50 percent increase. Label your units. A small denominator lets one case shift the rate substantially.</p>
-<h2>9–16 min · Keep the arithmetic exact</h2>
-<p>Fraction represents a ratio of integers exactly. Predict both new rates and the differences in percentage points.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 45 · Lesson 134 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 134: Stress-test a small sample</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_134_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jun 29, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 133 (comparing outcomes by channel), Lesson 131 (checking the denominators) and Lesson 132 (comparing costs and coverage). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Calculate how far one changed decision moves a rate when the denominator is fixed.</li>
+    <li>Tell percentage points apart from a relative percent change, and label both.</li>
+    <li>Use <code>Fraction</code> to keep rate arithmetic exact.</li>
+    <li>Apply a local sparse-evidence flag without treating the threshold as proof of a good sample.</li>
+    <li>Report a small result without promising anything about future requests.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;half|1/2|50|same|equal&quot;, &quot;4|four|100|hundred|count|denominator|small|few|fewer|less&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 133, how would you compare a kiosk with two referrals in four requests and a web form with fifty referrals in a hundred? What must you report beside the two rates?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The two fractions are equal: <strong>2/4 and 50/100 are both one half</strong>, so the kiosk and the web have the same referral rate. But the kiosk rests on only <strong>four</strong> requests and the web on a hundred, so keep the counts beside the rates: the kiosk's rate is far less certain.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: how much can one case matter?</h2>
+  <p>The kiosk recorded two referrals in four requests. The web recorded fifty in a hundred. Both rates are one half, and Lesson 133 taught you to report the counts beside them. Today you'll see why that matters: you'll quantify the effect of changing <strong>just one decision</strong>, and keep that calculation apart from any prediction about future requests.</p>
+  <p>The Meridian desk lead wants to know which channel's rate is fragile before anyone acts on it. All counts in this pack are synthetic.</p>
+  <h2>1 · Hold the denominator fixed</h2>
+  <p>In a group of <code>n</code> requests, changing one automatic route to a referral increases the referral fraction by <code>1/n</code>. Three conditions keep that statement honest:</p>
+  <ul>
+    <li>An automatic case must <strong>exist</strong> to change. If every request was already referred, the rate can't rise.</li>
+    <li>Changing a referral back to an automatic route moves the same distance <strong>down</strong>, when a referral exists.</li>
+    <li><strong>Adding</strong> a new observation is different: it changes the denominator too.</li>
+  </ul>
+  <p>A move from 50 percent to 75 percent is <strong>25 percentage points</strong>. Relative to the original 50 percent, it is a <strong>50 percent increase</strong>. Both numbers are correct, so label your units. A small denominator lets one case shift the rate a long way.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>In a group of 4 requests, how far can one changed decision move the referral rate?</p>
+      <span class="opt">4 percentage points</span>
+      <span class="opt">1 percentage point</span>
+      <span class="opt" data-correct="1">25 percentage points</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A referral rate rises from 20 percent to 30 percent. Which description is correct?</p>
+      <span class="opt" data-correct="1">10 percentage points, which is a 50 percent relative increase</span>
+      <span class="opt">10 percent, and nothing else</span>
+      <span class="opt">50 percentage points</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Keep the arithmetic exact</h2>
+  <p><code>Fraction</code> represents a ratio of integers exactly, so <code>Fraction(2, 4)</code> is stored and printed as <code>1/2</code>. Predict both new rates and the differences in percentage points.</p>
 <pre>from fractions import Fraction
 
 for offers, total in [(2, 4), (50, 100)]:
     before = Fraction(offers, total)
     after = Fraction(offers + 1, total)
     print(before, after, 100 * (after - before))</pre>
-<p>The kiosk moves from one half to three quarters, a change of 25 points. The web moves from one half to 51 hundredths, one point. The calculation measures sensitivity to a single changed decision. It does not estimate a confidence interval or the chance of the next visitor asking for assistance.</p>
-<h2>16–22 min · Keep sparse evidence visible</h2>
-<p>The desk lead wants a flag when a comparison contains fewer than twenty observations on either side. This is a local review policy. Crossing twenty does not guarantee a representative sample. Keep the count, note sparse evidence and request more observations. If all rows came from the same test script, repetition may contribute little new information.</p>
-<h2>22–28 min · Test the extremes</h2>
-<p>Write a helper returning the smallest and largest possible referral counts after changing at most one outcome. Keep the total fixed. Try zero of five, five of five and two of five. Handle zero volume separately before computing rates. Explain why a group with no evidence should remain visible in the report.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>One channel has no wrong routes among two automatic choices. Write a sentence reporting that observation without promising the next choice will be correct.</p>
-<p>Save your answer as <code>lesson_134_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Python 3.12 · Fraction objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_134_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The kiosk moves from one half to three quarters, a change of <code>25</code> points. The web moves from one half to <code>51/100</code>, a change of <code>1</code> point. Multiplying a <code>Fraction</code> by 100 gives another <code>Fraction</code>, and a whole-number fraction prints without a denominator.</p>
+  <p>This calculation measures <strong>sensitivity</strong> to a single changed decision. It does not estimate a confidence interval, and it says nothing about the chance that the next visitor will ask for assistance.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>print(Fraction(50, 100))</code> show?</p>
+      <span class="opt"><code>50/100</code></span>
+      <span class="opt"><code>0.5</code></span>
+      <span class="opt" data-correct="1"><code>1/2</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Does the one-case calculation give a confidence interval for the kiosk's rate?</p>
+      <span class="opt">Yes: 25 points either side is the interval</span>
+      <span class="opt" data-correct="1">No: it describes one fixed change, not sampling uncertainty</span>
+      <span class="opt">Yes, once the result is written as a <code>Fraction</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Keep sparse evidence visible</h2>
+  <p>The desk lead wants a flag when a comparison contains <strong>fewer than twenty</strong> observations on either side. This is a <strong>local review policy</strong>, not a law of statistics. Crossing twenty doesn't guarantee a representative sample. When the flag fires:</p>
+  <ul>
+    <li>keep the count in the report,</li>
+    <li>note that the evidence is sparse,</li>
+    <li>request more observations.</li>
+  </ul>
+  <p>Count what the observations actually contribute, too. If all the rows came from the same test script, repetition may add little new information, however many rows there are.</p>
+  <p>Don't drop a sparse or empty group from the report. A channel that vanishes looks the same as a channel with no problems.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A comparison has 19 kiosk requests and 120 web requests. Under the desk lead's rule, what happens?</p>
+      <span class="opt">No flag: the total is well over twenty</span>
+      <span class="opt" data-correct="1">The comparison is flagged as sparse, and the counts stay in the report</span>
+      <span class="opt">The kiosk group is removed from the report</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: one decision across four groups</h2>
+  <p>Each group gains one referral while its total stays fixed. The loop prints the starting count, the change in percentage points, the relative change in percent and the sparse flag. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: how far one changed decision moves a rate
+from fractions import Fraction
+
+for offers, total in [(2, 4), (1, 5), (10, 20), (50, 100)]:
+    before = Fraction(offers, total)
+    after = Fraction(offers + 1, total)
+    points = 100 * (after - before)
+    relative = 100 * (after - before) / before
+    flag = "sparse" if total &lt; 20 else "enough"
+    print(f"{offers}/{total}", points, relative, flag)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The point change is always <code>100/total</code>, whatever the starting count. The relative change depends on the starting rate as well: one more referral in <code>1/5</code> <strong>doubles</strong> the rate, a 100 percent relative increase, while the point change is only 20. That's why a headline that says "referrals doubled" needs the counts beside it. The group of twenty reaches the local threshold exactly, because the flag uses <code>total &lt; 20</code>.</p>
+  <p>Now add <code>(0, 5)</code> to the list and predict what happens. Which line fails, and why does the relative change need a guard?</p>
+  <h2>5 · Sensitivity on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>A channel has 5 referrals in 5 fixed requests. What is the largest referral count after changing at most one outcome?</p>
+      <span class="opt">6</span>
+      <span class="opt" data-correct="1">5: no automatic case is left to change</span>
+      <span class="opt">4</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Quantity</th><th>Formula</th><th>2/5 to 3/5</th><th>50/100 to 51/100</th></tr>
+    <tr><td>point change</td><td>later rate minus earlier rate, times 100</td><td>20 points</td><td>1 point</td></tr>
+    <tr><td>relative change</td><td>point change over earlier rate, times 100</td><td>50 percent</td><td>2 percent</td></tr>
+    <tr><td>one-case limit</td><td><code>100 / n</code> points, with <code>n</code> fixed</td><td>20 points</td><td>1 point</td></tr>
+    <tr><td>sparse flag</td><td><code>n &lt; 20</code> on either side</td><td>flagged</td><td>not flagged</td></tr>
+  </table>
+  <p>The rule for the day: <strong>say how far one case can move a rate, label points and percent separately, and keep small groups visible with their counts.</strong></p>
+  <p><strong>Independent practice</strong> Write a helper that returns the smallest and largest possible referral counts after changing at most one outcome, with the total fixed. Try zero of five, five of five and two of five. Handle zero volume separately before computing any rate. Then explain in one sentence why a group with no evidence should stay visible in the report.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>One channel has no wrong routes among two automatic choices. Write a sentence reporting that observation without promising the next choice will be correct.</strong> Save your answer to <code>submissions/lesson_134_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Fraction objects</a> in the <code>fractions</code> module. Read the constructor forms that take two integers, and note how a fraction is normalized to lowest terms. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-048, channel outcomes, is due <strong>Thu Jul 1, 11:59 p.m. CT</strong>; its tests should include the zero-volume case from today's practice. On Wed Jun 30, continue with <a href="class_135.html">Lesson 135: investigate a change over time</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Python 3.12 · Fraction objects</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "134";
+  const traces = ["2/4 25 50 sparse\n1/5 20 100 sparse\n10/20 5 10 enough\n50/100 1 2 enough\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L134", "at": 134, "total": 147, "pack": 45, "guide": "lessons/week_45/README.md", "prev": {"short": "L133", "title": "L133 · Compare outcomes by channel", "path": "lessons/week_45/class_133.html"}, "next": {"short": "L135", "title": "L135 · Investigate a change over time", "path": "lessons/week_45/class_135.html"}, "task": null} replaced by that lesson's place in the course. */

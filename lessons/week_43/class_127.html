@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L127 · Retrieve candidate sources</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L127 · Retrieve candidate sources</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 43</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L127 · Retrieve candidate sources</h1>
-<p>Thursday, Jun 17, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Right topic, wrong branch</h2>
-<p>A visitor asks when Bay closes. The menu from the last pack selects hours. An article titled Hill hours is the first result. What has the router established, and what still needs checking? Today you will retrieve plausible sources and separate partial overlap from full coverage.</p>
-<h2>3–9 min · Separate retrieval from answering</h2>
-<p>Retrieval finds records worth inspecting. A later decision checks whether a record supports the requested fact. In a retrieval-augmented generation system, a model may compose a response using retrieved material. Its output would still need checking. Our baseline instead returns an existing fact directly so we can inspect every decision.</p>
-<p>Represent a request with a branch and a precise topic. A record may be useful for one branch only. Use labeled tags such as branch=Bay and topic=closing so two different kinds of information cannot accidentally match the same bare word.</p>
-<h2>9–16 min · Compare two selection rules</h2>
-<p>Predict the number of shared tags for each source. Then decide which source contains every required tag. Assume the request contains both required fields.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 43 · Lesson 127 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 127: Retrieve candidate sources</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_127_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jun 17, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 126 (abstain and offer the desk), Lesson 123 (set intersection) and Lesson 119 (set operations). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain the difference between retrieving a record and using it as evidence.</li>
+    <li>Use labeled tags such as <code>branch=Bay</code> so different kinds of information can't collide.</li>
+    <li>Compare an any-overlap rule with a full-coverage rule using <code>intersection</code> and <code>&lt;=</code>.</li>
+    <li>Explain why an empty request matches every record, and reject it first.</li>
+    <li>Build a sorted candidate list that doesn't depend on catalog order.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;desk&quot;, &quot;unsupport|unknown|not support|not recogni|renew|isn.t in|not in&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 126, a visitor selects the tags <code>open</code> and <code>renew</code>. <code>open</code> is a recognized tag. What does <code>decide</code> return, and why?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>decide(["open", "renew"])</code> returns <strong><code>DESK</code></strong>. <code>renew</code> is an <strong>unsupported</strong> tag, and <code>decide</code> checks for unknown tags first, so the recognized <code>open</code> can't hide work the router doesn't support.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: right topic, wrong branch</h2>
+  <p>A visitor asks when Bay closes. The menu from the last pack already routes that question to the hours topic. The first article the search turns up is titled <strong>Hill hours</strong>. It's about closing times, so the topic is right, but it describes the wrong branch.</p>
+  <p>What has the router established so far, and what still needs checking? The router knows the visitor wants a closing time. It doesn't yet know which record, if any, states Bay's closing time. Today you'll retrieve plausible sources and learn to separate a <strong>partial overlap</strong> from <strong>full coverage</strong> of the request.</p>
+  <h2>1 · Retrieval is not answering</h2>
+  <p><strong>Retrieval</strong> finds records worth inspecting. A later decision checks whether a record actually supports the requested fact. Keep those two steps apart:</p>
+  <ul>
+    <li><strong>Retrieval</strong> answers "which records might be relevant?"</li>
+    <li><strong>Eligibility</strong> answers "may this record be shown as evidence for this request?" Pack 43 adds approval and date checks in Lesson 128.</li>
+  </ul>
+  <p>In a retrieval-augmented generation system, a model may compose a response from retrieved material, and its output would still need checking. Our baseline doesn't generate anything: it returns an existing approved fact directly, so you can inspect every decision it makes.</p>
+  <p>Represent a request as a <strong>branch</strong> and a precise <strong>topic</strong>. A record may be useful for one branch only. Use labeled tags such as <code>branch=Bay</code> and <code>topic=closing</code>, so two different kinds of information can't accidentally match the same bare word. A bare tag <code>Bay</code> could mean the branch, a room or a street name.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A search returns the Hill hours article for a question about Bay. What has retrieval established?</p>
+      <span class="opt">That the article answers the visitor's question</span>
+      <span class="opt" data-correct="1">That the article is worth inspecting, nothing more</span>
+      <span class="opt">That the article is approved for public use</span>
+      <span class="opt">That Bay and Hill share a closing time</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Why write <code>branch=Bay</code> instead of the bare word <code>Bay</code>?</p>
+      <span class="opt">Sets can only hold strings that contain <code>=</code></span>
+      <span class="opt">It makes the set smaller</span>
+      <span class="opt" data-correct="1">The label keeps a branch name from matching some other kind of information that uses the same word</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Compare two selection rules</h2>
+  <p>Predict the number of shared tags for each source. Then decide which source contains every required tag. Assume the request contains both required fields.</p>
 <pre>wanted = {"branch=Bay", "topic=closing"}
 catalog = {
     "S1": {"branch=Hill", "topic=closing"},
@@ -35,41 +120,219 @@ catalog = {
 for source, tags in catalog.items():
     overlap = wanted.intersection(tags)
     print(source, len(overlap), wanted &lt;= tags)</pre>
-<p>S1 shares the topic, S2 shares the branch and S3 shares both. Every record passes a rule requiring any overlap. Only S3 covers the full request. That makes it a candidate. It still needs approval and date checks.</p>
-<h2>16–22 min · Test a missing requirement</h2>
-<p>Remove the branch from wanted and trace the flags again. Now use an empty set. The empty set is a subset of every set. A valid query must specify its required fields before running the subset test. Decide what clarification to offer when the visitor has supplied only a topic.</p>
-<h2>22–28 min · Build a candidate list</h2>
-<p>Write a function taking a branch, a topic and the catalog. Return a sorted list of IDs covering both tags. Reject blank inputs. Try an unknown branch and a second matching source. Explain why choosing the first match might produce different answers after a catalog reorder.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a concrete partial match and explain the difference between retrieving that record and using it as evidence for a public answer.</p>
-<p>Save your answer as <code>lesson_127_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+  <p><code>wanted.intersection(tags)</code> keeps the tags that appear in both sets, so its length counts the overlap. <code>wanted &lt;= tags</code> asks a stricter question: is <strong>every</strong> wanted tag in this record?</p>
+  <p>S1 shares the topic, and S2 shares the branch. S3 shares both, so it prints <code>S3 2 True</code>. Every record passes a rule that only requires <strong>some</strong> overlap, which is why that rule is dangerous: it would accept the Hill article for a Bay question. Only S3 covers the full request. That makes S3 a <strong>candidate</strong>. It still needs the approval and date checks from Lesson 128 before it can support a public answer. The extra <code>public</code> tag on S3 doesn't matter to the subset test, because <code>&lt;=</code> only checks that the wanted tags are present.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Which rule would accept S1, the Hill closing record, for a Bay request?</p>
+      <span class="opt"><code>wanted &lt;= tags</code></span>
+      <span class="opt">Neither rule</span>
+      <span class="opt" data-correct="1"><code>len(wanted.intersection(tags)) &gt; 0</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does the loop print for S2?</p>
+      <span class="opt"><code>S2 2 True</code></span>
+      <span class="opt" data-correct="1"><code>S2 1 False</code></span>
+      <span class="opt"><code>S2 1 True</code></span>
+      <span class="opt"><code>S2 0 False</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a missing requirement</h2>
+  <p>In a scratch copy, remove <code>"branch=Bay"</code> from <code>wanted</code> and trace the flags again. Now <code>wanted</code> is just <code>{"topic=closing"}</code>. S1 and S3 both print <code>True</code>, and S2 still prints <code>False</code> because it is about location. The Hill record has become a "full match" only because the request stopped asking about the branch.</p>
+  <p>Next, set <code>wanted = set()</code>. The <strong>empty set is a subset of every set</strong>, so <code>wanted &lt;= tags</code> is <code>True</code> for every record, even S2. An empty request matches everything. A valid query must specify its required fields <strong>before</strong> running the subset test.</p>
+  <p>What should happen when the visitor supplies only a topic? Don't guess the branch. Ask a clarifying question, such as "Which branch would you like hours for?", and keep the desk option available as in Lesson 126.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With <code>wanted = set()</code>, how many of the three sources print <code>True</code>?</p>
+      <span class="opt">None of them</span>
+      <span class="opt">Only S3</span>
+      <span class="opt" data-correct="1">All three</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A visitor asks "when do you close?" without naming a branch. What is the best next step?</p>
+      <span class="opt">Return the first closing record in the catalog</span>
+      <span class="opt">Return every branch's closing time</span>
+      <span class="opt" data-correct="1">Ask which branch they mean, and keep the desk option visible</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a candidate list</h2>
+  <p>This function rejects blank input, builds the labeled request and returns the sorted IDs of every record that covers it. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a candidate list that ignores catalog order
+def candidates(branch, topic, catalog):
+    if not branch.strip() or not topic.strip():
+        raise ValueError("branch and topic are both required")
+    wanted = {"branch=" + branch, "topic=" + topic}
+    return sorted(key for key, tags in catalog.items() if wanted &lt;= tags)
+
+catalog = {
+    "S4": {"branch=Bay", "topic=closing"},
+    "S1": {"branch=Hill", "topic=closing"},
+    "S3": {"branch=Bay", "topic=closing", "public"},
 }
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_127_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+flipped = dict(reversed(list(catalog.items())))
+print(candidates("Bay", "closing", catalog))
+print(candidates("Bay", "closing", flipped))
+print(candidates("Lake", "closing", catalog))
+print(set() &lt;= {"branch=Hill"})
+try:
+    candidates(" ", "closing", catalog)
+except ValueError as error:
+    print("rejected:", error)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Both catalog orders give the same list, because <code>sorted</code> puts the IDs in a fixed order. A rule that took <strong>the first match</strong> would return <code>S4</code> for one order and <code>S3</code> for the other, so a harmless catalog reorder could change a public answer. The unknown branch <code>Lake</code> gives an empty list, which is a signal to offer the desk, not an error. The <code>True</code> line is the empty-set trap from Section 3, and the blank branch is rejected before any set is built.</p>
+  <p>Now add an <code>S5</code> record tagged <code>branch=Bay</code> and <code>topic=location</code>, and predict whether the first line changes.</p>
+  <h2>5 · Candidates on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Two records cover a Bay closing request. What should the candidate step return?</p>
+      <span class="opt">Whichever record appears first in the catalog</span>
+      <span class="opt" data-correct="1">Both IDs, in sorted order, for the later checks</span>
+      <span class="opt">Only the record with the most tags</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it tells you</th></tr>
+    <tr><td><code>wanted.intersection(tags)</code></td><td>the tags a record shares with the request</td></tr>
+    <tr><td><code>len(wanted.intersection(tags))</code></td><td>how much overlap there is, not whether it's enough</td></tr>
+    <tr><td><code>wanted &lt;= tags</code></td><td><code>True</code> only when every wanted tag is present</td></tr>
+    <tr><td><code>set() &lt;= tags</code></td><td>always <code>True</code>: reject an empty request first</td></tr>
+    <tr><td><code>sorted(...)</code></td><td>a candidate list that ignores catalog order</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a candidate must cover every required tag, and covering the tags only earns a closer look. Approval and dates still decide whether it can be used as evidence.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>candidates(branch, topic, catalog)</code> on your own. Return a sorted list of IDs covering both labeled tags, and raise <code>ValueError</code> for a blank branch or topic. Try an unknown branch and a catalog with a second matching source. Reverse the catalog and confirm the result doesn't change. Explain in one comment why choosing the first match might produce different answers after a catalog reorder.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a concrete partial match from today's catalog. Explain the difference between retrieving that record and using it as evidence for a public answer.</strong> Save your answer to <code>submissions/lesson_127_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">set intersection</a> in the built-in types. Read how <code>intersection</code> and <code>issubset</code>, written <code>&lt;=</code>, compare two sets. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-046, effective source dates, is due <strong>Wed Jun 23, 11:59 p.m. CT</strong>; it builds on next class. On Mon Jun 21, continue with <a href="class_128.html">Lesson 128: check scope and effective dates</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "127";
+  const traces = ["['S3', 'S4']\n['S3', 'S4']\n[]\nTrue\nrejected: branch and topic are both required\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L127", "at": 127, "total": 147, "pack": 43, "guide": "lessons/week_43/README.md", "prev": {"short": "L126", "title": "L126 · Abstain and offer a next step", "path": "lessons/week_42/class_126.html"}, "next": {"short": "L128", "title": "L128 · Check scope and effective dates", "path": "lessons/week_43/class_128.html"}, "task": {"short": "Homework HW-045", "path": "lessons/week_42/hw_045.py"}} replaced by that lesson's place in the course. */

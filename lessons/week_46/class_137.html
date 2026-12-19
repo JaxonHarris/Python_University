@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L137 · Trace a contested decision</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L137 · Trace a contested decision</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 46</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L137 · Trace a contested decision</h1>
-<p>Friday, Jul 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The case that closed itself</h2>
-<p>An event history shows a review offer immediately followed by a closed case. What evidence is missing? Today you will turn a review procedure into explicit transitions and reject a history that skips a required step.</p>
-<h2>3–9 min · Distinguish events from states</h2>
-<p>A state describes where the case stands. An event records something that happened. For this exercise a visitor can request review after an offer. A queued case can be assigned to a reviewer. Only an assigned reviewer may record a decision. Once a decision exists, a separate event can mark that the explanation was shown.</p>
-<p>A transition table maps the pair of current state and incoming event to a next state. Missing pairs are errors. Do not silently ignore them. The table tests order. A real service would also have to check the actor’s authority and handle repeated deliveries.</p>
-<h2>9–16 min · Trace two histories</h2>
-<p>Predict the last valid state in each history. The simulation sends nothing and includes no real visitor details.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 46 · Lesson 137 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 137: Trace a contested decision</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_137_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jul 2, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 136 (give reviewers authority to intervene), Lesson 124 (define the routing boundary) and Lesson 111 (a ledger of repeated keys). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a state, where a case stands, from an event, something that happened.</li>
+    <li>Write a review procedure as a transition table keyed by (state, event) pairs.</li>
+    <li>Trace a history to its last valid state, and report where an invalid history broke.</li>
+    <li>Tell a valid unfinished history from an invalid one.</li>
+    <li>Add an escalation path without letting escalation count as a confirmation.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;none|nothing|no final|unchanged|not changed|pending|empty&quot;, &quot;\\bh\\b|hours&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 136, <code>checked = pending._replace(final="L", reason="topic_mismatch")</code> ran on a pending review of page H. What is <code>pending.final</code> afterward, and which page does <code>checked.original</code> keep?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>pending.final</code> is still <strong><code>None</code></strong>: <code>_replace</code> returned a new record and left <code>pending</code> unchanged. <code>checked.original</code> keeps <strong>H</strong>, the router's first page, so staff can compare it with the reviewed outcome L.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: the case that closed itself</h2>
+  <p>Meridian's event history for one case shows a review offer, immediately followed by a closed case. What evidence is missing? There's no request, no reviewer assigned and no decision. Lesson 136 said who may change a case; it didn't say what order things must happen in.</p>
+  <p>Today you'll turn the review procedure into explicit <strong>transitions</strong>, and reject any history that skips a required step.</p>
+  <h2>1 · Distinguish events from states</h2>
+  <p>A <strong>state</strong> describes where the case stands. An <strong>event</strong> records something that happened. For this exercise:</p>
+  <ul>
+    <li>A visitor can <strong>request</strong> review after an offer, so the case becomes queued.</li>
+    <li>A queued case can be <strong>assigned</strong> to a reviewer.</li>
+    <li>Only an assigned reviewer may record a <strong>decision</strong>.</li>
+    <li>Once a decision exists, a separate event can mark that the <strong>explanation</strong> was shown, which closes the case.</li>
+  </ul>
+  <p>A <strong>transition table</strong> maps the pair (current state, incoming event) to a next state. Missing pairs are errors: don't silently ignore them. The table tests <strong>order</strong> only. A real service would also have to check the actor's authority, so that only an assigned reviewer can decide, and handle repeated deliveries of the same event.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Which of these is an event rather than a state?</p>
+      <span class="opt"><code>queued</code></span>
+      <span class="opt" data-correct="1"><code>assign</code></span>
+      <span class="opt"><code>decided</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>An event history has the right names in a permitted order. What does it still fail to establish?</p>
+      <span class="opt">That the case reached the queue</span>
+      <span class="opt">That the events were stored</span>
+      <span class="opt" data-correct="1">That the actor who sent each event had the authority to send it</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace two histories</h2>
+  <p>Predict the last valid state in each history, and both printed tuples. The simulation sends nothing and includes no real visitor details.</p>
 <pre>moves = {
     ("offered", "request"): "queued",
     ("queued", "assign"): "assigned",
@@ -44,41 +129,225 @@ def follow(events):
 
 print(follow(["request", "assign", "decide"]))
 print(follow(["request", "explain"]))</pre>
-<p>The first history stops at decided. The second attempts to explain a decision while the case is still queued. Returning the prior state helps diagnose the invalid transition. A valid unfinished history is different from a broken one.</p>
-<h2>16–22 min · Add a path for uncertainty</h2>
-<p>Suppose the reviewer finds two active public notices with conflicting times. Add a transition from assigned to escalated. A service lead may resolve that conflict and record a decision. Draw the permitted path back to decided. Identify what would be lost if the system silently treated escalation as a confirmation.</p>
-<h2>22–28 min · Test repeated events</h2>
-<p>Write tests for an empty history, a request followed by another request and a complete history followed by another explanation. This strict model rejects repeated events. Recall the earlier receipt ledger. Describe how stable event IDs could distinguish a repeated delivery from a genuinely new appeal.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why recording a decision and showing an explanation are separate events. Give a valid unfinished state that still needs an owner.</p>
-<p>Save your answer as <code>lesson_137_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+  <p>The first history prints <code>('valid', 'decided')</code>: every step is in the table, and it stops at decided. The second prints <code>('invalid', 'queued')</code>. It tries to explain a decision while the case is still queued, so <code>moves.get</code> returns <code>None</code> and <code>follow</code> stops. Returning the <strong>prior</strong> state helps diagnose where the history broke.</p>
+  <p>A valid unfinished history is different from a broken one. <code>('valid', 'decided')</code> follows only permitted transitions but still awaits the explanation, so someone still owns that step. An invalid history contains a forbidden transition and needs investigation.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>follow([])</code> return?</p>
+      <span class="opt"><code>('invalid', 'offered')</code></span>
+      <span class="opt" data-correct="1"><code>('valid', 'offered')</code></span>
+      <span class="opt"><code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>A case is queued. Can the next event be <code>explain</code> under this table?</p>
+      <span class="opt" data-correct="1">No: the assignment and the decision are both missing</span>
+      <span class="opt">Yes, an explanation can be shown at any time</span>
+      <span class="opt">Only if the visitor asks twice</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Add a path for uncertainty</h2>
+  <p>Suppose the reviewer finds two active public notices with conflicting times. Add a transition from <code>assigned</code> to <code>escalated</code> with the event <code>escalate</code>. A service lead may resolve that conflict and record a decision, so add a path from <code>escalated</code> back to <code>decided</code> with a separate event, <code>lead_decide</code>.</p>
+  <p>What would be lost if the system silently treated escalation as a confirmation? The case would look finished, the conflicting notices would never reach the lead, and the record would claim a decision that nobody made. Escalation is an <strong>open</strong> state with an owner.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>In the extended table, where can a case go from <code>escalated</code>?</p>
+      <span class="opt">To <code>closed</code>, directly</span>
+      <span class="opt">Back to <code>queued</code></span>
+      <span class="opt" data-correct="1">To <code>decided</code>, through the lead's <code>lead_decide</code> event</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why are recording a decision and showing an explanation separate events?</p>
+      <span class="opt" data-correct="1">A decision can exist before the visitor has been told; the record should show which step is still owed</span>
+      <span class="opt">So the table has more entries</span>
+      <span class="opt">Because an explanation can replace a decision</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: an escalation path and three strict tests</h2>
+  <p>Here is the extended table, with six histories: empty, escalated, escalated then resolved, a reviewer deciding after escalation, a repeated request and a repeated explanation. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: an escalation path and three strict tests
+moves = {
+    ("offered", "request"): "queued",
+    ("queued", "assign"): "assigned",
+    ("assigned", "decide"): "decided",
+    ("assigned", "escalate"): "escalated",
+    ("escalated", "lead_decide"): "decided",
+    ("decided", "explain"): "closed",
 }
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_137_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+
+def follow(events):
+    state = "offered"
+    for event in events:
+        next_state = moves.get((state, event))
+        if next_state is None:
+            return "invalid", state
+        state = next_state
+    return "valid", state
+
+histories = [
+    [],
+    ["request", "assign", "escalate"],
+    ["request", "assign", "escalate", "lead_decide", "explain"],
+    ["request", "assign", "escalate", "decide"],
+    ["request", "request"],
+    ["request", "assign", "decide", "explain", "explain"],
+]
+for events in histories:
+    print(len(events), follow(events))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>An empty history is valid: the case is still at <code>offered</code>. The escalated case is valid but unfinished, and its owner is the service lead. Once a case is escalated, a plain <code>decide</code> is rejected, because the table only accepts <code>lead_decide</code> there. That is an ordering rule, not an authority check: the table still can't tell who actually sent the event. This strict model also rejects both repeated events, a second <code>request</code> and a second <code>explain</code>.</p>
+  <p>Now add <code>("closed", "appeal"): "queued"</code> to the table, and predict the result of the last history with <code>"appeal"</code> added at the end.</p>
+  <h2>5 · Transitions on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>How does a valid unfinished history differ from an invalid one?</p>
+      <span class="opt">An unfinished history is always shorter</span>
+      <span class="opt">They are the same: both stop before <code>closed</code></span>
+      <span class="opt" data-correct="1">It follows permitted transitions but still awaits an action; an invalid one contains a forbidden transition</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Term</th><th>Meaning in today's table</th></tr>
+    <tr><td>state</td><td>where the case stands: <code>offered</code>, <code>queued</code>, <code>assigned</code>, <code>escalated</code>, <code>decided</code>, <code>closed</code></td></tr>
+    <tr><td>event</td><td>what happened: <code>request</code>, <code>assign</code>, <code>decide</code>, <code>escalate</code>, <code>lead_decide</code>, <code>explain</code></td></tr>
+    <tr><td><code>moves.get((state, event))</code></td><td>the next state, or <code>None</code> for a forbidden pair</td></tr>
+    <tr><td><code>('valid', state)</code></td><td>every step permitted; the state may still need an owner</td></tr>
+    <tr><td><code>('invalid', state)</code></td><td>a forbidden step, reported with the last valid state</td></tr>
+  </table>
+  <p>The rule for the day: <strong>write the procedure as allowed (state, event) pairs, reject every missing pair, and remember that a valid order still says nothing about who acted.</strong></p>
+  <p><strong>Independent practice</strong> Write tests for an empty history, a request followed by another request, and a complete history followed by another explanation. Recall the ledger from Lesson 111, where a stored key let Meridian recognize a repeated request. Describe in a comment how stable event IDs could tell a repeated delivery of the same <code>explain</code> from a genuinely new appeal.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why recording a decision and showing an explanation are separate events. Give a valid unfinished state that still needs an owner, and name the owner.</strong> Save your answer to <code>submissions/lesson_137_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Dictionary get</a> in the built-in types. Check what <code>get</code> returns for a missing key when no default is given. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-049, a review disposition function, is due <strong>Wed Jul 7, 11:59 p.m. CT</strong>. On Tue Jul 6, continue with <a href="class_138.html">Lesson 138: learn from reviewed cases</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "137";
+  const traces = ["0 ('valid', 'offered')\n3 ('valid', 'escalated')\n5 ('valid', 'closed')\n4 ('invalid', 'escalated')\n2 ('invalid', 'queued')\n5 ('invalid', 'closed')\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L137", "at": 137, "total": 147, "pack": 46, "guide": "lessons/week_46/README.md", "prev": {"short": "L136", "title": "L136 · Give reviewers authority to intervene", "path": "lessons/week_46/class_136.html"}, "next": {"short": "L138", "title": "L138 · Learn from reviewed cases", "path": "lessons/week_46/class_138.html"}, "task": {"short": "Week 27 lab", "path": "lessons/week_27/lab_week_27.py"}} replaced by that lesson's place in the course. */

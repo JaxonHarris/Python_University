@@ -19,33 +19,157 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L142 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L142 · Compare costs over one horizon</h1>
-<p>Monday, Jul 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Cheaper for how long?</h2>
-<p>The candidate costs fewer units per lookup but needs a setup review. Recall why a passing control check leaves a decision for the director. Today you will compare two options at the same volume over the same period and find when the cheaper option changes.</p>
-<h2>3–9 min · State what the numbers mean</h2>
-<p>Meridian uses invented resource units to compare two FAQ designs. Count a one-time setup cost once at the start. A recurring cost applies each week. A per-request cost scales with volume. These are synthetic assumptions. Keep staff time and visitor impact in their own columns unless the director supplies a defensible conversion.</p>
-<p>Use the same workload for both options. Include the existing service as a baseline. List what would change under the candidate and what stays the same. A cost that both options incur equally affects the total but cancels from their difference.</p>
-<h2>9–16 min · Compare two horizons</h2>
-<p>At 100 lookups a week the baseline costs three units per lookup. The candidate costs two per lookup plus a one-time setup of 300. Both need 20 units per week for monitoring. Predict the first week when cumulative candidate cost is strictly lower.</p>
+<div>
+  <p>Python University · Pack 48 · Lesson 142 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 142: Compare costs over one horizon</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_142_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jul 12, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 141 (checking evidence before a decision), Lesson 140 (connecting risks to controls) and Lesson 139 (defining the governed system). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Sort costs into one-time setup, recurring weekly and per-request charges.</li>
+    <li>Compare two options over the same period and the same workload.</li>
+    <li>Find the first week in which one option becomes strictly cheaper.</li>
+    <li>Explain why a cost both options share cancels from their difference.</li>
+    <li>Write a reusable total that handles uneven demand and a zero-request week.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 141, the export check failed for release B and the review result applied only to release A. What outcome did Meridian's rule give? If every mandatory check had passed for B, who would still make the decision?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: cheaper for how long?</h2>
+  <p>Meridian Library is weighing a new design for its FAQ service. The candidate costs fewer units per lookup than the current service, but it needs a one-time setup review before it can start. In Lesson 141, a passing control check sent the file to the director instead of approving anything. The director will now ask a plain question: is the candidate actually cheaper?</p>
+  <p>The honest answer is "it depends on how long you look." A large setup charge makes the candidate expensive at first, and the smaller per-lookup cost wins it back slowly. Today you'll compare both options over the same period and the same workload, and find the week where the cheaper option changes.</p>
+  <h2>1 · State what the numbers mean</h2>
+  <p>Meridian compares the two designs in invented <strong>resource units</strong>. These are synthetic assumptions for a planning exercise, not a real budget. Each charge has a shape:</p>
+  <ul>
+    <li>A <strong>one-time setup</strong> cost is counted once, at the start of the period.</li>
+    <li>A <strong>recurring</strong> cost applies every week, whether or not anyone uses the service.</li>
+    <li>A <strong>per-request</strong> cost scales with volume: twice the lookups, twice the charge.</li>
+  </ul>
+  <p>Keep staff time and visitor impact in their own columns. Resource units, staff minutes and a visitor's wasted trip are different quantities, and you can't add them unless the director supplies a conversion you can defend.</p>
+  <p>Compare like with like. Use the same workload for both options, and include the existing service as a <strong>baseline</strong>, so the comparison shows what would change under the candidate and what stays the same. A cost that both options pay equally still belongs in each total, but it <strong>cancels</strong> from their difference.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A trial costs 90 units to set up and 10 units per week. What does it cost over four weeks, before any per-request charges?</p>
+      <span class="opt">400 units: setup and monitoring both repeat every week</span>
+      <span class="opt">130 units: setup once, plus four weekly charges of 10</span>
+      <span class="opt">100 units: setup plus one weekly charge</span>
+      
+    </div>
+    <div class="q">
+      <p>Both options pay the same 20 units of monitoring every week. What does that charge do to the difference between their totals?</p>
+      <span class="opt">It doubles the difference</span>
+      <span class="opt">It flips which option is cheaper</span>
+      <span class="opt">Nothing: it appears on both sides and cancels</span>
+      
+    </div>
+  <h2>2 · Compare two horizons</h2>
+  <p>At 100 lookups a week, the baseline costs three units per lookup. The candidate costs two units per lookup, plus a one-time setup of 300. Both need 20 units per week for monitoring. Before you read the output, predict the first week in which the candidate's <strong>cumulative</strong> cost is strictly lower.</p>
 <pre>for weeks in (1, 3, 4):
     volume = 100 * weeks
     baseline = sum([3 * volume, 20 * weeks])
     candidate = sum([300, 2 * volume, 20 * weeks])
     print(weeks, baseline, candidate, baseline - candidate)</pre>
-<p>The baseline leads by 200 units after one week. The options tie at three weeks. By four weeks the candidate saves 100 units under these assumptions. Equal monitoring costs appear on both sides. Counting setup every week would change the recommendation.</p>
-<h2>16–22 min · Test the horizon</h2>
-<p>Keep four weeks but halve weekly volume. Recompute the totals. Then keep the original volume and add 30 units of weekly monitoring only to the candidate. Which result is more sensitive to a new requirement? Record the exact assumption behind each comparison.</p>
-<h2>22–28 min · Write a reusable comparison</h2>
-<p>Write a function accepting a list of weekly request counts, a setup charge, a recurring weekly charge and a per-request rate. Return a total for a nonempty planning period. Test a week with zero requests and uneven demand across weeks. Explain why a zero-volume week might still incur monitoring work.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State the comparison period, workload and point where the two options tie. Name one consequence that this cost model leaves out.</p>
-<p>Save your answer as <code>lesson_142_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The loop prints <code>1 320 520 -200</code>, then <code>3 960 960 0</code>, then <code>4 1280 1180 100</code>. After one week the baseline leads by 200 units. At three weeks the options tie. By four weeks the candidate saves 100 units, under these assumptions.</p>
+  <p>You can see why without the loop. Each week the candidate saves one unit on each of 100 lookups, so it earns back 100 units a week against a 300-unit setup. That takes exactly three weeks to break even, so week four is the first week it is strictly cheaper. The equal monitoring charge, 20 a week, sits on both sides and never changes the last column.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does the loop print for week 2, which it skips?</p>
+      <span class="opt"><code>2 640 640 0</code></span>
+      <span class="opt"><code>2 640 740 -100</code></span>
+      <span class="opt"><code>2 600 700 -100</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Suppose the setup were 400 units instead of 300. In which week would the candidate first be strictly cheaper?</p>
+      <span class="opt">Week 4</span>
+      <span class="opt">Week 3</span>
+      <span class="opt">Week 5</span>
+      
+    </div>
+  <h2>3 · Diagnose: two horizon mistakes</h2>
+  <p>A colleague's spreadsheet repeats the setup charge in every week's row. Over four weeks, the candidate then shows <code>300 * 4 + 800 + 80</code>, which is 2,080 units against the baseline's 1,280, and the candidate looks hopeless. The setup review happens once, so counting it every week changes the recommendation for the wrong reason.</p>
+  <p>A second mistake is comparing different workloads. If the candidate's figures came from a quiet month and the baseline's from a busy one, the candidate could look cheaper just because it did less work. Fix the volume first, then compare.</p>
+  <p>Now test the horizon. Keep four weeks but <strong>halve</strong> the weekly volume to 50 lookups, and recompute both totals. Then keep 100 lookups a week and add 30 units of weekly monitoring to the <strong>candidate only</strong>. Record the exact assumption behind each comparison, and note which change flips the recommendation.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>At 50 lookups a week for four weeks, what is <code>baseline - candidate</code>?</p>
+      <span class="opt">-100: the baseline is 680 units and the candidate is 780</span>
+      <span class="opt">100: the candidate is still cheaper</span>
+      <span class="opt">0: the options tie</span>
+      
+    </div>
+    <div class="q">
+      <p>At 100 lookups a week, the candidate alone needs 30 more units of monitoring each week. Which option is cheaper over four weeks?</p>
+      <span class="opt">The candidate, by 100 units</span>
+      <span class="opt">They tie at 1,280 units</span>
+      <span class="opt">The baseline, by 20 units: 1,280 against 1,300</span>
+      
+    </div>
+  <h2>4 · Worked example: one total for any period</h2>
+  <p>The loop in Section 2 assumed the same volume every week. Real demand is uneven, so this version takes a <strong>list</strong> of weekly request counts. <code>len(volumes)</code> counts the weeks for the recurring charge, and <code>sum(volumes)</code> adds up the requests. An empty planning period is rejected instead of quietly costing zero. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one total function, three demand patterns
+def total(volumes, setup, weekly, rate):
+    if not volumes:
+        raise ValueError(&quot;planning period is empty&quot;)
+    return setup + weekly * len(volumes) + rate * sum(volumes)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#sum">Python 3.12 · sum</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+plans = {
+    &quot;steady&quot;: [100, 100, 100, 100],
+    &quot;uneven&quot;: [40, 160, 0, 200],
+    &quot;half&quot;: [50, 50, 50, 50],
+}
+for name, volumes in plans.items():
+    baseline = total(volumes, 0, 20, 3)
+    candidate = total(volumes, 300, 20, 2)
+    print(name, sum(volumes), baseline, candidate, baseline - candidate)
+print(&quot;quiet week&quot;, total([0], 0, 20, 3))
+try:
+    total([], 0, 20, 3)
+except ValueError as err:
+    print(&quot;rejected:&quot;, err)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The steady and uneven plans give identical totals, because both add up to 400 requests over four weeks and this cost model only looks at the total volume. The half plan reverses the recommendation: the 300-unit setup is never earned back. A week with zero requests still costs 20 units, because someone still has to monitor the service. The empty list fails loudly, since a comparison over no weeks says nothing.</p>
+  <p>Now change the uneven plan's last week from 200 to 300, and predict the new difference before you run it.</p>
+  <h2>5 · Cost horizons on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why must both options be compared at the same request volume?</p>
+      <span class="opt">Because <code>sum</code> only accepts lists of the same length</span>
+      <span class="opt">Because a service can look cheaper simply because it handled less work</span>
+      <span class="opt">Because per-request costs cancel at equal volumes</span>
+      
+    </div>
+  <table>
+    <tr><th>Charge</th><th>How it enters a total</th><th>Example today</th></tr>
+    <tr><td>one-time setup</td><td>once, at the start</td><td>candidate review, 300 units</td></tr>
+    <tr><td>recurring weekly</td><td>once per week, even with no requests</td><td>monitoring, 20 units</td></tr>
+    <tr><td>per request</td><td>rate times the number of requests</td><td>3 or 2 units per lookup</td></tr>
+    <tr><td>shared by both options</td><td>in each total, but cancels from the difference</td><td>equal monitoring</td></tr>
+  </table>
+  <p>The rule for the day: <strong>name the period and the workload before you call anything cheaper. Count setup once, and keep units, staff minutes and visitor impact in separate columns.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that accepts a list of weekly request counts, a setup charge, a recurring weekly charge and a per-request rate, and returns the total for a nonempty planning period. Test a week with zero requests, and test uneven demand across weeks against a steady plan with the same total. Explain in a comment why a zero-volume week might still incur monitoring work.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State the comparison period, the workload and the point where the two options tie. Name one consequence that this cost model leaves out.</strong> Save your answer to <code>submissions/lesson_142_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/functions.html#sum"><code>sum</code></a> in the built-in functions. Read what the optional <code>start</code> value does, and what <code>sum</code> returns for an empty list. Then decide why today's <code>total</code> rejects an empty period instead of relying on that result. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-051, staffing headroom, is due <strong>Thu Jul 15, 11:59 p.m. CT</strong>. On Tue Jul 13, continue with <a href="class_143.html">Lesson 143: test a staffing assumption</a>, where the candidate's savings meet the desk's available minutes.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#sum">Python 3.12 · sum</a></p>
+</div>
+
+
+</body></html>

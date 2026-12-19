@@ -1,0 +1,242 @@
+{
+ "pack": 44,
+ "title": "Evaluate a proposed FAQ classifier",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "The confusion matrix": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Precision, recall and undefined values": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Coverage and cost": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Counting the four cells",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A location question sent to hours",
+     "prompt": "Hours (H) is the positive class. A location question goes to the hours page. Which cell of the confusion matrix increases?",
+     "parts": [
+      {
+       "label": "Cell",
+       "check": "patterns",
+       "patterns": [
+        "false\\W*positive|^\\W*fp\\W*$"
+       ],
+       "sample": "False positive"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "False positive. The predicted label is positive (H) but the reference label is negative (L)."
+    },
+    {
+     "id": "Q2",
+     "title": "An hours question sent to location",
+     "prompt": "H is still positive. An hours question goes to the location page. Which cell increases?",
+     "parts": [
+      {
+       "label": "Cell",
+       "check": "patterns",
+       "patterns": [
+        "false\\W*negative|^\\W*fn\\W*$"
+       ],
+       "sample": "False negative"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "False negative. A positive (H) case was missed: the prediction was negative (L)."
+    },
+    {
+     "id": "Q3",
+     "title": "Labels before predictions",
+     "prompt": "Why should reference labels be assigned before anyone views the predictions? Name the risk, then explain how it affects the reported score.",
+     "parts": [
+      {
+       "label": "The risk",
+       "check": "patterns",
+       "patterns": [
+        "influenc|bias|sway|cop(y|ied|ies)|anchor|independen|prim|nudg|lean"
+       ],
+       "sample": "Seeing the prediction could influence the reviewer"
+      },
+      {
+       "label": "Effect on the score",
+       "explain": true
+      }
+     ],
+     "model": "Seeing the proposed answer could influence the reviewer, who may copy it on vague cases. Copied cases land on the diagonal and inflate agreement, so the score rises without the router improving."
+    },
+    {
+     "id": "Q4",
+     "title": "High accuracy, no hours",
+     "prompt": "A policy predicts L for 100 cases: 99 actual L cases and one actual H case. What is its recall for H?",
+     "parts": [
+      {
+       "label": "H recall",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(0|0\\.0+|zero|0\\s*%|0\\s*/\\s*1|none of (it|them|the one))\\W*$"
+       ],
+       "sample": "0"
+      },
+      {
+       "label": "Why, despite high accuracy",
+       "explain": true
+      }
+     ],
+     "model": "Zero. It finds none of the one actual H case (0/1), even though its accuracy is 99%."
+    }
+   ]
+  },
+  {
+   "title": "Precision, recall and undefined results",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Precision from counts",
+     "prompt": "There are three true positives and two false positives. What is precision?",
+     "parts": [
+      {
+       "label": "Precision",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(3\\s*/\\s*5|0?\\.60*|60\\s*%|three[\\s-]*fifths)\\W*$"
+       ],
+       "sample": "3/5"
+      },
+      {
+       "label": "Which denominator, and why",
+       "explain": true
+      }
+     ],
+     "model": "Three fifths (0.6). Five cases were predicted positive, and three of them were right: TP / (TP + FP) = 3 / 5."
+    },
+    {
+     "id": "Q6",
+     "title": "An empty column",
+     "prompt": "There are no H predictions, and four true H cases are all routed L. Which metric is undefined?",
+     "parts": [
+      {
+       "label": "Undefined metric",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*precision\\W*$"
+       ],
+       "sample": "Precision"
+      },
+      {
+       "label": "Why, and what the other metric is",
+       "explain": true
+      }
+     ],
+     "model": "Precision. There are no predicted positives to divide by, while recall is a measured zero (0 of 4)."
+    },
+    {
+     "id": "Q7",
+     "title": "No hours questions at all",
+     "prompt": "There are no actual H cases, but two L cases are routed H. What is precision?",
+     "parts": [
+      {
+       "label": "Precision",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(0|0\\.0+|zero|0\\s*%|0\\s*/\\s*2)\\W*$"
+       ],
+       "sample": "0"
+      },
+      {
+       "label": "Why it is defined",
+       "explain": true
+      }
+     ],
+     "model": "Zero. Both predicted positives are wrong, so precision is 0 / 2. The denominator is two, so it is defined; recall is the undefined one here."
+    }
+   ]
+  },
+  {
+   "title": "Coverage, desk offers and cost",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Coverage",
+     "prompt": "A router makes six automatic choices in eight eligible cases. What is its coverage?",
+     "parts": [
+      {
+       "label": "Coverage",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(6\\s*/\\s*8|3\\s*/\\s*4|0?\\.75|75\\s*%|three[\\s-]*quarters|three[\\s-]*fourths)\\W*$"
+       ],
+       "sample": "3/4"
+      },
+      {
+       "label": "Which denominator",
+       "explain": true
+      }
+     ],
+     "model": "Three quarters (6/8). Count all eight eligible cases in the denominator, including the two desk offers."
+    },
+    {
+     "id": "Q9",
+     "title": "Desk offers are not wrong pages",
+     "prompt": "Why keep desk offers separate from wrong automatic routes? First answer Yes or No: should a desk offer count as a wrong automatic route? Then explain why the two are kept separate.",
+     "parts": [
+      {
+       "label": "Yes or No",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why keep them separate",
+       "explain": true
+      }
+     ],
+     "model": "No. With a desk offer the service declined to choose a page; it did not send the visitor somewhere wrong. Referral work and incorrect answers can carry different costs, so they are counted separately."
+    },
+    {
+     "id": "Q10",
+     "title": "A ranking that flips",
+     "prompt": "The cheaper policy changes when the wrong-page weight doubles. What should the director see?",
+     "parts": [
+      {
+       "label": "What to show",
+       "check": "patterns",
+       "patterns": [
+        "both|each|every|all|two|rank|cheaper|result|total",
+        "weight|assum|valu"
+       ],
+       "sample": "Both rankings and the weight assumptions"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Both rankings and the weight assumptions behind them, with the counts. The decision depends on how errors are valued, so the director must be able to see and challenge the weights."
+    }
+   ]
+  }
+ ]
+}
