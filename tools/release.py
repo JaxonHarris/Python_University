@@ -12,8 +12,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'releases'
-PUBLIC={'lessons/week_12/review.md','lessons/week_08/trace.html','lessons/week_07/search.html','START_HERE.md','SYLLABUS.md','POLICIES.md','calendar/course.ics','calendar/CALENDAR.csv'}
-PUBLIC.update('dashboard/'+name for name in 'index.html README.md study.svg desk.css course.js record.js desk.js'.split())
+PUBLIC={'index.html','read.html','lessons/week_12/review.md','lessons/week_08/trace.html','lessons/week_07/search.html','START_HERE.md','SYLLABUS.md','POLICIES.md','calendar/course.ics','calendar/CALENDAR.csv'}
+PUBLIC.update('dashboard/'+name for name in 'index.html README.md study.svg desk.css course.js record.js desk.js docs.js home.css home.js reader.js'.split())
 PUBLIC.update('lessons/lesson_000/'+name for name in 'index.html hello.py practice.py lesson_000_printable.html'.split())
 PUBLIC.update(['lessons/lesson_001/index.html','lessons/lesson_001/lesson_001_printable.html'])
 PUBLIC.update('lessons/stage_01/'+name for name in 'README.md project.md practice.md workload.py'.split())
@@ -21,7 +21,7 @@ PRIVATE={'BUILD_AUDIT.md','BACKLOG.md','BUILD_STATE.json','HANDOFF.md','MISSION.
 PUBLIC.update('lessons/stage_01/'+name+'.md' for name in 'garden syntax expressions decisions iteration lists collections strings calls recovery modules'.split())
 PRIVATE.update({'instructor/keys/garden.md','checks/test_garden.py'})
 PRIVATE.update('instructor/hw_%03d/hw_%03d.py'%(n,n) for n in (1,2,3))
-PRIVATE.update('tools/'+name for name in 'course_calendar.py dashboard_data.py assessment.py print_lessons.py release.py render_lesson.py lesson_template.html RELEASE.md'.split())
+PRIVATE.update('tools/'+name for name in 'course_calendar.py dashboard_data.py assessment.py print_lessons.py release.py render_lesson.py lesson_template.html RELEASE.md build_course_home.py add_lesson_nav.py lesson_nav.js'.split())
 PRIVATE.update('checks/'+name for name in 'test_calendar.py test_assessments.py test_foundations.py test_policy.py test_release.py dashboard_browser.py'.split())
 PUBLIC.update('lessons/stage_02/'+n+'.md' for n in
               'README packages objects text loops matching functions streams review exam'.split())
