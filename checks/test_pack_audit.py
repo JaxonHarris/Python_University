@@ -15,6 +15,7 @@ from tools.release import ROOT, payload
 from tools.print_lessons import printable
 from tools.render_lesson import render
 from checks.test_packs import EXAMPLES
+from checks.private_material import needs_private_material
 
 
 PINS = [
@@ -66,6 +67,7 @@ def classroom(n):
     return ROOT/'lessons'/folder/('index.html' if n<2 else f'class_{n:03}.html')
 
 
+@needs_private_material
 class CoursePacks(TestCase):
     def test_early_traces(self):
         self.assertEqual(render(ROOT/'lessons/src/class_007.md'),classroom(7).read_text())

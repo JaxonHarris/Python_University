@@ -9,6 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from tools.exam_page import PAPERS, ROOT, read
+from checks.private_material import needs_private_material
 
 COUNTS = ((1,2,1,2,1),(1,1,2,1),(1,1,3,1,2,1),(1,2,1,1),
           (1,2,1,2,1),(1,1,1,2,2),(1,1,2,1))
@@ -34,6 +35,7 @@ def reviewed(form):
     return read(form)["questions"]
 
 
+@needs_private_material
 class ProfessionalChecks(TestCase):
     def test_blueprint(self):
         self.assertEqual(set(FORMS), {p for p in PAPERS if p.startswith("PCPP1-")})

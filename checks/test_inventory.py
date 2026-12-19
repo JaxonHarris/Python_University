@@ -9,12 +9,14 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from tools.course_calendar import ROOT
+from checks.private_material import needs_private_material
 
 PACK = ROOT / "lessons/stage_02"
 SOURCE = ROOT / "instructor/keys/stage_02_inventory.py"
 HEADER = "Branch,ItemID,Quantity\n"
 
 
+@needs_private_material
 class InventoryTests(TestCase):
     def setUp(self):
         folder = TemporaryDirectory(dir=ROOT)
