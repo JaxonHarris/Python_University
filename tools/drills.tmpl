@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stage @@STAGE@@ practice · Python University</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;color:#183e38;background:#f6f6ef;margin:0}
+main{max-width:890px;padding:1.2rem;margin:auto}header{padding:1.4rem 0}
+h1,h2{font:700 2rem/1.15 Georgia,serif;margin:.5rem 0}h1{font-size:clamp(2.25rem,6vw,3.3rem)}h2{font-size:1.65rem}
+h3,small,header b{font:600 .92rem/1.5 ui-monospace,monospace;color:#386358}h3{margin-bottom:.2rem}
+section p{margin-top:.25rem}code{background:#e5efe7;padding:.08rem .2rem;border-radius:.2rem;font-size:.95em;white-space:pre-wrap;overflow-wrap:anywhere}
+nav,.controls,.links{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;justify-content:space-between}a{color:#145a50}
+.controls{background:#163e39;color:white;border-radius:.6rem;padding:1rem}label{font-size:.94rem;max-width:100%}
+select,button{display:block;font:inherit;padding:.5rem;border-radius:.35rem;background:white;color:#163e39;border:1px solid #578076;max-width:100%}button{cursor:pointer;align-self:end}
+article{background:white;border:1px solid #bfd2cc;border-radius:.7rem;margin:1rem 0;padding:1.2rem;overflow-wrap:anywhere}
+.links{border-top:1px solid #bfd2cc;padding-top:.75rem;font-size:.92rem}article:target{border:2px solid #145a50}
+:focus-visible{outline:3px solid #c76a25;outline-offset:3px}
+@media print{body{background:white;font-size:11pt}.controls,nav,footer{display:none}article{break-inside:avoid;border:0;padding:0;border-top:1px solid #aaa;border-radius:0}section{padding-bottom:3rem}code{background:white}}
+</style></head><body>
+<main><nav><a href="../../dashboard/index.html#results">Study desk</a><a href="exam.md">Timed practice guide</a></nav>
+<header><b>PYTHON UNIVERSITY / STAGE @@STAGE@@</b>
+<h1>Practice by objective</h1>
+<p>@@TOTAL@@ original exercises · @@OBJECTIVES@@ objectives · Open-book, ungraded</p>
+<p>Pick four prompts for a 20-minute study block. Try each from memory first. Write the ID, your reasoning and a small check in your own notebook. Review the linked lesson, then try the paired prompt on a later study day. Ask for feedback after your attempt.</p>
+<p>Use fictional examples only.@@RULES@@ Treat package commands, team workflows and AI prompts as paper exercises. Use Python 3.12 behavior for code or trace it on paper. Nothing is stored on this page.</p>
+@@GUIDE@@</header>
+<div class="controls">
+<label>Section<select id="topic"><option value="">All sections</option>@@OPTIONS@@</select></label>
+<label>Practice round<select id="round"><option value="">Both prompts</option><option value="a">First prompt</option><option value="b">Second prompt</option></select></label>
+<button id="reset">Show all</button><button id="print">Print selection</button></div>
+<p id="count" role="status">@@TOTAL@@ exercises · @@OBJECTIVES@@ objectives</p>
+@@CARDS@@
+<footer><a href="#topic">Back to filters</a></footer></main>
+<script>
+const topic=document.getElementById('topic'),round=document.getElementById('round');
+function update(){
+  let total=0;
+  const objectives=new Set();
+  for(const card of document.querySelectorAll('article')){
+    card.hidden=!!topic.value && card.dataset.section!==topic.value;
+    if(!card.hidden)objectives.add(card.dataset.objective);
+    for(const task of card.querySelectorAll('section')){
+      task.hidden=!!round.value && task.className!==round.value;
+      if(!card.hidden && !task.hidden)total++;
+    }
+  }
+  document.getElementById('count').textContent=total+' exercises · '+objectives.size+' objectives';
+}
+topic.onchange=round.onchange=update;
+document.getElementById('reset').onclick=()=>{topic.value='';round.value='';update();};
+document.getElementById('print').onclick=()=>window.print();
+update();
+</script></body></html>

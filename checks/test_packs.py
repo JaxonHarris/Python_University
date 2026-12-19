@@ -1,0 +1,929 @@
+"""Checks for published packs beyond foundations, using reviewed course code only."""
+from hashlib import sha256
+import re
+import os
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from tools.course_calendar import ROOT, read_schedule
+from tools.packs import PACKS
+from tools.study_lesson import render
+
+EXAMPLES={
+    145: ('7f052924bcfde28991dca923e4203535ca800cbf6ceba7c0c7878efde6ba4e80',["C1 ['E2']\nC2 []"]),
+    146: ('5ea663ad787225f00983c48e08f9c10927801ed1210d21a59122913bbe31800c',["['appeal'] ['fallback']"]),
+    147: ('8fa898ce8e1ece80a3e89a5789e884c1ace55051478462cc30b20971ae7adef8',["5 recheck"]),
+    142: ('6d1272163dc6a588fc601db7f248851e445e34e7ef98b53f22ce44e194604a01',["1 320 520 -200\n3 960 960 0\n4 1280 1180 100"]),
+    143: ('fdd593f262ec55df9c57055711001062b40a798af05522a739fa43517546e8ae',["40 240 60\n60 340 -40"]),
+    144: ('7b3a629b1945fee9e93f0db5ade65619c8a7c93e89dedd7bef97bd17d38d7b82',["Short by 40 staff minutes this week.\n0 staff minutes remain this week."]),
+    139: ('6c1e5e2b0fc008f8797f1d15ef8a6b39c64d9c63ede08a31d9817602ec641b40',["['notices', 'review']"]),
+    140: ('a8428b0aa957af1ff1ad9f4ddae0e47af560681c0f0c6460bda96abc6c3f4a59',["['no_review']\n['field_test']"]),
+    141: ('02b41f199f4b5254dbcc007a07166ff2b16a7c83827ef8a90bc27c4ec548064a',["['export'] ['review']\nstop"]),
+    136: ('78d4ba8c8c82f86f3cdd2240736f085db74880af3cf8756d0ca27ecf7ca47cfc',["H None\nH L topic_mismatch"]),
+    137: ('4162bccd4cab35073fab5bfd42763ee957be01143e2759f1d898fe819f4d929e',["('valid', 'decided')\n('invalid', 'queued')"]),
+    138: ('d219bed62855f5959115042ca40039a0cd204e90ccfe8ca539895f07c52d956e',["4 2 0.75"]),
+    133: ('fd1522e415ab0dab24c7d7c3932162d0ad093d0aebf0fafa486fb3ac93f06980',["kiosk 1 2 0.5\nweb 8 8 1.0"]),
+    134: ('3e3d7b265d0bb68b9145cf4167a7014d6d5bbbcee0b01dc9753128ec7eda6e08',["1/2 3/4 25\n1/2 51/100 1"]),
+    135: ('f7b7dd4bd31e0e139a47db4d288c1bdbff345fa932e3c0bf5f6496ba953dea22',["10 True\n5/2 False"]),
+    130: ('5f5e1b93059de9fa95e871852f5bd1393872fe26106a59594fef658eb9c0f04f',["H 2 1\nL 2 1\n6"]),
+    131: ('4333a1af74d616b1fd002f93129cecddc706b1993012c05ae60c6d2f6dbd7b06',["0.75 0.5\nNone 0.0\n0.0 None\nNone None"]),
+    132: ('70d8a6209fb0293bca1c79c3eea6d489567e2968c0ad6d0aaa4163093d37c7c8',["0.5 0 2\n1.0 1 4"]),
+    127: ('57d93b5537bae5f14d536b470a52ee318ab4c91fb915ff5293814ac13eabf77f',["S1 1 False\nS2 1 False\nS3 2 True"]),
+    128: ('4b750133248e26895c66b17fbb350a8d51bd9dd2203e1687c9dfa481b6a0e613',["old False\nnext True\ndraft False"]),
+    129: ('1655e57767acd435dffe3fddc2aceb1463a3ebbaad91228c5854213831bfd3a5',["('18:00', ['B1', 'B2'])\nDESK\nDESK"]),
+    124: ('67056402ce11511f58ed1b592ccbd449cc4eb17c6c315555c9f16111fd140f54',["H\nDESK\nL\nDESK"]),
+    125: ('adc67ba6c439a908d1c0c880831c4549a9c29ec1e59930bcb4d9ddec114ff4b5',["H\nDESK\nL\nDESK"]),
+    126: ('6bb26056962f6edc1ee96400a93722a090cceaa4f5dcac87e6c9065225e1d2a3',["DESK\nH\nDESK\nDESK"]),
+    121: ('249b7facd307a454be94bafeb85b9ee3dde644ea13d7d421bd7aaad9a130a315',["{'branch': 'Bay', 'visits': 0}\nTrue False"]),
+    122: ('8512036320c7760363110fafdb71a565f32df4712c904c52026ed7992d4bb5b0',["2028-02-29\nFalse\nTrue\nTrue"]),
+    123: ('1c27e4c4b35f3f77c61bebb772941f94a19ba8882267afd98d9ace4367a4eb4b',["cache 1\nprimary 0\nsnapshot unchecked"]),
+    118: ('20605c21f1de5d2c50319733cb77bd37ed5d45efe97cc9937171d5ebaca377e1',["desk trace\ntrace snapshot"]),
+    119: ('55bf0d626d5568359e6ba3c754db5f7aacc6e2162efb466de5db064e1a7d3423',["['visits']\n['token']"]),
+    120: ('d0f0127df605c6e0aa7b64393b39d604a06c6e741e8e61aaa482b499e0c372aa',["[2, 2]\n[1, 1, 2]\n2"]),
+    115: ('a5f189fafeadb5af5ccfbd223b39bec75c85b34b43373d514f57804d4578e01b',["space\nunknown 1\nspace"]),
+    116: ('93abb63da661f3f21a4197d6961bc012ef934172057672fa729a86d8ec90534b',["True\nTrue\n['B']"]),
+    117: ('09bd5e294fa8ebf98bfd9021318fced2b5ead4e486ef352fe4ab20ac45203496',["('R1', 'reserved')\nmissing result"]),
+    112: ('9c3a228d6d8692bfd2be1841972173a559ff0cf19b05dc2e624d00a05c4afad0',["old 6 100 0.06\nnew 4 20 0.2"]),
+    113: ('cae42e2757b9bb7594b5877f78d8b6290e39caf3702782bad9eceb93367b9421',["['A', 'B', 'B', 'A']\n[(5, 'start'), (7, 'timeout')]"]),
+    114: ('0f3128f3bfa3a8031c76ff0f309c6ad76a2f8a212b9f1490027c4b1105af78de',["True False\nTrue False\nTrue True\nFalse False"]),
+    109: ('ecb43ad6e375c5b08e9010099d9f990012a1d1b4069b50eeb8bab574db06a186',["reserved\nnew\nconflict"]),
+    110: ('c4d541ccb424737f93f51f7f240d1da09cb7833d771540bd3968e47dfde31f47',["(2,)"]),
+    111: ('41cd039ce99d424f2d87f86bb5f0cfca62e9e424d39a4099b0a5375da2e65e8e',["('Elm', 'reserved')\nNone"]),
+    106: ('2cd7a9453dc6211a506a9096a09c95421fcd557483dca815df57d9d8d18a1259',["0 2\n4 3"]),
+    107: ('39b8862e79070f547e54cdfa8703246c2e3aa55e12c37d0a1500bbf665e0b696',["50 usable\n50 late\nskip"]),
+    108: ('a85e6a7922075530dcfd7d8863df94f6710d010932b09a3b14ca326cdd8e1c41',["9 skip\n10 probe\n10 skip"]),
+    103: ('bad23d00410871b3d7aa7625832752b813b792d2e724be605a792f7713763bba',["[1, 5] 2 5"]),
+    104: ('2a5bde6371aae6a21f3636f205ea5e8416f8925910e97d6f53003e8252366c8b',["199 1 -1 False\n200 1 0 True\n400 1 1 True\n400 3 -1 False"]),
+    105: ('3b45ea45484020f3524f763251c11328db25909a7c01bc5e16f80452d52c091c',["[200]\n1 2 1"]),
+    100: ('5f965c80fc10382ab2b77d1ba26aabcdea535e3243b55a4918d8d437cc77d9de',["6 5 [1, 1, 1, 1, 1, 1]\n6 2 [0, 0, 0, 6, 5, 4]"]),
+    101: ('c82584490b78d79090f7d6b40571c8422c131d23a9771a948ae5ff84e704d4bf',["A 1\nB 1\nC 2\n[('D', 4)]"]),
+    102: ('390cd9d6d76a51e40ec99fe3ba8f7070738a83fd4b6b431e5185f2405e03e6c4',["['A', 'B']\n1 2 0"]),
+    97: ('4249d00bf4a81b77b5011651b1417e9a8dceac97aaa4f0ed97ed46fd4c493c5f',["full 2500000 2.5"]),
+    98: ('a1b1d1b31c3e1c0ac8ada29552a77343806b9c44f41d2da1b8bf3111bf7661b2',["1 10 500\n5 10 500\n6 500 500"]),
+    99: ('f0c757b5c4e95ab528821f38498ad0feca72de4855ed5296fe6ccf2d41a271d2',["50 20 52"]),
+    94: ('188bad099bdb1c86b0030b2764335fdd45f3459bb57bca17a52ea73b3f766059',["[]\n['held']"]),
+    95: ('f77304e0e2a4c694f51b4434a836ec5b556c496702f3d1da1dadb5f87d828f0c',["True False\n0"]),
+    96: ('d8b2033f0d1e59b754acdd8863fc4b63d6b6d8f961d0faf2589bd37d2dd50ccd',["incomplete comparison\n['B']"]),
+    91: ('2c1867504d98491dd3a93df682249ab86535d5edf80d1a996b677eb359c82dd2',["(3, 2) True\n(3, 3) False"]),
+    92: ('3cc07b38c214841af94b4284adfc0c62a659d541cb48ae85ac819f266517d992',["full\nunknown\nspace\nTrue"]),
+    93: ('4f159749eba3ad027847f23ec13ca82ee442586f341773cc15d8a109273910a5',["['branch', 'state'] open\nTrue"]),
+    88: ('d417ffa57001d3df8ac1cdab20767f625956a010a864201f081cad82de0e870f',["200 OK Content-Type\nb'open'\n200 b'open'"]),
+    89: ('ba2a842b86790d38974b370a5cf5a85661cb82c91e088fa06807c2ecfec1dad0',["['R1', 'R2'] outside\nR3 outside"]),
+    90: ('8631079fe44a6e460c3bab50cbba608a787c6d8761e74102b5dc420e195d39f9',["2 5 10\n0"]),
+    85: ('d6193b0a61ffb71a0a47fe59d2206d495b100e35a7b31baafbf3297f09cf90ca',["3 10"]),
+    86: ('f9294bbb75a1f4f2a2877e86e5ee663e9f1966ed9e96cdc7e390760ce2a72dde',["Bay 7 11\nFalse"]),
+    87: ('067771b9e077a6187ab130bec3b8e432cf85b3b7f5c9ab5468c4757c0ab0493e',["['west', 'east', 'west']"]),
+    82: ('256e6e37d56e584194995d7ae11ffa276aef387be654bc9ac3f2da8d8a2470ad',["[(\"O'Hill\", 0)]"]),
+    83: ('eabf0b005d0a7bc037f8ef207c3ca80b706070e80c23af3d0ddd73d64e67dbd6',["True\nFalse\nwrong size"]),
+    84: ('e5239c1cd3b0e497208531dbe2a974ab40c0f6d25c1f529f96d27a13b2b3da35',["[('ink', '1'), ('sheet', '4')]\nhold\n[]\nhold"]),
+    79: ('a1d14c14a830391feb5ce740d3b52d87170dc373837a28ea2e82d7a6c84040da',["0\n3\n0\n2\ncounter closed\n('final', 2)"]),
+    80: ('5be34a637ccd9832985bad4619ff07c9499166781281e1185f7aad2d31a24adb',["A 2\nB 4\nA 4\n[2, 6, 10]\n10\n[]"]),
+    81: ('8c434f6baf2a51f3cfee33811da4b792c8c1590ea6b49ffa3cfee8849626e90f',["build A\nbuild B\nbuild C\nbuild B\n1 4 2\n0"]),
+    76: ('888156562a80c4715899b8fbac4d3d3ac384461d12bad52acf930b12738a9a74',["True\nDesk 7\nTrue\ncall failed"]),
+    77: ('2cf98b6d0ffe3f4ec32d5b46ca1a6cf68e1bee57b02fca443c9d7c6bb9aa8a48',["['Copy', 'Branch', 'Reviewed', 'Receipt', 'object']\nBay checked receipt\nBay receipt"]),
+    78: ('7b0859967d7bed15f5c93d804f434beb71deea2273624707366357c0d2b93e45',["['badge']\n[B7] False"]),
+    73: ('94e08a021d0505746df6ff362cff8438958650eac931c7528da0bf0ba5463541',["7 BK-007 b'BK-007'\nBK-009 False"]),
+    74: ('e17a6e07792a4e5196f40d0370814fc3c3b1b06b49eac8a9c0096b6b29820733',["desk annex main\nannex main"]),
+    75: ('ec38ad3d680907471417fa346c4ea43eb1fa1fd1298e6e43781a7d12ffe91456',["['status', 'summary'] []\n3 titles 3 titles ['built']"]),
+    70: ('51b05e205f8865420eb7b5f040d50f747fe58623e474810afdb17e143bfa11b9',["1\n1\n0"]),
+    71: ('2b2ba5451ec7523c6a8fb6f619894ef552fa6ba793aae3386a335e9646304f97',["ValueError ['import_one', 'parse_row', 'to_count']\nNone\n4"]),
+    72: ('1e22a63e30419f8673f39e253e26f9a519385763a0f9a06850af6dd382594310',["[2, 1, 2, 0]\n4"]),
+    67: ('9b8331ee480097ba023ed5c24a290f46af0a069b8e7b6a4ba6ee7118a7a6e5f8',["[]\n[]\n['name']"]),
+    68: ('838efa859e790ce1de18baaab41ac1dcb5a9b8330db5bfc6ab4f9d7d43d99903',["py3 none any True\ncp312 cp312 win_amd64 True\ncp312 none win_amd64 False"]),
+    69: ('72be5b0203bc74e174875f23be0d0a84b2f6fd4cedd9a2093ca60fb0880af084',["copy True 64\nrebuild False 64"]),
+    64: ('9796fedd49e6b240c9ebcc887527586e8eff5664c3be7e79442638b7af717db4',["shell True 2.1\neditor False missing"]),
+    65: ('fedc3a7acaabcf961e0c12efaaac7630fc7c781f07c9236ad7a9f5fed641baa5',["(2, 10) False\n(2, 11) True"]),
+    66: ('ef0b04eae37c669e256c22b2a413025dce89e6ed6b0fb49651e8fe8caaf66760',["font 1.0 -\npreview - 1.0\nrenderer 2.11 2.10"]),
+    61: ('12c23f6cd609acdfbb01d1a1ca5a9efa6fcc3c74ed0bbf9bd5e4d8e8244f5b9c',["['labels.py']\n['search.py']\n('B', 'D')"]),
+    62: ('c245e4001d39374b231175248d3e8b8245205fe8da07a45eec1a7650837f662d',["3.0\n2.5\nFalse\n['restore test']"]),
+    63: ('7578a03be0afa6c611eb2b8f5bb209f29254cc04f3a5562d148006f47670d210',["0 True\nTrue False"]),
+    58: ('a92f87f19984befca7ff5340d23334df1618b7320fa0c74f47c1fca1f0461394',["200 {} Atlas\n404 {} None\n405 {'Allow': 'GET'} None"]),
+    59: ('c53cc5da4802f1d093848486e1b8b1ab51832be0cb9e58469584bc70049a6f56',["400 None 4\n422 None 4\n422 None 4\n204 None 0"]),
+    60: ('abe7ab343e2047c0fb3d46295839689efaa552b83d7f46ea80823f0d049b992d',["WARNING meridian.books update 422\nupdate 204"]),
+    55: ('64cb29b57025b7ac2c14acf5a3ea8c619b422f44b81ce76ace11d533e760334b',["Return a routing label for a book.\nMain/A7 Hill/B4\nMain/C1"]),
+    56: ('3df6a4054f1258e80cf05f65f79d746f38d996012c9544bce140a7ffef88759b',["4 DOC1 copies"]),
+    57: ('d1f740f45614433b88373e53721eb33e2b2740a4d987bf9cd91872e92abb7a98',["3\n2\n12 True True\n5 True True\n10 True False"]),
+    52: ('5c2c78ac409c97c2e96b346f4a47071c9c6fe9740fa0a0a7272e1f0b81edaf6c',["'Map '\n|Map     |007|  3.50|\n'River Atlas'\n|River   |1024| 12.38|\nRiver Atlas 12.375"]),
+    53: ('7d51e9074de8f1c6b163edfabde84578dcb7f8f72413c0f105fea1205adf05b9',["Map at [shelf pending]\nmissing shelf\nMap at $shelf\nMap at B4"]),
+    54: ('f6855bd9e19c15807bf0a8bd40c8881e43a34e49c8567687af15a84a01f57571',["<p>Maps &amp; &quot;Rivers&quot; &lt;East&gt;</p>\n{\"title\": \"Maps & \\\"Rivers\\\" <East>\", \"copies\": 2}\nTrue True"]),
+    49: ('acf615186ad439cfe7120837f079e4088dee41f14593d107352d27ace78d1d60',["True True True\nTrue False False\nTrue True False\nTrue True False\nTrue\nTrue False"]),
+    50: ('efb96f9ffe5c9601f44907eee325957d58f98c0e56da37e67a0ad8bd8b82ff04',["3 10 [B-07A] [B-07A]\nB 07 A\n14 20 [C-10] [C-10]\nC 10 None\n{'site': 'C', 'row': '10', 'rev': None}"]),
+    51: ('9437f610bd559b8800c457a0cd565ea19956da45754e60ceec667c9f9a56d900',["Bay\\1:07, Ax2:09,Bay\\1/10,\n['Bay\\\\1:07', 'Ax2:09', 'Bay\\\\1/10', '']"]),
+    46: ('6ad441ca51c9f7ea8f5a48d80bc786d1c57338f57c526d21626e0942b0c96b95',["True True\nEast M7 True\nEast"]),
+    47: ('485effad9f3e51a9542e7c760eca6bfcdabff0d306f5f9bb838183506ef0c176',["width Card\nbranch Card\nready\nHill 12"]),
+    48: ('f59a1efc728245a516ea9acca90e3e13c7939f1d7666d484337cc5555a593cca',["body\nbefore Card\nhook 2\nafter Card\nStamp Bay"]),
+    43: ('abd331f94a0290cf26d68e07ef0053871ff916b5d0d7e1aba202bf6c7b449da7',['East-1 Map\nWest-1 Atlas\nEast-2 Guide']),
+    44: ('e44e873a4f4f812b42afcb44c463a04b54f0ea4f5bf8fdd053048772e4bb7e0d',["start lookup\nfound\n('Hill', 'M7')\nstart lookup\nmissing code\nlookup Locate one title."]),
+    45: ('e80bf3700b829a92e58a990ce1fbc9b541cf150c8c344cb458d79c0488fe4220',['make desk\nmake book\napply book\napply desk\nready\nenter desk\nenter book\ndesk(book(MAP))']),
+    40: ('de3d54659fd5ad9cf5db88646a2beef9391f9bb5fa4dfdcd740fee2ca4d5a878',['unfinished\nLoans 3']),
+    41: ('8120c7c451f0d5b181fc8a5e915b62fbc349536dde7809099133ff1e68054902',['Meridian | 0 loans\nValueError\nTypeError\nMeridian | 4 loans']),
+    42: ('47f76d1b90b6eddecab5f8274c9c35d263b8a769fa0a7dcda17c16ea68abd543',['[0]\n[Total 5]']),
+    37: ('08e3f1a97c302341d8a2602821f49e05e0e20a9b3ce83efc2d2ff1b367b44730',
+         ['1 1 True\n1 2 True\n2 3 True\n2 3 True\n65 A',"'  Bay-A  ' BayA\n0 -1 1\nTrue True"]),
+    38: ('e2689a434788a864fa6e7a2b3918ce5a30aeca9d92c31945f896f7d81b5f0ef3',['shelf 3\nShelfRangeError outside shelf range\ninvalid number\nattempts 3']),
+    39: ('3eb656f653c92693964bc9621842b27844fc35e27375438fa790dd1b3ba961e1',["['Desk', 'Trim', 'Stamp', 'Ticket', 'object']\n'#A'\nTrue False"]),
+    34: ('01da6d626e94ecfc292a208ed4a061e4fba9e8c2d5282a12dd4c20d0793fbe12',["{'Hill': 5}\n{}",'8\n44']),
+    35: ('c11cf814355b1fbeafd97122f0ee3f7b70fec93679777c3626d261ca6bef8c84',['']),
+    36: ('84937c455132d423ca2a457f87f7a690e4a5da408ea88e01873372c389bde440',["([('Z', 3), ('A', 3)], 1)"]),
+    31: ('9292888a33ee0154aff52bad1505f53e13001d9b90c927cc1d50c7ec60a4fa09',['0 0\n12 2\n13 3']),
+    32: ('bd5dbead75405c637ee60571338b387148a3d2258871575ac3fa9a9de2b4a6f7',["['branch', 'count']\n['Bay, East', '4'] 5\n['Hill', '0'] 1"]),
+    33: ('afd3fcd2151dbb2ec63f9e38a528fb2ed3754e537df5e0306c463eab951248ab',['Bay East False\nHill True']),
+    28: ('4f0354b24361b9d392051297da6050ef5194aa45fe50f282fc3b263145157e68',['Loan B4\nLoan K2 x3']),
+    29: ('5df8409d0aa4e3735f9facf08297483dfc9f0179a920d83f68a34f0a1d8ecb2b',['Cart count 0 0 False\nCart count 1 1 True']),
+    30: ('a5b44a68ff60cd9c895b123f12d5a68b786896b529ece8817f38cae67545b46e',['accepted 2\nrejected\nrejected\naccepted 0','No batch received']),
+    25: ('6321cdde0f86d9f2102554a9c6f28370b3dc3b923b59b72736cbf32f49bcd1f2',['M1 False\nM2 True']),
+    26: ('c4cae1af3cd1dc8b07e0a303aab2cbf9770e747e365d67b3bf706d49bd512cdc',['1 True False\n2 False False']),
+    27: ('bdcb3cbea789c8cc404bf395046f47ea9131e24af0db59041278bc95d4d2005f',["Bay ['out']\nTrue","True False\n['out'] []"]),
+    22: ('55bb372c2ee26b3e6e37e8115f9bc9b618c57c380df4eabf14fe3d53d40f5b59',
+         ['[42, 17, 31, 17]\n[17, 17, 31, 42]\n4 5','None\n[17, 31, 42]\n[17, 31, 42]',"['11', '20', '3']\n[20, 11, 3]"]),
+    23: ('76e5c748be68ad66ca117deb44168fb7da943325e9d36b6cd0f556018fa7b100',
+         ["6\n[('M4', 2), ('Z9', 6), ('A1', 6)]","[('Z9', 6), ('A1', 6), ('M4', 2)]\n[('Z9', 6), ('M4', 2), ('A1', 6)]","[('A1', 'Bay'), ('Z9', 'Bay'), ('M4', 'Hill')]"]),
+    24: ('ccbb86b551bb8591d68844f622e7a21463a82a264fd3debe81ea41828cae21a2',
+         ['8\n17','enter 2\nenter 1\nenter 0\nleave 1\nleave 2\n2']),
+    19: ('956ab409914b9d309a3e4306894133963b1d4b2f0f4b3c1489e217d3b59559f7',
+         ['(1, 2)\n(-1, 4)\n(-1, 0)', 'Found 17 after 1']),
+    20: ('ca416c6c464cb04a0603a558295a0311a86300696e36b0de1ac73e787d759307',
+         ['(4, 3)\n(-1, 3)']),
+    21: ('59379e84daef9c016e5eddc70b87e6957d5ba52a29740421d48729f7a4118a41',
+         ['7 3\n15 4\n31 5']),
+    16: ('780cfbfb21848700244081ac2cc5e1ed26be12ad31489aa8dc3f9989028eaef9',
+         ['2\n2\n0\nFalse','North 0 5\nWest 0 3\nNorth 5 7','West 2\nNorth 1']),
+    17: ('4c264b3c5653cb421b797276d0b07dc3df957a5a927bd503d191b1252336eafc',
+         ["['Bay', 'Bay']", "['Bay', 'Bay']\n[12, 8, 16]", "{'Bay': 8, 'Pine': 4}\n{'Bay': 14}"]),
+    13: ('110a6213520752101835af70513b859cef69a986ead25096e82b9ef878670183',
+         ["['B7', 'B2', 'B5']\n['B7', 'B2', 'B5']", "['R8', 'R3']\n['R9', 'R3', 'R4']", "['A1', 'A3']"]),
+    14: ('a1ed39847df8bf196e49bb8207331db3f64930905cb66ed29e1ab8852b8b7fca',
+         ['West T4\nT4','1 4\nT4 West','West T4\nEast D9\nWest T4']),
+    15: ('e968882db33d41d33cb50d7bf7f541cf66393dfee820b89f19bc9e1e7303d5cd',
+         ["3 2\nFalse\n3","2\n{'B5'}\n{'Z1'}","['K8', 'J1', 'C3']"]),
+}
+
+
+def reviewed(path,signature):
+    raw=path.read_bytes()
+    if sha256(raw).hexdigest()!=signature:
+        raise ValueError('Review edited course examples before running')
+    return re.findall(r'```python\n(.*?)\n```',raw.decode(),re.S)
+
+
+def run(code, executable=sys.executable):
+    with TemporaryDirectory(dir=ROOT) as directory:
+        return subprocess.run([executable,'-B','-I','-S','-c',code],cwd=directory,timeout=5,
+                              capture_output=True,text=True,check=True).stdout.rstrip()
+
+
+class PackTests(TestCase):
+    def test_publish(self):
+        rows=read_schedule()
+        dates={r['id']:r['date'] for r in rows}
+        for i,(hw,title) in enumerate(PACKS,1):
+            end=dates['class-L%03d'%(3*i)]
+            self.assertLess(end,dates['homework-HW-%03d'%hw])
+            lab=dates['lab-Week-%d'%i]
+            self.assertLess(dates['homework-HW-%03d'%hw],lab)
+            self.assertEqual(lab,dates['quiz-Week-%d'%i])
+            self.assertEqual([r['type'] for r in rows if r['date']==lab],['lab','quiz'])
+        for n in range(13,len(PACKS)*3+1):
+            row=next(r for r in rows if r['id']=='class-L%03d'%n)
+            src=ROOT/f'lessons/src/class_{n:03}.md'
+            output=ROOT/f'lessons/week_{(n-1)//3+1:02}/class_{n:03}.html'
+            self.assertEqual(render(src.read_text(),row),output.read_text())
+
+    def test_code_in_lessons_and_handouts(self):
+        from html import unescape
+        for n in range(13, 3*len(PACKS)+1):
+            folder = ROOT/f'lessons/week_{(n-1)//3+1:02}'
+            src = (ROOT/f'lessons/src/class_{n:03}.md').read_text()
+            expected = re.findall(r'```python\n(.*?)\n```',src,re.S)
+            for path in [folder/f'class_{n:03}.html', folder/f'lesson_{n:03}_printable.html']:
+                html = path.read_text()
+                actual = [unescape(s) for s in re.findall(r'<pre>(.*?)</pre>',html,re.S)]
+                self.assertEqual(actual, expected, path)
+                self.assertNotIn('```', html, path)
+
+    def test_demonstrations(self):
+        for n,(signature,results) in EXAMPLES.items():
+            snippets=reviewed(ROOT/f'lessons/src/class_{n:03}.md',signature)
+            executable = sys.executable
+            if n == 96 and sys.version_info < (3, 10):
+                executable = os.environ.get('COURSE_PY312', 'python3.12')
+            self.assertEqual([run(code, executable) for code in snippets],results)
+
+    def test_week05(self):
+        src=reviewed(ROOT/'instructor/keys/week_05_keys.md','576d5bee03c00e58782e33b58867a3c6a469798fe0ba0f8c2e6326ce3e89df90')
+        code='\n'.join(src)+'''
+rows=[("A","North"),("B","South"),("A","North"),("A","North"),("Z","North")]
+new=preview(rows,("B","North"))
+assert len(rows)==5 and len(new)==6
+assert branch_ids(rows,"North")==["A","A","A","Z"]
+assert distinct_count(branch_ids(rows,"North"))==2
+assert east_ids(rows)==set()
+assert east_ids([("A","East"),("A","East")])=={"A"}
+expected={"A","B"}
+assert reconcile(rows,"North",expected)==dict(events=4,repeats=["A","A"],matched={"A"},missing={"B"},unexpected={"Z"})
+assert reconcile(new,"North",expected)["missing"]==set()
+assert reconcile([],"North",expected)["missing"]==expected
+assert expected=={"A","B"}
+'''
+        self.assertEqual(run(code),'')
+
+    def test_l018_and_week06(self):
+        examples=reviewed(ROOT/'lessons/src/class_018.md','16abe333ef0f3ded679f5505a9200bc082b2d9656a992b931f27b5b376eda574')
+        demo='\n'.join(examples)
+        self.assertEqual(run(demo+'\n'+demo+'''
+with open("practice_summary.txt", encoding="utf-8") as report:
+    assert report.read()=="Bay|7\\nHill|2\\nRejected|2\\n"
+'''),"{'Bay': 7, 'Hill': 2} 2\n{'Bay': 7, 'Hill': 2} 2")
+        hw,lab=reviewed(ROOT/'instructor/keys/week_06_keys.md','16c53f20f00ceb4015065a2490e926af8054887693e1dde1a46372d807a33d27')
+        self.assertEqual(run(hw+'''
+rows=[("A",2),("B",0),("A",5)]
+assert total_by_site([])=={}
+totals=total_by_site(rows)
+assert totals=={"A":7,"B":0}
+assert busy_sites(totals,7)==["A"]
+assert below_target(totals,7)=={"B":7}
+'''),'')
+        for raw,expected in [
+                ('Oak|4\n Lake | 0\nOak|6\n\nPine|003\nOak|2|1\nOther|5\nLake|-1\nPine|8',
+                 'Oak|10\nLake|0\nPine|11\nBusy|2\nRejected|3\n'),
+                (' \n\t','Busy|0\nRejected|0\n'),
+                ('Confidential|bad\nOak|0001\nLake|10','Lake|10\nBusy|1\nRejected|2\n')]:
+            code=f'with open("batches.txt","w",encoding="utf-8") as f: f.write({raw!r})\n'
+            code+=(lab+'\n')*2
+            code+=f'with open("closing.txt", encoding="utf-8") as f: assert f.read()=={expected!r}\n'
+            code+=f'with open("batches.txt", encoding="utf-8") as f: assert f.read()=={raw!r}\n'
+            self.assertEqual(run(code),'')
+
+    def test_search(self):
+        source=reviewed(ROOT/'instructor/keys/week_07_keys.md','3afdfcbc0e43a2c030e4095ce7a25785df72425d2a516d5982767a71bc2d700b')[0]
+        code=source+'''
+for n in range(65):
+    ids=list(range(0,n*2,2))
+    for target in range(-1,n*2+1):
+        pos=ids.index(target) if target in ids else -1
+        assert first_scan(ids,target)==(pos,pos+1 if pos>=0 else n)
+        assert last_scan(ids,target)==(pos,n)
+        found,count=binary(ids,target)
+        assert found==pos and (1 if n else 0)<=count<=n.bit_length()
+        if target==n*2:assert count==n.bit_length()
+assert first_scan([8,1,8],8)==(0,1)
+assert last_scan([8,1,8],8)==(2,3)
+assert binary([2,4,8,10],6)==(-1,2)
+compare()
+'''
+        rows=run(code).splitlines()
+        self.assertEqual(len(rows),12)
+        for i,row in enumerate(rows):
+            n,target,a,b,linear,binary=map(int,row.split())
+            self.assertEqual(n,[7,15,31][i//4])
+            self.assertEqual(a,b)
+            self.assertEqual(linear,[1,(n+1)//2,n,n][i%4])
+            self.assertEqual(binary,1 if i%4==1 else n.bit_length())
+
+    def test_queue_audit(self):
+        src=reviewed(ROOT/'instructor/keys/week_08_keys.md','25c86a6c6f4bbd2cb4e6398611df3f75e698ea02918dcdf30a1d252a8177e96f')
+        actual=run('\n'.join(src)+'''
+queue=[("Z",3),("A",3),("M",3),("F",4)]
+snapshot=queue.copy()
+view=service_view(queue)
+assert queue==snapshot and view==[("F",4),("Z",3),("A",3),("M",3)]
+assert service_view([])==[]
+assert initial_wait([],0)==0
+for i,n in enumerate([0,3,8,17]):
+    assert initial_wait([3,5,9],i)==n
+for data in ([],[("F",4,3)],[("Z",2,1),("A",2,2),("M",2,99)]):
+    for n in range(len(data)+1):
+        assert books_recursive(data,n)==books_loop(data,n)==sum(r[2] for r in data[:n])
+audit([("R8",4,2),("Z1",7,3),("A3",7,1),("F5",0,4),("C6",4,2)])
+''').splitlines()
+        self.assertEqual(actual[1],"Service ['Z1', 'A3', 'R8', 'C6', 'F5']")
+        self.assertEqual(actual[2:-1],[f'{i} {n} {n} True' for i,n in enumerate([0,3,4,6,8,12])])
+        self.assertEqual(actual[-1],'Preserved True')
+
+    def test_week09(self):
+        src=reviewed(ROOT/'instructor/keys/week_09_keys.md','3e719b1fc19b3274aff5b1e19da2e42315f9b317a8f12d21e5f3ea5110acfc31')
+        result=run('\n'.join(src)+'''
+room_trace()
+events=[("M1","in"),("M1","out"),("M1","out"),("M2","out"),("M1","in"),("M2","hold"),("M9","out")]
+original=events.copy()
+report(events)
+assert events==original
+desk,n=replay([])
+assert n==0 and desk["M1"].history is not desk["M2"].history
+other,n=replay([("M1","out"),("M1","in"),("M1","in")])
+assert n==1 and other["M1"].history==["out","in"] and other["M2"].history==[]
+assert desk["M1"].history==[] and other["M1"].available
+''').splitlines()
+        self.assertEqual(result,['True True False','False True False','True False False','False False False','True False True',"M1 True ['out', 'in']","M2 False ['out']","Rejected 4"])
+
+    def test_week10(self):
+        src=reviewed(ROOT/'instructor/keys/week_10_keys.md','33e584ba3bdfb6eef274b959778fb5987028a477cdbd3380ba54b8d6b8455d4e')
+        result=run('\n'.join(src)+r'''
+assert check_bins()==(["A1","A1"],[])
+for path,data in [('archive.txt',' M4 \n\nK9\n'),('empty.txt',''),('one.txt','Q8'),('repeat.txt','A\nA')]:
+    with open(path,'x',encoding='utf-8') as out:
+        out.write(data)
+desk_report(['archive.txt','empty.txt','absent.txt'])
+a=load_archive('archive.txt','Bay')
+assert a.entry(0)=='M4' and a.entry(1)=='K9'
+assert str(load_archive('one.txt','Hill'))=='Hill | 1 entry'
+assert load_archive('repeat.txt','West').entries==['A','A']
+for i in (-50,-1,2,3):
+    try:
+        a.entry(i)
+    except ValueError as exc:
+        assert str(exc)=='invalid index'
+    else:
+        raise AssertionError(i)
+try:
+    load_archive('.','Bay')
+except IsADirectoryError:
+    pass
+else:
+    raise AssertionError('Unexpected file error suppressed')
+''').splitlines()
+        self.assertEqual(result,['Blue 2 Gold 0 1','Bay | 2 entries','rejected','found','found','rejected','Bay | empty']+['rejected']*4+['Unavailable'])
+
+    def test_week11(self):
+        from pathlib import Path
+        hw,lab=reviewed(ROOT/'instructor/keys/week_11_keys.md','8c6c7253642fb27ed18071705f7508129febebe7a331b50c0121117802012bce')
+        crates,=reviewed(ROOT/'lessons/src/class_031.md',EXAMPLES[31][0])
+        delivery,=reviewed(ROOT/'lessons/src/class_033.md',EXAMPLES[33][0])
+        with TemporaryDirectory(dir=ROOT) as folder:
+            base=Path(folder)
+            for name,code in [('crates',crates),('hw',hw),('lab',lab),('delivery',delivery.split('if __name__')[0]+'if __name__ == "__main__": main(None)')]:
+                (base/(name+'.py')).write_text(code,encoding='utf-8')
+            def command(*args,error=None):
+                r=subprocess.run([sys.executable,'-B','-I','-S',*args],cwd=folder,timeout=5,
+                                 capture_output=True,text=True)
+                if error:
+                    self.assertEqual(r.returncode,2,r.stderr)
+                    self.assertIn(error,r.stderr)
+                    self.assertEqual(r.stdout,'')
+                else:
+                    self.assertEqual(r.returncode,0,r.stderr)
+                    self.assertEqual(r.stderr,'')
+                return r.stdout.rstrip()
+            self.assertEqual(command('-c','import sys; sys.path.insert(0, "."); import crates, hw, lab, delivery; print(crates.crates_needed(7))'),'2')
+            self.assertEqual(command('delivery.py','Bay East','2','--minimum','2'),'Bay East True')
+            command('delivery.py','Hill','-1',error='nonnegative')
+            for n,expected in [(0,0),(6,0),(7,5),(13,5)]:
+                self.assertEqual(command('hw.py',str(n)),str(expected))
+            self.assertEqual(command('hw.py','7','--capacity','4'),'1')
+            command('hw.py','-1',error='nonnegative')
+            command('hw.py','7','--capacity','0',error='positive')
+            sample='branch,count\n"Bay, East",4\nHill,2\n"Bay, East",0\nHill,bad\nHill,-1\n,8\nShort\n"Bay, East",3\n'
+            path=base/'delivery example.csv'
+            path.write_text(sample,encoding='utf-8')
+            for branch,expected in [(None,'4 9 0 4'),(' Bay, East ','3 7 1 4'),('Hill','1 2 3 4'),('hill','0 0 4 4')]:
+                flags=['--branch',branch] if branch else []
+                self.assertEqual(command('lab.py',path.name,*flags),expected)
+            self.assertEqual(path.read_text(encoding='utf-8'),sample)
+            command('lab.py',path.name,'--branch',' ',error='blank branch')
+            command('lab.py','missing.csv',error='missing input')
+            for bad in ['', 'count,branch\n']:
+                path.write_text(bad,encoding='utf-8')
+                command('lab.py',path.name,error='invalid header')
+            path.write_text('branch,count\n',encoding='utf-8')
+            self.assertEqual(command('lab.py',path.name),'0 0 0 0')
+
+    def test_week12(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_12_keys.md','a6d97fdc3906ce178b43978ae0cc0a5d407b4339a4375745c296d6c3857eff37')
+        demo,=reviewed(ROOT/'lessons/src/class_035.md',EXAMPLES[35][0])
+        cases=[(demo,2,None),(hw,5,None),(lab,5,None),
+               (hw.replace('n <= 8','n < 8'),5,'ERROR: test_eight'),
+               (lab.replace('tag = row[0].strip()','tag = row[0].strip()\n        self.totals.setdefault(tag, 0)'),5,'FAIL: test_first_valid')]
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for src,count,fault in cases:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',src,'-v'],
+                                 cwd=folder,timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {count} tests',r.stderr)
+                self.assertEqual(r.returncode,1 if fault else 0,r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+        review=(ROOT/'lessons/week_12/review.md').read_text()
+        self.assertEqual(re.findall(r'^(\d+)\. ',review,re.M),list(map(str,range(1,13))))
+
+    def test_week13(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_13_keys.md','9efec53d7775611df1783fe70f42e86f6a0425019905c4608f58ec37dac15625')
+        broad=hw.replace('except ShelfError:', 'except OVER:').replace('except ValueError:', 'except ShelfError:').replace('except OVER:', 'except ValueError:')
+        swapped=lab.replace('Printer(Clean, Limit)', 'Printer(Limit, Clean)')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,count,fault in [(hw,4,None),(lab,5,None),(broad,4,'FAIL: test_batch'),(swapped,5,'FAIL: test_sample')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],
+                                 cwd=folder,timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {count} tests',r.stderr)
+                self.assertEqual(r.returncode,1 if fault else 0,r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+        self.assertEqual(run(lab.split('if __name__')[0]+r'''
+assert Printer.__mro__ == (Printer,Clean,Limit,Base,object)
+assert len("\u0301".encode("utf-8")) == 2
+assert process(["ABCD\n", "e\u0301A", "e\u0301AB", "  \t"]) == (["ABCD","e\u0301A"],1,1,4)
+'''),'')
+
+    def test_week14(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_14_keys.md','02d72761548dfd598c540ab66a112a9f35cc3d9a65deddb933bd6f201fa90550')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,8,None),
+                    (lab.replace('type(count) is not int','not isinstance(count, int)'),
+                     8,'FAIL: test_boundary'),
+                    (lab.replace('return str(count)','return "1"'),8,'FAIL: test_constant_is_wrong')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+        self.assertEqual(run(lab.split('if __name__')[0]+'''
+class Wrong(Report):
+    def _body(self): return "x"
+instance=Wrong()
+try:
+    instance.render(0)
+except TypeError:
+    pass
+else:
+    raise AssertionError()
+class Spy(Board):
+    def __init__(self):
+        self.calls=[]
+    def _body(self,count):
+        self.calls.append(count)
+        return super()._body(count)
+s=Spy()
+for value in [0,-1,True,4]:
+    try:
+        s.render(value)
+    except (ValueError,TypeError):
+        pass
+assert s.calls==[0,4]
+assert batch(Partner(),[False,-1,"0",0,0])==(["Partner 0","Partner 0"],3)
+'''),'')
+
+    def test_week15(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_15_keys.md','ac151694e6d31da80c01091399c8aaa925de0979aa5b15b89aa1c775da3b97f0')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,5,None),
+                    (hw.replace("number += 1","number = 1"),4,"FAIL: test_alias"),
+                    (lab.replace("return result","return str(result)"),5,"FAIL: test_identity")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week16(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_16_keys.md','8eb2b8a92026cca1fc637efa3dd345a26e2d58122b7e30212395e09a2300c84f')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,6,None),
+                    (lab.replace("type(revision) is not int","not isinstance(revision, int)"),6,"FAIL: test_revision"),
+                    (lab.replace("if key in Directory.entries:", "if False:"),6,"FAIL: test_duplicate"),
+                    (lab.replace("super().__init_subclass__(**options)\n        cls.zone","super().__init_subclass__()\n        cls.zone"),6,"FAIL: test_extra")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week17(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_17_keys.md','5126da60684737d526798d8bb660254195b94259e5f425254e9d6e1b2175178f')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,5,None),
+                    (hw.replace("[0-9]",r"\d"),4,"FAIL: test_boundary"),
+                    (lab.replace("re.escape(old)","old"),5,"FAIL: test_literal"),
+                    (lab.replace("> 120",">= 120"),5,"ERROR: test_limit")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week18(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_18_keys.md','fe851b46526d487c4c6c410a6713781644dd9bcb034a0a12b1f0c50402dbf3f8')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,5,None),
+                    (hw.replace("type(count) is not int","not isinstance(count,int)"),4,"FAIL: test_count"),
+                    (lab.replace('html.escape(record["title"])','html.escape(html.escape(record["title"]))'),5,"FAIL: test_exact"),
+                    (lab.replace("len(value) > limit","len(value.strip()) > limit"),5,"FAIL: test_lengths")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week19(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_19_keys.md','cfe7295806e6a6f965d09055f81d9c37df3937dba8ec863f3bf292de637bbcae')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,5,None),
+                    (hw.replace("branch.strip()", "branch"),4,"FAIL: test_padding"),
+                    (lab.replace("count >= 10","count > 10"),5,"FAIL: test_edges"),
+                    (lab.replace("ast.parse(source).body","ast.walk(ast.parse(source))"),5,"FAIL: test_scope")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week20(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_20_keys.md','3c410a7a3900f0b80c65b517f9dfd661889644b23de020aea9318c1e918fe4a5')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,3,None),(lab,5,None),
+                    (hw.replace('{"Allow": "GET"}, None','{}, None',1),3,"FAIL: test_method"),
+                    (lab.replace("type(value) is not int","not isinstance(value,int)"),5,"FAIL: test_bad_values"),
+                    (lab.replace("log.warning(","log.info("),5,"FAIL: test_malformed"),
+                    (lab.replace("status = 422","status = 422; stock['available'] = 8"),5,"FAIL: test_preserve")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week21(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_21_keys.md','4f25077045383bca7921ebeaa06c22444b64f2d870c04b78effc4d214b887727')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,3,None),(lab,4,None),
+                    (hw.replace(".intersection(feature)",".union(feature)"),3,"FAIL: test_disjoint"),
+                    (lab.replace("v is True","bool(v)"),4,"FAIL: test_values"),
+                    (lab.replace("required.issubset(checks)","bool(checks)"),4,"FAIL: test_missing")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week22(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_22_keys.md','af33cf05217ba85c10975a7b80c1dbdd465e284445c238a1b08a26a41d828d1d')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,5,None),(lab,5,None),
+                    (hw.replace("version < upper","version <= upper"),5,"FAIL: test_limits"),
+                    (lab.replace("expected.keys() | observed.keys()","expected.keys()"),5,"FAIL: test_changes")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week23(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_23_keys.md','9c23653313b05f291fba24c6721a1a54b56407b10c1f6914246dddc6ce367466')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,5,None),(lab,6,None),
+                    (hw.replace('("version" in project) == ("version" in dynamic)', '"version" not in project and "version" not in dynamic'),5,"FAIL: test_duplicate"),
+                    (lab.replace("trusted is not True","not trusted"),6,"FAIL: test_numeric"),
+                    (lab.replace("sha256(blob).hexdigest() != tested","False"),6,"FAIL: test_order")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week24(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_24_keys.md','e3cba857462575d26b866bd00444c71a95250dbf0df5851ef3a73a5a0d5df1f3')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,5,None),(lab,5,None),
+                    (hw.replace("value >= limit","value > limit"),5,"FAIL: test_equal"),
+                    (lab.replace("totals.get(code, 0) + count","count"),5,"FAIL: test_repeat"),
+                    (lab.replace("for code in requests]","for code in sorted(requests)]"),5,"FAIL: test_order")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week25(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_25_keys.md','ae387a9e1bd0199c9df1c962e78b83f0fd3834f067c8780cd96c93ffbb372620')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,5,None),(lab,5,None),
+                    (hw.replace("self.bay:02d","self.bay:d"),5,"FAIL: test_example"),
+                    (lab.replace("len(set(codes))","len(codes)"),5,"FAIL: test_refresh"),
+                    (lab.replace('vars(module).pop("summary", None)','getattr(module, "summary")'),5,"FAIL: test_cold")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week26(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_26_keys.md','5b937aa217f1da8c8cdd896dfb241375e2afbc5512915f7b237c7f7f2c138eab')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,6,None),
+                    (hw.replace('"[" + super().render(code)', '"[" + Base.render(self, code)'),4,"FAIL: test_desk"),
+                    (lab.replace("if not key or key in registry:", "if not key:"),6,"FAIL: test_duplicate"),
+                    (lab.replace("return registry[key]()", "return registry[key]"),6,"FAIL: test_timing"),
+                    (lab.replace("def new_family():\n    registry = {}", "def new_family(registry={}):"),6,"FAIL: test_isolation")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week27(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_27_keys.md','64b47c5e37d605e0bc13221e2c9d13338c5534544c682f70988af986654ed382')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,5,None),
+                    (hw.replace("if value is None:", "if not value:"),4,"FAIL: test_zero"),
+                    (lab.replace("maxsize=2","maxsize=3"),5,"FAIL: test_eviction"),
+                    (lab.replace("chain.from_iterable(batches)", "list(chain.from_iterable(batches))"),5,"FAIL: test_stream"),
+                    (lab.replace("chain.from_iterable(batches)", "sorted(chain.from_iterable(batches))"),5,"FAIL: test_report")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week28(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_28_keys.md','8d36987c24de26b4b2b27c890f52e80e26921382521d8adc336712b36a0afbe4')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,5,None),(lab,6,None),
+                    (hw.replace("type(copies) is not int","not isinstance(copies, int)"),5,"FAIL: test_boolean"),
+                    (hw.replace("len(text) > 96","len(text) >= 96"),5,"FAIL: test_limits"),
+                    (lab.replace("is not True","!= True"),6,"FAIL: test_flag"),
+                    (lab.replace("if missing:","if False:"),6,"FAIL: test_transitive")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_spawned_subtotal(self):
+        code, = reviewed(ROOT/'lessons/week_29/README.md',
+                         'fd0866144c55a8b9d86753d67b96c0a4fe16eb0de6092bbee37d2f0311fce065')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            script = ROOT / folder / "branch_worker.py"
+            script.write_text(code)
+            result = subprocess.run([sys.executable, "-I", "-B", "-S", str(script)],
+                                    cwd=folder, capture_output=True, text=True, timeout=12)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout.strip(), "('Bay', 7)")
+            self.assertFalse(result.stderr)
+
+    def test_week29(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_29_keys.md','7f5c0c8599d95112e9595e754efdbc91d0bdffcb80100b9730c26c068dc062ac')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,5,None),(lab,6,None),
+                    (hw.replace(" or key in received",""),5,"FAIL: test_duplicate"),
+                    (lab.replace("Semaphore(limit)", "Semaphore(8)"),6,"FAIL: test_peak"),
+                    (lab.replace("except LookupError:", "except Exception:"),6,"FAIL: test_error")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week30(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_30_keys.md','339b28dc552c406d998ccdb59caaaa658150e04f335ee44aa3ef3c3965a7c0a4')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,4,None),(lab,5,None),
+                    (hw.replace('event.get("more_body", False) != (index < len(events) - 1)', "False"),4,"FAIL: test_flags"),
+                    (lab.replace("current.reset(token)","pass"),5,"FAIL: test_restore"),
+                    (lab.replace('if k != b"x-request-id"', "if True"),5,"FAIL: test_headers")]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week31(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_31_keys.md','d3b4ffbbb63f5d07883c1453defae2ebcc05050d17bde9e93d4ab6d1dcee7355')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('if seats == 0:', 'if False:'),2,'FAIL: test_labels'),
+                    (lab.replace('row = read(code)','row = read("East")'),3,'FAIL: test_fields'),
+                    (lab.replace('except TimeoutError:', 'except Exception:'),3,'FAIL: test_failures')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week32(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_32_keys.md','db1ccb7c2d99f51dcd69e50f4cfa4d34b6bbe9c7087ae8c8ca19956f76923e66')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('> 0:', '>= 0:'),2,'FAIL: test_bad'),
+                    (lab.replace('if key in result or ', 'if '),3,'FAIL: test_feeds'),
+                    (lab.replace('capacity - held', 'capacity + held'),3,'FAIL: test_compare')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week33(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_33_keys.md','e06c78b10d050b7d6bf5705b669ff3e4025d3f1bd1b9c318d4aedd1f6aec2037')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('/ 1_000_000','// 1_000_000'),2,'FAIL: test_order'),
+                    (lab.replace('t > 100','t >= 100'),3,'FAIL: test_rank'),
+                    (lab.replace('ceil(95', 'int(95'),3,'FAIL: test_rank')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week34(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_34_keys.md','0cf34ae9ac267df65b8822142e9d407bd0fb342016e736249baf4841fc087575')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('min(rate, waiting)', 'min(rate, waiting + incoming)'),2,'FAIL: test_empty'),
+                    (lab.replace('popleft()', 'pop()'),3,'FAIL: test_burst'),
+                    (lab.replace('len(line) < limit', 'len(line) <= limit'),3,'FAIL: test_limits')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week35(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_35_keys.md','6b31bbfed8f2cbf3661cebd06b83c05d19b1df745ef9ecc80ff535a77a489ed7')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('bad <= allowed', 'bad < allowed'),2,'FAIL: test_edges'),
+                    (lab.replace('ms > 200', 'ms >= 200'),3,'FAIL: test_outcomes'),
+                    (lab.replace('expected != results.keys()', 'len(expected) != len(results)'),3,'FAIL: test_coverage')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week36(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_36_keys.md','701354ab40bc1713756fc467f8e3e49779d13bbff3c2788452b609a066d20d07')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('elapsed <= budget', 'elapsed < budget'),2,'FAIL: test_deadline'),
+                    (lab.replace('now < until','now <= until'),3,'FAIL: test_reopen'),
+                    (lab.replace('if busy or ', 'if '),3,'FAIL: test_recover')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week37(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_37_keys.md','87bb556bb804520b037b0f5315705619b03b20093c4a036b9403225d5140f761')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('return number', 'return len(ledger)'),2,'FAIL: test_replay'),
+                    (lab.replace('ROLLBACK','COMMIT'),3,'FAIL: test_interrupted'),
+                    (lab.replace('qty>0','qty>=0'),3,'FAIL: test_refusal')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week38(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_38_keys.md','54d583ab2737719f0315057c02498fe0ccca8d03ea101d9025d31a1033f8f549')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('10 * bad >= total', '10 * bad > total'),2,'FAIL: test_edges'),
+                    (lab.replace('e[:2]', 'e[0]'),3,'FAIL: test_trace'),
+                    (lab.replace('entries != outcomes','False'),3,'FAIL: test_quality')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week39(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_39_keys.md','67d081c0c85165975c1b5e33f634fd39bb24d4b8641f87b96df86964493387d2')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('except TimeoutError:', 'except Exception:'),2,'FAIL: test_restore'),
+                    (lab.replace('after - before > 5','after - before >= 5'),3,'FAIL: test_pairs'),
+                    (lab.replace('if pair != (key, result):', 'if False:'),3,'FAIL: test_receipts')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week40(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_40_keys.md','ff04a3a0db14867a6ab71f2e772bc09a426cca2d24d31556b9615bfbf37c184c')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('sorted({target', 'sorted([target').replace('in fields})', 'in fields])'),2,'FAIL: test_copies'),
+                    (lab.replace('size < 2', 'size <= 2'),3,'FAIL: test_groups'),
+                    (lab.replace('observed - permitted', 'observed - required'),3,'FAIL: test_fields')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week41(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_41_keys.md','a2f2f06fecf0abc96fe24de61e51d29226f0850e623fef866363aa95c83d1717')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('count < 0', 'count <= 0'),2,'ERROR: test_output'),
+                    (lab.replace('days) <= today','days) < today'),3,'FAIL: test_dates'),
+                    (lab.replace('scope - observed.keys()', 'set()'),3,'FAIL: test_copies')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week42(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_42_keys.md','0f8d0b32311c3fc4fd4279f3db18da04c60f87dcd9890d779162d75217a064c3')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('text.casefold()', 'text'),2,'FAIL: test_known'),
+                    (lab.replace('wrong += result != expected', 'wrong += 0'),3,'FAIL: test_errors'),
+                    (lab.replace('if len(choices)', 'choices.discard(None)\n    if len(choices)'),3,'FAIL: test_routes')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week43(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_43_keys.md','4c46718a9ddae765d7d16c2c94afd1c3b1b233778ef8ea6c04302a44616a7d2f')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('end <= start', 'end < start'),2,'FAIL: test_invalid'),
+                    (lab.replace('and approved and', 'and'),3,'FAIL: test_scope'),
+                    (lab.replace('day < end','day <= end'),3,'FAIL: test_dates')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week44(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_44_keys.md','b202ab644aafb70f902a5c63bdec0dee2f7f2b58b866dfb347840d081f3c068b')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('if tp + fp else None','if tp + fp else 0'),2,'FAIL: test_values'),
+                    (lab.replace('fn * 3','fn * 2'),3,'FAIL: test_edges'),
+                    (lab.replace('fp * fp_cost','fp * 2'),3,'FAIL: test_fixtures')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week45(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_45_keys.md','fb03fe89b9e1a300110d721b9e10d036493bc13224d9191882d5196395cfaa2e')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('if p != "DESK"', 'if True'),2,'FAIL: test_channels'),
+                    (lab.replace('delta >= Fraction', 'delta > Fraction'),3,'FAIL: test_boundary'),
+                    (lab.replace('min(n,m)', 'max(n,m)'),3,'FAIL: test_boundary')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week46(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_46_keys.md','fb7c1e3bdcdcf390c979666eaf6af091a3861c283f4675ce37f7c33c81bbca9f')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('if original not in', 'if original in'),2,'ERROR: test_valid'),
+                    (lab.replace(' - latest.count("offered")', ''),3,'FAIL: test_counts'),
+                    (lab.replace('raise ValueError', 'return current'),3,'FAIL: test_invalid')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week47(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_47_keys.md','936dacb0f188a72812ac68a6e2f0ff08395de317931286d7d86db0fdb3d17da5')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('.strip()', ''),2,'FAIL: test_roles'),
+                    (lab.replace('not evidence.strip()', 'not evidence'),3,'FAIL: test_gaps'),
+                    (lab.replace('sorted(failed)', 'failed'),3,'FAIL: test_stop')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week48(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_48_keys.md','01a3e0d5facb6eeda8b5e90d6a39a8bea42b8035c33dddb6d93bb58a4efb9d72')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('available - needed', 'abs(available - needed)'),2,'FAIL: test_capacity'),
+                    (lab.replace('min(margins)', 'max(margins)'),3,'FAIL: test_workload'),
+                    (lab.replace('setup + weekly', 'setup * len(volumes) + weekly'),3,'FAIL: test_totals')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
+
+    def test_week49(self):
+        hw,lab=reviewed(ROOT/'instructor/keys/week_49_keys.md','d06a0ef6660ab03927579b6cf019ac9ea703f1885a3f981eb45885b00130d518')
+        with TemporaryDirectory(dir=ROOT) as folder:
+            for code,n,fault in [(hw,2,None),(lab,3,None),
+                    (hw.replace('refs - available', 'available - refs'),2,'FAIL: test_refs'),
+                    (lab.replace('and v == version',''),3,'FAIL: test_phase'),
+                    (lab.replace('if k in required and', 'if'),3,'FAIL: test_review')]:
+                r=subprocess.run([sys.executable,'-B','-I','-S','-c',code,'-v'],cwd=folder,
+                                 timeout=5,capture_output=True,text=True)
+                self.assertIn(f'Ran {n} tests',r.stderr)
+                self.assertEqual(r.returncode,int(bool(fault)),r.stderr)
+                self.assertIn(fault or 'OK',r.stderr)
