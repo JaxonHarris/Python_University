@@ -6,6 +6,10 @@ Meridian Library wants interchangeable checkout reports. Decide which rules the 
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Thu Feb 11 | [L040 · Abstract base classes](class_040.html) | [Print](lesson_040_printable.html) | [abc.abstractmethod](https://docs.python.org/3/library/abc.html#abc.abstractmethod) |

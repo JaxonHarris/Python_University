@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L040 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L040 · Abstract base classes</h1>
-<p>Thursday, Feb 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a method call</h2>
-<p>Meridian Library prints the same checkout count on a receipt and a noticeboard. Both need a render method. If one class forgets the method, when would an ordinary caller discover the mistake? Today you will move that failure to construction and identify one mistake that still slips through.</p>
-<h2>3–8 min · Mark an unfinished operation</h2>
-<p>An abstract base class describes a family of related classes. Inherit from <code>ABC</code> and place <code>@abstractmethod</code> directly above a method that concrete members must supply. The line beginning with @ is a decorator. Here it marks the method as abstract when Python defines the class.</p>
-<p>The class definition can succeed while constructing an instance fails. A subclass can also remain abstract. A completed implementation can be inherited from an intermediate class.</p>
-<h2>8–15 min · Try two implementations</h2>
+<div>
+  <p>Python University · Pack 14 · Lesson 040 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 040: Abstract base classes</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_040_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Feb 11, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 039 (method lookup and <code>super()</code>), Lesson 038 (catching a specific exception) and Lesson 028 (subclasses and overriding). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define an <strong>abstract base class</strong> with <code>ABC</code> and <code>@abstractmethod</code>.</li>
+    <li>Predict when Python refuses to create an object: at <strong>construction</strong>, not at the first call.</li>
+    <li>Explain what a <strong>decorator</strong> line does in this lesson.</li>
+    <li>Show a mistake that abstract methods <strong>don't</strong> catch, such as a wrong parameter list.</li>
+    <li>Write a test that checks construction and behavior separately.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 039, <code>super()</code> inside <code>Trim.label</code> continued at <code>Stamp</code> on the desk, but at <code>Ticket</code> on a plain <code>Trim</code>. Why?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a renderer that forgets its job</h2>
+  <p>Meridian Library prints the same checkout count on a receipt and on a noticeboard, and both classes need a <code>render</code> method. If one class forgets that method, when would an ordinary caller discover the mistake?</p>
+  <p>Only when something finally calls <code>render</code> on it, perhaps weeks later at a busy desk. If the base class had a placeholder <code>render</code> whose body was just <code>pass</code>, it would be worse: the call would quietly return <code>None</code>. Today you'll move that failure earlier, to the moment the object is <strong>constructed</strong>, and identify one mistake that still slips through.</p>
+  <h2>1 · Mark an unfinished operation</h2>
+  <p>An <strong>abstract base class</strong> describes a family of related classes. Inherit from <code>ABC</code>, from the <code>abc</code> module, and put <code>@abstractmethod</code> directly above each method that every concrete member must supply. A line that begins with <code>@</code> is a <strong>decorator</strong>; here, it marks the method below it as abstract when Python defines the class.</p>
+  <p>The class definition itself succeeds. What fails is <strong>constructing an instance</strong> of a class that still has an abstract method. A subclass that doesn't supply the method stays abstract too, and a finished implementation can also be inherited from an intermediate class.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>Report</code> has an abstract <code>render</code>. What does <code>Report()</code> do?</p>
+      <span class="opt">Raises <code>TypeError</code>: a class with an abstract method can't be instantiated</span>
+      <span class="opt">Creates a report whose <code>render</code> returns <code>None</code></span>
+      <span class="opt">Raises <code>AttributeError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does the <code>@abstractmethod</code> line do?</p>
+      <span class="opt">Marks the method below it as one that concrete subclasses must supply</span>
+      <span class="opt">Calls the method once, when the class is defined</span>
+      <span class="opt">Makes the method private</span>
+      
+    </div>
+  <h2>2 · Try two implementations</h2>
 <pre>from abc import ABC, abstractmethod
 class Report(ABC):
     @abstractmethod
@@ -45,16 +80,108 @@ try:
 except TypeError:
     print("unfinished")
 print(Receipt().render(3))</pre>
-<p>Expect unfinished and then Loans 3. Draft still has an abstract method. Receipt supplies a concrete one. The pass statement by itself does not require an override. The decorator and ABC machinery give it that meaning.</p>
-<h2>15–20 min · Find the limit</h2>
-<p>In a practice copy replace the entire Receipt method with <code>def render(self): return "ready"</code>. Put construction and the call on separate lines. Predict which line fails. Construction works because the abstract name has a concrete replacement. Passing 3 then raises TypeError because the replacement accepts no count. A separate type checker could flag this incompatible override.</p>
-<h2>20–28 min · Design a second format</h2>
-<p>Restore Receipt. Build Board so a count of 3 produces <code>3 checked out</code>. Put one instance of each concrete class in a list and call render with 0 and 3. Record four exact strings before running. Write a unittest that expects TypeError from constructing Report. Keep the call to render outside that exception test so an argument error cannot make it pass.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A teammate says successful construction proves a renderer is correct. Give one counterexample and a test that would reveal it. Explain when your abstract base actually helps.</p>
-<p>Save your answer as <code>lesson_040_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Expect <code>unfinished</code>, then <code>Loans 3</code>. <code>Draft</code> inherits the abstract <code>render</code> and supplies nothing, so constructing it raises <code>TypeError</code>, and the handler prints <code>unfinished</code>. <code>Receipt</code> supplies a concrete <code>render</code>, so it can be constructed and called.</p>
+  <p>Notice that <code>pass</code> on its own doesn't demand an override: a method whose body is <code>pass</code> is an ordinary method. The <code>ABC</code> base and the decorator together give it that meaning.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>When does <code>Draft</code>'s mistake show up?</p>
+      <span class="opt">When <code>Draft()</code> is constructed</span>
+      <span class="opt">When <code>class Draft(Report):</code> is defined</span>
+      <span class="opt">Only when <code>render</code> is called</span>
+      
+    </div>
+    <div class="q">
+      <p><code>class Slip(Receipt): pass</code>. What does <code>Slip().render(2)</code> return?</p>
+      <span class="opt"><code>'Loans 2'</code>, inherited from <code>Receipt</code></span>
+      <span class="opt"><code>TypeError</code>, because <code>Slip</code> defines nothing</span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+  <h2>3 · Find the limit</h2>
+  <p>In a practice copy, replace the whole <code>Receipt.render</code> method with <code>def render(self): return "ready"</code>, and put construction and the call on separate lines. Predict which line fails.</p>
+  <p>Construction works, because the abstract name now has a concrete replacement: the check only looks at <strong>names</strong>. Then passing 3 raises <code>TypeError</code>, because the replacement accepts no count. A separate type checker could flag this incompatible override before the program runs; the abstract base can't.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>def render(self): return "ready"</code>, what does <code>Receipt()</code> do?</p>
+      <span class="opt">Succeeds: the abstract name has a concrete replacement</span>
+      <span class="opt">Raises <code>TypeError</code> straight away</span>
+      <span class="opt">Raises <code>AttributeError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Then what does <code>.render(3)</code> do on that receipt?</p>
+      <span class="opt">Raises <code>TypeError</code>: the method accepts no count</span>
+      <span class="opt">Returns <code>'ready'</code></span>
+      <span class="opt">Returns <code>'Loans 3'</code></span>
+      
+    </div>
+  <h2>4 · Worked example: when does each mistake surface?</h2>
+  <p>Three subclasses of <code>Report</code> go through the same two steps: construct, then call. Classes are values, like functions in Lesson 023, so a loop can try each one, and <code>kind.__name__</code> gives each class's name. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: when does each mistake surface?
+from abc import ABC, abstractmethod
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/abc.html#abc.abstractmethod">Python Standard Library · abc.abstractmethod</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+class Report(ABC):
+    @abstractmethod
+    def render(self, count: int) -&gt; str:
+        pass
+
+class Forgot(Report):
+    pass
+
+class WrongShape(Report):
+    def render(self):
+        return &quot;ready&quot;
+
+class Receipt(Report):
+    def render(self, count: int) -&gt; str:
+        return &quot;Loans &quot; + str(count)
+
+for kind in [Forgot, WrongShape, Receipt]:
+    try:
+        report = kind()
+    except TypeError:
+        print(kind.__name__, &quot;fails at construction&quot;)
+        continue
+    try:
+        print(kind.__name__, report.render(3))
+    except TypeError:
+        print(kind.__name__, &quot;fails at the call&quot;)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Only one mistake is caught early. <code>Forgot</code> never gets built, so no desk could ever hold a half-finished report. <code>WrongShape</code> passes the construction check, because that check only looks for the name <code>render</code>, and then fails at the first real call. A test that actually calls <code>render(3)</code> is what catches it.</p>
+  <p>Now add a class <code>Plain(Receipt)</code> that defines nothing, add it to the list, and predict its line before you run it.</p>
+  <h2>5 · Abstract base classes on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>class Middle(Report)</code> supplies <code>render</code>, and <code>class Last(Middle): pass</code>. What does <code>Last()</code> do?</p>
+      <span class="opt">Succeeds: <code>Last</code> inherits a concrete <code>render</code> from <code>Middle</code></span>
+      <span class="opt">Raises <code>TypeError</code>, because <code>Last</code> defines nothing</span>
+      <span class="opt">Raises <code>AttributeError</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>Effect</th></tr>
+    <tr><td>abstract base</td><td><code>class Report(ABC):</code></td><td>describes a family; can't be built while anything is abstract</td></tr>
+    <tr><td>abstract method</td><td><code>@abstractmethod</code> above <code>def render(...)</code></td><td>concrete subclasses must supply <code>render</code></td></tr>
+    <tr><td>still abstract</td><td><code>class Draft(Report): pass</code></td><td><code>Draft()</code> raises <code>TypeError</code></td></tr>
+    <tr><td>concrete</td><td><code>class Receipt(Report):</code> with its own <code>render</code></td><td>can be built and called</td></tr>
+    <tr><td>not checked</td><td>the replacement's parameters</td><td>a wrong signature fails only when it's called</td></tr>
+  </table>
+  <p>The rule for the day: <strong>an abstract base moves "forgot to write it" to construction time. Only a test of real behavior catches "wrote it wrong".</strong></p>
+  <p><strong>Independent practice</strong> Restore <code>Receipt</code>. Build <code>Board</code> so that a count of 3 produces <code>3 checked out</code>. Put one instance of each concrete class in a list and call <code>render</code> with 0 and 3, recording the four exact strings before you run it. Then write a <code>unittest</code> test that expects <code>TypeError</code> from constructing <code>Report</code>, keeping every <code>render</code> call outside that exception check so an argument error can't make it pass.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A teammate says successful construction proves a renderer is correct. Give one counterexample, and a test that would reveal it. Explain when your abstract base actually helps.</strong> Save your answer to <code>submissions/lesson_040_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/abc.html#abc.abstractmethod"><code>abc.abstractmethod</code></a> in the <code>abc</code> documentation. Read its first paragraphs and example; the notes after them go further than this course needs. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-017 (a shared label rule) is due <strong>Wed Feb 17, 11:59 p.m. CT</strong>; it uses an abstract method like today's, together with the shared rule from next class. On Fri Feb 12, continue with <a href="class_041.html">Lesson 041: shared validation and template methods</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/abc.html#abc.abstractmethod">Python Standard Library · abc.abstractmethod</a></p>
+</div>
+
+
+</body></html>
