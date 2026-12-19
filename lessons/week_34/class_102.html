@@ -1,31 +1,111 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L102 · Choose an overflow policy</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L102 · Choose an overflow policy</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 34</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L102 · Choose an overflow policy</h1>
-<p>Wednesday, May 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A crowded line</h2>
-<p>Meridian has room for two waiting requests. Three arrive while the line is empty, just after service. Which two stay? Today you will implement an explicit rejection policy, reconcile counts and decide how much waiting space to offer.</p>
-<h2>3–9 min · Decide what happens at the limit</h2>
-<p>Admit in arrival order until there is no space. Reject each additional request and record the event. Keep admitted work in order. A deque with maxlen behaves differently when full. Appending at the right automatically removes an item at the left. That would evict the oldest waiting request without a rejection notice for the newcomer.</p>
-<p>More waiting room can reduce rejections during a short burst. It cannot make a worker faster. With a continuing excess of arrivals, a finite line must eventually turn work away under this policy.</p>
-<h2>9–16 min · Account for every request</h2>
-<p>One earlier request occupies a place after the service step. Predict how many newcomers the following admission step accepts. Counter provides zero for a missing count.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 34 · Lesson 102 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 102: Choose an overflow policy</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_102_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed May 12, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 100 (the ledger of arrivals, completions and depth) and Lesson 101 (FIFO service with <code>deque</code>, <code>append</code> and <code>popleft</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Apply an explicit policy at a full line: admit in order, reject the excess and record it.</li>
+    <li>Explain why <code>deque(maxlen=...)</code> is the wrong tool for that policy.</li>
+    <li>Count events with <code>Counter</code>, which reports zero for a missing count.</li>
+    <li>Reconcile initial depth and arrivals with completions, rejections and ending depth.</li>
+    <li>Weigh a larger line against a smaller one using both loss and wait.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;popleft&quot;, &quot;last|end|still|wait|no (more )?tick|not (finish|complet|served)|never|joined at (tick )?4|tick 5&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 101, arrivals were added with <code>append</code>. Which deque method served the oldest request, and why did token D have no completed wait at the end of the trace?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <strong><code>popleft</code></strong> serves the oldest request, because arrivals are appended at the right and the oldest sits at the left. D joined at tick 4, the <strong>last</strong> tick of the trace, and a new arrival cannot be served in its arrival tick, so it was <strong>still waiting</strong> when the observation ended and has no known completion time.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a crowded line</h2>
+  <p>Meridian has room for two waiting requests. Three arrive while the line is empty, just after service. Which two stay? Lessons 100 and 101 assumed unlimited room, so every request eventually completed or stayed visible in the line. A real branch has a limit, and something must happen at it.</p>
+  <p>Today you will implement an explicit rejection policy, reconcile counts and decide how much waiting space to offer.</p>
+  <h2>1 · Decide what happens at the limit</h2>
+  <p>Admit in arrival order until there is no space. Reject each additional request and record the event. Keep admitted work in order. So in the scenario, the first two arrivals stay and the third is rejected, with a record that says so.</p>
+  <p>A deque with maxlen behaves differently when full. Appending at the right automatically removes an item at the left. That would evict the oldest waiting request without a rejection notice for the newcomer. The oldest request, the one that has waited longest, is exactly the one our policy protects, and the deque discards it without raising an error or returning anything.</p>
+  <p>More waiting room can reduce rejections during a short burst. It cannot make a worker faster. With a continuing excess of arrivals, a finite line must eventually turn work away under this policy.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A line with room for two is empty after service, and A, B and C arrive in that order. Under today's policy, what happens?</p>
+      <span class="opt" data-correct="1">A and B are admitted; C is rejected and the rejection is recorded</span>
+      <span class="opt">B and C are admitted, because the newest requests are kept</span>
+      <span class="opt">All three are admitted and the line holds three</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p><code>line = deque(["A", "B"], maxlen=2)</code>, then <code>line.append("C")</code>. What is <code>list(line)</code>?</p>
+      <span class="opt" data-correct="1"><code>['B', 'C']</code>: A, the oldest, is silently evicted</span>
+      <span class="opt"><code>['A', 'B']</code>: the append is ignored</span>
+      <span class="opt">An <code>IndexError</code> is raised because the line is full</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Account for every request</h2>
+  <p>One earlier request occupies a place after the service step. Predict how many newcomers the following admission step accepts. Counter provides zero for a missing count.</p>
 <pre>from collections import Counter, deque
 
 line = deque(["A"])
@@ -38,41 +118,215 @@ for token in "BCD":
         events["rejected"] += 1
 print(list(line))
 print(events["admitted"], events["rejected"], events["completed"])</pre>
-<p>B takes the remaining place. C and D are rejected. The event counts are one admitted, two rejected and zero completed during admission. The starting token explains why the ending depth is two despite only one new admission.</p>
-<h2>16–22 min · Compare two limits</h2>
-<p>Start empty with batches ABC followed by three empty ticks. Serve one before arrivals. Trace limits of one and three. For each limit, record rejected tokens and completed waits. A report of average completed wait alone rewards the smaller line for excluding two requests. Which outcome would a rejected visitor want reported?</p>
-<h2>22–28 min · Add a reconciliation check</h2>
-<p>Write a function testing whether initial depth plus total arrivals equals completed plus rejected plus ending depth. Give it one valid trace and another with a missing rejection. Explain why the same equality can still hold when departures violate FIFO. Suggest a separate test for that defect.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a manager one benefit and one cost of a larger line. State which observation would persuade you to investigate worker capacity instead.</p>
-<p>Save your answer as <code>lesson_102_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_102_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>B takes the remaining place. C and D are rejected. The event counts are one admitted, two rejected and zero completed during admission. The starting token explains why the ending depth is two despite only one new admission.</p>
+  <p><code>Counter</code> is a dictionary subclass built for counting. Reading a missing key such as <code>events["completed"]</code> returns <code>0</code> instead of raising <code>KeyError</code>, and <code>+= 1</code> works on a key that has never been set. Reading a missing key does not add it to the counter.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>In this example, what does <code>events["completed"]</code> print, and why?</p>
+      <span class="opt" data-correct="1"><code>0</code>: a <code>Counter</code> reports zero for a key that was never counted</span>
+      <span class="opt">Nothing: the line raises <code>KeyError</code></span>
+      <span class="opt"><code>1</code>, because A is in the line</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>A line starts with one request, receives seven arrivals, completes four and rejects two. What is the ending depth?</p>
+      <span class="opt" data-correct="1">2, because 1 + 7 = 4 + 2 + ending depth</span>
+      <span class="opt">3, because 7 - 4 = 3</span>
+      <span class="opt">1, because 7 - 4 - 2 = 1</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Compare two limits</h2>
+  <p>Start empty with batches ABC followed by three empty ticks. Serve one before arrivals. Trace limits of one and three. For each limit, record rejected tokens and completed waits. A report of average completed wait alone rewards the smaller line for excluding two requests. Which outcome would a rejected visitor want reported?</p>
+  <p>With a limit of one, A is admitted at tick 0 and B and C are rejected. A completes at tick 1 after one tick, so the average completed wait is 1. With a limit of three, all three are admitted, and they complete at ticks 1, 2 and 3 with waits 1, 2 and 3, an average of 2. The smaller line looks twice as fast while serving a third of the visitors. Report rejections and waits side by side.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Why can the average completed wait favor the smaller line unfairly?</p>
+      <span class="opt" data-correct="1">Rejected requests never complete, so their loss is missing from the average</span>
+      <span class="opt">A smaller line makes the worker faster</span>
+      <span class="opt">The average includes rejected requests as zero waits</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: eviction versus an explicit policy</h2>
+  <p>The first three lines show what <code>maxlen</code> does. The function <code>run</code> applies today's policy with one worker and checks the reconciliation on every run. Predict all three printed lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: silent eviction versus an explicit rejection policy
+from collections import Counter, deque
+
+full = deque(["A", "B"], maxlen=2)
+full.append("C")
+print("maxlen keeps", list(full))
+
+def run(batches, limit):
+    line = deque()
+    events = Counter()
+    for batch in batches:
+        if line:
+            line.popleft()
+            events["completed"] += 1
+        for token in batch:
+            if len(line) &lt; limit:
+                line.append(token)
+            else:
+                events["rejected"] += 1
+    arrivals = sum(len(batch) for batch in batches)
+    assert arrivals == events["completed"] + events["rejected"] + len(line)
+    return events["completed"], events["rejected"], len(line)
+
+for limit in (1, 2):
+    print(limit, run(["AB", "CD", "", ""], limit))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The bounded deque keeps B and C and drops A with no trace at all. <code>run</code> never relies on <code>maxlen</code>: it checks <code>len(line) &lt; limit</code> before every append and counts each rejection. With a limit of one, B is rejected at tick 0 and D at tick 1, because C took the place A had just freed. With a limit of two, only D is rejected. Both runs pass the <code>assert</code>: four arrivals equal completions plus rejections plus the empty ending line.</p>
+  <p>Now change the limits to <code>(0, 3)</code> and predict both tuples before you run it. What does a limit of zero mean for every arrival?</p>
+  <h2>5 · Overflow policy on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>A trace passes the check <code>initial + arrivals == completed + rejected + ending</code>. Does that prove the departures were FIFO?</p>
+      <span class="opt" data-correct="1">No: the check counts requests but says nothing about their order</span>
+      <span class="opt">Yes: any order violation would break the equality</span>
+      <span class="opt">Yes, as long as the ending depth is zero</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Code or idea</th><th>What it does</th></tr>
+    <tr><td><code>if len(line) &lt; limit:</code></td><td>check space before admitting</td></tr>
+    <tr><td><code>events["rejected"] += 1</code></td><td>record the excess explicitly</td></tr>
+    <tr><td><code>deque(maxlen=n)</code></td><td>evicts the oldest on a full append; not a rejection policy</td></tr>
+    <tr><td><code>Counter()[key]</code></td><td><code>0</code> for a missing key, no <code>KeyError</code></td></tr>
+    <tr><td>initial + arrivals = completed + rejected + ending</td><td>every request accounted for</td></tr>
+    <tr><td>larger line</td><td>fewer rejections, longer waits, same worker speed</td></tr>
+  </table>
+  <p>The rule for the day: <strong>Check for space before you append, and record every rejection. A full report shows completions, rejections, waits and what is still waiting; a balanced count does not prove FIFO.</strong></p>
+  <p><strong>Independent practice</strong> Write a function testing whether initial depth plus total arrivals equals completed plus rejected plus ending depth. Give it one valid trace and another with a missing rejection. Explain why the same equality can still hold when departures violate FIFO. Suggest a separate test for that defect.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a manager one benefit and one cost of a larger line. State which observation would persuade you to investigate worker capacity instead.</strong> Save your answer to <code>submissions/lesson_102_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Counter objects</a> in the <code>collections</code> module. Find the sentence on what a missing element returns, and try <code>most_common</code> on a small example. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-037, the backlog trace, is due <strong>Thu May 13, 11:59 p.m. CT</strong>. The Pack 34 lab, Meridian queue limits, and the Pack 34 quiz are on <strong>Sat Aug 21</strong>. Pack 35 starts on Thu May 13 with <a href="../week_35/class_103.html">Lesson 103: count the right requests</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "102";
+  const traces = ["maxlen keeps ['B', 'C']\n1 (2, 2, 0)\n2 (3, 1, 0)\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L102", "at": 102, "total": 147, "pack": 34, "guide": "lessons/week_34/README.md", "prev": {"short": "L101", "title": "L101 · Trace a waiting line", "path": "lessons/week_34/class_101.html"}, "next": {"short": "L103", "title": "L103 · Count the right requests", "path": "lessons/week_35/class_103.html"}, "task": {"short": "Homework HW-037", "path": "lessons/week_34/hw_037.py"}} replaced by that lesson's place in the course. */

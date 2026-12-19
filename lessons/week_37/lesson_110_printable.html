@@ -19,18 +19,55 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L110 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L110 · Commit related writes together</h1>
-<p>Monday, May 24, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Two changes, one promise</h2>
-<p>A worker reduces stock and then fails before recording the receipt. What will the next worker think when it sees the same key? Today you will make two SQLite writes succeed or fail together and verify the state after an interruption.</p>
-<h2>3–9 min · Draw a transaction boundary</h2>
-<p>A transaction groups changes into a unit. In this exercise commit makes all its changes visible as a completed operation. Rollback undoes the changes since the transaction began. Put the receipt and the stock change in the same database and transaction. Keep unrelated work outside.</p>
-<p>Use one connection to a private in-memory database. In Python 3.12’s default legacy transaction mode, isolation_level=None disables implicit transaction opening. We explicitly issue BEGIN, COMMIT and ROLLBACK as SQL. No database file is created. Closing the connection discards this database.</p>
-<h2>9–16 min · Interrupt the second write</h2>
-<p>Predict the quantity after a duplicate primary key interrupts the transaction. Notice which statement created the original row.</p>
+<div>
+  <p>Python University · Pack 37 · Lesson 110 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 110: Commit related writes together</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_110_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon May 24, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 109 (identifying a repeated command), Lesson 106 (handling exceptions) and basic SQL <code>CREATE TABLE</code>, <code>INSERT</code>, <code>UPDATE</code> and <code>SELECT</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a transaction is, and what <code>COMMIT</code> and <code>ROLLBACK</code> each do.</li>
+    <li>Open explicit transactions in Python 3.12's <code>sqlite3</code> with <code>isolation_level=None</code> and <code>BEGIN</code>.</li>
+    <li>Predict the database state after an error interrupts the second of two writes.</li>
+    <li>Spot a write that sits outside the transaction boundary and can't be rolled back.</li>
+    <li>Use <code>rowcount</code> to tell whether a conditional <code>UPDATE</code> changed a row.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 109, R3 asked for Elm and stored the outcome <code>unavailable</code>. Elm is restocked, and then a delayed copy of R3 arrives. What should the worker answer, and why does it consult the receipt before it looks at stock?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two changes, one promise</h2>
+  <p>A reservation makes two changes: it takes one copy out of stock, and it records a receipt for the operation key. A worker reduces stock and then fails before recording the receipt.</p>
+  <p>What will the next worker think when it sees the same key? It finds no receipt, so by Lesson 109's rules the key looks new. It reduces stock a second time. One visitor has now cost the shelf two copies.</p>
+  <p>Today you'll make two SQLite writes succeed or fail together, and verify the state after an interruption.</p>
+  <h2>1 · Draw a transaction boundary</h2>
+  <p>A <strong>transaction</strong> groups changes into a unit. In this exercise, <code>COMMIT</code> makes all of its changes visible as a completed operation. <code>ROLLBACK</code> undoes the changes made since the transaction began. Put the receipt and the stock change in the same database and the same transaction, so that either both exist or neither does. Keep unrelated work outside.</p>
+  <p>Use one connection to a private in-memory database. <code>sqlite3.connect(":memory:")</code> creates a database that lives only inside that connection. No database file is created, and closing the connection discards the database.</p>
+  <p>In Python 3.12's default legacy transaction mode, <code>isolation_level=None</code> disables implicit transaction opening. Each statement outside a transaction is committed on its own as soon as it runs. We explicitly issue <code>BEGIN</code>, <code>COMMIT</code> and <code>ROLLBACK</code> as SQL, so every boundary is visible in the code. The connection's <code>in_transaction</code> attribute is <code>True</code> between <code>BEGIN</code> and the matching <code>COMMIT</code> or <code>ROLLBACK</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>isolation_level=None</code>, when does a transaction start?</p>
+      <span class="opt">Only when our code executes <code>BEGIN</code></span>
+      <span class="opt">Automatically before every <code>UPDATE</code> or <code>INSERT</code></span>
+      <span class="opt">When the connection opens</span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>ROLLBACK</code> undo?</p>
+      <span class="opt">The changes made on this connection since the transaction's <code>BEGIN</code></span>
+      <span class="opt">Every change since the connection opened</span>
+      <span class="opt">Only the statement that raised the error</span>
+      
+    </div>
+  <h2>2 · Interrupt the second write</h2>
+  <p>Predict the quantity after a duplicate primary key interrupts the transaction. Notice which statement created the original row.</p>
 <pre>import sqlite3
 
 db = sqlite3.connect(":memory:", isolation_level=None)
@@ -45,16 +82,107 @@ except sqlite3.IntegrityError:
     db.execute("ROLLBACK")
 print(db.execute("SELECT qty FROM bins WHERE code = 'A'").fetchone())
 db.close()</pre>
-<p>The original row predates BEGIN. The duplicate insert violates the primary key constraint. The handler rolls back the preceding decrement, leaving a single row with quantity two. The exception was deliberately induced. An arbitrary integrity error does not prove a successful replay.</p>
-<h2>16–22 min · Trace a clean commit</h2>
-<p>Change the second insert to a different code on paper and follow the successful path. Draw the rows before BEGIN and after COMMIT. Now move the decrement before BEGIN and restore the duplicate. Explain why rolling back would leave incorrect stock.</p>
-<h2>22–28 min · Check a business condition</h2>
-<p>Write an update with a bound book code that decrements only when quantity is positive. Use the returned cursor’s rowcount to distinguish one updated row from zero. Test an empty bin. Assume known codes here. Explain how an unknown code could otherwise resemble an empty one.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name the two changes that belong in a reservation transaction. Name one external effect that a database rollback cannot undo.</p>
-<p>Save your answer as <code>lesson_110_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The original row predates <code>BEGIN</code>: the first <code>INSERT</code> ran outside any transaction, so it was committed at once. The decrement inside the transaction sets the quantity to 1. The duplicate insert then violates the primary key constraint, and <code>execute</code> raises <code>sqlite3.IntegrityError</code>, so <code>COMMIT</code> never runs.</p>
+  <p>SQLite cancels only the failing statement. The transaction stays open, with the decrement still pending, which is why the handler must issue <code>ROLLBACK</code> itself. The rollback undoes the preceding decrement, leaving a single row with quantity two, and <code>fetchone()</code> returns the one-element tuple <code>(2,)</code>.</p>
+  <p>The exception was deliberately induced to stand in for "the worker failed between the two writes". An arbitrary integrity error does not prove a successful replay: a constraint can fail for many reasons, so a replay must still be confirmed by looking up the key and comparing the original payload.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does the <code>print</code> line show?</p>
+      <span class="opt"><code>(2,)</code>: the rollback undid the decrement, and the original row was committed before <code>BEGIN</code></span>
+      <span class="opt"><code>(1,)</code>: the decrement was already applied</span>
+      <span class="opt"><code>None</code>: the rollback removed the row</span>
+      
+    </div>
+    <div class="q">
+      <p>Just after the duplicate <code>INSERT</code> raises, before the handler runs, what is <code>db.in_transaction</code>?</p>
+      <span class="opt"><code>True</code>: the failed statement was cancelled, but the transaction is still open</span>
+      <span class="opt"><code>False</code>: SQLite rolled everything back automatically</span>
+      <span class="opt"><code>False</code>: the error committed the decrement</span>
+      
+    </div>
+  <h2>3 · Trace a clean commit</h2>
+  <p>Change the second insert to a different code on paper, such as <code>('B', 9)</code>, and follow the successful path. Draw the rows before <code>BEGIN</code> and after <code>COMMIT</code>: before, only A with quantity 2; after, A with quantity 1 and B with quantity 9.</p>
+  <p>Now move the decrement <strong>before</strong> <code>BEGIN</code> and restore the duplicate. The decrement now runs outside any transaction, so it is committed the moment it runs. The rollback can only undo work done since <code>BEGIN</code>, which is nothing here. The quantity stays at 1 even though the operation failed. Rolling back would leave incorrect stock: a copy is gone, and no receipt explains where it went.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The decrement runs before <code>BEGIN</code>, and the duplicate insert inside the transaction fails. After <code>ROLLBACK</code>, what is A's quantity?</p>
+      <span class="opt">1: the decrement was already committed outside the transaction</span>
+      <span class="opt">2: the rollback undoes every recent change</span>
+      <span class="opt">9: the duplicate row replaced the original</span>
+      
+    </div>
+  <h2>4 · Worked example: where the boundary sits</h2>
+  <p>Each case below starts with bin A at quantity 2 and a stored receipt R1. The worker then tries to decrement A and record a receipt. In <code>inside</code>, the receipt insert reuses R1 and fails. In <code>before</code>, the decrement also runs before <code>BEGIN</code>. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: where the transaction boundary sits
+import sqlite3
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#transaction-control">Python 3.12 · SQLite transaction control</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+cases = [(&quot;clean&quot;, &quot;R2&quot;, False), (&quot;inside&quot;, &quot;R1&quot;, False), (&quot;before&quot;, &quot;R1&quot;, True)]
+for name, key, early in cases:
+    db = sqlite3.connect(&quot;:memory:&quot;, isolation_level=None)
+    db.execute(&quot;CREATE TABLE bins(code TEXT PRIMARY KEY, qty INTEGER)&quot;)
+    db.execute(&quot;CREATE TABLE receipt(k TEXT PRIMARY KEY, code TEXT)&quot;)
+    db.execute(&quot;INSERT INTO bins VALUES (&#x27;A&#x27;, 2)&quot;)
+    db.execute(&quot;INSERT INTO receipt VALUES (&#x27;R1&#x27;, &#x27;A&#x27;)&quot;)
+    if early:
+        db.execute(&quot;UPDATE bins SET qty = qty - 1 WHERE code = &#x27;A&#x27;&quot;)
+    db.execute(&quot;BEGIN&quot;)
+    try:
+        if not early:
+            db.execute(&quot;UPDATE bins SET qty = qty - 1 WHERE code = &#x27;A&#x27;&quot;)
+        db.execute(&quot;INSERT INTO receipt VALUES (?, &#x27;A&#x27;)&quot;, (key,))
+        db.execute(&quot;COMMIT&quot;)
+        status = &quot;committed&quot;
+    except sqlite3.IntegrityError:
+        db.execute(&quot;ROLLBACK&quot;)
+        status = &quot;rolled back&quot;
+    qty = db.execute(&quot;SELECT qty FROM bins WHERE code = &#x27;A&#x27;&quot;).fetchone()[0]
+    count = db.execute(&quot;SELECT COUNT(*) FROM receipt&quot;).fetchone()[0]
+    print(f&quot;{name:6} {status:11} qty={qty} receipts={count} open={db.in_transaction}&quot;)
+    db.close()</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>clean</code> commits both writes: one copy leaves stock and one new receipt explains it. <code>inside</code> rolls both back, so the state is exactly what it was before the attempt, and a retry can safely start over. <code>before</code> is the broken boundary: stock dropped, but no new receipt exists, so a retry would find no evidence and decrement again. In every case <code>open=False</code>, because each path ended its transaction with <code>COMMIT</code> or <code>ROLLBACK</code>.</p>
+  <p>Now change the first <code>INSERT INTO bins</code> to start A at quantity 0 and predict all three lines before you run it. The plain <code>qty - 1</code> has no business condition, so watch what happens to an empty bin.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which case would lead a retry to decrement stock a second time?</p>
+      <span class="opt"><code>before</code>: stock changed but no receipt records it</span>
+      <span class="opt"><code>inside</code>: the receipt insert failed</span>
+      <span class="opt"><code>clean</code>: it committed both writes</span>
+      
+    </div>
+  <h2>5 · Transactions on one card</h2>
+  <table>
+    <tr><th>Code</th><th>What it does here</th></tr>
+    <tr><td><code>sqlite3.connect(":memory:", isolation_level=None)</code></td><td>private database; no implicit transactions</td></tr>
+    <tr><td><code>db.execute("BEGIN")</code></td><td>starts a transaction</td></tr>
+    <tr><td><code>db.execute("COMMIT")</code></td><td>makes every change since <code>BEGIN</code> visible as one completed unit</td></tr>
+    <tr><td><code>db.execute("ROLLBACK")</code></td><td>undoes every change since <code>BEGIN</code></td></tr>
+    <tr><td><code>db.in_transaction</code></td><td><code>True</code> while a transaction is open</td></tr>
+    <tr><td><code>cursor.rowcount</code></td><td>number of rows changed by an <code>UPDATE</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>put the stock change and the receipt inside one <code>BEGIN</code> ... <code>COMMIT</code>, and roll back on failure. Anything that ran before <code>BEGIN</code>, or outside the database, is not undone.</strong></p>
+  <p><strong>Independent practice</strong> Write an <code>UPDATE</code> with a bound book code that decrements only when the quantity is positive, for example <code>... SET qty = qty - 1 WHERE code = ? AND qty &gt; 0</code>. Use the returned cursor's <code>rowcount</code> to distinguish one updated row from zero. Test an empty bin. Assume known codes here. Then explain how an unknown code could otherwise resemble an empty one: both match no row, so both report a <code>rowcount</code> of 0.</p>
+    <div class="q">
+      <p>A conditional <code>UPDATE ... WHERE code = ? AND qty &gt; 0</code> reports <code>rowcount</code> 0. What do you know?</p>
+      <span class="opt">No row matched: the bin was empty, or the code doesn't exist</span>
+      <span class="opt">The update failed with an error</span>
+      <span class="opt">The bin was decremented to zero</span>
+      
+    </div>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name the two changes that belong in a reservation transaction. Name one external effect that a database rollback cannot undo.</strong> Save your answer to <code>submissions/lesson_110_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/sqlite3.html#transaction-control">Transaction control</a> in the <code>sqlite3</code> documentation. Read the part on transaction control through the <code>isolation_level</code> attribute, and find what <code>isolation_level=None</code> changes. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-040, replaying a ticket request, is due <strong>Wed May 26, 11:59 p.m. CT</strong>. On Tue May 25, continue with <a href="class_111.html">Lesson 111: recover after a lost reply</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#transaction-control">Python 3.12 · SQLite transaction control</a></p>
+</div>
+
+
+</body></html>

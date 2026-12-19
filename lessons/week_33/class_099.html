@@ -1,72 +1,326 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L099 · Compare the same workload</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L099 · Compare the same workload</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 33</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L099 · Compare the same workload</h1>
-<p>Friday, May 07, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A faster average</h2>
-<p>The new reader looks faster in the monthly report. During the same month, repeat visits to popular branches increased. Recall why a warmed cache can affect latency. Today you will separate the effect of a different request mix from changes in the reader itself.</p>
-<h2>3–9 min · Choose the question</h2>
-<p>A cache hit reuses a stored result. A miss must do the underlying work. An overall mean weights each observation equally. A group with many observations therefore influences the result more than a smaller group. For describing a month, that weighting can be useful. To compare readers, replay the same workload and check correctness and failure counts.</p>
-<p>The following toy samples assume every call succeeds. Group membership is fixed by the replay for this exercise. In a real design, a new cache can change which calls hit. Compare the same requests end to end as well as investigating group effects.</p>
-<h2>9–16 min · Rebuild a fair comparison</h2>
-<p>Predict the faster reader within each group. Then look at the combined numbers. All durations are in milliseconds.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 33 · Lesson 099 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 099: Compare the same workload</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_099_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri May 7, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 098 (nearest-rank p95), Lesson 097 (timing boundaries and failures), plus lists, <code>sum</code> and <code>len</code> from earlier packs. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain how a change in the mix of cache hits and misses can move an overall mean.</li>
+    <li>Compute a pooled mean from group counts and totals.</li>
+    <li>Tell a pooled mean apart from an unweighted mean of group means.</li>
+    <li>Explain why group p95 values cannot be averaged into a pooled p95.</li>
+    <li>Design a replay that holds the workload fixed, and say when to withhold a recommendation.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;\\b10\\b|\\bten\\b&quot;, &quot;\\b6\\b|\\bsix\\b&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 098, a sample of 100 waits held one 500 ms wait and 99 waits of 10 ms. What did nearest-rank p95 report, and how many slow waits did it take before p95 became 500?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> With one 500 ms wait among 100, position 95 still holds a fast wait, so nearest-rank p95 reported <strong>10 ms</strong> and hid the slow one. It took <strong>six</strong> slow waits before position 95 held a 500 and p95 jumped to 500.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a faster average</h2>
+  <p>In Lesson 098, p95 summarized the slow end of one sample. Today the trap is in the middle: an average that compares two different samples.</p>
+  <p>The new reader looks faster in the monthly report. During the same month, repeat visits to popular branches increased. Recall why a warmed cache can affect latency. Today you will separate the effect of a different request mix from changes in the reader itself.</p>
+  <h2>1 · Choose the question</h2>
+  <p>A <strong>cache hit</strong> reuses a stored result. A <strong>miss</strong> must do the underlying work. An overall mean weights each observation equally. A group with many observations therefore influences the result more than a smaller group. For describing a month, that weighting can be useful. To compare readers, replay the same workload and check correctness and failure counts.</p>
+  <p>The following toy samples assume every call succeeds. Group membership is fixed by the replay for this exercise. In a real design, a new cache can change which calls hit. Compare the same requests end to end as well as investigating group effects.</p>
+  <p><code>statistics.mean</code> returns the sum of the data divided by the number of data points. It raises <code>StatisticsError</code> on empty data, so an empty sample needs your own decision before you call it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A month with many more cache hits shows a lower overall mean. What does that alone prove about the new reader?</p>
+      <span class="opt" data-correct="1">Nothing yet: a larger share of cheap hits can lower the mean even if every call got slower</span>
+      <span class="opt">That the new reader is faster</span>
+      <span class="opt">That the cache is broken</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>What does <code>statistics.mean([])</code> do?</p>
+      <span class="opt" data-correct="1">Raises <code>StatisticsError</code></span>
+      <span class="opt">Returns 0</span>
+      <span class="opt">Returns <code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Rebuild a fair comparison</h2>
+  <p>Predict the faster reader within each group. Then look at the combined numbers. All durations are in milliseconds.</p>
 <pre>from statistics import mean
 
 old = [10] * 5 + [90] * 5
 new = [12] * 9 + [92]
 replay_new = [12] * 5 + [92] * 5
 print(mean(old), mean(new), mean(replay_new))</pre>
-<p>The old average is 50. The new month averages 20 because nine of ten calls are cheap. Replaying the candidate with five hits and five misses gives 52. Both kinds of operation actually take two milliseconds longer in the candidate. The original monthly figures answer a different question from the controlled comparison.</p>
-<h2>16–22 min · Check the denominator</h2>
-<p>Make a table of count, total duration and mean for the two groups in the new month. Reconstruct the combined mean by dividing the sum of durations by the number of calls. Compare it with the unweighted mean of the two group means. For a combined p95, pool the observations and rank them again. Group percentiles alone discard much of the ordering information.</p>
-<h2>22–28 min · Design a follow-up run</h2>
-<p>Write a function that takes hit and miss lists and returns the mean across all calls. Handle two empty lists explicitly. Test one hit with nine misses, then reverse the proportions. Draft two sentences distinguishing observed service quality from evidence about the reader. Name a condition under which you would withhold a recommendation.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State what to hold fixed in the next replay. Explain why excluding failed requests could reverse your decision even with an identical input list.</p>
-<p>Save your answer as <code>lesson_099_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/statistics.html#statistics.mean">Python 3.12 · Arithmetic mean</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_099_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The old average is 50. The new month averages 20 because nine of ten calls are cheap. Replaying the candidate with five hits and five misses gives 52. Both kinds of operation actually take two milliseconds longer in the candidate. The original monthly figures answer a different question from the controlled comparison.</p>
+  <p>Within each group the old reader wins: 10 against 12 for hits and 90 against 92 for misses. Only the proportions differ between <code>old</code> and <code>new</code>, five hits in ten against nine in ten. <code>replay_new</code> restores the old mix, so the 50 and the 52 finally describe the same workload.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Which pair of numbers from the example compares the two readers on the same workload?</p>
+      <span class="opt" data-correct="1">50 and 52, the old month and the candidate replay</span>
+      <span class="opt">50 and 20, the two monthly means</span>
+      <span class="opt">20 and 52, the candidate's month and its replay</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What would a fair replay hold fixed?</p>
+      <span class="opt" data-correct="1">The same branch sequence, with comparable cache conditions, through both readers</span>
+      <span class="opt">The same overall mean</span>
+      <span class="opt">The same month on the calendar</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Check the denominator</h2>
+  <p>Make a table of count, total duration and mean for the two groups in the new month. Reconstruct the combined mean by dividing the sum of durations by the number of calls. Compare it with the unweighted mean of the two group means. For a combined p95, pool the observations and rank them again. Group percentiles alone discard much of the ordering information.</p>
+  <p>For example, if one branch averages 20 ms over nine requests and another averages 100 ms over one, the totals are 180 ms and 100 ms. The pooled mean is 280 / 10 = 28 ms. The unweighted mean of the two group means, 60 ms, treats one request as if it counted as much as nine.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>One branch averages 20 ms over nine requests and another averages 100 ms over one. What is the pooled mean?</p>
+      <span class="opt" data-correct="1">28 ms: 280 ms total over 10 requests</span>
+      <span class="opt">60 ms, the average of 20 and 100</span>
+      <span class="opt">20 ms, because most requests are fast</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Can you get the pooled p95 by taking a weighted average of the group p95 values?</p>
+      <span class="opt" data-correct="1">No: the group summaries discard the ordering of the other observations, so pool them and rank again</span>
+      <span class="opt">Yes, if you weight by group size</span>
+      <span class="opt">Yes, because p95 behaves like a mean</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: rebuild the new month's mean</h2>
+  <p>This program builds the table for the candidate's month, pools the calls, compares that with the mean of the group means, and then wraps the pooled mean in a function with an explicit answer for two empty lists. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: rebuild the new month's mean from its groups
+from statistics import mean
+
+hits, misses = [12] * 9, [92]
+for name, values in (("hit", hits), ("miss", misses)):
+    print(name, len(values), sum(values), mean(values))
+
+calls = hits + misses
+print("pooled", sum(calls) / len(calls))
+print("mean of means", mean([mean(hits), mean(misses)]))
+
+def overall(hits, misses):
+    calls = hits + misses
+    if not calls:
+        return None
+    return sum(calls) / len(calls)
+
+print(overall([12], [92] * 9), overall([], []))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The table rows give 108 ms over nine hits and 92 ms over one miss. The pooled mean is 200 / 10 = 20.0, matching the monthly figure from Section 2. It prints as <code>20.0</code> because <code>/</code> always returns a float, while <code>mean</code> returned the whole number 12 for whole-number data. The mean of the two group means is 52: by coincidence it equals the five-and-five replay here, because that replay gives each group equal weight.</p>
+  <p><code>overall([12], [92] * 9)</code> reverses the proportions: one hit and nine misses give 840 / 10 = 84.0, with the same per-call costs. <code>overall([], [])</code> returns <code>None</code> instead of raising or pretending the wait was zero.</p>
+  <p>Now change the candidate's costs to <code>[9] * 9</code> and <code>[95]</code> and predict the pooled mean and the mean of means before you run it.</p>
+  <h2>5 · Comparing workloads on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A replay drops failed requests from the candidate but not from the old reader. Why can that reverse the decision?</p>
+      <span class="opt" data-correct="1">The dropped requests may be the slowest ones, so the candidate's mean covers easier work</span>
+      <span class="opt">Failures have no duration, so dropping them changes nothing</span>
+      <span class="opt">Dropping requests always makes a mean larger</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Quantity</th><th>How to get it</th></tr>
+    <tr><td>group mean</td><td>group total / group count</td></tr>
+    <tr><td>pooled mean</td><td>sum of all durations / number of calls</td></tr>
+    <tr><td>mean of group means</td><td>ignores group sizes; differs unless the groups are equal</td></tr>
+    <tr><td>pooled p95</td><td>pool the observations and rank again</td></tr>
+    <tr><td>fair comparison</td><td>same requests, comparable cache, failures counted</td></tr>
+  </table>
+  <p>The rule for the day: <strong>An overall mean answers "how was the month?", not "which reader is faster?" Hold the workload fixed, keep failures in the count, and pool raw observations before you rank.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes hit and miss lists and returns the mean across all calls. Handle two empty lists explicitly. Test one hit with nine misses, then reverse the proportions. Draft two sentences distinguishing observed service quality from evidence about the reader. Name a condition under which you would withhold a recommendation.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State what to hold fixed in the next replay. Explain why excluding failed requests could reverse your decision even with an identical input list.</strong> Save your answer to <code>submissions/lesson_099_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/statistics.html#statistics.mean"><code>statistics.mean</code></a>, with a glance at <code>fmean</code> below it. Note what <code>mean</code> raises for empty data and how it treats outliers. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-036, time a reader call, is due <strong>Mon May 10, 11:59 p.m. CT</strong>. The Pack 33 lab, a reader latency review, and the Pack 33 quiz are on <strong>Sat Aug 14</strong>. Pack 34 starts on Mon May 10 with <a href="../week_34/class_100.html">Lesson 100: compare demand with capacity</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/statistics.html#statistics.mean">Python 3.12 · Arithmetic mean</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "099";
+  const traces = ["hit 9 108 12\nmiss 1 92 92\npooled 20.0\nmean of means 52\n84.0 None\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L099", "at": 99, "total": 147, "pack": 33, "guide": "lessons/week_33/README.md", "prev": {"short": "L098", "title": "L098 · Read the slow end of a sample", "path": "lessons/week_33/class_098.html"}, "next": {"short": "L100", "title": "L100 · Compare demand with capacity", "path": "lessons/week_34/class_100.html"}, "task": {"short": "Week 20 lab", "path": "lessons/week_20/lab_week_20.py"}} replaced by that lesson's place in the course. */

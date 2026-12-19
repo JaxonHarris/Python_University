@@ -1,31 +1,111 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L106 · Choose when to retry</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L106 · Choose when to retry</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 36</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L106 · Choose when to retry</h1>
-<p>Tuesday, May 18, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · One visitor, two attempts</h2>
-<p>A branch lookup times out, then succeeds on a second try. Recall the denominator for the visitor indicator. How many calls did the reader receive? Today you will choose which failures deserve another attempt and verify a hard limit on calls.</p>
-<h2>3–9 min · Identify a repeatable operation</h2>
-<p>Looking up a free count changes no reservation. Repeating this read after a transient timeout may help. The count could still change between attempts. By contrast, repeating a request to reserve a room could create a second booking if the first reply was lost. Save that case for the next pack.</p>
-<p>An invalid branch code will remain invalid when sent again unchanged. Retry only the failure you know how to handle. One retry means up to two attempts including the first. If two layers each allow two attempts, a single visitor request can reach the underlying reader four times.</p>
-<h2>9–16 min · Inspect the call count</h2>
-<p>Predict the two outputs. Notice where the exception handler ends.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 36 · Lesson 106 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 106: Choose when to retry</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_106_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue May 18, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 092 (injecting a branch reader), Lesson 101 (tracing a waiting line) and Lesson 105 (deciding with incomplete evidence). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a read that is safe to repeat from a change that is not.</li>
+    <li>Retry only the failure you know how to handle, and let every other error escape.</li>
+    <li>Count the maximum calls one visitor request can cause, including retries in stacked layers.</li>
+    <li>Estimate how retries add load to a reader that is already struggling.</li>
+    <li>Test a retry with a scripted <code>Mock</code>, checking both the result and the call count.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;\\b(1|one)\\b&quot;, &quot;\\b(2|two)\\b&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 105, the entry ledger listed IDs 1 to 200, ID 7 had a recorded timeout and ID 200 had no result at all. What are the smallest and largest possible numbers of failures, and how should the missing record be counted?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The smallest possible number of failures is <strong>1</strong>, the confirmed timeout, and the largest is <strong>2</strong>, if the missing ID 200 also failed. The missing record is an <strong>evidence gap</strong>, not a success: counting it as good would claim evidence we lack.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: one visitor, two attempts</h2>
+  <p>A branch lookup at Meridian Library times out, then succeeds on a second try. The visitor sees one answer, but the branch reader received two calls. Recall the denominator for the visitor indicator from Lessons 103 and 104: it counts visitor requests, not internal attempts. How many calls did the reader receive for this one visitor?</p>
+  <p>Today you'll choose which failures deserve another attempt and verify a hard limit on calls. Keep two counts in mind all lesson: <strong>visitor requests</strong> and <strong>reader calls</strong>. A retry leaves the first number alone and raises the second.</p>
+  <h2>1 · Identify a repeatable operation</h2>
+  <p>Looking up a free-desk count changes no reservation. Repeating this read after a transient timeout may help, because the next call might reach the reader when it is less busy. The count could still change between attempts, so the second answer is the current one, not a copy of the first. By contrast, repeating a request to reserve a room could create a second booking if the first reply was lost: the room may already be booked even though no answer came back. Save that case for the next pack.</p>
+  <p>An invalid branch code will remain invalid when sent again unchanged, so a retry only doubles the work. <strong>Retry only the failure you know how to handle.</strong> Here that means a timeout on a read, and nothing else.</p>
+  <p>Count attempts carefully. One retry means up to <strong>two</strong> attempts including the first. If two layers each allow two attempts, a single visitor request can reach the underlying reader <strong>four</strong> times: each outer attempt calls an inner layer that may try twice. Retries multiply across layers; they don't add.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A policy allows one retry. What is the most reader calls one visitor lookup can make?</p>
+      <span class="opt" data-correct="1">Two: the first attempt plus one retry</span>
+      <span class="opt">One: the retry replaces the first attempt</span>
+      <span class="opt">Three: one call, one retry and one final check</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A lookup for branch code <code>ZZ9</code> fails because the code is invalid. Should a timeout-only policy try again?</p>
+      <span class="opt" data-correct="1">No: the same request will fail the same way, so a retry only adds load</span>
+      <span class="opt">Yes: every failure deserves one more attempt</span>
+      <span class="opt">Yes, but only after a pause</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Inspect the call count</h2>
+  <p>Predict the two printed lines. Notice where the exception handler ends.</p>
 <pre>from unittest.mock import Mock
 
 def lookup(read):
@@ -37,41 +117,216 @@ def lookup(read):
 source = Mock(side_effect=[TimeoutError(), 0, 4])
 print(lookup(source), source.call_count)
 print(lookup(source), source.call_count)</pre>
-<p>The first lookup calls twice and returns zero, a valid full branch. The next lookup succeeds immediately with four. A second timeout inside the handler would propagate to the caller. There is no unbounded loop. This example isolates the attempt limit. It does not constrain elapsed time.</p>
-<h2>16–22 min · Estimate the load</h2>
-<p>For 100 visitor requests, suppose 15 first attempts time out. All 15 retry once and 12 recover. Count calls to the reader and requests with no successful answer. What happens to reader demand if the first 100 all time out? Explain how retrying at the busiest moment can make an overloaded queue worse.</p>
-<h2>22–28 min · Write the failure tests</h2>
-<p>Use a mock that raises ValueError followed by a spare success. Check that the error escapes and that only one call was made. Then supply two timeouts followed by success. Write the expected exception and call count. Explain why a test checking only a successful retry misses both defects.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State a reason to retry, a reason to stop immediately and the maximum number of calls for one retry. Name one operation that needs further safeguards before repeating.</p>
-<p>Save your answer as <code>lesson_106_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions">Python 3.12 · Handling exceptions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_106_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p><code>Mock(side_effect=[...])</code> hands out the list items one per call: an exception instance is raised, and any other value is returned. The first <code>lookup</code> call meets <code>TimeoutError()</code>, so the <code>except</code> clause calls <code>read()</code> a second time and returns <code>0</code>. That zero is a valid answer: the branch is full. <code>call_count</code> is now <code>2</code>, so the first line is <code>0 2</code>. The next lookup succeeds immediately with <code>4</code>, and the second line is <code>4 3</code>, because <code>call_count</code> keeps counting across both lookups.</p>
+  <p>A second timeout inside the handler would <strong>propagate</strong> to the caller: the <code>try</code> statement protects only its own <code>try</code> body, not the code inside the handler. There is no loop, so there is no way to call a third time. This example isolates the attempt limit. It does not constrain elapsed time; that is Lesson 107's job.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>The first lookup returns <code>0</code>. What does that zero mean?</p>
+      <span class="opt" data-correct="1">A successful answer: the branch has no free desks</span>
+      <span class="opt">A failed lookup that should be retried</span>
+      <span class="opt">The number of timeouts seen so far</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Suppose the script were <code>[TimeoutError(), TimeoutError(), 4]</code>. What would the first <code>lookup(source)</code> do?</p>
+      <span class="opt" data-correct="1">Raise <code>TimeoutError</code> to the caller after two calls</span>
+      <span class="opt">Return <code>4</code> after three calls</span>
+      <span class="opt">Loop until a call succeeds</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Estimate the load</h2>
+  <p>For 100 visitor requests, suppose 15 first attempts time out. All 15 retry once and 12 recover. Count calls to the reader and requests with no successful answer. Then answer: what happens to reader demand if all 100 first attempts time out?</p>
+  <p>Explain how retrying at the busiest moment can make an overloaded queue worse. Think back to the waiting line in Lesson 101: if the reader is slow because work is arriving faster than it can be served, every retry is one more arrival in that same line.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With 100 visitors, 15 first-attempt timeouts and 12 successful retries, how many calls reach the reader, and how many visitors get no answer?</p>
+      <span class="opt" data-correct="1">115 calls, and 3 visitors get no answer</span>
+      <span class="opt">112 calls, and 3 visitors get no answer</span>
+      <span class="opt">115 calls, and 15 visitors get no answer</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>All 100 first attempts time out. With one retry each, what does the reader face?</p>
+      <span class="opt" data-correct="1">200 calls, double the normal demand, at the moment it is already failing</span>
+      <span class="opt">100 calls, because retries replace the first attempts</span>
+      <span class="opt">101 calls, because only one retry runs at a time</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: four scripted visitors</h2>
+  <p>This version puts the retry limit in a parameter. A <code>for</code> loop runs at most <code>retries + 1</code> attempts, retries only <code>TimeoutError</code> and re-raises the last timeout. Four visitors share one scripted reader. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: one retry limit, four scripted visitors
+from unittest.mock import Mock
+
+def lookup(read, retries=1):
+    for attempt in range(retries + 1):
+        try:
+            return read()
+        except TimeoutError:
+            if attempt == retries:
+                raise
+
+script = [TimeoutError(), 3, TimeoutError(), TimeoutError(),
+          0, ValueError("bad branch"), 5]
+source = Mock(side_effect=script)
+for visitor in range(1, 5):
+    try:
+        answer = lookup(source)
+    except (TimeoutError, ValueError) as err:
+        answer = type(err).__name__
+    print(visitor, answer, source.call_count)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Visitor 1 times out, then gets <code>3</code>: two calls. Visitor 2 times out twice; on the last allowed attempt the bare <code>raise</code> re-raises the timeout, so the caller sees <code>TimeoutError</code> after call 4. Visitor 3 gets <code>0</code> on the first try. Visitor 4 hits <code>ValueError</code>, which the <code>except TimeoutError</code> clause does not match, so it escapes after <strong>one</strong> call, and the spare <code>5</code> is never used. The calls total 6 for 4 visitors.</p>
+  <p>Now change <code>retries=1</code> to <code>retries=2</code> and predict all four lines before you run it. Watch which visitor consumes which scripted item.</p>
+  <h2>5 · Retry limits on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Two layers each allow one retry. What is the maximum number of reader calls for one visitor request?</p>
+      <span class="opt" data-correct="1">Four: each of two outer attempts can make two inner calls</span>
+      <span class="opt">Three: one call plus one retry in each layer</span>
+      <span class="opt">Two: the layers share one retry</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Situation</th><th>Retry?</th><th>Why</th></tr>
+    <tr><td>Read times out</td><td>once, within the limit</td><td>a later call may succeed and nothing changes</td></tr>
+    <tr><td>Read returns <code>0</code></td><td>no</td><td>zero is a successful answer</td></tr>
+    <tr><td>Invalid branch code</td><td>no</td><td>the same request fails the same way</td></tr>
+    <tr><td>Reservation reply lost</td><td>not without safeguards</td><td>the first attempt may already have booked</td></tr>
+    <tr><td>Retry limit <code>n</code></td><td>up to <code>n + 1</code> calls</td><td>the first attempt comes before the retries</td></tr>
+  </table>
+  <p>The rule for the day: <strong>retry only a failure you know is transient and safe to repeat, cap the number of attempts and count every attempt as load on the reader.</strong></p>
+  <p><strong>Independent practice</strong> Write the failure tests. Use a mock that raises <code>ValueError</code> followed by a spare success. Check that the error escapes, with <code>assertRaises</code>, and that only one call was made. Then supply two timeouts followed by a success. Write the expected exception and call count. Explain why a test checking only a successful retry misses both defects.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State a reason to retry, a reason to stop immediately and the maximum number of calls for one retry. Name one operation that needs further safeguards before repeating.</strong> Save your answer to <code>submissions/lesson_106_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions">Handling exceptions</a> in the Python tutorial. Find the sentence that says what happens when an exception does not match the named type in the <code>except</code> clause, and the example that re-raises with a bare <code>raise</code>. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-039, a second read, is due <strong>Fri May 21, 11:59 p.m. CT</strong>; its retry rule builds on today's lesson. On Wed May 19, continue with <a href="class_107.html">Lesson 107: share a deadline across attempts</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions">Python 3.12 · Handling exceptions</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "106";
+  const traces = ["1 3 2\n2 TimeoutError 4\n3 0 5\n4 ValueError 6\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L106", "at": 106, "total": 147, "pack": 36, "guide": "lessons/week_36/README.md", "prev": {"short": "L105", "title": "L105 · Decide with incomplete evidence", "path": "lessons/week_35/class_105.html"}, "next": {"short": "L107", "title": "L107 · Share a deadline across attempts", "path": "lessons/week_36/class_107.html"}, "task": {"short": "Homework HW-038", "path": "lessons/week_35/hw_038.py"}} replaced by that lesson's place in the course. */

@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L111 · Recover after a lost reply</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L111 · Recover after a lost reply</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 37</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L111 · Recover after a lost reply</h1>
-<p>Tuesday, May 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Did the commit happen?</h2>
-<p>A desk reports a timeout after sending R7. The worker may have stopped before commit or lost a reply afterward. Recall which changes survive rollback. Today you will use a receipt to choose a recovery path and test the difference between those two failures.</p>
-<h2>3–9 min · Look for evidence</h2>
-<p>Consider a single worker with a healthy connection and no unfinished transaction. If an interruption rolled back all changes, there is no receipt and the command can be processed again. If the transaction committed and only the reply was lost, the receipt supplies the original outcome. Compare the payload before returning it.</p>
-<p>If the ledger itself is unavailable, absence of evidence cannot establish that the key is new. Pause and reconcile. An in-memory exercise can demonstrate a lost reply while the connection stays open. It cannot demonstrate durability through a process crash.</p>
-<h2>9–16 min · Recover a committed result</h2>
-<p>Here the earlier transaction has finished. We model the reply loss by ignoring the original result and reading the receipt again. Predict both lookups.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 37 · Lesson 111 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 111: Recover after a lost reply</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_111_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue May 25, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 109 (identifying a repeated command), Lesson 110 (committing related writes together) and SQL <code>SELECT</code> with <code>fetchone()</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a failure before <code>COMMIT</code> from a reply lost after <code>COMMIT</code>.</li>
+    <li>Use a stored receipt as evidence to choose a recovery path.</li>
+    <li>Bind a value to a <code>?</code> placeholder with a one-element tuple, and explain why the comma matters.</li>
+    <li>State the assumptions under which a missing receipt means a key is new.</li>
+    <li>Write a replay test that checks stored state, not just return values.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;2&quot;, &quot;roll ?back|undo|undid|undone&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 110, the decrement ran after <code>BEGIN</code>, and the duplicate <code>INSERT</code> then raised <code>IntegrityError</code>. What did the final <code>print</code> show for bin A, and why?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> It prints <strong><code>(2,)</code></strong>. The original row was committed before <code>BEGIN</code>, and the <strong>rollback</strong> undid the decrement made inside the transaction after the duplicate insert raised <code>IntegrityError</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: did the commit happen?</h2>
+  <p>A desk reports a timeout after sending R7, a request to reserve Elm. From the desk's side, two very different failures look identical. The worker may have stopped <strong>before</strong> <code>COMMIT</code>, so nothing happened. Or it may have committed and then lost the reply <strong>afterward</strong>, so the reservation exists and only the answer went missing.</p>
+  <p>Recall which changes survive a rollback: none of the work done since <code>BEGIN</code>. Today you'll use a receipt to choose a recovery path, and test the difference between those two failures.</p>
+  <h2>1 · Look for evidence</h2>
+  <p>Consider a single worker with a healthy connection and no unfinished transaction. The worker can't remember what happened to the lost attempt, but the ledger can:</p>
+  <ul>
+    <li>If an interruption rolled back all changes, there is no receipt, and stock is unchanged. The command can be processed again.</li>
+    <li>If the transaction committed and only the reply was lost, the receipt supplies the original outcome. Compare the stored payload with the incoming one before returning it: the same item means a replay, and a different item means a conflict.</li>
+  </ul>
+  <p>Lesson 110's transaction is what makes this evidence trustworthy. Because the stock change and the receipt commit together, "no receipt" also means "no stock change".</p>
+  <p>If the ledger itself is unavailable, absence of evidence cannot establish that the key is new. A failed query is not an empty result. Pause and reconcile instead of processing the command again.</p>
+  <p>An in-memory exercise can demonstrate a lost reply while the connection stays open. It cannot demonstrate durability through a process crash: when the process ends, the connection closes and the in-memory database is gone.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>R7 arrives again, and the healthy ledger holds a receipt <code>("Elm", "reserved")</code> for R7. The retry also asks for Elm. What should the worker do?</p>
+      <span class="opt" data-correct="1">Return <code>reserved</code> from the receipt, with no new stock change</span>
+      <span class="opt">Decrement stock again, because the desk never got a reply</span>
+      <span class="opt">Reject it as a conflict</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>The query for R7's receipt raises an error because the ledger is unreachable. What should the worker conclude?</p>
+      <span class="opt" data-correct="1">Nothing yet: it can't tell whether R7 is new, so it should pause and reconcile</span>
+      <span class="opt">R7 is new, because no receipt was found</span>
+      <span class="opt">R7 is a replay, because the desk is retrying</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Recover a committed result</h2>
+  <p>Here the earlier transaction has finished. We model the reply loss by ignoring the original result and reading the receipt again. Predict both lookups.</p>
 <pre>import sqlite3
 
 db = sqlite3.connect(":memory:", isolation_level=None)
@@ -36,41 +121,226 @@ for key in ["R7", "R8"]:
     row = db.execute(query, (key,)).fetchone()
     print(row)
 db.close()</pre>
-<p>The first lookup yields the stored pair. The second returns None. The comma in (key,) makes a one-element tuple for the placeholder. Binding keeps the SQL structure separate from the supplied value. A missing row here indicates a new key only under the healthy-ledger assumptions.</p>
-<h2>16–22 min · Locate the interruption</h2>
-<p>Sketch a timeline with BEGIN, decrement, receipt insert, COMMIT and send. Place a failure marker between decrement and insert. Then move it between COMMIT and send. For each placement, list stock, receipt count and the first step on retry. Assume explicit rollback for the earlier failure.</p>
-<h2>22–28 min · Write a replay test</h2>
-<p>Use an in-memory receipt table. Write a helper that retrieves an outcome for the same item and raises ValueError for a mismatch. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone cannot detect a repeated stock decrement.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain what can be promised about stock and receipts in one transaction. Why would sending a notification after commit require separate recovery reasoning?</p>
-<p>Save your answer as <code>lesson_111_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python 3.12 · SQLite parameter binding</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_111_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first lookup yields the stored pair, printed as the tuple <code>('Elm', 'reserved')</code>. The second returns <code>None</code>, because no row matches R8 and <code>fetchone()</code> returns <code>None</code> when there are no more rows.</p>
+  <p>The comma in <code>(key,)</code> makes a one-element tuple for the placeholder. Without it, <code>(key)</code> is just the string <code>"R7"</code>, and <code>sqlite3</code> treats a string as a sequence of characters: two values for one <code>?</code>, so it raises <code>ProgrammingError</code> about the number of bindings. Binding keeps the SQL structure separate from the supplied value: the key is never pasted into the SQL text, so a strange key can't change what the query means.</p>
+  <p>A missing row here indicates a new key only under the healthy-ledger assumptions from Section 1.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does the second loop pass print?</p>
+      <span class="opt" data-correct="1"><code>None</code>: no receipt row has the key R8</span>
+      <span class="opt">An empty tuple <code>()</code></span>
+      <span class="opt">A <code>KeyError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What happens if <code>(key,)</code> is written as <code>(key)</code> for the key <code>"R7"</code>?</p>
+      <span class="opt" data-correct="1"><code>ProgrammingError</code>: the string supplies two bindings for one placeholder</span>
+      <span class="opt">It works the same, because the parentheses make a tuple</span>
+      <span class="opt">The query matches keys starting with R</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Locate the interruption</h2>
+  <p>Sketch a timeline with five steps: <code>BEGIN</code>, decrement, receipt insert, <code>COMMIT</code> and send. Place a failure marker between the decrement and the insert. Then move it between <code>COMMIT</code> and send. For each placement, list the stock, the receipt count and the first step on retry. Assume an explicit rollback for the earlier failure.</p>
+  <table>
+    <tr><th>Failure point</th><th>Stock</th><th>Receipts</th><th>First step on retry</th></tr>
+    <tr><td>between decrement and insert</td><td>unchanged</td><td>0</td><td>look up the key, find nothing, process again</td></tr>
+    <tr><td>between <code>COMMIT</code> and send</td><td>one lower</td><td>1</td><td>look up the key, return the stored outcome</td></tr>
+  </table>
+  <p>In both cases the desk saw the same timeout. Only the ledger tells them apart.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>The worker fails between <code>COMMIT</code> and send. Which changes survive?</p>
+      <span class="opt" data-correct="1">Both the stock decrement and the receipt</span>
+      <span class="opt">Neither: the reply was never sent</span>
+      <span class="opt">Only the receipt</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: where did the failure happen?</h2>
+  <p><code>attempt</code> runs the reservation in one transaction and can fail at either point on the timeline. After each attempt, the code reads the ledger the way a retry would. Predict both lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: where did the failure happen?
+import sqlite3
+
+def setup():
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    db.execute("CREATE TABLE stock(item TEXT PRIMARY KEY, qty INTEGER)")
+    db.execute("CREATE TABLE receipt(k TEXT PRIMARY KEY, item TEXT, result TEXT)")
+    db.execute("INSERT INTO stock VALUES ('Elm', 2)")
+    return db
+
+def attempt(db, fail_at):
+    db.execute("BEGIN")
+    try:
+        db.execute("UPDATE stock SET qty = qty - 1 WHERE item = ?", ("Elm",))
+        if fail_at == "before insert":
+            raise RuntimeError("worker stopped")
+        db.execute("INSERT INTO receipt VALUES (?, ?, ?)", ("R7", "Elm", "reserved"))
+        db.execute("COMMIT")
+    except RuntimeError:
+        db.execute("ROLLBACK")
+        return None
+    if fail_at == "before send":
+        return None  # committed, but the reply was lost
+    return "reserved"
+
+for fail_at in ["before insert", "before send"]:
+    db = setup()
+    reply = attempt(db, fail_at)
+    qty = db.execute("SELECT qty FROM stock WHERE item = ?", ("Elm",)).fetchone()[0]
+    row = db.execute("SELECT item, result FROM receipt WHERE k = ?", ("R7",)).fetchone()
+    retry = "process again" if row is None else "return " + row[1]
+    print(f"{fail_at}: reply={reply} qty={qty} receipt={row} retry={retry}")
+    db.close()</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Both attempts give the desk the same thing: <code>reply=None</code>. The ledger is different. The early failure rolled back, so stock is still 2, no receipt exists, and processing again is safe. The late failure committed, so stock is 1 and the receipt holds the original outcome, which the retry returns without a second decrement.</p>
+  <p>Now add <code>"none"</code> to the list of failure points, so one attempt succeeds, and predict its line before you run it.</p>
+  <h2>5 · Recovery on one card</h2>
+  <table>
+    <tr><th>Evidence on a healthy ledger</th><th>What happened</th><th>Retry does</th></tr>
+    <tr><td>no receipt for the key</td><td>rolled back, or never started</td><td>process the command</td></tr>
+    <tr><td>receipt with the same item</td><td>committed; reply lost</td><td>return the stored outcome</td></tr>
+    <tr><td>receipt with a different item</td><td>key names another action</td><td>reject as a conflict</td></tr>
+    <tr><td>ledger unavailable</td><td>unknown</td><td>pause and reconcile</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a timeout tells you nothing about the commit. Look up the receipt with a bound key, and trust a missing row only when the ledger is healthy.</strong></p>
+  <p><strong>Independent practice</strong> Use an in-memory receipt table. Write a helper that retrieves the stored outcome for the same item and raises <code>ValueError</code> for a mismatched item. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone cannot detect a repeated stock decrement: a worker that wrongly decremented twice would still reply <code>reserved</code> both times, so the test must also check stock and the receipt count.</p>
+    <div class="q" data-q="q=6">
+      <p>A test calls the reservation twice with the same key and checks that both replies are <code>reserved</code>. What can this test miss?</p>
+      <span class="opt" data-correct="1">A second stock decrement: both replies look the same either way</span>
+      <span class="opt">A conflict: the replies would differ</span>
+      <span class="opt">Nothing: matching replies prove idempotence</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain what can be promised about stock and receipts in one transaction. Why would sending a notification after commit require separate recovery reasoning?</strong> Save your answer to <code>submissions/lesson_111_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">How to use placeholders to bind values in SQL queries</a> in the <code>sqlite3</code> documentation. Find why the page warns against building SQL with string formatting, and how a sequence of values matches <code>?</code> placeholders. Pairs with Section 2.</p>
+  <p><strong>Coming up:</strong> HW-040, replaying a ticket request, is due <strong>Wed May 26, 11:59 p.m. CT</strong>. The Pack 37 lab, a Meridian reservation ledger, and the Pack 37 quiz are on <strong>Sat Sep 11</strong>. Pack 38 starts on Wed May 26 with <a href="../week_38/class_112.html">Lesson 112: detect a change in outcomes</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python 3.12 · SQLite parameter binding</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "111";
+  const traces = ["before insert: reply=None qty=2 receipt=None retry=process again\nbefore send: reply=None qty=1 receipt=('Elm', 'reserved') retry=return reserved\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L111", "at": 111, "total": 147, "pack": 37, "guide": "lessons/week_37/README.md", "prev": {"short": "L110", "title": "L110 · Commit related writes together", "path": "lessons/week_37/class_110.html"}, "next": {"short": "L112", "title": "L112 · Detect a change in outcomes", "path": "lessons/week_38/class_112.html"}, "task": {"short": "Homework HW-040", "path": "lessons/week_37/hw_040.py"}} replaced by that lesson's place in the course. */

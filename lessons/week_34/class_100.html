@@ -1,31 +1,117 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L100 · Compare demand with capacity</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L100 · Compare demand with capacity</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 34</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L100 · Compare demand with capacity</h1>
-<p>Monday, May 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · When the line forms</h2>
-<p>Meridian expects six reader requests in six seconds. One worker can handle one request per second. Recall how a monthly mean can hide a slow group. Does this average guarantee a short wait? Today you will calculate offered demand, completed work and peak backlog for two different arrival patterns.</p>
-<h2>3–9 min · Define the counting rule</h2>
-<p>Divide time into ticks of one second. Start empty. At the beginning of a tick a worker completes up to one waiting request. Then the new requests join the line. A request joining at tick 0 can first complete at tick 1. We choose this order so a trace can be replayed exactly. Another model might admit arrivals first and give different answers.</p>
-<p>Capacity is the most work the worker can complete per tick. Throughput is actual completions divided by elapsed ticks. The backlog is the number still waiting. Unused capacity at an empty tick cannot be saved to serve extra requests later.</p>
-<h2>9–16 min · Replay equal demand</h2>
-<p>Predict the largest backlog for each six-tick trace. For this first model there is room for every arrival.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 34 · Lesson 100 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 100: Compare demand with capacity</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_100_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon May 10, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 099 (why a monthly mean can mislead), plus <code>for</code> loops, lists, <code>min</code> and <code>sum</code> from earlier packs. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a tick, capacity, throughput and backlog for a one-worker line.</li>
+    <li>Apply a fixed order of events: serve first, then admit arrivals.</li>
+    <li>Trace two arrival patterns with equal demand and explain why their peaks differ.</li>
+    <li>Reconcile arrivals with completions plus current depth at every tick.</li>
+    <li>Separate peak backlog from final backlog when the service limit changes.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;hit|cheap|mix|proportion|weight|nine|9|more&quot;, &quot;same|fix|replay|workload|identical|hold|control&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 099, the candidate reader averaged 20 ms in its month while the old reader averaged 50 ms, yet a replay of the candidate gave 52 ms. Why did the monthly mean look faster, and what must stay fixed to compare the two readers fairly?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The candidate's month had a different <strong>mix</strong>: nine of ten calls were cheap cache hits, and an overall mean weights every call equally, so the larger, faster group pulled the average down. To compare readers fairly, hold the <strong>workload fixed</strong>: replay the same requests, with the same hits and misses, through both readers and check correctness and failures too.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: when the line forms</h2>
+  <p>Meridian expects six reader requests in six seconds. One worker can handle one request per second. In Lesson 099, a monthly mean hid a slow group because it blended two kinds of calls. An average over time can hide something too. Does an average of one request per second guarantee a short wait for a worker who handles one per second?</p>
+  <p>Today you will calculate offered demand, completed work and peak backlog for two different arrival patterns. Both patterns offer the same six requests. Only their timing differs.</p>
+  <h2>1 · Define the counting rule</h2>
+  <p>Divide time into ticks of one second. Start empty. At the beginning of a tick a worker completes up to one waiting request. Then the new requests join the line. A request joining at tick 0 can first complete at tick 1. We choose this order so a trace can be replayed exactly. Another model might admit arrivals first and give different answers, so always state the order before you compare traces.</p>
+  <p>Four words carry the rest of the pack:</p>
+  <ul>
+    <li><strong>Capacity</strong> is the most work the worker can complete per tick. Here it is one.</li>
+    <li><strong>Throughput</strong> is actual completions divided by elapsed ticks. It can be lower than capacity, never higher.</li>
+    <li><strong>Backlog</strong>, or depth, is the number still waiting at the end of a tick.</li>
+    <li><strong>Offered demand</strong> is the number of requests that arrive, here <code>sum(arrivals)</code>.</li>
+  </ul>
+  <p>Unused capacity at an empty tick cannot be saved to serve extra requests later. A worker who stands idle at tick 0 does not get two completions at tick 1.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>The line is empty at tick 0 and three requests arrive during that tick. How many complete at tick 0?</p>
+      <span class="opt" data-correct="1">None: service happens before the arrivals join, so the first can complete at tick 1</span>
+      <span class="opt">One, because the worker has capacity for one per tick</span>
+      <span class="opt">Three, if the worker was idle before</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A worker with capacity one completes four requests in six ticks. What is the throughput?</p>
+      <span class="opt" data-correct="1">About 0.67 completions per tick: 4 divided by 6</span>
+      <span class="opt">1 per tick, because that is the capacity</span>
+      <span class="opt">6 per tick</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Replay equal demand</h2>
+  <p>Predict the largest backlog for each six-tick trace. For this first model there is room for every arrival.</p>
 <pre>for arrivals in ([1] * 6, [0, 0, 0, 6, 0, 0]):
     waiting = done = 0
     depths = []
@@ -35,41 +121,209 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-ra
         waiting = waiting - served + count
         depths.append(waiting)
     print(sum(arrivals), done, depths)</pre>
-<p>The steady stream completes five and leaves one. The burst completes two and leaves four. Both offer one request per second on average. The first peak is one and the second is six. Counting six completions in either case would spend capacity before the work arrived.</p>
-<h2>16–22 min · Reconcile the ledger</h2>
-<p>For each row of the burst trace, add cumulative completions to the current depth. Compare that sum with cumulative arrivals. This equality holds because the queue started empty, admitted everyone and lost nobody. Extend the trace with four zero-arrival ticks. What happens to throughput when you include the extra time?</p>
-<h2>22–28 min · Change one assumption</h2>
-<p>Write a function that takes arrivals and a positive service limit and returns peak depth and final depth. Use zero for both on an empty trace. Test a limit of two on the same burst. Explain which depth may stay unchanged even though more work gets done.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give an arrival pattern where average demand is below capacity but the line still grows during one tick. Distinguish peak backlog from final backlog.</p>
-<p>Save your answer as <code>lesson_100_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#sum">Python 3.12 · sum</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_100_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The steady stream completes five and leaves one. The burst completes two and leaves four. Both offer one request per second on average. The first peak is one and the second is six. Counting six completions in either case would spend capacity before the work arrived.</p>
+  <p>Look at how the code enforces the counting rule. <code>min(1, waiting)</code> serves one request only if one is already waiting, so an empty line serves zero. The new <code>count</code> is added after <code>served</code> is subtracted, so a request cannot leave in the tick it arrives. In the burst, the worker is idle at ticks 0, 1, 2 and 3: the six requests join at the end of tick 3 and can first be served at tick 4. Ticks 4 and 5 complete two of them, and four are still waiting when the trace stops.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Why does the burst trace complete only two requests even though six arrive and the worker has six ticks of capacity?</p>
+      <span class="opt" data-correct="1">Idle capacity at ticks 0 to 3 expires, and arrivals at tick 3 can first be served at tick 4</span>
+      <span class="opt"><code>min(1, waiting)</code> stops the worker after two completions</span>
+      <span class="opt">The burst is larger than the capacity, so requests are lost</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>In the burst trace, what are the peak backlog and the final backlog?</p>
+      <span class="opt" data-correct="1">Peak 6, final 4</span>
+      <span class="opt">Peak 4, final 4</span>
+      <span class="opt">Peak 6, final 0</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Reconcile the ledger</h2>
+  <p>For each row of the burst trace, add cumulative completions to the current depth. Compare that sum with cumulative arrivals. This equality holds because the queue started empty, admitted everyone and lost nobody. If a row breaks it, the trace has counted a completion twice, dropped a request or served something that had not arrived.</p>
+  <p>Then extend the trace with four zero-arrival ticks. What happens to throughput when you include the extra time? The worker finishes the four waiting requests at ticks 6 to 9, so ten ticks now hold six completions. Throughput depends on the window you choose, which is why a report should name the window.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>At the end of a row, cumulative arrivals are 6 and cumulative completions are 2 in a queue that started empty and lost nothing. What must the depth be?</p>
+      <span class="opt" data-correct="1">4</span>
+      <span class="opt">2</span>
+      <span class="opt">6</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>After four zero-arrival ticks are added to the burst trace, what is the throughput over all ten ticks?</p>
+      <span class="opt" data-correct="1">0.6 per tick: six completions in ten ticks</span>
+      <span class="opt">About 0.33 per tick, the same as before</span>
+      <span class="opt">1 per tick, because the line ends empty</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a ledger for an uneven trace</h2>
+  <p>This trace starts with a small burst, then sends a pair, then one more. The loop keeps cumulative arrivals beside cumulative completions and checks the ledger with <code>assert</code> on every tick. Predict the depth column and the throughput, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a ledger for one worker and an uneven trace
+arrivals = [3, 0, 0, 2, 0, 1]
+waiting = done = arrived = 0
+print("tick in done depth")
+for tick, count in enumerate(arrivals):
+    served = min(1, waiting)
+    done += served
+    waiting = waiting - served + count
+    arrived += count
+    assert arrived == done + waiting
+    print(tick, arrived, done, waiting)
+print("throughput", round(done / len(arrivals), 2))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The <code>assert</code> never fails, so every row balances: 3 = 0 + 3, then 3 = 1 + 2, and so on to 6 = 5 + 1. The worker is idle only at tick 0, when nothing is waiting yet, so five of six ticks produce work and throughput is 5 / 6, about 0.83. The peak depth is 3, at tick 0. The final depth is 1, from the request that arrived at tick 5 and must wait for tick 6.</p>
+  <p>Now move the whole burst to the end, <code>arrivals = [0, 0, 0, 2, 0, 4]</code>, and predict the depth column and the throughput before you run it. The total demand is still six.</p>
+  <h2>5 · Demand and capacity on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>On a service limit of two, the burst <code>[0, 0, 0, 6, 0, 0]</code> is traced again. Which depth stays the same as with a limit of one?</p>
+      <span class="opt" data-correct="1">The peak, 6, because all six join at tick 3 after that tick's service</span>
+      <span class="opt">The final depth, 4</span>
+      <span class="opt">Neither: a faster worker lowers every depth</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Term</th><th>Meaning in today's model</th></tr>
+    <tr><td>tick</td><td>one second; serve first, then admit</td></tr>
+    <tr><td>capacity</td><td>most completions per tick, here <code>1</code></td></tr>
+    <tr><td>throughput</td><td>completions divided by elapsed ticks</td></tr>
+    <tr><td>backlog or depth</td><td>requests still waiting at the end of a tick</td></tr>
+    <tr><td>ledger</td><td>arrivals so far = completions so far + current depth</td></tr>
+    <tr><td>peak and final</td><td>largest depth in the window, and depth when the window ends</td></tr>
+  </table>
+  <p>The rule for the day: <strong>Equal average demand does not mean equal waiting. Idle capacity cannot be saved, so timing decides the backlog; check every tick with arrivals = completions + depth.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes arrivals and a positive service limit and returns peak depth and final depth. Use zero for both on an empty trace. Test a limit of two on the same burst. Explain which depth may stay unchanged even though more work gets done.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give an arrival pattern where average demand is below capacity but the line still grows during one tick. Distinguish peak backlog from final backlog.</strong> Save your answer to <code>submissions/lesson_100_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/functions.html#sum"><code>sum</code></a> in the built-in functions. Note the optional <code>start</code> argument and what <code>sum</code> returns for an empty list. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-037, a backlog trace, is due <strong>Thu May 13, 11:59 p.m. CT</strong>; its <code>trace</code> function builds on today's practice. On Tue May 11, continue with <a href="class_101.html">Lesson 101: trace a waiting line</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/functions.html#sum">Python 3.12 · sum</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "100";
+  const traces = ["tick in done depth\n0 3 0 3\n1 3 1 2\n2 3 2 1\n3 5 3 2\n4 5 4 1\n5 6 5 1\nthroughput 0.83\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L100", "at": 100, "total": 147, "pack": 34, "guide": "lessons/week_34/README.md", "prev": {"short": "L099", "title": "L099 · Compare the same workload", "path": "lessons/week_33/class_099.html"}, "next": {"short": "L101", "title": "L101 · Trace a waiting line", "path": "lessons/week_34/class_101.html"}, "task": {"short": "Homework HW-036", "path": "lessons/week_33/hw_036.py"}} replaced by that lesson's place in the course. */

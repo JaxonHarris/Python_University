@@ -1,31 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L108 · Probe after a pause</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L108 · Probe after a pause</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 36</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L108 · Probe after a pause</h1>
-<p>Thursday, May 20, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Stop adding pressure</h2>
-<p>Every visitor gets a second attempt during an outage. Recall the maximum load for 100 visitors. How could one lookup learn from the failures of earlier lookups? Today you will trace a circuit breaker across requests and verify that only one recovery probe is admitted.</p>
-<h2>3–9 min · Remember the reader’s condition</h2>
-<p>A circuit breaker controls whether a call may start. Closed allows normal traffic. In this exercise two consecutive unsuccessful lookups open the breaker. A success resets the streak. Open skips calls until a cooldown expires. A skipped visitor still receives no usable answer and belongs in the visitor indicator.</p>
-<p>The first arrival at or after expiry gets one trial call. While that call is outstanding the breaker is half-open. A successful probe closes it and clears the streak. A failed probe opens it for a fresh cooldown measured from the failure. Probes get no retries. This is a local policy for one reader.</p>
-<h2>9–16 min · Reserve the trial</h2>
-<p>Start with an already open breaker. Two arrivals share the same timestamp. Predict whether both are allowed through before either reports its outcome.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 36 · Lesson 108 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 108: Probe after a pause</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_108_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu May 20, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 101 (tracing a waiting line), Lesson 106 (choosing when to retry) and Lesson 107 (sharing a deadline across attempts). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Describe the three states of a circuit breaker: closed, open and half-open.</li>
+    <li>Trace when the breaker opens, when its cooldown expires and when a probe is admitted.</li>
+    <li>Reserve the single probe by changing state at admission, so a second arrival is skipped.</li>
+    <li>Explain why a skipped arrival must not extend the cooldown.</li>
+    <li>Use an <code>Enum</code> to name a fixed set of states and compare members with <code>is</code>.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;\\b50\\b&quot;, &quot;\\bno\\b|not|skip|never|can.?t|cannot&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 107, a 200 ms budget spent 130 ms on a first read and 20 ms on a pause. How much remains for the second read? If the remaining time were exactly zero, could a new attempt start?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <strong>50 ms</strong> remain: 200 minus the 130 ms read minus the 20 ms pause. When the remaining time is zero, <strong>no</strong> new attempt starts, because there is no positive allowance to pass to the reader. A result that arrives exactly at the deadline still counts.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: stop adding pressure</h2>
+  <p>During an outage at a Meridian branch, every visitor gets a second attempt. Recall the maximum load for 100 visitors from Lesson 106: if every first attempt times out, the reader faces 200 calls instead of 100. Each lookup decides on its own, so the hundredth lookup retries just as hopefully as the first.</p>
+  <p>How could one lookup learn from the failures of earlier lookups? Today you'll trace a <strong>circuit breaker</strong> across requests and verify that only one recovery probe is admitted.</p>
+  <h2>1 · Remember the reader's condition</h2>
+  <p>A circuit breaker controls whether a call may <strong>start</strong>. It keeps state between visitor requests:</p>
+  <ul>
+    <li><strong>Closed</strong> allows normal traffic. In this exercise two consecutive unsuccessful lookups open the breaker. A success resets the streak.</li>
+    <li><strong>Open</strong> skips calls until a cooldown expires. A skipped visitor still receives no usable answer and belongs in the visitor indicator.</li>
+    <li><strong>Half-open</strong> is the state while one trial call is outstanding. The first arrival at or after expiry gets that trial call, the <strong>probe</strong>.</li>
+  </ul>
+  <p>A successful probe closes the breaker and clears the streak. A failed probe opens it for a fresh cooldown measured from the failure. Probes get no retries. This is a local policy for one reader, not a shared one across many workers.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>The breaker is closed. Three lookups in a row report failure, success, failure. Is the breaker open now?</p>
+      <span class="opt" data-correct="1">No: the success reset the streak, so only one failure is consecutive</span>
+      <span class="opt">Yes: two of the three lookups failed</span>
+      <span class="opt">Yes: any failure opens the breaker</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A visitor arrives while the breaker is open and the call is skipped. How does the visitor indicator count that request?</p>
+      <span class="opt" data-correct="1">As a bad request: the visitor asked and got no usable answer</span>
+      <span class="opt">It leaves the request out, because no call was made</span>
+      <span class="opt">As a good request, because the breaker protected the reader</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Reserve the trial</h2>
+  <p>Start with an already open breaker. Two arrivals share the same timestamp. Predict whether both are allowed through before either reports its outcome.</p>
 <pre>from enum import Enum
 
 class State(Enum):
@@ -44,41 +128,218 @@ state = State.OPEN
 for now in (9, 10, 10):
     state, decision = admit(state, now, 10)
     print(now, decision)</pre>
-<p>The first request is early. The second reserves the probe. The third sees the updated state and skips. This sequential simulation assumes callers cannot read the old state simultaneously. Multiple workers would need coordination around the check and state change.</p>
-<h2>16–22 min · Trace the failure path</h2>
-<p>On paper the probe fails at time 12. Set the cooldown to five ticks. List the next decision for arrivals at 16 and 17. Explain why a skipped arrival should not extend the cooldown. What would happen if arrivals occurred every tick and each skip restarted the timer?</p>
-<h2>22–28 min · Implement the outcome step</h2>
-<p>Write a function for a completed probe. Accept a success flag, finish tick and cooldown. Return the new state and the next eligible tick, using None when closed. Test both outcomes and a later second outage. Keep state outside the per-request function so the next arrival sees it.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the difference between a retry within a lookup and a probe after a pause. Give one reason that a single successful probe cannot establish sustained recovery.</p>
-<p>Save your answer as <code>lesson_108_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/enum.html#enum.Enum">Python 3.12 · Enum members</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_108_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p><code>State</code> is an <code>Enum</code>: <code>State.OPEN</code> is a named member with value <code>2</code>, and there is exactly one <code>State.OPEN</code> object, so <code>==</code> and <code>is</code> both work for comparing members. The cooldown ends at tick 10.</p>
+  <p>The first request, at 9, is early: the breaker is open and <code>9 &gt;= 10</code> is false, so it prints <code>9 skip</code>. The second, at 10, reaches the expiry, so <code>admit</code> returns <code>State.HALF_OPEN</code> and <code>"probe"</code>, and the loop stores the new state. The third sees the updated state, matches neither <code>if</code> and skips. The output is <code>9 skip</code>, <code>10 probe</code>, <code>10 skip</code>.</p>
+  <p>This sequential simulation assumes callers cannot read the old state simultaneously. Multiple workers would need coordination around the check and state change, such as a lock, so that two workers can't both see <code>OPEN</code> and both send a probe.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Why does the third arrival, also at tick 10, print <code>skip</code>?</p>
+      <span class="opt" data-correct="1">The second arrival already changed the state to <code>HALF_OPEN</code>, reserving the probe</span>
+      <span class="opt">Tick 10 is still before the expiry</span>
+      <span class="opt"><code>admit</code> admits only one request per tick</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>If the loop called <code>admit(State.OPEN, now, 10)</code> each time instead of passing the stored <code>state</code>, what would the two arrivals at 10 print?</p>
+      <span class="opt" data-correct="1"><code>probe</code> both times: neither call sees the reservation</span>
+      <span class="opt"><code>probe</code>, then <code>skip</code></span>
+      <span class="opt"><code>skip</code> both times</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Trace the failure path</h2>
+  <p>On paper the probe fails at time 12. Set the cooldown to five ticks. List the next decision for arrivals at 16 and 17. Explain why a skipped arrival should not extend the cooldown. Then answer: what would happen if arrivals occurred every tick and each skip restarted the timer?</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A probe fails at tick 12 and the cooldown is five ticks. What happens to arrivals at 16 and 17?</p>
+      <span class="opt" data-correct="1">16 is skipped and 17 becomes the probe</span>
+      <span class="opt">Both are skipped, because the failure added a second cooldown</span>
+      <span class="opt">16 becomes the probe, because four ticks have passed</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>The breaker opens at tick 4 for five ticks. An idle arrival at 8 is skipped. When is the earliest probe?</p>
+      <span class="opt" data-correct="1">Tick 9: the skip leaves the original expiry in place</span>
+      <span class="opt">Tick 13: the skip restarts the five ticks</span>
+      <span class="opt">Tick 8: an idle reader may take the call</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: does a skip restart the timer?</h2>
+  <p>The breaker is open until tick 14, and a visitor arrives every tick from 10 to 16. <code>trace</code> runs the same arrivals under two rules: with <code>restart=False</code> a skip changes nothing, and with <code>restart=True</code> each skip pushes the expiry to five ticks after that skip. Predict both lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: should a skipped arrival restart the cooldown?
+from enum import Enum
+
+class State(Enum):
+    CLOSED = 1
+    OPEN = 2
+    HALF_OPEN = 3
+
+def trace(arrivals, until, restart):
+    state = State.OPEN
+    labels = []
+    for now in arrivals:
+        if state is State.OPEN and now &gt;= until:
+            state = State.HALF_OPEN
+            labels.append(f"{now}:probe")
+        else:
+            labels.append(f"{now}:skip")
+            if state is State.OPEN and restart:
+                until = now + 5
+    print(state.name, until, " ".join(labels))
+
+trace(range(10, 17), 14, restart=False)
+trace(range(10, 17), 14, restart=True)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>With a fixed expiry, the arrival at 14 becomes the probe and the two later arrivals are skipped because the probe is outstanding. With restarts, every arrival lands before the newest expiry and pushes it out again, so the breaker stays open as long as visitors keep coming. Busy traffic would lock the reader out forever; that is why a skip must leave the expiry alone.</p>
+  <p>Now change both calls to <code>range(10, 17, 6)</code>, which gives arrivals at 10 and 16 only, and predict both lines before you run it.</p>
+  <h2>5 · The breaker on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>What prevents two arrivals in a row at the expiry from both becoming probes?</p>
+      <span class="opt" data-correct="1">The first admission changes the state to half-open, so the second sees the outstanding probe</span>
+      <span class="opt">The cooldown restarts after the first arrival</span>
+      <span class="opt">Probes are retried until one succeeds</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>State</th><th>Arrival</th><th>Outcome of the call</th></tr>
+    <tr><td>Closed</td><td><code>normal</code> call</td><td>failure adds to the streak; two in a row open it; success resets the streak</td></tr>
+    <tr><td>Open, before expiry</td><td><code>skip</code>; expiry unchanged</td><td>none, no call was made</td></tr>
+    <tr><td>Open, at or after expiry</td><td><code>probe</code>; state becomes half-open</td><td>handled in the half-open row</td></tr>
+    <tr><td>Half-open</td><td><code>skip</code></td><td>success closes and clears; failure reopens for a fresh cooldown</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a breaker remembers the reader's condition across requests; skips never move the expiry, and the first arrival at expiry reserves the only probe.</strong></p>
+  <p><strong>Independent practice</strong> Implement the outcome step. Write a function for a completed probe. Accept a success flag, finish tick and cooldown. Return the new state and the next eligible tick, using <code>None</code> when closed. Test both outcomes and a later second outage. Keep state outside the per-request function so the next arrival sees it.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain the difference between a retry within a lookup and a probe after a pause. Give one reason that a single successful probe cannot establish sustained recovery.</strong> Save your answer to <code>submissions/lesson_108_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/enum.html#enum.Enum"><code>Enum</code></a> in the <code>enum</code> module. Find how a member's <code>name</code> and <code>value</code> are reached, and what makes members of one enumeration distinct objects. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-039, a second read, is due <strong>Fri May 21, 11:59 p.m. CT</strong>. The Pack 36 lab, a Meridian recovery probe that simulates this breaker, and the Pack 36 quiz are on <strong>Sat Sep 4</strong>. Pack 37 starts on Fri May 21 with <a href="../week_37/class_109.html">Lesson 109: identify a repeated command</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/enum.html#enum.Enum">Python 3.12 · Enum members</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "108";
+  const traces = ["HALF_OPEN 14 10:skip 11:skip 12:skip 13:skip 14:probe 15:skip 16:skip\nOPEN 21 10:skip 11:skip 12:skip 13:skip 14:skip 15:skip 16:skip\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L108", "at": 108, "total": 147, "pack": 36, "guide": "lessons/week_36/README.md", "prev": {"short": "L107", "title": "L107 · Share a deadline across attempts", "path": "lessons/week_36/class_107.html"}, "next": {"short": "L109", "title": "L109 · Identify a repeated command", "path": "lessons/week_37/class_109.html"}, "task": {"short": "Homework HW-039", "path": "lessons/week_36/hw_039.py"}} replaced by that lesson's place in the course. */

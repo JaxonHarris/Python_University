@@ -19,18 +19,55 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L103 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L103 · Count the right requests</h1>
-<p>Thursday, May 13, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · How reliable is the sign?</h2>
-<p>Yesterday the queue rejected two requests. Neither reached the reader. If the reader reports perfect performance, what did the visitors see? Today you will define a service measure that includes every eligible request and classify a small window by hand.</p>
-<h2>3–9 min · Start at the visitor’s request</h2>
-<p>A service level indicator, or SLI, is a measurement of service quality. A service level objective, or SLO, specifies the target for that indicator over a defined window. Meridian chooses the fraction of public lookups that return a correct result within 200 milliseconds. The internal target is at least 99.5 percent for each fixed reporting window. These are classroom choices.</p>
-<p>Count each public request once at entry. Internal attempts to answer the same request share that request ID. Exclude maintenance probes by definition before collecting this sample. A valid answer saying the branch is full is a success. An unknown sign, wrong answer, rejection, timeout or late response is a bad outcome.</p>
-<h2>9–16 min · Keep failures in view</h2>
-<p>Assume each entry below represents one eligible request with a verified outcome. Predict the good request numbers. What if the filter removed rows without a duration first?</p>
+<div>
+  <p>Python University · Pack 35 · Lesson 103 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 103: Count the right requests</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_103_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu May 13, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 101 (a FIFO waiting line with <code>deque</code>) and Lesson 102 (an explicit overflow policy with <code>Counter</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a service level indicator (SLI) and a service level objective (SLO) in plain words.</li>
+    <li>Count each visitor request exactly once, at entry, whatever happens to it afterward.</li>
+    <li>Classify a request as good or bad using a correctness rule and an inclusive time limit.</li>
+    <li>Explain why removing rejections and timeouts from the denominator inflates a success rate.</li>
+    <li>Use <code>enumerate</code> with <code>start=1</code> to label requests by position.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 102, what does <code>append</code> do to a <code>deque</code> created with <code>maxlen=2</code> when it already holds two items? Why did Meridian check the length of the line explicitly instead?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: how reliable is the sign?</h2>
+  <p>Yesterday the queue rejected two requests. Neither reached the reader. If the reader reports perfect performance, what did the visitors see? Today you will define a service measure that includes every eligible request and classify a small window by hand.</p>
+  <p>The reader is the component that looks up a branch and answers. It can only log the requests it receives. A visitor who was turned away at the queue still asked a question and still got no useful answer, so a measure built only from the reader's log describes the reader, not the visitor's experience.</p>
+  <h2>1 · Start at the visitor's request</h2>
+  <p>A service level indicator, or SLI, is a measurement of service quality. A service level objective, or SLO, specifies the target for that indicator over a defined window. Meridian chooses the fraction of public lookups that return a correct result within 200 milliseconds. The internal target is at least 99.5 percent for each fixed reporting window. These are classroom choices.</p>
+  <p>Written as a fraction, the indicator is <strong>good requests divided by eligible requests</strong>. The numerator and the denominator must come from the same definition of eligibility, or the fraction answers no clear question.</p>
+  <p>Count each public request once at entry. Internal attempts to answer the same request share that request ID. Exclude maintenance probes by definition before collecting this sample. A valid answer saying the branch is full is a success. An unknown sign, wrong answer, rejection, timeout or late response is a bad outcome.</p>
+  <p>The limit is inclusive: a correct answer at exactly 200 milliseconds is good, and one at 201 milliseconds is bad. "Branch full" is bad news for the visitor, but it is a correct answer delivered on time, so the service did its job.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The queue rejects a public lookup before it reaches the reader. How does Meridian's indicator treat it?</p>
+      <span class="opt">It is eligible and bad: it counts in the denominator but not in the good count</span>
+      <span class="opt">It is excluded, because the reader never saw it</span>
+      <span class="opt">It is good, because the queue followed its overflow policy</span>
+      
+    </div>
+    <div class="q">
+      <p>A lookup returns a correct "branch full" sign in 150 milliseconds. How is it classified?</p>
+      <span class="opt">Good: the answer is correct and arrived within 200 milliseconds</span>
+      <span class="opt">Bad: the visitor cannot use the branch</span>
+      <span class="opt">Excluded: a full branch is not a lookup result</span>
+      
+    </div>
+  <h2>2 · Keep failures in view</h2>
+  <p>Assume each entry below represents one eligible request with a verified outcome. Predict the good request numbers. What if the filter removed rows without a duration first?</p>
 <pre>outcomes = [("ok", 200), ("timeout", None), ("ok", 201),
             ("rejected", None), ("ok", 50)]
 good = []
@@ -38,16 +75,100 @@ for number, (status, ms) in enumerate(outcomes, start=1):
     if status == "ok" and ms &lt;= 200:
         good.append(number)
 print(good, len(good), len(outcomes))</pre>
-<p>Requests 1 and 5 qualify. Two out of five is 40 percent. Short-circuit evaluation skips the duration comparison for the timeout and rejection. They still count in the denominator. Filtering them out would report two successes out of three.</p>
-<h2>16–22 min · Write the measurement rules</h2>
-<p>Draw columns for request ID, final result and elapsed milliseconds. Trace one lookup that succeeds after a second internal attempt. The visitor waited across both attempts. Decide where the timer starts and stops. Explain why counting the attempts as two separate visitor requests changes the question.</p>
-<h2>22–28 min · Implement a small indicator</h2>
-<p>Write a function returning the pair of counts for good and eligible using the sample format. Add a wrong answer returned in one millisecond and a full branch returned correctly in 200 milliseconds. Check the boundary. For no requests, keep both counts at zero and defer any ratio calculation.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Define the denominator in one sentence. Explain why a reader-only log cannot establish the visitor-facing target.</p>
-<p>Save your answer as <code>lesson_103_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Requests 1 and 5 qualify. Two out of five is 40 percent. Short-circuit evaluation skips the duration comparison for the timeout and rejection. They still count in the denominator. Filtering them out would report two successes out of three.</p>
+  <p><code>enumerate(outcomes, start=1)</code> yields pairs such as <code>(1, ("ok", 200))</code>, and the loop target <code>number, (status, ms)</code> unpacks the tuple inside the pair in the same step. Without <code>start=1</code>, the numbers would begin at 0 and no longer match how people label the requests. The <code>and</code> operator evaluates its right side only when the left side is true, so <code>None &lt;= 200</code>, which would raise <code>TypeError</code>, never runs. The program prints <code>[1, 5] 2 5</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does <code>ms &lt;= 200</code> never raise an error for the timeout row?</p>
+      <span class="opt"><code>status == "ok"</code> is false, so <code>and</code> skips the comparison</span>
+      <span class="opt">Python treats <code>None</code> as zero in a comparison</span>
+      <span class="opt"><code>enumerate</code> skips rows that contain <code>None</code></span>
+      
+    </div>
+    <div class="q">
+      <p>A filter first drops every row whose duration is <code>None</code>, then computes the rate. What does it report?</p>
+      <span class="opt">2 good out of 3, about 67 percent, hiding the timeout and the rejection</span>
+      <span class="opt">2 good out of 5, the same 40 percent</span>
+      <span class="opt">3 good out of 3, 100 percent</span>
+      
+    </div>
+  <h2>3 · Write the measurement rules</h2>
+  <p>Draw columns for request ID, final result and elapsed milliseconds. Trace one lookup that succeeds after a second internal attempt. The visitor waited across both attempts. Decide where the timer starts and stops. Explain why counting the attempts as two separate visitor requests changes the question.</p>
+  <p>The timer starts when the request enters Meridian's public entry point and stops when the visitor receives the final answer. If the first attempt fails after 90 milliseconds and the second succeeds 80 milliseconds later, the table has <strong>one</strong> row: the request's ID, <code>ok</code> and 170 milliseconds. Two rows would turn a measure of visitor experience into a measure of internal attempts: the denominator would grow with every retry, and a request could count as both bad and good.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A lookup fails on its first internal attempt after 90 ms and succeeds on the second after another 80 ms. What goes in the table?</p>
+      <span class="opt">One eligible request, good, 170 ms</span>
+      <span class="opt">Two eligible requests: one bad at 90 ms and one good at 80 ms</span>
+      <span class="opt">One eligible request, good, 80 ms</span>
+      
+    </div>
+    <div class="q">
+      <p>A maintenance probe checks the reader every minute. Under today's definition, what happens to it?</p>
+      <span class="opt">It is excluded by definition before the sample is collected</span>
+      <span class="opt">It counts as a good request when it succeeds</span>
+      <span class="opt">It counts in the denominator but never in the good count</span>
+      
+    </div>
+  <h2>4 · Worked example: one window, counted from entry</h2>
+  <p>This version keeps the request ID, sums the time across internal attempts and returns the pair of counts instead of a rate. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: good and eligible counts for one window
+def counts(rows):
+    good = 0
+    for request_id, status, ms in rows:
+        if status == &quot;ok&quot; and ms &lt;= 200:
+            good += 1
+    return good, len(rows)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#enumerate">Python 3.12 · Enumerating items</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+# One row per visitor request: (ID, final result, ms from entry to answer)
+window = [
+    (&quot;R1&quot;, &quot;ok&quot;, 200),         # correct &quot;branch full&quot; sign, on the boundary
+    (&quot;R2&quot;, &quot;wrong&quot;, 1),        # fast but wrong
+    (&quot;R3&quot;, &quot;ok&quot;, 201),         # correct but late
+    (&quot;R4&quot;, &quot;rejected&quot;, None),  # turned away by the queue
+    (&quot;R5&quot;, &quot;ok&quot;, 90 + 80),     # succeeded on the second internal attempt
+]
+good, eligible = counts(window)
+print(good, eligible)
+print(f&quot;{good}/{eligible} = {good / eligible:.0%}&quot; if eligible else &quot;no requests&quot;)
+print(counts([]))</pre>
+      <div> </div>
+      
+    </div>
+  <p>R1 and R5 are good. R2 is fast but wrong, R3 is correct but late and R4 never got an answer, and all three stay in the denominator. The function returns counts, not a percentage, so an empty window gives <code>(0, 0)</code> without dividing by zero. The caller decides what to do with no requests, and the conditional expression in the second <code>print</code> avoids the division in that case.</p>
+  <p>Now change R3's time from <code>201</code> to <code>200</code>, and add a sixth row, <code>("R6", "timeout", None)</code>. Predict all three lines before you run it.</p>
+  <h2>5 · The indicator on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A window contains no eligible requests. What should <code>counts</code> report?</p>
+      <span class="opt"><code>(0, 0)</code>, and the ratio is deferred</span>
+      <span class="opt"><code>(0, 0)</code>, which means 100 percent</span>
+      <span class="opt"><code>(0, 0)</code>, which means 0 percent</span>
+      
+    </div>
+  <table>
+    <tr><th>Request</th><th>Eligible?</th><th>Good?</th></tr>
+    <tr><td>correct answer at 200 ms or less, including "branch full"</td><td>yes</td><td>yes</td></tr>
+    <tr><td>correct answer at 201 ms or more</td><td>yes</td><td>no</td></tr>
+    <tr><td>wrong or unknown answer, at any speed</td><td>yes</td><td>no</td></tr>
+    <tr><td>rejected at the queue, or timed out</td><td>yes</td><td>no</td></tr>
+    <tr><td>second internal attempt for the same request</td><td>no new request</td><td>judged once, on the final answer</td></tr>
+    <tr><td>maintenance probe</td><td>no, excluded by definition</td><td>—</td></tr>
+  </table>
+  <p>The rule for the day: <strong>count each visitor request once, at entry, and keep every bad outcome in the denominator. Return counts, and divide only when there is something to divide by.</strong></p>
+  <p><strong>Independent practice</strong> Write a function returning the pair of counts for good and eligible using the sample format. Add a wrong answer returned in one millisecond and a full branch returned correctly in 200 milliseconds. Check the boundary. For no requests, keep both counts at zero and defer any ratio calculation. Then add a second row with an ID that already appears, and decide whether your function should count it or report it.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Define the denominator in one sentence. Explain why a reader-only log cannot establish the visitor-facing target.</strong> Save your answer to <code>submissions/lesson_103_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/functions.html#enumerate"><code>enumerate</code></a> in the built-in functions. Find the <code>start</code> parameter and the equivalent generator shown in the entry. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-037, the backlog trace, is due <strong>Thu May 13, 11:59 p.m. CT</strong>. HW-038, budget arithmetic, is due <strong>Tue May 18, 11:59 p.m. CT</strong>. On Fri May 14, turn the 99.5 percent target into whole events with <a href="class_104.html">Lesson 104: compute an error budget</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#enumerate">Python 3.12 · Enumerating items</a></p>
+</div>
+
+
+</body></html>
