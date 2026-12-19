@@ -19,18 +19,60 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L100 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L100 · Compare demand with capacity</h1>
-<p>Monday, May 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · When the line forms</h2>
-<p>Meridian expects six reader requests in six seconds. One worker can handle one request per second. Recall how a monthly mean can hide a slow group. Does this average guarantee a short wait? Today you will calculate offered demand, completed work and peak backlog for two different arrival patterns.</p>
-<h2>3–9 min · Define the counting rule</h2>
-<p>Divide time into ticks of one second. Start empty. At the beginning of a tick a worker completes up to one waiting request. Then the new requests join the line. A request joining at tick 0 can first complete at tick 1. We choose this order so a trace can be replayed exactly. Another model might admit arrivals first and give different answers.</p>
-<p>Capacity is the most work the worker can complete per tick. Throughput is actual completions divided by elapsed ticks. The backlog is the number still waiting. Unused capacity at an empty tick cannot be saved to serve extra requests later.</p>
-<h2>9–16 min · Replay equal demand</h2>
-<p>Predict the largest backlog for each six-tick trace. For this first model there is room for every arrival.</p>
+<div>
+  <p>Python University · Pack 34 · Lesson 100 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 100: Compare demand with capacity</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_100_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon May 10, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 099 (why a monthly mean can mislead), plus <code>for</code> loops, lists, <code>min</code> and <code>sum</code> from earlier packs. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a tick, capacity, throughput and backlog for a one-worker line.</li>
+    <li>Apply a fixed order of events: serve first, then admit arrivals.</li>
+    <li>Trace two arrival patterns with equal demand and explain why their peaks differ.</li>
+    <li>Reconcile arrivals with completions plus current depth at every tick.</li>
+    <li>Separate peak backlog from final backlog when the service limit changes.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 099, the candidate reader averaged 20 ms in its month while the old reader averaged 50 ms, yet a replay of the candidate gave 52 ms. Why did the monthly mean look faster, and what must stay fixed to compare the two readers fairly?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: when the line forms</h2>
+  <p>Meridian expects six reader requests in six seconds. One worker can handle one request per second. In Lesson 099, a monthly mean hid a slow group because it blended two kinds of calls. An average over time can hide something too. Does an average of one request per second guarantee a short wait for a worker who handles one per second?</p>
+  <p>Today you will calculate offered demand, completed work and peak backlog for two different arrival patterns. Both patterns offer the same six requests. Only their timing differs.</p>
+  <h2>1 · Define the counting rule</h2>
+  <p>Divide time into ticks of one second. Start empty. At the beginning of a tick a worker completes up to one waiting request. Then the new requests join the line. A request joining at tick 0 can first complete at tick 1. We choose this order so a trace can be replayed exactly. Another model might admit arrivals first and give different answers, so always state the order before you compare traces.</p>
+  <p>Four words carry the rest of the pack:</p>
+  <ul>
+    <li><strong>Capacity</strong> is the most work the worker can complete per tick. Here it is one.</li>
+    <li><strong>Throughput</strong> is actual completions divided by elapsed ticks. It can be lower than capacity, never higher.</li>
+    <li><strong>Backlog</strong>, or depth, is the number still waiting at the end of a tick.</li>
+    <li><strong>Offered demand</strong> is the number of requests that arrive, here <code>sum(arrivals)</code>.</li>
+  </ul>
+  <p>Unused capacity at an empty tick cannot be saved to serve extra requests later. A worker who stands idle at tick 0 does not get two completions at tick 1.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The line is empty at tick 0 and three requests arrive during that tick. How many complete at tick 0?</p>
+      <span class="opt">None: service happens before the arrivals join, so the first can complete at tick 1</span>
+      <span class="opt">One, because the worker has capacity for one per tick</span>
+      <span class="opt">Three, if the worker was idle before</span>
+      
+    </div>
+    <div class="q">
+      <p>A worker with capacity one completes four requests in six ticks. What is the throughput?</p>
+      <span class="opt">About 0.67 completions per tick: 4 divided by 6</span>
+      <span class="opt">1 per tick, because that is the capacity</span>
+      <span class="opt">6 per tick</span>
+      
+    </div>
+  <h2>2 · Replay equal demand</h2>
+  <p>Predict the largest backlog for each six-tick trace. For this first model there is room for every arrival.</p>
 <pre>for arrivals in ([1] * 6, [0, 0, 0, 6, 0, 0]):
     waiting = done = 0
     depths = []
@@ -40,16 +82,92 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
         waiting = waiting - served + count
         depths.append(waiting)
     print(sum(arrivals), done, depths)</pre>
-<p>The steady stream completes five and leaves one. The burst completes two and leaves four. Both offer one request per second on average. The first peak is one and the second is six. Counting six completions in either case would spend capacity before the work arrived.</p>
-<h2>16–22 min · Reconcile the ledger</h2>
-<p>For each row of the burst trace, add cumulative completions to the current depth. Compare that sum with cumulative arrivals. This equality holds because the queue started empty, admitted everyone and lost nobody. Extend the trace with four zero-arrival ticks. What happens to throughput when you include the extra time?</p>
-<h2>22–28 min · Change one assumption</h2>
-<p>Write a function that takes arrivals and a positive service limit and returns peak depth and final depth. Use zero for both on an empty trace. Test a limit of two on the same burst. Explain which depth may stay unchanged even though more work gets done.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give an arrival pattern where average demand is below capacity but the line still grows during one tick. Distinguish peak backlog from final backlog.</p>
-<p>Save your answer as <code>lesson_100_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The steady stream completes five and leaves one. The burst completes two and leaves four. Both offer one request per second on average. The first peak is one and the second is six. Counting six completions in either case would spend capacity before the work arrived.</p>
+  <p>Look at how the code enforces the counting rule. <code>min(1, waiting)</code> serves one request only if one is already waiting, so an empty line serves zero. The new <code>count</code> is added after <code>served</code> is subtracted, so a request cannot leave in the tick it arrives. In the burst, the worker is idle at ticks 0, 1, 2 and 3: the six requests join at the end of tick 3 and can first be served at tick 4. Ticks 4 and 5 complete two of them, and four are still waiting when the trace stops.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does the burst trace complete only two requests even though six arrive and the worker has six ticks of capacity?</p>
+      <span class="opt">Idle capacity at ticks 0 to 3 expires, and arrivals at tick 3 can first be served at tick 4</span>
+      <span class="opt"><code>min(1, waiting)</code> stops the worker after two completions</span>
+      <span class="opt">The burst is larger than the capacity, so requests are lost</span>
+      
+    </div>
+    <div class="q">
+      <p>In the burst trace, what are the peak backlog and the final backlog?</p>
+      <span class="opt">Peak 6, final 4</span>
+      <span class="opt">Peak 4, final 4</span>
+      <span class="opt">Peak 6, final 0</span>
+      
+    </div>
+  <h2>3 · Reconcile the ledger</h2>
+  <p>For each row of the burst trace, add cumulative completions to the current depth. Compare that sum with cumulative arrivals. This equality holds because the queue started empty, admitted everyone and lost nobody. If a row breaks it, the trace has counted a completion twice, dropped a request or served something that had not arrived.</p>
+  <p>Then extend the trace with four zero-arrival ticks. What happens to throughput when you include the extra time? The worker finishes the four waiting requests at ticks 6 to 9, so ten ticks now hold six completions. Throughput depends on the window you choose, which is why a report should name the window.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>At the end of a row, cumulative arrivals are 6 and cumulative completions are 2 in a queue that started empty and lost nothing. What must the depth be?</p>
+      <span class="opt">4</span>
+      <span class="opt">2</span>
+      <span class="opt">6</span>
+      
+    </div>
+    <div class="q">
+      <p>After four zero-arrival ticks are added to the burst trace, what is the throughput over all ten ticks?</p>
+      <span class="opt">0.6 per tick: six completions in ten ticks</span>
+      <span class="opt">About 0.33 per tick, the same as before</span>
+      <span class="opt">1 per tick, because the line ends empty</span>
+      
+    </div>
+  <h2>4 · Worked example: a ledger for an uneven trace</h2>
+  <p>This trace starts with a small burst, then sends a pair, then one more. The loop keeps cumulative arrivals beside cumulative completions and checks the ledger with <code>assert</code> on every tick. Predict the depth column and the throughput, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a ledger for one worker and an uneven trace
+arrivals = [3, 0, 0, 2, 0, 1]
+waiting = done = arrived = 0
+print(&quot;tick in done depth&quot;)
+for tick, count in enumerate(arrivals):
+    served = min(1, waiting)
+    done += served
+    waiting = waiting - served + count
+    arrived += count
+    assert arrived == done + waiting
+    print(tick, arrived, done, waiting)
+print(&quot;throughput&quot;, round(done / len(arrivals), 2))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The <code>assert</code> never fails, so every row balances: 3 = 0 + 3, then 3 = 1 + 2, and so on to 6 = 5 + 1. The worker is idle only at tick 0, when nothing is waiting yet, so five of six ticks produce work and throughput is 5 / 6, about 0.83. The peak depth is 3, at tick 0. The final depth is 1, from the request that arrived at tick 5 and must wait for tick 6.</p>
+  <p>Now move the whole burst to the end, <code>arrivals = [0, 0, 0, 2, 0, 4]</code>, and predict the depth column and the throughput before you run it. The total demand is still six.</p>
+  <h2>5 · Demand and capacity on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>On a service limit of two, the burst <code>[0, 0, 0, 6, 0, 0]</code> is traced again. Which depth stays the same as with a limit of one?</p>
+      <span class="opt">The peak, 6, because all six join at tick 3 after that tick's service</span>
+      <span class="opt">The final depth, 4</span>
+      <span class="opt">Neither: a faster worker lowers every depth</span>
+      
+    </div>
+  <table>
+    <tr><th>Term</th><th>Meaning in today's model</th></tr>
+    <tr><td>tick</td><td>one second; serve first, then admit</td></tr>
+    <tr><td>capacity</td><td>most completions per tick, here <code>1</code></td></tr>
+    <tr><td>throughput</td><td>completions divided by elapsed ticks</td></tr>
+    <tr><td>backlog or depth</td><td>requests still waiting at the end of a tick</td></tr>
+    <tr><td>ledger</td><td>arrivals so far = completions so far + current depth</td></tr>
+    <tr><td>peak and final</td><td>largest depth in the window, and depth when the window ends</td></tr>
+  </table>
+  <p>The rule for the day: <strong>Equal average demand does not mean equal waiting. Idle capacity cannot be saved, so timing decides the backlog; check every tick with arrivals = completions + depth.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes arrivals and a positive service limit and returns peak depth and final depth. Use zero for both on an empty trace. Test a limit of two on the same burst. Explain which depth may stay unchanged even though more work gets done.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give an arrival pattern where average demand is below capacity but the line still grows during one tick. Distinguish peak backlog from final backlog.</strong> Save your answer to <code>submissions/lesson_100_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/functions.html#sum"><code>sum</code></a> in the built-in functions. Note the optional <code>start</code> argument and what <code>sum</code> returns for an empty list. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-037, a backlog trace, is due <strong>Thu May 13, 11:59 p.m. CT</strong>; its <code>trace</code> function builds on today's practice. On Tue May 11, continue with <a href="class_101.html">Lesson 101: trace a waiting line</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#sum">Python 3.12 · sum</a></p>
+</div>
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#sum">Python 3.12 · sum</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+
+</body></html>

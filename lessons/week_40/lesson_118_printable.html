@@ -19,18 +19,56 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L118 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L118 · Follow a field through copies</h1>
-<p>Friday, Jun 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Where did the token go?</h2>
-<p>Recall why a request token helped reconstruct an incident. The library now wants a daily report of branch demand. Would you expect the same token to appear in that report? Today you will trace one field through multiple copies and identify which transfers need review.</p>
-<h2>3–9 min · Name the source and each destination</h2>
-<p>A data inventory describes what is held, where, for what purpose and under whose responsibility. A flow map adds the movement between those locations. A desk can send the same observation to a receipt store, a diagnostic log and a reporting job. Each destination can create another copy. A report created from a log has a different immediate source from the log itself.</p>
-<p>Draw an arrow for each transfer. Label it with the fields that actually cross the boundary. For derived data, record the transformation. Turning an exact time into a day removes detail from the report, but leaves the original timestamp in the source.</p>
-<h2>9–16 min · Find the unexpected copy</h2>
-<p>Predict which transfers carry a token. Each key is an ordered source and destination pair. The sets describe fields sent on that arrow.</p>
+<div>
+  <p>Python University · Pack 40 · Lesson 118 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 118: Follow a field through copies</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_118_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jun 4, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 117 (rollback compatibility), Lesson 015 (sets and membership) and Lesson 016 (totals by key). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a data inventory apart from a flow map, and name what each one records.</li>
+    <li>Identify the immediate source of a copy, even when the data began somewhere earlier.</li>
+    <li>Loop over <code>dict.items()</code> with keys that are <code>(source, destination)</code> tuples.</li>
+    <li>Find every transfer that carries a chosen field, using field names only.</li>
+    <li>Explain why an empty search result cannot prove that a field never leaves.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 117, the simplified previous reader looked up <code>key</code> and <code>result</code> in two sample receipts. Which receipt could it still read, and what did the loop print for the other one?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: where did the token go?</h2>
+  <p>Earlier in the course, a request token helped Meridian reconstruct an incident: every record of one request carried the same token, so the desk could line them up. The library now wants a daily report of branch demand. Would you expect the same token to appear in that report? Write down your guess before you read on.</p>
+  <p>Meridian is reviewing copies of its desk records before it considers an offline assistant. Today you'll trace one field through several copies, record which transfers carry it, and identify which transfers need an owner's review.</p>
+  <h2>1 · Name the source and each destination</h2>
+  <p>A <strong>data inventory</strong> describes what is held, where it is held, for what purpose and under whose responsibility. A <strong>flow map</strong> adds the movement between those locations. The two answer different questions: the inventory says "the snapshot holds tokens and the reporting lead owns it", while the flow map says "tokens reach the snapshot from the trace".</p>
+  <p>A desk can send the same observation to a receipt store, a diagnostic log and a reporting job. Each destination can create another copy. A report created from a log has a different <strong>immediate source</strong> from the log itself: the report's immediate source is the log, and the desk is an earlier source in the chain.</p>
+  <p>Draw an arrow for each transfer. Label it with the fields that actually cross the boundary, not the fields you hope cross it. For derived data, record the transformation. Turning an exact time into a day removes detail from the report, but the original timestamp is still in the source.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The desk writes to a diagnostic log, and a nightly job builds a report from that log. What is the report's immediate source?</p>
+      <span class="opt">The log: the desk is an earlier source in the chain</span>
+      <span class="opt">The desk, because the data began there</span>
+      <span class="opt">The nightly job, because it has no data of its own</span>
+      
+    </div>
+    <div class="q">
+      <p>The report turns each exact timestamp into a day. What happens to the exact timestamps in the log?</p>
+      <span class="opt">Nothing: they stay in the log, so the log still needs its own entry</span>
+      <span class="opt">They are reduced to days in the log as well</span>
+      <span class="opt">They are deleted once the report is built</span>
+      
+    </div>
+  <h2>2 · Find the unexpected copy</h2>
+  <p>In Python, a natural way to record a flow map is a dictionary. Each key is an ordered <code>(source, destination)</code> tuple, and each value is the set of field names sent on that arrow. Tuples work as keys because they are hashable; a list would not be allowed. The order inside the key matters: <code>("desk", "trace")</code> and <code>("trace", "desk")</code> are different arrows.</p>
+  <p><code>flows.items()</code> gives one <code>(key, value)</code> pair per arrow, in the order the keys were inserted. Because each key is itself a pair, the loop header can unpack both levels at once: <code>for (source, target), fields in flows.items():</code>.</p>
+  <p>Predict which transfers carry a token, and in what order they print.</p>
 <pre>flows = {
     ("desk", "trace"): {"token", "branch", "status"},
     ("trace", "report"): {"branch", "status"},
@@ -39,16 +77,88 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 for (source, target), fields in flows.items():
     if "token" in fields:
         print(source, target)</pre>
-<p>The token moves from desk to trace and from trace to snapshot. Inspecting only the report would miss both. The loop reads field names without exposing individual values. The map is evidence about documented transfers. An undocumented export could make it incomplete.</p>
-<h2>16–22 min · Interview the owner</h2>
-<p>Add a snapshot owner and a reason for making the snapshot. Ask whether restoring the full trace is necessary or whether summary counts would serve. Mark an unanswered question as unresolved. Describe one check against the export configuration that could verify what the arrow carries.</p>
-<h2>22–28 min · Write a reverse lookup</h2>
-<p>Write a function that accepts the transfer mapping and a destination and returns a sorted list of its immediate sources. Add a second source feeding the report. Test a destination with no documented source. Explain why an empty list alone cannot prove no data enters that destination.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name a field, a source, two destinations and the owner you would ask about each transfer. State one distinction between a field inventory and a flow map.</p>
-<p>Save your answer as <code>lesson_118_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The loop prints <code>desk trace</code>, then <code>trace snapshot</code>. The token moves from desk to trace and from trace to snapshot. Inspecting only the report would miss both. The loop reads field names without exposing individual values: no actual token appears anywhere in the code.</p>
+  <p>The map is evidence about <strong>documented</strong> transfers. An undocumented export, such as a manual copy someone made last month, could make it incomplete.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>On the first pass of the loop, what are <code>source</code>, <code>target</code> and <code>fields</code>?</p>
+      <span class="opt"><code>"desk"</code>, <code>"trace"</code> and the set <code>{"token", "branch", "status"}</code></span>
+      <span class="opt"><code>("desk", "trace")</code>, the set of fields, and nothing for <code>fields</code></span>
+      <span class="opt"><code>"desk"</code>, <code>"trace"</code> and the string <code>"token"</code></span>
+      
+    </div>
+    <div class="q">
+      <p>The report is checked and contains no token. What does that tell you about the snapshot?</p>
+      <span class="opt">Nothing: the snapshot is a separate copy with its own arrow, owner and retention</span>
+      <span class="opt">The snapshot is clean too, because both come from the trace</span>
+      <span class="opt">The snapshot must be deleted, because the report already covers it</span>
+      
+    </div>
+  <h2>3 · Interview the owner</h2>
+  <p>Add a snapshot owner and a reason for making the snapshot. Ask whether restoring the full trace is necessary, or whether summary counts would serve. A snapshot of an existing trace is still another copy: someone can open it, keep it longer than the trace, or restore it somewhere new, so it needs its own inventory entry.</p>
+  <p>Mark an unanswered question as <strong>unresolved</strong> instead of guessing. Describe one check against the export configuration that could verify what the arrow carries, such as reading the list of columns the snapshot job selects.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The snapshot owner hasn't answered why the full trace is needed. What should the inventory say?</p>
+      <span class="opt">Unresolved, with the question and the owner to ask</span>
+      <span class="opt">Approved, because the snapshot already exists</span>
+      <span class="opt">Nothing, until the owner replies</span>
+      
+    </div>
+  <h2>4 · Worked example: everything that arrives</h2>
+  <p>This loop builds a second dictionary from the flow map: for each destination, the union of every field that arrives on any arrow. <code>setdefault(target, set())</code> returns the set already stored for <code>target</code>, or stores and returns a new empty set the first time. Sets of strings print in an order that can change from one run to the next, so the example sorts them before printing. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: union of fields arriving at each destination
+flows = {
+    (&quot;desk&quot;, &quot;trace&quot;): {&quot;token&quot;, &quot;branch&quot;, &quot;status&quot;},
+    (&quot;desk&quot;, &quot;receipts&quot;): {&quot;token&quot;, &quot;status&quot;},
+    (&quot;trace&quot;, &quot;report&quot;): {&quot;branch&quot;, &quot;status&quot;},
+    (&quot;trace&quot;, &quot;snapshot&quot;): {&quot;token&quot;, &quot;branch&quot;, &quot;status&quot;},
+}
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+arriving = {}
+for (source, target), fields in flows.items():
+    arriving.setdefault(target, set()).update(fields)
+
+for target, fields in sorted(arriving.items()):
+    print(target, sorted(fields))
+print(sorted(t for (s, t), f in flows.items() if &quot;token&quot; in f))</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>sorted(arriving.items())</code> sorts the pairs by destination name, so the lines appear alphabetically, not in insertion order. Three destinations receive a token: the receipt store, the snapshot and the trace. The last line is a single list of those destination names, sorted. The receipt store would have been easy to miss if you had followed only the chain from the trace.</p>
+  <p>Now add a second arrow into the report, <code>("receipts", "report"): {"token"}</code>, and predict which lines change before you run it.</p>
+  <h2>5 · Flow maps on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A search of the flow map finds no arrow into <code>"archive"</code>. What can you conclude?</p>
+      <span class="opt">Only that no documented transfer reaches it; an undocumented export could still exist</span>
+      <span class="opt">No data ever enters the archive</span>
+      <span class="opt">The archive is out of scope and needs no owner</span>
+      
+    </div>
+  <table>
+    <tr><th>Code or term</th><th>What it gives you</th></tr>
+    <tr><td>data inventory</td><td>what is held, where, for what purpose and who is responsible</td></tr>
+    <tr><td>flow map</td><td>the arrows between copies and the fields each arrow carries</td></tr>
+    <tr><td><code>flows[("desk", "trace")]</code></td><td>the set of field names on one arrow</td></tr>
+    <tr><td><code>for (source, target), fields in flows.items():</code></td><td>each arrow, unpacked into its ends and its fields</td></tr>
+    <tr><td><code>arriving.setdefault(t, set()).update(f)</code></td><td>adds an arrow's fields to everything that reaches <code>t</code></td></tr>
+    <tr><td><code>sorted(some_set)</code></td><td>a list in a stable order, safe to print or compare</td></tr>
+  </table>
+  <p>The rule for the day: <strong>follow the field, not the system. Every copy gets its own arrow, owner and purpose, and an empty search only describes the documented map.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that accepts the transfer mapping and a destination and returns a sorted list of its immediate sources. Add a second source feeding the report and check that both appear once. Test a destination with no documented source. Explain why an empty list alone cannot prove that no data enters that destination.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name a field, a source, two destinations and the owner you would ask about each transfer. State one distinction between a field inventory and a flow map.</strong> Save your answer to <code>submissions/lesson_118_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items"><code>dict.items()</code></a> in the built-in types. Then read the dictionary view objects section just below it, including what iteration order a view guarantees. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-043, a copy inventory, is due <strong>Wed Jun 9, 11:59 p.m. CT</strong>; its <code>destinations</code> function builds on today's loop. On Mon Jun 7, continue with <a href="class_119.html">Lesson 119: match fields to purposes</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
+</div>
+
+
+</body></html>

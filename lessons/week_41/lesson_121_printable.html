@@ -19,18 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L121 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L121 · Project a minimal report</h1>
-<p>Wednesday, Jun 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The smaller report</h2>
-<p>Recall the difference between an optional permitted field and a required one. Meridian needs only a branch code and visit count to staff the desk tomorrow. Today you will build a new report row that carries exactly those fields and rejects misleading values.</p>
-<h2>3–9 min · Start from the decision</h2>
-<p>Data minimization asks what information is necessary for the intended task. Start with the output the analyst needs and work backward. If daily totals suffice, the report should not carry event-level tokens. Where possible, compute totals near the source so the analyst never receives individual events.</p>
-<p>Projection selects fields. Aggregation combines observations. Selecting branch and visits from an already summarized record is projection. Counting individual visits per branch is aggregation. A projection alone cannot turn raw events into a reliable daily total.</p>
-<h2>9–16 min · Select the permitted shape</h2>
-<p>The source has already counted the visits. Predict what happens to a newly introduced source field. Then decide whether a Boolean count should pass.</p>
+<div>
+  <p>Python University · Pack 41 · Lesson 121 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 121: Project a minimal report</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_121_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jun 9, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 119 (required and permitted fields), Lesson 120 (distinctive combinations) and Lesson 118 (following a field through copies). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Start a report from the decision it supports and work backward to the fields it needs.</li>
+    <li>Tell projection, which selects fields, from aggregation, which combines observations.</li>
+    <li>Build a new report row with a dictionary comprehension over an approved list of field names.</li>
+    <li>Reject a missing, Boolean, text or negative count, and an unrecognized branch, without printing the whole record.</li>
+    <li>Test the entire output dictionary and confirm that the source row is unchanged.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 120, four invented events were grouped first by branch and then by the <code>(branch, shift)</code> pair. How many singleton groups did the pair grouping produce, and does a singleton prove that exactly one person is involved?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: the smaller report</h2>
+  <p>Lesson 119 separated an <strong>optional permitted</strong> field, which a rule allows but a report may not need, from a <strong>required</strong> field, which the report cannot do without. Meridian Library needs only a branch code and a visit count to staff the desk tomorrow. Nothing else in the source row helps that decision.</p>
+  <p>Today you'll build a new report row that carries exactly those two fields and rejects values that would mislead the person planning the desk.</p>
+  <h2>1 · Start from the decision</h2>
+  <p><strong>Data minimization</strong> asks what information is necessary for the intended task. Start with the output the analyst needs and work backward. If daily totals are enough to plan staffing, the report should not carry event-level tokens. Where possible, compute the totals near the source, so the analyst never receives individual events at all.</p>
+  <p>Two operations are easy to confuse:</p>
+  <ul>
+    <li><strong>Projection</strong> selects fields. Taking <code>branch</code> and <code>visits</code> from a record that is already a daily summary is projection: one row in, one smaller row out.</li>
+    <li><strong>Aggregation</strong> combines observations. Counting individual visit events per branch is aggregation: many rows in, one total per group out.</li>
+  </ul>
+  <p>A projection alone cannot turn raw events into a reliable daily total. If the rows you receive are individual events, you need to count or sum them first, and that step belongs as close to the source as the owner allows.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Thirty event rows, each with a branch and a token, become one visit count per branch. Which operation is that?</p>
+      <span class="opt">Aggregation: it combines many observations into one summary per group</span>
+      <span class="opt">Projection: it selects the <code>branch</code> field</span>
+      <span class="opt">Neither: counting is only a reporting format</span>
+      
+    </div>
+    <div class="q">
+      <p>A daily summary row already holds <code>branch</code>, <code>visits</code> and <code>trace</code>. Keeping only <code>branch</code> and <code>visits</code> is which operation?</p>
+      <span class="opt">Projection: it selects fields from one row</span>
+      <span class="opt">Aggregation: it reduces the size of the row</span>
+      <span class="opt">Data minimization, which replaces both operations</span>
+      
+    </div>
+  <h2>2 · Select the permitted shape</h2>
+  <p>The source below has already counted the visits. Predict what happens to the <code>trace</code> field, then decide whether a Boolean count should pass. Predict both printed lines.</p>
 <pre>def staffing(row):
     if row.get("branch") not in ("Bay", "Hill"):
         raise ValueError("branch")
@@ -43,16 +83,108 @@ source = {"branch": "Bay", "visits": 0, "trace": "T7"}
 report = staffing(source)
 print(report)
 print("trace" in source, "trace" in report)</pre>
-<p>Zero visits is valid. The original trace remains in the source only. Selecting fields by name keeps later additions out of this report. An exact integer check also rejects True. The new dictionary contains immutable scalar values. If you selected a whole nested dictionary, it might still carry unnecessary detail.</p>
-<h2>16–22 min · Challenge the input</h2>
-<p>Trace an absent count, the string zero and an unrecognized branch. Identify where each fails. A missing count does not mean the desk received no visits. A new legitimate branch may require an owner to update the directory. Propose a diagnostic message that identifies a failing field without printing the entire record.</p>
-<h2>22–28 min · Write a report test</h2>
-<p>Create a test that adds an unexpected field, checks the entire output dictionary and verifies that the source remains unchanged. Then test a branch whose value is a sentence. Explain why checking just the output key set would miss this error.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Distinguish projection from aggregation in one example. Give one reason the original source still needs a separate retention decision.</p>
-<p>Save your answer as <code>lesson_121_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is <code>{'branch': 'Bay', 'visits': 0}</code>, then <code>True False</code>. Zero visits is valid: it is a measured count that happens to be zero. The original <code>trace</code> remains in the source only; the report never receives it.</p>
+  <p>The last line is a <strong>dictionary comprehension</strong>. It builds a brand-new dictionary from the names in the tuple, so it lists the fields that may leave, not the ones that must stay behind. A field the source adds next month is simply never selected. Compare a copy-and-delete approach, <code>report = dict(row)</code> followed by <code>del report["trace"]</code>: it removes only the field you knew about, and any new field leaks into the report.</p>
+  <p><code>row.get("visits")</code> returns <code>None</code> when the key is missing, and <code>type(None) is not int</code>, so the check fails safely instead of crashing. An exact type check also rejects <code>True</code>. <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, but <code>type(True)</code> is <code>bool</code>, not <code>int</code>.</p>
+  <p>The new dictionary holds immutable scalar values: a string and an integer. If you selected a whole <strong>nested</strong> dictionary, the comprehension would copy only the outer level. The report would refer to the very same inner dictionary as the source, so it might still carry unnecessary detail, and a change made through either one would show in both.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>staffing({"branch": "Bay", "visits": True})</code> do?</p>
+      <span class="opt">Raises <code>ValueError("visits")</code>, because <code>type(True)</code> is <code>bool</code>, not <code>int</code></span>
+      <span class="opt">Returns <code>{'branch': 'Bay', 'visits': True}</code></span>
+      <span class="opt">Returns <code>{'branch': 'Bay', 'visits': 1}</code></span>
+      
+    </div>
+    <div class="q">
+      <p>The source team adds a <code>"phone"</code> field to every row. What does today's <code>staffing</code> return for such a row?</p>
+      <span class="opt">The same two fields: the comprehension selects only <code>branch</code> and <code>visits</code></span>
+      <span class="opt">A row that also contains <code>phone</code></span>
+      <span class="opt">A <code>KeyError</code>, because <code>phone</code> is not expected</span>
+      
+    </div>
+  <h2>3 · Challenge the input</h2>
+  <p>Trace three bad inputs through <code>staffing</code> and identify the line where each one fails:</p>
+  <ul>
+    <li><strong>An absent count</strong>, such as <code>{"branch": "Bay"}</code>. <code>row.get("visits")</code> gives <code>None</code>, and the type check raises <code>ValueError("visits")</code>. A missing count does not mean the desk received no visits: missing says the measurement is unknown, while zero asserts a measured absence. Substituting zero would plan staffing on a number nobody observed.</li>
+    <li><strong>The string zero</strong>, <code>"0"</code>. It looks like a count, but its type is <code>str</code>, so the same check rejects it. Converting text is a separate, explicit decision for the source owner.</li>
+    <li><strong>An unrecognized branch</strong>, such as <code>"Pier"</code>. The first check raises <code>ValueError("branch")</code>. A new branch may be perfectly legitimate, but adding it is a change to the approved directory, which its owner must make. The function should not guess.</li>
+  </ul>
+  <p>When a row fails, the person fixing it needs to know <strong>which field</strong> failed, not the whole record. Propose a diagnostic message that names the failing field and, at most, the field names present, without printing any values such as a trace token.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>staffing({"branch": "Bay"})</code> runs. What happens?</p>
+      <span class="opt"><code>ValueError("visits")</code>: the missing count is unknown, not zero</span>
+      <span class="opt">It returns <code>{'branch': 'Bay', 'visits': 0}</code></span>
+      <span class="opt">A <code>KeyError</code> from the comprehension</span>
+      
+    </div>
+    <div class="q">
+      <p>A row selects a nested field, <code>{"desk": {"staff": ["Ana"]}}</code>, with the same comprehension style. After <code>report = {k: row[k] for k in ("desk",)}</code>, what is <code>report["desk"] is row["desk"]</code>?</p>
+      <span class="opt"><code>True</code>: only the outer dictionary is new, so the inner one is shared</span>
+      <span class="opt"><code>False</code>: a comprehension copies every level</span>
+      <span class="opt">An error: nested values cannot be selected</span>
+      
+    </div>
+  <h2>4 · Worked example: one projection, five incoming rows</h2>
+  <p>The same <code>staffing</code> function now meets five rows. Each failure prints the reason and only the <strong>names</strong> of the fields present. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one projection, five incoming rows
+def staffing(row):
+    if row.get(&quot;branch&quot;) not in (&quot;Bay&quot;, &quot;Hill&quot;):
+        raise ValueError(&quot;branch&quot;)
+    count = row.get(&quot;visits&quot;)
+    if type(count) is not int or count &lt; 0:
+        raise ValueError(&quot;visits&quot;)
+    return {k: row[k] for k in (&quot;branch&quot;, &quot;visits&quot;)}
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries">Python 3.12 · Dictionary comprehensions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+cases = [
+    {&quot;branch&quot;: &quot;Hill&quot;, &quot;visits&quot;: 4, &quot;token&quot;: &quot;Q1&quot;},
+    {&quot;branch&quot;: &quot;Bay&quot;, &quot;visits&quot;: True},
+    {&quot;branch&quot;: &quot;Bay&quot;, &quot;visits&quot;: &quot;0&quot;},
+    {&quot;branch&quot;: &quot;Bay&quot;},
+    {&quot;branch&quot;: &quot;Pier&quot;, &quot;visits&quot;: 2},
+]
+for row in cases:
+    try:
+        print(&quot;ok&quot;, staffing(row))
+    except ValueError as err:
+        print(&quot;rejected&quot;, err, &quot;| fields:&quot;, sorted(row))
+print(len(cases[0]), &quot;fields still in the first source row&quot;)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Only the Hill row passes, and its <code>token</code> stays behind. The Boolean, the text and the missing count all fail on the visits check, and the diagnostic shows which fields existed without revealing their values. <code>Pier</code> fails first on the branch check, so its valid count is never examined. The last line confirms that projecting a row did not remove anything from the source: the function builds a new dictionary and leaves its input alone.</p>
+  <p>Now add <code>{"branch": "Hill", "visits": -1}</code> and <code>{"branch": "Bay", "visits": 3.0}</code> to the end of <code>cases</code>, and predict their two lines before you run it.</p>
+  <h2>5 · Minimal reports on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does a test that checks only <code>set(report) == {"branch", "visits"}</code> miss a branch whose value is a whole sentence?</p>
+      <span class="opt">It checks the key names, not the values, so a wrong value still passes</span>
+      <span class="opt">It would catch it, because the sentence adds a new key</span>
+      <span class="opt">Sets cannot hold the key <code>branch</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Idea</th><th>Code or example</th><th>What it guarantees</th></tr>
+    <tr><td>projection</td><td><code>{k: row[k] for k in ("branch", "visits")}</code></td><td>a new row with only the listed fields</td></tr>
+    <tr><td>aggregation</td><td>counting events per branch</td><td>one total per group, computed near the source</td></tr>
+    <tr><td>allow-list of values</td><td><code>row.get("branch") not in ("Bay", "Hill")</code></td><td>unknown or missing branches are rejected</td></tr>
+    <tr><td>exact integer</td><td><code>type(count) is not int or count &lt; 0</code></td><td>rejects <code>None</code>, <code>True</code>, <code>"0"</code> and negatives</td></tr>
+    <tr><td>shallow selection</td><td>a nested dictionary in the report</td><td>still shared with the source, so review its contents</td></tr>
+  </table>
+  <p>The rule for the day: <strong>list the fields that may leave, build a new row from that list, and reject any value you cannot trust instead of guessing it.</strong></p>
+  <p><strong>Independent practice</strong> Write a test that adds an unexpected field to a source row, compares the <strong>entire</strong> output dictionary with the expected one, and verifies that the source still equals a copy taken before the call. Then test a row whose branch is a sentence, such as <code>"Bay branch, closed early"</code>. Explain in a comment why checking only the output's key set would miss this error, and why the source row still needs its own retention decision.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Distinguish projection from aggregation in one example. Give one reason the original source still needs a separate retention decision.</strong> Save your answer to <code>submissions/lesson_121_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries">Dictionaries</a> in the Python tutorial. Find the example that builds a dictionary with a comprehension, and the note on what <code>list(d)</code> returns. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-044, a staffing projection, is due <strong>Mon Jun 14, 11:59 p.m. CT</strong>; its <code>project</code> function applies today's checks to a list of rows. On Thu Jun 10, continue with <a href="class_122.html">Lesson 122: calculate the review date</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries">Python 3.12 · Dictionary comprehensions</a></p>
+</div>
+
+
+</body></html>

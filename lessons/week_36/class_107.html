@@ -1,31 +1,111 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L107 · Share a deadline across attempts</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L107 · Share a deadline across attempts</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 36</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L107 · Share a deadline across attempts</h1>
-<p>Wednesday, May 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Where did the time go?</h2>
-<p>Meridian wants an answer within 200 milliseconds. The first read used 130 and the pause before retry consumed 20. What time remains? Today you will account for the entire lookup and decide when a second attempt can still help.</p>
-<h2>3–9 min · Set the deadline once</h2>
-<p>A per-attempt timeout limits one call. An overall deadline covers all calls, pauses and local work. Choose a monotonic clock for elapsed time. Its readings do not run backward when the wall clock changes. Python’s monotonic_ns uses integer nanoseconds. For the paper simulation all times are integer milliseconds on one clock.</p>
-<p>Add the budget to the starting reading once. Before a call, subtract the current reading from the deadline. Skip a new call if the difference is zero or negative. Pass the remaining allowance to an operation that can honor it. Check time again after return. A result arriving exactly at the deadline qualifies here.</p>
-<h2>9–16 min · Check both edges</h2>
-<p>Predict which candidate attempts would run and which replies would count. The second number in each pair is the hypothetical completion reading.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 36 · Lesson 107 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 107: Share a deadline across attempts</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_107_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed May 19, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 097 (timing an operation with an integer clock), Lesson 103 (an inclusive time limit for a good request) and Lesson 106 (choosing when to retry). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a per-attempt timeout from an overall deadline that covers every attempt and pause.</li>
+    <li>Explain why elapsed time comes from a monotonic clock such as <code>time.monotonic_ns</code>.</li>
+    <li>Compute the time remaining before each attempt, and skip an attempt when none is left.</li>
+    <li>Apply both edges of the rule: no new start at the deadline, but a result exactly at the deadline counts.</li>
+    <li>Plan a pause so that it does not silently use up the rest of the budget.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;\\b(2|two)\\b&quot;, &quot;escape|propagat|raise|caller|not retr|no retr|stop|once|one call&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 106, a lookup retries once, and only on <code>TimeoutError</code>. What is the most reader calls one visitor lookup can make, and what happens when the reader raises <code>ValueError</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> One retry allows at most <strong>two</strong> reader calls: the first attempt plus the retry. A <code>ValueError</code> is not a timeout, so it is <strong>not retried</strong>: it escapes to the caller after one call.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: where did the time go?</h2>
+  <p>Meridian wants an answer for each visitor within 200 milliseconds. The first read used 130 and the pause before the retry consumed 20. What time remains for the second read? Write the number before you read on.</p>
+  <p>Lesson 106 capped the number of calls but said nothing about time. A retry that finishes after the visitor's limit still produces a bad request in the Lesson 103 indicator. Today you'll account for the entire lookup and decide when a second attempt can still help.</p>
+  <h2>1 · Set the deadline once</h2>
+  <p>A <strong>per-attempt timeout</strong> limits one call. An <strong>overall deadline</strong> covers all calls, pauses and local work. Measure elapsed time with a monotonic clock: its readings never run backward, even when someone corrects the wall clock. Python's <code>time.monotonic_ns()</code> returns integer nanoseconds; only the difference between two readings means anything, because the starting point is undefined. For the paper simulation all times are integer milliseconds on one clock.</p>
+  <p>The rule has four steps:</p>
+  <p>1. Add the budget to the starting reading <strong>once</strong>: <code>deadline = start + budget</code>. 2. Before a call, subtract the current reading from the deadline. <strong>Skip</strong> a new call if the difference is zero or negative. 3. Pass the remaining allowance to an operation that can honor it. 4. Check the time again after the call returns. A result arriving exactly <strong>at</strong> the deadline qualifies here.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What does an overall deadline limit that a per-attempt timeout does not?</p>
+      <span class="opt" data-correct="1">The total time across every attempt, pause and bit of local work</span>
+      <span class="opt">Only the length of the first call</span>
+      <span class="opt">The number of retries</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Why measure elapsed time with <code>time.monotonic_ns()</code> instead of the wall-clock time?</p>
+      <span class="opt" data-correct="1">Its readings never run backward when the system clock is changed</span>
+      <span class="opt">It always reports the correct time of day</span>
+      <span class="opt">It returns milliseconds, which match the budget</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Check both edges</h2>
+  <p>Predict which candidate attempts would run and which replies would count. The second number in each pair is the hypothetical completion reading.</p>
 <pre>deadline = 1000 + 200
 for now, finish in [(1150, 1200), (1150, 1201), (1200, 1200)]:
     remaining = deadline - now
@@ -33,41 +113,215 @@ for now, finish in [(1150, 1200), (1150, 1201), (1200, 1200)]:
         print("skip")
         continue
     print(remaining, "usable" if finish &lt;= deadline else "late")</pre>
-<p>Both starts at 1150 leave 50 milliseconds. One reply qualifies and the other misses by one. The last attempt is skipped. Checking a clock after a blocking call can detect lateness but cannot interrupt that call. The simulation assumes the reader cooperates with its timeout.</p>
-<h2>16–22 min · Budget the pause</h2>
-<p>A delay before retry can reduce immediate pressure. If many clients retry at the same instant, they may create another burst. Varying the delay across clients can spread demand. Use fixed delays here for repeatable tests. Trace pauses of 0, 20 and 70 after a 130-millisecond first attempt. Identify any pause that consumes the entire remaining budget.</p>
-<h2>22–28 min · Build a planner</h2>
-<p>Write a function taking a deadline, a current reading, a planned pause and a per-call cap. Return the smaller of the cap and the time left after the pause, with zero as the minimum. Test a pause exactly as long as the remaining budget. Explain why a real caller should recheck the clock after waiting.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A team resets the entire budget after the first timeout. Give a two-attempt example that passes each call’s limit and fails the visitor objective.</p>
-<p>Save your answer as <code>lesson_107_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/time.html#time.monotonic_ns">Python 3.12 · monotonic_ns</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_107_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The deadline is <code>1200</code>. Both starts at 1150 leave 50 milliseconds, so both print <code>50</code> first. The reply at 1200 is <code>usable</code>, because <code>finish &lt;= deadline</code> includes the deadline itself, and the reply at 1201 is <code>late</code> by one millisecond. The last attempt would start at 1200 with nothing left, so it prints <code>skip</code>: there is no positive allowance to hand the reader.</p>
+  <p>Checking a clock <strong>after</strong> a blocking call can detect lateness but cannot interrupt that call. If the reader ignores its limit, the caller simply waits. The simulation assumes the reader cooperates with its timeout.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does the second pair, <code>(1150, 1201)</code>, print?</p>
+      <span class="opt" data-correct="1"><code>50 late</code></span>
+      <span class="opt"><code>51 late</code></span>
+      <span class="opt"><code>skip</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>The third pair finishes at 1200, which is not after the deadline. Why does it print <code>skip</code>?</p>
+      <span class="opt" data-correct="1">The start leaves zero milliseconds, so no new attempt begins</span>
+      <span class="opt">1200 is later than the deadline</span>
+      <span class="opt">The loop stops after two usable replies</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Budget the pause</h2>
+  <p>A delay before a retry can reduce immediate pressure on the reader. If many clients retry at the same instant, though, they may create another burst. Varying the delay across clients, often called <strong>jitter</strong>, can spread demand. Use fixed delays here for repeatable tests.</p>
+  <p>Trace pauses of 0, 20 and 70 after a 130-millisecond first attempt on a 200-millisecond budget. For each pause, write the allowance passed to the second read. Identify any pause that consumes the entire remaining budget.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>On the 200 ms budget, the first read used 130 ms and the pause used 20 ms. What allowance goes to the second read?</p>
+      <span class="opt" data-correct="1">50 ms</span>
+      <span class="opt">70 ms</span>
+      <span class="opt">200 ms</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why do some clients vary the length of the pause from one client to the next?</p>
+      <span class="opt" data-correct="1">So that their retries don't all hit the reader at the same instant</span>
+      <span class="opt">So that each retry gets a fresh full budget</span>
+      <span class="opt">So that the deadline moves later</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: one deadline, three lookups</h2>
+  <p><code>run</code> starts at 1000 and shares one deadline across all attempts. Each attempt gets the smaller of a per-call cap and the time left. <code>needs</code> lists how long the reader would take to answer each call. If the need exceeds the limit, the attempt times out after using its full limit, then the pause runs before the next attempt. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: one deadline shared by every attempt and pause
+def run(budget, cap, pause, needs):
+    now = 1000
+    deadline = now + budget
+    for number, need in enumerate(needs, 1):
+        remaining = deadline - now
+        if remaining &lt;= 0:
+            return f"skip attempt {number} at {now}"
+        limit = min(cap, remaining)
+        if need &lt;= limit:
+            return f"answer at {now + need}"
+        now += limit
+        if number &lt; len(needs):
+            now += pause
+    return f"no answer at {now}"
+
+print(run(200, 130, 20, [500, 40]))
+print(run(200, 130, 20, [500, 60]))
+print(run(200, 130, 90, [500, 40]))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>In the first lookup, attempt 1 times out at 1130, the pause ends at 1150 and attempt 2 gets <code>min(130, 50)</code>, which is 50. It needs 40, so the answer arrives at 1190. In the second, attempt 2 needs 60 but only 50 remain, so it uses all 50 and ends at the deadline with no answer. In the third, the 90-millisecond pause runs past the deadline to 1220, so attempt 2 never starts.</p>
+  <p>Now change the cap from <code>130</code> to <code>100</code> in all three calls and predict all three lines before you run it. A smaller cap leaves more of the budget for the second attempt.</p>
+  <h2>5 · Deadlines on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A 200 ms budget has spent 120 ms on a read and 25 ms on a pause. What remains?</p>
+      <span class="opt" data-correct="1">55 ms</span>
+      <span class="opt">80 ms</span>
+      <span class="opt">175 ms</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Moment</th><th>Check</th><th>Result at the edge</th></tr>
+    <tr><td>Lookup starts</td><td><code>deadline = start + budget</code>, once</td><td>the deadline never moves</td></tr>
+    <tr><td>Before a call</td><td><code>remaining = deadline - now</code></td><td><code>remaining &lt;= 0</code>: skip the call</td></tr>
+    <tr><td>Calling the reader</td><td>pass <code>min(cap, remaining)</code></td><td>the reader must honor the limit</td></tr>
+    <tr><td>After the call</td><td><code>finish &lt;= deadline</code></td><td>exactly at the deadline still counts</td></tr>
+    <tr><td>Before a pause</td><td>pause less than <code>remaining</code></td><td>a pause can use up the budget</td></tr>
+  </table>
+  <p>The rule for the day: <strong>set one deadline when the lookup starts, charge every attempt and pause to it, and never start a call with no time left.</strong></p>
+  <p><strong>Independent practice</strong> Build a planner. Write a function taking a deadline, a current reading, a planned pause and a per-call cap. Return the smaller of the cap and the time left after the pause, with zero as the minimum. Test a pause exactly as long as the remaining budget. Explain why a real caller should recheck the clock after waiting.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A team resets the entire budget after the first timeout. Give a two-attempt example that passes each call's limit and fails the visitor objective.</strong> Save your answer to <code>submissions/lesson_107_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 5 minutes): the entry for <a href="https://docs.python.org/3.12/library/time.html#time.monotonic_ns"><code>time.monotonic_ns</code></a>, and the entry for <code>time.monotonic</code> just above it. Find the sentence explaining why only the difference between two readings is valid. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-039, a second read, is due <strong>Fri May 21, 11:59 p.m. CT</strong>; its time accounting is today's lesson. On Thu May 20, continue with <a href="class_108.html">Lesson 108: probe after a pause</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/time.html#time.monotonic_ns">Python 3.12 · monotonic_ns</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "107";
+  const traces = ["answer at 1190\nno answer at 1200\nskip attempt 2 at 1220\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 107, "total": 147, "pack": 36, "guide": "lessons/week_36/README.md", "prev": {"short": "L106", "title": "L106 · Choose when to retry", "path": "lessons/week_36/class_106.html"}, "next": {"short": "L108", "title": "L108 · Probe after a pause", "path": "lessons/week_36/class_108.html"}, "task": null} replaced by that lesson's place in the course. */

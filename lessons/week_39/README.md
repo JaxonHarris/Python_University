@@ -6,6 +6,10 @@ Meridian Library wants to try a revised branch reader after an incident. Use onl
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Tue Jun 1 | [L115 · Inject a controlled failure](class_115.html) | [Print](lesson_115_printable.html) | [patch.object](https://docs.python.org/3.12/library/unittest.mock.html#patch-object) |
@@ -22,6 +26,6 @@ Keep Monday May 31 clear for the holiday. Compare the same inputs against indepe
 |---|---|---|
 | Fri Jun 4 by 11:59 p.m. CT | [HW-042 · Timeout rehearsal](hw_042.py) | 30 minutes, open-book |
 | Sat Sep 25 | [Lab · Meridian release review](lab_week_39.py) | Flexible 60–90 minutes, open-book |
-| Sat Sep 25 after the lab | [Quiz · 10 questions](quiz_week_39.md) | 30 minutes, timed, closed-book |
+| Sat Sep 25 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_39.html) ([paper copy](quiz_week_39.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, explain why restoring code may leave stored data unchanged. Use the [12-card deck](flashcards_week_39.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

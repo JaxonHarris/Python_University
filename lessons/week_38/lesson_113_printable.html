@@ -19,33 +19,141 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L113 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L113 · Build a timeline from events</h1>
-<p>Thursday, May 27, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A tempting explanation</h2>
-<p>The new reader went live at minute 4. A timeout appeared at minute 5. Is that enough to blame the change? Today you will order records, follow one lookup across components and identify an alternative explanation.</p>
-<h2>3–9 min · Record the minimum evidence</h2>
-<p>An event is a single observation. Use a shared integer tick for this exercise, a sequence number from the recorder, a synthetic request token and an event name. Two components can handle the same request. The token connects their records. A deployment marker belongs to the timeline as a whole.</p>
-<p>A recorder may receive events out of order. Sort by recorded event time, then use the sequence number to make ties reproducible. Real clocks may disagree. Even a consistent display order for tied events cannot establish which caused the other.</p>
-<h2>9–16 min · Reconstruct one path</h2>
-<p>Predict the events that belong to A. Which event would be misattributed if you selected everything between A’s start and finish?</p>
+<div>
+  <p>Python University · Pack 38 · Lesson 113 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 113: Build a timeline from events</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_113_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu May 27, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 112 (outcome counts and the alert rule), plus earlier work with <code>sorted</code>, <code>lambda</code> and tuples. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Record the minimum fields that let you rebuild one lookup's path.</li>
+    <li>Sort events by time and then sequence number with a tuple key.</li>
+    <li>Filter by request token instead of by a time range.</li>
+    <li>Keep confirmed observations apart from hypotheses about their cause.</li>
+    <li>Explain why a start without a finish leaves the outcome uncertain.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 112, the old reader had six failures in 100 lookups and the new reader four in 20. Which has the larger failure fraction, and does the new reader meet the alert rule of at least 20 requests and at least ten percent bad?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a tempting explanation</h2>
+  <p>The new reader went live at minute 4. A timeout appeared at minute 5. Is that enough to blame the change? Write yes or no, and one reason, before you read on.</p>
+  <p>Yesterday's alert told the Meridian desk where to look, not why. Today you will order records, follow one lookup across components and identify an alternative explanation.</p>
+  <h2>1 · Record the minimum evidence</h2>
+  <p>An <strong>event</strong> is a single observation. Use a shared integer tick for this exercise, a sequence number from the recorder, a synthetic request token and an event name. So each event is a tuple <code>(tick, sequence, token, name)</code>.</p>
+  <p>Two components can handle the same request. The token connects their records. A deployment marker belongs to the timeline as a whole, not to any one request.</p>
+  <p>A recorder may receive events out of order. Sort by recorded event time, then use the sequence number to make ties reproducible. Real clocks may disagree. Even a consistent display order for tied events cannot establish which caused the other.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Two events have the same tick and different sequence numbers. What does sorting by both establish?</p>
+      <span class="opt">A reproducible display order, but not which event caused the other</span>
+      <span class="opt">That the lower sequence number caused the higher one</span>
+      <span class="opt">The exact real time each event happened</span>
+      
+    </div>
+    <div class="q">
+      <p>Which field lets you connect a reader's record to a desk's record of the same lookup?</p>
+      <span class="opt">The synthetic request token</span>
+      <span class="opt">The tick</span>
+      <span class="opt">The event name</span>
+      
+    </div>
+  <h2>2 · Reconstruct one path</h2>
+  <p>Predict the events that belong to A. Which event would be misattributed if you selected everything between A's start and finish?</p>
 <pre>events = [(7, 4, "A", "timeout"), (5, 2, "B", "start"),
           (5, 1, "A", "start"), (6, 3, "B", "ok")]
 ordered = sorted(events, key=lambda e: (e[0], e[1]))
 print([e[2] for e in ordered])
 print([(e[0], e[3]) for e in ordered if e[2] == "A"])</pre>
-<p>The order is A, B, B, A. Only the start at 5 and timeout at 7 belong to A. B’s success in the middle shows that another request completed. It cannot establish that A succeeded. Keep the original records untouched so another person can repeat the reconstruction.</p>
-<h2>16–22 min · Separate facts from hypotheses</h2>
-<p>Add a change marker at tick 4 and an increase in queue depth at 5. Draw two possible explanations for A’s timeout. A new parser could be slow, or an unrelated burst could delay both versions. For each explanation choose a measurement that would help distinguish it from the other.</p>
-<h2>22–28 min · Write a timeline helper</h2>
-<p>Accept a list of tuples and a target token. Return the matching rows in time and sequence order. Test a missing token, two equal timestamps and an unrelated event. Then remove A’s timeout. Explain why a start without a finish leaves the outcome uncertain.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write a two-sentence handoff. Give one confirmed observation with its tick and one hypothesis with the next check it needs.</p>
-<p>Save your answer as <code>lesson_113_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The key function returns the tuple <code>(tick, sequence)</code> for each event, and tuples compare item by item. Both starts happened at tick 5, so the sequence numbers decide: A's start, with sequence 1, comes before B's. <code>sorted</code> returns a new list and leaves <code>events</code> in its original order.</p>
+  <p>The order is A, B, B, A. Only the start at 5 and timeout at 7 belong to A. B's success in the middle shows that another request completed. It cannot establish that A succeeded. Keep the original records untouched so another person can repeat the reconstruction.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why filter by token when events overlap?</p>
+      <span class="opt">Another lookup can finish between A's start and finish, so a time range would mix requests</span>
+      <span class="opt">Filtering by token sorts the events as well</span>
+      <span class="opt">Tokens are always in time order</span>
+      
+    </div>
+    <div class="q">
+      <p>After the sort, what does <code>events[0]</code> hold?</p>
+      <span class="opt"><code>(7, 4, "A", "timeout")</code>, because <code>sorted</code> returns a new list</span>
+      <span class="opt"><code>(5, 1, "A", "start")</code></span>
+      <span class="opt"><code>(5, 2, "B", "start")</code></span>
+      
+    </div>
+  <h2>3 · Separate facts from hypotheses</h2>
+  <p>Add a change marker at tick 4 and an increase in queue depth at 5. Draw two possible explanations for A's timeout. A new parser could be slow, or an unrelated burst could delay both versions. For each explanation choose a measurement that would help distinguish it from the other.</p>
+  <p>If the parser is slow, new-reader lookups should take longer than old-reader lookups under the same load. If a burst is to blame, queue depth and traffic should rise around the event, and old-reader lookups should slow down too. A <strong>fact</strong> is something recorded, such as "timeout for A at tick 7". A <strong>hypothesis</strong> is a proposed cause that still needs a check.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A reader change precedes a timeout. Which evidence could test a competing load explanation?</p>
+      <span class="opt">Queue depth and traffic around the event, compared across both versions</span>
+      <span class="opt">The order of the change marker and the timeout</span>
+      <span class="opt">The number of events with token A</span>
+      
+    </div>
+  <h2>4 · Worked example: a timeline helper</h2>
+  <p>This helper keeps only one token's events and sorts them by tick and sequence. The deployment marker uses the token <code>None</code>, because it belongs to no request. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one request&#x27;s timeline, and why a time range misleads
+events = [(7, 4, &quot;A&quot;, &quot;timeout&quot;), (5, 2, &quot;B&quot;, &quot;start&quot;),
+          (5, 1, &quot;A&quot;, &quot;start&quot;), (6, 3, &quot;B&quot;, &quot;ok&quot;),
+          (4, 0, None, &quot;deploy new reader&quot;)]
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/howto/sorting.html#key-functions">Python 3.12 · Key functions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def timeline(events, token):
+    rows = [e for e in events if e[2] == token]
+    return sorted(rows, key=lambda e: (e[0], e[1]))
+
+for row in timeline(events, &quot;A&quot;):
+    print(row)
+print(timeline(events, &quot;C&quot;))
+ordered = sorted(events, key=lambda e: (e[0], e[1]))
+print([e[2] for e in ordered if 5 &lt;= e[0] &lt;= 7])
+print(events[0])</pre>
+      <div> </div>
+      
+    </div>
+  <p>A's timeline holds only its start and its timeout. A missing token gives an empty list, not an error. Selecting everything from tick 5 to tick 7 picks up both of B's events, which would wrongly mix another request into A's story. The last line shows the input list unchanged, so someone else can repeat the work. The deployment marker at tick 4 appears in no request's timeline; you place it on the shared timeline by hand.</p>
+  <p>Now change A's start sequence from 1 to 5 and predict the first line and the fourth line before you run it.</p>
+  <h2>5 · Timelines on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Remove A's timeout. What can you say about A's outcome?</p>
+      <span class="opt">It is uncertain: a start without a finish shows neither success nor failure</span>
+      <span class="opt">A succeeded, because no failure was recorded</span>
+      <span class="opt">A failed, because it has no <code>ok</code> event</span>
+      
+    </div>
+  <table>
+    <tr><th>Step</th><th>What to remember</th></tr>
+    <tr><td>Event</td><td><code>(tick, sequence, token, name)</code></td></tr>
+    <tr><td>Order</td><td><code>sorted(rows, key=lambda e: (e[0], e[1]))</code></td></tr>
+    <tr><td>Ties</td><td>sequence makes the order reproducible, not causal</td></tr>
+    <tr><td>Select</td><td>filter by token, never by a time range</td></tr>
+    <tr><td>Inputs</td><td>leave them unchanged so others can repeat the work</td></tr>
+    <tr><td>Handoff</td><td>separate confirmed facts from hypotheses and their next checks</td></tr>
+  </table>
+  <p>The rule for the day: <strong>follow one token in time and sequence order, and treat what came first as a lead to test, not a proven cause.</strong></p>
+  <p><strong>Independent practice</strong> Write a timeline helper. Accept a list of tuples and a target token. Return the matching rows in time and sequence order. Test a missing token, two equal timestamps and an unrelated event. Then remove A's timeout. Explain why a start without a finish leaves the outcome uncertain.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two sentences: <strong>Write a handoff. Give one confirmed observation with its tick and one hypothesis with the next check it needs.</strong> Save your answer to <code>submissions/lesson_113_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/howto/sorting.html#key-functions">Key functions</a> in the Sorting Techniques how-to. Find how a key function is called once per element, and read the later section on sort stability. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-041, reader outcome counts, is due <strong>Tue Jun 1, 11:59 p.m. CT</strong>. On Fri May 28, continue with <a href="class_114.html">Lesson 114: verify a mitigation</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/howto/sorting.html#key-functions">Python 3.12 · Key functions</a></p>
+</div>
+
+
+</body></html>

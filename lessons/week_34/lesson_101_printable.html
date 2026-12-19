@@ -19,18 +19,54 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L101 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L101 · Trace a waiting line</h1>
-<p>Tuesday, May 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Who waited longest?</h2>
-<p>Recall the order of events in a tick. Two requests arrive together and a third arrives one tick later. A depth count tells us how many remain. How could we identify the oldest one? Today you will trace first-in, first-out service and calculate each completed wait.</p>
-<h2>3–9 min · Preserve order and arrival time</h2>
-<p>A deque supports adding at the right with append and removing at the left with popleft. Together these operations implement a first-in, first-out line, often called FIFO. Store the request label and arrival tick together. Within one batch, use the order supplied. The labels below are synthetic tokens with no visitor information.</p>
-<p>At completion, subtract the arrival tick from the current tick. A request still waiting at the end of the observation has no known completion time. Keep it visible in the final depth.</p>
-<h2>9–16 min · Follow the oldest token</h2>
-<p>Make columns for tick, departing label, wait, arrivals and ending queue. Predict the last line before tracing the example.</p>
+<div>
+  <p>Python University · Pack 34 · Lesson 101 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 101: Trace a waiting line</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_101_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue May 11, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 100 (serve first, then admit; capacity, throughput and backlog), plus tuples, unpacking and <code>enumerate</code> from earlier packs. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Use a <code>deque</code> with <code>append</code> and <code>popleft</code> as a first-in, first-out line.</li>
+    <li>Store each request's label with its arrival tick, and compute its wait at completion.</li>
+    <li>Keep requests that never finished visible, instead of inventing a wait for them.</li>
+    <li>Show why a list of bare waits cannot prove FIFO order.</li>
+    <li>Extend the trace to two workers without serving a request in its arrival tick.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 100, the burst <code>[0, 0, 0, 6, 0, 0]</code> offers the same six requests as a steady stream of one per tick. Why does the burst complete only two requests in six ticks, and what is its peak backlog?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: who waited longest?</h2>
+  <p>Recall the order of events in a tick: the worker serves first, then arrivals join. Two requests arrive together and a third arrives one tick later. A depth count tells us how many remain. How could we identify the oldest one?</p>
+  <p>Lesson 100 counted requests with integers, which is enough for depth and throughput but forgets <strong>who</strong> is waiting. Meridian's director also wants to know how long each completed request waited, and whether anyone was served out of turn. Today you will trace first-in, first-out service and calculate each completed wait.</p>
+  <h2>1 · Preserve order and arrival time</h2>
+  <p>A deque supports adding at the right with append and removing at the left with popleft. Together these operations implement a first-in, first-out line, often called FIFO. Store the request label and arrival tick together. Within one batch, use the order supplied. The labels below are synthetic tokens with no visitor information.</p>
+  <p>A <code>deque</code>, from the <code>collections</code> module, is built for this job. Adding or removing at either end is fast whatever the length. A plain list can imitate it with <code>pop(0)</code>, but every removal from the front shifts all the remaining items, which gets slower as the line grows.</p>
+  <p>At completion, subtract the arrival tick from the current tick. A request still waiting at the end of the observation has no known completion time. Keep it visible in the final depth. Do not give it a wait of zero, or of the time so far: either number would be an invention.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Arrivals are added with <code>line.append(item)</code>. Which call removes the oldest waiting request?</p>
+      <span class="opt"><code>line.popleft()</code>, because the oldest item sits at the left</span>
+      <span class="opt"><code>line.pop()</code>, because it removes the last item added</span>
+      <span class="opt"><code>line.append()</code> again, which pushes the oldest out</span>
+      
+    </div>
+    <div class="q">
+      <p>Why does each item in the line hold a pair such as <code>("A", 1)</code> instead of the label alone?</p>
+      <span class="opt">The arrival tick is needed at completion to compute the wait</span>
+      <span class="opt">A deque can only store tuples</span>
+      <span class="opt">The tick keeps the labels in sorted order</span>
+      
+    </div>
+  <h2>2 · Follow the oldest token</h2>
+  <p>Make columns for tick, departing label, wait, arrivals and ending queue. Predict the last line before tracing the example.</p>
 <pre>from collections import deque
 
 line = deque()
@@ -41,16 +77,86 @@ for tick, batch in enumerate(["", "A", "BC", "", "D"]):
     for label in batch:
         line.append((label, tick))
 print(list(line))</pre>
-<p>A joins at tick 1 and completes at 2. B joins at 2 and completes at 3. C also joins at 2 and completes at 4, after two ticks. D enters at 4 and is still waiting. Another empty tick would let D finish. That extra tick would extend the observation window.</p>
-<h2>16–22 min · Check a plausible mistake</h2>
-<p>Replace popleft with pop on paper. At which tick does the result first change? Compare wait lists with labels removed. A summary of bare durations can conceal who was served first. A test of FIFO must distinguish the tokens.</p>
-<h2>22–28 min · Program a second worker</h2>
-<p>Change the example to serve at most two older requests per tick. Check the line before each removal. Try the batches AB, C and an empty string. Write assertions about both departure order and waits. Confirm that the second worker never takes a newly arriving request during its arrival tick.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why the last token has no measured completed wait. Give the next tick at which it could finish under the original one-worker rule.</p>
-<p>Save your answer as <code>lesson_101_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>A joins at tick 1 and completes at 2. B joins at 2 and completes at 3. C also joins at 2 and completes at 4, after two ticks. D enters at 4 and is still waiting. Another empty tick would let D finish. That extra tick would extend the observation window.</p>
+  <p>So the program prints <code>A 1</code>, <code>B 1</code> and <code>C 2</code>, then <code>[('D', 4)]</code>. Each string in the list of batches is one tick, and <code>for label in batch</code> walks its characters in the order supplied, so B joins ahead of C. The <code>if line:</code> test matters: <code>popleft</code> on an empty deque raises <code>IndexError</code>, and at tick 0 nothing is waiting.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In this example, how long does C wait?</p>
+      <span class="opt">2 ticks: it joins at tick 2 and completes at tick 4</span>
+      <span class="opt">1 tick, the same as B, because they arrived together</span>
+      <span class="opt">0 ticks, because it was in the same batch as B</span>
+      
+    </div>
+    <div class="q">
+      <p>Why does D have no completed wait in the output?</p>
+      <span class="opt">It joins at tick 4, the last tick, and a new arrival cannot be served in its arrival tick</span>
+      <span class="opt">It was rejected because the line was full</span>
+      <span class="opt">Its wait is 0, so nothing is printed</span>
+      
+    </div>
+  <h2>3 · Check a plausible mistake</h2>
+  <p>Replace popleft with pop on paper. At which tick does the result first change? Compare wait lists with labels removed. A summary of bare durations can conceal who was served first. A test of FIFO must distinguish the tokens.</p>
+  <p>Work it through. At tick 2 only A is waiting, so <code>pop</code> and <code>popleft</code> agree. At tick 3 the line holds B then C, and <code>pop</code> takes C, the newest. At tick 4 B leaves after two ticks. The waits are 1, 1 and 2 in both versions, yet the departure order is A, C, B instead of A, B, C. A histogram of waits would pass this broken program.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>pop</code> in place of <code>popleft</code>, what list of waits does the example produce, ignoring labels?</p>
+      <span class="opt"><code>[1, 1, 2]</code>, the same as the correct program</span>
+      <span class="opt"><code>[1, 2, 1]</code>, which reveals the mistake</span>
+      <span class="opt"><code>[1, 1]</code>, because C is never served</span>
+      
+    </div>
+  <h2>4 · Worked example: waits for every completion</h2>
+  <p>This version collects the completed waits in a list and reports who is still waiting. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: FIFO service with a wait for every completion
+from collections import deque
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.deque">Python 3.12 · deque objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+line = deque()
+waits = []
+for tick, batch in enumerate([&quot;AB&quot;, &quot;&quot;, &quot;C&quot;, &quot;D&quot;, &quot;&quot;]):
+    if line:
+        label, joined = line.popleft()
+        waits.append(tick - joined)
+        print(tick, &quot;serve&quot;, label, &quot;after&quot;, tick - joined)
+    for label in batch:
+        line.append((label, tick))
+print(&quot;waits&quot;, waits, &quot;still waiting&quot;, [label for label, _ in line])</pre>
+      <div> </div>
+      
+    </div>
+  <p>A and B arrive together at tick 0. A leaves at tick 1, and B, which arrived at the same moment, waits one tick longer because one worker can serve only one per tick. The empty batch at tick 1 lets the line catch up, so C and D each wait only the minimum of one tick. The final empty batch is what lets D finish: without it, D would be listed as still waiting and <code>waits</code> would hold three values.</p>
+  <p>Now change the first batch from <code>"AB"</code> to <code>"ABC"</code>, and predict every line before you run it. Which request is still waiting at the end?</p>
+  <h2>5 · FIFO traces on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A second worker is added, so up to two older requests are served at the start of each tick. Can that second worker serve a request in the tick it arrives?</p>
+      <span class="opt">No: both services happen before that tick's arrivals join</span>
+      <span class="opt">Yes, if the first worker is busy</span>
+      <span class="opt">Yes, but only when the line was empty</span>
+      
+    </div>
+  <table>
+    <tr><th>Code or idea</th><th>What it does</th></tr>
+    <tr><td><code>deque()</code></td><td>an empty line, fast at both ends</td></tr>
+    <tr><td><code>line.append((label, tick))</code></td><td>join at the right, remembering when</td></tr>
+    <tr><td><code>line.popleft()</code></td><td>remove the oldest request, from the left</td></tr>
+    <tr><td><code>tick - joined</code></td><td>the wait of a completed request</td></tr>
+    <tr><td><code>list(line)</code> at the end</td><td>requests with no completion yet; no wait recorded</td></tr>
+    <tr><td>labels in a test</td><td>the only way to tell FIFO from another order</td></tr>
+  </table>
+  <p>The rule for the day: <strong>Append at the right, popleft from the left, and carry the arrival tick with each label. Record a wait only when a request completes, and test the order by label, not by durations.</strong></p>
+  <p><strong>Independent practice</strong> Change the example to serve at most two older requests per tick. Check the line before each removal. Try the batches AB, C and an empty string. Write assertions about both departure order and waits. Confirm that the second worker never takes a newly arriving request during its arrival tick.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why the last token has no measured completed wait. Give the next tick at which it could finish under the original one-worker rule.</strong> Save your answer to <code>submissions/lesson_101_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.deque">deque objects</a> in the <code>collections</code> module. Read the descriptions of <code>append</code>, <code>popleft</code> and <code>pop</code>, and the paragraph on bounded deques made with <code>maxlen</code>; Lesson 102 starts there. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-037, a backlog trace, is due <strong>Thu May 13, 11:59 p.m. CT</strong>. On Wed May 12, continue with <a href="class_102.html">Lesson 102: choose an overflow policy</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.deque">Python 3.12 · deque objects</a></p>
+</div>
+
+
+</body></html>

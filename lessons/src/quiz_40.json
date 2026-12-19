@@ -1,0 +1,128 @@
+{
+ "pack": 40,
+ "title": "Data inventories",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Flow mapping": ["Q1", "Q2", "Q3"],
+  "Purpose rules": ["Q4", "Q5", "Q6", "Q7"],
+  "Linkage risk": ["Q8", "Q9", "Q10"]
+ },
+ "sections": [
+  {
+   "title": "Following a field through copies",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Immediate source",
+     "prompt": "A report draws directly from a log that draws from the desk. What is the report's immediate source?",
+     "parts": [
+      {"label": "Immediate source", "check": "patterns", "patterns": ["\\blog\\b", "^(?!.*\\bdesk\\b(?!.*\\b(earlier|upstream|before|original)))"], "sample": "The log"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "The log. It is the copy the report is built from; the desk is an earlier source in the flow."
+    },
+    {
+     "id": "Q2",
+     "title": "A snapshot of a trace",
+     "prompt": "Why inventory a snapshot of an existing trace separately?",
+     "parts": [
+      {"label": "Is the snapshot a separate copy?", "check": "patterns", "patterns": ["^\\W*(yes|it is|separate|another|new|own)\\b|\\b(separate|another|distinct|new|own) copy"], "sample": "Yes, it is another copy"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "It is another copy, with its own access, retention and restoration decisions, so it needs its own entry and owner even though its data came from the trace."
+    },
+    {
+     "id": "Q3",
+     "title": "An empty search",
+     "prompt": "Does an empty destination search prove a field is never exported?",
+     "parts": [
+      {"label": "Proves it?", "check": "patterns", "patterns": ["^\\W*(no|not|it does not|it doesn't|does not|doesn't|cannot|can't)\\b"], "sample": "No"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "No. The search covers only documented transfers; the map could omit an undocumented transfer."
+    }
+   ]
+  },
+  {
+   "title": "Matching fields to purposes",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Missing required fields",
+     "prompt": "Which set difference identifies missing required fields?",
+     "parts": [
+      {"label": "Difference", "check": "patterns", "patterns": ["required\\s*(-|minus|\\.difference\\()\\s*observed"], "sample": "required - observed"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "`required - observed` (required minus observed). It keeps the requirements that are absent from the copy."
+    },
+    {
+     "id": "Q5",
+     "title": "An optional permitted field",
+     "prompt": "A copy includes an optional permitted field. Must it appear among the extra fields?",
+     "parts": [
+      {"label": "Must it appear?", "check": "patterns", "patterns": ["^\\W*(no|not|it does not|it doesn't|does not|doesn't|need not|needn't)\\b"], "sample": "No"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "No. It belongs to the permitted set, so `observed - permitted` removes it, even though the task might work without it."
+    },
+    {
+     "id": "Q6",
+     "title": "An inconsistent rule",
+     "prompt": "A purpose requires a field that its rule forbids. What should happen?",
+     "parts": [
+      {"label": "Action", "check": "patterns", "patterns": ["pause|stop|halt|hold|block|reject|resolve|fix|correct|review|escalate|ask"], "sample": "Pause and resolve the rule with its owner"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "Pause the transfer and resolve the inconsistent rule with its owner. No transfer can satisfy both constraints: sending the field makes it extra, and omitting it leaves it missing."
+    },
+    {
+     "id": "Q7",
+     "title": "A note in the branch field",
+     "prompt": "A field named branch contains a staff note. Why might the field comparison pass?",
+     "parts": [
+      {"label": "What the comparison checks", "check": "patterns", "patterns": ["name|label|key|header|column"], "sample": "Only field names"},
+      {"label": "What would catch it", "explain": true}
+     ],
+     "model": "It compares field names alone, and the name `branch` is permitted. A separate value rule, such as membership in an approved branch directory, must inspect the content."
+    }
+   ]
+  },
+  {
+   "title": "Distinctive combinations",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Adding a shift label",
+     "prompt": "How can adding a shift label make branch data more distinctive?",
+     "parts": [
+      {"label": "Effect on groups", "check": "patterns", "patterns": ["split|smaller|divid|fewer rows|more groups|singleton|once|unique"], "sample": "It splits branch groups into smaller groups"},
+      {"label": "Why that matters", "explain": true}
+     ],
+     "model": "It splits each branch group into smaller branch-and-shift combinations, some of which may occur only once, so a record is easier to match with another source."
+    },
+    {
+     "id": "Q9",
+     "title": "A singleton event",
+     "prompt": "Does a singleton event prove the identity of a person?",
+     "parts": [
+      {"label": "Proves identity?", "check": "patterns", "patterns": ["^\\W*(no|not|it does not|it doesn't|does not|doesn't|cannot|can't)\\b"], "sample": "No"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "No. One row in this sample supplies neither a verified identity nor full population coverage; one visitor may contribute many events."
+    },
+    {
+     "id": "Q10",
+     "title": "A shared sensitive result",
+     "prompt": "A pair of rows shares the same sensitive result. Can grouping alone rule out disclosure?",
+     "parts": [
+      {"label": "Rules it out?", "check": "patterns", "patterns": ["^\\W*(no|not|it cannot|it can't|cannot|can't)\\b"], "sample": "No"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "No. Someone who can associate a record with the group may still learn the shared result, even though the group has two rows."
+    }
+   ]
+  }
+ ]
+}
