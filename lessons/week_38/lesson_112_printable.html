@@ -19,18 +19,55 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L112 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L112 · Detect a change in outcomes</h1>
-<p>Wednesday, May 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The quieter alert</h2>
-<p>Bay reports six failed lookups this hour and Hill reports four. Which branch has the larger failure rate? Recall what belongs in the visitor indicator. Today you will compare two groups fairly and identify when the evidence warrants investigation.</p>
-<h2>3–9 min · Choose the labels</h2>
-<p>A metric summarizes many observations. Group by a small set of known labels such as reader version and outcome. Cardinality is the number of distinct label combinations. Two versions and three possible outcomes produce at most six combinations. Adding a unique request ID to every combination could create a separate time series for every request.</p>
-<p>Use one final outcome per eligible lookup. Include rejections and timeouts. Save a synthetic correlation ID for a separate diagnostic trace when needed. Never put visitor searches into metric labels. An alert directs attention to a symptom. Its presence alone cannot tell you the cause.</p>
-<h2>9–16 min · Compare counts with rates</h2>
-<p>The following complete sample covers the same ten minutes for both versions. Predict which has the larger number of failures and which has the larger failure fraction.</p>
+<div>
+  <p>Python University · Pack 38 · Lesson 112 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 112: Detect a change in outcomes</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_112_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed May 26, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 111 (receipts and lost replies), plus earlier work with <code>collections.Counter</code>, tuples as dictionary keys and <code>unittest</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Choose a small, bounded set of metric labels and count the label combinations they allow.</li>
+    <li>Explain why a unique request token belongs in a trace, not in a metric label.</li>
+    <li>Compare two groups by failure fraction as well as failure count.</li>
+    <li>Write an alert rule with whole-number comparisons and a minimum volume.</li>
+    <li>Tell sparse evidence apart from a measured zero failure rate.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 111, the reply for R7 was lost after the transaction committed. What does the receipt lookup return when the desk retries, and what should the worker do with it?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: the quieter alert</h2>
+  <p>Bay reports six failed lookups this hour and Hill reports four. Which branch has the larger failure rate? You can't tell yet: six failures out of six thousand lookups is a very different hour from four failures out of eight. Before you read on, write down the one number you would ask each branch for.</p>
+  <p>Recall what belongs in the visitor indicator: one final outcome for each eligible lookup, counted the same way for every group. Meridian Library has just moved some traffic to a new availability reader. Today you will compare two groups fairly and identify when the evidence warrants investigation. Every event in this pack is synthetic; no service is contacted.</p>
+  <h2>1 · Choose the labels</h2>
+  <p>A <strong>metric</strong> summarizes many observations. Group by a small set of known labels such as reader version and outcome. <strong>Cardinality</strong> is the number of distinct label combinations. Two versions and three possible outcomes produce at most six combinations: each version can appear with <code>ok</code>, <code>timeout</code> or <code>rejected</code>.</p>
+  <p>Adding a unique request ID to every combination could create a separate time series for every request. The metric would grow without bound, and no single series would hold enough observations to summarize anything.</p>
+  <p>Use one final outcome per eligible lookup. Include rejections and timeouts, because a lookup that never produced a result still failed the visitor. Save a synthetic correlation ID for a separate diagnostic trace when needed; Lesson 113 uses one. Never put visitor searches into metric labels. They are private, and they are unbounded too.</p>
+  <p>An <strong>alert</strong> directs attention to a symptom. Its presence alone cannot tell you the cause.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Labels are reader version (<code>old</code>, <code>new</code>) and outcome (<code>ok</code>, <code>timeout</code>, <code>rejected</code>). How many distinct label combinations can occur?</p>
+      <span class="opt">Six</span>
+      <span class="opt">Five</span>
+      <span class="opt">Three</span>
+      
+    </div>
+    <div class="q">
+      <p>Why keep a unique request token out of the metric labels?</p>
+      <span class="opt">Each request could create its own series, so the number of series would grow without bound</span>
+      <span class="opt">Counter cannot store strings as part of a key</span>
+      <span class="opt">A token would make the failure fraction larger</span>
+      
+    </div>
+  <h2>2 · Compare counts with rates</h2>
+  <p>The following complete sample covers the same ten minutes for both versions. Predict which has the larger number of failures and which has the larger failure fraction.</p>
 <pre>from collections import Counter
 
 rows = [("old", "ok")] * 94 + [("old", "timeout")] * 6
@@ -40,16 +77,96 @@ for version in ("old", "new"):
     bad = counts[version, "timeout"] + counts[version, "rejected"]
     total = bad + counts[version, "ok"]
     print(version, bad, total, bad / total)</pre>
-<p>The old reader has more failures but a smaller fraction, six percent against twenty percent. The new sample has only twenty requests, so a single additional failure in place of a success would move the rate by five percentage points. Check the traffic mix before drawing conclusions.</p>
-<h2>16–22 min · Define an alert</h2>
-<p>Suppose the desk investigates a group with at least twenty requests and at least ten percent failures. Write the comparison using integers. Try two failures in twenty and two in nineteen. What should the operator see when a group has no observations? Distinguish sparse evidence from a measured zero failure rate.</p>
-<h2>22–28 min · Change the grouping</h2>
-<p>Write a function returning the failed and total counts for one version. Add a group containing only rejected requests and a version with no rows. Test both. Describe one way that routing different kinds of traffic to the two readers could distort the comparison.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State which version crosses the example threshold and give one question to investigate before assigning a cause.</p>
-<p>Save your answer as <code>lesson_112_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p><code>Counter(rows)</code> counts each <code>(version, outcome)</code> tuple, and <code>counts[version, "timeout"]</code> looks up the tuple key <code>("old", "timeout")</code>. A key that never appeared, such as <code>("old", "rejected")</code>, gives <code>0</code> instead of raising <code>KeyError</code>. That is why <code>bad</code> can add both failure outcomes for each version.</p>
+  <p>The old reader has more failures but a smaller fraction, six percent against twenty percent. The new sample has only twenty requests, so a single additional failure in place of a success would move the rate by five percentage points. Check the traffic mix before drawing conclusions.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which has the higher bad fraction, six of 120 or three of 30?</p>
+      <span class="opt">Three of 30: ten percent against five percent</span>
+      <span class="opt">Six of 120, because it has more failures</span>
+      <span class="opt">They are equal</span>
+      
+    </div>
+    <div class="q">
+      <p>In the sample above, what is <code>counts["old", "rejected"]</code>?</p>
+      <span class="opt"><code>0</code>, because a Counter returns zero for a missing key</span>
+      <span class="opt">A <code>KeyError</code></span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+  <h2>3 · Define an alert</h2>
+  <p>Suppose the desk investigates a group with at least twenty requests and at least ten percent failures. Write the comparison using integers: <code>total &gt;= 20 and 10 * bad &gt;= total</code>. Multiplying keeps the arithmetic exact, avoids dividing by zero when a group has no traffic and makes the boundary easy to read.</p>
+  <p>Try two failures in twenty: <code>20 &gt;= 20</code> and <code>20 &gt;= 20</code>, so the alert fires. Try two in nineteen: the fraction is above ten percent, but <code>19 &gt;= 20</code> is false, so the alert stays quiet. The volume rule is there because two failures in nineteen lookups is weak evidence.</p>
+  <p>What should the operator see when a group has no observations? Distinguish sparse evidence from a measured zero failure rate. A group with <code>(0, 0)</code> has no rate at all; a group with <code>(0, 200)</code> measured zero failures. Report both numbers, not just the fraction, so the difference stays visible.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Two failures in nineteen lookups exceed ten percent. Does the lesson alert fire?</p>
+      <span class="opt">No, because the rule also requires at least twenty requests</span>
+      <span class="opt">Yes, because the fraction is above ten percent</span>
+      <span class="opt">Yes, because any failure in a small group fires</span>
+      
+    </div>
+    <div class="q">
+      <p>A version received no traffic this hour. What should the report show?</p>
+      <span class="opt"><code>0</code> bad of <code>0</code> total and no alert, marked as no evidence rather than a zero rate</span>
+      <span class="opt">A failure rate of 0 percent, which counts as healthy</span>
+      <span class="opt">An alert, because the version may be down</span>
+      
+    </div>
+  <h2>4 · Worked example: one summary per version</h2>
+  <p>This helper returns bad count, total and the alert decision for one version. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: counts and the alert rule for each version
+from collections import Counter
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def summary(rows, version):
+    counts = Counter(rows)
+    bad = counts[version, &quot;timeout&quot;] + counts[version, &quot;rejected&quot;]
+    total = bad + counts[version, &quot;ok&quot;]
+    alert = total &gt;= 20 and 10 * bad &gt;= total
+    return bad, total, alert
+
+rows = [(&quot;old&quot;, &quot;ok&quot;)] * 94 + [(&quot;old&quot;, &quot;timeout&quot;)] * 6
+rows += [(&quot;new&quot;, &quot;ok&quot;)] * 16 + [(&quot;new&quot;, &quot;rejected&quot;)] * 4
+for version in (&quot;old&quot;, &quot;new&quot;, &quot;beta&quot;):
+    print(version, summary(rows, version))
+print(len(Counter(rows)), &quot;label combinations seen&quot;)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Only the new reader crosses the threshold: four of twenty is exactly twenty percent, and its volume is exactly twenty. The old reader has more failures but only six percent. <code>beta</code> has no rows at all, so it reports <code>(0, 0, False)</code>: no evidence, not a healthy rate. Only four of the six possible combinations appeared, because no old lookup was rejected and no new lookup timed out.</p>
+  <p>Now remove one <code>("new", "ok")</code> row, so the new reader has 15 successes. Predict the <code>new</code> line before you run it. Then put that row back and add one <code>("old", "rejected")</code> row instead, and predict both the old line and the number of combinations.</p>
+  <h2>5 · Outcome counts on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The new reader crosses the alert. What does that establish?</p>
+      <span class="opt">A symptom worth investigating, not its cause</span>
+      <span class="opt">That the new parser is defective</span>
+      <span class="opt">That the old reader should be removed</span>
+      
+    </div>
+  <table>
+    <tr><th>Idea</th><th>What to remember</th></tr>
+    <tr><td>Labels</td><td>small, known sets such as version and outcome</td></tr>
+    <tr><td>Cardinality</td><td>2 versions × 3 outcomes = at most 6 combinations</td></tr>
+    <tr><td>Request token</td><td>goes in a separate trace, never a metric label</td></tr>
+    <tr><td>Fraction</td><td><code>bad / total</code>, read together with <code>total</code></td></tr>
+    <tr><td>Alert rule</td><td><code>total &gt;= 20 and 10 * bad &gt;= total</code></td></tr>
+    <tr><td>Empty group</td><td><code>(0, 0)</code> is no evidence, not a zero rate</td></tr>
+  </table>
+  <p>The rule for the day: <strong>count bounded labels, compare fractions with their totals, and treat an alert as a reason to investigate rather than a cause.</strong></p>
+  <p><strong>Independent practice</strong> Write a function returning the failed and total counts for one version. Add a group containing only rejected requests and a version with no rows. Test both. Then describe one way that routing different kinds of traffic to the two readers could distort the comparison; for example, sending only short title lookups to the new reader.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State which version crosses the example threshold and give one question to investigate before assigning a cause.</strong> Save your answer to <code>submissions/lesson_112_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Counter objects</a> in the <code>collections</code> documentation. Find what a Counter returns for a missing key, and what <code>most_common</code> does. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-041, reader outcome counts, is due <strong>Tue Jun 1, 11:59 p.m. CT</strong>; its <code>counts</code> function builds on today's worked example. On Thu May 27, continue with <a href="class_113.html">Lesson 113: build a timeline from events</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+</div>
+
+
+</body></html>

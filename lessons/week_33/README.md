@@ -6,6 +6,10 @@ Meridian Library wants to compare two readers that already agree on results. Bri
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Wed May 5 | [L097 · Define the timed operation](class_097.html) | [Print](lesson_097_printable.html) | [perf_counter_ns](https://docs.python.org/3.12/library/time.html#time.perf_counter_ns) |
@@ -22,6 +26,6 @@ Record the unit, sample count, start and stop events, workload mix and failures 
 |---|---|---|
 | Mon May 10 by 11:59 p.m. CT | [HW-036 · Time a reader call](hw_036.py) | 30 minutes, open-book |
 | Sat Aug 14 | [Lab · Reader latency review](lab_week_33.py) | Flexible 60–90 minutes, open-book |
-| Sat Aug 14 after the lab | [Quiz · 10 questions](quiz_week_33.md) | 30 minutes, timed, closed-book |
+| Sat Aug 14 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_33.html) ([paper copy](quiz_week_33.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, find the 95th ordered observation in a sample of 100 and count how many lie beyond it. Use the [12-card deck](flashcards_week_33.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

@@ -19,18 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L122 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L122 · Calculate the review date</h1>
-<p>Thursday, Jun 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Exactly seven days</h2>
-<p>A diagnostic record was created on June 1. A fictional rule schedules review seven calendar days after creation. Which day first qualifies? Today you will implement an inclusive date boundary and test it across a change of month.</p>
-<h2>3–9 min · Specify the start and end</h2>
-<p>A retention rule needs a purpose, a starting event, a period, an action and an owner. For this exercise the desk lead reviews diagnostic entries on or after their due date. The creation date is day zero. A copied entry keeps its original creation date. Copying it later does not restart this clock.</p>
-<p>Use civil dates on the library’s calendar. These inputs already represent local dates. We are counting calendar days. A rule about exactly 168 elapsed hours would require a different representation and careful handling of clock changes.</p>
-<h2>9–16 min · Cross a calendar boundary</h2>
-<p>Predict the due date before running the code. The year 2028 includes February 29. Check which comparison first returns True.</p>
+<div>
+  <p>Python University · Pack 41 · Lesson 122 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 122: Calculate the review date</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_122_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jun 10, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 121 (projecting a minimal report), Lesson 118 (following a field through copies) and Lesson 113 (building a timeline from events). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State a retention rule's purpose, starting event, period, action and owner.</li>
+    <li>Compute a due date with <code>date + timedelta(days=n)</code>, counting the creation date as day zero.</li>
+    <li>Choose <code>&gt;=</code> for an inclusive boundary and explain the day lost with <code>&gt;</code>.</li>
+    <li>Cross month, leap-day and year boundaries without counting by hand.</li>
+    <li>Explain why calendar days and elapsed hours are different rules, and why a copy keeps the original creation date.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 121, <code>staffing</code> rejected <code>{"branch": "Bay", "visits": True}</code>. Why does <code>True</code> fail the check, even though <code>isinstance(True, int)</code> is <code>True</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: exactly seven days</h2>
+  <p>A diagnostic record was created on June 1. A fictional Meridian rule schedules a review seven calendar days after creation. Which day first qualifies: June 7, June 8 or June 9? Write your answer down before you read on.</p>
+  <p>Lesson 121 kept the staffing report small, but the source rows still exist, and so do their copies. Today you'll implement an <strong>inclusive</strong> date boundary and test it across a change of month.</p>
+  <h2>1 · Specify the start and end</h2>
+  <p>A retention rule needs five parts: a <strong>purpose</strong>, a <strong>starting event</strong>, a <strong>period</strong>, an <strong>action</strong> and an <strong>owner</strong>. For this exercise the desk lead reviews diagnostic entries on or after their due date.</p>
+  <ul>
+    <li>The creation date is <strong>day zero</strong>. Day one is the next calendar day.</li>
+    <li>A copied entry keeps its <strong>original</strong> creation date. Copying it later, or capturing it in a snapshot, does not restart this clock; otherwise every copy would quietly extend the period.</li>
+    <li>Reaching the due date makes the record <strong>due for review</strong>. It does not decide or perform any action. The owner decides the appropriate action separately.</li>
+  </ul>
+  <p>Use civil dates on the library's calendar. These inputs already represent local dates, and we are counting <strong>calendar days</strong>. In Python, a <code>date</code> minus a <code>date</code> gives a <code>timedelta</code>, and a <code>date</code> plus <code>timedelta(days=n)</code> gives the date <code>n</code> calendar days later, with month lengths and leap years handled for you.</p>
+  <p>A rule about exactly 168 elapsed hours would need a different representation: points in time, not calendar dates, with careful handling of clock changes. On the day Chicago springs forward, the local calendar day has only 23 hours, so "seven days" and "168 hours" can end at different local times. The rule must say which unit it means.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Creation is June 1 and day zero. When does a seven-day review first become due?</p>
+      <span class="opt">June 8: seven calendar days after June 1, and the boundary is inclusive</span>
+      <span class="opt">June 7: June 1 is day one</span>
+      <span class="opt">June 9: the full seventh day must pass first</span>
+      
+    </div>
+    <div class="q">
+      <p>A record created on June 1 is copied into a snapshot on June 5. Under today's rule, when is the snapshot's copy due for review?</p>
+      <span class="opt">June 8: the copy keeps the original creation date</span>
+      <span class="opt">June 12: seven days after the snapshot</span>
+      <span class="opt">Never: snapshots are outside the rule</span>
+      
+    </div>
+  <h2>2 · Cross a calendar boundary</h2>
+  <p>Predict the due date before running the code. The year 2028 includes February 29. Check which comparison first prints <code>True</code>.</p>
 <pre>from datetime import date, timedelta
 
 created = date(2028, 2, 27)
@@ -38,16 +79,102 @@ due = created + timedelta(days=2)
 print(due)
 for today in [date(2028, 2, 28), due, date(2028, 3, 1)]:
     print(today &gt;= due)</pre>
-<p>Day one is February 28 and day two is February 29. The comparison is false before the due date and true on and after it. A strict greater-than check would silently defer the first review by a day.</p>
-<h2>16–22 min · Find the policy gaps</h2>
-<p>Compare two records created on the same date. One supports incident diagnosis, the other prevents duplicate reservations. Their useful lifetimes can differ. Removing a receipt too soon can allow an old command to be processed twice. Ask each owner which event starts the clock and what evidence is needed before changing the period.</p>
-<h2>22–28 min · Build a dry run</h2>
-<p>Write a function taking an original creation date, a nonnegative integer period and an evaluation date. Return a Boolean indicating whether review is due. Refuse future creation dates and negative periods. Try zero days, a month boundary and a copy created a week later than its source. Leave every record unchanged.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a date pair that distinguishes inclusive from exclusive review. Explain why reaching a review date alone does not demonstrate that any action was completed.</p>
-<p>Save your answer as <code>lesson_122_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is <code>2028-02-29</code>, then <code>False</code>, <code>True</code>, <code>True</code>. Day one is February 28 and day two is February 29. The comparison is false before the due date and true on and after it.</p>
+  <p>A strict greater-than check, <code>today &gt; due</code>, would print <code>False</code> on February 29 itself and silently defer the first review by a day. In a rule that says "on or after", <code>&gt;=</code> is the correct operator.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>date(2027, 2, 27) + timedelta(days=2)</code> give? 2027 is not a leap year.</p>
+      <span class="opt"><code>2027-03-01</code></span>
+      <span class="opt"><code>2027-02-29</code></span>
+      <span class="opt">A <code>ValueError</code>, because February has no 29th</span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>today &gt; due</code> instead of <code>today &gt;= due</code>, what does the loop print?</p>
+      <span class="opt"><code>False</code>, <code>False</code>, <code>True</code>: the due date itself no longer qualifies</span>
+      <span class="opt"><code>False</code>, <code>True</code>, <code>True</code>, as before</span>
+      <span class="opt"><code>True</code>, <code>True</code>, <code>True</code></span>
+      
+    </div>
+  <h2>3 · Find the policy gaps</h2>
+  <p>Compare two records created on the same date. One supports <strong>incident diagnosis</strong>; the other prevents <strong>duplicate reservations</strong>. Their useful lifetimes can differ. Removing a receipt too soon can allow an old command to be processed twice, so a short period is not automatically the safer one.</p>
+  <p>Ask each owner three questions: which event starts the clock, which unit the period uses, and what evidence is needed before changing the period. Write the answers down as part of the rule, not as comments in someone's code.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Today is a record's due date. What does that establish?</p>
+      <span class="opt">The record is due for review; the owner still decides what, if anything, to do</span>
+      <span class="opt">The record must be deleted today</span>
+      <span class="opt">The record has already been reviewed</span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>date(2028, 3, 1) - date(2028, 2, 27)</code> give?</p>
+      <span class="opt"><code>timedelta(days=3)</code></span>
+      <span class="opt"><code>timedelta(days=2)</code></span>
+      <span class="opt">The integer <code>3</code></span>
+      
+    </div>
+  <h2>4 · Worked example: a dry-run review check</h2>
+  <p><code>review_due</code> takes an original creation date, a nonnegative integer period and an evaluation date, and returns a Boolean. It refuses a negative period, a Boolean period and a creation date after the evaluation date. It reads its inputs and changes nothing. Predict all nine lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a dry-run review check across boundaries
+from datetime import date, timedelta
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/datetime.html#timedelta-objects">Python 3.12 · timedelta objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def review_due(created, period, today):
+    if type(period) is not int or period &lt; 0:
+        raise ValueError(&quot;period&quot;)
+    if created &gt; today:
+        raise ValueError(&quot;created after today&quot;)
+    return today &gt;= created + timedelta(days=period)
+
+created = date(2027, 6, 1)
+due = created + timedelta(days=7)
+print(&quot;due&quot;, due)
+for today in [date(2027, 6, 7), due, date(2027, 6, 9)]:
+    print(today, review_due(created, 7, today), today &gt; due)
+print(&quot;year end&quot;, review_due(date(2027, 12, 28), 7, date(2028, 1, 4)))
+print(&quot;zero days&quot;, review_due(created, 0, created))
+for args in [(created, -1, due), (date(2027, 6, 9), 7, due)]:
+    try:
+        review_due(*args)
+    except ValueError as err:
+        print(&quot;refused:&quot;, err)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The three middle lines answer today's opening question: June 8 is the first day <code>review_due</code> returns <code>True</code>, while the strict <code>&gt;</code> column lags one day behind. A record created on December 28 is due on January 4 of the next year, and <code>timedelta</code> crosses the year without help. A zero-day period is due on the creation date itself. The last two lines show the guards: a negative period, and a creation date after the evaluation date, are refused instead of producing a misleading <code>False</code>.</p>
+  <p>Now add a copy made on June 5 from the June 1 record. Predict what <code>review_due(date(2027, 6, 5), 7, due)</code> returns, and explain why passing the copy date instead of the original creation date breaks the rule.</p>
+  <h2>5 · Review dates on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does <code>review_due</code> check <code>type(period) is not int</code> instead of <code>isinstance(period, int)</code>?</p>
+      <span class="opt">So that <code>True</code> and <code>False</code> are refused, since <code>bool</code> is a subclass of <code>int</code></span>
+      <span class="opt">Because <code>isinstance</code> does not work with integers</span>
+      <span class="opt">So that <code>7.0</code> is accepted</span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code or rule</th><th>Why it matters</th></tr>
+    <tr><td>day zero</td><td>the creation date itself</td><td>day one is the next calendar day</td></tr>
+    <tr><td>due date</td><td><code>created + timedelta(days=period)</code></td><td>months, leap days and years handled for you</td></tr>
+    <tr><td>inclusive boundary</td><td><code>today &gt;= due</code></td><td><code>&gt;</code> defers the first review by a day</td></tr>
+    <tr><td>copies</td><td>keep the original creation date</td><td>a copy cannot extend the period</td></tr>
+    <tr><td>units</td><td>calendar days or elapsed hours, stated</td><td>clock changes make them differ</td></tr>
+    <tr><td>due</td><td>schedules a review</td><td>the owner decides any action separately</td></tr>
+  </table>
+  <p>The rule for the day: <strong>count from the original creation date as day zero, compare with <code>&gt;=</code>, and treat a due date as a reason to review, not as proof that anything was done.</strong></p>
+  <p><strong>Independent practice</strong> Write your own <code>review_due</code> without looking at the worked example. Test a zero-day period, a month boundary, February 29 in 2028, a negative period and a creation date in the future. Then test a copy created a week later than its source, passing the source's creation date, and confirm that the copy is due on the same day. Leave every input unchanged, and print only Booleans and dates.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a date pair that distinguishes inclusive from exclusive review. Explain why reaching a review date alone does not demonstrate that any action was completed.</strong> Save your answer to <code>submissions/lesson_122_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/datetime.html#timedelta-objects">timedelta objects</a> in the <code>datetime</code> documentation. Find the three units a <code>timedelta</code> stores internally and how arguments such as <code>weeks</code> or <code>hours</code> are converted into them, then scan the table of supported operations. Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-044, the staffing projection, is due <strong>Mon Jun 14, 11:59 p.m. CT</strong>. On Fri Jun 11, finish the pack with <a href="class_123.html">Lesson 123: verify the scope of a check</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/datetime.html#timedelta-objects">Python 3.12 · timedelta objects</a></p>
+</div>
+
+
+</body></html>

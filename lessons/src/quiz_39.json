@@ -1,0 +1,244 @@
+{
+ "pack": 39,
+ "title": "Release decisions",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Fault tests": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Matched comparisons": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Compatibility tests": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Injecting a controlled failure",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Where to inject the timeout",
+     "prompt": "Why inject a timeout into the reader instead of replacing the public display function?",
+     "parts": [
+      {
+       "label": "What injecting at the reader keeps",
+       "check": "patterns",
+       "patterns": [
+        "real|actual|genuine|display|handler|behavio|bypass|under (review|test)|still runs|exercis"
+       ],
+       "sample": "The real display handler still runs"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The real display handler must run so its response to the failure is tested. Replacing it would bypass the behavior under review."
+    },
+    {
+     "id": "Q2",
+     "title": "After a scoped patch",
+     "prompt": "What should a normal lookup after a scoped patch demonstrate?",
+     "parts": [
+      {
+       "label": "What it demonstrates",
+       "check": "patterns",
+       "patterns": [
+        "restor|original|real reader|works again|work again|undone|leak|removed|cleaned|back to normal|no longer patched|unpatched"
+       ],
+       "sample": "The original reader works again"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "That the original reader works again. It checks that the temporary replacement did not leak into later work."
+    },
+    {
+     "id": "Q3",
+     "title": "An immediate mock",
+     "prompt": "A mock raises immediately. Does that establish the real timeout duration?",
+     "parts": [
+      {
+       "label": "Does it establish the duration?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|nope|it does not|it doesn't|does not|doesn't|it cannot|it can't|cannot|can't|it is not|it isn't|isn't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. It exercises the exception path without measuring how long a real reader blocks."
+    }
+   ]
+  },
+  {
+   "title": "Comparing a candidate with a control",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Keeping timeouts",
+     "prompt": "Why include timeouts in a candidate comparison?",
+     "parts": [
+      {
+       "label": "What timeouts represent",
+       "check": "patterns",
+       "patterns": [
+        "fail|faster|quicker|bias|hid|flatter|error|unsuccess|slow|better than"
+       ],
+       "sample": "They are failed requests"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "They represent failed requests. Filtering them away can make the candidate appear faster than it is."
+    },
+    {
+     "id": "Q5",
+     "title": "Two readers agree",
+     "prompt": "Both readers agree for every ID. What additional correctness evidence is needed?",
+     "parts": [
+      {
+       "label": "Evidence needed",
+       "check": "patterns",
+       "patterns": [
+        "independent|expected|known|labels?|ground truth|reference|oracle|correct answers?|hand-?check|verified"
+       ],
+       "sample": "Independent expected labels"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Independent expected labels. Agreement alone is not enough because both versions could share the same defect."
+    },
+    {
+     "id": "Q6",
+     "title": "Ten observations each",
+     "prompt": "Two maps each contain ten observations. Is that sufficient for a matched comparison?",
+     "parts": [
+      {
+       "label": "Sufficient?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|nope|it does not|it doesn't|does not|doesn't|it cannot|it can't|cannot|can't|it is not|it isn't|isn't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. Verify that both maps have exactly the expected IDs before pairing; equal counts can hide different IDs."
+    },
+    {
+     "id": "Q7",
+     "title": "A paired increase",
+     "prompt": "A paired candidate takes 106 ms versus 100 ms. The maximum allowed increase is five. Should the trial widen?",
+     "parts": [
+      {
+       "label": "Widen the trial?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|nope|it does not|it doesn't|does not|doesn't|it cannot|it can't|cannot|can't|it is not|it isn't|isn't)\\b",
+        "^(?!.*\\byes\\b)"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The increase is six milliseconds, which exceeds the five-millisecond limit."
+    }
+   ]
+  },
+  {
+   "title": "Rehearsing a reader rollback",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Testing fallback",
+     "prompt": "Which writer and reader combination checks fallback after a new receipt was saved?",
+     "parts": [
+      {
+       "label": "Writer and reader",
+       "check": "patterns",
+       "patterns": [
+        "(new|current|candidate)\\w*\\s+(version\\s+)?writ|writ\\w*\\s+(is\\s+|with\\s+|by\\s+|using\\s+)?(the\\s+)?(new|current|candidate)",
+        "(previous|old|prior|earlier)\\w*\\s+(version\\s+)?read|read\\w*\\s+(is\\s+|with\\s+|by\\s+|using\\s+)?(the\\s+)?(previous|old|prior|earlier)",
+        "^(?!.*\\b(old|older|previous|prior|earlier)\\s+writ)(?!.*\\bnew\\s+read)"
+       ],
+       "sample": "New writer and previous reader"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The new writer with the previous reader. Data written by the new version remains when the software reverts, so the old reader must handle it."
+    },
+    {
+     "id": "Q9",
+     "title": "Same syntax, different result",
+     "prompt": "A previous reader can parse the JSON but returns a different result. Is the receipt compatible?",
+     "parts": [
+      {
+       "label": "Compatible?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|nope|it does not|it doesn't|does not|doesn't|it cannot|it can't|cannot|can't|it is not|it isn't|isn't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The original outcome must survive as well as the syntax; parsing without the same result is not compatibility."
+    },
+    {
+     "id": "Q10",
+     "title": "Unreadable receipts",
+     "prompt": "Why avoid deleting unreadable receipts just to permit rollback?",
+     "parts": [
+      {
+       "label": "What deletion would risk",
+       "check": "patterns",
+       "patterns": [
+        "duplicat|replay|repeat|twice|again|re-?run|effect|complet|lose|lost|history"
+       ],
+       "sample": "Replay could duplicate reservations"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Receipts preserve the effects of completed commands. Removing them can cause duplicate reservations when commands are replayed."
+    }
+   ]
+  }
+ ]
+}

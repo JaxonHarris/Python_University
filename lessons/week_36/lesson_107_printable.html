@@ -19,18 +19,54 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L107 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L107 · Share a deadline across attempts</h1>
-<p>Wednesday, May 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Where did the time go?</h2>
-<p>Meridian wants an answer within 200 milliseconds. The first read used 130 and the pause before retry consumed 20. What time remains? Today you will account for the entire lookup and decide when a second attempt can still help.</p>
-<h2>3–9 min · Set the deadline once</h2>
-<p>A per-attempt timeout limits one call. An overall deadline covers all calls, pauses and local work. Choose a monotonic clock for elapsed time. Its readings do not run backward when the wall clock changes. Python’s monotonic_ns uses integer nanoseconds. For the paper simulation all times are integer milliseconds on one clock.</p>
-<p>Add the budget to the starting reading once. Before a call, subtract the current reading from the deadline. Skip a new call if the difference is zero or negative. Pass the remaining allowance to an operation that can honor it. Check time again after return. A result arriving exactly at the deadline qualifies here.</p>
-<h2>9–16 min · Check both edges</h2>
-<p>Predict which candidate attempts would run and which replies would count. The second number in each pair is the hypothetical completion reading.</p>
+<div>
+  <p>Python University · Pack 36 · Lesson 107 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 107: Share a deadline across attempts</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_107_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed May 19, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 097 (timing an operation with an integer clock), Lesson 103 (an inclusive time limit for a good request) and Lesson 106 (choosing when to retry). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a per-attempt timeout from an overall deadline that covers every attempt and pause.</li>
+    <li>Explain why elapsed time comes from a monotonic clock such as <code>time.monotonic_ns</code>.</li>
+    <li>Compute the time remaining before each attempt, and skip an attempt when none is left.</li>
+    <li>Apply both edges of the rule: no new start at the deadline, but a result exactly at the deadline counts.</li>
+    <li>Plan a pause so that it does not silently use up the rest of the budget.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 106, a lookup retries once, and only on <code>TimeoutError</code>. What is the most reader calls one visitor lookup can make, and what happens when the reader raises <code>ValueError</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: where did the time go?</h2>
+  <p>Meridian wants an answer for each visitor within 200 milliseconds. The first read used 130 and the pause before the retry consumed 20. What time remains for the second read? Write the number before you read on.</p>
+  <p>Lesson 106 capped the number of calls but said nothing about time. A retry that finishes after the visitor's limit still produces a bad request in the Lesson 103 indicator. Today you'll account for the entire lookup and decide when a second attempt can still help.</p>
+  <h2>1 · Set the deadline once</h2>
+  <p>A <strong>per-attempt timeout</strong> limits one call. An <strong>overall deadline</strong> covers all calls, pauses and local work. Measure elapsed time with a monotonic clock: its readings never run backward, even when someone corrects the wall clock. Python's <code>time.monotonic_ns()</code> returns integer nanoseconds; only the difference between two readings means anything, because the starting point is undefined. For the paper simulation all times are integer milliseconds on one clock.</p>
+  <p>The rule has four steps:</p>
+  <p>1. Add the budget to the starting reading <strong>once</strong>: <code>deadline = start + budget</code>. 2. Before a call, subtract the current reading from the deadline. <strong>Skip</strong> a new call if the difference is zero or negative. 3. Pass the remaining allowance to an operation that can honor it. 4. Check the time again after the call returns. A result arriving exactly <strong>at</strong> the deadline qualifies here.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does an overall deadline limit that a per-attempt timeout does not?</p>
+      <span class="opt">The total time across every attempt, pause and bit of local work</span>
+      <span class="opt">Only the length of the first call</span>
+      <span class="opt">The number of retries</span>
+      
+    </div>
+    <div class="q">
+      <p>Why measure elapsed time with <code>time.monotonic_ns()</code> instead of the wall-clock time?</p>
+      <span class="opt">Its readings never run backward when the system clock is changed</span>
+      <span class="opt">It always reports the correct time of day</span>
+      <span class="opt">It returns milliseconds, which match the budget</span>
+      
+    </div>
+  <h2>2 · Check both edges</h2>
+  <p>Predict which candidate attempts would run and which replies would count. The second number in each pair is the hypothetical completion reading.</p>
 <pre>deadline = 1000 + 200
 for now, finish in [(1150, 1200), (1150, 1201), (1200, 1200)]:
     remaining = deadline - now
@@ -38,16 +74,98 @@ for now, finish in [(1150, 1200), (1150, 1201), (1200, 1200)]:
         print("skip")
         continue
     print(remaining, "usable" if finish &lt;= deadline else "late")</pre>
-<p>Both starts at 1150 leave 50 milliseconds. One reply qualifies and the other misses by one. The last attempt is skipped. Checking a clock after a blocking call can detect lateness but cannot interrupt that call. The simulation assumes the reader cooperates with its timeout.</p>
-<h2>16–22 min · Budget the pause</h2>
-<p>A delay before retry can reduce immediate pressure. If many clients retry at the same instant, they may create another burst. Varying the delay across clients can spread demand. Use fixed delays here for repeatable tests. Trace pauses of 0, 20 and 70 after a 130-millisecond first attempt. Identify any pause that consumes the entire remaining budget.</p>
-<h2>22–28 min · Build a planner</h2>
-<p>Write a function taking a deadline, a current reading, a planned pause and a per-call cap. Return the smaller of the cap and the time left after the pause, with zero as the minimum. Test a pause exactly as long as the remaining budget. Explain why a real caller should recheck the clock after waiting.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A team resets the entire budget after the first timeout. Give a two-attempt example that passes each call’s limit and fails the visitor objective.</p>
-<p>Save your answer as <code>lesson_107_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The deadline is <code>1200</code>. Both starts at 1150 leave 50 milliseconds, so both print <code>50</code> first. The reply at 1200 is <code>usable</code>, because <code>finish &lt;= deadline</code> includes the deadline itself, and the reply at 1201 is <code>late</code> by one millisecond. The last attempt would start at 1200 with nothing left, so it prints <code>skip</code>: there is no positive allowance to hand the reader.</p>
+  <p>Checking a clock <strong>after</strong> a blocking call can detect lateness but cannot interrupt that call. If the reader ignores its limit, the caller simply waits. The simulation assumes the reader cooperates with its timeout.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does the second pair, <code>(1150, 1201)</code>, print?</p>
+      <span class="opt"><code>50 late</code></span>
+      <span class="opt"><code>51 late</code></span>
+      <span class="opt"><code>skip</code></span>
+      
+    </div>
+    <div class="q">
+      <p>The third pair finishes at 1200, which is not after the deadline. Why does it print <code>skip</code>?</p>
+      <span class="opt">The start leaves zero milliseconds, so no new attempt begins</span>
+      <span class="opt">1200 is later than the deadline</span>
+      <span class="opt">The loop stops after two usable replies</span>
+      
+    </div>
+  <h2>3 · Budget the pause</h2>
+  <p>A delay before a retry can reduce immediate pressure on the reader. If many clients retry at the same instant, though, they may create another burst. Varying the delay across clients, often called <strong>jitter</strong>, can spread demand. Use fixed delays here for repeatable tests.</p>
+  <p>Trace pauses of 0, 20 and 70 after a 130-millisecond first attempt on a 200-millisecond budget. For each pause, write the allowance passed to the second read. Identify any pause that consumes the entire remaining budget.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>On the 200 ms budget, the first read used 130 ms and the pause used 20 ms. What allowance goes to the second read?</p>
+      <span class="opt">50 ms</span>
+      <span class="opt">70 ms</span>
+      <span class="opt">200 ms</span>
+      
+    </div>
+    <div class="q">
+      <p>Why do some clients vary the length of the pause from one client to the next?</p>
+      <span class="opt">So that their retries don't all hit the reader at the same instant</span>
+      <span class="opt">So that each retry gets a fresh full budget</span>
+      <span class="opt">So that the deadline moves later</span>
+      
+    </div>
+  <h2>4 · Worked example: one deadline, three lookups</h2>
+  <p><code>run</code> starts at 1000 and shares one deadline across all attempts. Each attempt gets the smaller of a per-call cap and the time left. <code>needs</code> lists how long the reader would take to answer each call. If the need exceeds the limit, the attempt times out after using its full limit, then the pause runs before the next attempt. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one deadline shared by every attempt and pause
+def run(budget, cap, pause, needs):
+    now = 1000
+    deadline = now + budget
+    for number, need in enumerate(needs, 1):
+        remaining = deadline - now
+        if remaining &lt;= 0:
+            return f&quot;skip attempt {number} at {now}&quot;
+        limit = min(cap, remaining)
+        if need &lt;= limit:
+            return f&quot;answer at {now + need}&quot;
+        now += limit
+        if number &lt; len(needs):
+            now += pause
+    return f&quot;no answer at {now}&quot;
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/time.html#time.monotonic_ns">Python 3.12 · monotonic_ns</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+print(run(200, 130, 20, [500, 40]))
+print(run(200, 130, 20, [500, 60]))
+print(run(200, 130, 90, [500, 40]))</pre>
+      <div> </div>
+      
+    </div>
+  <p>In the first lookup, attempt 1 times out at 1130, the pause ends at 1150 and attempt 2 gets <code>min(130, 50)</code>, which is 50. It needs 40, so the answer arrives at 1190. In the second, attempt 2 needs 60 but only 50 remain, so it uses all 50 and ends at the deadline with no answer. In the third, the 90-millisecond pause runs past the deadline to 1220, so attempt 2 never starts.</p>
+  <p>Now change the cap from <code>130</code> to <code>100</code> in all three calls and predict all three lines before you run it. A smaller cap leaves more of the budget for the second attempt.</p>
+  <h2>5 · Deadlines on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A 200 ms budget has spent 120 ms on a read and 25 ms on a pause. What remains?</p>
+      <span class="opt">55 ms</span>
+      <span class="opt">80 ms</span>
+      <span class="opt">175 ms</span>
+      
+    </div>
+  <table>
+    <tr><th>Moment</th><th>Check</th><th>Result at the edge</th></tr>
+    <tr><td>Lookup starts</td><td><code>deadline = start + budget</code>, once</td><td>the deadline never moves</td></tr>
+    <tr><td>Before a call</td><td><code>remaining = deadline - now</code></td><td><code>remaining &lt;= 0</code>: skip the call</td></tr>
+    <tr><td>Calling the reader</td><td>pass <code>min(cap, remaining)</code></td><td>the reader must honor the limit</td></tr>
+    <tr><td>After the call</td><td><code>finish &lt;= deadline</code></td><td>exactly at the deadline still counts</td></tr>
+    <tr><td>Before a pause</td><td>pause less than <code>remaining</code></td><td>a pause can use up the budget</td></tr>
+  </table>
+  <p>The rule for the day: <strong>set one deadline when the lookup starts, charge every attempt and pause to it, and never start a call with no time left.</strong></p>
+  <p><strong>Independent practice</strong> Build a planner. Write a function taking a deadline, a current reading, a planned pause and a per-call cap. Return the smaller of the cap and the time left after the pause, with zero as the minimum. Test a pause exactly as long as the remaining budget. Explain why a real caller should recheck the clock after waiting.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A team resets the entire budget after the first timeout. Give a two-attempt example that passes each call's limit and fails the visitor objective.</strong> Save your answer to <code>submissions/lesson_107_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 5 minutes): the entry for <a href="https://docs.python.org/3.12/library/time.html#time.monotonic_ns"><code>time.monotonic_ns</code></a>, and the entry for <code>time.monotonic</code> just above it. Find the sentence explaining why only the difference between two readings is valid. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-039, a second read, is due <strong>Fri May 21, 11:59 p.m. CT</strong>; its time accounting is today's lesson. On Thu May 20, continue with <a href="class_108.html">Lesson 108: probe after a pause</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/time.html#time.monotonic_ns">Python 3.12 · monotonic_ns</a></p>
+</div>
+
+
+</body></html>

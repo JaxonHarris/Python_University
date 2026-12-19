@@ -1,0 +1,241 @@
+{
+ "pack": 33,
+ "title": "Latency evidence",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Timing boundaries": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Tail behavior": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Comparisons": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Defining what is timed",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Different boundaries",
+     "prompt": "Reader A includes formatting in its timer and reader B excludes it. Can the results isolate lookup speed?",
+     "parts": [
+      {
+       "label": "Can they?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|it does not|it doesn't|does not|doesn't|cannot|can't|nope)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The two timers measure different operations. Use the same timing boundary for both readers."
+    },
+    {
+     "id": "Q2",
+     "title": "Nanoseconds to milliseconds",
+     "prompt": "A clock advances by 750000 nanoseconds. How many milliseconds is that?",
+     "parts": [
+      {
+       "label": "Milliseconds",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])0?\\.75(?!\\d)|three[- ]quarters"
+       ],
+       "sample": "0.75"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "0.75 milliseconds. Divide by one million nanoseconds per millisecond."
+    },
+    {
+     "id": "Q3",
+     "title": "An injected clock",
+     "prompt": "Can an injected sequence of ticks establish the speed of the real reader?",
+     "parts": [
+      {
+       "label": "Can it?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|it does not|it doesn't|does not|doesn't|cannot|can't|nope)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The sequence tests the timing logic with durations the test chose; it says nothing about real speed."
+    },
+    {
+     "id": "Q4",
+     "title": "Timeout denominator",
+     "prompt": "Six of ten requests time out. What denominator belongs in the timeout rate?",
+     "parts": [
+      {
+       "label": "Denominator",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])10(?![\\d.])|\\bten(ths?)?\\b|all (the )?(attempts|requests)|every (attempt|request)"
+       ],
+       "sample": "10"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Ten. Every attempt contributes, so the timeout rate is six tenths."
+    }
+   ]
+  },
+  {
+   "title": "Reading the slow end",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Index for 21 observations",
+     "prompt": "Which zero-based index gives nearest-rank p95 for 21 sorted observations?",
+     "parts": [
+      {
+       "label": "Index",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])19(?![\\d.])|\\bnineteen\\b"
+       ],
+       "sample": "19"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Index 19. 95 × 21 / 100 = 19.95 rounds up to position 20, then subtract one."
+    },
+    {
+     "id": "Q6",
+     "title": "Five slow waits",
+     "prompt": "A sample has 95 waits of 4 ms and five of 800 ms. What is nearest-rank p95?",
+     "parts": [
+      {
+       "label": "p95",
+       "check": "patterns",
+       "patterns": [
+        "^\\D*(?<![\\d.])4(?![\\d.])(\\s*(ms|milliseconds?))?\\b(?!.*800)|^\\W*four\\b"
+       ],
+       "sample": "4 ms"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "4 ms. The 95th observation in sorted order is the last fast one."
+    },
+    {
+     "id": "Q7",
+     "title": "What p95 promises",
+     "prompt": "Does p95 of 40 imply exactly five percent of waits exceed 40?",
+     "parts": [
+      {
+       "label": "Does it?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|it does not|it doesn't|does not|doesn't|cannot|can't|nope)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. Rounding and ties can leave fewer than five percent above the threshold."
+    }
+   ]
+  },
+  {
+   "title": "Comparing workloads",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Pooled mean",
+     "prompt": "One branch averages 20 ms over nine requests and another averages 100 ms over one. What is the pooled mean?",
+     "parts": [
+      {
+       "label": "Pooled mean",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])28(\\.0+)?(?![\\d.])|twenty[- ]eight"
+       ],
+       "sample": "28 ms"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "28 ms. Total time is 9 × 20 + 100 = 280 ms for ten requests."
+    },
+    {
+     "id": "Q9",
+     "title": "Pooled p95",
+     "prompt": "Can you recover pooled p95 by taking a weighted average of group p95 values?",
+     "parts": [
+      {
+       "label": "Can you?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|it does not|it doesn't|does not|doesn't|cannot|can't|nope)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The group summaries discard the ordering of the other observations, which is needed to locate the combined rank. Pool the observations and rank again."
+    },
+    {
+     "id": "Q10",
+     "title": "Isolating the reader",
+     "prompt": "A new month has more cache hits and a lower overall mean. What comparison would help isolate the reader change?",
+     "parts": [
+      {
+       "label": "Comparison",
+       "check": "patterns",
+       "patterns": [
+        "replay|same (branch|request|workload|sequence|input|mix|traffic)|identical|fixed (workload|mix)|hold .*(fixed|constant)|controlled"
+       ],
+       "sample": "Replay the same branch sequence through both readers"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Replay the same branch sequence through both readers under comparable cache conditions. A changed mix can lower the aggregate independently of the reader."
+    }
+   ]
+  }
+ ]
+}
