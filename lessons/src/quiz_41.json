@@ -1,0 +1,242 @@
+{
+ "pack": 41,
+ "title": "Retention review",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Projection": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Date rules": [
+   "Q5",
+   "Q6",
+   "Q7",
+   "Q8"
+  ],
+  "Copy review": [
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Projecting a minimal report",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Counting per branch",
+     "prompt": "What operation turns event rows into one visit count per branch?",
+     "parts": [
+      {
+       "label": "Operation",
+       "check": "patterns",
+       "patterns": [
+        "aggregat|group|count|tally|sum|counter|summar"
+       ],
+       "sample": "Aggregation"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Aggregation. It combines multiple observations into one summary value per branch."
+    },
+    {
+     "id": "Q2",
+     "title": "Select instead of delete",
+     "prompt": "Why build a new two-field report instead of copying a full row and removing one unwanted key?",
+     "parts": [
+      {
+       "label": "What deleting one key would miss",
+       "check": "patterns",
+       "patterns": [
+        "new|unexpected|unknown|extra|future|added|other|leak|surviv|allow-?list|only|approved|limit"
+       ],
+       "sample": "An unexpected new field would survive"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "A new source field could survive deletion of the one known key. Selecting the two approved fields limits the output to what was approved."
+    },
+    {
+     "id": "Q3",
+     "title": "A missing count",
+     "prompt": "Why reject a missing visit count instead of substituting zero?",
+     "parts": [
+      {
+       "label": "What missing means",
+       "check": "patterns",
+       "patterns": [
+        "unknown|not measured|no measurement|unmeasured|not observed|absen|false|wrong|mislead|claim|assert|invent|fabricat"
+       ],
+       "sample": "Missing means unknown"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Missing means the measurement is unknown. Zero asserts a measured absence of visits, which nobody observed."
+    },
+    {
+     "id": "Q4",
+     "title": "A shallow copy",
+     "prompt": "What happens to a selected nested dictionary when only the outer dictionary is copied?",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "shar|same object|same dict|alias|referenc|both|linked|not copied|original"
+       ],
+       "sample": "It is still shared with the original"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The nested object may remain shared with the source. Its contents also need review before disclosure."
+    }
+   ]
+  },
+  {
+   "title": "Calculating the review date",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Seven-day review",
+     "prompt": "Creation is June 1 and day zero. When does seven-day review first become due?",
+     "parts": [
+      {
+       "label": "Due date",
+       "check": "patterns",
+       "patterns": [
+        "\\b(june|jun)\\.?\\s*0?8(th)?\\b|\\b0?8(th)?\\s*(of\\s+)?(june|jun)\\b|\\b0?6[/-]0?8\\b|-06-08\\b"
+       ],
+       "sample": "June 8"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "June 8. Seven calendar days have elapsed by then, and the rule includes equality."
+    },
+    {
+     "id": "Q6",
+     "title": "A later snapshot",
+     "prompt": "Should a later snapshot restart the exercise’s review period?",
+     "parts": [
+      {
+       "label": "Restart?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|nope|it does not|it doesn't|does not|doesn't|it cannot|it can't|cannot|can't|it is not|it isn't|isn't)\\b",
+        "^(?!.*\\byes\\b)"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The stated rule uses the original creation date, so copying cannot extend the period."
+    },
+    {
+     "id": "Q7",
+     "title": "Stating the units",
+     "prompt": "Why specify calendar days or elapsed hours explicitly?",
+     "parts": [
+      {
+       "label": "What can differ",
+       "check": "patterns",
+       "patterns": [
+        "clock|daylight|dst|time ?zone|offset|\\b23\\b|\\b25\\b|differ|hours|boundar|ambigu|unit"
+       ],
+       "sample": "Clock changes can make a day longer or shorter than 24 hours"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Clock changes can alter the elapsed hours between local dates. The units determine where the boundary falls."
+    },
+    {
+     "id": "Q8",
+     "title": "A due date",
+     "prompt": "Does a due date authorize a change to a record?",
+     "parts": [
+      {
+       "label": "Authorizes a change?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|nope|it does not|it doesn't|does not|doesn't|it cannot|it can't|cannot|can't|it is not|it isn't|isn't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. It schedules a review. The owner decides the appropriate action separately."
+    }
+   ]
+  },
+  {
+   "title": "Verifying the scope of a check",
+   "questions": [
+    {
+     "id": "Q9",
+     "title": "An absent cache",
+     "prompt": "A cache key is absent from the observation map. Can its match count be reported as zero?",
+     "parts": [
+      {
+       "label": "Report zero?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|nope|it does not|it doesn't|does not|doesn't|it cannot|it can't|cannot|can't|it is not|it isn't|isn't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. There is no observation for that cache, so the count is unknown. Ask for evidence."
+    },
+    {
+     "id": "Q10",
+     "title": "After a restore",
+     "prompt": "Why repeat a check after restoring a snapshot?",
+     "parts": [
+      {
+       "label": "What a restore can do",
+       "check": "patterns",
+       "patterns": [
+        "reintroduc|older|\\bold\\b|stale|restor|bring back|brings back|return|reappear|earlier|new state|changed|differ"
+       ],
+       "sample": "The older copy can reintroduce records"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "An older copy can reintroduce records. The earlier observation does not cover the restored state."
+    }
+   ]
+  }
+ ]
+}

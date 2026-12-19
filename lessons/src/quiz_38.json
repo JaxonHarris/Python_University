@@ -1,0 +1,241 @@
+{
+ "pack": 38,
+ "title": "Incident response",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Detection": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Investigation": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Recovery": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Detecting a change in outcomes",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Label combinations",
+     "prompt": "Two reader versions each have three possible outcomes. How many distinct version-outcome pairs can occur?",
+     "parts": [
+      {
+       "label": "Number of pairs",
+       "check": "patterns",
+       "patterns": [
+        "\\b(6|six)\\b(?!\\.\\d)"
+       ],
+       "sample": "6"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Six. Each version can appear with each of the three outcomes, so 2 × 3 = 6."
+    },
+    {
+     "id": "Q2",
+     "title": "Request tokens as labels",
+     "prompt": "Why keep a unique request token out of the metric labels?",
+     "parts": [
+      {
+       "label": "What a token label would do",
+       "check": "patterns",
+       "patterns": [
+        "series|cardinality|unbounded|without bound|explod|too many|grow|every request|each request|per request"
+       ],
+       "sample": "It creates a separate series per request"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "It can create a separate series for every request, so the number of series grows without bound. A separate diagnostic trace can carry the token."
+    },
+    {
+     "id": "Q3",
+     "title": "Comparing fractions",
+     "prompt": "Which has a higher bad fraction, six of 120 or three of 30?",
+     "parts": [
+      {
+       "label": "Higher bad fraction",
+       "check": "patterns",
+       "patterns": [
+        "(three|\\b3)\\s*(of|/|out of|in)\\s*30\\b|\\bsecond\\b|\\blatter\\b"
+       ],
+       "sample": "3 of 30"
+      },
+      {
+       "label": "Both fractions",
+       "explain": true
+      }
+     ],
+     "model": "Three of 30. It is ten percent, above six of 120 at five percent."
+    },
+    {
+     "id": "Q4",
+     "title": "Small volume",
+     "prompt": "Two failures in nineteen lookups exceed ten percent. Does the lesson alert fire?",
+     "parts": [
+      {
+       "label": "Does it fire?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|it does not|it doesn't|does not|doesn't|nope)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The alert also requires at least twenty requests, and nineteen is too few."
+    }
+   ]
+  },
+  {
+   "title": "Building a timeline",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Tie-breaking",
+     "prompt": "Two events have the same minute and different sequence numbers. What does sorting by both establish?",
+     "parts": [
+      {
+       "label": "What the sort establishes",
+       "check": "patterns",
+       "patterns": [
+        "order|reproducib|repeatab|consistent|determinis|stable"
+       ],
+       "sample": "A reproducible display order"
+      },
+      {
+       "label": "What it cannot establish",
+       "explain": true
+      }
+     ],
+     "model": "A reproducible display order. The tie-break alone cannot establish causality."
+    },
+    {
+     "id": "Q6",
+     "title": "Overlapping events",
+     "prompt": "Why filter by token when events overlap?",
+     "parts": [
+      {
+       "label": "What a time range would do",
+       "check": "patterns",
+       "patterns": [
+        "other|another|different|unrelated|mix|wrong request|misattribut|interleav"
+       ],
+       "sample": "Another request's events would be mixed in"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Another lookup can finish between the target's start and finish. Selecting by time alone can mix requests."
+    },
+    {
+     "id": "Q7",
+     "title": "A competing explanation",
+     "prompt": "A reader change precedes a timeout. What evidence could test a competing load explanation?",
+     "parts": [
+      {
+       "label": "Evidence to compare",
+       "check": "patterns",
+       "patterns": [
+        "queue|traffic|load|volume|demand|burst|requests? (rate|count|per)|throughput|latenc"
+       ],
+       "sample": "Queue depth and traffic across both versions"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Compare queue depth and traffic around the event across both versions. A burst could affect both."
+    }
+   ]
+  },
+  {
+   "title": "Verifying a mitigation",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "An empty window list",
+     "prompt": "Why can `all` on an empty window list mislead the responder?",
+     "parts": [
+      {
+       "label": "What all returns",
+       "check": "patterns",
+       "patterns": [
+        "\\btrue\\b"
+       ],
+       "sample": "True"
+      },
+      {
+       "label": "Why that misleads, and the fix",
+       "explain": true
+      }
+     ],
+     "model": "It returns `True` without testing a single report. Require the expected number of windows as well."
+    },
+    {
+     "id": "Q9",
+     "title": "An incomplete interval",
+     "prompt": "One five-minute interval has 50 entries and 49 final outcomes with zero observed failures. Does it qualify?",
+     "parts": [
+      {
+       "label": "Does it qualify?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|it does not|it doesn't|does not|doesn't|nope)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. One outcome is unaccounted for, so the interval is incomplete."
+    },
+    {
+     "id": "Q10",
+     "title": "Recovery and cause",
+     "prompt": "Two windows pass after the old reader returns. Has the parser been proved responsible?",
+     "parts": [
+      {
+       "label": "Proved responsible?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|it does not|it doesn't|does not|doesn't|nope)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. Recovery supports the mitigation decision, but another change such as lower demand could explain it."
+    }
+   ]
+  }
+ ]
+}

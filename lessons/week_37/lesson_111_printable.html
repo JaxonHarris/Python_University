@@ -19,18 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L111 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L111 · Recover after a lost reply</h1>
-<p>Tuesday, May 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Did the commit happen?</h2>
-<p>A desk reports a timeout after sending R7. The worker may have stopped before commit or lost a reply afterward. Recall which changes survive rollback. Today you will use a receipt to choose a recovery path and test the difference between those two failures.</p>
-<h2>3–9 min · Look for evidence</h2>
-<p>Consider a single worker with a healthy connection and no unfinished transaction. If an interruption rolled back all changes, there is no receipt and the command can be processed again. If the transaction committed and only the reply was lost, the receipt supplies the original outcome. Compare the payload before returning it.</p>
-<p>If the ledger itself is unavailable, absence of evidence cannot establish that the key is new. Pause and reconcile. An in-memory exercise can demonstrate a lost reply while the connection stays open. It cannot demonstrate durability through a process crash.</p>
-<h2>9–16 min · Recover a committed result</h2>
-<p>Here the earlier transaction has finished. We model the reply loss by ignoring the original result and reading the receipt again. Predict both lookups.</p>
+<div>
+  <p>Python University · Pack 37 · Lesson 111 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 111: Recover after a lost reply</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_111_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue May 25, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 109 (identifying a repeated command), Lesson 110 (committing related writes together) and SQL <code>SELECT</code> with <code>fetchone()</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a failure before <code>COMMIT</code> from a reply lost after <code>COMMIT</code>.</li>
+    <li>Use a stored receipt as evidence to choose a recovery path.</li>
+    <li>Bind a value to a <code>?</code> placeholder with a one-element tuple, and explain why the comma matters.</li>
+    <li>State the assumptions under which a missing receipt means a key is new.</li>
+    <li>Write a replay test that checks stored state, not just return values.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 110, the decrement ran after <code>BEGIN</code>, and the duplicate <code>INSERT</code> then raised <code>IntegrityError</code>. What did the final <code>print</code> show for bin A, and why?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: did the commit happen?</h2>
+  <p>A desk reports a timeout after sending R7, a request to reserve Elm. From the desk's side, two very different failures look identical. The worker may have stopped <strong>before</strong> <code>COMMIT</code>, so nothing happened. Or it may have committed and then lost the reply <strong>afterward</strong>, so the reservation exists and only the answer went missing.</p>
+  <p>Recall which changes survive a rollback: none of the work done since <code>BEGIN</code>. Today you'll use a receipt to choose a recovery path, and test the difference between those two failures.</p>
+  <h2>1 · Look for evidence</h2>
+  <p>Consider a single worker with a healthy connection and no unfinished transaction. The worker can't remember what happened to the lost attempt, but the ledger can:</p>
+  <ul>
+    <li>If an interruption rolled back all changes, there is no receipt, and stock is unchanged. The command can be processed again.</li>
+    <li>If the transaction committed and only the reply was lost, the receipt supplies the original outcome. Compare the stored payload with the incoming one before returning it: the same item means a replay, and a different item means a conflict.</li>
+  </ul>
+  <p>Lesson 110's transaction is what makes this evidence trustworthy. Because the stock change and the receipt commit together, "no receipt" also means "no stock change".</p>
+  <p>If the ledger itself is unavailable, absence of evidence cannot establish that the key is new. A failed query is not an empty result. Pause and reconcile instead of processing the command again.</p>
+  <p>An in-memory exercise can demonstrate a lost reply while the connection stays open. It cannot demonstrate durability through a process crash: when the process ends, the connection closes and the in-memory database is gone.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>R7 arrives again, and the healthy ledger holds a receipt <code>("Elm", "reserved")</code> for R7. The retry also asks for Elm. What should the worker do?</p>
+      <span class="opt">Return <code>reserved</code> from the receipt, with no new stock change</span>
+      <span class="opt">Decrement stock again, because the desk never got a reply</span>
+      <span class="opt">Reject it as a conflict</span>
+      
+    </div>
+    <div class="q">
+      <p>The query for R7's receipt raises an error because the ledger is unreachable. What should the worker conclude?</p>
+      <span class="opt">Nothing yet: it can't tell whether R7 is new, so it should pause and reconcile</span>
+      <span class="opt">R7 is new, because no receipt was found</span>
+      <span class="opt">R7 is a replay, because the desk is retrying</span>
+      
+    </div>
+  <h2>2 · Recover a committed result</h2>
+  <p>Here the earlier transaction has finished. We model the reply loss by ignoring the original result and reading the receipt again. Predict both lookups.</p>
 <pre>import sqlite3
 
 db = sqlite3.connect(":memory:", isolation_level=None)
@@ -41,16 +82,109 @@ for key in ["R7", "R8"]:
     row = db.execute(query, (key,)).fetchone()
     print(row)
 db.close()</pre>
-<p>The first lookup yields the stored pair. The second returns None. The comma in (key,) makes a one-element tuple for the placeholder. Binding keeps the SQL structure separate from the supplied value. A missing row here indicates a new key only under the healthy-ledger assumptions.</p>
-<h2>16–22 min · Locate the interruption</h2>
-<p>Sketch a timeline with BEGIN, decrement, receipt insert, COMMIT and send. Place a failure marker between decrement and insert. Then move it between COMMIT and send. For each placement, list stock, receipt count and the first step on retry. Assume explicit rollback for the earlier failure.</p>
-<h2>22–28 min · Write a replay test</h2>
-<p>Use an in-memory receipt table. Write a helper that retrieves an outcome for the same item and raises ValueError for a mismatch. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone cannot detect a repeated stock decrement.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain what can be promised about stock and receipts in one transaction. Why would sending a notification after commit require separate recovery reasoning?</p>
-<p>Save your answer as <code>lesson_111_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first lookup yields the stored pair, printed as the tuple <code>('Elm', 'reserved')</code>. The second returns <code>None</code>, because no row matches R8 and <code>fetchone()</code> returns <code>None</code> when there are no more rows.</p>
+  <p>The comma in <code>(key,)</code> makes a one-element tuple for the placeholder. Without it, <code>(key)</code> is just the string <code>"R7"</code>, and <code>sqlite3</code> treats a string as a sequence of characters: two values for one <code>?</code>, so it raises <code>ProgrammingError</code> about the number of bindings. Binding keeps the SQL structure separate from the supplied value: the key is never pasted into the SQL text, so a strange key can't change what the query means.</p>
+  <p>A missing row here indicates a new key only under the healthy-ledger assumptions from Section 1.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does the second loop pass print?</p>
+      <span class="opt"><code>None</code>: no receipt row has the key R8</span>
+      <span class="opt">An empty tuple <code>()</code></span>
+      <span class="opt">A <code>KeyError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What happens if <code>(key,)</code> is written as <code>(key)</code> for the key <code>"R7"</code>?</p>
+      <span class="opt"><code>ProgrammingError</code>: the string supplies two bindings for one placeholder</span>
+      <span class="opt">It works the same, because the parentheses make a tuple</span>
+      <span class="opt">The query matches keys starting with R</span>
+      
+    </div>
+  <h2>3 · Locate the interruption</h2>
+  <p>Sketch a timeline with five steps: <code>BEGIN</code>, decrement, receipt insert, <code>COMMIT</code> and send. Place a failure marker between the decrement and the insert. Then move it between <code>COMMIT</code> and send. For each placement, list the stock, the receipt count and the first step on retry. Assume an explicit rollback for the earlier failure.</p>
+  <table>
+    <tr><th>Failure point</th><th>Stock</th><th>Receipts</th><th>First step on retry</th></tr>
+    <tr><td>between decrement and insert</td><td>unchanged</td><td>0</td><td>look up the key, find nothing, process again</td></tr>
+    <tr><td>between <code>COMMIT</code> and send</td><td>one lower</td><td>1</td><td>look up the key, return the stored outcome</td></tr>
+  </table>
+  <p>In both cases the desk saw the same timeout. Only the ledger tells them apart.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The worker fails between <code>COMMIT</code> and send. Which changes survive?</p>
+      <span class="opt">Both the stock decrement and the receipt</span>
+      <span class="opt">Neither: the reply was never sent</span>
+      <span class="opt">Only the receipt</span>
+      
+    </div>
+  <h2>4 · Worked example: where did the failure happen?</h2>
+  <p><code>attempt</code> runs the reservation in one transaction and can fail at either point on the timeline. After each attempt, the code reads the ledger the way a retry would. Predict both lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: where did the failure happen?
+import sqlite3
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python 3.12 · SQLite parameter binding</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def setup():
+    db = sqlite3.connect(&quot;:memory:&quot;, isolation_level=None)
+    db.execute(&quot;CREATE TABLE stock(item TEXT PRIMARY KEY, qty INTEGER)&quot;)
+    db.execute(&quot;CREATE TABLE receipt(k TEXT PRIMARY KEY, item TEXT, result TEXT)&quot;)
+    db.execute(&quot;INSERT INTO stock VALUES (&#x27;Elm&#x27;, 2)&quot;)
+    return db
+
+def attempt(db, fail_at):
+    db.execute(&quot;BEGIN&quot;)
+    try:
+        db.execute(&quot;UPDATE stock SET qty = qty - 1 WHERE item = ?&quot;, (&quot;Elm&quot;,))
+        if fail_at == &quot;before insert&quot;:
+            raise RuntimeError(&quot;worker stopped&quot;)
+        db.execute(&quot;INSERT INTO receipt VALUES (?, ?, ?)&quot;, (&quot;R7&quot;, &quot;Elm&quot;, &quot;reserved&quot;))
+        db.execute(&quot;COMMIT&quot;)
+    except RuntimeError:
+        db.execute(&quot;ROLLBACK&quot;)
+        return None
+    if fail_at == &quot;before send&quot;:
+        return None  # committed, but the reply was lost
+    return &quot;reserved&quot;
+
+for fail_at in [&quot;before insert&quot;, &quot;before send&quot;]:
+    db = setup()
+    reply = attempt(db, fail_at)
+    qty = db.execute(&quot;SELECT qty FROM stock WHERE item = ?&quot;, (&quot;Elm&quot;,)).fetchone()[0]
+    row = db.execute(&quot;SELECT item, result FROM receipt WHERE k = ?&quot;, (&quot;R7&quot;,)).fetchone()
+    retry = &quot;process again&quot; if row is None else &quot;return &quot; + row[1]
+    print(f&quot;{fail_at}: reply={reply} qty={qty} receipt={row} retry={retry}&quot;)
+    db.close()</pre>
+      <div> </div>
+      
+    </div>
+  <p>Both attempts give the desk the same thing: <code>reply=None</code>. The ledger is different. The early failure rolled back, so stock is still 2, no receipt exists, and processing again is safe. The late failure committed, so stock is 1 and the receipt holds the original outcome, which the retry returns without a second decrement.</p>
+  <p>Now add <code>"none"</code> to the list of failure points, so one attempt succeeds, and predict its line before you run it.</p>
+  <h2>5 · Recovery on one card</h2>
+  <table>
+    <tr><th>Evidence on a healthy ledger</th><th>What happened</th><th>Retry does</th></tr>
+    <tr><td>no receipt for the key</td><td>rolled back, or never started</td><td>process the command</td></tr>
+    <tr><td>receipt with the same item</td><td>committed; reply lost</td><td>return the stored outcome</td></tr>
+    <tr><td>receipt with a different item</td><td>key names another action</td><td>reject as a conflict</td></tr>
+    <tr><td>ledger unavailable</td><td>unknown</td><td>pause and reconcile</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a timeout tells you nothing about the commit. Look up the receipt with a bound key, and trust a missing row only when the ledger is healthy.</strong></p>
+  <p><strong>Independent practice</strong> Use an in-memory receipt table. Write a helper that retrieves the stored outcome for the same item and raises <code>ValueError</code> for a mismatched item. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone cannot detect a repeated stock decrement: a worker that wrongly decremented twice would still reply <code>reserved</code> both times, so the test must also check stock and the receipt count.</p>
+    <div class="q">
+      <p>A test calls the reservation twice with the same key and checks that both replies are <code>reserved</code>. What can this test miss?</p>
+      <span class="opt">A second stock decrement: both replies look the same either way</span>
+      <span class="opt">A conflict: the replies would differ</span>
+      <span class="opt">Nothing: matching replies prove idempotence</span>
+      
+    </div>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain what can be promised about stock and receipts in one transaction. Why would sending a notification after commit require separate recovery reasoning?</strong> Save your answer to <code>submissions/lesson_111_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">How to use placeholders to bind values in SQL queries</a> in the <code>sqlite3</code> documentation. Find why the page warns against building SQL with string formatting, and how a sequence of values matches <code>?</code> placeholders. Pairs with Section 2.</p>
+  <p><strong>Coming up:</strong> HW-040, replaying a ticket request, is due <strong>Wed May 26, 11:59 p.m. CT</strong>. The Pack 37 lab, a Meridian reservation ledger, and the Pack 37 quiz are on <strong>Sat Sep 11</strong>. Pack 38 starts on Wed May 26 with <a href="../week_38/class_112.html">Lesson 112: detect a change in outcomes</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python 3.12 · SQLite parameter binding</a></p>
+</div>
+
+
+</body></html>

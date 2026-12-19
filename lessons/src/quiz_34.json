@@ -1,0 +1,241 @@
+{
+ "pack": 34,
+ "title": "Bounded queues",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Rates": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Order": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Overflow": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Arrivals, service and throughput",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Service before arrival",
+     "prompt": "An empty line receives four requests on its only tick. With unlimited space and one worker, how many finish?",
+     "parts": [
+      {
+       "label": "Requests finished",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(0|zero|none|no requests?|nothing|no one)\\b(?!\\.\\d)"
+       ],
+       "sample": "0"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Zero. Service happens before the four arrivals on that tick, so the worker finds an empty line."
+    },
+    {
+     "id": "Q2",
+     "title": "Measured throughput",
+     "prompt": "What was throughput if seven requests completed in ten one-second ticks?",
+     "parts": [
+      {
+       "label": "Throughput",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])0?\\.70?\\b(?!\\d)|\\b7\\s*/\\s*10\\b|seven tenths|seven per ten"
+       ],
+       "sample": "0.7 per second"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "0.7 completions per second. Divide the actual completions by the duration: 7 / 10."
+    },
+    {
+     "id": "Q3",
+     "title": "Bursts and average load",
+     "prompt": "Can a burst leave a backlog despite average arrivals below capacity?",
+     "parts": [
+      {
+       "label": "Can it?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(yes|y|true|it does|it should|should|it can|can|yep)\\b"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Yes. Service slots that sat idle earlier cannot be used to process requests that arrive later in a burst."
+    }
+   ]
+  },
+  {
+   "title": "Waits and FIFO order",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Wait of a completed request",
+     "prompt": "A request arrives at tick 2 and finishes at tick 6. What wait belongs in the completed sample?",
+     "parts": [
+      {
+       "label": "Wait",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])(4|four)\\b(?!\\.\\d)"
+       ],
+       "sample": "4 ticks"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Four ticks. Subtract the arrival tick from the completion tick: 6 - 2."
+    },
+    {
+     "id": "Q5",
+     "title": "Serving the oldest request",
+     "prompt": "Which removal serves the oldest request if arrivals append at the right of a deque?",
+     "parts": [
+      {
+       "label": "Removal",
+       "check": "patterns",
+       "patterns": [
+        "popleft"
+       ],
+       "sample": "popleft()"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Use `popleft()`. The earliest remaining item sits at the left end."
+    },
+    {
+     "id": "Q6",
+     "title": "Departure IDs",
+     "prompt": "Why track departure IDs if the wait histogram is already correct?",
+     "parts": [
+      {
+       "label": "What the IDs check",
+       "check": "patterns",
+       "patterns": [
+        "order|fifo|first[- ]in|label|identical|same wait|simultaneous|which request|who (left|departed)"
+       ],
+       "sample": "They verify the departure order"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Different service orders can produce identical waits when requests arrive together. Checking the labels verifies FIFO order."
+    }
+   ]
+  },
+  {
+   "title": "Capacity and overflow",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "A full line of two",
+     "prompt": "A line of capacity two holds A and B. At the next tick one worker serves and C arrives. Who remains?",
+     "parts": [
+      {
+       "label": "Who remains, in order",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*b\\W+(then\\W+|and\\W+|followed by\\W+)?c\\W*$"
+       ],
+       "sample": "B, C"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "B then C. A is served and leaves before C arrives and takes the free slot."
+    },
+    {
+     "id": "Q8",
+     "title": "Rejecting with maxlen",
+     "prompt": "What can go wrong if append on a full deque with maxlen is used to reject new arrivals?",
+     "parts": [
+      {
+       "label": "What goes wrong",
+       "check": "patterns",
+       "patterns": [
+        "evict|drop|discard|lose|lost|remov|push(ed|es)? out|overwrit|oldest|first item|left"
+       ],
+       "sample": "The oldest item is silently evicted"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The new item is kept and the oldest item is silently evicted from the other end. Check for space explicitly to protect waiting work."
+    },
+    {
+     "id": "Q9",
+     "title": "Conservation of requests",
+     "prompt": "Start empty with ten arrivals, six completions and one rejection. How many remain?",
+     "parts": [
+      {
+       "label": "Requests remaining",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])(3|three)\\b(?!\\.\\d)"
+       ],
+       "sample": "3"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Three. Subtract completions and rejections from arrivals: 10 - 6 - 1."
+    },
+    {
+     "id": "Q10",
+     "title": "A larger queue",
+     "prompt": "A larger queue reduces drops but completions per tick stay flat. What tradeoff should the director inspect?",
+     "parts": [
+      {
+       "label": "What to inspect",
+       "check": "patterns",
+       "patterns": [
+        "wait|latenc|delay|backlog|queue length|time in (the )?queue|longer"
+       ],
+       "sample": "Waiting times and the ending backlog"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Inspect waits and the ending backlog. Extra storage can delay work without increasing service capacity."
+    }
+   ]
+  }
+ ]
+}

@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L122 · Calculate the review date</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L122 · Calculate the review date</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 41</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L122 · Calculate the review date</h1>
-<p>Thursday, Jun 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Exactly seven days</h2>
-<p>A diagnostic record was created on June 1. A fictional rule schedules review seven calendar days after creation. Which day first qualifies? Today you will implement an inclusive date boundary and test it across a change of month.</p>
-<h2>3–9 min · Specify the start and end</h2>
-<p>A retention rule needs a purpose, a starting event, a period, an action and an owner. For this exercise the desk lead reviews diagnostic entries on or after their due date. The creation date is day zero. A copied entry keeps its original creation date. Copying it later does not restart this clock.</p>
-<p>Use civil dates on the library’s calendar. These inputs already represent local dates. We are counting calendar days. A rule about exactly 168 elapsed hours would require a different representation and careful handling of clock changes.</p>
-<h2>9–16 min · Cross a calendar boundary</h2>
-<p>Predict the due date before running the code. The year 2028 includes February 29. Check which comparison first returns True.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 41 · Lesson 122 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 122: Calculate the review date</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_122_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jun 10, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 121 (projecting a minimal report), Lesson 118 (following a field through copies) and Lesson 113 (building a timeline from events). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State a retention rule's purpose, starting event, period, action and owner.</li>
+    <li>Compute a due date with <code>date + timedelta(days=n)</code>, counting the creation date as day zero.</li>
+    <li>Choose <code>&gt;=</code> for an inclusive boundary and explain the day lost with <code>&gt;</code>.</li>
+    <li>Cross month, leap-day and year boundaries without counting by hand.</li>
+    <li>Explain why calendar days and elapsed hours are different rules, and why a copy keeps the original creation date.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;bool|true&quot;, &quot;type|subclass|exact|isinstance&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 121, <code>staffing</code> rejected <code>{"branch": "Bay", "visits": True}</code>. Why does <code>True</code> fail the check, even though <code>isinstance(True, int)</code> is <code>True</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>True</code> is a <strong><code>bool</code></strong>, and <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>. The check <code>type(count) is not int</code> compares the <strong>exact type</strong>, and <code>type(True)</code> is <code>bool</code>, so <code>staffing</code> raises <code>ValueError("visits")</code> instead of reporting one visit.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: exactly seven days</h2>
+  <p>A diagnostic record was created on June 1. A fictional Meridian rule schedules a review seven calendar days after creation. Which day first qualifies: June 7, June 8 or June 9? Write your answer down before you read on.</p>
+  <p>Lesson 121 kept the staffing report small, but the source rows still exist, and so do their copies. Today you'll implement an <strong>inclusive</strong> date boundary and test it across a change of month.</p>
+  <h2>1 · Specify the start and end</h2>
+  <p>A retention rule needs five parts: a <strong>purpose</strong>, a <strong>starting event</strong>, a <strong>period</strong>, an <strong>action</strong> and an <strong>owner</strong>. For this exercise the desk lead reviews diagnostic entries on or after their due date.</p>
+  <ul>
+    <li>The creation date is <strong>day zero</strong>. Day one is the next calendar day.</li>
+    <li>A copied entry keeps its <strong>original</strong> creation date. Copying it later, or capturing it in a snapshot, does not restart this clock; otherwise every copy would quietly extend the period.</li>
+    <li>Reaching the due date makes the record <strong>due for review</strong>. It does not decide or perform any action. The owner decides the appropriate action separately.</li>
+  </ul>
+  <p>Use civil dates on the library's calendar. These inputs already represent local dates, and we are counting <strong>calendar days</strong>. In Python, a <code>date</code> minus a <code>date</code> gives a <code>timedelta</code>, and a <code>date</code> plus <code>timedelta(days=n)</code> gives the date <code>n</code> calendar days later, with month lengths and leap years handled for you.</p>
+  <p>A rule about exactly 168 elapsed hours would need a different representation: points in time, not calendar dates, with careful handling of clock changes. On the day Chicago springs forward, the local calendar day has only 23 hours, so "seven days" and "168 hours" can end at different local times. The rule must say which unit it means.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Creation is June 1 and day zero. When does a seven-day review first become due?</p>
+      <span class="opt" data-correct="1">June 8: seven calendar days after June 1, and the boundary is inclusive</span>
+      <span class="opt">June 7: June 1 is day one</span>
+      <span class="opt">June 9: the full seventh day must pass first</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A record created on June 1 is copied into a snapshot on June 5. Under today's rule, when is the snapshot's copy due for review?</p>
+      <span class="opt" data-correct="1">June 8: the copy keeps the original creation date</span>
+      <span class="opt">June 12: seven days after the snapshot</span>
+      <span class="opt">Never: snapshots are outside the rule</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Cross a calendar boundary</h2>
+  <p>Predict the due date before running the code. The year 2028 includes February 29. Check which comparison first prints <code>True</code>.</p>
 <pre>from datetime import date, timedelta
 
 created = date(2028, 2, 27)
@@ -33,41 +118,219 @@ due = created + timedelta(days=2)
 print(due)
 for today in [date(2028, 2, 28), due, date(2028, 3, 1)]:
     print(today &gt;= due)</pre>
-<p>Day one is February 28 and day two is February 29. The comparison is false before the due date and true on and after it. A strict greater-than check would silently defer the first review by a day.</p>
-<h2>16–22 min · Find the policy gaps</h2>
-<p>Compare two records created on the same date. One supports incident diagnosis, the other prevents duplicate reservations. Their useful lifetimes can differ. Removing a receipt too soon can allow an old command to be processed twice. Ask each owner which event starts the clock and what evidence is needed before changing the period.</p>
-<h2>22–28 min · Build a dry run</h2>
-<p>Write a function taking an original creation date, a nonnegative integer period and an evaluation date. Return a Boolean indicating whether review is due. Refuse future creation dates and negative periods. Try zero days, a month boundary and a copy created a week later than its source. Leave every record unchanged.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a date pair that distinguishes inclusive from exclusive review. Explain why reaching a review date alone does not demonstrate that any action was completed.</p>
-<p>Save your answer as <code>lesson_122_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/datetime.html#timedelta-objects">Python 3.12 · timedelta objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_122_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The output is <code>2028-02-29</code>, then <code>False</code>, <code>True</code>, <code>True</code>. Day one is February 28 and day two is February 29. The comparison is false before the due date and true on and after it.</p>
+  <p>A strict greater-than check, <code>today &gt; due</code>, would print <code>False</code> on February 29 itself and silently defer the first review by a day. In a rule that says "on or after", <code>&gt;=</code> is the correct operator.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>date(2027, 2, 27) + timedelta(days=2)</code> give? 2027 is not a leap year.</p>
+      <span class="opt" data-correct="1"><code>2027-03-01</code></span>
+      <span class="opt"><code>2027-02-29</code></span>
+      <span class="opt">A <code>ValueError</code>, because February has no 29th</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>With <code>today &gt; due</code> instead of <code>today &gt;= due</code>, what does the loop print?</p>
+      <span class="opt" data-correct="1"><code>False</code>, <code>False</code>, <code>True</code>: the due date itself no longer qualifies</span>
+      <span class="opt"><code>False</code>, <code>True</code>, <code>True</code>, as before</span>
+      <span class="opt"><code>True</code>, <code>True</code>, <code>True</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Find the policy gaps</h2>
+  <p>Compare two records created on the same date. One supports <strong>incident diagnosis</strong>; the other prevents <strong>duplicate reservations</strong>. Their useful lifetimes can differ. Removing a receipt too soon can allow an old command to be processed twice, so a short period is not automatically the safer one.</p>
+  <p>Ask each owner three questions: which event starts the clock, which unit the period uses, and what evidence is needed before changing the period. Write the answers down as part of the rule, not as comments in someone's code.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Today is a record's due date. What does that establish?</p>
+      <span class="opt" data-correct="1">The record is due for review; the owner still decides what, if anything, to do</span>
+      <span class="opt">The record must be deleted today</span>
+      <span class="opt">The record has already been reviewed</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>What does <code>date(2028, 3, 1) - date(2028, 2, 27)</code> give?</p>
+      <span class="opt" data-correct="1"><code>timedelta(days=3)</code></span>
+      <span class="opt"><code>timedelta(days=2)</code></span>
+      <span class="opt">The integer <code>3</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a dry-run review check</h2>
+  <p><code>review_due</code> takes an original creation date, a nonnegative integer period and an evaluation date, and returns a Boolean. It refuses a negative period, a Boolean period and a creation date after the evaluation date. It reads its inputs and changes nothing. Predict all nine lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a dry-run review check across boundaries
+from datetime import date, timedelta
+
+def review_due(created, period, today):
+    if type(period) is not int or period &lt; 0:
+        raise ValueError("period")
+    if created &gt; today:
+        raise ValueError("created after today")
+    return today &gt;= created + timedelta(days=period)
+
+created = date(2027, 6, 1)
+due = created + timedelta(days=7)
+print("due", due)
+for today in [date(2027, 6, 7), due, date(2027, 6, 9)]:
+    print(today, review_due(created, 7, today), today &gt; due)
+print("year end", review_due(date(2027, 12, 28), 7, date(2028, 1, 4)))
+print("zero days", review_due(created, 0, created))
+for args in [(created, -1, due), (date(2027, 6, 9), 7, due)]:
+    try:
+        review_due(*args)
+    except ValueError as err:
+        print("refused:", err)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The three middle lines answer today's opening question: June 8 is the first day <code>review_due</code> returns <code>True</code>, while the strict <code>&gt;</code> column lags one day behind. A record created on December 28 is due on January 4 of the next year, and <code>timedelta</code> crosses the year without help. A zero-day period is due on the creation date itself. The last two lines show the guards: a negative period, and a creation date after the evaluation date, are refused instead of producing a misleading <code>False</code>.</p>
+  <p>Now add a copy made on June 5 from the June 1 record. Predict what <code>review_due(date(2027, 6, 5), 7, due)</code> returns, and explain why passing the copy date instead of the original creation date breaks the rule.</p>
+  <h2>5 · Review dates on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Why does <code>review_due</code> check <code>type(period) is not int</code> instead of <code>isinstance(period, int)</code>?</p>
+      <span class="opt" data-correct="1">So that <code>True</code> and <code>False</code> are refused, since <code>bool</code> is a subclass of <code>int</code></span>
+      <span class="opt">Because <code>isinstance</code> does not work with integers</span>
+      <span class="opt">So that <code>7.0</code> is accepted</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code or rule</th><th>Why it matters</th></tr>
+    <tr><td>day zero</td><td>the creation date itself</td><td>day one is the next calendar day</td></tr>
+    <tr><td>due date</td><td><code>created + timedelta(days=period)</code></td><td>months, leap days and years handled for you</td></tr>
+    <tr><td>inclusive boundary</td><td><code>today &gt;= due</code></td><td><code>&gt;</code> defers the first review by a day</td></tr>
+    <tr><td>copies</td><td>keep the original creation date</td><td>a copy cannot extend the period</td></tr>
+    <tr><td>units</td><td>calendar days or elapsed hours, stated</td><td>clock changes make them differ</td></tr>
+    <tr><td>due</td><td>schedules a review</td><td>the owner decides any action separately</td></tr>
+  </table>
+  <p>The rule for the day: <strong>count from the original creation date as day zero, compare with <code>&gt;=</code>, and treat a due date as a reason to review, not as proof that anything was done.</strong></p>
+  <p><strong>Independent practice</strong> Write your own <code>review_due</code> without looking at the worked example. Test a zero-day period, a month boundary, February 29 in 2028, a negative period and a creation date in the future. Then test a copy created a week later than its source, passing the source's creation date, and confirm that the copy is due on the same day. Leave every input unchanged, and print only Booleans and dates.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a date pair that distinguishes inclusive from exclusive review. Explain why reaching a review date alone does not demonstrate that any action was completed.</strong> Save your answer to <code>submissions/lesson_122_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/datetime.html#timedelta-objects">timedelta objects</a> in the <code>datetime</code> documentation. Find the three units a <code>timedelta</code> stores internally and how arguments such as <code>weeks</code> or <code>hours</code> are converted into them, then scan the table of supported operations. Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-044, the staffing projection, is due <strong>Mon Jun 14, 11:59 p.m. CT</strong>. On Fri Jun 11, finish the pack with <a href="class_123.html">Lesson 123: verify the scope of a check</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/datetime.html#timedelta-objects">Python 3.12 · timedelta objects</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "122";
+  const traces = ["due 2027-06-08\n2027-06-07 False False\n2027-06-08 True False\n2027-06-09 True True\nyear end True\nzero days True\nrefused: period\nrefused: created after today\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 122, "total": 147, "pack": 41, "guide": "lessons/week_41/README.md", "prev": {"short": "L121", "title": "L121 · Project a minimal report", "path": "lessons/week_41/class_121.html"}, "next": {"short": "L123", "title": "L123 · Verify the scope of a check", "path": "lessons/week_41/class_123.html"}, "task": null} replaced by that lesson's place in the course. */

@@ -1,31 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L121 · Project a minimal report</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L121 · Project a minimal report</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 41</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L121 · Project a minimal report</h1>
-<p>Wednesday, Jun 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The smaller report</h2>
-<p>Recall the difference between an optional permitted field and a required one. Meridian needs only a branch code and visit count to staff the desk tomorrow. Today you will build a new report row that carries exactly those fields and rejects misleading values.</p>
-<h2>3–9 min · Start from the decision</h2>
-<p>Data minimization asks what information is necessary for the intended task. Start with the output the analyst needs and work backward. If daily totals suffice, the report should not carry event-level tokens. Where possible, compute totals near the source so the analyst never receives individual events.</p>
-<p>Projection selects fields. Aggregation combines observations. Selecting branch and visits from an already summarized record is projection. Counting individual visits per branch is aggregation. A projection alone cannot turn raw events into a reliable daily total.</p>
-<h2>9–16 min · Select the permitted shape</h2>
-<p>The source has already counted the visits. Predict what happens to a newly introduced source field. Then decide whether a Boolean count should pass.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 41 · Lesson 121 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 121: Project a minimal report</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_121_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jun 9, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 119 (required and permitted fields), Lesson 120 (distinctive combinations) and Lesson 118 (following a field through copies). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Start a report from the decision it supports and work backward to the fields it needs.</li>
+    <li>Tell projection, which selects fields, from aggregation, which combines observations.</li>
+    <li>Build a new report row with a dictionary comprehension over an approved list of field names.</li>
+    <li>Reject a missing, Boolean, text or negative count, and an unrecognized branch, without printing the whole record.</li>
+    <li>Test the entire output dictionary and confirm that the source row is unchanged.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;two|2&quot;, &quot;\\bno\\b|not|doesn|isn|never|row|event&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 120, four invented events were grouped first by branch and then by the <code>(branch, shift)</code> pair. How many singleton groups did the pair grouping produce, and does a singleton prove that exactly one person is involved?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Grouping by branch gave two groups of two, but grouping by the <strong>pair</strong> gave <strong>two singleton groups</strong> (<code>Bay AM</code> and <code>Bay PM</code>) and one pair at Hill. A singleton is one <strong>row</strong> in the sample, so it does <strong>not</strong> prove that one person is involved: one visitor could produce many events, and the count is only a prompt for review.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: the smaller report</h2>
+  <p>Lesson 119 separated an <strong>optional permitted</strong> field, which a rule allows but a report may not need, from a <strong>required</strong> field, which the report cannot do without. Meridian Library needs only a branch code and a visit count to staff the desk tomorrow. Nothing else in the source row helps that decision.</p>
+  <p>Today you'll build a new report row that carries exactly those two fields and rejects values that would mislead the person planning the desk.</p>
+  <h2>1 · Start from the decision</h2>
+  <p><strong>Data minimization</strong> asks what information is necessary for the intended task. Start with the output the analyst needs and work backward. If daily totals are enough to plan staffing, the report should not carry event-level tokens. Where possible, compute the totals near the source, so the analyst never receives individual events at all.</p>
+  <p>Two operations are easy to confuse:</p>
+  <ul>
+    <li><strong>Projection</strong> selects fields. Taking <code>branch</code> and <code>visits</code> from a record that is already a daily summary is projection: one row in, one smaller row out.</li>
+    <li><strong>Aggregation</strong> combines observations. Counting individual visit events per branch is aggregation: many rows in, one total per group out.</li>
+  </ul>
+  <p>A projection alone cannot turn raw events into a reliable daily total. If the rows you receive are individual events, you need to count or sum them first, and that step belongs as close to the source as the owner allows.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Thirty event rows, each with a branch and a token, become one visit count per branch. Which operation is that?</p>
+      <span class="opt" data-correct="1">Aggregation: it combines many observations into one summary per group</span>
+      <span class="opt">Projection: it selects the <code>branch</code> field</span>
+      <span class="opt">Neither: counting is only a reporting format</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A daily summary row already holds <code>branch</code>, <code>visits</code> and <code>trace</code>. Keeping only <code>branch</code> and <code>visits</code> is which operation?</p>
+      <span class="opt" data-correct="1">Projection: it selects fields from one row</span>
+      <span class="opt">Aggregation: it reduces the size of the row</span>
+      <span class="opt">Data minimization, which replaces both operations</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Select the permitted shape</h2>
+  <p>The source below has already counted the visits. Predict what happens to the <code>trace</code> field, then decide whether a Boolean count should pass. Predict both printed lines.</p>
 <pre>def staffing(row):
     if row.get("branch") not in ("Bay", "Hill"):
         raise ValueError("branch")
@@ -38,41 +122,225 @@ source = {"branch": "Bay", "visits": 0, "trace": "T7"}
 report = staffing(source)
 print(report)
 print("trace" in source, "trace" in report)</pre>
-<p>Zero visits is valid. The original trace remains in the source only. Selecting fields by name keeps later additions out of this report. An exact integer check also rejects True. The new dictionary contains immutable scalar values. If you selected a whole nested dictionary, it might still carry unnecessary detail.</p>
-<h2>16–22 min · Challenge the input</h2>
-<p>Trace an absent count, the string zero and an unrecognized branch. Identify where each fails. A missing count does not mean the desk received no visits. A new legitimate branch may require an owner to update the directory. Propose a diagnostic message that identifies a failing field without printing the entire record.</p>
-<h2>22–28 min · Write a report test</h2>
-<p>Create a test that adds an unexpected field, checks the entire output dictionary and verifies that the source remains unchanged. Then test a branch whose value is a sentence. Explain why checking just the output key set would miss this error.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Distinguish projection from aggregation in one example. Give one reason the original source still needs a separate retention decision.</p>
-<p>Save your answer as <code>lesson_121_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries">Python 3.12 · Dictionary comprehensions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_121_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The output is <code>{'branch': 'Bay', 'visits': 0}</code>, then <code>True False</code>. Zero visits is valid: it is a measured count that happens to be zero. The original <code>trace</code> remains in the source only; the report never receives it.</p>
+  <p>The last line is a <strong>dictionary comprehension</strong>. It builds a brand-new dictionary from the names in the tuple, so it lists the fields that may leave, not the ones that must stay behind. A field the source adds next month is simply never selected. Compare a copy-and-delete approach, <code>report = dict(row)</code> followed by <code>del report["trace"]</code>: it removes only the field you knew about, and any new field leaks into the report.</p>
+  <p><code>row.get("visits")</code> returns <code>None</code> when the key is missing, and <code>type(None) is not int</code>, so the check fails safely instead of crashing. An exact type check also rejects <code>True</code>. <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, but <code>type(True)</code> is <code>bool</code>, not <code>int</code>.</p>
+  <p>The new dictionary holds immutable scalar values: a string and an integer. If you selected a whole <strong>nested</strong> dictionary, the comprehension would copy only the outer level. The report would refer to the very same inner dictionary as the source, so it might still carry unnecessary detail, and a change made through either one would show in both.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>staffing({"branch": "Bay", "visits": True})</code> do?</p>
+      <span class="opt" data-correct="1">Raises <code>ValueError("visits")</code>, because <code>type(True)</code> is <code>bool</code>, not <code>int</code></span>
+      <span class="opt">Returns <code>{'branch': 'Bay', 'visits': True}</code></span>
+      <span class="opt">Returns <code>{'branch': 'Bay', 'visits': 1}</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>The source team adds a <code>"phone"</code> field to every row. What does today's <code>staffing</code> return for such a row?</p>
+      <span class="opt" data-correct="1">The same two fields: the comprehension selects only <code>branch</code> and <code>visits</code></span>
+      <span class="opt">A row that also contains <code>phone</code></span>
+      <span class="opt">A <code>KeyError</code>, because <code>phone</code> is not expected</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Challenge the input</h2>
+  <p>Trace three bad inputs through <code>staffing</code> and identify the line where each one fails:</p>
+  <ul>
+    <li><strong>An absent count</strong>, such as <code>{"branch": "Bay"}</code>. <code>row.get("visits")</code> gives <code>None</code>, and the type check raises <code>ValueError("visits")</code>. A missing count does not mean the desk received no visits: missing says the measurement is unknown, while zero asserts a measured absence. Substituting zero would plan staffing on a number nobody observed.</li>
+    <li><strong>The string zero</strong>, <code>"0"</code>. It looks like a count, but its type is <code>str</code>, so the same check rejects it. Converting text is a separate, explicit decision for the source owner.</li>
+    <li><strong>An unrecognized branch</strong>, such as <code>"Pier"</code>. The first check raises <code>ValueError("branch")</code>. A new branch may be perfectly legitimate, but adding it is a change to the approved directory, which its owner must make. The function should not guess.</li>
+  </ul>
+  <p>When a row fails, the person fixing it needs to know <strong>which field</strong> failed, not the whole record. Propose a diagnostic message that names the failing field and, at most, the field names present, without printing any values such as a trace token.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p><code>staffing({"branch": "Bay"})</code> runs. What happens?</p>
+      <span class="opt" data-correct="1"><code>ValueError("visits")</code>: the missing count is unknown, not zero</span>
+      <span class="opt">It returns <code>{'branch': 'Bay', 'visits': 0}</code></span>
+      <span class="opt">A <code>KeyError</code> from the comprehension</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A row selects a nested field, <code>{"desk": {"staff": ["Ana"]}}</code>, with the same comprehension style. After <code>report = {k: row[k] for k in ("desk",)}</code>, what is <code>report["desk"] is row["desk"]</code>?</p>
+      <span class="opt" data-correct="1"><code>True</code>: only the outer dictionary is new, so the inner one is shared</span>
+      <span class="opt"><code>False</code>: a comprehension copies every level</span>
+      <span class="opt">An error: nested values cannot be selected</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: one projection, five incoming rows</h2>
+  <p>The same <code>staffing</code> function now meets five rows. Each failure prints the reason and only the <strong>names</strong> of the fields present. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: one projection, five incoming rows
+def staffing(row):
+    if row.get("branch") not in ("Bay", "Hill"):
+        raise ValueError("branch")
+    count = row.get("visits")
+    if type(count) is not int or count &lt; 0:
+        raise ValueError("visits")
+    return {k: row[k] for k in ("branch", "visits")}
+
+cases = [
+    {"branch": "Hill", "visits": 4, "token": "Q1"},
+    {"branch": "Bay", "visits": True},
+    {"branch": "Bay", "visits": "0"},
+    {"branch": "Bay"},
+    {"branch": "Pier", "visits": 2},
+]
+for row in cases:
+    try:
+        print("ok", staffing(row))
+    except ValueError as err:
+        print("rejected", err, "| fields:", sorted(row))
+print(len(cases[0]), "fields still in the first source row")</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Only the Hill row passes, and its <code>token</code> stays behind. The Boolean, the text and the missing count all fail on the visits check, and the diagnostic shows which fields existed without revealing their values. <code>Pier</code> fails first on the branch check, so its valid count is never examined. The last line confirms that projecting a row did not remove anything from the source: the function builds a new dictionary and leaves its input alone.</p>
+  <p>Now add <code>{"branch": "Hill", "visits": -1}</code> and <code>{"branch": "Bay", "visits": 3.0}</code> to the end of <code>cases</code>, and predict their two lines before you run it.</p>
+  <h2>5 · Minimal reports on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Why does a test that checks only <code>set(report) == {"branch", "visits"}</code> miss a branch whose value is a whole sentence?</p>
+      <span class="opt" data-correct="1">It checks the key names, not the values, so a wrong value still passes</span>
+      <span class="opt">It would catch it, because the sentence adds a new key</span>
+      <span class="opt">Sets cannot hold the key <code>branch</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Idea</th><th>Code or example</th><th>What it guarantees</th></tr>
+    <tr><td>projection</td><td><code>{k: row[k] for k in ("branch", "visits")}</code></td><td>a new row with only the listed fields</td></tr>
+    <tr><td>aggregation</td><td>counting events per branch</td><td>one total per group, computed near the source</td></tr>
+    <tr><td>allow-list of values</td><td><code>row.get("branch") not in ("Bay", "Hill")</code></td><td>unknown or missing branches are rejected</td></tr>
+    <tr><td>exact integer</td><td><code>type(count) is not int or count &lt; 0</code></td><td>rejects <code>None</code>, <code>True</code>, <code>"0"</code> and negatives</td></tr>
+    <tr><td>shallow selection</td><td>a nested dictionary in the report</td><td>still shared with the source, so review its contents</td></tr>
+  </table>
+  <p>The rule for the day: <strong>list the fields that may leave, build a new row from that list, and reject any value you cannot trust instead of guessing it.</strong></p>
+  <p><strong>Independent practice</strong> Write a test that adds an unexpected field to a source row, compares the <strong>entire</strong> output dictionary with the expected one, and verifies that the source still equals a copy taken before the call. Then test a row whose branch is a sentence, such as <code>"Bay branch, closed early"</code>. Explain in a comment why checking only the output's key set would miss this error, and why the source row still needs its own retention decision.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Distinguish projection from aggregation in one example. Give one reason the original source still needs a separate retention decision.</strong> Save your answer to <code>submissions/lesson_121_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries">Dictionaries</a> in the Python tutorial. Find the example that builds a dictionary with a comprehension, and the note on what <code>list(d)</code> returns. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-044, a staffing projection, is due <strong>Mon Jun 14, 11:59 p.m. CT</strong>; its <code>project</code> function applies today's checks to a list of rows. On Thu Jun 10, continue with <a href="class_122.html">Lesson 122: calculate the review date</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries">Python 3.12 · Dictionary comprehensions</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "121";
+  const traces = ["ok {'branch': 'Hill', 'visits': 4}\nrejected visits | fields: ['branch', 'visits']\nrejected visits | fields: ['branch', 'visits']\nrejected visits | fields: ['branch']\nrejected branch | fields: ['branch', 'visits']\n3 fields still in the first source row\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 121, "total": 147, "pack": 41, "guide": "lessons/week_41/README.md", "prev": {"short": "L120", "title": "L120 · Test for distinctive combinations", "path": "lessons/week_40/class_120.html"}, "next": {"short": "L122", "title": "L122 · Calculate the review date", "path": "lessons/week_41/class_122.html"}, "task": {"short": "Homework HW-043", "path": "lessons/week_40/hw_043.py"}} replaced by that lesson's place in the course. */

@@ -19,18 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L115 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L115 · Inject a controlled failure</h1>
-<p>Tuesday, Jun 1, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Reproduce the symptom</h2>
-<p>Last time Meridian saw a timeout shortly after changing its reader. Recall why that sequence did not establish the cause. Today you will deliberately trigger a timeout in an offline test and verify the public response, number of attempts and restoration of ordinary behavior.</p>
-<h2>3–9 min · Define a failure experiment</h2>
-<p>Fault injection introduces a controlled failure to learn how a system behaves. State a prediction before introducing it. Here the service should return unknown on one timeout, call the reader once and keep normal operation available after the test. A timeout provides no evidence that a branch is full.</p>
-<p>Replace only the dependency that supplies the fault. If you replace the entire service, you bypass its error handler. Keep the original reader available outside the test. Use a synthetic in-memory object throughout.</p>
-<h2>9–16 min · Scope the replacement</h2>
-<p>Predict the sign before, during and after the replacement. Identify the line that actually invokes the failing operation.</p>
+<div>
+  <p>Python University · Pack 39 · Lesson 115 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 115: Inject a controlled failure</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_115_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jun 1, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 114 (verifying a mitigation), Lesson 092 (injecting a branch reader) and Lesson 106 (choosing when to retry). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State a fault-injection experiment as a prediction before you run it.</li>
+    <li>Use <code>patch.object</code> to make one method raise <code>TimeoutError</code> inside a <code>with</code> block.</li>
+    <li>Check three things: the public reply, the number of calls and restoration afterward.</li>
+    <li>Tell an expected timeout apart from an unexpected exception, and keep them apart.</li>
+    <li>Say what a mock that raises immediately cannot tell you about a real slow call.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 114, what does <code>all()</code> return when it is given no windows at all? What extra condition stopped an empty sample, or one good window, from counting as recovery?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: reproduce the symptom</h2>
+  <p>Last time Meridian saw a timeout shortly after changing its reader. Recall from Lesson 113 why that sequence alone did not establish the cause: one event following another is not evidence that the first caused the second, and another explanation may fit the same timeline.</p>
+  <p>Today you will deliberately trigger a timeout in an offline test, so the failure happens exactly when you choose. Then you will verify three things: the public response, the number of attempts and the restoration of ordinary behavior afterward. Everything uses a synthetic in-memory reader; no branch, visitor or live service is involved.</p>
+  <h2>1 · Define a failure experiment</h2>
+  <p><strong>Fault injection</strong> introduces a controlled failure to learn how a system behaves. Like any experiment, it starts with a prediction you write down <strong>before</strong> you introduce the fault. Here the prediction has three parts:</p>
+  <ul>
+    <li>The service returns <code>"unknown"</code> when the reader times out once.</li>
+    <li>The reader is called exactly <strong>once</strong>: there is no hidden retry.</li>
+    <li>Normal operation is available again after the test.</li>
+  </ul>
+  <p>A timeout tells you nothing about how many seats a branch has free. It provides no evidence that a branch is full, so <code>"unknown"</code> is the honest public reply.</p>
+  <p>Replace only the dependency that supplies the fault, which here is the reader's <code>free</code> method. If you replace the entire service, you bypass its error handler, and the handler is exactly the behavior under review. Keep the original reader available outside the test, and use a synthetic in-memory object throughout.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>To test how <code>sign</code> handles a timeout, what should the test replace?</p>
+      <span class="opt">Only the reader's <code>free</code> method, so <code>sign</code> and its handler still run</span>
+      <span class="opt">The <code>sign</code> function itself, with one that returns <code>"unknown"</code></span>
+      <span class="opt">The whole service, with a fake that never calls the reader</span>
+      
+    </div>
+    <div class="q">
+      <p>During the test, the reader raises <code>TimeoutError</code>. What does that say about the branch?</p>
+      <span class="opt">Nothing about its capacity: the count was never read, so <code>"unknown"</code> is the honest reply</span>
+      <span class="opt">The branch is full</span>
+      <span class="opt">The branch has space, because the error came from the reader and not the branch</span>
+      
+    </div>
+  <h2>2 · Scope the replacement</h2>
+  <p>Predict the sign before, during and after the replacement. Identify the line that actually invokes the failing operation.</p>
 <pre>from unittest.mock import patch
 
 class Reader:
@@ -49,16 +90,105 @@ print(sign(source))
 with patch.object(source, "free", side_effect=TimeoutError()) as injected:
     print(sign(source), injected.call_count)
 print(sign(source))</pre>
-<p>The first and last calls report space. The middle call reports unknown with one attempt. Entering the context replaces the method on this instance. Calling it raises the chosen exception. Leaving the context restores the previous behavior. The last observation checks that later tests will see the original source again.</p>
-<h2>16–22 min · Check the wrong exception</h2>
-<p>Repeat the trace with ValueError on paper. Locate where it escapes. Catching every exception inside sign might make a programming defect look like a known outage. A test should distinguish the expected timeout from an unexpected exception. Test cleanup should happen in either case.</p>
-<h2>22–28 min · Write a small fault matrix</h2>
-<p>Write three tests using a successful zero count, a timeout and an unexpected exception. For each record the expected reply or exception and the required reader call count. Test the normal path after the exception. Explain what this simulation leaves untested about a real slow call.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State the exact prediction the timeout experiment checks. Give one additional observation needed to investigate the incident’s actual cause.</p>
-<p>Save your answer as <code>lesson_115_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first and last calls report <code>space</code>. The middle call reports <code>unknown</code> with one attempt. The line that invokes the failing operation is <code>count = reader.free()</code> inside <code>sign</code>.</p>
+  <p>Entering the <code>with</code> block replaces the method on <strong>this instance</strong>: <code>patch.object</code> puts a mock named <code>free</code> on <code>source</code>, and the <code>as</code> clause binds that mock to <code>injected</code>. Because <code>side_effect</code> is an exception, calling the mock raises it, and the mock still counts the call. Leaving the block restores the previous behavior; here <code>free</code> was found on the class, so the patch simply removes the instance attribute it added. The last observation checks that later tests will see the original source again.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does the middle <code>print</code> show?</p>
+      <span class="opt"><code>unknown 1</code></span>
+      <span class="opt"><code>unknown 0</code>, because the call failed</span>
+      <span class="opt"><code>full 1</code>, because no count came back</span>
+      
+    </div>
+    <div class="q">
+      <p>After the <code>with</code> block ends, what does <code>source.free()</code> run?</p>
+      <span class="opt">The original <code>Reader.free</code>, which returns <code>3</code></span>
+      <span class="opt">The mock, which still raises <code>TimeoutError</code></span>
+      <span class="opt">Nothing: the patch deleted the method, so it raises <code>AttributeError</code></span>
+      
+    </div>
+  <h2>3 · Check the wrong exception</h2>
+  <p>Repeat the trace on paper with <code>side_effect=ValueError()</code>. <code>sign</code> catches only <code>TimeoutError</code>, so the <code>ValueError</code> escapes from <code>reader.free()</code>, out of <code>sign</code> and out of the <code>with</code> statement. The patch is still undone on the way out, because leaving a <code>with</code> block by an exception still runs its cleanup.</p>
+  <p>Catching every exception inside <code>sign</code> might make a programming defect look like a known outage: a bug would quietly turn into <code>"unknown"</code> signs that nobody investigates. A test should distinguish the expected timeout from an unexpected exception, and test cleanup should happen in either case.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>side_effect=ValueError()</code>, what happens when the test calls <code>sign(source)</code>?</p>
+      <span class="opt"><code>ValueError</code> escapes <code>sign</code>, and the patch is still removed when the <code>with</code> block exits</span>
+      <span class="opt"><code>sign</code> returns <code>"unknown"</code></span>
+      <span class="opt">The error escapes and the patch stays in place, because cleanup never ran</span>
+      
+    </div>
+    <div class="q">
+      <p>Why not change <code>sign</code> to use <code>except Exception:</code>?</p>
+      <span class="opt">It would report programming defects as if they were known outages</span>
+      <span class="opt"><code>except Exception</code> cannot catch <code>TimeoutError</code></span>
+      <span class="opt">It would make the reader be called twice</span>
+      
+    </div>
+  <h2>4 · Worked example: a small fault matrix</h2>
+  <p>One loop runs three controlled cases against the same <code>sign</code>: a successful zero count, a timeout and an unexpected exception. For each it records the reply, or the exception that escaped, and the call count. The last line checks the normal path afterward and whether any patch was left on the instance. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: three controlled faults, then the normal path
+from unittest.mock import patch
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#patch-object">Python 3.12 · patch.object</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+class Reader:
+    def free(self):
+        return 3
+
+def sign(reader):
+    try:
+        count = reader.free()
+    except TimeoutError:
+        return &quot;unknown&quot;
+    return &quot;space&quot; if count else &quot;full&quot;
+
+source = Reader()
+cases = [(&quot;zero&quot;, {&quot;return_value&quot;: 0}),
+         (&quot;timeout&quot;, {&quot;side_effect&quot;: TimeoutError()}),
+         (&quot;defect&quot;, {&quot;side_effect&quot;: ValueError(&quot;bad count&quot;)})]
+for name, fault in cases:
+    try:
+        with patch.object(source, &quot;free&quot;, **fault) as injected:
+            reply = sign(source)
+    except ValueError as error:
+        reply = &quot;escaped &quot; + type(error).__name__
+    print(name, reply, injected.call_count)
+print(&quot;after&quot;, sign(source), &quot;free&quot; in vars(source))</pre>
+      <div> </div>
+      
+    </div>
+  <p>A zero count is a real answer, so <code>full</code> is correct there. The timeout becomes <code>unknown</code>, and the defect escapes as <code>ValueError</code> instead of hiding behind <code>unknown</code>. Each case made exactly one call. <code>injected</code> is bound when the block is entered, so its count is still readable after the exception. The final line shows the original reader is back and no mock was left on the instance.</p>
+  <p>Now add a fourth case, <code>("slow", {"side_effect": TimeoutError("waited 2 s")})</code>. Predict its line, and decide whether the run actually waited two seconds.</p>
+  <h2>5 · Fault injection on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which argument makes the patched <code>free</code> <strong>raise</strong> a timeout when called?</p>
+      <span class="opt"><code>side_effect=TimeoutError()</code></span>
+      <span class="opt"><code>return_value=TimeoutError()</code></span>
+      <span class="opt"><code>TimeoutError()</code> passed as the third positional argument</span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>What it checks</th></tr>
+    <tr><td>the prediction</td><td>written before the run</td><td>reply, call count and restoration</td></tr>
+    <tr><td>the scope</td><td><code>with patch.object(source, "free", ...) as injected:</code></td><td>only this method, only inside the block</td></tr>
+    <tr><td>the fault</td><td><code>side_effect=TimeoutError()</code></td><td>the call raises; it does not wait</td></tr>
+    <tr><td>the attempts</td><td><code>injected.call_count</code></td><td>no hidden retry</td></tr>
+    <tr><td>the cleanup</td><td>a normal call after the block</td><td>later tests see the real reader</td></tr>
+  </table>
+  <p>The rule for the day: <strong>replace only the dependency that supplies the fault, predict the reply and the call count first, and prove the original is back afterward.</strong></p>
+  <p><strong>Independent practice</strong> Write three <code>unittest</code> tests for <code>sign</code>, using a successful zero count, a timeout and an unexpected exception. For each, record the expected reply or exception and the required reader call count; use <code>assertRaises</code> for the exception case. Test the normal path after the exception. Then explain in a comment what this simulation leaves untested about a real slow call, such as how long the reader actually blocks.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State the exact prediction the timeout experiment checks. Give one additional observation needed to investigate the incident's actual cause.</strong> Save your answer to <code>submissions/lesson_115_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/unittest.mock.html#patch-object"><code>patch.object</code></a> in the <code>unittest.mock</code> documentation. Find how it is used as a context manager, and then read the <code>side_effect</code> description to see what happens when it is an exception. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-042, a timeout rehearsal, is due <strong>Fri Jun 4, 11:59 p.m. CT</strong>; it uses today's fault matrix on a <code>display</code> function. On Wed Jun 2, continue with <a href="class_116.html">Lesson 116: compare a candidate with a control</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#patch-object">Python 3.12 · patch.object</a></p>
+</div>
+
+
+</body></html>

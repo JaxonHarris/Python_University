@@ -1,31 +1,112 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L098 · Read the slow end of a sample</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L098 · Read the slow end of a sample</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 33</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L098 · Read the slow end of a sample</h1>
-<p>Thursday, May 06, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Can a bad wait disappear?</h2>
-<p>One visitor waits half a second. Ninety-nine others wait ten milliseconds each. Predict whether the 95th percentile must reveal the long wait. Today you will calculate a percentile by hand, test a boundary and state what the number omits.</p>
-<h2>3–9 min · Choose a convention</h2>
-<p>Sort the durations from smallest to largest. For a nonempty sample of size n, our nearest-rank p95 is the observation at position ceil(95 × n / 100), counting positions from one. The ceiling rounds up to the next integer when the product is fractional. Subtract one to obtain the Python index.</p>
-<p>At least 95 percent of observations are at or below that value. Ties can make this proportion larger. Other percentile conventions interpolate between values. State the convention whenever comparing reports.</p>
-<h2>9–16 min · Move the boundary</h2>
-<p>For exactly 100 observations, the target is position 95. Predict when that position first contains a slow request.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 33 · Lesson 098 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 098: Read the slow end of a sample</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_098_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu May 6, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 097 (timing boundaries and an injected clock), plus <code>sorted</code>, list indexing and <code>max</code> from earlier packs. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Compute a nearest-rank p95 by hand: rank, then zero-based index.</li>
+    <li>Use <code>math.ceil</code> to round a fractional rank up.</li>
+    <li>Predict when a p95 first reveals a slow request, and when it hides one.</li>
+    <li>Explain how sample size alone can move p95 without changing the worst wait.</li>
+    <li>Report p95 with the sample size, the maximum and a threshold count, and label an empty sample.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;2\\.5|2,500,000|2_500_000|2500000|two and a half&quot;, &quot;nothing|no evidence|no information|not|n&#x27;t|only|logic|arithmetic|chose|fake|structure|order&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 097, <code>measure</code> ran with a fake clock whose ticks were 7,000,000 and 9,500,000. What duration did it report, in milliseconds, and what does that result tell you about the speed of your computer?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The fake clock returned 7,000,000 and then 9,500,000, so <code>measure</code> reported <strong>2,500,000 ns, or 2.5 ms</strong>. That number says <strong>nothing</strong> about the speed of your computer: the test chose the ticks, so it checks only the arithmetic and the order of the calls.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: can a bad wait disappear?</h2>
+  <p>In Lesson 097 you learned to collect one duration per attempt. Meridian now has a hundred of them and needs one honest summary of the slow end.</p>
+  <p>One visitor waits half a second. Ninety-nine others wait ten milliseconds each. Predict whether the 95th percentile must reveal the long wait. Today you will calculate a percentile by hand, test a boundary and state what the number omits.</p>
+  <h2>1 · Choose a convention</h2>
+  <p>Sort the durations from smallest to largest. For a nonempty sample of size n, our <strong>nearest-rank p95</strong> is the observation at position ceil(95 × n / 100), counting positions from one. The ceiling rounds up to the next integer when the product is fractional. Subtract one to obtain the Python index.</p>
+  <p>In Python, <code>math.ceil(x)</code> returns the smallest integer greater than or equal to <code>x</code>, as an <code>int</code>. So <code>ceil(19.95)</code> is <code>20</code> and <code>ceil(19.0)</code> is <code>19</code>. For 21 observations, 95 × 21 / 100 is 19.95, the rank is 20 and the index is 19.</p>
+  <p>At least 95 percent of observations are at or below that value. Ties can make this proportion larger. Other percentile conventions interpolate between values. State the convention whenever comparing reports.</p>
+  <p>Because of rounding and ties, p95 does not promise that exactly five percent of waits lie above it. Often fewer do, and sometimes none do.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Which zero-based index gives the nearest-rank p95 of 21 sorted observations?</p>
+      <span class="opt" data-correct="1">19: 19.95 rounds up to position 20, and the index is one less</span>
+      <span class="opt">20, because 19.95 rounds up to 20</span>
+      <span class="opt">18, because 95 percent of 21 is about 19 and the index is one less</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A report says p95 is 40 ms. Must exactly five percent of the waits be above 40 ms?</p>
+      <span class="opt" data-correct="1">No: rounding and ties can leave fewer, even none, above it</span>
+      <span class="opt">Yes, that is the definition of the 95th percentile</span>
+      <span class="opt">Yes, but only for samples of exactly 100</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Move the boundary</h2>
+  <p>For exactly 100 observations, the target is position 95. Predict when that position first contains a slow request.</p>
 <pre>from math import ceil
 
 for slow in (1, 5, 6):
@@ -33,41 +114,210 @@ for slow in (1, 5, 6):
     rank = ceil(95 * len(times) / 100)
     ordered = sorted(times)
     print(slow, ordered[rank - 1], max(times))</pre>
-<p>With one or five slow requests, position 95 still holds 10. With six slow requests, just 94 are fast and p95 jumps to 500. The maximum is 500 in all three samples. Reporting p95 alone would hide the single long wait. Reporting only the maximum would hide the change in frequency.</p>
-<h2>16–22 min · Small samples and ties</h2>
-<p>Find p95 for 19 observations. Repeat for 20. Write the positions before choosing the indices. Use one 500 and fill every other position with 10. Explain how adding a fast observation can change p95 without improving the worst wait. A sample percentile describes these observations. It offers no guarantee for tomorrow.</p>
-<h2>22–28 min · Write a threshold counter</h2>
-<p>Write a function counting waits strictly above 100 milliseconds. Test 99, 100 and 101 together. Pair that count with sample size, p95 and maximum for each worked dataset. Decide how to label an empty sample so it cannot be mistaken for a zero wait.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A director says p95 of 10 means nobody waited more than 10 milliseconds. Give the smallest counterexample you can construct under today’s convention.</p>
-<p>Save your answer as <code>lesson_098_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/math.html#math.ceil">Python 3.12 · ceil</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_098_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>With one or five slow requests, position 95 still holds 10. With six slow requests, just 94 are fast and p95 jumps to 500. The maximum is 500 in all three samples. Reporting p95 alone would hide the single long wait. Reporting only the maximum would hide the change in frequency.</p>
+  <p>Trace the six-slow case by position. Sorting puts the 94 fast waits at positions 1 to 94 and the six slow waits at positions 95 to 100. Position 95, index 94, is the first slow one. With five slow waits, the fast ones fill positions 1 to 95, so p95 is the last fast wait.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>A sample has 95 waits of 4 ms and five of 800 ms. What is the nearest-rank p95?</p>
+      <span class="opt" data-correct="1">4 ms: position 95 is the last fast wait</span>
+      <span class="opt">800 ms, because five percent of the waits are slow</span>
+      <span class="opt">About 43.8 ms, the mean of the sample</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>In the 100-observation example, which summary changes when the slow count goes from five to six?</p>
+      <span class="opt" data-correct="1">p95 changes from 10 to 500; the maximum stays 500</span>
+      <span class="opt">The maximum changes from 10 to 500; p95 stays 10</span>
+      <span class="opt">Neither changes</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Small samples and ties</h2>
+  <p>Find p95 for 19 observations. Repeat for 20. Write the positions before choosing the indices. Use one 500 and fill every other position with 10. Explain how adding a fast observation can change p95 without improving the worst wait. A sample percentile describes these observations. It offers no guarantee for tomorrow.</p>
+  <p>For 19 observations the product 95 × 19 / 100 is 18.05, so the rank rounds up to 19: the very last position. In a small sample, p95 and the maximum can be the same observation.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>For 19 sorted observations, which position is the nearest-rank p95?</p>
+      <span class="opt" data-correct="1">19, the largest observation, because 18.05 rounds up</span>
+      <span class="opt">18, because 18.05 rounds to the nearest whole number</span>
+      <span class="opt">17, after subtracting one for the index</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: p95 beside the maximum</h2>
+  <p>This program computes p95 with a guard for an empty sample, counts waits strictly above 100 ms, and repeats the small-sample experiment for 19, 20 and 21 observations with one 500 among them. Predict every column, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: nearest-rank p95 beside the maximum and a count
+from math import ceil
+
+def p95(times):
+    if not times:
+        return None
+    ordered = sorted(times)
+    rank = ceil(95 * len(ordered) / 100)
+    return ordered[rank - 1]
+
+def over(times, limit=100):
+    return sum(1 for t in times if t &gt; limit)
+
+print("n rank index p95 max over")
+for n in (19, 20, 21):
+    times = [500] + [10] * (n - 1)
+    rank = ceil(95 * n / 100)
+    print(n, rank, rank - 1, p95(times), max(times), over(times))
+print(over([99, 100, 101]), p95([]))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>With 19 observations the rank is the last position, so p95 is the 500. Adding one fast wait makes 20 observations: the rank becomes 19, and the 500 now sits at position 20, just past it. p95 falls to 10, yet the maximum and the count above 100 ms have not changed. The worst wait did not improve; the sample just got larger.</p>
+  <p>The last line tests the boundary of <code>over</code>: of 99, 100 and 101, only 101 is strictly above 100, so the count is 1. An empty sample returns <code>None</code>, not 0, so no one can read it as a zero wait.</p>
+  <p>Now change the slow wait from one to two, <code>times = [500, 500] + [10] * (n - 2)</code>, and predict the p95 column for 19, 20 and 21 before you run it.</p>
+  <h2>5 · The slow end on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>Which report best protects the director from both blind spots in Section 2?</p>
+      <span class="opt" data-correct="1">Sample size, p95, maximum and the count above a threshold, with the convention named</span>
+      <span class="opt">p95 alone, because it ignores rare outliers</span>
+      <span class="opt">The maximum alone, because it always shows the worst wait</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Step</th><th>Today's convention</th></tr>
+    <tr><td>sort</td><td>smallest to largest</td></tr>
+    <tr><td>rank</td><td><code>ceil(95 * n / 100)</code>, counting from one</td></tr>
+    <tr><td>index</td><td><code>rank - 1</code></td></tr>
+    <tr><td>guarantee</td><td>at least 95 percent at or below p95</td></tr>
+    <tr><td>not guaranteed</td><td>exactly five percent above it</td></tr>
+    <tr><td>empty sample</td><td>no p95: label it, do not report 0</td></tr>
+  </table>
+  <p>The rule for the day: <strong>p95 is one observation chosen by rank. Name the convention, and report it with the sample size, the maximum and a threshold count, because each alone can hide something.</strong></p>
+  <p><strong>Independent practice</strong> Write a function counting waits strictly above 100 milliseconds. Test 99, 100 and 101 together. Pair that count with sample size, p95 and maximum for each worked dataset. Decide how to label an empty sample so it cannot be mistaken for a zero wait.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A director says p95 of 10 means nobody waited more than 10 milliseconds. Give the smallest counterexample you can construct under today's convention.</strong> Save your answer to <code>submissions/lesson_098_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 5 minutes): the entry for <a href="https://docs.python.org/3.12/library/math.html#math.ceil"><code>math.ceil</code></a>, with <code>math.floor</code> beside it. Note what type each returns and how they treat negative numbers. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-036, time a reader call, is due <strong>Mon May 10, 11:59 p.m. CT</strong>. On Fri May 7, finish the pack with <a href="class_099.html">Lesson 099: compare the same workload</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/math.html#math.ceil">Python 3.12 · ceil</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "098";
+  const traces = ["n rank index p95 max over\n19 19 18 500 500 1\n20 19 18 10 500 1\n21 20 19 10 500 1\n1 None\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 98, "total": 147, "pack": 33, "guide": "lessons/week_33/README.md", "prev": {"short": "L097", "title": "L097 · Define the timed operation", "path": "lessons/week_33/class_097.html"}, "next": {"short": "L099", "title": "L099 · Compare the same workload", "path": "lessons/week_33/class_099.html"}, "task": null} replaced by that lesson's place in the course. */

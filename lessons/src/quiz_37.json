@@ -1,0 +1,242 @@
+{
+ "pack": 37,
+ "title": "Idempotent commands",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Identity": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Transactions": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Evidence": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Command identity",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Identical details",
+     "prompt": "Two deliberate bookings have identical book and branch details. Should they share a key?",
+     "parts": [
+      {
+       "label": "Share a key?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. Each intended action needs its own key, even if the details match."
+    },
+    {
+     "id": "Q2",
+     "title": "Retrying after a lost response",
+     "prompt": "A response is lost. Which key belongs on the retry?",
+     "parts": [
+      {
+       "label": "Which key",
+       "check": "patterns",
+       "patterns": [
+        "^(?!.*\\b(new|fresh|different)\\b).*\\b(original|same|first|old|previous|initial|existing|earlier)\\b"
+       ],
+       "sample": "The original key"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Reuse the original key, so the worker can recognize the repeated command."
+    },
+    {
+     "id": "Q3",
+     "title": "A key with a different payload",
+     "prompt": "The supplied key exists for a different book. What should happen?",
+     "parts": [
+      {
+       "label": "What should happen",
+       "check": "patterns",
+       "patterns": [
+        "reject|refus|conflict|error|deny|fail|declin"
+       ],
+       "sample": "Reject it as a conflict"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Reject the conflict and preserve the original receipt. The key already identifies another payload."
+    },
+    {
+     "id": "Q4",
+     "title": "Replaying a refusal",
+     "prompt": "A stored refusal is replayed after restocking. Which outcome belongs to the old command?",
+     "parts": [
+      {
+       "label": "Outcome",
+       "check": "patterns",
+       "patterns": [
+        "^(?!.*\\b(success|succeeds?|successful|new booking)\\b).*(\\b(original|stored|old|first|earlier|same)\\b|refus|reject|declin)"
+       ],
+       "sample": "The original refusal"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The original refusal. A deliberate new attempt requires a new key."
+    }
+   ]
+  },
+  {
+   "title": "Transactions",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "One transaction",
+     "prompt": "Why group stock and receipt changes in one transaction?",
+     "parts": [
+      {
+       "label": "What grouping gives",
+       "check": "patterns",
+       "patterns": [
+        "together|both|atomic|all[- ]or[- ]nothing|roll\\s*back|undo|single unit|neither|one unit"
+       ],
+       "sample": "So a rollback removes both changes together"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "A rollback can then remove both changes together. A lone decrement would allow another deduction on retry."
+    },
+    {
+     "id": "Q6",
+     "title": "A decrement before BEGIN",
+     "prompt": "The decrement occurred before BEGIN in the explicit transaction model. Can a later rollback undo it?",
+     "parts": [
+      {
+       "label": "Can it undo it?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The earlier statement already committed outside that transaction."
+    },
+    {
+     "id": "Q7",
+     "title": "Integrity errors",
+     "prompt": "Does every integrity error mean a command was replayed?",
+     "parts": [
+      {
+       "label": "Every integrity error?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. Other constraints can fail too. Verify the key and the original payload."
+    }
+   ]
+  },
+  {
+   "title": "Evidence of effects",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Commit before a lost response",
+     "prompt": "A command commits before the response disappears. What should a healthy ledger contain?",
+     "parts": [
+      {
+       "label": "Ledger contents",
+       "check": "patterns",
+       "patterns": [
+        "receipt",
+        "stock|decrement|deduct|inventory|count"
+       ],
+       "sample": "The committed receipt and the matching stock change"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The committed receipt and the corresponding stock change. Sending the reply is a separate step."
+    },
+    {
+     "id": "Q9",
+     "title": "Checking stock",
+     "prompt": "Why check stock in addition to a repeated success reply?",
+     "parts": [
+      {
+       "label": "What replies can hide",
+       "check": "patterns",
+       "patterns": [
+        "two|double|twice|duplicate|hide|hidden|mask|effect|actual|deduct"
+       ],
+       "sample": "Two success replies could hide two deductions"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Two success replies could hide two deductions. Inspect the actual effect on stock."
+    },
+    {
+     "id": "Q10",
+     "title": "An in-memory database",
+     "prompt": "Does closing the sole connection to a private SQLite database opened with `sqlite3.connect(\":memory:\")` preserve its receipts?",
+     "parts": [
+      {
+       "label": "Preserved?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The database is discarded when its connection closes, so it cannot establish earlier outcomes after reopening."
+    }
+   ]
+  }
+ ]
+}

@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L115 · Inject a controlled failure</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L115 · Inject a controlled failure</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 39</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L115 · Inject a controlled failure</h1>
-<p>Tuesday, Jun 1, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Reproduce the symptom</h2>
-<p>Last time Meridian saw a timeout shortly after changing its reader. Recall why that sequence did not establish the cause. Today you will deliberately trigger a timeout in an offline test and verify the public response, number of attempts and restoration of ordinary behavior.</p>
-<h2>3–9 min · Define a failure experiment</h2>
-<p>Fault injection introduces a controlled failure to learn how a system behaves. State a prediction before introducing it. Here the service should return unknown on one timeout, call the reader once and keep normal operation available after the test. A timeout provides no evidence that a branch is full.</p>
-<p>Replace only the dependency that supplies the fault. If you replace the entire service, you bypass its error handler. Keep the original reader available outside the test. Use a synthetic in-memory object throughout.</p>
-<h2>9–16 min · Scope the replacement</h2>
-<p>Predict the sign before, during and after the replacement. Identify the line that actually invokes the failing operation.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 39 · Lesson 115 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 115: Inject a controlled failure</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_115_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jun 1, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 114 (verifying a mitigation), Lesson 092 (injecting a branch reader) and Lesson 106 (choosing when to retry). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State a fault-injection experiment as a prediction before you run it.</li>
+    <li>Use <code>patch.object</code> to make one method raise <code>TimeoutError</code> inside a <code>with</code> block.</li>
+    <li>Check three things: the public reply, the number of calls and restoration afterward.</li>
+    <li>Tell an expected timeout apart from an unexpected exception, and keep them apart.</li>
+    <li>Say what a mock that raises immediately cannot tell you about a real slow call.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;true&quot;, &quot;two|2|empty|length|len|count&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 114, what does <code>all()</code> return when it is given no windows at all? What extra condition stopped an empty sample, or one good window, from counting as recovery?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>all()</code> on an empty iterable returns <strong><code>True</code></strong>, because no element failed the predicate. Meridian also required <strong>exactly two</strong> windows, so an empty sample or a single good window could not be called recovery.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: reproduce the symptom</h2>
+  <p>Last time Meridian saw a timeout shortly after changing its reader. Recall from Lesson 113 why that sequence alone did not establish the cause: one event following another is not evidence that the first caused the second, and another explanation may fit the same timeline.</p>
+  <p>Today you will deliberately trigger a timeout in an offline test, so the failure happens exactly when you choose. Then you will verify three things: the public response, the number of attempts and the restoration of ordinary behavior afterward. Everything uses a synthetic in-memory reader; no branch, visitor or live service is involved.</p>
+  <h2>1 · Define a failure experiment</h2>
+  <p><strong>Fault injection</strong> introduces a controlled failure to learn how a system behaves. Like any experiment, it starts with a prediction you write down <strong>before</strong> you introduce the fault. Here the prediction has three parts:</p>
+  <ul>
+    <li>The service returns <code>"unknown"</code> when the reader times out once.</li>
+    <li>The reader is called exactly <strong>once</strong>: there is no hidden retry.</li>
+    <li>Normal operation is available again after the test.</li>
+  </ul>
+  <p>A timeout tells you nothing about how many seats a branch has free. It provides no evidence that a branch is full, so <code>"unknown"</code> is the honest public reply.</p>
+  <p>Replace only the dependency that supplies the fault, which here is the reader's <code>free</code> method. If you replace the entire service, you bypass its error handler, and the handler is exactly the behavior under review. Keep the original reader available outside the test, and use a synthetic in-memory object throughout.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>To test how <code>sign</code> handles a timeout, what should the test replace?</p>
+      <span class="opt" data-correct="1">Only the reader's <code>free</code> method, so <code>sign</code> and its handler still run</span>
+      <span class="opt">The <code>sign</code> function itself, with one that returns <code>"unknown"</code></span>
+      <span class="opt">The whole service, with a fake that never calls the reader</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>During the test, the reader raises <code>TimeoutError</code>. What does that say about the branch?</p>
+      <span class="opt" data-correct="1">Nothing about its capacity: the count was never read, so <code>"unknown"</code> is the honest reply</span>
+      <span class="opt">The branch is full</span>
+      <span class="opt">The branch has space, because the error came from the reader and not the branch</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Scope the replacement</h2>
+  <p>Predict the sign before, during and after the replacement. Identify the line that actually invokes the failing operation.</p>
 <pre>from unittest.mock import patch
 
 class Reader:
@@ -44,41 +129,222 @@ print(sign(source))
 with patch.object(source, "free", side_effect=TimeoutError()) as injected:
     print(sign(source), injected.call_count)
 print(sign(source))</pre>
-<p>The first and last calls report space. The middle call reports unknown with one attempt. Entering the context replaces the method on this instance. Calling it raises the chosen exception. Leaving the context restores the previous behavior. The last observation checks that later tests will see the original source again.</p>
-<h2>16–22 min · Check the wrong exception</h2>
-<p>Repeat the trace with ValueError on paper. Locate where it escapes. Catching every exception inside sign might make a programming defect look like a known outage. A test should distinguish the expected timeout from an unexpected exception. Test cleanup should happen in either case.</p>
-<h2>22–28 min · Write a small fault matrix</h2>
-<p>Write three tests using a successful zero count, a timeout and an unexpected exception. For each record the expected reply or exception and the required reader call count. Test the normal path after the exception. Explain what this simulation leaves untested about a real slow call.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State the exact prediction the timeout experiment checks. Give one additional observation needed to investigate the incident’s actual cause.</p>
-<p>Save your answer as <code>lesson_115_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#patch-object">Python 3.12 · patch.object</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_115_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first and last calls report <code>space</code>. The middle call reports <code>unknown</code> with one attempt. The line that invokes the failing operation is <code>count = reader.free()</code> inside <code>sign</code>.</p>
+  <p>Entering the <code>with</code> block replaces the method on <strong>this instance</strong>: <code>patch.object</code> puts a mock named <code>free</code> on <code>source</code>, and the <code>as</code> clause binds that mock to <code>injected</code>. Because <code>side_effect</code> is an exception, calling the mock raises it, and the mock still counts the call. Leaving the block restores the previous behavior; here <code>free</code> was found on the class, so the patch simply removes the instance attribute it added. The last observation checks that later tests will see the original source again.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does the middle <code>print</code> show?</p>
+      <span class="opt" data-correct="1"><code>unknown 1</code></span>
+      <span class="opt"><code>unknown 0</code>, because the call failed</span>
+      <span class="opt"><code>full 1</code>, because no count came back</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>After the <code>with</code> block ends, what does <code>source.free()</code> run?</p>
+      <span class="opt" data-correct="1">The original <code>Reader.free</code>, which returns <code>3</code></span>
+      <span class="opt">The mock, which still raises <code>TimeoutError</code></span>
+      <span class="opt">Nothing: the patch deleted the method, so it raises <code>AttributeError</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Check the wrong exception</h2>
+  <p>Repeat the trace on paper with <code>side_effect=ValueError()</code>. <code>sign</code> catches only <code>TimeoutError</code>, so the <code>ValueError</code> escapes from <code>reader.free()</code>, out of <code>sign</code> and out of the <code>with</code> statement. The patch is still undone on the way out, because leaving a <code>with</code> block by an exception still runs its cleanup.</p>
+  <p>Catching every exception inside <code>sign</code> might make a programming defect look like a known outage: a bug would quietly turn into <code>"unknown"</code> signs that nobody investigates. A test should distinguish the expected timeout from an unexpected exception, and test cleanup should happen in either case.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With <code>side_effect=ValueError()</code>, what happens when the test calls <code>sign(source)</code>?</p>
+      <span class="opt" data-correct="1"><code>ValueError</code> escapes <code>sign</code>, and the patch is still removed when the <code>with</code> block exits</span>
+      <span class="opt"><code>sign</code> returns <code>"unknown"</code></span>
+      <span class="opt">The error escapes and the patch stays in place, because cleanup never ran</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why not change <code>sign</code> to use <code>except Exception:</code>?</p>
+      <span class="opt" data-correct="1">It would report programming defects as if they were known outages</span>
+      <span class="opt"><code>except Exception</code> cannot catch <code>TimeoutError</code></span>
+      <span class="opt">It would make the reader be called twice</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a small fault matrix</h2>
+  <p>One loop runs three controlled cases against the same <code>sign</code>: a successful zero count, a timeout and an unexpected exception. For each it records the reply, or the exception that escaped, and the call count. The last line checks the normal path afterward and whether any patch was left on the instance. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: three controlled faults, then the normal path
+from unittest.mock import patch
+
+class Reader:
+    def free(self):
+        return 3
+
+def sign(reader):
+    try:
+        count = reader.free()
+    except TimeoutError:
+        return "unknown"
+    return "space" if count else "full"
+
+source = Reader()
+cases = [("zero", {"return_value": 0}),
+         ("timeout", {"side_effect": TimeoutError()}),
+         ("defect", {"side_effect": ValueError("bad count")})]
+for name, fault in cases:
+    try:
+        with patch.object(source, "free", **fault) as injected:
+            reply = sign(source)
+    except ValueError as error:
+        reply = "escaped " + type(error).__name__
+    print(name, reply, injected.call_count)
+print("after", sign(source), "free" in vars(source))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>A zero count is a real answer, so <code>full</code> is correct there. The timeout becomes <code>unknown</code>, and the defect escapes as <code>ValueError</code> instead of hiding behind <code>unknown</code>. Each case made exactly one call. <code>injected</code> is bound when the block is entered, so its count is still readable after the exception. The final line shows the original reader is back and no mock was left on the instance.</p>
+  <p>Now add a fourth case, <code>("slow", {"side_effect": TimeoutError("waited 2 s")})</code>. Predict its line, and decide whether the run actually waited two seconds.</p>
+  <h2>5 · Fault injection on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Which argument makes the patched <code>free</code> <strong>raise</strong> a timeout when called?</p>
+      <span class="opt" data-correct="1"><code>side_effect=TimeoutError()</code></span>
+      <span class="opt"><code>return_value=TimeoutError()</code></span>
+      <span class="opt"><code>TimeoutError()</code> passed as the third positional argument</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>What it checks</th></tr>
+    <tr><td>the prediction</td><td>written before the run</td><td>reply, call count and restoration</td></tr>
+    <tr><td>the scope</td><td><code>with patch.object(source, "free", ...) as injected:</code></td><td>only this method, only inside the block</td></tr>
+    <tr><td>the fault</td><td><code>side_effect=TimeoutError()</code></td><td>the call raises; it does not wait</td></tr>
+    <tr><td>the attempts</td><td><code>injected.call_count</code></td><td>no hidden retry</td></tr>
+    <tr><td>the cleanup</td><td>a normal call after the block</td><td>later tests see the real reader</td></tr>
+  </table>
+  <p>The rule for the day: <strong>replace only the dependency that supplies the fault, predict the reply and the call count first, and prove the original is back afterward.</strong></p>
+  <p><strong>Independent practice</strong> Write three <code>unittest</code> tests for <code>sign</code>, using a successful zero count, a timeout and an unexpected exception. For each, record the expected reply or exception and the required reader call count; use <code>assertRaises</code> for the exception case. Test the normal path after the exception. Then explain in a comment what this simulation leaves untested about a real slow call, such as how long the reader actually blocks.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State the exact prediction the timeout experiment checks. Give one additional observation needed to investigate the incident's actual cause.</strong> Save your answer to <code>submissions/lesson_115_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/unittest.mock.html#patch-object"><code>patch.object</code></a> in the <code>unittest.mock</code> documentation. Find how it is used as a context manager, and then read the <code>side_effect</code> description to see what happens when it is an exception. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-042, a timeout rehearsal, is due <strong>Fri Jun 4, 11:59 p.m. CT</strong>; it uses today's fault matrix on a <code>display</code> function. On Wed Jun 2, continue with <a href="class_116.html">Lesson 116: compare a candidate with a control</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#patch-object">Python 3.12 · patch.object</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "115";
+  const traces = ["zero full 1\ntimeout unknown 1\ndefect escaped ValueError 1\nafter space False\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 115, "total": 147, "pack": 39, "guide": "lessons/week_39/README.md", "prev": {"short": "L114", "title": "L114 · Verify a mitigation", "path": "lessons/week_38/class_114.html"}, "next": {"short": "L116", "title": "L116 · Compare a candidate with a control", "path": "lessons/week_39/class_116.html"}, "task": {"short": "Homework HW-041", "path": "lessons/week_38/hw_041.py"}} replaced by that lesson's place in the course. */

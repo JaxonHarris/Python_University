@@ -1,31 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L123 · Verify the scope of a check</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L123 · Verify the scope of a check</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 41</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L123 · Verify the scope of a check</h1>
-<p>Friday, Jun 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · An empty primary store</h2>
-<p>The primary store no longer lists a reviewed record. A reporting cache and a snapshot also received copies. Recall how the flow map identifies those destinations. Today you will distinguish confirmed matches, checked locations with no match and locations lacking evidence.</p>
-<h2>3–9 min · Bound the claim</h2>
-<p>Suppose an owner has separately approved a set of synthetic IDs for removal. Another team reports completion. We will inspect a simulated inventory of what each copy currently lists. This check changes nothing. It can establish whether the supplied inventory still lists an ID at a given observation time.</p>
-<p>An empty set for a location means it was checked and no IDs were listed. An absent location means we lack that check. Defaulting both to an empty set loses the most important distinction. Record the expected scope before reading the results.</p>
-<h2>9–16 min · Compare the sets</h2>
-<p>Predict the reported count for each copy and identify which location needs a fresh observation.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 41 · Lesson 123 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 123: Verify the scope of a check</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_123_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jun 11, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 122 (calculating the review date), Lesson 118 (following a field through copies) and Lesson 121 (projecting a minimal report). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Bound a claim to what a simulated inventory showed at one observation time.</li>
+    <li>Distinguish a location that was checked and empty from one that was never checked.</li>
+    <li>Count target matches per location with set intersection.</li>
+    <li>Find expected locations with no observation, and observed locations nobody expected, with set difference.</li>
+    <li>Explain why a restored snapshot needs a fresh check.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;29&quot;, &quot;&gt;=|greater than or equal|inclusive|on or after|equal&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 122, a record was created on <code>date(2028, 2, 27)</code> with a two-day period. What is the due date, and which comparison, <code>&gt;</code> or <code>&gt;=</code>, first returns <code>True</code> on that date?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>date(2028, 2, 27) + timedelta(days=2)</code> is <strong>February 29, 2028</strong>, because 2028 is a leap year. The inclusive check <strong><code>today &gt;= due</code></strong> is the first to print <code>True</code> on February 29 itself; a strict <code>today &gt; due</code> would not be true until March 1, deferring the review by a day.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: an empty primary store</h2>
+  <p>The primary store no longer lists a reviewed record. A reporting cache and a snapshot also received copies. Recall from Lesson 118 how the flow map identifies those destinations: every arrow out of the source is a place a copy might still live.</p>
+  <p>Today you'll distinguish three outcomes for each location: <strong>confirmed matches</strong>, <strong>checked with no match</strong>, and <strong>no evidence at all</strong>.</p>
+  <h2>1 · Bound the claim</h2>
+  <p>Suppose an owner has separately approved a set of synthetic IDs for removal, and another team reports that removal is complete. We will inspect a <strong>simulated inventory</strong> of what each copy currently lists. This check changes nothing. It can establish only whether the supplied inventory still lists an ID at a given observation time. It does not show physical erasure, and it says nothing about a copy the inventory never mentions.</p>
+  <p>The observations arrive as a dictionary that maps each location name to the set of IDs it listed:</p>
+  <ul>
+    <li>An <strong>empty set</strong> for a location means it was checked and no IDs were listed.</li>
+    <li>An <strong>absent key</strong> means we lack that check entirely.</li>
+  </ul>
+  <p>Defaulting both to an empty set, for example with <code>observed.get(name, set())</code>, loses the most important distinction: an unchecked location would look exactly like a clean one. Record the expected scope, the set of locations that must be checked, <strong>before</strong> reading the results, so the results cannot quietly redefine what "complete" means.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>The observation map has no key for <code>"cache"</code>. Can the cache's match count be reported as zero?</p>
+      <span class="opt" data-correct="1">No: there is no observation for the cache, so ask for evidence</span>
+      <span class="opt">Yes: a missing key means no IDs were found</span>
+      <span class="opt">Yes, if the primary store reported zero</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p><code>observed["primary"]</code> is <code>set()</code>. What does that establish?</p>
+      <span class="opt" data-correct="1">The primary was checked and listed none of the IDs at that observation time</span>
+      <span class="opt">The primary was never checked</span>
+      <span class="opt">The records were physically erased from the primary</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Compare the sets</h2>
+  <p>Predict the reported count for each copy, and identify which location needs a fresh observation.</p>
 <pre>scope = {"primary", "cache", "snapshot"}
 targets = {"R1", "R2"}
 observed = {"primary": set(), "cache": {"R2", "R8"}}
@@ -34,41 +118,211 @@ for name in sorted(scope):
         print(name, "unchecked")
     else:
         print(name, len(targets.intersection(observed[name])))</pre>
-<p>The cache still lists one target. The primary lists none. The snapshot is unchecked. A single overall pass or fail would hide the need for two different follow-ups. Report counts by location to the owner without copying record details into a briefing.</p>
-<h2>16–22 min · Rehearse a restoration</h2>
-<p>Imagine the snapshot is later restored into a reporting cache. Draw a checkpoint before the restored cache can be used. Identify the current approved list, compare it with the restored inventory and route any matches back to the owner. Explain why yesterday’s clean cache check cannot cover this newly restored copy.</p>
-<h2>22–28 min · Write a scoped finding</h2>
-<p>Write a function returning the names of expected locations with missing observations. Require a nonempty scope. Test an absent key and a present empty set separately. Add an unexpected location to the observations. Decide who should review that discrepancy in the inventory.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write one sentence describing exactly what a complete zero-match check establishes. Give one example of something still outside that evidence, such as an undocumented export.</p>
-<p>Save your answer as <code>lesson_123_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_123_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The output is <code>cache 1</code>, <code>primary 0</code>, <code>snapshot unchecked</code>. <code>sorted(scope)</code> gives the names in alphabetical order, so the printout is stable even though sets have no fixed order. The cache still lists one target, <code>R2</code>; its <code>R8</code> is not a target, so the intersection ignores it. The primary lists none. The snapshot is unchecked.</p>
+  <p>A single overall pass or fail would hide the need for two <strong>different</strong> follow-ups: the cache needs its match routed to the owner, and the snapshot needs a check at all. Report counts by location to the owner, without copying record details into a briefing.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>len(targets.intersection({"R2", "R8"}))</code> give, with <code>targets = {"R1", "R2"}</code>?</p>
+      <span class="opt" data-correct="1"><code>1</code></span>
+      <span class="opt"><code>2</code></span>
+      <span class="opt"><code>3</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p><code>targets &amp; ["R2"]</code> raises <code>TypeError</code>, but <code>targets.intersection(["R2"])</code> works. Why?</p>
+      <span class="opt" data-correct="1">The <code>&amp;</code> operator needs both operands to be sets; the method accepts any iterable</span>
+      <span class="opt">Lists cannot hold strings that are also in a set</span>
+      <span class="opt"><code>intersection</code> converts <code>targets</code> into a list first</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Rehearse a restoration</h2>
+  <p>Imagine the snapshot is later restored into a reporting cache. Draw a checkpoint <strong>before</strong> the restored cache can be used. At that checkpoint, take the current approved list, compare it with the restored inventory, and route any matches back to the owner.</p>
+  <p>Yesterday's clean cache check cannot cover this newly restored copy. That observation described the cache's state at an earlier time. The restore replaced it with an older state, which can reintroduce records that had already been handled. Evidence describes the state that was observed, not the location's name.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Yesterday the cache had zero matches. Today a snapshot was restored into it. What should happen next?</p>
+      <span class="opt" data-correct="1">Check again: the earlier observation does not cover the restored state</span>
+      <span class="opt">Nothing: the cache was already clean</span>
+      <span class="opt">Delete the snapshot, because it is older</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>The observations include a key <code>"export"</code> that is not in <code>scope</code>. What does <code>sorted(observed.keys() - scope)</code> give?</p>
+      <span class="opt" data-correct="1"><code>['export']</code>: a location nobody expected, which someone should review</span>
+      <span class="opt">An empty list, because extra keys are ignored</span>
+      <span class="opt">A <code>TypeError</code>, because dictionary keys cannot be subtracted</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: account for every expected location</h2>
+  <p><code>unchecked</code> returns the names of expected locations with no observation, and refuses an empty scope, which would otherwise make any check look complete. The script also reports unexpected locations, counts matches only where a check exists, and shows what the defaulting shortcut would claim. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: account for every expected location
+def unchecked(scope, observed):
+    if not scope:
+        raise ValueError("empty scope")
+    return sorted(set(scope) - observed.keys())
+
+scope = {"primary", "cache", "snapshot"}
+targets = {"R1", "R2"}
+observed = {"primary": set(), "cache": {"R2", "R8"}, "export": {"R1"}}
+
+print("unchecked:", unchecked(scope, observed))
+print("unexpected:", sorted(observed.keys() - scope))
+for name in sorted(scope &amp; observed.keys()):
+    print(name, len(targets &amp; observed[name]))
+print("defaulted snapshot:", len(targets &amp; observed.get("snapshot", set())))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>observed.keys()</code> is a view that supports set operations, so <code>set(scope) - observed.keys()</code> finds the missing checks and <code>observed.keys() - scope</code> finds the surprises. The <code>export</code> entry lists a target, but it is outside the expected scope, so it is not counted with the others; it goes to the inventory's owner as a discrepancy, because the flow map may be missing an arrow. The last line is the trap: the default turned an unchecked snapshot into a confident-looking zero.</p>
+  <p>Now add <code>"snapshot": {"R1", "R3"}</code> to <code>observed</code>, and predict all five lines before you run it.</p>
+  <h2>5 · Scoped checks on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Every location in <code>scope</code> has an observation, and every count is zero. What has been established?</p>
+      <span class="opt" data-correct="1">At those observation times, the supplied inventory listed no target in any expected location</span>
+      <span class="opt">Every copy of the records has been physically erased</span>
+      <span class="opt">No undocumented export of the records exists</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Situation</th><th>Code</th><th>What to report</th></tr>
+    <tr><td>checked, matches</td><td><code>len(targets &amp; observed[name]) &gt; 0</code></td><td>the count, routed to the owner</td></tr>
+    <tr><td>checked, no match</td><td><code>observed[name] == set()</code></td><td>zero, at that observation time</td></tr>
+    <tr><td>never checked</td><td><code>name not in observed</code></td><td>unchecked; request evidence</td></tr>
+    <tr><td>unexpected location</td><td><code>observed.keys() - scope</code></td><td>a discrepancy for the inventory owner</td></tr>
+    <tr><td>restored copy</td><td>a new state</td><td>a fresh check before use</td></tr>
+  </table>
+  <p>The rule for the day: <strong>fix the scope first, keep "unchecked" separate from "zero", and claim only what the observed inventory showed at that time.</strong></p>
+  <p><strong>Independent practice</strong> Write a function returning the names of expected locations with missing observations. Require a nonempty scope. Test an absent key and a present empty set separately, and show that only the absent key is reported. Add an unexpected location to the observations, and decide in a comment who should review that discrepancy in the inventory. Leave <code>scope</code> and <code>observed</code> unchanged.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write one sentence describing exactly what a complete zero-match check establishes. Give one example of something still outside that evidence, such as an undocumented export.</strong> Save your answer to <code>submissions/lesson_123_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Set intersection</a> in the built-in types documentation. Read the note on why the method versions, such as <code>intersection()</code>, accept any iterable while the operators need sets, then find <code>difference()</code> nearby. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-044, the staffing projection, is due <strong>Mon Jun 14, 11:59 p.m. CT</strong>. The Pack 41 lab, a Meridian retention review, and the Pack 41 quiz are on <strong>Sat Oct 9</strong>. Pack 42 starts on Mon Jun 14 with <a href="../week_42/class_124.html">Lesson 124: define the routing boundary</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "123";
+  const traces = ["unchecked: ['snapshot']\nunexpected: ['export']\ncache 1\nprimary 0\ndefaulted snapshot: 0\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 123, "total": 147, "pack": 41, "guide": "lessons/week_41/README.md", "prev": {"short": "L122", "title": "L122 · Calculate the review date", "path": "lessons/week_41/class_122.html"}, "next": {"short": "L124", "title": "L124 · Define the routing boundary", "path": "lessons/week_42/class_124.html"}, "task": {"short": "Week 25 lab", "path": "lessons/week_25/lab_week_25.py"}} replaced by that lesson's place in the course. */

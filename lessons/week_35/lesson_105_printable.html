@@ -19,18 +19,53 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L105 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L105 · Decide with incomplete evidence</h1>
-<p>Monday, May 17, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The missing outcome</h2>
-<p>A counter at entry shows 200 requests. The result ledger contains 199 verified successes. Did the last visitor see a timeout, a correct sign or something else? Today you will separate missing evidence from a known bad result and make a release decision under an explicit policy.</p>
-<h2>3–9 min · Reconcile before calculating</h2>
-<p>Two records serve different purposes. The entry ledger tells us which synthetic IDs were eligible. The result ledger tells us what happened. A recorded timeout is evidence of a bad outcome. An absent record gives no outcome. An explicit unknown response on the sign is itself an observed service failure.</p>
-<p>Compare the ID sets. Check for missing and unexpected IDs in both directions. If a source arrives as a list, detect duplicates before collapsing it to a set or dictionary. Otherwise a repeated ID can hide a conflict. Equal counts alone do not prove agreement.</p>
-<h2>9–16 min · Bound the uncertainty</h2>
-<p>Here the entry ledger is trusted and there are no unexpected IDs. A missing result could be good or bad. Predict the smallest and largest possible number of failures.</p>
+<div>
+  <p>Python University · Pack 35 · Lesson 105 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 105: Decide with incomplete evidence</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_105_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon May 17, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 103 (good and eligible counts) and Lesson 104 (allowance and signed balance). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Reconcile an entry ledger with a result ledger using set difference in both directions.</li>
+    <li>Detect duplicate IDs in a list before collapsing it to a set or dictionary.</li>
+    <li>Tell an observed failure apart from a missing observation.</li>
+    <li>Bound the number of failures when some outcomes are unknown.</li>
+    <li>Apply a release policy that can hold a change even when the indicator passes.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 104, how many bad events does the 99.5 percent target allow in a complete window of 600 requests? If the window contains three bad events, what is the balance, and what does it mean?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: the missing outcome</h2>
+  <p>A counter at entry shows 200 requests. The result ledger contains 199 verified successes. Did the last visitor see a timeout, a correct sign or something else? Today you will separate missing evidence from a known bad result and make a release decision under an explicit policy.</p>
+  <h2>1 · Reconcile before calculating</h2>
+  <p>Two records serve different purposes. The entry ledger tells us which synthetic IDs were eligible. The result ledger tells us what happened. A recorded timeout is evidence of a bad outcome. An absent record gives no outcome. An explicit unknown response on the sign is itself an observed service failure.</p>
+  <p>Compare the ID sets. Check for missing and unexpected IDs in both directions. If a source arrives as a list, detect duplicates before collapsing it to a set or dictionary. Otherwise a repeated ID can hide a conflict. Equal counts alone do not prove agreement.</p>
+  <p>In Python, <code>expected - seen</code> gives the IDs that were expected but have no result, and <code>seen - expected</code> gives results nobody expected. A dictionary's <code>keys()</code> view supports the same set operators, so <code>expected - results.keys()</code> works without building a new set first. The comparison <code>expected == results.keys()</code> is true only when both contain exactly the same members.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The expected set is <code>{"A", "B"}</code> and the results cover <code>{"B", "C"}</code>. What is wrong?</p>
+      <span class="opt">A is missing and C is unexpected, even though both sets have two members</span>
+      <span class="opt">Nothing, because both sets have the same size</span>
+      <span class="opt">Only C is wrong, because it is extra</span>
+      
+    </div>
+    <div class="q">
+      <p>The sign displayed "status unknown" for request R9. How should R9 be recorded?</p>
+      <span class="opt">As an observed bad outcome</span>
+      <span class="opt">As missing evidence</span>
+      <span class="opt">As excluded from the window</span>
+      
+    </div>
+  <h2>2 · Bound the uncertainty</h2>
+  <p>Here the entry ledger is trusted and there are no unexpected IDs. A missing result could be good or bad. Predict the smallest and largest possible number of failures.</p>
 <pre>expected = set(range(1, 201))
 observed = {n: "ok" for n in range(1, 200)}
 observed[7] = "timeout"
@@ -38,17 +73,87 @@ missing = expected - observed.keys()
 known_bad = sum(s != "ok" for s in observed.values())
 print(sorted(missing))
 print(known_bad, known_bad + len(missing), len(expected) // 200)</pre>
-<p>ID 200 is missing. With one confirmed timeout the best case uses the whole allowance of one. The worst case has two failures and misses the objective. Recording the missing outcome as good would claim evidence we lack.</p>
-<h2>16–22 min · Decide what to report</h2>
-<p>Meridian’s change policy requires a complete nonempty window and at least one unused failure before an elective release. Hold the change if either condition fails. A window can meet its objective yet fail the release policy. If records are incomplete, state the evidence gap and investigate the collection path before approving a change.</p>
-<p>Try the example with no confirmed timeout. Even the worst case now meets the target. Does this establish completeness? Which decision still depends on the missing outcome?</p>
-<h2>22–28 min · Write a preflight check</h2>
-<p>Write a function that returns sorted lists of missing and unexpected IDs. Test equal-sized sets with different members and two empty sets. Add a separate check for no eligible requests. Name the minimum evidence to retain for a follow-up without saving a visitor’s search.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give an example of an observed failure and a missing observation. Explain why the director might pause a release even with a passing service indicator.</p>
-<p>Save your answer as <code>lesson_105_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>ID 200 is missing. With one confirmed timeout the best case uses the whole allowance of one. The worst case has two failures and misses the objective. Recording the missing outcome as good would claim evidence we lack.</p>
+  <p><code>sum</code> works here because each comparison <code>s != "ok"</code> is a <code>bool</code>, and <code>True</code> counts as 1. The program prints <code>[200]</code> and then <code>1 2 1</code>: one known failure, at most two failures, and an allowance of one. The two bounds lead to different conclusions, so the data cannot settle whether the target was met.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What is the best-case balance for this window?</p>
+      <span class="opt">0: one known failure against an allowance of one</span>
+      <span class="opt">1: the missing request is assumed good</span>
+      <span class="opt">-1: the missing request is assumed bad</span>
+      
+    </div>
+    <div class="q">
+      <p>Why not record the missing request as <code>"ok"</code> and move on?</p>
+      <span class="opt">That would claim an outcome nobody observed, and it changes a possible miss into a pass</span>
+      <span class="opt">A missing request is always a timeout, so it should be recorded as bad</span>
+      <span class="opt">Missing requests are excluded from eligible counts</span>
+      
+    </div>
+  <h2>3 · Decide what to report</h2>
+  <p>Meridian's change policy requires a complete nonempty window and at least one unused failure before an elective release. Hold the change if either condition fails. A window can meet its objective yet fail the release policy. If records are incomplete, state the evidence gap and investigate the collection path before approving a change.</p>
+  <p>Try the example with no confirmed timeout. Even the worst case now meets the target. Does this establish completeness? Which decision still depends on the missing outcome?</p>
+  <p>Without the timeout, the bounds are zero and one failure, so the target is met either way. The window is still incomplete, so the release is held. Even after the record is found, the release still depends on it: a good result leaves one spare failure and allows the change, and a bad one leaves a balance of zero and holds it. A window with no eligible requests is a separate case: it has no denominator, so it cannot establish any fraction, good or bad.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A complete window has 800 requests and four bad events. Can an elective change proceed?</p>
+      <span class="opt">No: the target is met, but the balance is 0 and the policy needs at least one unused failure</span>
+      <span class="opt">Yes: the window meets the 99.5 percent target</span>
+      <span class="opt">No: the window misses the target</span>
+      
+    </div>
+  <h2>4 · Worked example: a preflight check</h2>
+  <p>This preflight runs before any rate is computed. It reports missing, unexpected and repeated IDs. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: reconcile entry IDs with result IDs before calculating
+from collections import Counter
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def preflight(expected, result_ids):
+    repeats = sorted(i for i, n in Counter(result_ids).items() if n &gt; 1)
+    seen = set(result_ids)
+    return sorted(expected - seen), sorted(seen - expected), repeats
+
+expected = {&quot;A&quot;, &quot;B&quot;}
+print(preflight(expected, [&quot;B&quot;, &quot;C&quot;]))
+print(preflight(expected, [&quot;A&quot;, &quot;B&quot;, &quot;B&quot;]))
+print(preflight(set(), []))
+print(len(expected) == len([&quot;B&quot;, &quot;C&quot;]))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The first call finds the missing A and the unexpected C, even though the last line shows that the counts match. In the second call, <code>B</code> appears twice. The duplicate check counts the original list. A plain <code>set</code> would collapse the two entries without a trace, and a dictionary built from the list would keep only the last result for B. Two empty sets pass the reconciliation perfectly, which is why the check for no eligible requests has to be a separate step.</p>
+  <p>Now change the second call to <code>preflight(expected, ["A", "B", "B", "D"])</code>. Predict the result before you run it.</p>
+  <h2>5 · Evidence on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>preflight(set(), [])</code> returns three empty lists. What does that window establish about the good fraction?</p>
+      <span class="opt">Nothing: with no eligible requests the denominator is zero, so the decision is deferred</span>
+      <span class="opt">The service was 100 percent good</span>
+      <span class="opt">The service was 0 percent good</span>
+      
+    </div>
+  <table>
+    <tr><th>Situation</th><th>What it is</th><th>What to do</th></tr>
+    <tr><td>recorded timeout or rejection</td><td>observed failure</td><td>count it as bad</td></tr>
+    <tr><td>explicit unknown sign</td><td>observed failure</td><td>count it as bad</td></tr>
+    <tr><td>expected ID with no record</td><td>missing evidence</td><td>report the gap, bound the outcome, hold</td></tr>
+    <tr><td>result for an unexpected ID</td><td>unexpected record</td><td>investigate before calculating</td></tr>
+    <tr><td>repeated ID in a list</td><td>possible conflict</td><td>detect it before making a set or dict</td></tr>
+    <tr><td>no eligible requests</td><td>no denominator</td><td>defer; no fraction exists</td></tr>
+  </table>
+  <p>The rule for the day: <strong>reconcile both directions before you calculate, keep missing evidence separate from observed failures, and release only with a complete window and a spare failure.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that returns sorted lists of missing and unexpected IDs. Test equal-sized sets with different members and two empty sets. Add a separate check for no eligible requests. Name the minimum evidence to retain for a follow-up without saving a visitor's search.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give an example of an observed failure and a missing observation. Explain why the director might pause a release even with a passing service indicator.</strong> Save your answer to <code>submissions/lesson_105_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Set types: set and frozenset</a> in the standard types. Find <code>difference</code>, the <code>-</code> operator and the note on how set comparisons such as <code>&lt;=</code> and <code>==</code> behave. Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-038, budget arithmetic, is due <strong>Tue May 18, 11:59 p.m. CT</strong>. The Pack 35 lab, a Meridian readiness review, and the Pack 35 quiz are on <strong>Sat Aug 28</strong>. Pack 36 starts on Tue May 18 with <a href="../week_36/class_106.html">Lesson 106: choose when to retry</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
+</div>
+
+
+</body></html>
