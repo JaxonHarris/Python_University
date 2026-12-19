@@ -1,0 +1,243 @@
+{
+ "pack": 35,
+ "title": "Service objectives",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Eligibility": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Budget": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Uncertainty": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Eligible requests and good outcomes",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A rejected request",
+     "prompt": "A request is rejected at the queue. Should the visitor indicator include it?",
+     "parts": [
+      {
+       "label": "Include it?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(yes|y|true|it does|it should|should|it can|can|yep)\\b"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Yes. It was eligible when it entered, and the visitor received no useful result, so it counts as a bad event."
+    },
+    {
+     "id": "Q2",
+     "title": "Exactly at the threshold",
+     "prompt": "A correct full sign arrives at exactly 200 ms. How is it classified?",
+     "parts": [
+      {
+       "label": "Classification",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(good|it is good|it's good|a good event|good event|success|met|within)\\b"
+       ],
+       "sample": "Good"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Good. The 200 ms threshold is inclusive, and a full branch is a valid result."
+    },
+    {
+     "id": "Q3",
+     "title": "Excluding a slow reply",
+     "prompt": "An accurate reply arrives in 201 ms. Does excluding it from both counts preserve the measure?",
+     "parts": [
+      {
+       "label": "Does it preserve the measure?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. It is a bad eligible outcome, so it belongs in the denominator as well as being counted as bad."
+    },
+    {
+     "id": "Q4",
+     "title": "Internal attempts",
+     "prompt": "A lookup succeeds on its third internal attempt. How many eligible visitor requests occurred?",
+     "parts": [
+      {
+       "label": "Eligible requests",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(1|one|a single|single|just one|only one)\\b(?!\\.\\d)"
+       ],
+       "sample": "1"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "One. All the attempts belong to the same visitor request and share its elapsed time."
+    }
+   ]
+  },
+  {
+   "title": "The error budget",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Allowed bad events",
+     "prompt": "How many bad events are allowed for 599 requests at 99.5 percent good?",
+     "parts": [
+      {
+       "label": "Allowed bad events",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])(2|two)\\b(?!\\.\\d)"
+       ],
+       "sample": "2"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Two. 0.5 percent of 599 is 2.995, which is 599 / 200; round down to whole events."
+    },
+    {
+     "id": "Q6",
+     "title": "The spare-event rule",
+     "prompt": "A complete 800-request window has four bad events against a 99.5 percent good target. Can an elective change proceed under the spare-event rule?",
+     "parts": [
+      {
+       "label": "Can it proceed?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The window allows exactly four bad events (800 / 200), and all four are used, even though the service target is met."
+    },
+    {
+     "id": "Q7",
+     "title": "Rounding the display",
+     "prompt": "Why decide before rounding the displayed percentage?",
+     "parts": [
+      {
+       "label": "What rounding can do",
+       "check": "patterns",
+       "patterns": [
+        "round|boundary|exact|count|hide|mask|mislead|look like|appear|99\\.5"
+       ],
+       "sample": "Rounding can move a failing rate onto the boundary"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Rounding can move a rate that is below the objective onto its displayed boundary. Compare exact counts instead."
+    }
+   ]
+  },
+  {
+   "title": "Missing and uncertain evidence",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Comparing sets",
+     "prompt": "An expected set contains A and B while outcomes contain B and C. What is wrong?",
+     "parts": [
+      {
+       "label": "What is wrong",
+       "check": "patterns",
+       "patterns": [
+        "\\ba\\b(\\s+(is|was|has been))?\\s+(missing|absent|lacking|not (present|there|returned|recorded|observed|in))|missing\\W+(outcome\\W+)?(is\\W+)?a\\b|(missing|absent)\\s*:\\s*a\\b",
+        "\\bc\\b(\\s+(is|was))?\\s+(unexpected|extra|not expected|surplus|unplanned|should not|shouldn't)|(unexpected|extra)\\W+(outcome\\W+)?(is\\W+)?c\\b|(unexpected|extra)\\s*:\\s*c\\b"
+       ],
+       "sample": "A is missing and C is unexpected"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "A is missing and C is unexpected. The two sets have equal sizes, which conceals their different membership."
+    },
+    {
+     "id": "Q9",
+     "title": "Unknown versus missing",
+     "prompt": "How does an explicit unknown response differ from no record?",
+     "parts": [
+      {
+       "label": "The difference",
+       "check": "patterns",
+       "patterns": [
+        "observ|fail|bad|report|record|count",
+        "uncertain|missing|no evidence|can'?t tell|cannot tell|unclear|undetermined|not known|don'?t know|do not know"
+       ],
+       "sample": "Unknown is an observed failure; a missing record leaves the outcome uncertain"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Unknown is an observed failure. Missing evidence leaves the actual outcome uncertain."
+    },
+    {
+     "id": "Q10",
+     "title": "An empty window",
+     "prompt": "What can a window with no eligible requests establish about the good fraction?",
+     "parts": [
+      {
+       "label": "What it establishes",
+       "check": "patterns",
+       "patterns": [
+        "nothing|no fraction|undefined|zero denominator|denominator (is )?(0|zero)|divi\\w* by (0|zero)|cannot|can't|no conclusion|^\\W*none\\b|not defined|indetermin"
+       ],
+       "sample": "Nothing; the denominator is zero"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Nothing. No fraction can be computed because its denominator is zero, so defer the decision."
+    }
+   ]
+  }
+ ]
+}

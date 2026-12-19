@@ -2667,7 +2667,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 33 lab. Timed and closed-book.",
    "id": "quiz-Week-33",
-   "path": "lessons/week_33/quiz_week_33.md"
+   "path": "lessons/week_33/quiz_week_33.html"
   },
   {
    "date": "2027-08-21",
@@ -2687,7 +2687,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 34 lab. Timed and closed-book.",
    "id": "quiz-Week-34",
-   "path": "lessons/week_34/quiz_week_34.md"
+   "path": "lessons/week_34/quiz_week_34.html"
   },
   {
    "date": "2027-08-28",
@@ -2707,7 +2707,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 35 lab. Timed and closed-book.",
    "id": "quiz-Week-35",
-   "path": "lessons/week_35/quiz_week_35.md"
+   "path": "lessons/week_35/quiz_week_35.html"
   },
   {
    "date": "2027-09-04",
@@ -2727,7 +2727,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 36 lab. Timed and closed-book.",
    "id": "quiz-Week-36",
-   "path": "lessons/week_36/quiz_week_36.md"
+   "path": "lessons/week_36/quiz_week_36.html"
   },
   {
    "date": "2027-09-11",
@@ -2747,7 +2747,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 37 lab. Timed and closed-book.",
    "id": "quiz-Week-37",
-   "path": "lessons/week_37/quiz_week_37.md"
+   "path": "lessons/week_37/quiz_week_37.html"
   },
   {
    "date": "2027-09-18",
@@ -2767,7 +2767,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 38 lab. Timed and closed-book.",
    "id": "quiz-Week-38",
-   "path": "lessons/week_38/quiz_week_38.md"
+   "path": "lessons/week_38/quiz_week_38.html"
   },
   {
    "date": "2027-09-25",
@@ -2787,7 +2787,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 39 lab. Timed and closed-book.",
    "id": "quiz-Week-39",
-   "path": "lessons/week_39/quiz_week_39.md"
+   "path": "lessons/week_39/quiz_week_39.html"
   },
   {
    "date": "2027-10-02",
@@ -2807,7 +2807,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 40 lab. Timed and closed-book.",
    "id": "quiz-Week-40",
-   "path": "lessons/week_40/quiz_week_40.md"
+   "path": "lessons/week_40/quiz_week_40.html"
   },
   {
    "date": "2027-10-09",
@@ -2827,7 +2827,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 41 lab. Timed and closed-book.",
    "id": "quiz-Week-41",
-   "path": "lessons/week_41/quiz_week_41.md"
+   "path": "lessons/week_41/quiz_week_41.html"
   },
   {
    "date": "2027-10-16",

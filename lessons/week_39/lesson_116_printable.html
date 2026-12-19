@@ -19,34 +19,156 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L116 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L116 · Compare a candidate with a control</h1>
-<p>Wednesday, Jun 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Compare the same work</h2>
-<p>A new reader answers successful lookups faster but produces twice as many timeouts. Recall why excluding failures changes the denominator. Today you will compare matched requests and decide whether a candidate deserves a wider trial.</p>
-<h2>3–9 min · Limit exposure</h2>
-<p>A canary release offers a change to a small group before widening exposure. The existing version is the control. A candidate is the proposed replacement. Here we rehearse the decision offline by replaying identical synthetic requests against both versions. No visitors or live readers participate.</p>
-<p>Before comparing rates, check the request IDs and independent expected results. If the candidate disagrees with a known answer, stop. If evidence is missing, hold for investigation. With complete correct replies, inspect latency against a stated limit. Choose the criteria before examining results.</p>
-<h2>9–16 min · Find a shared defect</h2>
-<p>Each mapping gives a branch label per synthetic snapshot. Predict what comparing the readers directly would miss.</p>
+<div>
+  <p>Python University · Pack 39 · Lesson 116 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 116: Compare a candidate with a control</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_116_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jun 2, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 115 (injecting a controlled failure), Lesson 103 (counting the right requests) and Lesson 112 (detecting a change in outcomes). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain why a candidate and a control must be compared on the same requests.</li>
+    <li>Check that the expected, control and candidate mappings cover exactly the same IDs.</li>
+    <li>Use independent expected results to catch a defect both readers share.</li>
+    <li>Apply a per-request latency limit, and show why a total can hide a regression.</li>
+    <li>Use dictionary key views as sets to find missing, unexpected and mismatched IDs.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 115, what did <code>sign</code> return during the injected timeout, and what was the reader's call count? What happened to the patched method when the <code>with</code> block ended?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: compare the same work</h2>
+  <p>A new reader answers successful lookups faster but produces twice as many timeouts. Recall from Lesson 103 why excluding failures changes the denominator: if you average only the successful lookups, every timeout disappears from the measure, and the candidate looks faster than visitors actually found it. A timeout is a failed request, and it stays in the comparison.</p>
+  <p>Today you will compare matched requests, request by request, and decide whether a candidate deserves a wider trial.</p>
+  <h2>1 · Limit exposure</h2>
+  <p>A <strong>canary release</strong> offers a change to a small group before widening exposure. The existing version is the <strong>control</strong>. A <strong>candidate</strong> is the proposed replacement. Here we rehearse the decision offline by replaying identical synthetic requests against both versions. No visitors or live readers participate.</p>
+  <p>Before comparing rates, check the request IDs and the independent expected results. The decision then follows a fixed priority:</p>
+  <ul>
+    <li>If evidence is missing, such as an ID one side never answered, <strong>hold</strong> for investigation.</li>
+    <li>If the candidate disagrees with a known answer, <strong>stop</strong>.</li>
+    <li>With complete, correct replies, inspect latency against a stated limit.</li>
+  </ul>
+  <p>Choose the criteria <strong>before</strong> examining results, so the data cannot talk you into a convenient rule.</p>
+  <p>For the ID check, <code>mapping.keys()</code> returns a <strong>key view</strong>. Key views behave like sets: <code>==</code> ignores order, and <code>-</code> and <code>&amp;</code> produce ordinary sets. Values views are different: they don't compare as sets, so <code>a.values() == b.values()</code> is <code>False</code> even for two equal dictionaries.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>{"B": 1, "A": 2}.keys() == {"A": 0, "B": 0}.keys()</code> return?</p>
+      <span class="opt"><code>True</code>: key views compare like sets, so order and values don't matter</span>
+      <span class="opt"><code>False</code>, because the keys are in a different order</span>
+      <span class="opt"><code>False</code>, because the values differ</span>
+      
+    </div>
+    <div class="q">
+      <p>The candidate timed out on 4 of 20 matched requests, and its 16 successful replies were fast. What should the comparison do with the 4 timeouts?</p>
+      <span class="opt">Count them as failed requests: dropping them shrinks the denominator and flatters the candidate</span>
+      <span class="opt">Drop them, because a timeout has no useful duration</span>
+      <span class="opt">Record them as 0 ms, so the average still covers 20 requests</span>
+      
+    </div>
+  <h2>2 · Find a shared defect</h2>
+  <p>Each mapping gives a branch label per synthetic snapshot. Predict what comparing the readers directly would miss.</p>
 <pre>expected = {"A": "full", "B": "space", "C": "space"}
 control = {"B": "full", "A": "full", "C": "space"}
 candidate = {"A": "full", "B": "full", "C": "space"}
 print(control.keys() == candidate.keys() == expected.keys())
 print(control == candidate)
 print(sorted(k for k in expected if candidate[k] != expected[k]))</pre>
-<p>All ID sets match. The readers agree on every label, including the wrong result at B. The separately calculated answer reveals the shared defect. A candidate that agrees with a flawed control can still harm visitors.</p>
-<h2>16–22 min · Define a latency guard</h2>
-<p>Imagine every label has now been corrected. For paired durations of 80 and 100 milliseconds on the control, compare 90 and 90 on the candidate. The total is unchanged. If each request must stay within five milliseconds of its own previous duration on the slow side, determine which pair violates the rule. Explain why checking only the total would miss that regression.</p>
-<h2>22–28 min · Build an evidence check</h2>
-<p>Write a function accepting expected and observed mappings. Return missing, unexpected and mismatched ID sets. Compute mismatches only over shared keys. Try reordered IDs, absent observations and two empty mappings. Specify a separate minimum sample rule so an empty comparison cannot authorize expansion.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one reason to stop a trial and one reason to collect more evidence. Explain why passing a small replay cannot establish future reliability.</p>
-<p>Save your answer as <code>lesson_116_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>All ID sets match: the chained comparison means <code>control.keys() == candidate.keys()</code> <strong>and</strong> <code>candidate.keys() == expected.keys()</code>, and the different insertion order of <code>control</code> doesn't matter. Dictionary equality ignores order too, so the readers agree on every label, including the wrong result at B. Only the separately calculated answer reveals the shared defect, and the last line prints <code>['B']</code>.</p>
+  <p>A candidate that agrees with a flawed control can still harm visitors. Agreement with the old version shows that nothing changed; it does not show that anything is right.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>print(control == candidate)</code> show, and what does it miss?</p>
+      <span class="opt"><code>True</code>; it misses that both readers are wrong about B</span>
+      <span class="opt"><code>False</code>, because <code>control</code> lists its keys in a different order</span>
+      <span class="opt"><code>True</code>, which shows the candidate is correct</span>
+      
+    </div>
+    <div class="q">
+      <p>If <code>candidate</code> were missing the key <code>"C"</code>, what would the first <code>print</code> show?</p>
+      <span class="opt"><code>False</code>: the ID sets differ, so the evidence is incomplete and the decision is hold</span>
+      <span class="opt"><code>True</code>, because the two shared keys still match</span>
+      <span class="opt">A <code>KeyError</code> for <code>"C"</code></span>
+      
+    </div>
+  <h2>3 · Define a latency guard</h2>
+  <p>Imagine every label has now been corrected. For paired durations of 80 and 100 milliseconds on the control, compare 90 and 90 on the candidate. The total is unchanged: 180 on each side. Meridian's rule says each request must stay within five milliseconds of its <strong>own</strong> previous duration on the slow side.</p>
+  <p>The first request went from 80 to 90, an increase of 10, so it violates the rule. The second went from 100 to 90, which is faster and fine. Checking only the total would miss that regression, because one request's slowdown is hidden by another's speed-up, and the visitor on the slow request still waited longer.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With a five-millisecond limit, which pair violates the rule?</p>
+      <span class="opt">The first: 80 ms became 90 ms, an increase of 10</span>
+      <span class="opt">The second: it changed by 10 ms too</span>
+      <span class="opt">Neither, because both totals are 180 ms</span>
+      
+    </div>
+    <div class="q">
+      <p>A paired candidate takes 106 ms where the control took 100 ms. With a five-millisecond limit, should the trial widen?</p>
+      <span class="opt">No: the increase is 6 ms, which exceeds the limit</span>
+      <span class="opt">Yes: 6 percent is a small slowdown</span>
+      <span class="opt">Yes, if the candidate is faster on average</span>
+      
+    </div>
+  <h2>4 · Worked example: an evidence check with key views</h2>
+  <p><code>evidence</code> returns three sorted lists: missing IDs, unexpected IDs and mismatched IDs. It computes mismatches only over the shared keys, so a missing ID can't raise a <code>KeyError</code>. The last two lines apply the latency rule from Section 3. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: missing, unexpected and mismatched IDs, then latency
+def evidence(expected, observed):
+    missing = expected.keys() - observed.keys()
+    unexpected = observed.keys() - expected.keys()
+    shared = expected.keys() &amp; observed.keys()
+    wrong = {k for k in shared if observed[k] != expected[k]}
+    return sorted(missing), sorted(unexpected), sorted(wrong)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects">Python 3.12 · Dictionary views</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+expected = {&quot;A&quot;: &quot;full&quot;, &quot;B&quot;: &quot;space&quot;, &quot;C&quot;: &quot;space&quot;}
+print(evidence(expected, {&quot;C&quot;: &quot;space&quot;, &quot;B&quot;: &quot;space&quot;, &quot;A&quot;: &quot;full&quot;}))
+print(evidence(expected, {&quot;A&quot;: &quot;full&quot;, &quot;B&quot;: &quot;full&quot;, &quot;D&quot;: &quot;space&quot;}))
+print(evidence({}, {}))
+
+before = {&quot;A&quot;: 80, &quot;B&quot;: 100}
+after = {&quot;A&quot;: 90, &quot;B&quot;: 90}
+print(sum(before.values()), sum(after.values()))
+print(sorted(k for k in before if after[k] - before[k] &gt; 5))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Reordered IDs pass, because key views compare as sets. The second observation has one problem of each kind: C was never answered, D was never requested and B has the wrong label. The third line is the trap: two empty mappings produce three empty lists, which <strong>looks</strong> like a clean result but compares nothing. That is why a separate minimum sample rule must decide whether there is enough evidence at all. The last two lines show equal totals hiding the slowdown on A.</p>
+  <p>Now change <code>after["B"]</code> to <code>106</code>, and predict both latency lines before you run it.</p>
+  <h2>5 · Matched comparisons on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>evidence({}, {})</code> returns three empty lists. What should the release decision be?</p>
+      <span class="opt">Hold: nothing was compared, so a minimum sample rule must fail</span>
+      <span class="opt">Widen: no problems were found</span>
+      <span class="opt">Stop: an empty result means the candidate failed</span>
+      
+    </div>
+  <table>
+    <tr><th>Check</th><th>Code or rule</th><th>Why</th></tr>
+    <tr><td>same requests</td><td><code>control.keys() == candidate.keys() == expected.keys()</code></td><td>a rate over different requests is not a matched comparison</td></tr>
+    <tr><td>correctness</td><td>compare each reply with an independent expected label</td><td>both readers can share a defect</td></tr>
+    <tr><td>failures</td><td>keep timeouts as failed requests</td><td>dropping them changes the denominator</td></tr>
+    <tr><td>latency</td><td>each request within five milliseconds of its own control time</td><td>a total can hide one slow request</td></tr>
+    <tr><td>sample</td><td>a minimum number of compared IDs</td><td>an empty comparison proves nothing</td></tr>
+  </table>
+  <p>The rule for the day: <strong>choose the criteria first, match the IDs, check against independent answers, then judge each pair. Missing evidence means hold, and a wrong answer means stop.</strong></p>
+  <p><strong>Independent practice</strong> Extend <code>evidence</code> into a function that also takes a minimum sample size and returns <code>"hold"</code> when there are missing IDs or too few shared IDs, <code>"stop"</code> for any mismatch and <code>"ok"</code> otherwise. Try reordered IDs, absent observations and two empty mappings. Then add a separate latency check over <code>(label, milliseconds)</code> pairs that returns the IDs slower than the control by more than five milliseconds.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one reason to stop a trial and one reason to collect more evidence. Explain why passing a small replay cannot establish future reliability.</strong> Save your answer to <code>submissions/lesson_116_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects">Dictionary view objects</a> in the built-in types reference. Find the sentence saying keys views are set-like, and the example that uses <code>&amp;</code> and <code>^</code> on them. Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-042, the timeout rehearsal, is due <strong>Fri Jun 4, 11:59 p.m. CT</strong>. On Thu Jun 3, finish the pack with <a href="class_117.html">Lesson 117: rehearse a reader rollback</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects">Python 3.12 · Dictionary views</a></p>
+</div>
+
+
+</body></html>

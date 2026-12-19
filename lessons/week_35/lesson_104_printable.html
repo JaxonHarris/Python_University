@@ -19,33 +19,131 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L104 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L104 · Compute an error budget</h1>
-<p>Friday, May 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Is one failure allowed?</h2>
-<p>Compare one bad result in 199 requests with one in 200. Both success rates may display as 99.5 percent at one decimal place. Today you will decide precisely which windows meet the target and how much room remains for failures.</p>
-<h2>3–9 min · Convert the objective to whole events</h2>
-<p>At least 99.5 percent good means at most 0.5 percent bad. That allowance is one event per 200 eligible requests. For a complete window containing n requests, the largest allowed number of bad events is n divided by 200, rounded down. A partial failure cannot occur in this event model.</p>
-<p>Call that allowance the error budget. Subtract observed bad events to obtain a signed balance. A negative value measures the overrun. A zero balance meets the target exactly in terms of allowed whole failures. It leaves no spare failure at this fixed volume. For small samples even a perfect run may have zero allowance.</p>
-<h2>9–16 min · Compare exact decisions</h2>
-<p>Predict which windows pass before looking at a rounded percentage. Assume valid counts and a nonempty window.</p>
+<div>
+  <p>Python University · Pack 35 · Lesson 104 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 104: Compute an error budget</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_104_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri May 14, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 103 (good and eligible counts for a service indicator). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Convert "at least 99.5 percent good" into a whole number of allowed bad events.</li>
+    <li>Compute the allowance with floor division, <code>total // 200</code>, and a signed balance.</li>
+    <li>Decide whether a window meets the target with integer arithmetic instead of a rounded percentage.</li>
+    <li>Tell meeting the target apart from having room for more failures.</li>
+    <li>Explain why the reporting window must be chosen before the results are seen.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 103, a correct reply arrives in 201 milliseconds and another request is rejected at the queue. How does each one affect the good count and the eligible count?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: is one failure allowed?</h2>
+  <p>Compare one bad result in 199 requests with one in 200. Both success rates may display as 99.5 percent at one decimal place. Today you will decide precisely which windows meet the target and how much room remains for failures.</p>
+  <p>The exact rates are 198/199, about 99.497 percent, and 199/200, exactly 99.5 percent. Rounded to one decimal place, they look identical. Only one of them meets a target of at least 99.5 percent.</p>
+  <h2>1 · Convert the objective to whole events</h2>
+  <p>At least 99.5 percent good means at most 0.5 percent bad. That allowance is one event per 200 eligible requests. For a complete window containing n requests, the largest allowed number of bad events is n divided by 200, rounded down. A partial failure cannot occur in this event model.</p>
+  <p>In Python, <code>n // 200</code> is floor division: for two integers it returns the largest integer not greater than the true quotient. For the non-negative counts used here, that means "divide and drop the remainder", so <code>599 // 200</code> is <code>2</code> and <code>600 // 200</code> is <code>3</code>. The result is an <code>int</code>, so no floating-point value is involved.</p>
+  <p>Call that allowance the error budget. Subtract observed bad events to obtain a signed balance. A negative value measures the overrun. A zero balance meets the target exactly in terms of allowed whole failures. It leaves no spare failure at this fixed volume. For small samples even a perfect run may have zero allowance.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A complete window has 599 eligible requests. How many bad events does the 99.5 percent target allow?</p>
+      <span class="opt">2, because <code>599 // 200</code> is 2</span>
+      <span class="opt">3, because 599 is close to 600</span>
+      <span class="opt">2.995, because 0.5 percent of 599 is 2.995</span>
+      
+    </div>
+    <div class="q">
+      <p>A complete window of 150 requests has no bad events. What is its balance?</p>
+      <span class="opt">0: it meets the target, with no spare failure</span>
+      <span class="opt">1: a perfect run always leaves room for one failure</span>
+      <span class="opt">It cannot be computed, because 150 is less than 200</span>
+      
+    </div>
+  <h2>2 · Compare exact decisions</h2>
+  <p>Predict which windows pass before looking at a rounded percentage. Assume valid counts and a nonempty window.</p>
 <pre>for total, bad in [(199, 1), (200, 1), (400, 1), (400, 3)]:
     allowance = total // 200
     balance = allowance - bad
     meets = 200 * bad &lt;= total
     print(total, bad, balance, meets)</pre>
-<p>The first window exceeds its allowance by one. The second uses its entire allowance. The third has one event left. The fourth exceeds its allowance by one. Multiplying both sides of the rate comparison by the positive denominator avoids a rounding decision.</p>
-<h2>16–22 min · Keep the window fixed</h2>
-<p>Suppose yesterday had 100 requests with one failure and today had 100 with none. Calculate the daily decisions and then the pooled decision. These reports answer different questions. Combining days after seeing the results can hide a missed daily target. Choose the reporting window in advance.</p>
-<h2>22–28 min · Generalize the arithmetic</h2>
-<p>Write a function for a different internal target of at least 98 percent good. Express its allowance using whole-number division. Test sizes 49, 50 and 100 with one bad event. Add guards for zero volume and for a bad count greater than the total. Explain why a zero denominator cannot prove success.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a complete window that meets the objective with no spare failures. Describe the difference between meeting the target and having room for additional risk.</p>
-<p>Save your answer as <code>lesson_104_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first window exceeds its allowance by one. The second uses its entire allowance. The third has one event left. The fourth exceeds its allowance by one. Multiplying both sides of the rate comparison by the positive denominator avoids a rounding decision.</p>
+  <p>Here is that step written out. The target <code>bad / total &lt;= 0.005</code> is the same as <code>bad / total &lt;= 1 / 200</code>. Multiplying both sides by <code>200 * total</code>, which is positive, gives <code>200 * bad &lt;= total</code>. Both sides are integers, so Python compares them exactly. The four printed lines are <code>199 1 -1 False</code>, <code>200 1 0 True</code>, <code>400 1 1 True</code> and <code>400 3 -1 False</code>. For whole counts, <code>meets</code> is true exactly when <code>balance</code> is zero or more.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why does the code test <code>200 * bad &lt;= total</code> instead of comparing a rounded percentage with 99.5?</p>
+      <span class="opt">It is the same comparison multiplied by a positive number, and it uses only exact integers</span>
+      <span class="opt">It runs faster, but gives different answers near the boundary</span>
+      <span class="opt">Python cannot divide two integers</span>
+      
+    </div>
+    <div class="q">
+      <p>What does the line for <code>(400, 3)</code> print?</p>
+      <span class="opt"><code>400 3 -1 False</code></span>
+      <span class="opt"><code>400 3 1 True</code></span>
+      <span class="opt"><code>400 3 -1 True</code></span>
+      
+    </div>
+  <h2>3 · Keep the window fixed</h2>
+  <p>Suppose yesterday had 100 requests with one failure and today had 100 with none. Calculate the daily decisions and then the pooled decision. These reports answer different questions. Combining days after seeing the results can hide a missed daily target. Choose the reporting window in advance.</p>
+  <p>Each day has an allowance of <code>100 // 200</code>, which is 0. Yesterday's balance is -1, a miss. Today's is 0, a pass with nothing spare. Pooled, the two days have 200 requests, an allowance of 1 and one failure, so the balance is 0 and the pooled report passes. Both calculations are correct. Picking whichever one looks better after the fact is the problem.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The policy names a daily window. Yesterday had 100 requests with one failure. Did yesterday meet the target?</p>
+      <span class="opt">No: the allowance is 0, so the balance is -1</span>
+      <span class="opt">Yes: pooled with today, the two days meet the target</span>
+      <span class="opt">Yes: 99 percent rounds up to 99.5 percent</span>
+      
+    </div>
+  <h2>4 · Worked example: what rounding hides</h2>
+  <p>This loop prints the rate the way a dashboard would, next to the exact decision. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: displayed percentage next to the exact decision
+for total, bad in [(199, 1), (200, 1), (600, 2), (400, 3)]:
+    shown = f&quot;{(total - bad) / total:.1%}&quot;
+    balance = total // 200 - bad
+    meets = 200 * bad &lt;= total
+    print(total, bad, shown, balance, meets)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The first two lines display the same percentage but reach opposite decisions. The format specification <code>.1%</code> multiplies by 100 and rounds to one decimal place, and 99.497 rounds to 99.5. The decision comes from whole counts, so it does not depend on how the number is shown. The third window meets the target with one spare event. The fourth misses by one.</p>
+  <p>Now add <code>(800, 4)</code> and <code>(1000, 6)</code> to the list. Predict the displayed percentage, the balance and the decision for each before you run it.</p>
+  <h2>5 · The error budget on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A complete window has 800 requests and four bad events. Which statement is accurate?</p>
+      <span class="opt">It meets the target, and its balance is 0, so no spare failure remains</span>
+      <span class="opt">It misses the target, because four failures is more than 0.5 percent</span>
+      <span class="opt">It meets the target with four spare failures</span>
+      
+    </div>
+  <table>
+    <tr><th>Code or term</th><th>Meaning for a 99.5 percent target</th></tr>
+    <tr><td><code>total // 200</code></td><td>allowance: the most bad events a complete window may contain</td></tr>
+    <tr><td><code>total // 200 - bad</code></td><td>signed balance: spare events if positive, overrun if negative</td></tr>
+    <tr><td>balance <code>0</code></td><td>meets the target with nothing spare</td></tr>
+    <tr><td><code>200 * bad &lt;= total</code></td><td>the exact pass test, with no rounding</td></tr>
+    <tr><td><code>f"{rate:.1%}"</code></td><td>display only; never the basis for the decision</td></tr>
+  </table>
+  <p>The rule for the day: <strong>decide with whole counts first, then round only for display. A window that meets its target with a zero balance has no room left for risk.</strong></p>
+  <p><strong>Independent practice</strong> Write a function for a different internal target of at least 98 percent good. Express its allowance using whole-number division. Test sizes 49, 50 and 100 with one bad event. Add guards for zero volume and for a bad count greater than the total. Explain why a zero denominator cannot prove success.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a complete window that meets the objective with no spare failures. Describe the difference between meeting the target and having room for additional risk.</strong> Save your answer to <code>submissions/lesson_104_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations">Binary arithmetic operations</a> in the language reference. Find the paragraph on <code>//</code>, the identity that links <code>//</code> and <code>%</code>, and what happens when the right operand is zero. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-038, budget arithmetic, is due <strong>Tue May 18, 11:59 p.m. CT</strong>; its <code>budget</code> function builds on today's allowance and balance. On Mon May 17, finish the pack with <a href="class_105.html">Lesson 105: decide with incomplete evidence</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations">Python 3.12 · Floor division</a></p>
+</div>
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations">Python 3.12 · Floor division</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+
+</body></html>

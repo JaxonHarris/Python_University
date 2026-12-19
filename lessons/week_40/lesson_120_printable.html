@@ -19,18 +19,54 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L120 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L120 · Test for distinctive combinations</h1>
-<p>Tuesday, Jun 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A distinctive combination</h2>
-<p>A report omits names and tokens. It still includes branch and shift. If another copy contains those same fields, how many records might match a particular combination? Today you will measure how distinct the combinations are and explain the limits of that evidence.</p>
-<h2>3–9 min · Think in groups</h2>
-<p>Linkage uses shared information to associate records across copies. A field that appears ordinary alone can be distinctive in combination. If a separate source reveals that an event happened at a particular branch during one shift, a report containing both fields may narrow the possible matches.</p>
-<p>A singleton is a group containing one row in the sample. It need not represent one unique person. A single visitor could contribute many events. A repeated combination can still reveal information when all rows in the group share a sensitive value. Use group counts to prompt review.</p>
-<h2>9–16 min · Measure the difference</h2>
-<p>Predict the smallest group size when grouping first by branch and then by the pair. Each tuple below is an invented event, with no identity attached.</p>
+<div>
+  <p>Python University · Pack 40 · Lesson 120 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 120: Test for distinctive combinations</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_120_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jun 8, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 119 (matching fields to purposes), Lesson 112 (detecting a change in outcomes with <code>Counter</code>) and Lesson 015 (sets and membership). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain how fields that look ordinary alone can become distinctive in combination.</li>
+    <li>Count group sizes with <code>collections.Counter</code>, by one field and by a tuple of fields.</li>
+    <li>Tell a singleton group in a sample apart from a single identified person.</li>
+    <li>Count small groups and the rows inside them, and explain why the totals differ.</li>
+    <li>Recommend coarser reporting without claiming that a small sample proves anonymity.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 119, which set difference reported the fields a copy is missing, and which reported the fields it carries beyond its rule? Give the result of each for the staffing example.</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a distinctive combination</h2>
+  <p>The staffing report from Lesson 119 omits names and tokens. It still includes branch and shift. If another copy contains those same fields, how many records might match a particular combination? Write down a guess before you read on.</p>
+  <p>Today you'll measure how distinct the combinations in a synthetic sample are, and explain the limits of that evidence to the reporting lead.</p>
+  <h2>1 · Think in groups</h2>
+  <p><strong>Linkage</strong> uses shared information to associate records across copies. A field that appears ordinary alone can be distinctive in combination. If a separate source reveals that an event happened at a particular branch during one shift, a report containing both fields may narrow the possible matches.</p>
+  <p>A <strong>singleton</strong> is a group containing one row in the sample. It need not represent one unique person: a single visitor could contribute many events, and the sample may not cover everyone. A repeated combination can still reveal information when all rows in the group share a sensitive value. Use group counts to prompt review, not as a verdict.</p>
+  <p><code>Counter</code> from <code>collections</code> is a dictionary subclass that counts hashable items. <code>Counter(rows)</code> counts each distinct tuple. <code>Counter(branch for branch, shift in rows)</code> counts the values a generator produces. Looking up a key that never appeared returns <code>0</code> instead of raising <code>KeyError</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In a sample, exactly one row has the pair <code>("Bay", "PM")</code>. What does that show?</p>
+      <span class="opt">One event in this sample has that pair; it doesn't identify a person or cover the whole population</span>
+      <span class="opt">Exactly one visitor ever used the Bay branch in the afternoon</span>
+      <span class="opt">The row is safe to publish, because nobody else shares it</span>
+      
+    </div>
+    <div class="q">
+      <p>Two rows share a combination, and both have the same sensitive result. Can grouping alone rule out disclosure?</p>
+      <span class="opt">No: anyone who links a record to that group learns the shared result</span>
+      <span class="opt">Yes: a group of two is never a singleton</span>
+      <span class="opt">Yes, as long as names were removed</span>
+      
+    </div>
+  <h2>2 · Measure the difference</h2>
+  <p>Predict the smallest group size when grouping first by branch and then by the pair. Each tuple below is an invented event, with no identity attached.</p>
 <pre>from collections import Counter
 
 rows = [("Bay", "AM"), ("Bay", "PM"), ("Hill", "AM"), ("Hill", "AM")]
@@ -39,16 +75,88 @@ pairs = Counter(rows)
 print(sorted(branches.values()))
 print(sorted(pairs.values()))
 print(sum(size == 1 for size in pairs.values()))</pre>
-<p>Each branch has two events. Splitting by shift creates two singleton groups at Bay and one pair at Hill. The output reports sizes only. Adding a field changed the potential for a distinctive match even though the four underlying observations stayed the same.</p>
-<h2>16–22 min · Test a proposed change</h2>
-<p>Remove shift from the report and repeat the counts. Which staffing question becomes harder? Would this change also reduce the detail in a snapshot created yesterday? Record a separate action for the older copy. Avoid describing a small sample as proof of anonymity.</p>
-<h2>22–28 min · Count affected rows</h2>
-<p>Write a function counting rows in groups smaller than three. Try group sizes one, two and four. Count the groups first, then the rows in those groups. Explain why these totals differ. Return counts only, without the combinations themselves. Try an empty sample and describe what you can infer.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one operational cost of coarser reporting and one reason for reviewing other copies even when no singleton appears in this sample.</p>
-<p>Save your answer as <code>lesson_120_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is <code>[2, 2]</code>, then <code>[1, 1, 2]</code>, then <code>2</code>. Each branch has two events. Splitting by shift creates two singleton groups at Bay and one pair at Hill. The last line works because <code>size == 1</code> is a boolean, and <code>True</code> counts as <code>1</code> in a sum. The output reports sizes only, never the combinations themselves.</p>
+  <p>Adding a field changed the potential for a distinctive match even though the four underlying observations stayed the same.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>pairs[("Hill", "AM")]</code> return?</p>
+      <span class="opt"><code>2</code></span>
+      <span class="opt"><code>1</code></span>
+      <span class="opt"><code>("Hill", "AM")</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>pairs[("Hill", "PM")]</code> return, given that no row has that pair?</p>
+      <span class="opt"><code>0</code>: a <code>Counter</code> reports missing items as zero</span>
+      <span class="opt">A <code>KeyError</code></span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+  <h2>3 · Test a proposed change</h2>
+  <p>Remove shift from the report and repeat the counts: every group returns to size two. Which staffing question becomes harder? A manager can no longer see whether mornings need more desk staff than afternoons. That is a real operational cost, and the recommendation should say so.</p>
+  <p>Would this change also reduce the detail in a snapshot created yesterday? No. Changing the report's code affects future reports only; the older copy still holds both fields, so record a separate action for it. Avoid describing a small sample as proof of anonymity: a different sample, or a larger one, could split groups differently.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The report drops shift from today onward. What happens to yesterday's snapshot that included shift?</p>
+      <span class="opt">Nothing: it still holds shift and needs its own review</span>
+      <span class="opt">It loses shift as well, because it came from the same job</span>
+      <span class="opt">It no longer counts as a copy</span>
+      
+    </div>
+  <h2>4 · Worked example: three views of one sample</h2>
+  <p>This sample has a third field, a broad day band. The loop groups the same six rows three ways, by choosing which columns go into each key, and prints the number of groups, their sorted sizes and the singletons. <code>f"{name:12}"</code> pads the name to 12 characters so the columns line up. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the same rows, grouped by more and more fields
+from collections import Counter
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+rows = [
+    (&quot;Bay&quot;, &quot;AM&quot;, &quot;Mon&quot;), (&quot;Bay&quot;, &quot;AM&quot;, &quot;Tue&quot;), (&quot;Bay&quot;, &quot;PM&quot;, &quot;Mon&quot;),
+    (&quot;Hill&quot;, &quot;AM&quot;, &quot;Mon&quot;), (&quot;Hill&quot;, &quot;AM&quot;, &quot;Mon&quot;), (&quot;Hill&quot;, &quot;PM&quot;, &quot;Tue&quot;),
+]
+views = {&quot;branch&quot;: (0,), &quot;branch+shift&quot;: (0, 1), &quot;all three&quot;: (0, 1, 2)}
+for name, columns in views.items():
+    groups = Counter(tuple(row[c] for c in columns) for row in rows)
+    sizes = sorted(groups.values())
+    print(f&quot;{name:12} groups={len(groups)} sizes={sizes} singletons={sizes.count(1)}&quot;)
+
+shifts = Counter(row[1] for row in rows)
+print(shifts.most_common(1), shifts[&quot;Night&quot;])</pre>
+      <div> </div>
+      
+    </div>
+  <p>The six rows never change, yet each added field splits the groups further: zero singletons, then two, then four. With all three fields, only the two identical Hill rows still share a group. <code>most_common(1)</code> returns a list holding the most frequent item and its count, and <code>shifts["Night"]</code> is <code>0</code> because no row has that shift.</p>
+  <p>Now append one more row, <code>("Bay", "PM", "Mon")</code>, and predict all four lines before you run it.</p>
+  <h2>5 · Distinctive combinations on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Groups have sizes 1, 2 and 4. With a threshold of three, how many groups and how many rows are below it?</p>
+      <span class="opt">2 groups holding 3 rows</span>
+      <span class="opt">2 groups holding 2 rows</span>
+      <span class="opt">3 groups holding 7 rows</span>
+      
+    </div>
+  <table>
+    <tr><th>Code or term</th><th>What it gives you</th></tr>
+    <tr><td><code>Counter(rows)</code></td><td>the number of times each distinct tuple appears</td></tr>
+    <tr><td><code>Counter(b for b, s in rows)</code></td><td>counts by branch alone</td></tr>
+    <tr><td><code>counts[key]</code></td><td>the count, or <code>0</code> for a key that never appeared</td></tr>
+    <tr><td><code>sorted(counts.values())</code></td><td>group sizes only, without the combinations</td></tr>
+    <tr><td><code>sum(size == 1 for size in counts.values())</code></td><td>the number of singleton groups</td></tr>
+    <tr><td>singleton</td><td>one row in this sample, not a verified person</td></tr>
+  </table>
+  <p>The rule for the day: <strong>every field you add can split a group. Report sizes, not combinations, and treat a clean sample as a prompt for review, not proof.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that counts rows in groups smaller than three. Try group sizes one, two and four. Count the groups first, then the rows in those groups, and explain why the totals differ. Return counts only, without the combinations themselves. Try an empty sample and describe what you can infer from it.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one operational cost of coarser reporting and one reason for reviewing other copies even when no singleton appears in this sample.</strong> Save your answer to <code>submissions/lesson_120_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter"><code>Counter</code> objects</a> in the <code>collections</code> module. Find what a missing key returns, what <code>most_common</code> does with ties, and the methods that let a <code>Counter</code> subtract or total its counts. Pairs with Sections 1, 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-043, the copy inventory, is due <strong>Wed Jun 9, 11:59 p.m. CT</strong>. The Pack 40 lab, a Meridian field review that combines purpose rules with small-group counts, and the Pack 40 quiz are on <strong>Sat Oct 2</strong>. Pack 41 starts on Wed Jun 9 with <a href="../week_41/class_121.html">Lesson 121: project a minimal report</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+</div>
+
+
+</body></html>

@@ -6,6 +6,10 @@ Meridian Library needs to absorb bursts without hiding delays. Use Python 3.12 l
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Mon May 10 | [L100 · Compare demand with capacity](class_100.html) | [Print](lesson_100_printable.html) | [sum](https://docs.python.org/3.12/library/functions.html#sum) |
@@ -22,6 +26,6 @@ At each tick, serve older requests first, then admit arrivals in listed order un
 |---|---|---|
 | Thu May 13 by 11:59 p.m. CT | [HW-037 · Backlog trace](hw_037.py) | 30 minutes, open-book |
 | Sat Aug 21 | [Lab · Meridian queue limits](lab_week_34.py) | Flexible 60–90 minutes, open-book |
-| Sat Aug 21 after the lab | [Quiz · 10 questions](quiz_week_34.md) | 30 minutes, timed, closed-book |
+| Sat Aug 21 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_34.html) ([paper copy](quiz_week_34.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, sketch a two-tick trace where the order of operations matters. Use the [12-card deck](flashcards_week_34.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

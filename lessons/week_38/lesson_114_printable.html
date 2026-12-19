@@ -19,18 +19,54 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L114 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L114 · Verify a mitigation</h1>
-<p>Friday, May 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Silence after a change</h2>
-<p>A responder routes lookups back to the previous reader. The timeout alert stops. Recall how a missing observation differs from a good one. Today you will verify that traffic returned, check two reporting windows and write a qualified update.</p>
-<h2>3–9 min · Define recovery before looking</h2>
-<p>A mitigation is an action intended to reduce harm. It can help even while the underlying defect remains unknown. Record who owns the decision, what changed, when it changed and how to reverse it. In this paper incident the desk lead owns the response and the analyst checks results.</p>
-<p>Meridian requires two consecutive complete five-minute windows immediately after the change. Each must contain at least 50 lookups with at most two percent bad outcomes. Verify completeness against the entry ledger first. This temporary incident rule is separate from the longer-term service objective. A passing check supports continued observation.</p>
-<h2>9–16 min · Require positive evidence</h2>
-<p>Assume the inputs already represent consecutive complete windows in order. Each pair is total and bad. Predict what the built-in all returns on an empty iterable.</p>
+<div>
+  <p>Python University · Pack 38 · Lesson 114 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 114: Verify a mitigation</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_114_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri May 28, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 112 (outcome counts and the alert rule), Lesson 113 (timelines by token), plus earlier work with generator expressions and <code>unittest</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define what recovery means before you look at the results.</li>
+    <li>Explain why <code>all</code> returns <code>True</code> for an empty iterable, and guard against it.</li>
+    <li>Check that reporting windows are complete, consecutive and aligned with the change.</li>
+    <li>Use whole-number comparisons for a two percent limit.</li>
+    <li>Write an incident update that separates symptom relief from cause.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 113, A started at tick 5 and timed out at tick 7, while B succeeded at tick 6. Why does selecting every event between A's start and finish mislead, and what should you filter by instead?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: silence after a change</h2>
+  <p>A responder routes lookups back to the previous reader. The timeout alert stops. Is the service healthy again? Write one reason the answer could be no before you read on.</p>
+  <p>Recall how a missing observation differs from a good one: a quiet alert might mean good lookups, or it might mean no lookups were counted at all. Today you will verify that traffic returned, check two reporting windows and write a qualified update.</p>
+  <h2>1 · Define recovery before looking</h2>
+  <p>A <strong>mitigation</strong> is an action intended to reduce harm. It can help even while the underlying defect remains unknown. Record who owns the decision, what changed, when it changed and how to reverse it. In this paper incident the desk lead owns the response and the analyst checks results.</p>
+  <p>Meridian requires two consecutive complete five-minute windows immediately after the change. Each must contain at least 50 lookups with at most two percent bad outcomes. Verify completeness against the entry ledger first: a window is complete only when every entry has a final outcome. This temporary incident rule is separate from the longer-term service objective. A passing check supports continued observation.</p>
+  <p>Writing the rule down before the results arrive keeps you from choosing a rule that happens to match what you hoped to see.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>One five-minute interval has 50 entries and 49 final outcomes with zero observed failures. Does it qualify?</p>
+      <span class="opt">No: one outcome is unaccounted for, so the interval is incomplete</span>
+      <span class="opt">Yes: it has zero failures</span>
+      <span class="opt">Yes: it has at least 50 entries</span>
+      
+    </div>
+    <div class="q">
+      <p>A window has 100 complete lookups and 2 bad outcomes. Does it meet the two percent limit?</p>
+      <span class="opt">Yes: <code>100 * 2 &lt;= 2 * 100</code>, exactly at the limit</span>
+      <span class="opt">No: any bad outcome fails the window</span>
+      <span class="opt">No: two percent must be strictly less</span>
+      
+    </div>
+  <h2>2 · Require positive evidence</h2>
+  <p>Assume the inputs already represent consecutive complete windows in order. Each pair is total and bad. Predict what the built-in all returns on an empty iterable.</p>
 <pre>def acceptable(pair):
     total, bad = pair
     return total &gt;= 50 and 100 * bad &lt;= 2 * total
@@ -38,16 +74,92 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 for windows in [[], [(50, 1)], [(50, 1), (100, 2)], [(50, 0), (50, 2)]]:
     ok = all(acceptable(w) for w in windows)
     print(ok, len(windows) == 2 and ok)</pre>
-<p>With no windows the first test returns True because no element failed the predicate. The length check prevents both the empty sample and the single good interval from being called recovery. Two matching windows pass. Two failures in fifty exceed the limit even if the preceding interval was perfect.</p>
-<h2>16–22 min · Check the gaps</h2>
-<p>Suppose the change happened at minute 10. The next two reports span minutes 10 through 15 and 20 through 25, with endpoints excluded on the right. Mark the missing interval. Explain why the number of reports alone is insufficient. Decide what to tell the lead if entry counts also disagree with final outcome counts.</p>
-<h2>22–28 min · Write the incident update</h2>
-<p>Write a function that accepts a change tick and two window start ticks and checks alignment in five-minute steps. Test a gap and a duplicate. Then draft three short sentences covering visitor impact, action taken and evidence still needed. Name an owner and the next check time. Keep search terms and individual tokens out of the update.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one reason a passing check might be temporary. State which evidence you would request before declaring a root cause.</p>
-<p>Save your answer as <code>lesson_114_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>With no windows the first test returns True because no element failed the predicate. The length check prevents both the empty sample and the single good interval from being called recovery. Two matching windows pass. Two failures in fifty exceed the limit even if the preceding interval was perfect.</p>
+  <p><code>all</code> stops at the first false result and returns <code>True</code> only when nothing failed, so it says "no counterexample", not "enough evidence". The comparison <code>100 * bad &lt;= 2 * total</code> is the two percent limit with no division: one bad in 50 passes, two in 50 do not.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why can <code>all</code> on an empty window list mislead the responder?</p>
+      <span class="opt">It returns <code>True</code> without testing a single report</span>
+      <span class="opt">It raises <code>ValueError</code> on an empty list</span>
+      <span class="opt">It returns <code>False</code>, hiding a real recovery</span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>all(acceptable(w) for w in [(50, 3), (49, 0)])</code> return?</p>
+      <span class="opt"><code>False</code></span>
+      <span class="opt"><code>True</code></span>
+      <span class="opt">A <code>TypeError</code></span>
+      
+    </div>
+  <h2>3 · Check the gaps</h2>
+  <p>Suppose the change happened at minute 10. The next two reports span minutes 10 through 15 and 20 through 25, with endpoints excluded on the right. Mark the missing interval: minutes 15 through 20 were never reported. Explain why the number of reports alone is insufficient; two reports can still leave a gap, or repeat the same window twice.</p>
+  <p>Decide what to tell the lead if entry counts also disagree with final outcome counts. The honest answer is that recovery is not yet shown: some lookups have no recorded result, and any of them could be a failure.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The change is at minute 10. Which window starts are aligned?</p>
+      <span class="opt"><code>10</code> and <code>15</code></span>
+      <span class="opt"><code>10</code> and <code>20</code></span>
+      <span class="opt"><code>15</code> and <code>20</code></span>
+      
+    </div>
+  <h2>4 · Worked example: a recovery check</h2>
+  <p>This version adds the start minute and the entry count to each window, so one function can check count, alignment, completeness and the limit. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: count, alignment, completeness and the two percent limit
+def acceptable(window):
+    start, entries, outcomes, bad = window
+    return entries == outcomes and entries &gt;= 50 and 100 * bad &lt;= 2 * entries
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#all">Python 3.12 · all</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def recovered(change, windows):
+    starts = [w[0] for w in windows]
+    return (len(windows) == 2 and starts == [change, change + 5]
+            and all(acceptable(w) for w in windows))
+
+cases = {
+    &quot;none&quot;: [],
+    &quot;good&quot;: [(10, 50, 50, 1), (15, 100, 100, 2)],
+    &quot;gap&quot;: [(10, 50, 50, 1), (20, 100, 100, 2)],
+    &quot;duplicate&quot;: [(10, 50, 50, 1), (10, 50, 50, 1)],
+    &quot;incomplete&quot;: [(10, 50, 49, 0), (15, 50, 50, 0)],
+}
+for name, windows in cases.items():
+    print(name, all(acceptable(w) for w in windows), recovered(10, windows))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The middle column is <code>all</code> alone; the last is the full check. <code>all</code> passes the empty list, the gap and the duplicate, because each window it sees is fine. Only the full check notices that there are no windows, that minutes 15 to 20 are missing or that the same window was reported twice. The incomplete window fails both, because one entry has no outcome. Only <code>good</code> qualifies.</p>
+  <p>Now change the second window in <code>good</code> to <code>(15, 100, 100, 3)</code> and predict its line before you run it.</p>
+  <h2>5 · Recovery on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Two windows pass after the old reader returns. Has the new parser been proved responsible?</p>
+      <span class="opt">No: recovery supports the mitigation, but another change such as lower demand could explain it</span>
+      <span class="opt">Yes: the problem stopped when the parser was removed</span>
+      <span class="opt">Yes: two passing windows are the course's proof of cause</span>
+      
+    </div>
+  <table>
+    <tr><th>Check</th><th>What to remember</th></tr>
+    <tr><td>Rule first</td><td>two consecutive complete windows, each at least 50 lookups and at most 2 percent bad</td></tr>
+    <tr><td>Complete</td><td>entries equal final outcomes</td></tr>
+    <tr><td>Limit</td><td><code>100 * bad &lt;= 2 * entries</code></td></tr>
+    <tr><td><code>all([])</code></td><td><code>True</code>, so also check <code>len(windows) == 2</code></td></tr>
+    <tr><td>Aligned</td><td>starts are <code>change</code> and <code>change + 5</code></td></tr>
+    <tr><td>Update</td><td>impact, action, evidence still needed, owner and next check</td></tr>
+  </table>
+  <p>The rule for the day: <strong>demand positive, complete and aligned evidence for recovery, and remember that relief from a symptom does not name its cause.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that accepts a change tick and two window start ticks and checks alignment in five-minute steps. Test a gap and a duplicate. Then draft three short sentences covering visitor impact, action taken and evidence still needed. Name an owner and the next check time. Keep search terms and individual tokens out of the update.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one reason a passing check might be temporary. State which evidence you would request before declaring a root cause.</strong> Save your answer to <code>submissions/lesson_114_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/functions.html#all">all</a> in the built-in functions. Read the equivalent code it gives and find the line that explains the result for an empty iterable. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-041, reader outcome counts, is due <strong>Tue Jun 1, 11:59 p.m. CT</strong>. The Pack 38 lab, a Meridian incident timeline, and the Pack 38 quiz are on <strong>Sat Sep 18</strong>; before the lab, explain why a quiet alert alone cannot prove that service recovered. Pack 39 starts on Tue Jun 1 with <a href="../week_39/class_115.html">Lesson 115: inject a controlled failure</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#all">Python 3.12 · all</a></p>
+</div>
+
+
+</body></html>

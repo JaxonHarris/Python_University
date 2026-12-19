@@ -19,18 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L123 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L123 · Verify the scope of a check</h1>
-<p>Friday, Jun 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · An empty primary store</h2>
-<p>The primary store no longer lists a reviewed record. A reporting cache and a snapshot also received copies. Recall how the flow map identifies those destinations. Today you will distinguish confirmed matches, checked locations with no match and locations lacking evidence.</p>
-<h2>3–9 min · Bound the claim</h2>
-<p>Suppose an owner has separately approved a set of synthetic IDs for removal. Another team reports completion. We will inspect a simulated inventory of what each copy currently lists. This check changes nothing. It can establish whether the supplied inventory still lists an ID at a given observation time.</p>
-<p>An empty set for a location means it was checked and no IDs were listed. An absent location means we lack that check. Defaulting both to an empty set loses the most important distinction. Record the expected scope before reading the results.</p>
-<h2>9–16 min · Compare the sets</h2>
-<p>Predict the reported count for each copy and identify which location needs a fresh observation.</p>
+<div>
+  <p>Python University · Pack 41 · Lesson 123 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 123: Verify the scope of a check</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_123_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jun 11, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 122 (calculating the review date), Lesson 118 (following a field through copies) and Lesson 121 (projecting a minimal report). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Bound a claim to what a simulated inventory showed at one observation time.</li>
+    <li>Distinguish a location that was checked and empty from one that was never checked.</li>
+    <li>Count target matches per location with set intersection.</li>
+    <li>Find expected locations with no observation, and observed locations nobody expected, with set difference.</li>
+    <li>Explain why a restored snapshot needs a fresh check.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 122, a record was created on <code>date(2028, 2, 27)</code> with a two-day period. What is the due date, and which comparison, <code>&gt;</code> or <code>&gt;=</code>, first returns <code>True</code> on that date?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: an empty primary store</h2>
+  <p>The primary store no longer lists a reviewed record. A reporting cache and a snapshot also received copies. Recall from Lesson 118 how the flow map identifies those destinations: every arrow out of the source is a place a copy might still live.</p>
+  <p>Today you'll distinguish three outcomes for each location: <strong>confirmed matches</strong>, <strong>checked with no match</strong>, and <strong>no evidence at all</strong>.</p>
+  <h2>1 · Bound the claim</h2>
+  <p>Suppose an owner has separately approved a set of synthetic IDs for removal, and another team reports that removal is complete. We will inspect a <strong>simulated inventory</strong> of what each copy currently lists. This check changes nothing. It can establish only whether the supplied inventory still lists an ID at a given observation time. It does not show physical erasure, and it says nothing about a copy the inventory never mentions.</p>
+  <p>The observations arrive as a dictionary that maps each location name to the set of IDs it listed:</p>
+  <ul>
+    <li>An <strong>empty set</strong> for a location means it was checked and no IDs were listed.</li>
+    <li>An <strong>absent key</strong> means we lack that check entirely.</li>
+  </ul>
+  <p>Defaulting both to an empty set, for example with <code>observed.get(name, set())</code>, loses the most important distinction: an unchecked location would look exactly like a clean one. Record the expected scope, the set of locations that must be checked, <strong>before</strong> reading the results, so the results cannot quietly redefine what "complete" means.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The observation map has no key for <code>"cache"</code>. Can the cache's match count be reported as zero?</p>
+      <span class="opt">No: there is no observation for the cache, so ask for evidence</span>
+      <span class="opt">Yes: a missing key means no IDs were found</span>
+      <span class="opt">Yes, if the primary store reported zero</span>
+      
+    </div>
+    <div class="q">
+      <p><code>observed["primary"]</code> is <code>set()</code>. What does that establish?</p>
+      <span class="opt">The primary was checked and listed none of the IDs at that observation time</span>
+      <span class="opt">The primary was never checked</span>
+      <span class="opt">The records were physically erased from the primary</span>
+      
+    </div>
+  <h2>2 · Compare the sets</h2>
+  <p>Predict the reported count for each copy, and identify which location needs a fresh observation.</p>
 <pre>scope = {"primary", "cache", "snapshot"}
 targets = {"R1", "R2"}
 observed = {"primary": set(), "cache": {"R2", "R8"}}
@@ -39,16 +79,94 @@ for name in sorted(scope):
         print(name, "unchecked")
     else:
         print(name, len(targets.intersection(observed[name])))</pre>
-<p>The cache still lists one target. The primary lists none. The snapshot is unchecked. A single overall pass or fail would hide the need for two different follow-ups. Report counts by location to the owner without copying record details into a briefing.</p>
-<h2>16–22 min · Rehearse a restoration</h2>
-<p>Imagine the snapshot is later restored into a reporting cache. Draw a checkpoint before the restored cache can be used. Identify the current approved list, compare it with the restored inventory and route any matches back to the owner. Explain why yesterday’s clean cache check cannot cover this newly restored copy.</p>
-<h2>22–28 min · Write a scoped finding</h2>
-<p>Write a function returning the names of expected locations with missing observations. Require a nonempty scope. Test an absent key and a present empty set separately. Add an unexpected location to the observations. Decide who should review that discrepancy in the inventory.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write one sentence describing exactly what a complete zero-match check establishes. Give one example of something still outside that evidence, such as an undocumented export.</p>
-<p>Save your answer as <code>lesson_123_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is <code>cache 1</code>, <code>primary 0</code>, <code>snapshot unchecked</code>. <code>sorted(scope)</code> gives the names in alphabetical order, so the printout is stable even though sets have no fixed order. The cache still lists one target, <code>R2</code>; its <code>R8</code> is not a target, so the intersection ignores it. The primary lists none. The snapshot is unchecked.</p>
+  <p>A single overall pass or fail would hide the need for two <strong>different</strong> follow-ups: the cache needs its match routed to the owner, and the snapshot needs a check at all. Report counts by location to the owner, without copying record details into a briefing.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>len(targets.intersection({"R2", "R8"}))</code> give, with <code>targets = {"R1", "R2"}</code>?</p>
+      <span class="opt"><code>1</code></span>
+      <span class="opt"><code>2</code></span>
+      <span class="opt"><code>3</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>targets &amp; ["R2"]</code> raises <code>TypeError</code>, but <code>targets.intersection(["R2"])</code> works. Why?</p>
+      <span class="opt">The <code>&amp;</code> operator needs both operands to be sets; the method accepts any iterable</span>
+      <span class="opt">Lists cannot hold strings that are also in a set</span>
+      <span class="opt"><code>intersection</code> converts <code>targets</code> into a list first</span>
+      
+    </div>
+  <h2>3 · Rehearse a restoration</h2>
+  <p>Imagine the snapshot is later restored into a reporting cache. Draw a checkpoint <strong>before</strong> the restored cache can be used. At that checkpoint, take the current approved list, compare it with the restored inventory, and route any matches back to the owner.</p>
+  <p>Yesterday's clean cache check cannot cover this newly restored copy. That observation described the cache's state at an earlier time. The restore replaced it with an older state, which can reintroduce records that had already been handled. Evidence describes the state that was observed, not the location's name.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Yesterday the cache had zero matches. Today a snapshot was restored into it. What should happen next?</p>
+      <span class="opt">Check again: the earlier observation does not cover the restored state</span>
+      <span class="opt">Nothing: the cache was already clean</span>
+      <span class="opt">Delete the snapshot, because it is older</span>
+      
+    </div>
+    <div class="q">
+      <p>The observations include a key <code>"export"</code> that is not in <code>scope</code>. What does <code>sorted(observed.keys() - scope)</code> give?</p>
+      <span class="opt"><code>['export']</code>: a location nobody expected, which someone should review</span>
+      <span class="opt">An empty list, because extra keys are ignored</span>
+      <span class="opt">A <code>TypeError</code>, because dictionary keys cannot be subtracted</span>
+      
+    </div>
+  <h2>4 · Worked example: account for every expected location</h2>
+  <p><code>unchecked</code> returns the names of expected locations with no observation, and refuses an empty scope, which would otherwise make any check look complete. The script also reports unexpected locations, counts matches only where a check exists, and shows what the defaulting shortcut would claim. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: account for every expected location
+def unchecked(scope, observed):
+    if not scope:
+        raise ValueError(&quot;empty scope&quot;)
+    return sorted(set(scope) - observed.keys())
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+scope = {&quot;primary&quot;, &quot;cache&quot;, &quot;snapshot&quot;}
+targets = {&quot;R1&quot;, &quot;R2&quot;}
+observed = {&quot;primary&quot;: set(), &quot;cache&quot;: {&quot;R2&quot;, &quot;R8&quot;}, &quot;export&quot;: {&quot;R1&quot;}}
+
+print(&quot;unchecked:&quot;, unchecked(scope, observed))
+print(&quot;unexpected:&quot;, sorted(observed.keys() - scope))
+for name in sorted(scope &amp; observed.keys()):
+    print(name, len(targets &amp; observed[name]))
+print(&quot;defaulted snapshot:&quot;, len(targets &amp; observed.get(&quot;snapshot&quot;, set())))</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>observed.keys()</code> is a view that supports set operations, so <code>set(scope) - observed.keys()</code> finds the missing checks and <code>observed.keys() - scope</code> finds the surprises. The <code>export</code> entry lists a target, but it is outside the expected scope, so it is not counted with the others; it goes to the inventory's owner as a discrepancy, because the flow map may be missing an arrow. The last line is the trap: the default turned an unchecked snapshot into a confident-looking zero.</p>
+  <p>Now add <code>"snapshot": {"R1", "R3"}</code> to <code>observed</code>, and predict all five lines before you run it.</p>
+  <h2>5 · Scoped checks on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Every location in <code>scope</code> has an observation, and every count is zero. What has been established?</p>
+      <span class="opt">At those observation times, the supplied inventory listed no target in any expected location</span>
+      <span class="opt">Every copy of the records has been physically erased</span>
+      <span class="opt">No undocumented export of the records exists</span>
+      
+    </div>
+  <table>
+    <tr><th>Situation</th><th>Code</th><th>What to report</th></tr>
+    <tr><td>checked, matches</td><td><code>len(targets &amp; observed[name]) &gt; 0</code></td><td>the count, routed to the owner</td></tr>
+    <tr><td>checked, no match</td><td><code>observed[name] == set()</code></td><td>zero, at that observation time</td></tr>
+    <tr><td>never checked</td><td><code>name not in observed</code></td><td>unchecked; request evidence</td></tr>
+    <tr><td>unexpected location</td><td><code>observed.keys() - scope</code></td><td>a discrepancy for the inventory owner</td></tr>
+    <tr><td>restored copy</td><td>a new state</td><td>a fresh check before use</td></tr>
+  </table>
+  <p>The rule for the day: <strong>fix the scope first, keep "unchecked" separate from "zero", and claim only what the observed inventory showed at that time.</strong></p>
+  <p><strong>Independent practice</strong> Write a function returning the names of expected locations with missing observations. Require a nonempty scope. Test an absent key and a present empty set separately, and show that only the absent key is reported. Add an unexpected location to the observations, and decide in a comment who should review that discrepancy in the inventory. Leave <code>scope</code> and <code>observed</code> unchanged.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write one sentence describing exactly what a complete zero-match check establishes. Give one example of something still outside that evidence, such as an undocumented export.</strong> Save your answer to <code>submissions/lesson_123_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Set intersection</a> in the built-in types documentation. Read the note on why the method versions, such as <code>intersection()</code>, accept any iterable while the operators need sets, then find <code>difference()</code> nearby. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-044, the staffing projection, is due <strong>Mon Jun 14, 11:59 p.m. CT</strong>. The Pack 41 lab, a Meridian retention review, and the Pack 41 quiz are on <strong>Sat Oct 9</strong>. Pack 42 starts on Mon Jun 14 with <a href="../week_42/class_124.html">Lesson 124: define the routing boundary</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
+</div>
+
+
+</body></html>

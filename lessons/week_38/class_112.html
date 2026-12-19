@@ -1,31 +1,112 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L112 · Detect a change in outcomes</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L112 · Detect a change in outcomes</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 38</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L112 · Detect a change in outcomes</h1>
-<p>Wednesday, May 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The quieter alert</h2>
-<p>Bay reports six failed lookups this hour and Hill reports four. Which branch has the larger failure rate? Recall what belongs in the visitor indicator. Today you will compare two groups fairly and identify when the evidence warrants investigation.</p>
-<h2>3–9 min · Choose the labels</h2>
-<p>A metric summarizes many observations. Group by a small set of known labels such as reader version and outcome. Cardinality is the number of distinct label combinations. Two versions and three possible outcomes produce at most six combinations. Adding a unique request ID to every combination could create a separate time series for every request.</p>
-<p>Use one final outcome per eligible lookup. Include rejections and timeouts. Save a synthetic correlation ID for a separate diagnostic trace when needed. Never put visitor searches into metric labels. An alert directs attention to a symptom. Its presence alone cannot tell you the cause.</p>
-<h2>9–16 min · Compare counts with rates</h2>
-<p>The following complete sample covers the same ten minutes for both versions. Predict which has the larger number of failures and which has the larger failure fraction.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 38 · Lesson 112 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 112: Detect a change in outcomes</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_112_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed May 26, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 111 (receipts and lost replies), plus earlier work with <code>collections.Counter</code>, tuples as dictionary keys and <code>unittest</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Choose a small, bounded set of metric labels and count the label combinations they allow.</li>
+    <li>Explain why a unique request token belongs in a trace, not in a metric label.</li>
+    <li>Compare two groups by failure fraction as well as failure count.</li>
+    <li>Write an alert rule with whole-number comparisons and a minimum volume.</li>
+    <li>Tell sparse evidence apart from a measured zero failure rate.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;receipt|stored|row|elm|reserved&quot;, &quot;original|same|instead|not .*again|no .*again|without&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 111, the reply for R7 was lost after the transaction committed. What does the receipt lookup return when the desk retries, and what should the worker do with it?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> After a lost reply the transaction had already committed, so the lookup for R7 finds the <strong>stored receipt</strong> row, <code>('Elm', 'reserved')</code>. The worker compares the payload and <strong>returns that original outcome</strong> instead of processing the command again, so stock is not decremented a second time.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: the quieter alert</h2>
+  <p>Bay reports six failed lookups this hour and Hill reports four. Which branch has the larger failure rate? You can't tell yet: six failures out of six thousand lookups is a very different hour from four failures out of eight. Before you read on, write down the one number you would ask each branch for.</p>
+  <p>Recall what belongs in the visitor indicator: one final outcome for each eligible lookup, counted the same way for every group. Meridian Library has just moved some traffic to a new availability reader. Today you will compare two groups fairly and identify when the evidence warrants investigation. Every event in this pack is synthetic; no service is contacted.</p>
+  <h2>1 · Choose the labels</h2>
+  <p>A <strong>metric</strong> summarizes many observations. Group by a small set of known labels such as reader version and outcome. <strong>Cardinality</strong> is the number of distinct label combinations. Two versions and three possible outcomes produce at most six combinations: each version can appear with <code>ok</code>, <code>timeout</code> or <code>rejected</code>.</p>
+  <p>Adding a unique request ID to every combination could create a separate time series for every request. The metric would grow without bound, and no single series would hold enough observations to summarize anything.</p>
+  <p>Use one final outcome per eligible lookup. Include rejections and timeouts, because a lookup that never produced a result still failed the visitor. Save a synthetic correlation ID for a separate diagnostic trace when needed; Lesson 113 uses one. Never put visitor searches into metric labels. They are private, and they are unbounded too.</p>
+  <p>An <strong>alert</strong> directs attention to a symptom. Its presence alone cannot tell you the cause.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Labels are reader version (<code>old</code>, <code>new</code>) and outcome (<code>ok</code>, <code>timeout</code>, <code>rejected</code>). How many distinct label combinations can occur?</p>
+      <span class="opt" data-correct="1">Six</span>
+      <span class="opt">Five</span>
+      <span class="opt">Three</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Why keep a unique request token out of the metric labels?</p>
+      <span class="opt" data-correct="1">Each request could create its own series, so the number of series would grow without bound</span>
+      <span class="opt">Counter cannot store strings as part of a key</span>
+      <span class="opt">A token would make the failure fraction larger</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Compare counts with rates</h2>
+  <p>The following complete sample covers the same ten minutes for both versions. Predict which has the larger number of failures and which has the larger failure fraction.</p>
 <pre>from collections import Counter
 
 rows = [("old", "ok")] * 94 + [("old", "timeout")] * 6
@@ -35,41 +116,213 @@ for version in ("old", "new"):
     bad = counts[version, "timeout"] + counts[version, "rejected"]
     total = bad + counts[version, "ok"]
     print(version, bad, total, bad / total)</pre>
-<p>The old reader has more failures but a smaller fraction, six percent against twenty percent. The new sample has only twenty requests, so a single additional failure in place of a success would move the rate by five percentage points. Check the traffic mix before drawing conclusions.</p>
-<h2>16–22 min · Define an alert</h2>
-<p>Suppose the desk investigates a group with at least twenty requests and at least ten percent failures. Write the comparison using integers. Try two failures in twenty and two in nineteen. What should the operator see when a group has no observations? Distinguish sparse evidence from a measured zero failure rate.</p>
-<h2>22–28 min · Change the grouping</h2>
-<p>Write a function returning the failed and total counts for one version. Add a group containing only rejected requests and a version with no rows. Test both. Describe one way that routing different kinds of traffic to the two readers could distort the comparison.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State which version crosses the example threshold and give one question to investigate before assigning a cause.</p>
-<p>Save your answer as <code>lesson_112_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_112_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p><code>Counter(rows)</code> counts each <code>(version, outcome)</code> tuple, and <code>counts[version, "timeout"]</code> looks up the tuple key <code>("old", "timeout")</code>. A key that never appeared, such as <code>("old", "rejected")</code>, gives <code>0</code> instead of raising <code>KeyError</code>. That is why <code>bad</code> can add both failure outcomes for each version.</p>
+  <p>The old reader has more failures but a smaller fraction, six percent against twenty percent. The new sample has only twenty requests, so a single additional failure in place of a success would move the rate by five percentage points. Check the traffic mix before drawing conclusions.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Which has the higher bad fraction, six of 120 or three of 30?</p>
+      <span class="opt" data-correct="1">Three of 30: ten percent against five percent</span>
+      <span class="opt">Six of 120, because it has more failures</span>
+      <span class="opt">They are equal</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>In the sample above, what is <code>counts["old", "rejected"]</code>?</p>
+      <span class="opt" data-correct="1"><code>0</code>, because a Counter returns zero for a missing key</span>
+      <span class="opt">A <code>KeyError</code></span>
+      <span class="opt"><code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Define an alert</h2>
+  <p>Suppose the desk investigates a group with at least twenty requests and at least ten percent failures. Write the comparison using integers: <code>total &gt;= 20 and 10 * bad &gt;= total</code>. Multiplying keeps the arithmetic exact, avoids dividing by zero when a group has no traffic and makes the boundary easy to read.</p>
+  <p>Try two failures in twenty: <code>20 &gt;= 20</code> and <code>20 &gt;= 20</code>, so the alert fires. Try two in nineteen: the fraction is above ten percent, but <code>19 &gt;= 20</code> is false, so the alert stays quiet. The volume rule is there because two failures in nineteen lookups is weak evidence.</p>
+  <p>What should the operator see when a group has no observations? Distinguish sparse evidence from a measured zero failure rate. A group with <code>(0, 0)</code> has no rate at all; a group with <code>(0, 200)</code> measured zero failures. Report both numbers, not just the fraction, so the difference stays visible.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Two failures in nineteen lookups exceed ten percent. Does the lesson alert fire?</p>
+      <span class="opt" data-correct="1">No, because the rule also requires at least twenty requests</span>
+      <span class="opt">Yes, because the fraction is above ten percent</span>
+      <span class="opt">Yes, because any failure in a small group fires</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A version received no traffic this hour. What should the report show?</p>
+      <span class="opt" data-correct="1"><code>0</code> bad of <code>0</code> total and no alert, marked as no evidence rather than a zero rate</span>
+      <span class="opt">A failure rate of 0 percent, which counts as healthy</span>
+      <span class="opt">An alert, because the version may be down</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: one summary per version</h2>
+  <p>This helper returns bad count, total and the alert decision for one version. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: counts and the alert rule for each version
+from collections import Counter
+
+def summary(rows, version):
+    counts = Counter(rows)
+    bad = counts[version, "timeout"] + counts[version, "rejected"]
+    total = bad + counts[version, "ok"]
+    alert = total &gt;= 20 and 10 * bad &gt;= total
+    return bad, total, alert
+
+rows = [("old", "ok")] * 94 + [("old", "timeout")] * 6
+rows += [("new", "ok")] * 16 + [("new", "rejected")] * 4
+for version in ("old", "new", "beta"):
+    print(version, summary(rows, version))
+print(len(Counter(rows)), "label combinations seen")</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Only the new reader crosses the threshold: four of twenty is exactly twenty percent, and its volume is exactly twenty. The old reader has more failures but only six percent. <code>beta</code> has no rows at all, so it reports <code>(0, 0, False)</code>: no evidence, not a healthy rate. Only four of the six possible combinations appeared, because no old lookup was rejected and no new lookup timed out.</p>
+  <p>Now remove one <code>("new", "ok")</code> row, so the new reader has 15 successes. Predict the <code>new</code> line before you run it. Then put that row back and add one <code>("old", "rejected")</code> row instead, and predict both the old line and the number of combinations.</p>
+  <h2>5 · Outcome counts on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>The new reader crosses the alert. What does that establish?</p>
+      <span class="opt" data-correct="1">A symptom worth investigating, not its cause</span>
+      <span class="opt">That the new parser is defective</span>
+      <span class="opt">That the old reader should be removed</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Idea</th><th>What to remember</th></tr>
+    <tr><td>Labels</td><td>small, known sets such as version and outcome</td></tr>
+    <tr><td>Cardinality</td><td>2 versions × 3 outcomes = at most 6 combinations</td></tr>
+    <tr><td>Request token</td><td>goes in a separate trace, never a metric label</td></tr>
+    <tr><td>Fraction</td><td><code>bad / total</code>, read together with <code>total</code></td></tr>
+    <tr><td>Alert rule</td><td><code>total &gt;= 20 and 10 * bad &gt;= total</code></td></tr>
+    <tr><td>Empty group</td><td><code>(0, 0)</code> is no evidence, not a zero rate</td></tr>
+  </table>
+  <p>The rule for the day: <strong>count bounded labels, compare fractions with their totals, and treat an alert as a reason to investigate rather than a cause.</strong></p>
+  <p><strong>Independent practice</strong> Write a function returning the failed and total counts for one version. Add a group containing only rejected requests and a version with no rows. Test both. Then describe one way that routing different kinds of traffic to the two readers could distort the comparison; for example, sending only short title lookups to the new reader.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State which version crosses the example threshold and give one question to investigate before assigning a cause.</strong> Save your answer to <code>submissions/lesson_112_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Counter objects</a> in the <code>collections</code> documentation. Find what a Counter returns for a missing key, and what <code>most_common</code> does. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-041, reader outcome counts, is due <strong>Tue Jun 1, 11:59 p.m. CT</strong>; its <code>counts</code> function builds on today's worked example. On Thu May 27, continue with <a href="class_113.html">Lesson 113: build a timeline from events</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "112";
+  const traces = ["old (6, 100, False)\nnew (4, 20, True)\nbeta (0, 0, False)\n4 label combinations seen\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 112, "total": 147, "pack": 38, "guide": "lessons/week_38/README.md", "prev": {"short": "L111", "title": "L111 · Recover after a lost reply", "path": "lessons/week_37/class_111.html"}, "next": {"short": "L113", "title": "L113 · Build a timeline from events", "path": "lessons/week_38/class_113.html"}, "task": {"short": "Homework HW-040", "path": "lessons/week_37/hw_040.py"}} replaced by that lesson's place in the course. */
