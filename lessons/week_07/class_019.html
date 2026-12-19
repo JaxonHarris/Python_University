@@ -1,31 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L019 · Linear search</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L019 · Linear search</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 07</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L019 · Linear search</h1>
-<p>Wednesday, Jan 13, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Find the first scan</h2>
-<p>Meridian Library recorded book IDs in arrival order. A clerk wants to know where ID 20 first appeared in the log 10, 20, 30, 20. Before writing code, give its zero-based position and the number of entries you would inspect. Why do those two numbers differ?</p>
-<p>By the end you will write a first-match search, handle an absent target safely and distinguish an index from the cost of finding it.</p>
-<h2>3–8 min · Define the promise</h2>
-<p>A search needs an agreement about its inputs and results. Here the input is a list of integer IDs in any order plus one target. Return a pair containing the first matching index and the number of list entries inspected. Call one inspection a probe. If no ID matches, put -1 in the index slot.</p>
-<p>Python's list.index method also finds the first match, but a missing target raises ValueError. Our function gives us an explicit miss and a count. Do not use a returned -1 as an index. On a nonempty list it would retrieve the last element and make an unsuccessful search look successful.</p>
-<h2>8–15 min · Walk the log</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 7 · Lesson 019 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 019: Linear search</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_019_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jan 13, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 018 (guards that run before a risky step), Lesson 014 (returning and unpacking a pair) and Lesson 008 (<code>for i in range(len(...))</code> and indexes). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State a search's <strong>agreement</strong>: what it takes, what it returns for a hit, and what it returns for a <strong>miss</strong>.</li>
+    <li>Write a <strong>first-match linear search</strong> that returns <code>(index, probes)</code>, and trace it by hand.</li>
+    <li>Explain why the first match can return <strong>immediately</strong>, but a miss is only known after <strong>every</strong> position.</li>
+    <li>Use a result safely: test <code>position != -1</code>, never just <code>if position</code>.</li>
+    <li>Tell the <strong>position</strong> of a match apart from the <strong>cost</strong> of finding it.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;valueerror|crash|error|fail|stop|bad|invalid|letters|not a (number|digit)&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 018, why does the quantity check come before <code>int(text)</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>int()</code> raises <code>ValueError</code> on text that isn't a whole number, such as <code>"bad"</code>, <code>""</code> or <code>"1.5"</code>. Checking <code>.isdecimal()</code> (and the length rule) first means only safe text ever reaches the conversion, so one damaged row can't crash the report.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: find the first scan</h2>
+  <p>Meridian Library records book IDs in <strong>arrival order</strong>, and an ID can appear more than once. A clerk wants to know where ID 20 <strong>first</strong> appeared in the log <code>10, 20, 30, 20</code>. Before any code: give its zero-based position, and the number of entries you'd have to look at to find it. Why are those two numbers different?</p>
+  <p>This pack is about <strong>searching</strong>: finding a value in a list, and measuring how much work that takes. Today's search is the simplest one, looking at the entries one by one from the front. It works on any list, in any order. Tomorrow's needs sorted data and does far less work. By Lesson 021 you'll be able to say which to use and why.</p>
+  <h2>1 · Define the promise</h2>
+  <p>A search needs an <strong>agreement</strong> about its inputs and results before anyone writes it. Here:</p>
+  <ul>
+    <li><strong>Input:</strong> a list of integer IDs in any order, plus one <code>target</code>.</li>
+    <li><strong>Hit:</strong> return a pair: the <strong>first</strong> matching index, and the number of list entries inspected.</li>
+    <li><strong>Miss:</strong> put <code>-1</code> in the index slot, and still report the count.</li>
+  </ul>
+  <p>One inspection of one list position is a <strong>probe</strong>. The probe count is the <em>cost</em> of the search; the index is its <em>answer</em>.</p>
+  <p>Python's built-in <code>list.index</code> also finds the first match, but for a missing target it raises <code>ValueError</code>. Our function makes a miss an ordinary result you can test. One warning comes with that choice: <strong>never use a returned <code>-1</code> as an index.</strong> On a non-empty list, <code>ids[-1]</code> quietly reads the <em>last</em> element, and an unsuccessful search would look like a success.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What does <code>[10, 20].index(40)</code> do?</p>
+      <span class="opt" data-correct="1">Raises <code>ValueError</code>, because 40 isn't in the list</span>
+      <span class="opt">Returns <code>-1</code></span>
+      <span class="opt">Returns <code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A search returns <code>-1</code> and the program prints <code>ids[-1]</code> for <code>ids = [17, 23, 31]</code>. What prints?</p>
+      <span class="opt" data-correct="1"><code>31</code>, the last element, which looks like a real result</span>
+      <span class="opt">An <code>IndexError</code></span>
+      <span class="opt"><code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Walk the log</h2>
 <pre>def first_scan(ids, target):
     probes = 0
     for i in range(len(ids)):
@@ -37,49 +121,221 @@ log = [10, 20, 30, 20]
 print(first_scan(log, 20))
 print(first_scan(log, 40))
 print(first_scan([], 10))</pre>
-<p>At index 0 the count reaches one and the ID is 10. At index 1 the count reaches two and 20 matches. The return ends the whole call. The later 20 never enters the count. Looking for 40 visits all four positions. An empty list provides no positions, so the final pair is (-1, 0).</p>
-<p>The indentation of the miss return is part of the algorithm. One unequal item only tells you to look farther. A miss is established once the loop has exhausted every position. Before any pass at index i, every earlier entry has been checked and none matched.</p>
-<h2>15–21 min · Use a result without losing index zero</h2>
+  <p>Trace <code>i</code>, <code>probes</code> and <code>ids[i]</code>. At index 0 the count reaches one and the ID is 10, no match. At index 1 the count reaches two and 20 matches. <code>return</code> ends the <strong>whole call</strong>, so the later 20 is never inspected: the result is <code>(1, 2)</code>. Looking for 40 visits all four positions and returns <code>(-1, 4)</code>. An empty list has no positions, so the loop never runs and the result is <code>(-1, 0)</code>.</p>
+  <p>Look at where <code>return -1, probes</code> sits: <strong>after</strong> the loop, not inside it. One unequal item only tells you to look further. A miss is established only when the loop has run out of positions. That's the reasoning to hold onto: <em>before the pass at index <code>i</code>, every earlier entry has been checked, and none matched.</em> When the loop ends, that covers the whole list.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>first_scan([7, 7, 7], 7)</code> return?</p>
+      <span class="opt" data-correct="1"><code>(0, 1)</code></span>
+      <span class="opt"><code>(2, 3)</code></span>
+      <span class="opt"><code>(0, 3)</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>first_scan([3, 1, 4], 9)</code> return?</p>
+      <span class="opt" data-correct="1"><code>(-1, 3)</code></span>
+      <span class="opt"><code>(-1, 0)</code></span>
+      <span class="opt"><code>(3, 3)</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=5">
+      <p>Someone indents <code>return -1, probes</code> into the loop, level with the <code>if</code>. What does <code>first_scan([10, 20], 20)</code> return?</p>
+      <span class="opt" data-correct="1"><code>(-1, 1)</code>, because the first mismatch ends the call</span>
+      <span class="opt"><code>(1, 2)</code>, the same as before</span>
+      <span class="opt"><code>(-1, 2)</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Use a result without losing index zero</h2>
 <pre>ids = [17, 23, 31]
 position, probes = (0, 1)
 if position != -1:
     print("Found", ids[position], "after", probes)
 else:
     print("No match")</pre>
-<p>Replace the pair with (-1, 3). Predict what the program prints. Now consider changing the condition to just <code>if position</code>. Zero is false in a condition and -1 is true. That shorter test would reverse both cases. Use a comparison that matches the search agreement.</p>
-<h2>21–28 min · Find the last scan</h2>
-<p>In a separate function, return the last matching index instead of the first. Work from left to right. Decide what you need to remember when you see a match and whether it is safe to return immediately. Preserve the same two-field result and count every inspected entry.</p>
-<p>Try a duplicated target, a first-position-only hit, a missing target and empty input. Record the predicted pair before each call. Compare the effort with the first-match version on the opening log.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why the first match is safe to return immediately and the first mismatch is not. Give a test that would expose an incorrectly indented miss return.</p>
-<p>Save your answer as <code>lesson_019_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists, list.index</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_019_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The pair <code>(0, 1)</code> stands for a hit at the very first position. The condition compares with the agreed miss value, <code>-1</code>, so this prints <code>Found 17 after 1</code>. Replace the pair with <code>(-1, 3)</code> and predict: <code>No match</code>.</p>
+  <p>Now consider the shorter test <code>if position:</code>. In a condition, <code>0</code> is <strong>false</strong> and <code>-1</code> is <strong>true</strong>. That test would call a hit at index 0 a miss, and call a real miss a hit, which then reads <code>ids[-1]</code>. Both mistakes are silent. Always test against the agreement: <code>position != -1</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>With <code>if position:</code> instead, and the pair <code>(0, 1)</code>, what prints?</p>
+      <span class="opt" data-correct="1"><code>No match</code>, because 0 is false</span>
+      <span class="opt"><code>Found 17 after 1</code></span>
+      <span class="opt">An error</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=7">
+      <p>Which condition matches the search agreement for "found it"?</p>
+      <span class="opt" data-correct="1"><code>position != -1</code></span>
+      <span class="opt"><code>position</code></span>
+      <span class="opt"><code>position &gt; 0</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: report a search safely</h2>
+  <p>Here is the search wrapped in a <code>report</code> function that turns a result into a sentence for the clerk. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: report a search result safely
+def first_scan(ids, target):
+    probes = 0
+    for i in range(len(ids)):
+        probes += 1
+        if ids[i] == target:
+            return i, probes
+    return -1, probes
+
+def report(ids, target):
+    position, probes = first_scan(ids, target)
+    if position != -1:
+        return str(target) + " at index " + str(position) + " after " + str(probes)
+    return str(target) + " missing after " + str(probes)
+
+log = [10, 20, 30, 20]
+for target in [10, 20, 40]:
+    print(report(log, target))
+print(report([], 10))
+print(log)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Read the cost column. A target at the front costs one probe; one at index 1 costs two; a miss costs <strong>every</strong> position, four here. The empty list costs nothing and still gives a clear answer. The last line confirms the search only reads the log; it never changes it.</p>
+  <p>Now break it. Change the test in <code>report</code> to <code>if position:</code> and predict all five lines again. The 10 at index 0 becomes "missing after 1", and 40 becomes "40 at index -1 after 4". Nothing crashes, which is exactly why this bug survives.</p>
+  <h2>5 · The search agreement on one card</h2>
+  <table>
+    <tr><th>Case</th><th>Example</th><th>Result</th></tr>
+    <tr><td>hit at the front</td><td><code>first_scan([10, 20], 10)</code></td><td><code>(0, 1)</code></td></tr>
+    <tr><td>hit later</td><td><code>first_scan([10, 20, 30, 20], 20)</code></td><td><code>(1, 2)</code>, the first 20</td></tr>
+    <tr><td>miss</td><td><code>first_scan([10, 20], 40)</code></td><td><code>(-1, 2)</code>, every position probed</td></tr>
+    <tr><td>empty list</td><td><code>first_scan([], 10)</code></td><td><code>(-1, 0)</code></td></tr>
+    <tr><td>using the result</td><td><code>if position != -1:</code></td><td>never <code>if position:</code></td></tr>
+  </table>
+  <p>The rule of thumb: <strong>a hit can stop early; a miss must look everywhere.</strong></p>
+  <p><strong>Independent practice</strong> In a separate function, return the <strong>last</strong> matching index instead of the first. Work from left to right. Decide what you need to remember when you see a match, and whether it is safe to return immediately. Keep the same two-field result and count every inspected entry. Try a duplicated target, a hit only at the first position, a missing target and an empty list, writing the predicted pair before each call. Compare the effort with <code>first_scan</code> on the opening log.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why the first match is safe to return immediately, but the first mismatch is not. Give a test that would expose an incorrectly indented miss return.</strong> Save your answer to <code>submissions/lesson_019_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>5.1 More on Lists</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">docs.python.org/3/tutorial/datastructures.html</a>: read the entry for <code>list.index</code>, including what happens for a missing value. Then try the linear trace on the <a href="search.html">interactive search desk</a>.</p>
+  <p><strong>Coming up:</strong> HW-010 (first and last scans) is due <strong>Tue Jan 19, 11:59 p.m. CT</strong>. On Thu Jan 14, continue with <a href="class_020.html">Lesson 020: binary search</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists, list.index</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "019";
+  const traces = ["10 at index 0 after 1\n20 at index 1 after 2\n40 missing after 4\n10 missing after 0\n[10, 20, 30, 20]\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 19, "total": 147, "pack": 7, "guide": "lessons/week_07/README.md", "prev": {"short": "L018", "title": "L018 · Validated file reports", "path": "lessons/week_06/class_018.html"}, "next": {"short": "L020", "title": "L020 · Binary search", "path": "lessons/week_07/class_020.html"}, "task": {"short": "Homework HW-009", "path": "lessons/week_06/hw_009.py"}} replaced by that lesson's place in the course. */

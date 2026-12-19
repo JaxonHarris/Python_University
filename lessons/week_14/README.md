@@ -6,6 +6,10 @@ Meridian Library wants interchangeable checkout reports. Decide which rules the 
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Fri Feb 12 | [L040 · Abstract base classes](class_040.html) | [Print](lesson_040_printable.html) | [abc.abstractmethod](https://docs.python.org/3/library/abc.html#abc.abstractmethod) |
@@ -20,6 +24,6 @@ Monday Feb 15 is a holiday. Also read [runtime_checkable](https://docs.python.or
 |---|---|---|
 | Thu Feb 18 by 11:59 p.m. CT | [HW-017 · A shared label rule](hw_017.py) | 30 minutes, open-book |
 | Sat Mar 27 | [Lab · Checkout report providers](lab_week_14.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 27 after the lab | [Quiz · 10 questions](quiz_week_14.md) | 30 minutes, timed, closed-book |
+| Sat Mar 27 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_14.html) ([paper copy](quiz_week_14.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, describe a provider that returns text but gets the count wrong. Use the [12-card deck](flashcards_week_14.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

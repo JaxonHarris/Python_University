@@ -1,0 +1,226 @@
+{
+ "pack": 1,
+ "title": "Types and variables",
+ "groups": {
+  "Types and arithmetic": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q6"
+  ],
+  "Assignment and names": [
+   "Q4",
+   "Q5",
+   "Q7",
+   "Q8"
+  ],
+  "Conversion and errors": [
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Types and arithmetic",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A whole-looking float",
+     "prompt": "What does `type(3.0)` return?",
+     "parts": [
+      {
+       "label": "Result",
+       "check": "patterns",
+       "patterns": [
+        "float"
+       ],
+       "sample": "<class 'float'>"
+      }
+     ],
+     "model": "`<class 'float'>`. `3.0` is a float even though its value is whole."
+    },
+    {
+     "id": "Q2",
+     "title": "Two divisions",
+     "prompt": "What is the value of `7 // 2`? What is the value of `7 / 2`? Why are they different?",
+     "parts": [
+      {
+       "label": "7 // 2",
+       "check": "exact",
+       "accept": [
+        "3"
+       ]
+      },
+      {
+       "label": "7 / 2",
+       "check": "exact",
+       "accept": [
+        "3.5"
+       ]
+      },
+      {
+       "label": "Why they differ",
+       "explain": true
+      }
+     ],
+     "model": "`3` and `3.5`. `//` is floor division and discards the fractional part; `/` is true division and always gives a float."
+    },
+    {
+     "id": "Q3",
+     "title": "Remainder",
+     "prompt": "What is the value of `10 % 3`?",
+     "parts": [
+      {
+       "label": "Value",
+       "check": "exact",
+       "accept": [
+        "1"
+       ]
+      }
+     ],
+     "model": "`1`. Three goes into ten three times with 1 left over."
+    },
+    {
+     "id": "Q6",
+     "title": "Float equality",
+     "prompt": "Is `0.1 + 0.2 == 0.3` True or False? Explain in one sentence.",
+     "parts": [
+      {
+       "label": "True or False",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*false\\s*\\.?\\s*$"
+       ],
+       "sample": "False"
+      },
+      {
+       "label": "Explanation",
+       "explain": true
+      }
+     ],
+     "model": "`False`. Floats are binary approximations, so `0.1 + 0.2` is `0.30000000000000004`."
+    }
+   ]
+  },
+  {
+   "title": "Assignment and names",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Rebinding with a comparison",
+     "prompt": "What does this print, and why?",
+     "code": "x = 5\nx = 5 == 5\nprint(x)",
+     "parts": [
+      {
+       "label": "Output",
+       "check": "exact",
+       "accept": [
+        "True"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`True`. `5 == 5` is evaluated first and gives `True`; then `x` is bound to that bool."
+    },
+    {
+     "id": "Q5",
+     "title": "Legal names",
+     "prompt": "Which of these are legal variable names? List every legal one, separated by commas: `_count` · `7lives` · `my-var` · `class` · `Name` · `total_price`",
+     "parts": [
+      {
+       "label": "Legal names",
+       "check": "set",
+       "accept": [
+        "_count",
+        "Name",
+        "total_price"
+       ]
+      }
+     ],
+     "model": "Legal: `_count`, `Name`, `total_price`. Illegal: `7lives` starts with a digit, `my-var` contains a dash, and `class` is a keyword."
+    },
+    {
+     "id": "Q7",
+     "title": "Trace a swap",
+     "prompt": "Trace the lines. What are `a` and `b` at the end?",
+     "code": "a = 1\nb = 2\na, b = b, a\na = a * 2\nb = a",
+     "parts": [
+      {
+       "label": "a",
+       "check": "exact",
+       "accept": [
+        "4"
+       ]
+      },
+      {
+       "label": "b",
+       "check": "exact",
+       "accept": [
+        "4"
+       ]
+      }
+     ],
+     "model": "`a = 4`, `b = 4`. The swap gives `a = 2, b = 1`; then `a` becomes `4`, and `b = a` binds `b` to `4` too."
+    },
+    {
+     "id": "Q8",
+     "title": "Boxes or labels",
+     "prompt": "A colleague says: \"a variable is a box; `x = 5` puts the value 5 into the box.\" Where is that picture incomplete? (2–3 sentences.)",
+     "parts": [
+      {
+       "label": "Your answer",
+       "explain": true
+      }
+     ],
+     "model": "A name doesn't contain a value; it is a label bound to an object. Two names can point at the same object, and rebinding `x` moves the label without changing the old object."
+    }
+   ]
+  },
+  {
+   "title": "Conversion and errors",
+   "questions": [
+    {
+     "id": "Q9",
+     "title": "Mixing types",
+     "prompt": "What error type do you get from this, and what does the error message tell you?",
+     "code": "print(\"5\" + 3)",
+     "parts": [
+      {
+       "label": "Error type",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "What the message tells you",
+       "explain": true
+      }
+     ],
+     "model": "`TypeError: can only concatenate str (not \"int\") to str`. The message names the two incompatible types: you can't add an int to a str."
+    },
+    {
+     "id": "Q10",
+     "title": "Convert and add",
+     "prompt": "Write one line of Python that converts the string `\"42\"` to the integer 42, adds 8, and stores the result in a variable called `total`.",
+     "parts": [
+      {
+       "label": "Your line",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*total\\s*=\\s*int\\(\\s*[\"']42[\"']\\s*\\)\\s*\\+\\s*(8|int\\(\\s*8\\s*\\))\\s*$|^\\s*total\\s*=\\s*8\\s*\\+\\s*int\\(\\s*[\"']42[\"']\\s*\\)\\s*$"
+       ],
+       "sample": "total = int(\"42\") + 8"
+      }
+     ],
+     "model": "`total = int(\"42\") + 8`, which stores `50`."
+    }
+   ]
+  }
+ ]
+}

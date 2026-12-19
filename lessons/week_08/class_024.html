@@ -1,31 +1,109 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L024 · Recursion and prefix totals</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L024 · Recursion and prefix totals</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 08</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L024 · Recursion and prefix totals</h1>
-<p>Thursday, Jan 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A subtotal at closing</h2>
-<p>A librarian wants the total number of books in the first two requests of a queue containing quantities 3, 5 and 9. A prefix means the first part of a sequence. Which item belongs to the end of a prefix of length two? What should an empty prefix contribute?</p>
-<p>Today you will trace a function calling itself, show why it stops and compare its memory use with a loop. Use only short lists for this exercise.</p>
-<h2>3–9 min · Make the question smaller</h2>
-<p>To total the first three quantities, ask for the total of the first two and add the third. To total the first two, ask for the first one and add the second. Eventually you ask for zero quantities. Their sum is zero. This directly solvable case is called the base case.</p>
-<p>The second ingredient is progress. Each recursive call must move closer to the base case. For this function the input agreement is an integer n between zero and the length of the list, inclusive. Keep the same list on every call. Only the number of entries under consideration changes.</p>
-<h2>9–16 min · Trace calls and returns</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 8 · Lesson 024 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 024: Recursion and prefix totals</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_024_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jan 21, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 023 (passing a function as a key), Lesson 012 (functions, parameters and <code>return</code>) and Lesson 008 (indexes, and the last index being one less than the length). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Describe a recursive function by its two parts: a <strong>base case</strong> and a <strong>progress step</strong>.</li>
+    <li>Trace calls going <strong>down</strong> and returns coming back <strong>up</strong>, keeping each call's own <code>n</code>.</li>
+    <li>Explain why a prefix of length n ends at index n − 1.</li>
+    <li>Spot a recursion that can never stop, and name the error Python raises.</li>
+    <li>Compare the call chain with a loop, and say when the loop is the better choice.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;call&quot;, &quot;pass|itself|record|typeerror|error|immediately|right away|now&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 023, what's the difference between <code>key=waiting_days</code> and <code>key=waiting_days()</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>key=waiting_days</code> <strong>passes</strong> the function itself, so <code>sorted</code> can call it once per record. <code>key=waiting_days()</code> <strong>calls</strong> it immediately with no record, which raises <code>TypeError</code> before any sorting starts.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a subtotal at closing</h2>
+  <p>A librarian wants the total number of books in the first two requests of a queue with quantities 3, 5 and 9. A <strong>prefix</strong> is the first part of a sequence. Which item sits at the end of a prefix of length two? What should an empty prefix contribute?</p>
+  <p>The prefix of length two is 3 and 5, so it ends at index <strong>1</strong>, one less than its length, and its total is 8. An empty prefix contributes 0. Today you'll trace a function that calls <strong>itself</strong>, show why it stops, and compare its memory use with a loop. Use only short lists for this exercise.</p>
+  <h2>1 · Make the question smaller</h2>
+  <p>To total the first three quantities, ask for the total of the first two and add the third. To total the first two, ask for the first one and add the second. Eventually you ask for zero quantities, and their sum is zero. That directly solvable case is called the <strong>base case</strong>.</p>
+  <p>The second ingredient is <strong>progress</strong>: each recursive call must move closer to the base case. For this function the agreement is that <code>n</code> is an integer from 0 to the length of the list, inclusive. Every call uses the same list; only the number of entries under consideration changes.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A prefix of length 3 of <code>[3, 5, 9]</code> ends at which index?</p>
+      <span class="opt" data-correct="1">2</span>
+      <span class="opt">3</span>
+      <span class="opt">9</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>What is the total of a prefix of length 0?</p>
+      <span class="opt" data-correct="1">0, the base case</span>
+      <span class="opt">3, the first value</span>
+      <span class="opt">It can't be computed</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace calls and returns</h2>
 <pre>def prefix_total(values, n):
     if n == 0:
         return 0
@@ -34,9 +112,24 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-ra
 books = [3, 5, 9]
 print(prefix_total(books, 2))
 print(prefix_total(books, 3))</pre>
-<p>Trace the first call on paper. The call with n equal to 2 waits for the one with n equal to 1. That call waits for n equal to 0. The base case returns 0. The waiting call with n equal to 1 adds the value at index 0 and returns 3. The outer call adds the value at index 1 and returns 8. The final 9 is outside this prefix.</p>
-<p>Each call has its own local n. Returning a value lets the waiting caller finish its addition. For the full list, write the four n values in call order and the four totals in return order. Verify that the last return is 17.</p>
-<h2>16–21 min · Check the stopping rule</h2>
+  <p>Trace the first call on paper. The call with <code>n</code> equal to 2 <strong>waits</strong> for the call with <code>n</code> equal to 1, which waits for <code>n</code> equal to 0. The base case returns 0. The waiting call with <code>n</code> equal to 1 adds the value at index 0 and returns 3. The outer call adds the value at index 1 and returns 8. The 9 is outside this prefix.</p>
+  <p>Each call has its <strong>own</strong> local <code>n</code>; the calls don't share one. Returning a value lets the waiting caller finish its addition. For the full list, the four <code>n</code> values in call order are 3, 2, 1 and 0, and the totals in return order are 0, 3, 8 and 17. Then step through the same calls in the <a href="trace.html">call tracer</a>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>In <code>prefix_total(books, 3)</code>, which call returns first?</p>
+      <span class="opt" data-correct="1">The call with <code>n</code> equal to 0</span>
+      <span class="opt">The call with <code>n</code> equal to 3</span>
+      <span class="opt">The call with <code>n</code> equal to 1</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>prefix_total([4, 6], 1)</code> return?</p>
+      <span class="opt" data-correct="1"><code>4</code></span>
+      <span class="opt"><code>6</code></span>
+      <span class="opt"><code>10</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Check the stopping rule</h2>
 <pre>def trace(n):
     print("enter", n)
     if n == 0:
@@ -45,40 +138,192 @@ print(prefix_total(books, 3))</pre>
     print("leave", n)
     return result
 print(trace(2))</pre>
-<p>There are three enter lines but only two leave lines because the base case returns before the second print. Describe why the first leave line refers to 1. On paper, imagine passing n unchanged in the recursive call. No call could reach zero from a positive starting value. Python limits recursion depth and can raise RecursionError. Do not run a deliberately unbounded version.</p>
-<h2>21–28 min · Replace the call chain</h2>
-<p>Write a loop that starts with zero and adds entries at indexes from zero through n minus one. Compare it with prefix_total at lengths 0, 1, 2 and 3. Use an empty list with n equal to zero as another check.</p>
-<p>Each method adds n quantities, giving linear work for these small integers. The recursive method keeps a chain of waiting calls proportional to n. The loop needs only a running total and index beyond its input. Prefer the loop for long flat queues. The recursive version is useful here because the smaller question is easy to describe and trace.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why a prefix of length n ends at index n minus one. Describe the base case and the progress step separately. Give one reason to use the loop for a busy branch.</p>
-<p>Save your answer as <code>lesson_024_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python Tutorial · Defining Functions, local names in recursive calls</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_024_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>There are three <code>enter</code> lines but only two <code>leave</code> lines, because the base case returns before it reaches the second print. The first <code>leave</code> line refers to 1: the call with <code>n</code> equal to 1 is the first to get its answer back, from the base case, so it finishes first. The final 2 is the result returned to the outermost call.</p>
+  <p>On paper only, imagine passing <code>n</code> unchanged: <code>trace(n)</code> instead of <code>trace(n - 1)</code>. No call could ever reach zero from a positive start. Python limits how deep calls can go and raises <code>RecursionError</code>. Don't run a deliberately unbounded version.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>What would <code>print(trace(0))</code> show?</p>
+      <span class="opt" data-correct="1"><code>enter 0</code>, then <code>0</code></span>
+      <span class="opt">Nothing at all</span>
+      <span class="opt"><code>enter 0</code>, <code>leave 0</code>, then <code>0</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>What happens if the recursive line calls <code>trace(n)</code> instead of <code>trace(n - 1)</code>?</p>
+      <span class="opt" data-correct="1">No call reaches the base case, so Python raises <code>RecursionError</code></span>
+      <span class="opt">It prints <code>enter 2</code> once and stops</span>
+      <span class="opt">It returns 0 at once</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: watch the chain grow and shrink</h2>
+  <p>This version of <code>prefix_total</code> takes a third argument, <code>pad</code>, that grows by four spaces on every call, so each line is indented by how deep its call is. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: each call waits for the one below it
+def prefix_total(values, n, pad):
+    print(pad + "call n =", n)
+    if n == 0:
+        print(pad + "return 0")
+        return 0
+    earlier = prefix_total(values, n - 1, pad + "    ")
+    total = earlier + values[n - 1]
+    print(pad + "return", earlier, "+", values[n - 1], "=", total)
+    return total
+
+books = [3, 5, 9]
+print(prefix_total(books, 3, ""))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Read the shape. The calls go <strong>down</strong> until the base case; then the returns come back <strong>up</strong>, in the opposite order, each one finishing an addition that was waiting. At the deepest point, four calls are open at once. That chain is the memory cost of recursion: it grows with n.</p>
+  <p>Now add a fourth quantity, 2, to <code>books</code> and call with <code>n</code> equal to 4. Predict how many lines print before the final total, and what that total is, then run it.</p>
+  <h2>5 · Recursion or a loop?</h2>
+  <p>Both methods add n quantities, so both do linear work. But the recursive version also keeps a <strong>chain of waiting calls</strong> as long as n, while a loop needs only a running total and an index. Prefer the loop for long, flat queues; by default Python stops a chain at about a thousand calls deep. The recursive version earns its place here because the smaller question is easy to describe and to trace.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A branch's queue has 50,000 requests. Why prefer a loop for its prefix total?</p>
+      <span class="opt" data-correct="1">The recursive version would need 50,000 waiting calls and would hit Python's depth limit</span>
+      <span class="opt">The loop adds the numbers in a different order</span>
+      <span class="opt">Recursion can't add integers</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Part</th><th>In <code>prefix_total</code></th><th>Why it matters</th></tr>
+    <tr><td>base case</td><td><code>if n == 0: return 0</code></td><td>answered directly, without another call</td></tr>
+    <tr><td>progress step</td><td><code>prefix_total(values, n - 1)</code></td><td>every call moves closer to the base case</td></tr>
+    <tr><td>combine</td><td><code>earlier + values[n - 1]</code></td><td>the waiting caller finishes after the return</td></tr>
+    <tr><td>last index of a prefix</td><td><code>n - 1</code></td><td>a prefix of length n ends one before n</td></tr>
+    <tr><td>no progress</td><td><code>prefix_total(values, n)</code></td><td><code>RecursionError</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>every recursive function needs a base case it can reach and a step that moves toward it.</strong></p>
+  <p><strong>Independent practice</strong> Write a loop that starts at zero and adds the entries at indexes 0 through n − 1. Compare it with <code>prefix_total</code> for lengths 0, 1, 2 and 3 of <code>[3, 5, 9]</code>, and check an empty list with <code>n</code> equal to 0 as well. Predict every result first. Then, on paper, list what each version has to remember at its busiest moment.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why a prefix of length n ends at index n − 1. Describe the base case and the progress step separately. Give one reason to use the loop for a busy branch.</strong> Save your answer to <code>submissions/lesson_024_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Defining Functions</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">docs.python.org/3/tutorial/controlflow.html</a>, for how each call gets its own local names, and the entry for <a href="https://docs.python.org/3/library/exceptions.html#RecursionError"><code>RecursionError</code></a>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-011 is due <strong>Fri Jan 22, 11:59 p.m. CT</strong>; task 3 is today's recursive prefix total. The Pack 8 lab, a reservation desk audit, and the Pack 8 quiz are on <strong>Sat Feb 13</strong>. Pack 9 starts on Fri Jan 22 with <a href="../week_09/class_025.html">Lesson 025: classes and instances</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">Python Tutorial · Defining Functions, local names in recursive calls</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "024";
+  const traces = ["call n = 3\n    call n = 2\n        call n = 1\n            call n = 0\n            return 0\n        return 0 + 3 = 3\n    return 3 + 5 = 8\nreturn 8 + 9 = 17\n17\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 24, "total": 147, "pack": 8, "guide": "lessons/week_08/README.md", "prev": {"short": "L023", "title": "L023 · Key functions and stable ties", "path": "lessons/week_08/class_023.html"}, "next": {"short": "L025", "title": "L025 · Classes and instances", "path": "lessons/week_09/class_025.html"}, "task": {"short": "Homework HW-011", "path": "lessons/week_08/hw_011.py"}} replaced by that lesson's place in the course. */

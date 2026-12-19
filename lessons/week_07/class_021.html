@@ -1,31 +1,109 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L021 · Probe counts and Big O</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L021 · Probe counts and Big O</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 07</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L021 · Probe counts and Big O</h1>
-<p>Friday, Jan 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Compare the work</h2>
-<p>Recall the two searches. On a catalog of seven increasing IDs, where would you put a target so a linear search finds it on its first probe? Where would you put it to give binary search the same advantage?</p>
-<p>By the end you will measure probes on deliberately chosen inputs, distinguish a worst case from an individual run and explain growth to someone deciding how to organize a catalog.</p>
-<h2>3–9 min · Decide what you measure</h2>
-<p>Let n be the number of IDs. One probe reads one list position selected by the search. Count that read once even if the program checks both equality and order. Never count a position the search did not reach. An empty list costs zero probes in either algorithm.</p>
-<p>For an absent target, a linear scan checks n entries. Binary search on a sorted list discards about half the possible positions after every failed probe. Trace the remaining sizes on the rightmost path for 15 entries. The sequence is 15, 7, 3, 1, 0. That is four probes, since the zero at the end means there is no next probe.</p>
-<h2>9–15 min · Model a difficult miss</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 7 · Lesson 021 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 021: Probe counts and Big O</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_021_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jan 15, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 020 (binary search with inclusive bounds), Lesson 019 (linear search and the probe count) and Lesson 007 (<code>while</code> loops). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Count probes the same way for both searches, and never count a position the search didn't reach.</li>
+    <li>Find a search's <strong>worst case</strong> on purpose, instead of trusting one lucky run.</li>
+    <li>Model binary search's worst miss by <strong>repeated halving</strong>, and check the model against real counts.</li>
+    <li>Read <strong>O(1)</strong>, <strong>O(log n)</strong> and <strong>O(n)</strong> as statements about growth, and say what they leave out.</li>
+    <li>Advise a branch which search to use, counting the cost of preparing the data.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;never|forever|infinite|stuck|shrink|smaller|already|ruled out|same|again|repeat&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 020, why must a too-small probe set <code>low = mid + 1</code> rather than <code>low = mid</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>mid</code> has already been checked and ruled out, so <code>mid + 1</code> removes it and the range <strong>shrinks</strong> on every pass. With <code>low = mid</code>, once only two candidates remain <code>mid</code> equals <code>low</code>, so the bounds never change and the loop never ends.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: compare the work</h2>
+  <p>Recall the two searches. On a catalog of seven increasing IDs, where would you put a target so a linear search finds it on its first probe? Where would you put it to give binary search the same advantage?</p>
+  <p>Each search has a lucky spot: the front of the list for linear search, the middle for binary search. Neither lucky run says much about how the search behaves in general. By the end of this lesson you'll measure probes on inputs chosen on purpose, tell a <strong>worst case</strong> apart from one run, and explain growth to someone deciding how to organize a catalog.</p>
+  <h2>1 · Decide what you measure</h2>
+  <p>Let <strong>n</strong> be the number of IDs. One <strong>probe</strong> reads one list position that the search chose. Count that read once, even if the program compares the value twice, first for equality and then for order. Never count a position the search didn't reach. An empty list costs zero probes in either search.</p>
+  <p>For an absent target, a linear scan has to check all n entries. Binary search on a sorted list discards about half of the remaining candidates after every failed probe. Follow the remaining sizes along the rightmost path for 15 entries, seeking an ID above the largest: 15, 7, 3, 1, 0. That's <strong>four</strong> probes; the zero at the end means there is no next probe.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A linear search looks for an ID that isn't in a list of 50 IDs. How many probes does it make?</p>
+      <span class="opt" data-correct="1">50, one for every position</span>
+      <span class="opt">49</span>
+      <span class="opt">6</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Binary search seeks an ID above the largest of 31 sorted IDs. The remaining sizes go 31, 15, 7, 3, 1, 0. How many probes?</p>
+      <span class="opt" data-correct="1">5</span>
+      <span class="opt">6</span>
+      <span class="opt">31</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Model a difficult miss</h2>
 <pre>for n in [7, 15, 31]:
     remaining = n
     probes = 0
@@ -33,44 +111,243 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-ra
         remaining = remaining // 2
         probes += 1
     print(n, probes)</pre>
-<p>The program models how the larger remaining half shrinks for a miss above the maximum with the lower-middle rule. It prints sizes 7, 15 and 31 paired with 3, 4 and 5. The first column also gives the probe count for a linear miss. This model counts steps without actually searching for any ID.</p>
-<p>Extend the list of sizes to include 0, 1, 2 and 8. Draw the intervals for eight IDs and check exactly when the fourth probe becomes necessary. Avoid assuming that one example covers all targets.</p>
-<h2>15–21 min · Name the growth</h2>
-<p>Big O describes an upper bound on growth as the input grows. We use a close bound for each worst case. Linear search takes O(n) probes. Roughly doubling the number of entries doubles its worst-case work. Binary search uses O(log n) probes. Here log base two describes repeated halving. Doubling a nonempty catalog adds just one probe to its worst-case bound.</p>
-<p>Finding the middle entry immediately is a constant amount of work, O(1), even in a very large catalog. A single fast result cannot establish the worst case. Probe counts also omit the time to create, sort or validate the list and the cost of individual Python operations. No elapsed time in seconds follows directly from a Big O label.</p>
-<h2>21–28 min · Advise the branch</h2>
-<p>Compare two situations. A volunteer needs one lookup in a short, unsorted donation list. A clerk makes hundreds of lookups against a catalog that arrives sorted and is verified once. Pick a search for each. Include the cost of preparing the data and whether the original position matters.</p>
-<p>For evidence, draw a table with columns for target, linear probes and binary probes. Use the L020 catalog. Try the first, middle and last IDs, then a missing ID beyond the end. Compare your trace with the step-through view in the pack guide.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain in two sentences why a search can use fewer probes overall yet lose to a linear scan on a particular request. State one cost your probe table does not measure.</p>
-<p>Save your answer as <code>lesson_021_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/bisect.html#performance-notes">Python Standard Library · bisect Performance Notes</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_021_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Read this as a <strong>model</strong>, not a search. <code>remaining</code> is the size of the larger half that's left after each failed probe, for a miss above the largest ID with the lower-middle rule. The program prints each size with its probe count: 7 with 3, 15 with 4 and 31 with 5. The first column is also the probe count for a <strong>linear</strong> miss. The model never looks at an ID; it only counts halvings.</p>
+  <p>Each of these sizes is one less than a power of two, so every halving lands exactly. Try 8 on paper: the candidates go 8, 4, 2, 1, 0, so a fourth probe becomes necessary as soon as the catalog grows past seven. Don't assume one example covers every target; Section 4 checks the model against real searches.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>If the list of sizes also held 63, what extra line would the model print?</p>
+      <span class="opt" data-correct="1"><code>63 6</code></span>
+      <span class="opt"><code>63 5</code></span>
+      <span class="opt"><code>63 32</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What would the model print for a size of <code>1</code>?</p>
+      <span class="opt" data-correct="1"><code>1 1</code></span>
+      <span class="opt"><code>1 0</code></span>
+      <span class="opt">Nothing; the loop doesn't run</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Name the growth</h2>
+  <p><strong>Big O</strong> describes an upper bound on how the work grows as the input grows. We'll use the closest simple bound for each worst case.</p>
+  <ul>
+    <li>Linear search takes <strong>O(n)</strong> probes: double the number of entries, and its worst-case work doubles.</li>
+    <li>Binary search takes <strong>O(log n)</strong> probes, where log base two counts repeated halvings. Doubling a non-empty catalog adds just <strong>one</strong> probe to its worst case: 1,000 sorted IDs need at most 10, and 2,000 need at most 11.</li>
+    <li><strong>O(1)</strong> means a constant amount of work that doesn't grow with n. Reading <code>ids[mid]</code> is O(1), however large the catalog is.</li>
+  </ul>
+  <p>A single fast result can't establish the worst case. Binary search might hit on its first probe in a catalog of a million IDs. That's its <strong>best</strong> case, and it says nothing about the target you'll look up next. Probe counts also leave things out: the time to build, sort or check the list, and the cost of each Python operation. No time in seconds follows directly from a Big O label.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A sorted catalog grows from 1,000 to 2,000 IDs. What happens to binary search's worst-case probe count?</p>
+      <span class="opt" data-correct="1">It goes up by one, from 10 to 11</span>
+      <span class="opt">It doubles, from 10 to 20</span>
+      <span class="opt">It stays at 10</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Binary search finds an ID on its first probe in a catalog of a million IDs. What does that show?</p>
+      <span class="opt" data-correct="1">Only a best case; its worst case there is still 20 probes</span>
+      <span class="opt">That binary search is O(1)</span>
+      <span class="opt">That a linear search would have needed a million probes</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: measure the worst miss</h2>
+  <p>Here are both searches from this pack, run on catalogs of increasing size. Each catalog holds the IDs 1 to n, and the target is n + 1: a miss above the largest ID, the worst case for both searches. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: measure the worst miss for both searches
+def first_scan(ids, target):
+    probes = 0
+    for i in range(len(ids)):
+        probes += 1
+        if ids[i] == target:
+            return i, probes
+    return -1, probes
+
+def locate(ids, target):
+    low = 0
+    high = len(ids) - 1
+    probes = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        value = ids[mid]
+        probes += 1
+        if value == target:
+            return mid, probes
+        if value &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, probes
+
+print("n linear binary")
+for n in [0, 1, 2, 7, 8, 15, 16, 1000, 2000]:
+    ids = []
+    for i in range(n):
+        ids.append(i + 1)
+    where, linear = first_scan(ids, n + 1)
+    where, binary = locate(ids, n + 1)
+    print(n, linear, binary)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Read the columns. The linear count always equals n. The binary count matches the model from Section 2, and it grows by one each time n doubles: 7 to 8 adds a probe, 15 to 16 adds another, and 1,000 to 2,000 adds one more. An empty catalog costs nothing in either search.</p>
+  <p>Now save the code, change both targets from <code>n + 1</code> to <code>1</code>, the smallest ID, and predict the two columns before you run it. Which search is the lucky one now?</p>
+  <h2>5 · Advise the branch</h2>
+  <p>Compare two situations. A volunteer needs <strong>one</strong> lookup in a short, unsorted donation list. A clerk makes <strong>hundreds</strong> of lookups against a catalog that arrives sorted and is checked once. Which search fits each? Count the cost of preparing the data, and ask whether the original positions matter.</p>
+  <p>For the volunteer, linear search wins. Sorting has to look at every entry at least once, so it can't beat a single scan, and it moves the entries, so their original positions would be lost. For the clerk, the check is paid once, and every lookup after that is O(log n): binary search wins by a wide margin.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A volunteer needs one lookup in a short, unsorted donation list, and the position in that list matters. Which search fits?</p>
+      <span class="opt" data-correct="1">Linear search: sorting first can't beat one scan, and it moves the entries</span>
+      <span class="opt">Binary search, after sorting the list</span>
+      <span class="opt">Binary search on the unsorted list</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=8">
+      <p>A clerk makes hundreds of lookups against a catalog that arrives sorted and is checked once. Which search fits?</p>
+      <span class="opt" data-correct="1">Binary search: each lookup is O(log n) after the one-time check</span>
+      <span class="opt">Linear search, because it works on any order</span>
+      <span class="opt">Either one; their counts are the same</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Term</th><th>Read it as</th><th>In this pack</th></tr>
+    <tr><td>O(1)</td><td>the work doesn't grow with n</td><td>reading <code>ids[mid]</code></td></tr>
+    <tr><td>O(log n)</td><td>about one more step each time n doubles</td><td>binary search, worst case</td></tr>
+    <tr><td>O(n)</td><td>the work grows in step with n</td><td>linear search, worst case</td></tr>
+    <tr><td>best case</td><td>the luckiest input</td><td>the first probe hits</td></tr>
+    <tr><td>worst case</td><td>the input that forces the most work</td><td>a miss above the largest ID</td></tr>
+  </table>
+  <p>The rule for the day: <strong>judge a search by a worst case you chose on purpose, and remember what the count leaves out.</strong></p>
+  <p><strong>Independent practice</strong> Draw a table with columns for target, linear probes and binary probes, using the Lesson 020 catalog <code>4, 8, 12, 16, 20, 24, 28</code>. Fill it in for the first, middle and last IDs, then for 32, a missing ID beyond the end. Compare your trace with the step-through view on the <a href="search.html">interactive search desk</a>. Which row makes linear search look better than binary search, and does that row change which one you'd recommend for many lookups?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two sentences: <strong>Explain why a search can use fewer probes overall yet lose to a linear scan on a particular request. State one cost your probe table does not measure.</strong> Save your answer to <code>submissions/lesson_021_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Performance Notes</strong> in the <code>bisect</code> documentation at <a href="https://docs.python.org/3/library/bisect.html#performance-notes">docs.python.org/3/library/bisect.html</a>. Notice which step is O(log n) and which is O(n) when a value is inserted into a sorted list. Pairs with Sections 3 and 5.</p>
+  <p><strong>Coming up:</strong> HW-010 is due <strong>Tue Jan 19, 11:59 p.m. CT</strong>. The Pack 7 lab, a catalog lookup study like Section 4, and the Pack 7 quiz are on <strong>Sat Feb 6</strong>. Pack 8 starts on Tue Jan 19 with <a href="../week_08/class_022.html">Lesson 022: sorting without losing the log</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/bisect.html#performance-notes">Python Standard Library · bisect Performance Notes</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "021";
+  const traces = ["n linear binary\n0 0 0\n1 1 1\n2 2 2\n7 7 3\n8 8 4\n15 15 4\n16 16 5\n1000 1000 10\n2000 2000 11\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 21, "total": 147, "pack": 7, "guide": "lessons/week_07/README.md", "prev": {"short": "L020", "title": "L020 · Binary search", "path": "lessons/week_07/class_020.html"}, "next": {"short": "L022", "title": "L022 · Sorting without losing the log", "path": "lessons/week_08/class_022.html"}, "task": {"short": "Week 4 lab", "path": "lessons/week_04/lab_week_04.py"}} replaced by that lesson's place in the course. */

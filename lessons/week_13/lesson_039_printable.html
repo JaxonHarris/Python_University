@@ -19,16 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L039 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L039 · Multiple inheritance and method lookup</h1>
-<p>Thursday, Feb 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall an override</h2>
-<p>In a single inheritance example, what did <code>super().label()</code> do? Today you will predict which implementation runs next when two classes share one base and explain how changing their order changes a library label.</p>
-<h2>3–8 min · Draw a diamond</h2>
-<p>Draw Ticket at the top. Beneath it put Stamp and Trim, both derived from Ticket. At the bottom draw Desk inheriting from both. Python computes a method resolution order, or MRO, for Desk. Lookup follows this ordered list of classes. Inspect it instead of guessing from the picture.</p>
-<h2>8–15 min · Follow the same instance</h2>
+<div>
+  <p>Python University · Pack 13 · Lesson 039 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 039: Multiple inheritance and method lookup</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_039_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Feb 11, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 038 (custom exception subclasses), Lesson 028 (<code>super()</code> with one base class) and Lesson 037 (<code>.strip()</code> and <code>repr</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Draw an inheritance <strong>diamond</strong> and read a class's <strong>method resolution order</strong>, its MRO.</li>
+    <li>Predict which <code>label</code> method runs next when <code>super()</code> is called on a shared instance.</li>
+    <li>Explain why <code>super()</code> means "the next class in this object's MRO", not "my parent".</li>
+    <li>Predict how swapping the order of base classes changes a result.</li>
+    <li>Use <code>isinstance</code> and <code>type(...) is</code> to ask two different questions about an object.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 038, why must <code>except ShelfRangeError</code> come before <code>except ValueError</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two label rules, one desk</h2>
+  <p>Recall Lesson 028: in a single-inheritance example, what did <code>super().label()</code> do? Now Meridian Library has two label rules. <strong>Stamp</strong> adds a <code>#</code> prefix, and <strong>Trim</strong> removes stray spaces. One desk needs both. For the label <code>" A "</code>, does it matter which rule goes first?</p>
+  <p>In Lesson 028, <code>super().label()</code> ran the base class's version on the same object. Here the order matters: trim first and you get <code>#A</code>; stamp first, and the <code>#</code> shields the leading space, giving <code># A</code>. Today you'll predict which implementation runs next when two classes share one base, and explain how changing their order changes a label.</p>
+  <h2>1 · Draw a diamond</h2>
+  <p>Draw <code>Ticket</code> at the top. Beneath it, draw <code>Stamp</code> and <code>Trim</code>, both derived from <code>Ticket</code>. At the bottom, draw <code>Desk</code>, which inherits from <strong>both</strong>: <code>class Desk(Trim, Stamp):</code>. That's <strong>multiple inheritance</strong>, and the drawing is called a diamond.</p>
+  <p>Python computes a <strong>method resolution order</strong>, or <strong>MRO</strong>, for <code>Desk</code>: one ordered list of classes that lookup follows. Each class appears in it once, and a class always comes before its own bases. Don't guess it from the picture: inspect it with <code>Desk.__mro__</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In <code>class Desk(Trim, Stamp):</code>, how many base classes does <code>Desk</code> name?</p>
+      <span class="opt">Two: <code>Trim</code>, then <code>Stamp</code></span>
+      <span class="opt">One: <code>Trim</code></span>
+      <span class="opt">Three, counting <code>Ticket</code></span>
+      
+    </div>
+    <div class="q">
+      <p>How many times does <code>Ticket</code> appear in <code>Desk</code>'s MRO?</p>
+      <span class="opt">Once, near the end</span>
+      <span class="opt">Twice, once through each base</span>
+      <span class="opt">Not at all</span>
+      
+    </div>
+  <h2>2 · Follow the same instance</h2>
 <pre>class Ticket:
     def label(self, text):
         return text
@@ -44,16 +80,105 @@ desk = Desk()
 print([cls.__name__ for cls in Desk.__mro__])
 print(repr(desk.label(" A ")))
 print(isinstance(desk, Ticket), type(desk) is Ticket)</pre>
-<p>The order is Desk, Trim, Stamp, Ticket, object. Desk inherits label from Trim. On this desk, super inside Trim continues at Stamp. The spaces disappear before the prefix goes on, giving <code>'#A'</code>. The last line prints True then False. A Desk qualifies as a Ticket while its exact type is Desk.</p>
-<h2>15–20 min · Reverse the bases</h2>
-<p>Change the declaration to <code>class Desk(Stamp, Trim):</code>. Trace the text passed into each method. The prefix now shields the leading space from strip, giving <code>'# A'</code>. The shared Ticket occurs once in each order. Calling Ticket.label directly inside the first step would skip a transformation.</p>
-<h2>20–28 min · Add a third behavior</h2>
-<p>Define an Upper subclass of Ticket. Its label method should pass uppercased text onward using super. Construct a new desk with Trim, Upper and Stamp as bases in that order. Predict the MRO, then inspect it. Try a lowercase label with spaces. Keep each method's parameters compatible and call the next step once. Ticket supplies the final result.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why the same call inside Trim can reach Ticket on a plain Trim instance and Stamp on the original Desk. Which observation would reveal a missing cooperative call?</p>
-<p>Save your answer as <code>lesson_039_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The order is <code>Desk</code>, <code>Trim</code>, <code>Stamp</code>, <code>Ticket</code>, <code>object</code>. <code>Desk</code> inherits <code>label</code> from <code>Trim</code>, the first class in its MRO that defines one. Inside <code>Trim.label</code>, <code>super()</code> continues at the <strong>next class in this desk's MRO</strong>, which is <code>Stamp</code>, not <code>Ticket</code>. So the spaces disappear first and then the prefix goes on, giving <code>'#A'</code>. <code>Stamp</code>'s own <code>super()</code> then reaches <code>Ticket</code>, which returns the text.</p>
+  <p>The last line prints <code>True</code>, then <code>False</code>. <code>isinstance(desk, Ticket)</code> asks whether the desk <strong>qualifies</strong> as a ticket, through any base. <code>type(desk) is Ticket</code> asks whether its <strong>exact</strong> class is <code>Ticket</code>, and it's <code>Desk</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>desk.label("B ")</code> return?</p>
+      <span class="opt"><code>'#B'</code></span>
+      <span class="opt"><code>'#B '</code></span>
+      <span class="opt"><code>'B'</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>isinstance(desk, Stamp)</code> give?</p>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>False</code></span>
+      <span class="opt"><code>TypeError</code></span>
+      
+    </div>
+  <h2>3 · Reverse the bases</h2>
+  <p>Change the declaration to <code>class Desk(Stamp, Trim):</code> and trace the text passed into each method. Now <code>Stamp</code> runs first and passes <code>"# A "</code> onward. <code>Trim</code> strips only the outer spaces, so the prefix shields the leading space and the result is <code>'# A'</code>. <code>Ticket</code> still occurs once in the MRO.</p>
+  <p>Each step calls <code>super().label(...)</code> <strong>once</strong> and passes its result along. If the first step called <code>Ticket.label</code> directly instead of using <code>super()</code>, it would skip a transformation.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>class Desk(Stamp, Trim):</code>, what is the MRO?</p>
+      <span class="opt"><code>Desk</code>, <code>Stamp</code>, <code>Trim</code>, <code>Ticket</code>, <code>object</code></span>
+      <span class="opt"><code>Desk</code>, <code>Trim</code>, <code>Stamp</code>, <code>Ticket</code>, <code>object</code></span>
+      <span class="opt"><code>Desk</code>, <code>Stamp</code>, <code>Ticket</code>, <code>Trim</code>, <code>object</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>class Desk(Stamp, Trim):</code>, what does <code>desk.label(" B")</code> return?</p>
+      <span class="opt"><code>'# B'</code></span>
+      <span class="opt"><code>'#B'</code></span>
+      <span class="opt"><code>' B'</code></span>
+      
+    </div>
+  <h2>4 · Worked example: follow the text through the MRO</h2>
+  <p>Each <code>label</code> method now prints the text it receives. Two desk classes use the two orders, and a plain <code>Trim</code> runs last. Predict all eleven lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: follow the text through each object&#x27;s MRO
+class Ticket:
+    def label(self, text):
+        print(&quot;  Ticket gets&quot;, repr(text))
+        return text
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#multiple-inheritance">Python Tutorial · Multiple Inheritance</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+class Stamp(Ticket):
+    def label(self, text):
+        print(&quot;  Stamp gets&quot;, repr(text))
+        return super().label(&quot;#&quot; + text)
+
+class Trim(Ticket):
+    def label(self, text):
+        print(&quot;  Trim gets&quot;, repr(text))
+        return super().label(text.strip())
+
+class TrimFirst(Trim, Stamp):
+    pass
+
+class StampFirst(Stamp, Trim):
+    pass
+
+for desk in [TrimFirst(), StampFirst(), Trim()]:
+    print(type(desk).__name__)
+    result = desk.label(&quot; A &quot;)
+    print(&quot;  result&quot;, repr(result))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Each object follows its own MRO. On <code>TrimFirst</code> the text is stripped before the prefix goes on; on <code>StampFirst</code> the prefix goes on first and shields the leading space. On a plain <code>Trim</code>, the very same <code>super().label(...)</code> line goes straight to <code>Ticket</code>, because that object's MRO has no <code>Stamp</code> in it. So <code>super()</code> means <strong>the next class in this object's MRO</strong>, not <strong>my parent</strong>.</p>
+  <p>Now remove the <code>super()</code> call from <code>Stamp.label</code>, so that it returns <code>"#" + text</code> directly. Predict which lines disappear from each block before you run it.</p>
+  <h2>5 · Method lookup on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which question does <code>isinstance(desk, Trim)</code> answer?</p>
+      <span class="opt">Does <code>desk</code> qualify as a <code>Trim</code>, through any base class?</span>
+      <span class="opt">Is <code>desk</code>'s exact class <code>Trim</code>?</span>
+      <span class="opt">Does <code>Trim</code> define <code>label</code>?</span>
+      
+    </div>
+  <table>
+    <tr><th>Idea</th><th>Code</th><th>Meaning</th></tr>
+    <tr><td>multiple bases</td><td><code>class Desk(Trim, Stamp):</code></td><td><code>Desk</code> inherits from both, in that order</td></tr>
+    <tr><td>method resolution order</td><td><code>Desk.__mro__</code></td><td>the one ordered list that lookup follows</td></tr>
+    <tr><td>cooperative call</td><td><code>super().label(text.strip())</code></td><td>continue at the next class in this object's MRO</td></tr>
+    <tr><td>qualifies as</td><td><code>isinstance(desk, Ticket)</code></td><td><code>True</code> through any base class</td></tr>
+    <tr><td>exact class</td><td><code>type(desk) is Ticket</code></td><td><code>True</code> only for a plain <code>Ticket</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>inspect the MRO instead of guessing, call <code>super()</code> exactly once in every step, and remember that <code>super()</code> follows the object's MRO.</strong></p>
+  <p><strong>Independent practice</strong> Define an <code>Upper</code> subclass of <code>Ticket</code> whose <code>label</code> passes uppercased text onward with <code>super()</code>. Build a new desk with <code>Trim</code>, <code>Upper</code> and <code>Stamp</code> as its bases, in that order. Predict the MRO, then inspect it, and try a lowercase label with spaces. Keep each method's parameters compatible, and call the next step once; <code>Ticket</code> supplies the final result.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why the same call inside <code>Trim</code> can reach <code>Ticket</code> on a plain <code>Trim</code> instance, but <code>Stamp</code> on the original <code>Desk</code>. Which observation would reveal a missing cooperative call?</strong> Save your answer to <code>submissions/lesson_039_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Multiple Inheritance</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/classes.html#multiple-inheritance">docs.python.org/3/tutorial/classes.html</a>, then the entry for <a href="https://docs.python.org/3/library/functions.html#super"><code>super</code></a> in the built-in functions reference. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-016 is due <strong>Fri Feb 12, 11:59 p.m. CT</strong>. The Pack 13 lab, a label printer audit that combines byte budgets, custom exceptions and cooperating classes, and the Pack 13 quiz are on <strong>Sat Mar 20</strong>. Pack 14 starts on Fri Feb 12 with <a href="../week_14/class_040.html">Lesson 040: abstract base classes</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#multiple-inheritance">Python Tutorial · Multiple Inheritance</a></p>
+</div>
+
+
+</body></html>

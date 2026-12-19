@@ -1,85 +1,336 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L017 · List and dictionary comprehensions</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L017 · List and dictionary comprehensions</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 06</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L017 · List and dictionary comprehensions</h1>
-<p>Monday, Jan 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Choose the output shape</h2>
-<p>The library wants a list of every large delivery and a separate lookup of weekly totals. Recall what happens when two entries have the same dictionary key. Which report needs repeated branch names?</p>
-<p>By the end you will translate a loop into a comprehension, explain when the filter runs and decide when a dictionary would discard information.</p>
-<h2>3–9 min · Begin with a loop you can trace</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 6 · Lesson 017 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 017: List and dictionary comprehensions</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_017_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jan 11, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 016 (totals by key with <code>.get()</code>), Lesson 014 (unpacking pairs in a <code>for</code> line) and Lesson 007 (building a list with <code>.append()</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Translate a filtering loop into a <strong>list comprehension</strong> and back again.</li>
+    <li>Read a comprehension in the order Python runs it: the <strong><code>for</code></strong> clause, then the <strong><code>if</code></strong> filter, then the <strong>expression</strong> at the front.</li>
+    <li>Build a <strong>dictionary comprehension</strong> from pairs or from <code>.items()</code>, and filter it.</li>
+    <li>Explain why a dictionary comprehension over repeated keys <strong>replaces</strong> values instead of adding them.</li>
+    <li>Decide when a plain loop is clearer than a one-line expression.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;\\b0\\b|zero|default|keyerror|missing|not (a key|there|in)&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 016, what does <code>totals.get(branch, 0)</code> return the first time a branch appears, and why does the accumulation loop need that?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> It returns the default, <code>0</code>, because the branch isn't a key yet. That lets the first batch start from zero instead of raising <code>KeyError</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: choose the output shape</h2>
+  <p>The Meridian manager wants two things from today's delivery log: a <strong>list of every large delivery</strong>, and a <strong>lookup of weekly totals</strong> by branch. Recall what happens when two entries share a dictionary key. Which of the two reports needs repeated branch names, and which must not have them?</p>
+  <p>You already know how to build both with loops. Many loops in this course have the same three-part shape: <strong>visit</strong> each item, <strong>keep</strong> some of them, <strong>transform</strong> each kept item into the value you want. Python has a compact form for exactly that shape, the <strong>comprehension</strong>. Today you'll learn to read it, write it, and recognise when a loop is still the better choice.</p>
+  <h2>1 · Begin with a loop you can trace</h2>
 <pre>rows = [("Bay", 6), ("Pine", 4), ("Bay", 8)]
 large = []
 for site, count in rows:
     if count &gt;= 6:
         large.append(site)
 print(large)</pre>
-<p>Describe the three decisions. The loop visits pairs in arrival order. The condition keeps deliveries of at least six loans. The append step keeps only the name from each qualifying pair. Bay appears twice because two different batches qualified.</p>
-<p>If you wanted only distinct names, you could convert the result to a set. That would answer a different question and would lose the original order.</p>
-<h2>9–15 min · Read the middle first</h2>
+  <p>Name the three decisions. <strong>Visit</strong>: the loop takes the pairs in arrival order and unpacks each one. <strong>Keep</strong>: the condition keeps deliveries of at least six loans. <strong>Transform</strong>: the append keeps only the <em>name</em> from each qualifying pair. The output is <code>['Bay', 'Bay']</code>. Bay appears twice because two different batches qualified, and that's correct for a list of deliveries.</p>
+  <p>If you wanted only distinct names, you could convert the result to a set (Lesson 015). That would answer a different question, <em>which branches had a large delivery?</em>, and it would lose the arrival order and the repeat.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Change the condition to <code>count &gt; 6</code>. What does <code>large</code> hold?</p>
+      <span class="opt" data-correct="1"><code>['Bay']</code>, because only the 8 qualifies</span>
+      <span class="opt"><code>['Bay', 'Bay']</code></span>
+      <span class="opt"><code>[]</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>What does <code>set(['Bay', 'Bay'])</code> lose compared with the list?</p>
+      <span class="opt">Nothing; both hold Bay</span>
+      <span class="opt" data-correct="1">The repeat (how many large deliveries) and the arrival order</span>
+      <span class="opt">The branch name</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Read the middle first</h2>
 <pre>rows = [("Bay", 6), ("Pine", 4), ("Bay", 8)]
 large = [site for site, count in rows if count &gt;= 6]
 print(large)
 print([count * 2 for site, count in rows])</pre>
-<p>A list comprehension constructs a new list. Read the for clause first to identify what one pass gives you. Read the optional if clause next. For each passing row, evaluate the expression at the front and put that result into the new list.</p>
-<p>The second comprehension has no filter. It produces three quantities and leaves the source pairs alone. Replace the first expression with <code>(site, count)</code> to retain both fields in each qualifying row. Why are the parentheses useful here?</p>
-<h2>15–21 min · Recognize replacement</h2>
+  <p>A <strong>list comprehension</strong> builds a new list in one expression. Read it in the order Python runs it, not left to right:</p>
+  <p>1. The <strong><code>for</code> clause</strong>, <code>for site, count in rows</code>: what one pass gives you. It's the same as the loop's header. 2. The optional <strong><code>if</code> clause</strong>, <code>if count &gt;= 6</code>: the filter. Rows that fail it are skipped. 3. The <strong>expression at the front</strong>, <code>site</code>: what goes into the new list for each row that passed.</p>
+  <p>So the first line is the Section 1 loop in one line, and prints <code>['Bay', 'Bay']</code>. The second comprehension has no filter; it doubles every quantity and prints <code>[12, 8, 16]</code>. Neither one changes <code>rows</code>: a comprehension always builds a <strong>new</strong> list.</p>
+  <p>To keep both fields of each qualifying row, make the front expression a tuple: <code>[(site, count) for site, count in rows if count &gt;= 6]</code> gives <code>[('Bay', 6), ('Bay', 8)]</code>. The parentheses are required. Without them, Python can't tell where the expression ends, and it reports a <code>SyntaxError</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>With the same <code>rows</code>, what is <code>[count + 1 for site, count in rows if count &lt; 6]</code>?</p>
+      <span class="opt" data-correct="1"><code>[5]</code></span>
+      <span class="opt"><code>[7, 5, 9]</code></span>
+      <span class="opt"><code>[4]</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>When does the expression at the front of a comprehension run?</p>
+      <span class="opt">For every row, before the filter decides</span>
+      <span class="opt" data-correct="1">Only for rows that pass the <code>if</code> clause</span>
+      <span class="opt">Once, after the loop finishes</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=5">
+      <p>What happens with <code>[site, count for site, count in rows]</code>?</p>
+      <span class="opt">A list of pairs</span>
+      <span class="opt">A flat list of names and numbers</span>
+      <span class="opt" data-correct="1"><code>SyntaxError</code>, because the pair needs parentheses</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Dictionary comprehensions and replacement</h2>
 <pre>rows = [("Bay", 6), ("Pine", 4), ("Bay", 8)]
 latest = {site: count for site, count in rows}
 totals = {"Bay": 14, "Pine": 4}
 busy = {site: n for site, n in totals.items() if n &gt;= 10}
 print(latest)
 print(busy)</pre>
-<p>The colon separates each output key from its value. The first comprehension stores the last delivery for Bay. It never adds the two quantities. The second starts from totals already calculated by the L016 method. Here the keys are unique and the filter selects the branches meeting the threshold.</p>
-<p>Change Pine's delivery to 12. Before running, decide which other line you must update to keep this demonstration consistent. In a working report, compute totals from the source rows instead of keeping a second hard-coded copy.</p>
-<h2>21–28 min · Pick a readable form</h2>
-<p>Create four synthetic branch records, including one delivery exactly at a cutoff of five. Write both a loop and a list comprehension to return the quantities below five, preserving duplicates. Compare their results with <code>==</code>.</p>
-<p>Now build a dictionary comprehension that takes an existing dictionary of totals and keeps positive totals only. Include a zero to test your filter. Use a regular loop when a task needs multiple updates, such as tracking both rejected rows and totals. A short expression is useful when you can explain its one job clearly.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Identify the output expression, iteration and filter in your list comprehension. Explain why a dictionary comprehension over repeated raw branch names can produce a different result from a sum by branch.</p>
-<p>Save your answer as <code>lesson_017_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions">Python Tutorial · List Comprehensions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_017_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Curly braces with a <strong>colon</strong> make a dictionary comprehension: the part before the colon is the key, the part after is the value. The first one looks like a summary, but it isn't. Each pass <strong>assigns</strong> <code>count</code> to the key, so Bay's second delivery replaces its first. <code>latest</code> is <code>{'Bay': 8, 'Pine': 4}</code>: the <em>last</em> delivery per branch, never a sum. To add quantities you still need Lesson 016's <code>.get(..., 0) + count</code> loop.</p>
+  <p>The second comprehension starts from totals already calculated by that method. Its keys are unique, so there's nothing to lose, and the filter keeps the branches that meet the threshold: <code>{'Bay': 14}</code>. This is where dictionary comprehensions shine: <strong>reshaping or filtering a dictionary you already have.</strong></p>
+  <p>Change Pine's delivery to 12. Before running, decide which other line you must update to keep this demonstration consistent. (The hard-coded <code>totals</code>.) In a working report, compute totals from the source rows instead of keeping a second copy by hand.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>What is <code>{s: c for s, c in [("A", 1), ("A", 2)]}</code>?</p>
+      <span class="opt" data-correct="1"><code>{'A': 2}</code>, because the second pair replaces the first</span>
+      <span class="opt"><code>{'A': 3}</code></span>
+      <span class="opt"><code>{'A': 1}</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=7">
+      <p>With <code>totals = {"Bay": 14, "Pine": 4}</code>, what is <code>{s: n for s, n in totals.items() if n &gt;= 4}</code>?</p>
+      <span class="opt" data-correct="1"><code>{'Bay': 14, 'Pine': 4}</code></span>
+      <span class="opt"><code>{'Bay': 14}</code></span>
+      <span class="opt"><code>['Bay', 'Pine']</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: three views of one log</h2>
+  <p>Here is one delivery log turned into three outputs, with a delivery exactly at the cutoff of five. The program checks the comprehension against the loop it replaces. Predict the four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: three views of one Meridian delivery log
+rows = [("Bay", 6), ("Pine", 4), ("Bay", 8), ("Oak", 5)]
+
+small_loop = []
+for site, count in rows:
+    if count &lt; 5:
+        small_loop.append(count)
+small = [count for site, count in rows if count &lt; 5]
+print(small, small == small_loop)
+
+totals = {}
+for site, count in rows:
+    totals[site] = totals.get(site, 0) + count
+print(totals)
+
+busy = {site: n for site, n in totals.items() if n &gt;= 10}
+print(busy)
+latest = {site: count for site, count in rows}
+print(latest)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Trace it. Oak's 5 is <strong>at</strong> the cutoff, and <code>5 &lt; 5</code> is false, so only Pine's 4 is small. The <code>==</code> comparison proves the comprehension and the loop agree, a good habit whenever you rewrite one as the other. The totals use a <strong>loop</strong>, because each pass must read the current total before updating it. <code>busy</code> filters those totals. And <code>latest</code> shows the trap from Section 3: Bay's 8 is the last delivery, not its total of 14.</p>
+  <p>Now break it. Replace the totals loop with <code>totals = {site: count for site, count in rows}</code> and predict again. Nothing crashes, but Bay drops to 8 and <code>busy</code> becomes empty. A wrong summary that looks reasonable is the most dangerous kind.</p>
+  <h2>5 · Loop or comprehension?</h2>
+  <table>
+    <tr><th>Job</th><th>Best form</th><th>Why</th></tr>
+    <tr><td>keep some items, transform each</td><td>list comprehension</td><td>one job, reads in one line</td></tr>
+    <tr><td>reshape or filter an existing dictionary</td><td>dictionary comprehension</td><td>keys already unique</td></tr>
+    <tr><td>total or count by key</td><td>loop with <code>.get(k, 0)</code></td><td>each pass reads the running value</td></tr>
+    <tr><td>several updates per pass (totals <strong>and</strong> rejects)</td><td>loop</td><td>one expression can't do two jobs clearly</td></tr>
+    <tr><td>you can't say what it does in one sentence</td><td>loop</td><td>readability first</td></tr>
+  </table>
+  <p>Read every comprehension <strong>for, then if, then the front.</strong> If the sentence you get is clumsy, write the loop.</p>
+  <p><strong>Independent practice</strong> Make four synthetic delivery records, including one exactly at a cutoff of five. Write both a loop and a list comprehension that return the quantities <strong>below</strong> five, keeping duplicates, and compare them with <code>==</code>. Then write a dictionary comprehension that keeps only <strong>positive</strong> totals from an existing dictionary; include a zero to test the filter.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Identify the output expression, the iteration and the filter in one list comprehension you wrote today. Explain why a dictionary comprehension over raw branch rows can give a different answer from a sum by branch.</strong> Save your answer to <code>submissions/lesson_017_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>5.1.3 List Comprehensions</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions">docs.python.org/3/tutorial/datastructures.html</a>, and the dictionary comprehension example in <strong>5.5 Dictionaries</strong>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-009 is due <strong>Wed Jan 13, 11:59 p.m. CT</strong>; tasks 2 and 3 use today's comprehensions. On Tue Jan 12, finish the pack with <a href="class_018.html">Lesson 018: validated file reports</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions">Python Tutorial · List Comprehensions</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "017";
+  const traces = ["[4] True\n{'Bay': 14, 'Pine': 4, 'Oak': 5}\n{'Bay': 14}\n{'Bay': 8, 'Pine': 4, 'Oak': 5}\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 17, "total": 147, "pack": 6, "guide": "lessons/week_06/README.md", "prev": {"short": "L016", "title": "L016 · Totals by key", "path": "lessons/week_06/class_016.html"}, "next": {"short": "L018", "title": "L018 · Validated file reports", "path": "lessons/week_06/class_018.html"}, "task": {"short": "Homework HW-007", "path": "lessons/week_04/hw_007.py"}} replaced by that lesson's place in the course. */

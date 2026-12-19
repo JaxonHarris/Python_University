@@ -19,36 +19,145 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L037 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L037 · Unicode and UTF-8 budgets</h1>
-<p>Tuesday, Feb 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the file boundary</h2>
-<p>When you open a CSV file with UTF-8 encoding, what type does the reader return for a field? Meridian Library needs to print shelf labels on a device with a byte limit. Today you will count code points and bytes and predict whether a label fits.</p>
-<h2>3–8 min · Choose the right unit</h2>
-<p>A Python string is a sequence of Unicode code points. Use <code>ord</code> to turn one character into its code point number and <code>chr</code> for the reverse. ASCII covers numbers 0 through 127. UTF-8 encodes each of those values with one byte. Other Unicode characters take more bytes.</p>
-<p>A printed symbol can also contain several code points. A display width, a string length and a storage length answer different questions.</p>
-<h2>8–14 min · Count before encoding</h2>
+<div>
+  <p>Python University · Pack 13 · Lesson 037 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 037: Unicode and UTF-8 budgets</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_037_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Feb 9, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 036 (the request report and its tie rule), Lesson 032 (CSV fields arrive as text) and Lesson 010 (<code>.strip()</code> and other string methods). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a string is made of: a sequence of Unicode <strong>code points</strong>.</li>
+    <li>Convert between a character and its code point with <code>ord</code> and <code>chr</code>.</li>
+    <li>Encode a string to UTF-8 <strong>bytes</strong>, and predict how many bytes it takes.</li>
+    <li>Explain how two labels can look alike but differ in code points and bytes.</li>
+    <li>Clean a label with string methods, and explain why the original survives.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 036, which two features kept Z ahead of A when both titles totaled 3?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a printer with a byte limit</h2>
+  <p>Recall Lesson 032: when you open a CSV file with UTF-8 encoding, what type does the reader return for each field? Now, Meridian Library prints shelf labels on a device that accepts at most <strong>four bytes</strong> per label. Does <code>"éAB"</code> fit?</p>
+  <p>Each field is a <code>str</code>, text. <code>"éAB"</code> has three characters, but the printer counts <strong>bytes</strong>, and <code>é</code> takes two bytes in UTF-8, so the label needs four: it just fits. Today you'll count code points and bytes, and predict whether a label fits.</p>
+  <h2>1 · Choose the right unit</h2>
+  <p>A Python string is a sequence of Unicode <strong>code points</strong>: numbers that identify characters. <code>ord</code> turns one character into its code point, and <code>chr</code> does the reverse. ASCII covers the numbers 0 through 127, and UTF-8 stores each of those in <strong>one byte</strong>. Every other character takes two, three or four bytes.</p>
+  <p>A printed symbol can also be built from several code points. So a label's width on screen, its string length and its storage length in bytes answer three different questions. For the printer, only the bytes count.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>ord("B")</code> return?</p>
+      <span class="opt"><code>66</code></span>
+      <span class="opt"><code>"B"</code></span>
+      <span class="opt"><code>2</code></span>
+      
+    </div>
+    <div class="q">
+      <p>How many bytes does UTF-8 use for a character whose code point is below 128?</p>
+      <span class="opt">1</span>
+      <span class="opt">2</span>
+      <span class="opt">It depends on the font</span>
+      
+    </div>
+  <h2>2 · Count before encoding</h2>
 <pre>for label in ["A", "é", "e\u0301", "Ω7"]:
     data = label.encode("utf-8")
     print(len(label), len(data), data.decode("utf-8") == label)
 print(ord("A"), chr(65))</pre>
-<p>Expect length pairs 1 and 1, 1 and 2, 2 and 3, then 2 and 3. Every round trip is True. The last line prints 65 and A. The escape <code>\u0301</code> adds a combining acute accent to the preceding e. The two accented labels can look alike while containing different sequences.</p>
-<h2>14–20 min · Trace a transformation</h2>
+  <p>Expect the length pairs 1 and 1, 1 and 2, 2 and 3, then 2 and 3, and every round trip is <code>True</code>. The last line prints <code>65 A</code>. <code>.encode("utf-8")</code> turns a string into <strong>bytes</strong>, and <code>.decode("utf-8")</code> turns them back.</p>
+  <p>The escape <code>\u0301</code> is a <strong>combining</strong> acute accent: it attaches to the <code>e</code> before it. So <code>"é"</code> and <code>"e\u0301"</code> can look identical on screen while holding different code points: one code point in two bytes, against two code points in three bytes. In the last label, <code>Ω</code> takes two bytes and <code>7</code> takes one.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>len("Ω".encode("utf-8"))</code> return?</p>
+      <span class="opt"><code>2</code></span>
+      <span class="opt"><code>1</code></span>
+      <span class="opt"><code>3</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>"é"</code> and <code>"e\u0301"</code> look the same. What does <code>"é" == "e\u0301"</code> give?</p>
+      <span class="opt"><code>False</code>: they hold different code points</span>
+      <span class="opt"><code>True</code>: they look the same</span>
+      <span class="opt"><code>TypeError</code></span>
+      
+    </div>
+  <h2>3 · Trace a transformation</h2>
 <pre>label = "  Bay-A  "
 clean = label.strip().replace("-", "")
 print(repr(label), clean)
 print(clean.find("B"), clean.find("Z"), clean.count("a"))
 print(clean.isalpha(), clean.isascii())</pre>
-<p>The original retains its spaces because strings are immutable. The cleaned text is BayA. The searches give 0 for the first position and -1 for absence. The count is 1 because case matters. Both classification checks return True. An alphabetic string can also contain letters outside ASCII.</p>
-<h2>20–28 min · Check a printer limit</h2>
-<p>Write a function that strips outer whitespace and accepts a nonempty label of at most four UTF-8 bytes. Preserve the remaining sequence exactly. Test <code>"ABCD"</code>, <code>"éAB"</code>, <code>"e\u0301AB"</code> and a blank label. Record both lengths before deciding. Reject an oversized label in full because slicing its bytes could cut through a character.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give two strings that look alike but differ under the printer rule. Explain which measurement should decide and why the original text survives strip.</p>
-<p>Save your answer as <code>lesson_037_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The original keeps its spaces, because strings are <strong>immutable</strong>: <code>.strip()</code> and <code>.replace()</code> return new strings. The cleaned text is <code>BayA</code>. <code>find</code> gives 0 for the first position of <code>"B"</code> and <code>-1</code> when <code>"Z"</code> is absent. The count of <code>"a"</code> is 1, because case matters and the capital <code>A</code> doesn't count. Both checks print <code>True</code>. Be careful with <code>isalpha</code>: an alphabetic string can also contain letters outside ASCII, so only <code>isascii</code> promises one byte per character.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>"Bay-A".replace("-", "")</code> return, and what happens to the original string?</p>
+      <span class="opt"><code>'BayA'</code>, and the original is unchanged</span>
+      <span class="opt"><code>'BayA'</code>, and the original changes too</span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>("Café".isalpha(), "Café".isascii())</code> give?</p>
+      <span class="opt"><code>(True, False)</code></span>
+      <span class="opt"><code>(True, True)</code></span>
+      <span class="opt"><code>(False, False)</code></span>
+      
+    </div>
+  <h2>4 · Worked example: measure, and never cut</h2>
+  <p>The loop measures four labels against the four-byte budget. The second part shows what happens if you try to make a label fit by cutting its bytes. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: measure each label, then see why bytes mustn&#x27;t be cut
+for label in [&quot;ABCD&quot;, &quot;éAB&quot;, &quot;e\u0301AB&quot;, &quot;Ω7Ω&quot;]:
+    data = label.encode(&quot;utf-8&quot;)
+    print(len(label), len(data), len(data) &lt;= 4)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/howto/unicode.html#the-string-type">Python Unicode HOWTO · The String Type</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+data = &quot;éAB&quot;.encode(&quot;utf-8&quot;)
+print(data)
+print(data[:1])
+try:
+    data[:1].decode(&quot;utf-8&quot;)
+except UnicodeDecodeError:
+    print(&quot;cut through a character&quot;)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Two labels that look like <code>éAB</code> get different answers: one fits, one doesn't. A bytes value prints with a <code>b</code> in front, and bytes outside printable ASCII appear as <code>\x</code> escapes, so <code>é</code> shows as the two bytes <code>\xc3\xa9</code>. Keeping one byte keeps only the first half of <code>é</code>, which isn't a whole character, so decoding raises <code>UnicodeDecodeError</code>, a kind of <code>ValueError</code>. That's why an oversized label must be rejected whole, never trimmed by bytes.</p>
+  <p>Now add <code>"日本"</code> to the list of labels, and predict its line before you run it.</p>
+  <h2>5 · Text measurements on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A label is 3 code points long. What's the most bytes its UTF-8 form could take?</p>
+      <span class="opt">12, since UTF-8 uses at most four bytes per code point</span>
+      <span class="opt">3</span>
+      <span class="opt">6</span>
+      
+    </div>
+  <table>
+    <tr><th>Question</th><th>Measure</th><th>For <code>"e\u0301AB"</code></th></tr>
+    <tr><td>how many code points?</td><td><code>len(label)</code></td><td><code>4</code></td></tr>
+    <tr><td>how many bytes to store or send?</td><td><code>len(label.encode("utf-8"))</code></td><td><code>5</code></td></tr>
+    <tr><td>which number is this character?</td><td><code>ord("A")</code></td><td><code>65</code></td></tr>
+    <tr><td>which character is this number?</td><td><code>chr(65)</code></td><td><code>'A'</code></td></tr>
+    <tr><td>one byte per character?</td><td><code>label.isascii()</code></td><td><code>False</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>count bytes for storage and code points for <code>len</code>, and never cut encoded bytes to make a label fit.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that strips outer whitespace and accepts a non-empty label of at most four UTF-8 bytes, keeping the remaining sequence exactly. Test <code>"ABCD"</code>, <code>"éAB"</code>, <code>"e\u0301AB"</code> and a blank label, recording both lengths before you decide. Reject an oversized label in full.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give two strings that look alike but differ under the printer rule. Explain which measurement should decide, and why the original text survives <code>strip</code>.</strong> Save your answer to <code>submissions/lesson_037_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>The String Type</strong> in the Python Unicode HOWTO at <a href="https://docs.python.org/3/howto/unicode.html#the-string-type">docs.python.org/3/howto/unicode.html</a>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-016 (shelf numbers) is due <strong>Fri Feb 12, 11:59 p.m. CT</strong>; it warns that <code>isdigit()</code> accepts some digits outside ASCII. On Wed Feb 10, continue with <a href="class_038.html">Lesson 038: exception order and cleanup</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/howto/unicode.html#the-string-type">Python Unicode HOWTO · The String Type</a></p>
+</div>
+
+
+</body></html>

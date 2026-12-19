@@ -14,6 +14,10 @@ on paper. Count one probe per inspected list position.
 Each class runs 8:30–9:00 p.m. Central for 30 minutes. Save your exit ticket
 before closing. Use a separate local file for code practice.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Wed Jan 13 | [L019 · Linear search](class_019.html) | [Print](lesson_019_printable.html) | [More on Lists · list.index](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists) |
@@ -31,7 +35,7 @@ Our practice functions return an index or -1. No imports are needed.
 |---|---|---|
 | Tue Jan 19 by 11:59 p.m. CT | [HW-010 · First and last scans](hw_010.py) | Open-book, 30 minutes |
 | Sat Feb 6 | [Lab · Catalog lookup study](lab_week_07.py) | Open-book, flexible 60–90 minutes |
-| Sat Feb 6 after the lab | [Quiz · 10 questions](quiz_week_07.md) | Closed-book, timed, 30 minutes |
+| Sat Feb 6 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_07.html) ([paper copy](quiz_week_07.md)) | Closed-book, timed, 30 minutes |
 
 Jan 23 and 30 are reserved for earlier packs. Sundays and Jan 18 are clear.
 Use the [12-card deck](flashcards_week_07.tsv) or [study desk](../../dashboard/index.html#review).

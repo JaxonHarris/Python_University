@@ -1,74 +1,319 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L037 · Unicode and UTF-8 budgets</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L037 · Unicode and UTF-8 budgets</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 13</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L037 · Unicode and UTF-8 budgets</h1>
-<p>Tuesday, Feb 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the file boundary</h2>
-<p>When you open a CSV file with UTF-8 encoding, what type does the reader return for a field? Meridian Library needs to print shelf labels on a device with a byte limit. Today you will count code points and bytes and predict whether a label fits.</p>
-<h2>3–8 min · Choose the right unit</h2>
-<p>A Python string is a sequence of Unicode code points. Use <code>ord</code> to turn one character into its code point number and <code>chr</code> for the reverse. ASCII covers numbers 0 through 127. UTF-8 encodes each of those values with one byte. Other Unicode characters take more bytes.</p>
-<p>A printed symbol can also contain several code points. A display width, a string length and a storage length answer different questions.</p>
-<h2>8–14 min · Count before encoding</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 13 · Lesson 037 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 037: Unicode and UTF-8 budgets</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_037_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Feb 9, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 036 (the request report and its tie rule), Lesson 032 (CSV fields arrive as text) and Lesson 010 (<code>.strip()</code> and other string methods). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a string is made of: a sequence of Unicode <strong>code points</strong>.</li>
+    <li>Convert between a character and its code point with <code>ord</code> and <code>chr</code>.</li>
+    <li>Encode a string to UTF-8 <strong>bytes</strong>, and predict how many bytes it takes.</li>
+    <li>Explain how two labels can look alike but differ in code points and bytes.</li>
+    <li>Clean a label with string methods, and explain why the original survives.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;insert|first|order|dictionar&quot;, &quot;stab&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 036, which two features kept Z ahead of A when both titles totaled 3?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The dictionary keeps keys in the order they were <strong>first inserted</strong>, so Z, whose first valid row came first, stays ahead of A. Then the <strong>stable</strong> sort by count keeps tied titles in that order, even with <code>reverse=True</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a printer with a byte limit</h2>
+  <p>Recall Lesson 032: when you open a CSV file with UTF-8 encoding, what type does the reader return for each field? Now, Meridian Library prints shelf labels on a device that accepts at most <strong>four bytes</strong> per label. Does <code>"éAB"</code> fit?</p>
+  <p>Each field is a <code>str</code>, text. <code>"éAB"</code> has three characters, but the printer counts <strong>bytes</strong>, and <code>é</code> takes two bytes in UTF-8, so the label needs four: it just fits. Today you'll count code points and bytes, and predict whether a label fits.</p>
+  <h2>1 · Choose the right unit</h2>
+  <p>A Python string is a sequence of Unicode <strong>code points</strong>: numbers that identify characters. <code>ord</code> turns one character into its code point, and <code>chr</code> does the reverse. ASCII covers the numbers 0 through 127, and UTF-8 stores each of those in <strong>one byte</strong>. Every other character takes two, three or four bytes.</p>
+  <p>A printed symbol can also be built from several code points. So a label's width on screen, its string length and its storage length in bytes answer three different questions. For the printer, only the bytes count.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What does <code>ord("B")</code> return?</p>
+      <span class="opt" data-correct="1"><code>66</code></span>
+      <span class="opt"><code>"B"</code></span>
+      <span class="opt"><code>2</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>How many bytes does UTF-8 use for a character whose code point is below 128?</p>
+      <span class="opt" data-correct="1">1</span>
+      <span class="opt">2</span>
+      <span class="opt">It depends on the font</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Count before encoding</h2>
 <pre>for label in ["A", "é", "e\u0301", "Ω7"]:
     data = label.encode("utf-8")
     print(len(label), len(data), data.decode("utf-8") == label)
 print(ord("A"), chr(65))</pre>
-<p>Expect length pairs 1 and 1, 1 and 2, 2 and 3, then 2 and 3. Every round trip is True. The last line prints 65 and A. The escape <code>\u0301</code> adds a combining acute accent to the preceding e. The two accented labels can look alike while containing different sequences.</p>
-<h2>14–20 min · Trace a transformation</h2>
+  <p>Expect the length pairs 1 and 1, 1 and 2, 2 and 3, then 2 and 3, and every round trip is <code>True</code>. The last line prints <code>65 A</code>. <code>.encode("utf-8")</code> turns a string into <strong>bytes</strong>, and <code>.decode("utf-8")</code> turns them back.</p>
+  <p>The escape <code>\u0301</code> is a <strong>combining</strong> acute accent: it attaches to the <code>e</code> before it. So <code>"é"</code> and <code>"e\u0301"</code> can look identical on screen while holding different code points: one code point in two bytes, against two code points in three bytes. In the last label, <code>Ω</code> takes two bytes and <code>7</code> takes one.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>len("Ω".encode("utf-8"))</code> return?</p>
+      <span class="opt" data-correct="1"><code>2</code></span>
+      <span class="opt"><code>1</code></span>
+      <span class="opt"><code>3</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p><code>"é"</code> and <code>"e\u0301"</code> look the same. What does <code>"é" == "e\u0301"</code> give?</p>
+      <span class="opt" data-correct="1"><code>False</code>: they hold different code points</span>
+      <span class="opt"><code>True</code>: they look the same</span>
+      <span class="opt"><code>TypeError</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Trace a transformation</h2>
 <pre>label = "  Bay-A  "
 clean = label.strip().replace("-", "")
 print(repr(label), clean)
 print(clean.find("B"), clean.find("Z"), clean.count("a"))
 print(clean.isalpha(), clean.isascii())</pre>
-<p>The original retains its spaces because strings are immutable. The cleaned text is BayA. The searches give 0 for the first position and -1 for absence. The count is 1 because case matters. Both classification checks return True. An alphabetic string can also contain letters outside ASCII.</p>
-<h2>20–28 min · Check a printer limit</h2>
-<p>Write a function that strips outer whitespace and accepts a nonempty label of at most four UTF-8 bytes. Preserve the remaining sequence exactly. Test <code>"ABCD"</code>, <code>"éAB"</code>, <code>"e\u0301AB"</code> and a blank label. Record both lengths before deciding. Reject an oversized label in full because slicing its bytes could cut through a character.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give two strings that look alike but differ under the printer rule. Explain which measurement should decide and why the original text survives strip.</p>
-<p>Save your answer as <code>lesson_037_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/howto/unicode.html#the-string-type">Python Unicode HOWTO · The String Type</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_037_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The original keeps its spaces, because strings are <strong>immutable</strong>: <code>.strip()</code> and <code>.replace()</code> return new strings. The cleaned text is <code>BayA</code>. <code>find</code> gives 0 for the first position of <code>"B"</code> and <code>-1</code> when <code>"Z"</code> is absent. The count of <code>"a"</code> is 1, because case matters and the capital <code>A</code> doesn't count. Both checks print <code>True</code>. Be careful with <code>isalpha</code>: an alphabetic string can also contain letters outside ASCII, so only <code>isascii</code> promises one byte per character.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>What does <code>"Bay-A".replace("-", "")</code> return, and what happens to the original string?</p>
+      <span class="opt" data-correct="1"><code>'BayA'</code>, and the original is unchanged</span>
+      <span class="opt"><code>'BayA'</code>, and the original changes too</span>
+      <span class="opt"><code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>What does <code>("Café".isalpha(), "Café".isascii())</code> give?</p>
+      <span class="opt" data-correct="1"><code>(True, False)</code></span>
+      <span class="opt"><code>(True, True)</code></span>
+      <span class="opt"><code>(False, False)</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: measure, and never cut</h2>
+  <p>The loop measures four labels against the four-byte budget. The second part shows what happens if you try to make a label fit by cutting its bytes. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: measure each label, then see why bytes mustn't be cut
+for label in ["ABCD", "éAB", "e\u0301AB", "Ω7Ω"]:
+    data = label.encode("utf-8")
+    print(len(label), len(data), len(data) &lt;= 4)
+
+data = "éAB".encode("utf-8")
+print(data)
+print(data[:1])
+try:
+    data[:1].decode("utf-8")
+except UnicodeDecodeError:
+    print("cut through a character")</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Two labels that look like <code>éAB</code> get different answers: one fits, one doesn't. A bytes value prints with a <code>b</code> in front, and bytes outside printable ASCII appear as <code>\x</code> escapes, so <code>é</code> shows as the two bytes <code>\xc3\xa9</code>. Keeping one byte keeps only the first half of <code>é</code>, which isn't a whole character, so decoding raises <code>UnicodeDecodeError</code>, a kind of <code>ValueError</code>. That's why an oversized label must be rejected whole, never trimmed by bytes.</p>
+  <p>Now add <code>"日本"</code> to the list of labels, and predict its line before you run it.</p>
+  <h2>5 · Text measurements on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A label is 3 code points long. What's the most bytes its UTF-8 form could take?</p>
+      <span class="opt" data-correct="1">12, since UTF-8 uses at most four bytes per code point</span>
+      <span class="opt">3</span>
+      <span class="opt">6</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Question</th><th>Measure</th><th>For <code>"e\u0301AB"</code></th></tr>
+    <tr><td>how many code points?</td><td><code>len(label)</code></td><td><code>4</code></td></tr>
+    <tr><td>how many bytes to store or send?</td><td><code>len(label.encode("utf-8"))</code></td><td><code>5</code></td></tr>
+    <tr><td>which number is this character?</td><td><code>ord("A")</code></td><td><code>65</code></td></tr>
+    <tr><td>which character is this number?</td><td><code>chr(65)</code></td><td><code>'A'</code></td></tr>
+    <tr><td>one byte per character?</td><td><code>label.isascii()</code></td><td><code>False</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>count bytes for storage and code points for <code>len</code>, and never cut encoded bytes to make a label fit.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that strips outer whitespace and accepts a non-empty label of at most four UTF-8 bytes, keeping the remaining sequence exactly. Test <code>"ABCD"</code>, <code>"éAB"</code>, <code>"e\u0301AB"</code> and a blank label, recording both lengths before you decide. Reject an oversized label in full.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give two strings that look alike but differ under the printer rule. Explain which measurement should decide, and why the original text survives <code>strip</code>.</strong> Save your answer to <code>submissions/lesson_037_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>The String Type</strong> in the Python Unicode HOWTO at <a href="https://docs.python.org/3/howto/unicode.html#the-string-type">docs.python.org/3/howto/unicode.html</a>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-016 (shelf numbers) is due <strong>Fri Feb 12, 11:59 p.m. CT</strong>; it warns that <code>isdigit()</code> accepts some digits outside ASCII. On Wed Feb 10, continue with <a href="class_038.html">Lesson 038: exception order and cleanup</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/howto/unicode.html#the-string-type">Python Unicode HOWTO · The String Type</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "037";
+  const traces = ["4 4 True\n3 4 True\n4 5 False\n3 5 False\nb'\\xc3\\xa9AB'\nb'\\xc3'\ncut through a character\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 37, "total": 147, "pack": 13, "guide": "lessons/week_13/README.md", "prev": {"short": "L036", "title": "L036 · Cumulative report review", "path": "lessons/week_12/class_036.html"}, "next": {"short": "L038", "title": "L038 · Exception order and cleanup", "path": "lessons/week_13/class_038.html"}, "task": {"short": "Homework HW-015", "path": "lessons/week_12/hw_015.py"}} replaced by that lesson's place in the course. */

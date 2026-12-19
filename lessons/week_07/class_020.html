@@ -1,31 +1,121 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L020 · Binary search</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L020 · Binary search</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 07</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L020 · Binary search</h1>
-<p>Thursday, Jan 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · What does order buy you?</h2>
-<p>A branch keeps a separate catalog of unique IDs in increasing order. It contains 4, 8, 12, 16, 20, 24 and 28. You want 20. If the middle ID is 16, which part of the catalog can you cross out? Would the same decision work on yesterday's unsorted arrival log?</p>
-<p>Today you will trace a binary search, explain why a failed probe shrinks the search interval and identify when the algorithm is unsafe to use.</p>
-<h2>3–8 min · Track the remaining candidates</h2>
-<p>Use two inclusive indexes, low and high. Both endpoints are still possible. Initially low is zero and high is the last index. While low is at most high, at least one candidate remains. At equality, there is exactly one candidate left to check.</p>
-<p>Choose the middle with <code>(low + high) // 2</code>. Floor division selects the lower middle for an even number of candidates. On a miss the ordering lets you eliminate the middle itself and every position on one side. The rule to preserve is simple. If the target exists and has not yet been found, it must still lie between the endpoints.</p>
-<h2>8–16 min · Follow both directions</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 7 · Lesson 020 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 020: Binary search</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_020_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jan 14, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 019 (linear search, the <code>(index, probes)</code> agreement and <code>-1</code> for a miss), Lesson 007 (<code>while</code> loops) and Lesson 002 (floor division with <code>//</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a <strong>sorted</strong> list lets you skip, and why that fails on an unsorted log.</li>
+    <li>Track the remaining candidates with two <strong>inclusive</strong> bounds, <code>low</code> and <code>high</code>.</li>
+    <li>Trace a <strong>binary search</strong> by hand, recording <code>low</code>, <code>high</code> and <code>mid</code> before every probe.</li>
+    <li>Explain why the updates must be <code>mid + 1</code> and <code>mid - 1</code>, and spot a search that gets stuck.</li>
+    <li>Choose test inputs that exercise every path: hits at both ends, misses below and above, an empty list.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;every|all|end|whole|rest|remaining|later|further|after the loop|first&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 019, why can a first-match search return as soon as it finds the target, while a miss is only known at the end?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The first match <strong>is</strong> the answer, and every earlier entry has already been checked, so nothing can change it. A mismatch only says "look further"; a miss is known only after <strong>every</strong> position has been checked, so that <code>return</code> belongs after the loop.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: what does order buy you?</h2>
+  <p>Besides the arrival log, each branch keeps a <strong>catalog</strong> of unique IDs in <strong>increasing order</strong>: <code>4, 8, 12, 16, 20, 24, 28</code>. You want 20. Suppose you look at the middle entry first and find 16. Which part of the catalog can you cross out without looking at it? Would the same decision work on yesterday's unsorted arrival log?</p>
+  <p>Because the catalog is sorted, one comparison tells you which <strong>side</strong> the target must be on. Cross out the other side, look at the middle of what's left, and repeat. Each probe throws away about half the remaining candidates. That's <strong>binary search</strong>, and it's how you find a name in a printed phone book without reading every page.</p>
+  <h2>1 · Track the remaining candidates</h2>
+  <p>Binary search keeps two indexes, <code>low</code> and <code>high</code>, and both are <strong>inclusive</strong>: every position from <code>low</code> to <code>high</code> might still hold the target. At the start, <code>low</code> is 0 and <code>high</code> is the last index.</p>
+  <ul>
+    <li>While <code>low &lt;= high</code>, at least one candidate remains. When <code>low == high</code>, exactly <strong>one</strong> candidate is left, and it still needs a probe.</li>
+    <li>The next position to probe is the middle, <code>mid = (low + high) // 2</code>. For an even number of candidates, floor division picks the <strong>lower</strong> middle.</li>
+    <li>On a miss, the order lets you discard <code>mid</code> itself <strong>and</strong> everything on one side of it.</li>
+  </ul>
+  <p>Keep one sentence in mind, because every step must preserve it: <em>if the target is in the list and hasn't been found yet, it lies between <code>low</code> and <code>high</code>.</em></p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>For a seven-item catalog, <code>low</code> is 0 and <code>high</code> is 6. Which index is probed first?</p>
+      <span class="opt" data-correct="1">3</span>
+      <span class="opt">4</span>
+      <span class="opt">3.5</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p><code>low</code> is 0 and <code>high</code> is 5. Which index is probed next?</p>
+      <span class="opt" data-correct="1">2, the lower middle</span>
+      <span class="opt">3</span>
+      <span class="opt">2.5</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=3">
+      <p><code>low</code> and <code>high</code> are both 4. What does that mean?</p>
+      <span class="opt" data-correct="1">Exactly one candidate remains, and it still needs a probe</span>
+      <span class="opt">The search has failed</span>
+      <span class="opt">Two candidates remain</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Follow both directions</h2>
 <pre>def locate(ids, target):
     low = 0
     high = len(ids) - 1
@@ -44,44 +134,214 @@ textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-ra
 catalog = [4, 8, 12, 16, 20, 24, 28]
 print(locate(catalog, 20))
 print(locate(catalog, 21))</pre>
-<p>For 20 the first probe is index 3, value 16. Keep indexes 4 through 6. Index 5 holds 24, so only index 4 remains. It holds 20. The result is (4, 3). For 21 the same three values are inspected. The final comparison moves low to 5 while high is 4. The empty interval proves the miss.</p>
-<p>A probe counts one inspected position even when two comparisons use its value. For this lesson the input is already sorted and unique. With duplicate IDs this code can return a match other than the first.</p>
-<h2>16–21 min · Diagnose a stuck search</h2>
-<p>Take the two IDs 4 and 8 and seek 8. The lower middle is index 0. Suppose the smaller-value branch used <code>low = mid</code>. The next pass would begin with exactly the same bounds. Trace that mistake on paper only. The +1 removes a position you already know cannot match. The -1 on the opposite side has the same purpose.</p>
-<p>Use the step-through page linked from the pack guide or draw seven boxes on paper. Find the last ID, then try an ID below the smallest. Mark the bounds before every probe.</p>
-<h2>21–28 min · Test the agreement</h2>
-<p>Try the function with an empty catalog, a one-item hit and a one-item miss. Predict each pair before running. Next, trace a search for 2 in [2, 9, 1]. Explain which discarded part contained the answer and which assumption failed.</p>
-<p>Write a separate loop that checks whether each ID is strictly greater than its predecessor. Start at index 1. Explain why it can make sense to validate once when a catalog arrives instead of before every search.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why low equal to high still requires a probe. Give one counterexample to using binary search on a log ordered by arrival time.</p>
-<p>Save your answer as <code>lesson_020_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/bisect.html#searching-sorted-lists">Python Standard Library · Searching Sorted Lists</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_020_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Trace 20 with a row per probe. The first probe is index 3, value 16. That's too small, so 20 must be to the right: <code>low</code> becomes 4, keeping indexes 4 to 6. The middle of those is index 5, value 24: too big, so <code>high</code> becomes 4. Only index 4 remains, and it holds 20. The result is <code>(4, 3)</code>: index 4, three probes.</p>
+  <p>For 21 the same three values are inspected. At index 4, the value 20 is too small, so <code>low</code> moves to 5 while <code>high</code> is 4. The bounds have <strong>crossed</strong>: no candidates remain, and that empty range <em>proves</em> the miss. The result is <code>(-1, 3)</code>.</p>
+  <p>Count one probe per inspected position, even though the code compares its value twice. For this lesson the input is sorted and the IDs are unique. With duplicates, this code can return a match that isn't the first.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=4">
+      <p>What does <code>locate(catalog, 4)</code> return?</p>
+      <span class="opt" data-correct="1"><code>(0, 3)</code></span>
+      <span class="opt"><code>(0, 1)</code></span>
+      <span class="opt"><code>(0, 7)</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=5">
+      <p>What does <code>locate(catalog, 28)</code> return?</p>
+      <span class="opt" data-correct="1"><code>(6, 3)</code></span>
+      <span class="opt"><code>(6, 7)</code></span>
+      <span class="opt"><code>(6, 1)</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a stuck search</h2>
+  <p>Take the two IDs <code>[4, 8]</code> and seek 8. The lower middle is index 0, value 4, which is too small. Suppose the code said <code>low = mid</code> instead of <code>low = mid + 1</code>. Then <code>low</code> stays 0, <code>high</code> stays 1, and the next pass starts with <strong>exactly the same bounds</strong>. It probes index 0 again, forever. Trace that mistake on paper only; don't run it.</p>
+  <p>The <code>+ 1</code> removes a position you already know can't match. The <code>- 1</code> on the other side does the same job. Every pass must make the range <strong>strictly smaller</strong>, or the loop has no path to its end. Use the <a href="search.html">interactive search desk</a>, or draw seven boxes on paper: find the last ID, then try an ID below the smallest, marking the bounds before every probe.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>With <code>low = mid</code> instead of <code>low = mid + 1</code>, what happens when you seek 8 in <code>[4, 8]</code>?</p>
+      <span class="opt" data-correct="1">The bounds never change, so the loop never ends</span>
+      <span class="opt">It returns <code>(1, 2)</code> as usual</span>
+      <span class="opt"><code>IndexError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=7">
+      <p>What does <code>locate(catalog, 2)</code> return, for a target below the smallest ID?</p>
+      <span class="opt" data-correct="1"><code>(-1, 3)</code></span>
+      <span class="opt"><code>(-1, 7)</code></span>
+      <span class="opt"><code>(-1, 0)</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: watch the bounds move</h2>
+  <p>Here is <code>locate</code> with one extra line that prints the bounds before each probe. The last call searches an <strong>unsorted</strong> list. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: binary search with a visible trace
+def locate(ids, target):
+    low = 0
+    high = len(ids) - 1
+    probes = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        value = ids[mid]
+        probes += 1
+        print("  low", low, "high", high, "mid", mid, "value", value)
+        if value == target:
+            return mid, probes
+        if value &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, probes
+
+catalog = [4, 8, 12, 16, 20, 24, 28]
+print(locate(catalog, 20))
+print(locate(catalog, 3))
+print(locate([2, 9, 1], 1))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Read the bounds column. Each probe at least halves the range: 7 candidates, then 3, then 1. Searching for 3, <code>high</code> falls below <code>low</code> after the third probe, and the empty range is the proof of the miss.</p>
+  <p>The last search is the warning. In <code>[2, 9, 1]</code>, the middle value 9 is bigger than 1, so the code throws away the <strong>right</strong> side, which is exactly where 1 is. It reports a miss after two probes, though 1 is at index 2. Nothing crashes; binary search simply assumed an order the data didn't have. On unsorted data, use linear search.</p>
+  <p>Now break it. Change <code>high = mid - 1</code> to <code>high = mid</code> and search the catalog for 3. Predict the bounds on each pass before you check your reasoning on paper; don't run it.</p>
+  <h2>5 · Binary search on one card</h2>
+  <table>
+    <tr><th>Rule</th><th>Code</th><th>Why</th></tr>
+    <tr><td>inclusive bounds</td><td><code>low = 0</code>, <code>high = len(ids) - 1</code></td><td>both ends are still candidates</td></tr>
+    <tr><td>keep going while any candidate remains</td><td><code>while low &lt;= high:</code></td><td><code>==</code> means one left, still unchecked</td></tr>
+    <tr><td>lower middle</td><td><code>mid = (low + high) // 2</code></td><td>an index, never a fraction</td></tr>
+    <tr><td>too small: go right</td><td><code>low = mid + 1</code></td><td><code>mid</code> is already ruled out</td></tr>
+    <tr><td>too big: go left</td><td><code>high = mid - 1</code></td><td><code>mid</code> is already ruled out</td></tr>
+    <tr><td>crossed bounds</td><td><code>return -1, probes</code></td><td>the empty range proves the miss</td></tr>
+    <tr><td>precondition</td><td>sorted, unique IDs</td><td>otherwise answers can be wrong</td></tr>
+  </table>
+  <p>The rule for the day: <strong>every probe must shrink the range, and the data must be sorted.</strong></p>
+  <p><strong>Independent practice</strong> Predict, then check, <code>locate</code> on an empty catalog, a one-item hit and a one-item miss. Next, trace a search for 1 in <code>[2, 9, 1]</code> on paper and explain which discarded part contained the answer and which assumption failed. Finally, write a separate loop that checks whether each ID is <strong>strictly greater</strong> than the one before it, starting at index 1. Why might a branch check this once when a catalog arrives, instead of before every search?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why <code>low</code> equal to <code>high</code> still requires a probe. Give one counterexample to using binary search on a log ordered by arrival time.</strong> Save your answer to <code>submissions/lesson_020_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Searching Sorted Lists</strong> in the <code>bisect</code> documentation at <a href="https://docs.python.org/3/library/bisect.html#searching-sorted-lists">docs.python.org/3/library/bisect.html</a>. The library returns insertion positions rather than <code>-1</code>; focus on the requirement that the list is sorted. Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-010 is due <strong>Tue Jan 19, 11:59 p.m. CT</strong>. On Fri Jan 15, finish the pack with <a href="class_021.html">Lesson 021: probe counts and Big O</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/bisect.html#searching-sorted-lists">Python Standard Library · Searching Sorted Lists</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "020";
+  const traces = ["  low 0 high 6 mid 3 value 16\n  low 4 high 6 mid 5 value 24\n  low 4 high 4 mid 4 value 20\n(4, 3)\n  low 0 high 6 mid 3 value 16\n  low 0 high 2 mid 1 value 8\n  low 0 high 0 mid 0 value 4\n(-1, 3)\n  low 0 high 2 mid 1 value 9\n  low 0 high 0 mid 0 value 2\n(-1, 2)\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 20, "total": 147, "pack": 7, "guide": "lessons/week_07/README.md", "prev": {"short": "L019", "title": "L019 · Linear search", "path": "lessons/week_07/class_019.html"}, "next": {"short": "L021", "title": "L021 · Probe counts and Big O", "path": "lessons/week_07/class_021.html"}, "task": null} replaced by that lesson's place in the course. */

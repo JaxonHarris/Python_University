@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack 8 quiz · Sorting and recursion</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+
+  .part{margin:10px 0}.part label{display:block;font-family:system-ui,sans-serif;font-size:.9rem;font-weight:600;margin-bottom:4px}
+  .part input,.part textarea{width:100%;font:1rem/1.45 monospace;padding:8px 10px;border:1px solid #8a948f;border-radius:8px}
+  .part textarea{min-height:4.5rem}.part textarea.code{min-height:8rem}
+  .mark{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:4px}
+  .mark.ok{color:#165629}.mark.bad{color:#922812}.mark.self{color:#424b52}
+  .model{border-left:4px solid #174c43;background:#f1f6f3;padding:10px 14px;border-radius:6px;margin-top:10px}
+  .selfmark{font-family:system-ui,sans-serif;font-size:.9rem;margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .selfmark button[aria-pressed=true]{outline:3px solid #995200}
+  #bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0;z-index:2;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  #summary table{margin-top:8px}
+  [hidden]{display:none!important}
+  @media print{#bar,button,.selfmark{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="meta">Python University · Pack 8 · Quiz · <span class="badge">30 min</span> <span class="badge">closed-book</span></p>
+  <h1>Pack 8 Quiz: Sorting and recursion</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="quiz_week_08.md">Paper copy</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Saturday, Feb 13, 2027, after the Pack 8 lab. 10 questions · 30 minutes · timed · closed-book.</p>
+  <ul>
+    <li>Close your notes, lesson files, lab and other tabs. Use no internet, AI or Python interpreter. Scratch paper is fine.</li>
+    <li>The questions appear when you start. The 30-minute timer keeps running if you switch tabs, and your answers lock when it ends.</li>
+    <li>Result fields are checked automatically when you finish. Explanations earn a point you mark yourself against the model answer. Be honest; the point is to find what to review.</li>
+    <li>Keep this page open. Reloading or closing it loses your answers. Nothing is sent anywhere. After you finish, save your answer file and submit it as <code>submissions/quiz_week_08_answers.md</code>.</li>
+  </ul>
+  <noscript><div class="nojs">JavaScript is off, so this page can't time or check the quiz. Use the <a href="quiz_week_08.md">paper copy</a> with a separate timer.</div></noscript>
+  <div id="bar">
+    <span class="timer" id="clock">30:00</span>
+    <button class="btn" id="startQuiz">Start 30-minute quiz</button>
+    <button class="btn" id="finish" hidden>Finish quiz</button>
+    <span id="confirmBox" hidden>Lock your answers now? <button class="btn" id="lockNow">Lock answers</button> <button class="btn ghost" id="keepWorking">Keep working</button></span>
+    <span class="hint" id="status" role="status">Not started.</span>
+  </div>
+  <div id="paper" hidden>
+  <h2>Sorting</h2>
+    <div class="card question" id="Q1">
+      <h3>Q1. Preserve a list</h3>
+      <p>Predict both lines. Explain which operation created a new list.</p>
+      <pre>original = [5, 2, 5]
+ordered = sorted(original)
+ordered.append(9)
+print(original)
+print(ordered)</pre>
+      <div class="part"><label for="Q1_0">First line</label><input id="Q1_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q1_1">Second line</label><input id="Q1_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q1_2">Which operation made a new list</label><textarea id="Q1_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>[5, 2, 5]</code> then <code>[2, 5, 5, 9]</code>. <code>sorted</code> builds a new list, so appending to it leaves <code>original</code> alone.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q2">
+      <h3>Q2. Two names</h3>
+      <p>Predict both lines and explain why alias shows that order.</p>
+      <pre>a = [9, 2, 6]
+alias = a
+result = a.sort()
+print(result)
+print(alias)</pre>
+      <div class="part"><label for="Q2_0">First line</label><input id="Q2_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q2_1">Second line</label><input id="Q2_1" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q2_2">Why alias shows that order</label><textarea id="Q2_2" spellcheck="false"></textarea><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>None</code> then <code>[2, 6, 9]</code>. <code>.sort()</code> sorts in place and returns <code>None</code>; <code>alias</code> names the same list that was sorted.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q3">
+      <h3>Q3. Numeric labels</h3>
+      <p>What order does <code>sorted(["9", "12", "2"])</code> produce? Write an expression that orders the original strings by numeric value, keeping the strings.</p>
+      <div class="part"><label for="Q3_0">Order produced</label><input id="Q3_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q3_1">Your expression</label><textarea id="Q3_1" class="code" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>['12', '2', '9']</code>, because strings compare character by character. <code>sorted(["9", "12", "2"], key=int)</code> compares as numbers but keeps the strings.</p></div>
+    </div>
+    <div class="card question" id="Q4">
+      <h3>Q4. Keys</h3>
+      <p>A function <code>days(row)</code> returns the wait in days. Explain the error in <code>sorted(queue, key=days())</code> and rewrite the call.</p>
+      <div class="part"><label for="Q4_0">Rewritten call</label><textarea id="Q4_0" class="code" spellcheck="false"></textarea><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q4_1">The error</label><textarea id="Q4_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>days()</code> calls the function with no argument, raising <code>TypeError</code> before sorting starts. Pass the function itself: <code>sorted(queue, key=days)</code>.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q5">
+      <h3>Q5. Stability</h3>
+      <p>List the ticket IDs in result order. What keeps equal waits in that order?</p>
+      <pre>def wait(row):
+    return row[1]
+rows = [("X", 4), ("D", 1), ("A", 4), ("C", 5)]
+result = sorted(rows, key=wait, reverse=True)</pre>
+      <div class="part"><label for="Q5_0">Ticket IDs in result order</label><textarea id="Q5_0" spellcheck="false"></textarea><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q5_1">What keeps equal waits in order</label><textarea id="Q5_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>C, X, A, D. Sorting is stable, so X stays ahead of A even with <code>reverse=True</code>.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q6">
+      <h3>Q6. A second field</h3>
+      <p>A report must sort first by branch name ascending, then by ticket ID ascending. For rows shaped (ticket, branch), write a named key function and explain which field breaks a branch tie.</p>
+      <div class="part"><label for="Q6_0">Your key function</label><textarea id="Q6_0" class="code" spellcheck="false"></textarea><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q6_1">Which field breaks a tie</label><textarea id="Q6_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>def order(row): return row[1], row[0]</code>. The branch is compared first; the ticket ID breaks ties within a branch.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  <h2>Recursion</h2>
+    <div class="card question" id="Q7">
+      <h3>Q7. Trace the subtotal</h3>
+      <p>Give the <code>n</code> values in call order and the returned totals in return order, then the printed value.</p>
+      <pre>def total(values, n):
+    if n == 0:
+        return 0
+    return total(values, n - 1) + values[n - 1]
+print(total([2, 6, 11], 2))</pre>
+      <div class="part"><label for="Q7_0">n values in call order</label><textarea id="Q7_0" spellcheck="false"></textarea><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q7_1">Totals in return order</label><textarea id="Q7_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="part"><label for="Q7_2">Printed value</label><input id="Q7_2" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="2" role="status"></div></div>
+      <div class="part"><label for="Q7_3">Why 11 is not included</label><textarea id="Q7_3" spellcheck="false"></textarea><div class="mark" data-mark="3" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Calls with <code>n</code> = 2, 1, 0. Returns 0, 2, 8, and it prints <code>8</code>. Only the first two values are in the prefix, so 11 is never added.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q8">
+      <h3>Q8. Missing progress</h3>
+      <p>In Q7 the recursive call changes to <code>total(values, n)</code>. Explain what happens for n equal to 2. Do not run it.</p>
+      <div class="part"><label for="Q8_0">What happens</label><input id="Q8_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q8_1">Why</label><textarea id="Q8_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>The same <code>n</code> (2) repeats with no progress toward 0, so it never reaches the base case and ends in <code>RecursionError</code>.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q9">
+      <h3>Q9. Index boundary</h3>
+      <p>In Q7 suppose only <code>values[n - 1]</code> changes to <code>values[n]</code>. What goes wrong when n starts at the length of a nonempty list? Give a one-item case.</p>
+      <div class="part"><label for="Q9_0">Error</label><input id="Q9_0" type="text" autocomplete="off" spellcheck="false"><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="part"><label for="Q9_1">Your one-item case</label><textarea id="Q9_1" spellcheck="false"></textarea><div class="mark" data-mark="1" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p><code>values[n]</code> is one past the end on the first call. With <code>[7]</code> and <code>n = 1</code> it reads index 1 and raises <code>IndexError</code>; the only valid index is 0.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+    <div class="card question" id="Q10">
+      <h3>Q10. Operational choice</h3>
+      <p>A loop and a recursive function both add one quantity per record. Compare their work and extra storage as the list grows. Which would you choose for a very long queue, and why?</p>
+      <div class="part"><label for="Q10_0">Your comparison and choice</label><textarea id="Q10_0" spellcheck="false"></textarea><div class="mark" data-mark="0" role="status"></div></div>
+      <div class="model" hidden><strong>Model answer.</strong> <p>Both do linear work. Recursion keeps one call frame per record, so O(n) extra storage and a recursion limit; a loop needs constant extra space. Choose the loop for a very long queue.</p></div>
+      <div class="selfmark" hidden>Did your explanation match the model answer?
+        <button class="btn ghost" data-points="1" aria-pressed="false">Yes, 1 point</button>
+        <button class="btn ghost" data-points="0" aria-pressed="false">Not yet, 0 points</button></div>
+    </div>
+  </div>
+  <div id="results" class="card" hidden>
+    <h2>Your results</h2>
+    <p id="scoreLine" role="status"></p>
+    <p>Mark each explanation above with <strong>Yes</strong> or <strong>Not yet</strong>. Below 85% on a skill means review it before the next pack.</p>
+    <table><thead><tr><th>Skill</th><th>Points</th><th>Score</th><th>Next step</th></tr></thead><tbody id="groupRows"></tbody></table>
+    <p><button class="btn" id="saveAnswers">Save answer file</button></p>
+  </div>
+</div>
+<script>
+(() => {
+  const DATA = [{"id": "Q1", "title": "Preserve a list", "group": "Sorting", "parts": [{"label": "First line", "check": "exact", "accept": ["[5, 2, 5]"]}, {"label": "Second line", "check": "exact", "accept": ["[2, 5, 5, 9]"]}, {"label": "Which operation made a new list", "explain": true}]}, {"id": "Q2", "title": "Two names", "group": "Sorting", "parts": [{"label": "First line", "check": "exact", "accept": ["None"]}, {"label": "Second line", "check": "exact", "accept": ["[2, 6, 9]"]}, {"label": "Why alias shows that order", "explain": true}]}, {"id": "Q3", "title": "Numeric labels", "group": "Sorting", "parts": [{"label": "Order produced", "check": "exact", "accept": ["['12', '2', '9']"]}, {"label": "Your expression", "code": true, "check": "patterns", "patterns": ["^\\s*sorted\\(\\s*\\[\\s*[\"']9[\"']\\s*,\\s*[\"']12[\"']\\s*,\\s*[\"']2[\"']\\s*\\]\\s*,\\s*key\\s*=\\s*int\\s*\\)\\s*$"], "sample": "sorted([\"9\", \"12\", \"2\"], key=int)"}]}, {"id": "Q4", "title": "Keys", "group": "Sorting", "parts": [{"label": "Rewritten call", "code": true, "check": "patterns", "patterns": ["^\\s*sorted\\(\\s*queue\\s*,\\s*key\\s*=\\s*days\\s*\\)\\s*$"], "sample": "sorted(queue, key=days)"}, {"label": "The error", "explain": true}]}, {"id": "Q5", "title": "Stability", "group": "Sorting", "parts": [{"label": "Ticket IDs in result order", "check": "tokens", "accept": ["C X A D"]}, {"label": "What keeps equal waits in order", "explain": true}]}, {"id": "Q6", "title": "A second field", "group": "Sorting", "parts": [{"label": "Your key function", "code": true, "check": "patterns", "patterns": ["def\\s+\\w+\\s*\\(\\s*(\\w+)\\s*\\)\\s*:", "return\\s*\\(?\\s*\\w+\\[\\s*1\\s*\\]\\s*,\\s*\\w+\\[\\s*0\\s*\\]\\s*\\)?"], "sample": "def order(row):\n    return row[1], row[0]"}, {"label": "Which field breaks a tie", "explain": true}]}, {"id": "Q7", "title": "Trace the subtotal", "group": "Recursion", "parts": [{"label": "n values in call order", "check": "tokens", "accept": ["2 1 0"]}, {"label": "Totals in return order", "check": "tokens", "accept": ["0 2 8"]}, {"label": "Printed value", "check": "exact", "accept": ["8"]}, {"label": "Why 11 is not included", "explain": true}]}, {"id": "Q8", "title": "Missing progress", "group": "Recursion", "parts": [{"label": "What happens", "check": "patterns", "patterns": ["recursionerror|recursion error|recursion limit|never (stops|ends)|forever|infinite"], "sample": "RecursionError"}, {"label": "Why", "explain": true}]}, {"id": "Q9", "title": "Index boundary", "group": "Recursion", "parts": [{"label": "Error", "check": "patterns", "patterns": ["indexerror|index error|out of range"], "sample": "IndexError"}, {"label": "Your one-item case", "explain": true}]}, {"id": "Q10", "title": "Operational choice", "group": "Recursion", "parts": [{"label": "Your comparison and choice", "explain": true}]}];
+  const MINUTES = 30, PACK = "8";
+  const byId = id => document.getElementById(id);
+  const paper = byId("paper"), clock = byId("clock"), startBtn = byId("startQuiz");
+  const finishBtn = byId("finish"), confirmBox = byId("confirmBox");
+  let deadline = null, timer = null, locked = false;
+  const selfMarks = {};
+
+  const norm = s => s.toLowerCase().replace(/["\u201c\u201d\u2018\u2019]/g, "'").replace(/\s+/g, "");
+  const tokens = s => new Set((s.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || []).map(t => t.toLowerCase()));
+  function passes(part, value) {
+    if (!value.trim()) return false;
+    if (part.check === "exact") return part.accept.some(a => norm(a) === norm(value) || norm(a) === norm(value).replace(/^'(.*)'$/, "$1"));
+    if (part.check === "set") {
+      const got = tokens(value), want = new Set(part.accept.map(a => a.toLowerCase()));
+      return got.size === want.size && [...want].every(t => got.has(t));
+    }
+    if (part.check === "tokens") {
+      const got = value.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || [], want = part.accept[0].match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g);
+      return got.length === want.length && want.every((t, i) => t.toLowerCase() === got[i].toLowerCase());
+    }
+    return part.patterns.every(p => new RegExp(p, "im").test(value));
+  }
+  function fmt(ms) {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+  function tick() {
+    const left = deadline - Date.now();
+    clock.textContent = fmt(left);
+    if (left <= 0) lock("Time is up. Your answers are locked.");
+  }
+  startBtn.addEventListener("click", () => {
+    paper.hidden = false;
+    startBtn.hidden = true;
+    finishBtn.hidden = false;
+    deadline = Date.now() + MINUTES * 60000;
+    timer = setInterval(tick, 250);
+    tick();
+    byId("status").textContent = "Running. The timer keeps going if you switch tabs. Reloading loses your answers.";
+    const first = paper.querySelector("input, textarea");
+    if (first) first.focus();
+  });
+  finishBtn.addEventListener("click", () => { confirmBox.hidden = false; finishBtn.hidden = true; });
+  byId("keepWorking").addEventListener("click", () => { confirmBox.hidden = true; finishBtn.hidden = false; });
+  byId("lockNow").addEventListener("click", () => lock("Finished. Your answers are locked."));
+
+  function lock(message) {
+    if (locked) return;
+    locked = true;
+    clearInterval(timer);
+    confirmBox.hidden = true;
+    finishBtn.hidden = true;
+    byId("status").textContent = message;
+    paper.querySelectorAll("input, textarea").forEach(el => el.readOnly = true);
+    DATA.forEach(q => {
+      const box = byId(q.id);
+      q.parts.forEach((part, i) => {
+        const mark = box.querySelector('[data-mark="' + i + '"]');
+        if (part.explain) { mark.textContent = "Explanation: mark it yourself against the model answer below."; mark.className = "mark self"; return; }
+        const ok = passes(part, byId(q.id + "_" + i).value);
+        mark.textContent = ok ? "\u2713 Correct" : "\u2717 Not correct";
+        mark.className = "mark " + (ok ? "ok" : "bad");
+      });
+      box.querySelector(".model").hidden = false;
+      const selfmark = box.querySelector(".selfmark");
+      if (selfmark) selfmark.hidden = false;
+    });
+    byId("results").hidden = false;
+    update();
+    byId("results").scrollIntoView();
+  }
+  const autoParts = q => q.parts.some(p => !p.explain);
+  const explains = q => q.parts.some(p => p.explain);
+  function resultPoint(q) {
+    if (!autoParts(q)) return 0;
+    return q.parts.filter(p => !p.explain).every(p => passes(p, byId(q.id + "_" + q.parts.indexOf(p)).value)) ? 1 : 0;
+  }
+  document.querySelectorAll(".selfmark button").forEach(btn => btn.addEventListener("click", () => {
+    const q = btn.closest(".question").id;
+    selfMarks[q] = Number(btn.dataset.points);
+    btn.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    update();
+  }));
+  function update() {
+    let auto = 0, self = 0, marked = 0;
+    const groups = {};
+    const autoMax = DATA.filter(autoParts).length, selfMax = DATA.filter(explains).length;
+    DATA.forEach(q => {
+      const r = resultPoint(q), s = selfMarks[q.id];
+      auto += r;
+      if (s !== undefined) { self += s; marked += 1; }
+      const g = groups[q.group] = groups[q.group] || {got: 0, max: 0};
+      g.got += r + (s || 0); g.max += (autoParts(q) ? 1 : 0) + (explains(q) ? 1 : 0);
+    });
+    const total = autoMax + selfMax;
+    byId("scoreLine").textContent = "Results (checked automatically): " + auto + " / " + autoMax +
+      (selfMax ? " \u00b7 Explanations (your marks): " + self + " / " + selfMax : "") +
+      (marked < selfMax ? " (" + (selfMax - marked) + " still to mark)" : "") +
+      " \u00b7 Total: " + (auto + self) + " / " + total + " (" + Math.round(100 * (auto + self) / total) + "%)";
+    const rows = byId("groupRows");
+    rows.textContent = "";
+    Object.entries(groups).forEach(([name, g]) => {
+      const tr = document.createElement("tr");
+      const pct = Math.round(100 * g.got / g.max);
+      [name, g.got + " / " + g.max, pct + "%", marked < selfMax ? "Mark your explanations first" : pct >= 85 ? "On track" : "Review this skill before the next pack"].forEach(text => {
+        const td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
+      });
+      rows.appendChild(tr);
+    });
+  }
+  byId("saveAnswers").addEventListener("click", () => {
+    const lines = ["# Pack " + PACK + " quiz answers", "", byId("scoreLine").textContent, ""];
+    DATA.forEach(q => {
+      lines.push("## " + q.id + ". " + q.title, "");
+      q.parts.forEach((part, i) => {
+        const value = byId(q.id + "_" + i).value;
+        const verdict = part.explain ? "" : (passes(part, value) ? " (correct)" : " (not correct)");
+        lines.push("**" + part.label + "**" + verdict, "", "```", value, "```", "");
+      });
+      const s = selfMarks[q.id];
+      lines.push("Explanation self-mark: " + (s === undefined ? "not marked" : s + " / 1"), "");
+    });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/markdown;charset=utf-8"}));
+    link.download = "quiz_week_" + PACK.padStart(2, "0") + "_answers.md";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+  });
+})();
+</script>
+</body></html>

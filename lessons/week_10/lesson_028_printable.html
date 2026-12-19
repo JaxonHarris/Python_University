@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L028 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L028 · Inheritance and overriding</h1>
-<p>Wednesday, Jan 27, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the receiver</h2>
-<p>When you call <code>reader.label()</code>, which object becomes <code>self</code>? Today you will reuse a base class, override one method and predict the result of calling it on two different kinds of library item.</p>
-<h2>3–8 min · Choose a relationship</h2>
-<p>Every loan kit is a library item. Both have a tag. Only the kit needs a piece count. Write the common behavior once in a base class. The subclass names that base in parentheses and can supply a more specific version of a method. This is overriding.</p>
-<p>A kit also has a list of parts. A kit is not a list. Storing a list as an attribute is a separate design choice called composition. Ask whether a caller expecting a library item could use your new object in its place.</p>
-<h2>8–15 min · Follow the call</h2>
+<div>
+  <p>Python University · Pack 10 · Lesson 028 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 028: Inheritance and overriding</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_028_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jan 27, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 027 (class and instance attributes), Lesson 026 (methods and <code>self</code>) and Lesson 025 (<code>__init__</code> and attributes). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Write a <strong>subclass</strong> that names its base class in parentheses and reuses its methods.</li>
+    <li><strong>Override</strong> a method, and predict which version runs for each object.</li>
+    <li>Explain why <code>self</code>, inside an inherited method, still means the object that received the call.</li>
+    <li>Use <code>super()</code> to run the base class's version of a method, including <code>__init__</code>.</li>
+    <li>Choose between inheritance ("is a") and composition ("has a").</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 027, why did one device's loan appear on another device's history, and how did the fix stop it?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two kinds of loan</h2>
+  <p>Meridian Library lends single books and loan kits. Every kit is a library item: both have a tag, and both need a loan ticket. Only a kit has a piece count, and its ticket should show it: <code>Loan K2 x3</code> rather than <code>Loan B4</code>. Recall Lesson 026: when you call <code>reader.label()</code>, which object becomes <code>self</code>?</p>
+  <p><code>reader</code> does, and that fact carries today's lesson. You'll reuse a base class, override one method, and predict what happens when the same call reaches two different kinds of item.</p>
+  <h2>1 · Choose a relationship</h2>
+  <p>Every loan kit <strong>is a</strong> library item. Write the common behavior once, in a <strong>base class</strong>, <code>Item</code>. A <strong>subclass</strong> names its base in parentheses, <code>class Kit(Item):</code>, and <strong>inherits</strong> every method it doesn't define itself. It can also supply a more specific version of a method; that's called <strong>overriding</strong>.</p>
+  <p>A kit also has a list of parts, but a kit <strong>is not</strong> a list. Storing a list as an attribute is a separate design choice called <strong>composition</strong>: the kit <em>has a</em> list. To decide, ask whether a caller expecting a library item could use your new object in its place.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which line makes <code>Kit</code> a subclass of <code>Item</code>?</p>
+      <span class="opt"><code>class Kit(Item):</code></span>
+      <span class="opt"><code>class Item(Kit):</code></span>
+      <span class="opt"><code>Kit = Item()</code></span>
+      
+    </div>
+    <div class="q">
+      <p>A kit keeps a list of its parts. Which design fits?</p>
+      <span class="opt">Composition: give the kit a <code>parts</code> attribute that holds a list</span>
+      <span class="opt">Inheritance: make the kit a subclass of <code>list</code></span>
+      <span class="opt">Neither: keep every kit's parts in one shared list</span>
+      
+    </div>
+  <h2>2 · Follow the call</h2>
 <pre>class Item:
     def __init__(self, tag):
         self.tag = tag
@@ -45,16 +80,105 @@ class Kit(Item):
         return super().label() + " x" + str(self.pieces)
 for item in [Item("B4"), Kit("K2", 3)]:
     print(item.ticket())</pre>
-<p>Expect <code>Loan B4</code> then <code>Loan K2 x3</code>. Both objects use the same ticket method. Inside it, <code>self</code> is still the object that received the call. Python therefore finds the kit's version of label for the second ticket.</p>
-<h2>15–20 min · Find the missing setup</h2>
-<p>In this single inheritance example <code>super()</code> lets the kit continue lookup in Item on the same instance. The kit defines its own initializer so it explicitly requests the tag setup. Cover that call on paper. Which line would first try to read a missing attribute? If Kit defined no initializer at all, it would inherit the one accepting just a tag.</p>
-<h2>20–28 min · Print a different ticket</h2>
-<p>Add a <code>Reference(Item)</code> subclass. Keep the inherited initializer. Override label to append <code>" desk only"</code> to the base label. Add one reference to the loop. Verify the other two tickets are unchanged. Explain why calling <code>self.label()</code> inside your override instead of <code>super().label()</code> would repeat the same call.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Trace a kit ticket from the loop to the tag and back. Which methods did Kit inherit, override and explicitly call on the base implementation?</p>
-<p>Save your answer as <code>lesson_028_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Expect <code>Loan B4</code>, then <code>Loan K2 x3</code>. Both objects use the same <code>ticket</code> method, inherited from <code>Item</code>. Inside it, <code>self</code> is still the object that <strong>received</strong> the call. For the kit, <code>self.label()</code> therefore finds the <strong>kit's</strong> version of <code>label</code> first. That version calls <code>super().label()</code> to get the plain tag from <code>Item</code>, then adds <code>" x3"</code>.</p>
+  <p>Python looks for a method on the object's own class first, then on its base class. That search order is why one <code>ticket</code> method can print two different tickets.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>For <code>Kit("K2", 3).ticket()</code>, where does Python find <code>ticket</code>?</p>
+      <span class="opt">On <code>Item</code>: <code>Kit</code> inherits it</span>
+      <span class="opt">On <code>Kit</code></span>
+      <span class="opt">Nowhere, so it raises <code>AttributeError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>Kit("A7", 10).label()</code> return?</p>
+      <span class="opt"><code>'A7 x10'</code></span>
+      <span class="opt"><code>'A7'</code></span>
+      <span class="opt"><code>'Loan A7 x10'</code></span>
+      
+    </div>
+  <h2>3 · Find the missing setup</h2>
+  <p><code>Kit</code> defines its own initializer, so <code>Item.__init__</code> no longer runs by itself. The line <code>super().__init__(tag)</code> explicitly asks for the tag setup on this same instance. Cover that line on paper: <code>self.tag</code> would never be set. The first line to read it, <code>return self.tag</code> inside <code>Item.label</code>, would raise <code>AttributeError</code> when the ticket is printed.</p>
+  <p>If <code>Kit</code> defined no initializer at all, it would inherit the one from <code>Item</code>, which accepts just a tag. Then <code>Kit("K2", 3)</code> would fail with <code>TypeError</code>, because that initializer takes one argument after <code>self</code>, not two.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>If <code>Kit.__init__</code> left out <code>super().__init__(tag)</code>, when would the error appear?</p>
+      <span class="opt">When <code>label</code> reads <code>self.tag</code>, as the ticket is printed</span>
+      <span class="opt">As soon as <code>class Kit(Item):</code> is defined</span>
+      <span class="opt">Never: Python runs <code>Item.__init__</code> anyway</span>
+      
+    </div>
+    <div class="q">
+      <p>A subclass defines no <code>__init__</code> of its own. What runs when you create one?</p>
+      <span class="opt">The base class's <code>__init__</code>, so it needs the base class's arguments</span>
+      <span class="opt">No initializer at all</span>
+      <span class="opt">Python raises <code>TypeError</code> straight away</span>
+      
+    </div>
+  <h2>4 · Worked example: which version runs?</h2>
+  <p>This copy of the classes prints a line each time a method starts, and adds a third kind of item, <code>Laptop</code>, which overrides <code>ticket</code> instead of <code>label</code>. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: trace which version of each method runs
+class Item:
+    def __init__(self, tag):
+        self.tag = tag
+    def label(self):
+        print(&quot;  Item.label&quot;)
+        return self.tag
+    def ticket(self):
+        print(&quot;  Item.ticket&quot;)
+        return &quot;Loan &quot; + self.label()
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#inheritance">Python Tutorial · Inheritance</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+class Kit(Item):
+    def __init__(self, tag, pieces):
+        super().__init__(tag)
+        self.pieces = pieces
+    def label(self):
+        print(&quot;  Kit.label&quot;)
+        return super().label() + &quot; x&quot; + str(self.pieces)
+
+class Laptop(Item):
+    def ticket(self):
+        print(&quot;  Laptop.ticket&quot;)
+        return &quot;Desk loan &quot; + self.label()
+
+for item in [Item(&quot;B4&quot;), Kit(&quot;K2&quot;, 3), Laptop(&quot;L1&quot;)]:
+    print(item.ticket())</pre>
+      <div> </div>
+      
+    </div>
+  <p>Read the indented lines as the call path. The book uses both of <code>Item</code>'s methods. The kit's ticket starts in <code>Item.ticket</code>, but <code>self.label()</code> jumps to <code>Kit.label</code>, because <code>self</code> is the kit, and <code>super().label()</code> then steps back up to <code>Item.label</code>. The laptop overrides <code>ticket</code>, but still inherits <code>label</code> and <code>__init__</code> from <code>Item</code>.</p>
+  <p>Now give <code>Laptop</code> its own <code>label</code> method that returns <code>"Laptop " + self.tag</code>, and predict the laptop's lines before you run it.</p>
+  <h2>5 · Inheritance on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>Laptop(Item)</code> defines only <code>ticket</code>. Which <code>__init__</code> runs for <code>Laptop("L1")</code>?</p>
+      <span class="opt"><code>Item.__init__</code>, inherited</span>
+      <span class="opt">None, because <code>Laptop</code> has no initializer</span>
+      <span class="opt"><code>Kit.__init__</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Word</th><th>Example</th><th>Meaning</th></tr>
+    <tr><td>base class</td><td><code>class Item:</code></td><td>holds the behavior every item shares</td></tr>
+    <tr><td>subclass</td><td><code>class Kit(Item):</code></td><td>a more specific kind of item; inherits what it doesn't define</td></tr>
+    <tr><td>override</td><td><code>def label(self):</code> inside <code>Kit</code></td><td>the subclass's own version runs for its objects</td></tr>
+    <tr><td><code>super()</code></td><td><code>super().label()</code>, <code>super().__init__(tag)</code></td><td>runs the base class's version on the same object</td></tr>
+    <tr><td>composition</td><td><code>self.parts = []</code></td><td>the object <em>has</em> a list; it isn't one</td></tr>
+  </table>
+  <p>The rule for the day: <strong>Python looks for a method on the object's own class first, then on its base. Override only what's different, and use <code>super()</code> to reuse the rest.</strong></p>
+  <p><strong>Independent practice</strong> Add a <code>Reference(Item)</code> subclass that keeps the inherited initializer. Override <code>label</code> to add <code>" desk only"</code> to the base label. Add one reference to the loop from Section 2, and check that the other two tickets are unchanged. Why would calling <code>self.label()</code> inside your override, instead of <code>super().label()</code>, repeat the same call?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Trace a kit ticket from the loop to the tag and back. Which methods did <code>Kit</code> inherit, which did it override, and which base version did it call explicitly?</strong> Save your answer to <code>submissions/lesson_028_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Inheritance</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/classes.html#inheritance">docs.python.org/3/tutorial/classes.html</a>. Read up to the part on multiple inheritance. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-013 (tagged bins) is due <strong>Mon Feb 1, 11:59 p.m. CT</strong>; its <code>TaggedBin</code> reuses a base class's setup, like today's <code>Kit</code>. On Thu Jan 28, continue with <a href="class_029.html">Lesson 029: readable objects and length</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#inheritance">Python Tutorial · Inheritance</a></p>
+</div>
+
+
+</body></html>

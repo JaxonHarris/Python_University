@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L025 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L025 · Classes and instances</h1>
-<p>Friday, Jan 22, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a record</h2>
-<p>Two devices sit at the Meridian Library desk. How would you record their IDs and availability with dictionaries? What happens if you give one dictionary two names? Today you will build two independent devices, read their attributes and predict which one changes.</p>
-<h2>3–8 min · Give each device a starting state</h2>
-<p>A class defines a kind of object. Each particular device is an instance. Calling <code>Device("M1")</code> makes an instance and Python calls its initializer, <code>__init__</code>, to set starting values. The double underscores are part of the name.</p>
-<p>The first parameter, conventionally named <code>self</code>, refers to the new device here. Python supplies it. You supply the tag. In <code>self.tag = tag</code> the right side reads the local parameter. The left side saves an attribute on this device so another line can read it after the initializer finishes.</p>
-<h2>8–14 min · Two calls, two objects</h2>
+<div>
+  <p>Python University · Pack 9 · Lesson 025 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 025: Classes and instances</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_025_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jan 22, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 013 (two names for one list, drawn as arrows), Lesson 012 (defining functions with parameters) and Lesson 009 (dictionaries as records). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a <strong>class</strong> and make <strong>instances</strong> of it by calling the class.</li>
+    <li>Explain what <code>__init__</code> and <code>self</code> do when an instance is made.</li>
+    <li>Read and change an <strong>attribute</strong> with dot notation, and predict which object changes.</li>
+    <li>Tell a second <strong>name</strong> for a device apart from a second <strong>device</strong>.</li>
+    <li>Count objects by counting calls to the class, not by comparing tags.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 024, what two parts does every recursive function need, and what goes wrong without the second?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two devices at the desk</h2>
+  <p>Two tablets sit at the Meridian Library desk, tagged M1 and M2. With what you already know, how would you record each device's tag and whether it's available? What happens if you give one of those records two names?</p>
+  <p>Two dictionaries would work, such as <code>{"tag": "M1", "available": True}</code>, and two names for one dictionary would show the same change, just as two names for one list did in Lesson 013. Today you'll meet a better way to describe a <em>kind</em> of thing: a <strong>class</strong>. You'll build two independent devices, read their attributes, and predict which one changes.</p>
+  <h2>1 · Give each device a starting state</h2>
+  <p>A <strong>class</strong> defines a kind of object. Each particular device is an <strong>instance</strong> of it. Calling <code>Device("M1")</code> makes a new instance, and Python then calls its <strong>initializer</strong>, <code>__init__</code>, to set its starting values. The double underscores on each side are part of the name.</p>
+  <p>The first parameter, named <code>self</code> by convention, refers to the new device being set up. Python supplies it; you supply the tag. In <code>self.tag = tag</code>, the right side reads the local parameter <code>tag</code>. The left side saves an <strong>attribute</strong> on this device, so other lines can read it after the initializer has finished.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In <code>first = Device("M1")</code>, who supplies the value of <code>self</code>?</p>
+      <span class="opt">Python: it's the new device being set up</span>
+      <span class="opt">You do, with <code>"M1"</code></span>
+      <span class="opt">The name <code>first</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Inside <code>__init__</code>, what does <code>self.tag = tag</code> do?</p>
+      <span class="opt">Saves the parameter's value as an attribute on this device</span>
+      <span class="opt">Compares the attribute with the parameter</span>
+      <span class="opt">Makes a second device</span>
+      
+    </div>
+  <h2>2 · Two calls, two objects</h2>
 <pre>class Device:
     def __init__(self, tag):
         self.tag = tag
@@ -39,16 +74,97 @@ second = Device("M2")
 first.available = False
 print(first.tag, first.available)
 print(second.tag, second.available)</pre>
-<p>Draw two boxes. Put the tag and Boolean inside each. Cross out only the value targeted by the assignment. You should see <code>M1 False</code> and <code>M2 True</code>. The names on the left of the dots tell you which box to inspect.</p>
-<h2>14–20 min · Follow an alias</h2>
-<p>Add <code>desk = second</code> and then <code>desk.available = False</code>. Predict both print lines if you repeat them. Assignment gives the existing device another name. Draw a second arrow pointing to its box. Now replace the assignment to desk with <code>desk = Device("M2")</code> in a fresh run. Count the boxes even when the tags match.</p>
-<h2>20–28 min · Build a locker</h2>
-<p>Define <code>Locker</code> with a number and a starting <code>locked</code> value of <code>True</code>. Construct lockers 4 and 5. Unlock only 5. Print both numbers and states. Try a third locker numbered 5. Verify that it starts locked. Explain why checking uniqueness would need information about other lockers.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain to a desk volunteer why two names can show the same change. Which expression in your program makes a fresh locker, and where does its number live after initialization?</p>
-<p>Save your answer as <code>lesson_025_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Draw two boxes, one for each call to <code>Device</code>, with an arrow from each name, as in Lesson 013. Put the tag and the Boolean inside each box. The assignment <code>first.available = False</code> changes only the box that <code>first</code> points to, so the prints show <code>M1 False</code> and <code>M2 True</code>. The name to the left of each dot tells you which box to inspect.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>How many <code>Device</code> objects exist after the code above runs?</p>
+      <span class="opt">2, one for each call to <code>Device</code></span>
+      <span class="opt">1, because there's only one class</span>
+      <span class="opt">3</span>
+      
+    </div>
+    <div class="q">
+      <p>After the code above, what does <code>print(second.available)</code> show?</p>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>False</code></span>
+      <span class="opt"><code>M2</code></span>
+      
+    </div>
+  <h2>3 · Follow an alias</h2>
+  <p>Add <code>desk = second</code>, then <code>desk.available = False</code>, and repeat the two prints. Assignment doesn't copy a device; it gives the existing device another <strong>name</strong>. Draw a second arrow pointing at the M2 box. Both prints now show <code>False</code>, because there is still only one M2 box.</p>
+  <p>Now, in a fresh run, write <code>desk = Device("M2")</code> instead. That's a <strong>call</strong> to the class, so it builds a new box, even though its tag matches. Setting <code>desk.available = False</code> leaves <code>second</code> alone. Count the boxes by counting calls to <code>Device</code>, never by comparing tags.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After <code>desk = second</code> and <code>desk.available = False</code>, what does <code>print(second.available)</code> show?</p>
+      <span class="opt"><code>False</code>: <code>desk</code> and <code>second</code> name the same device</span>
+      <span class="opt"><code>True</code>: <code>desk</code> is a copy</span>
+      <span class="opt"><code>AttributeError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>After <code>desk = Device("M2")</code> and <code>desk.available = False</code>, what does <code>print(second.available)</code> show?</p>
+      <span class="opt"><code>True</code>: <code>desk</code> is a new device that happens to share a tag</span>
+      <span class="opt"><code>False</code>: the tags match, so it's the same device</span>
+      <span class="opt"><code>M2</code></span>
+      
+    </div>
+  <h2>4 · Worked example: a second name or a second device?</h2>
+  <p>Here are both cases in one run. Draw the boxes and arrows as you read, then predict all four lines and press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a second name versus a second device
+class Device:
+    def __init__(self, tag):
+        self.tag = tag
+        self.available = True
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-objects">Python Tutorial · Class Objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+first = Device(&quot;M1&quot;)
+second = Device(&quot;M2&quot;)
+desk = second
+desk.available = False
+print(first.tag, first.available)
+print(second.tag, second.available)
+
+spare = Device(&quot;M2&quot;)
+print(spare.tag, spare.available)
+spare.available = False
+second.available = True
+print(desk.available, spare.available)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Three calls to <code>Device</code> make three boxes: M1, M2 and a spare M2. <code>desk</code> isn't a box of its own; it's a second arrow to the first M2 box. That's why setting <code>desk.available</code> changed <code>second</code>, and why setting <code>second.available</code> back to <code>True</code> shows through <code>desk</code>. The spare shares a tag, and nothing else.</p>
+  <p>Now add <code>print(first.color)</code> as the last line, and predict what happens before you run it. Which line would have to exist for that attribute to be there?</p>
+  <h2>5 · Classes on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After <code>a = Device("M3")</code> and then <code>b = a</code>, how many <code>Device</code> objects are there?</p>
+      <span class="opt">1: <code>b = a</code> draws a second arrow, not a second box</span>
+      <span class="opt">2, one for each name</span>
+      <span class="opt">0, until an attribute changes</span>
+      
+    </div>
+  <table>
+    <tr><th>Term</th><th>Example</th><th>Meaning</th></tr>
+    <tr><td>class</td><td><code>class Device:</code></td><td>a description of a kind of object</td></tr>
+    <tr><td>instance</td><td><code>Device("M1")</code></td><td>one object made from the class; every call makes a new one</td></tr>
+    <tr><td>initializer</td><td><code>def __init__(self, tag):</code></td><td>sets the starting attributes of each new instance</td></tr>
+    <tr><td><code>self</code></td><td><code>self.available = True</code></td><td>the instance being set up or used, supplied by Python</td></tr>
+    <tr><td>attribute</td><td><code>first.tag</code></td><td>a value stored on one instance</td></tr>
+    <tr><td>alias</td><td><code>desk = second</code></td><td>a second name, not a second device</td></tr>
+  </table>
+  <p>The rule for the day: <strong>every call to the class makes a new object; assigning a name only draws a new arrow.</strong></p>
+  <p><strong>Independent practice</strong> Define <code>Locker</code> with a number and a starting <code>locked</code> value of <code>True</code>. Construct lockers 4 and 5, unlock only 5, and print both numbers and states. Then make a third locker, also numbered 5, and check that it starts locked. Why would checking that locker numbers are unique need information about the other lockers?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain to a desk volunteer why two names can show the same change. Which expression in your program makes a fresh locker, and where does its number live after initialization?</strong> Save your answer to <code>submissions/lesson_025_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Class Objects</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/classes.html#class-objects">docs.python.org/3/tutorial/classes.html</a>. Read the part about <code>__init__</code> closely and skim the rest. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-012 (room reservations) is due <strong>Wed Jan 27, 11:59 p.m. CT</strong>; its first task is an initializer like today's. On Mon Jan 25, continue with <a href="class_026.html">Lesson 026: methods and state changes</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-objects">Python Tutorial · Class Objects</a></p>
+</div>
+
+
+</body></html>

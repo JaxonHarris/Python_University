@@ -6,6 +6,10 @@ Turn Meridian Library's branch report into a reusable tool. Bring Pack 6 row val
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 16, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Mon Feb 1 | [L031 · Importing a module](class_031.html) | [Print](lesson_031_printable.html) | [Executing modules as scripts](https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts) |
@@ -20,6 +24,6 @@ For L032 also read [Path.open](https://docs.python.org/3/library/pathlib.html#pa
 |---|---|---|
 | Thu Feb 4 by 11:59 p.m. CT | [HW-014 · Crate counter](hw_014.py) | 30 minutes, open-book |
 | Sat Mar 6 | [Lab · Branch delivery report](lab_week_11.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 6 after the lab | [Quiz · 10 questions](quiz_week_11.md) | 30 minutes, timed, closed-book |
+| Sat Mar 6 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_11.html) ([paper copy](quiz_week_11.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, explain the difference between an invalid record and a valid delivery to another branch. Use the [12-card deck](flashcards_week_11.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

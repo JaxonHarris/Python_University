@@ -1,0 +1,269 @@
+{
+ "pack": 11,
+ "title": "Modules, CSV and command lines",
+ "notes": [
+  "For Q1–3 use this file named `scale.py`. Each question starts in a fresh process."
+ ],
+ "setup": "print(\"ready\")\ndef double(n):\n    return 2 * n\nif __name__ == \"__main__\":\n    print(double(4))",
+ "groups": {
+  "Modules": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "CSV": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Command lines": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Modules",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Run as a program",
+     "prompt": "What lines appear when running `python3 scale.py`? Explain the guard.",
+     "parts": [
+      {
+       "label": "Output, one line per print",
+       "check": "tokens",
+       "accept": [
+        "ready 8"
+       ]
+      },
+      {
+       "label": "The guard",
+       "explain": true
+      }
+     ],
+     "model": "`ready` then `8`. Run directly, the file's `__name__` is `\"__main__\"`, so the guarded call runs."
+    },
+    {
+     "id": "Q2",
+     "title": "Import as a module",
+     "prompt": "Another file runs `import scale` then `print(scale.double(3))`. Predict both lines and explain why.",
+     "parts": [
+      {
+       "label": "Output, one line per print",
+       "check": "tokens",
+       "accept": [
+        "ready 6"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`ready` then `6`. Importing runs the unguarded `print`, but `__name__` is `\"scale\"`, so the guarded call is skipped."
+    },
+    {
+     "id": "Q3",
+     "title": "Import one name",
+     "prompt": "Change the import to `from scale import double`. Write the matching call to print the double of 3. Which name did that import bind?",
+     "parts": [
+      {
+       "label": "Your call",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*print\\(\\s*double\\(\\s*3\\s*\\)\\s*\\)\\s*$"
+       ],
+       "sample": "print(double(3))"
+      },
+      {
+       "label": "Name bound",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*double\\W*$"
+       ],
+       "sample": "double"
+      }
+     ],
+     "model": "`print(double(3))`. That import binds only the name `double`, not `scale`."
+    },
+    {
+     "id": "Q4",
+     "title": "A relative path",
+     "prompt": "You run `python3 tools/desk.py` from a folder called `practice`. Where will `Path(\"counts.csv\").open()` look? Explain.",
+     "parts": [
+      {
+       "label": "Where it looks",
+       "check": "patterns",
+       "patterns": [
+        "practice/counts\\.csv|practice"
+       ],
+       "sample": "practice/counts.csv"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`practice/counts.csv`. A relative path is resolved from the working directory, not from the script's folder."
+    }
+   ]
+  },
+  {
+   "title": "CSV",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Quoted CSV field",
+     "prompt": "Given the CSV text `\"North, Bay\",12`, what list does a default `csv.reader` produce for that row? Explain the field types.",
+     "parts": [
+      {
+       "label": "The row",
+       "check": "exact",
+       "accept": [
+        "['North, Bay', '12']"
+       ]
+      },
+      {
+       "label": "Field types",
+       "explain": true
+      }
+     ],
+     "model": "`['North, Bay', '12']`. The quotes protect the comma, and the default reader gives every field as a string."
+    },
+    {
+     "id": "Q6",
+     "title": "Header or nothing",
+     "prompt": "A reader uses `next(reader, None)` to consume the header. Compare the result for an empty file with a file containing only `name,count`.",
+     "parts": [
+      {
+       "label": "Empty file",
+       "check": "exact",
+       "accept": [
+        "None"
+       ]
+      },
+      {
+       "label": "Header-only file",
+       "check": "exact",
+       "accept": [
+        "['name', 'count']"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`None` for the empty file; `['name', 'count']` for the header-only file. Only the empty file is already exhausted."
+    },
+    {
+     "id": "Q7",
+     "title": "Validate, then filter",
+     "prompt": "A valid count is a nonnegative integer, and your filter selects Bay. Classify `Hill,0` and `Hill,-2` as selected, filtered or rejected when validation comes first.",
+     "parts": [
+      {
+       "label": "Hill,0",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*filtered\\s*$"
+       ],
+       "sample": "filtered"
+      },
+      {
+       "label": "Hill,-2",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*rejected\\s*$"
+       ],
+       "sample": "rejected"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`Hill,0` is filtered (0 is valid, but it isn't Bay); `Hill,-2` is rejected before the branch is checked."
+    }
+   ]
+  },
+  {
+   "title": "Command lines",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "A site with a space",
+     "prompt": "The program calls `parse_args(None)` after this setup. Write the command to run `desk.py` for the single site North Bay with a limit of 2. Why does the site need special handling?",
+     "code": "parser.add_argument(\"site\")\nparser.add_argument(\"--limit\", type=int, default=5)",
+     "parts": [
+      {
+       "label": "Command",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*python3?\\s+desk\\.py\\s+([\"']North Bay[\"']\\s+--limit(\\s+|=)2|--limit(\\s+|=)2\\s+[\"']North Bay[\"'])\\s*$"
+       ],
+       "sample": "python3 desk.py \"North Bay\" --limit 2"
+      },
+      {
+       "label": "Why the site needs care",
+       "explain": true
+      }
+     ],
+     "model": "`python3 desk.py \"North Bay\" --limit 2`. Without quotes the shell would pass two separate words."
+    },
+    {
+     "id": "Q9",
+     "title": "Default limit",
+     "prompt": "Same setup. For `python3 desk.py Hill`, give both resulting attributes and their types.",
+     "code": "parser.add_argument(\"site\")\nparser.add_argument(\"--limit\", type=int, default=5)",
+     "parts": [
+      {
+       "label": "site",
+       "check": "patterns",
+       "patterns": [
+        "hill",
+        "str"
+       ],
+       "sample": "\"Hill\", a str"
+      },
+      {
+       "label": "limit",
+       "check": "patterns",
+       "patterns": [
+        "5",
+        "int"
+       ],
+       "sample": "5, an int"
+      }
+     ],
+     "model": "`site` is the string `\"Hill\"`; `limit` is the integer `5` from the default."
+    },
+    {
+     "id": "Q10",
+     "title": "Bad limits",
+     "prompt": "Same setup. Compare `--limit two` with `--limit -2` when a site is supplied. Which can reach the calculation, and how should you enforce a nonnegative limit?",
+     "code": "parser.add_argument(\"site\")\nparser.add_argument(\"--limit\", type=int, default=5)",
+     "parts": [
+      {
+       "label": "Which reaches the calculation",
+       "check": "patterns",
+       "patterns": [
+        "-\\s*2"
+       ],
+       "sample": "--limit -2"
+      },
+      {
+       "label": "How to enforce it",
+       "explain": true
+      }
+     ],
+     "model": "`-2` converts to an integer and reaches the calculation; `two` fails conversion and argparse stops. Check `if args.limit < 0:` and call `parser.error(...)` before calculating."
+    }
+   ]
+  }
+ ]
+}

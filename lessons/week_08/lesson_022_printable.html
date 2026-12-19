@@ -19,47 +19,164 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L022 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L022 · Sorting without losing the log</h1>
-<p>Tuesday, Jan 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Keep the arrival log</h2>
-<p>Meridian Library receives reservation IDs in this order: 42, 17, 31, 17. A clerk needs an ordered copy for lookups. A supervisor needs the arrival sequence to investigate a duplicate. Which index should a lookup of 17 return in each view if you want the first occurrence?</p>
-<p>Recall what happened when you changed a list through a second name in Pack 5. Today you will choose between two sorting operations, predict their return values and keep an arrival log intact.</p>
-<h2>3–9 min · Ask for a separate ordering</h2>
+<div>
+  <p>Python University · Pack 8 · Lesson 022 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 022: Sorting without losing the log</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_022_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jan 19, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 013 (aliases, and changing a list through a second name), Lesson 020 (binary search needs sorted data) and Lesson 017 (list comprehensions). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Make a sorted <strong>copy</strong> with <code>sorted()</code> and keep the arrival log intact.</li>
+    <li>Reorder a list <strong>in place</strong> with <code>.sort()</code>, and predict that it returns <code>None</code>.</li>
+    <li>Spot the <code>ids = ids.sort()</code> bug and explain what the name loses.</li>
+    <li>Decide what "ascending" means for text and for numbers, and ask for descending order with <code>reverse=True</code>.</li>
+    <li>Explain why a position found in a sorted view belongs to that view only.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 021, a sorted catalog doubles in size. How does binary search's worst-case probe count change, and why?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: keep the arrival log</h2>
+  <p>Meridian Library receives reservation IDs in this order: 42, 17, 31, 17. A clerk needs an ordered copy for lookups. A supervisor needs the arrival sequence to investigate the duplicate. If you want the <strong>first</strong> occurrence of 17, which index should a lookup return in each view?</p>
+  <p>In the arrival log the answer is 1; in an ordered copy, <code>17, 17, 31, 42</code>, it's 0. Lesson 020's binary search needs sorted data, but sorting the log itself would destroy the order the supervisor needs. Today you'll choose between two sorting operations, predict what each one returns, and keep the arrival log intact. Recall from Pack 5 what happened when you changed a list through a second name: it matters again today.</p>
+  <h2>1 · Ask for a separate ordering</h2>
 <pre>arrivals = [42, 17, 31, 17]
 by_id = sorted(arrivals)
 print(arrivals)
 print(by_id)
 by_id.append(50)
 print(len(arrivals), len(by_id))</pre>
-<p>The built-in sorted function reads the input and produces a new list in ascending order by default. The first print still starts with 42. The second starts with two copies of 17. Sorting preserves duplicates. Converting to a set would hide a scan the supervisor needs.</p>
-<p>The new list is mutable. Appending 50 changes only its length. Like a shallow copy, the new outer list still refers to the original elements. Sorting alone would not protect mutable objects inside a list from later edits.</p>
-<h2>9–15 min · Reorder the list itself</h2>
+  <p>The built-in function <code>sorted</code> reads a list and <strong>returns a new list</strong> in ascending order. The first print still starts with 42: the arrival log is untouched. The second starts with two copies of 17, because sorting <strong>keeps duplicates</strong>. Converting to a set first would hide exactly the duplicate the supervisor is investigating.</p>
+  <p>The new list is an ordinary list. Appending 50 to it changes only its own length, so the lengths are 4 and 5. Like a <code>.copy()</code>, the new outer list still refers to the original elements, so sorting alone wouldn't protect lists stored <em>inside</em> a list from later edits.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After <code>by_id = sorted(arrivals)</code>, what does <code>print(arrivals)</code> show?</p>
+      <span class="opt"><code>[42, 17, 31, 17]</code>, unchanged</span>
+      <span class="opt"><code>[17, 17, 31, 42]</code></span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>sorted([3, 1, 3])</code> return?</p>
+      <span class="opt"><code>[1, 3, 3]</code></span>
+      <span class="opt"><code>[1, 3]</code></span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+  <h2>2 · Reorder the list itself</h2>
 <pre>cart = [42, 17, 31]
 alias = cart
 result = cart.sort()
 print(result)
 print(alias)
 print(cart)</pre>
-<p>The list method sort changes the order inside the existing list and returns None. The two names still refer to that list, so both now show the ordered IDs. The name result holds None. Saying that sort works in place describes which list changes. The algorithm may still use temporary working memory.</p>
-<p>Write down what would happen if you replaced the assignment to result with <code>cart = cart.sort()</code>. Explain what alias would show and why cart would no longer be useful as a list.</p>
-<h2>15–21 min · Decide what ascending means</h2>
+  <p>The list method <code>.sort()</code> changes the order <strong>inside the existing list</strong> and returns <code>None</code>. Both names still refer to that one list, so <code>alias</code> and <code>cart</code> both show <code>[17, 31, 42]</code>, and <code>result</code> holds <code>None</code>. "In place" describes <em>which list changes</em>; the sorting itself may still use temporary working memory.</p>
+  <p>Here is the classic bug. Write <code>cart = cart.sort()</code> and the list does get sorted, but then the name <code>cart</code> is rebound to the <code>None</code> that <code>.sort()</code> returned. <code>alias</code> still shows the sorted list. <code>cart</code> is no longer a list at all, so <code>len(cart)</code> or <code>cart[0]</code> would raise <code>TypeError</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>print([3, 1, 2].sort())</code> print?</p>
+      <span class="opt"><code>None</code></span>
+      <span class="opt"><code>[1, 2, 3]</code></span>
+      <span class="opt"><code>[3, 1, 2]</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>alias</code> and <code>cart</code> name the same list, and then the program runs <code>cart = cart.sort()</code>. What does <code>print(alias)</code> show?</p>
+      <span class="opt">The sorted list: the sort happened before <code>cart</code> was rebound to <code>None</code></span>
+      <span class="opt"><code>None</code></span>
+      <span class="opt">The original, unsorted order</span>
+      
+    </div>
+  <h2>3 · Decide what ascending means</h2>
 <pre>labels = ["20", "3", "11"]
 print(sorted(labels))
 numbers = [int(label) for label in labels]
 print(sorted(numbers, reverse=True))</pre>
-<p>Strings compare by their characters. The first characters here put 11 before 20 before 3. The second view converts the labels to integers and requests descending order with the named argument reverse. True means the largest number comes first.</p>
-<p>Try labels 02 and 2. Decide whether they represent separate codes or the same quantity before converting them. If leading zeros carry meaning, converting the identifiers themselves could erase a distinction.</p>
-<h2>21–28 min · Test two views</h2>
-<p>Write a function that accepts a list of integer IDs and returns a pair containing ascending and descending views. The caller must retain the original arrival order. Predict then check both views for an empty list, two equal values and an already ordered list.</p>
-<p>Compare the original with a copy you took before the call. Then add a value to one returned view. Which lists should change? Relate this to Pack 7. A position found by binary search in the ordered view identifies a position in that view only.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe one case where you would choose list.sort and one where you would choose sorted. Explain the bug in assigning the result of list.sort back to the list name.</p>
-<p>Save your answer as <code>lesson_022_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Strings compare character by character, from the left. The first characters are <code>"2"</code>, <code>"3"</code> and <code>"1"</code>, so the text order is <code>['11', '20', '3']</code>, even though 3 is the smallest number. The second view converts the labels with a comprehension, then asks for descending order with the <strong>named argument</strong> <code>reverse=True</code>: the largest number comes first, <code>[20, 11, 3]</code>.</p>
+  <p>Before converting, decide what the labels <em>mean</em>. <code>"02"</code> and <code>"2"</code> are different text but the same number. If leading zeros carry meaning, as in a shelf code, converting the labels would erase a real distinction.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>sorted(["9", "10", "100"])</code> return?</p>
+      <span class="opt"><code>['10', '100', '9']</code></span>
+      <span class="opt"><code>['9', '10', '100']</code></span>
+      <span class="opt"><code>['100', '10', '9']</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>sorted([4, 10, 7], reverse=True)</code> return?</p>
+      <span class="opt"><code>[10, 7, 4]</code></span>
+      <span class="opt"><code>[4, 7, 10]</code></span>
+      <span class="opt"><code>[7, 10, 4]</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Do <code>int("02")</code> and <code>int("2")</code> give the same value?</p>
+      <span class="opt">Yes, both are <code>2</code>, so the leading zero is lost</span>
+      <span class="opt">No, <code>int("02")</code> raises <code>ValueError</code></span>
+      <span class="opt">No, <code>int("02")</code> keeps its zero</span>
+      
+    </div>
+  <h2>4 · Worked example: one log, three views</h2>
+  <p>The clerk and the supervisor each look up the first 17, in their own view. The last two lines repeat the <code>x = x.sort()</code> bug on a copy. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the same ID has a different position in each view
+def first_position(ids, target):
+    for i in range(len(ids)):
+        if ids[i] == target:
+            return i
+    return -1
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sorting-basics">Python Sorting HOWTO · Sorting Basics</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+arrivals = [42, 17, 31, 17]
+by_id = sorted(arrivals)
+high_first = sorted(arrivals, reverse=True)
+print(by_id, first_position(by_id, 17))
+print(high_first, first_position(high_first, 17))
+print(arrivals, first_position(arrivals, 17))
+
+broken = arrivals.copy()
+broken = broken.sort()
+print(broken)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Read the three positions: 0, 2 and 1. Each one is correct, <strong>for its own view</strong>. A position found by binary search in the sorted copy identifies a place in that copy only; to report where 17 first arrived, search the arrival log. The last line is the bug: the copy was sorted, and then its only name was rebound to <code>None</code>.</p>
+  <p>Now replace the <code>by_id</code> line with two lines, <code>arrivals.sort()</code> and then <code>by_id = arrivals</code>, and predict all four lines before you run it. Which question can the supervisor no longer answer?</p>
+  <h2>5 · Choose the operation</h2>
+  <table>
+    <tr><th>Job</th><th>Write</th><th>What comes back</th><th>The original list</th></tr>
+    <tr><td>an ordered copy, log kept</td><td><code>by_id = sorted(ids)</code></td><td>a new list</td><td>unchanged</td></tr>
+    <tr><td>reorder the list itself</td><td><code>ids.sort()</code></td><td><code>None</code></td><td>reordered</td></tr>
+    <tr><td>largest first</td><td>add <code>reverse=True</code> to either</td><td>as above</td><td>as above</td></tr>
+    <tr><td>the bug</td><td><code>ids = ids.sort()</code></td><td><code>None</code>, now named <code>ids</code></td><td>sorted, but no longer reachable through <code>ids</code></td></tr>
+  </table>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A supervisor still needs the arrival order, and a clerk wants an ordered list for binary search. Which line fits?</p>
+      <span class="opt"><code>by_id = sorted(arrivals)</code></span>
+      <span class="opt"><code>arrivals.sort()</code></span>
+      <span class="opt"><code>by_id = arrivals.sort()</code></span>
+      
+    </div>
+  <p>The rule for the day: <strong><code>sorted()</code> makes a new list; <code>.sort()</code> changes the list and returns <code>None</code>. Never assign the result of <code>.sort()</code>.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that accepts a list of integer IDs and returns a pair: an ascending view and a descending view. The caller must keep the original arrival order. Predict, then check, both views for an empty list, two equal values and a list that's already in order. Take a copy of the original before the call and compare it afterwards. Then append a value to one returned view: which lists should change?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe one case where you'd choose <code>.sort()</code> and one where you'd choose <code>sorted()</code>. Explain the bug in <code>ids = ids.sort()</code>.</strong> Save your answer to <code>submissions/lesson_022_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Sorting Basics</strong> in the Python Sorting HOWTO at <a href="https://docs.python.org/3/howto/sorting.html#sorting-basics">docs.python.org/3/howto/sorting.html</a>. It shows <code>sorted()</code> and <code>.sort()</code> side by side. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-011 (two views of one queue) is due <strong>Fri Jan 22, 11:59 p.m. CT</strong>. On Wed Jan 20, continue with <a href="class_023.html">Lesson 023: key functions and stable ties</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sorting-basics">Python Sorting HOWTO · Sorting Basics</a></p>
+</div>
+
+
+</body></html>

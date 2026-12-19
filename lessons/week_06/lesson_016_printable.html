@@ -19,48 +19,166 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L016 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L016 · Totals by key</h1>
-<p>Friday, Jan 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Which number did the manager ask for?</h2>
-<p>Meridian Library receives batches of checkout slips. North sends five slips in the morning and two in the afternoon. West sends three at noon. The manager asks how many deliveries arrived and how many loans each branch reported. Write your two predictions before continuing.</p>
-<p>Recall why Pack 5 kept repeated scans in a list. Today you will use those repeated records to build a dictionary, distinguish counting from summing and explain what a missing key means.</p>
-<h2>3–8 min · See what a key can hold</h2>
+<div>
+  <p>Python University · Pack 6 · Lesson 016 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 016: Totals by key</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_016_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jan 8, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 015 (sets, and keeping the original event list), Lesson 014 (unpacking <code>(branch, quantity)</code> pairs) and Lesson 009 (dictionaries, <code>.get()</code> and <code>in</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain why a dictionary holds <strong>one value per key</strong>, and predict what a repeated key does.</li>
+    <li>Tell a <strong>missing key</strong> apart from a key whose value is <strong>zero</strong>, with <code>in</code> and <code>.get()</code>.</li>
+    <li><strong>Accumulate</strong> a total per key with <code>totals[key] = totals.get(key, 0) + amount</code>, and trace it pass by pass.</li>
+    <li>Choose between <strong>counting records</strong> (<code>+ 1</code>) and <strong>summing quantities</strong> (<code>+ amount</code>).</li>
+    <li>Write a function that returns a new summary dictionary and leaves its input alone.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 015, why did the desk keep the original list of scans even after building a set from it?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: which number did the manager ask for?</h2>
+  <p>Pack 6 turns Meridian Library's raw records into a report a manager can use. All branches and numbers are <strong>synthetic</strong>. Every day the branches send <strong>batches of checkout slips</strong>. Each batch is a pair: the branch name and the number of loans in it. North sends five slips in the morning and two in the afternoon. West sends three at noon.</p>
+  <p>The manager asks two questions that sound alike: <em>How many deliveries arrived?</em> and <em>How many loans did each branch report?</em> Write down your two predictions now. The first answer is a <strong>count of records</strong>; the second is a <strong>sum of quantities per branch</strong>. By the end of class you'll build both from the same list of pairs, using a dictionary keyed by branch.</p>
+  <p>Pack 3 introduced dictionaries as lookups: give a key, get its value. Today they become <strong>accumulators</strong>, a running total for each key that grows as the records arrive.</p>
+  <h2>1 · What a key can hold</h2>
 <pre>latest = {"North": 5, "West": 3, "North": 2}
 print(latest["North"])
 print(len(latest))
 print(latest.get("East", 0))
 print("East" in latest)</pre>
-<p>A dictionary can store just one value per key at a time. The second North entry replaces the first before you even start a loop. North now maps to 2 and the dictionary has two keys. The first five slips can no longer be recovered from this dictionary.</p>
-<p>A lookup with get returns the supplied default when the key is absent. Asking for East yields zero here. That lookup alone adds no entry, so the membership check is false. A recorded zero and an absent report can look identical in a numeric summary. Keep that distinction in mind.</p>
-<h2>8–15 min · Accumulate one batch at a time</h2>
+  <p>A dictionary stores <strong>one value per key</strong> at a time. The literal mentions North twice, and the second entry <strong>replaces</strong> the first before any loop runs. So <code>latest["North"]</code> is <code>2</code>, the dictionary has <code>2</code> keys, and the five morning slips can't be recovered from it. A dictionary is a summary, not a log.</p>
+  <p><code>.get("East", 0)</code> returns the default <code>0</code> because East is absent, and it <strong>adds nothing</strong>: the membership check <code>"East" in latest</code> is still <code>False</code>. Keep this distinction in mind all week. In a numeric summary, a branch that <strong>reported zero</strong> loans and a branch that <strong>didn't report at all</strong> can both print as <code>0</code>. Only <code>in</code> tells them apart.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>d = {"A": 1, "B": 2, "A": 9}</code>. What is <code>len(d)</code>?</p>
+      <span class="opt"><code>3</code></span>
+      <span class="opt"><code>2</code>, because the second <code>"A"</code> replaces the first value</span>
+      <span class="opt"><code>1</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>d = {"North": 2}</code>, then <code>x = d.get("East", 0)</code>. What is <code>"East" in d</code> now?</p>
+      <span class="opt"><code>True</code>, because <code>.get</code> added East with the default</span>
+      <span class="opt"><code>False</code>, because <code>.get</code> returns the default without adding a key</span>
+      <span class="opt">An error, because East is missing</span>
+      
+    </div>
+  <h2>2 · Accumulate one batch at a time</h2>
 <pre>batches = [("North", 5), ("West", 3), ("North", 2)]
 totals = {}
 for branch, loans in batches:
     previous = totals.get(branch, 0)
     totals[branch] = previous + loans
     print(branch, previous, totals[branch])</pre>
-<p>Trace three columns on paper. At the first North row the previous value is zero and the new value is five. West gets a separate entry. When North reappears, the lookup recovers five. The addition produces seven and assignment stores it for the next pass.</p>
-<p>After every pass each key holds the sum of the batches seen so far for that branch. That claim gives you a way to check the loop before it finishes. Move the empty dictionary inside the loop on paper. Which row first shows the damage?</p>
-<h2>15–21 min · Count instead of adding quantities</h2>
+  <p>Trace three columns on paper: <code>branch</code>, <code>previous</code> and the new total. On the first North row the dictionary is empty, so <code>previous</code> is <code>0</code> and North becomes <code>5</code>. West gets its own entry, <code>0</code> then <code>3</code>. When North reappears, the lookup recovers <code>5</code>, the addition gives <code>7</code>, and the assignment stores <code>7</code> for the next pass. The output is <code>North 0 5</code>, <code>West 0 3</code>, <code>North 5 7</code>.</p>
+  <p>Why <code>.get(branch, 0)</code> and not <code>totals[branch]</code>? The first time a branch appears, it isn't a key yet, and square brackets raise <code>KeyError</code>. The default <code>0</code> means "nothing counted so far", which is exactly right for a branch's first batch.</p>
+  <p>Here's a claim you can check at any point: <strong>after every pass, each key holds the sum of the batches seen so far for that branch.</strong> That's how you test a loop before it finishes. Now move <code>totals = {}</code> inside the loop on paper. Which row first shows the damage?</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>totals = {}</code>, then <code>totals["Bay"] = totals["Bay"] + 1</code>. What happens?</p>
+      <span class="opt"><code>KeyError</code>, because <code>"Bay"</code> isn't a key yet</span>
+      <span class="opt"><code>totals</code> becomes <code>{'Bay': 1}</code></span>
+      <span class="opt"><code>totals</code> becomes <code>{'Bay': 0}</code></span>
+      
+    </div>
+    <div class="q">
+      <p>In the loop above, <code>totals = {}</code> is moved inside the loop. What does <code>totals</code> hold at the end?</p>
+      <span class="opt"><code>{'North': 7, 'West': 3}</code></span>
+      <span class="opt"><code>{'North': 2}</code>, because each pass starts from an empty dictionary</span>
+      <span class="opt"><code>{'North': 5, 'West': 3}</code></span>
+      
+    </div>
+  <h2>3 · Count instead of adding quantities</h2>
 <pre>batches = [("West", 0), ("North", 4), ("West", 6)]
 deliveries = {}
 for branch, loans in batches:
     deliveries[branch] = deliveries.get(branch, 0) + 1
 for branch, count in deliveries.items():
     print(branch, count)</pre>
-<p>The increment is one per record. West reported twice even though one delivery contained zero loans. The items method lets the loop unpack each key and its current value. Dictionaries preserve insertion order. Updating West does not move it behind North.</p>
-<p>Change the program to print the total loans per branch instead. Trace the two West updates and explain how a clerk could see two deliveries and six loans on the same report.</p>
-<h2>21–28 min · Build a summary function</h2>
-<p>Write <code>branch_totals(batches)</code> to return a new dictionary of loan totals. Use a list of pairs. Keep the input list unchanged. Call it twice to check that the second run starts clean.</p>
-<p>Check an empty list, a branch reporting only zero and two nonadjacent rows for the same branch. For each case predict the dictionary first. As a second check, total the original quantities in one loop and the dictionary values in another. When should those totals agree?</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain how counting batches differs from summing loans. Describe a situation in which showing zero for a missing branch might mislead a supervisor.</p>
-<p>Save your answer as <code>lesson_016_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Same loop shape, one change: the increment is <strong><code>+ 1</code> per record</strong>, not <code>+ loans</code>. West reported twice, even though one of its deliveries contained zero loans, so West's count is <code>2</code> and North's is <code>1</code>. The output is <code>West 2</code> then <code>North 1</code>.</p>
+  <p><code>.items()</code> gives each key with its current value, and the <code>for</code> line unpacks the pair, as in Lesson 014. Dictionaries keep <strong>insertion order</strong>: a key stays where it was first added. Updating West a second time does not move it behind North.</p>
+  <p>Change the program to print the total loans per branch instead (<code>+ loans</code>). West then shows <code>6</code>. A clerk could see <strong>two deliveries</strong> and <strong>six loans</strong> for West on the same report, and both numbers are right; they answer different questions.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With the batches above, what is <code>deliveries["West"]</code> after the loop?</p>
+      <span class="opt"><code>2</code>, one per record</span>
+      <span class="opt"><code>6</code>, the loans added together</span>
+      <span class="opt"><code>1</code>, because the zero batch doesn't count</span>
+      
+    </div>
+    <div class="q">
+      <p>West is updated on the first and third passes. Where does West appear when you loop over <code>deliveries.items()</code>?</p>
+      <span class="opt">First, because a key keeps the position where it was first inserted</span>
+      <span class="opt">Last, because it was updated most recently</span>
+      <span class="opt">In a random position</span>
+      
+    </div>
+  <h2>4 · Worked example: the loan summary</h2>
+  <p>Here are both summaries as functions, run on a day where East sent a batch with zero loans and South sent nothing. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the Meridian loan summary
+def branch_totals(batches):
+    totals = {}
+    for branch, loans in batches:
+        totals[branch] = totals.get(branch, 0) + loans
+    return totals
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">Python Tutorial · Dictionaries</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def delivery_counts(batches):
+    counts = {}
+    for branch, loans in batches:
+        counts[branch] = counts.get(branch, 0) + 1
+    return counts
+
+batches = [(&quot;North&quot;, 5), (&quot;West&quot;, 3), (&quot;North&quot;, 2), (&quot;East&quot;, 0)]
+totals = branch_totals(batches)
+print(totals)
+print(delivery_counts(batches))
+
+grand = 0
+for branch, loans in batches:
+    grand = grand + loans
+check = 0
+for total in totals.values():
+    check = check + total
+print(grand, check)
+print(&quot;East&quot; in totals, totals[&quot;East&quot;])
+print(&quot;South&quot; in totals, totals.get(&quot;South&quot;, 0))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Walk through it. Each function builds a <strong>new</strong> dictionary inside itself and returns it, so calling it twice starts clean both times, and <code>batches</code> is never changed. The totals and the counts come from the same records and answer different questions: North had 7 loans in 2 deliveries.</p>
+  <p>The third line is a <strong>cross-check</strong>: adding the raw quantities and adding the dictionary's values must agree, because every batch went into exactly one branch's total. If they ever differ, a record was lost or counted twice. The last two lines are the zero-versus-missing distinction from Section 1. East is in the dictionary with a real <code>0</code>; South is absent, and <code>.get</code> only <em>displays</em> a <code>0</code>.</p>
+  <p>Now break it. Move <code>totals = {}</code> above the <code>def</code> line, outside the function, and call <code>branch_totals(batches)</code> twice. The second call adds onto the first call's totals, and North reports 14.</p>
+  <h2>5 · Rules for the wall</h2>
+  <table>
+    <tr><th>You want</th><th>Write</th><th>Note</th></tr>
+    <tr><td>total per key</td><td><code>d[k] = d.get(k, 0) + amount</code></td><td>first appearance starts from 0</td></tr>
+    <tr><td>count of records per key</td><td><code>d[k] = d.get(k, 0) + 1</code></td><td>counts a zero batch too</td></tr>
+    <tr><td>did this key report?</td><td><code>k in d</code></td><td><code>.get</code> with a default can't tell you</td></tr>
+    <tr><td>look up a key that must exist</td><td><code>d[k]</code></td><td><code>KeyError</code> is a useful alarm</td></tr>
+    <tr><td>keys with their values</td><td><code>for k, v in d.items():</code></td><td>insertion order</td></tr>
+    <tr><td>start every summary clean</td><td>create <code>{}</code> inside the function</td><td>never share one across calls</td></tr>
+  </table>
+  <p>The rule of thumb for the pack: <strong>a list remembers every event; a dictionary keyed by branch remembers one running answer per branch.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>branch_totals(batches)</code> from memory, without looking at Section 4. Check it on an empty list, on a branch that reports only a zero, and on two non-adjacent rows for the same branch. Predict each dictionary first. Then add the raw quantities in one loop and the dictionary values in another. When must those two numbers agree, and what would it mean if they didn't?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain how counting batches differs from summing loans, using one branch from today as an example. Describe a situation in which showing zero for a missing branch might mislead a supervisor.</strong> Save your answer to <code>submissions/lesson_016_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>5.5 Dictionaries</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">docs.python.org/3/tutorial/datastructures.html</a>. Note what happens when you store a value under a key that is already in use. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-009 (busy branches) is due <strong>Wed Jan 13, 11:59 p.m. CT</strong>; its first task is today's <code>branch_totals</code>. On Mon Jan 11, continue with <a href="class_017.html">Lesson 017: list and dictionary comprehensions</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">Python Tutorial · Dictionaries</a></p>
+</div>
+
+
+</body></html>

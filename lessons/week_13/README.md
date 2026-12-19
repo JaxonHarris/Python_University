@@ -6,6 +6,10 @@ Prepare for the Stage 2 assessment by tracing the exact values that reach a fict
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 16, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Tue Feb 9 | [L037 · Unicode and UTF-8 budgets](class_037.html) | [Print](lesson_037_printable.html) | [The String Type](https://docs.python.org/3/howto/unicode.html#the-string-type) |
@@ -20,6 +24,6 @@ Also read [User-defined Exceptions](https://docs.python.org/3/tutorial/errors.ht
 |---|---|---|
 | Fri Feb 12 by 11:59 p.m. CT | [HW-016 · Shelf numbers](hw_016.py) | 30 minutes, open-book |
 | Sat Mar 20 | [Lab · Label printer audit](lab_week_13.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 20 after the lab | [Quiz · 10 questions](quiz_week_13.md) | 30 minutes, timed, closed-book |
+| Sat Mar 20 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_13.html) ([paper copy](quiz_week_13.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, draw the inheritance diamond and predict the byte count after trimming. Use the [12-card deck](flashcards_week_13.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

@@ -19,47 +19,162 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L017 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L017 · List and dictionary comprehensions</h1>
-<p>Monday, Jan 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Choose the output shape</h2>
-<p>The library wants a list of every large delivery and a separate lookup of weekly totals. Recall what happens when two entries have the same dictionary key. Which report needs repeated branch names?</p>
-<p>By the end you will translate a loop into a comprehension, explain when the filter runs and decide when a dictionary would discard information.</p>
-<h2>3–9 min · Begin with a loop you can trace</h2>
+<div>
+  <p>Python University · Pack 6 · Lesson 017 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 017: List and dictionary comprehensions</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_017_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jan 11, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 016 (totals by key with <code>.get()</code>), Lesson 014 (unpacking pairs in a <code>for</code> line) and Lesson 007 (building a list with <code>.append()</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Translate a filtering loop into a <strong>list comprehension</strong> and back again.</li>
+    <li>Read a comprehension in the order Python runs it: the <strong><code>for</code></strong> clause, then the <strong><code>if</code></strong> filter, then the <strong>expression</strong> at the front.</li>
+    <li>Build a <strong>dictionary comprehension</strong> from pairs or from <code>.items()</code>, and filter it.</li>
+    <li>Explain why a dictionary comprehension over repeated keys <strong>replaces</strong> values instead of adding them.</li>
+    <li>Decide when a plain loop is clearer than a one-line expression.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 016, what does <code>totals.get(branch, 0)</code> return the first time a branch appears, and why does the accumulation loop need that?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: choose the output shape</h2>
+  <p>The Meridian manager wants two things from today's delivery log: a <strong>list of every large delivery</strong>, and a <strong>lookup of weekly totals</strong> by branch. Recall what happens when two entries share a dictionary key. Which of the two reports needs repeated branch names, and which must not have them?</p>
+  <p>You already know how to build both with loops. Many loops in this course have the same three-part shape: <strong>visit</strong> each item, <strong>keep</strong> some of them, <strong>transform</strong> each kept item into the value you want. Python has a compact form for exactly that shape, the <strong>comprehension</strong>. Today you'll learn to read it, write it, and recognise when a loop is still the better choice.</p>
+  <h2>1 · Begin with a loop you can trace</h2>
 <pre>rows = [("Bay", 6), ("Pine", 4), ("Bay", 8)]
 large = []
 for site, count in rows:
     if count &gt;= 6:
         large.append(site)
 print(large)</pre>
-<p>Describe the three decisions. The loop visits pairs in arrival order. The condition keeps deliveries of at least six loans. The append step keeps only the name from each qualifying pair. Bay appears twice because two different batches qualified.</p>
-<p>If you wanted only distinct names, you could convert the result to a set. That would answer a different question and would lose the original order.</p>
-<h2>9–15 min · Read the middle first</h2>
+  <p>Name the three decisions. <strong>Visit</strong>: the loop takes the pairs in arrival order and unpacks each one. <strong>Keep</strong>: the condition keeps deliveries of at least six loans. <strong>Transform</strong>: the append keeps only the <em>name</em> from each qualifying pair. The output is <code>['Bay', 'Bay']</code>. Bay appears twice because two different batches qualified, and that's correct for a list of deliveries.</p>
+  <p>If you wanted only distinct names, you could convert the result to a set (Lesson 015). That would answer a different question, <em>which branches had a large delivery?</em>, and it would lose the arrival order and the repeat.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Change the condition to <code>count &gt; 6</code>. What does <code>large</code> hold?</p>
+      <span class="opt"><code>['Bay']</code>, because only the 8 qualifies</span>
+      <span class="opt"><code>['Bay', 'Bay']</code></span>
+      <span class="opt"><code>[]</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>set(['Bay', 'Bay'])</code> lose compared with the list?</p>
+      <span class="opt">Nothing; both hold Bay</span>
+      <span class="opt">The repeat (how many large deliveries) and the arrival order</span>
+      <span class="opt">The branch name</span>
+      
+    </div>
+  <h2>2 · Read the middle first</h2>
 <pre>rows = [("Bay", 6), ("Pine", 4), ("Bay", 8)]
 large = [site for site, count in rows if count &gt;= 6]
 print(large)
 print([count * 2 for site, count in rows])</pre>
-<p>A list comprehension constructs a new list. Read the for clause first to identify what one pass gives you. Read the optional if clause next. For each passing row, evaluate the expression at the front and put that result into the new list.</p>
-<p>The second comprehension has no filter. It produces three quantities and leaves the source pairs alone. Replace the first expression with <code>(site, count)</code> to retain both fields in each qualifying row. Why are the parentheses useful here?</p>
-<h2>15–21 min · Recognize replacement</h2>
+  <p>A <strong>list comprehension</strong> builds a new list in one expression. Read it in the order Python runs it, not left to right:</p>
+  <p>1. The <strong><code>for</code> clause</strong>, <code>for site, count in rows</code>: what one pass gives you. It's the same as the loop's header. 2. The optional <strong><code>if</code> clause</strong>, <code>if count &gt;= 6</code>: the filter. Rows that fail it are skipped. 3. The <strong>expression at the front</strong>, <code>site</code>: what goes into the new list for each row that passed.</p>
+  <p>So the first line is the Section 1 loop in one line, and prints <code>['Bay', 'Bay']</code>. The second comprehension has no filter; it doubles every quantity and prints <code>[12, 8, 16]</code>. Neither one changes <code>rows</code>: a comprehension always builds a <strong>new</strong> list.</p>
+  <p>To keep both fields of each qualifying row, make the front expression a tuple: <code>[(site, count) for site, count in rows if count &gt;= 6]</code> gives <code>[('Bay', 6), ('Bay', 8)]</code>. The parentheses are required. Without them, Python can't tell where the expression ends, and it reports a <code>SyntaxError</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With the same <code>rows</code>, what is <code>[count + 1 for site, count in rows if count &lt; 6]</code>?</p>
+      <span class="opt"><code>[5]</code></span>
+      <span class="opt"><code>[7, 5, 9]</code></span>
+      <span class="opt"><code>[4]</code></span>
+      
+    </div>
+    <div class="q">
+      <p>When does the expression at the front of a comprehension run?</p>
+      <span class="opt">For every row, before the filter decides</span>
+      <span class="opt">Only for rows that pass the <code>if</code> clause</span>
+      <span class="opt">Once, after the loop finishes</span>
+      
+    </div>
+    <div class="q">
+      <p>What happens with <code>[site, count for site, count in rows]</code>?</p>
+      <span class="opt">A list of pairs</span>
+      <span class="opt">A flat list of names and numbers</span>
+      <span class="opt"><code>SyntaxError</code>, because the pair needs parentheses</span>
+      
+    </div>
+  <h2>3 · Dictionary comprehensions and replacement</h2>
 <pre>rows = [("Bay", 6), ("Pine", 4), ("Bay", 8)]
 latest = {site: count for site, count in rows}
 totals = {"Bay": 14, "Pine": 4}
 busy = {site: n for site, n in totals.items() if n &gt;= 10}
 print(latest)
 print(busy)</pre>
-<p>The colon separates each output key from its value. The first comprehension stores the last delivery for Bay. It never adds the two quantities. The second starts from totals already calculated by the L016 method. Here the keys are unique and the filter selects the branches meeting the threshold.</p>
-<p>Change Pine's delivery to 12. Before running, decide which other line you must update to keep this demonstration consistent. In a working report, compute totals from the source rows instead of keeping a second hard-coded copy.</p>
-<h2>21–28 min · Pick a readable form</h2>
-<p>Create four synthetic branch records, including one delivery exactly at a cutoff of five. Write both a loop and a list comprehension to return the quantities below five, preserving duplicates. Compare their results with <code>==</code>.</p>
-<p>Now build a dictionary comprehension that takes an existing dictionary of totals and keeps positive totals only. Include a zero to test your filter. Use a regular loop when a task needs multiple updates, such as tracking both rejected rows and totals. A short expression is useful when you can explain its one job clearly.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Identify the output expression, iteration and filter in your list comprehension. Explain why a dictionary comprehension over repeated raw branch names can produce a different result from a sum by branch.</p>
-<p>Save your answer as <code>lesson_017_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Curly braces with a <strong>colon</strong> make a dictionary comprehension: the part before the colon is the key, the part after is the value. The first one looks like a summary, but it isn't. Each pass <strong>assigns</strong> <code>count</code> to the key, so Bay's second delivery replaces its first. <code>latest</code> is <code>{'Bay': 8, 'Pine': 4}</code>: the <em>last</em> delivery per branch, never a sum. To add quantities you still need Lesson 016's <code>.get(..., 0) + count</code> loop.</p>
+  <p>The second comprehension starts from totals already calculated by that method. Its keys are unique, so there's nothing to lose, and the filter keeps the branches that meet the threshold: <code>{'Bay': 14}</code>. This is where dictionary comprehensions shine: <strong>reshaping or filtering a dictionary you already have.</strong></p>
+  <p>Change Pine's delivery to 12. Before running, decide which other line you must update to keep this demonstration consistent. (The hard-coded <code>totals</code>.) In a working report, compute totals from the source rows instead of keeping a second copy by hand.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What is <code>{s: c for s, c in [("A", 1), ("A", 2)]}</code>?</p>
+      <span class="opt"><code>{'A': 2}</code>, because the second pair replaces the first</span>
+      <span class="opt"><code>{'A': 3}</code></span>
+      <span class="opt"><code>{'A': 1}</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>totals = {"Bay": 14, "Pine": 4}</code>, what is <code>{s: n for s, n in totals.items() if n &gt;= 4}</code>?</p>
+      <span class="opt"><code>{'Bay': 14, 'Pine': 4}</code></span>
+      <span class="opt"><code>{'Bay': 14}</code></span>
+      <span class="opt"><code>['Bay', 'Pine']</code></span>
+      
+    </div>
+  <h2>4 · Worked example: three views of one log</h2>
+  <p>Here is one delivery log turned into three outputs, with a delivery exactly at the cutoff of five. The program checks the comprehension against the loop it replaces. Predict the four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: three views of one Meridian delivery log
+rows = [(&quot;Bay&quot;, 6), (&quot;Pine&quot;, 4), (&quot;Bay&quot;, 8), (&quot;Oak&quot;, 5)]
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions">Python Tutorial · List Comprehensions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+small_loop = []
+for site, count in rows:
+    if count &lt; 5:
+        small_loop.append(count)
+small = [count for site, count in rows if count &lt; 5]
+print(small, small == small_loop)
+
+totals = {}
+for site, count in rows:
+    totals[site] = totals.get(site, 0) + count
+print(totals)
+
+busy = {site: n for site, n in totals.items() if n &gt;= 10}
+print(busy)
+latest = {site: count for site, count in rows}
+print(latest)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Trace it. Oak's 5 is <strong>at</strong> the cutoff, and <code>5 &lt; 5</code> is false, so only Pine's 4 is small. The <code>==</code> comparison proves the comprehension and the loop agree, a good habit whenever you rewrite one as the other. The totals use a <strong>loop</strong>, because each pass must read the current total before updating it. <code>busy</code> filters those totals. And <code>latest</code> shows the trap from Section 3: Bay's 8 is the last delivery, not its total of 14.</p>
+  <p>Now break it. Replace the totals loop with <code>totals = {site: count for site, count in rows}</code> and predict again. Nothing crashes, but Bay drops to 8 and <code>busy</code> becomes empty. A wrong summary that looks reasonable is the most dangerous kind.</p>
+  <h2>5 · Loop or comprehension?</h2>
+  <table>
+    <tr><th>Job</th><th>Best form</th><th>Why</th></tr>
+    <tr><td>keep some items, transform each</td><td>list comprehension</td><td>one job, reads in one line</td></tr>
+    <tr><td>reshape or filter an existing dictionary</td><td>dictionary comprehension</td><td>keys already unique</td></tr>
+    <tr><td>total or count by key</td><td>loop with <code>.get(k, 0)</code></td><td>each pass reads the running value</td></tr>
+    <tr><td>several updates per pass (totals <strong>and</strong> rejects)</td><td>loop</td><td>one expression can't do two jobs clearly</td></tr>
+    <tr><td>you can't say what it does in one sentence</td><td>loop</td><td>readability first</td></tr>
+  </table>
+  <p>Read every comprehension <strong>for, then if, then the front.</strong> If the sentence you get is clumsy, write the loop.</p>
+  <p><strong>Independent practice</strong> Make four synthetic delivery records, including one exactly at a cutoff of five. Write both a loop and a list comprehension that return the quantities <strong>below</strong> five, keeping duplicates, and compare them with <code>==</code>. Then write a dictionary comprehension that keeps only <strong>positive</strong> totals from an existing dictionary; include a zero to test the filter.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Identify the output expression, the iteration and the filter in one list comprehension you wrote today. Explain why a dictionary comprehension over raw branch rows can give a different answer from a sum by branch.</strong> Save your answer to <code>submissions/lesson_017_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>5.1.3 List Comprehensions</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions">docs.python.org/3/tutorial/datastructures.html</a>, and the dictionary comprehension example in <strong>5.5 Dictionaries</strong>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-009 is due <strong>Wed Jan 13, 11:59 p.m. CT</strong>; tasks 2 and 3 use today's comprehensions. On Tue Jan 12, finish the pack with <a href="class_018.html">Lesson 018: validated file reports</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions">Python Tutorial · List Comprehensions</a></p>
+</div>
+
+
+</body></html>

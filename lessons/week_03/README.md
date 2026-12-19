@@ -44,7 +44,7 @@ their own; the links are for checking your understanding against the source.
 |---|---|---|---|
 | HW-004 | Thu Dec 31, 11:59 p.m. CT | 30 min | [`hw_004.py`](hw_004.py) — loops + dictionary lookups. |
 | Weekend Lab | Sat Jan 9 | 60–90 min, flexible | [`lab_week_03.py`](lab_week_03.py) — Build a Meridian alert scanner with `break`/`continue` and a privilege dictionary. |
-| Week 3 Quiz | Sat Jan 9 after the lab | 30 min, timed, closed-book | [`quiz_week_03.md`](quiz_week_03.md) — 10 questions. No notes, no browser tabs. |
+| Week 3 Quiz | Sat Jan 9 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_03.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_03.md). |
 
 Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit all ten quiz responses together after the timer stops.
 

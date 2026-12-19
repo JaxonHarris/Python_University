@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L026 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L026 · Methods and state changes</h1>
-<p>Monday, Jan 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall two devices</h2>
-<p>Sketch two devices with the same tag. How many calls to the class made them? Today you will write a method that accepts a valid change exactly once and explain how its return value differs from the state it leaves behind.</p>
-<h2>3–8 min · Ask a device to act</h2>
-<p>A method is a function defined on the class that you can call through an instance. Accessing <code>reader.check_out</code> gives you a method bound to reader. Add parentheses to call it. Python supplies reader as <code>self</code>. For this class, <code>reader.check_out()</code> has the same effect as <code>Device.check_out(reader)</code>. Choose one form per request.</p>
-<p>A desk worker needs two facts. Did this request succeed? Can the next visitor borrow this device? Write those questions at the top of separate columns.</p>
-<h2>8–14 min · Trace a second request</h2>
+<div>
+  <p>Python University · Pack 9 · Lesson 026 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 026: Methods and state changes</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_026_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jan 25, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 025 (classes, <code>__init__</code>, <code>self</code> and attributes), Lesson 012 (<code>return</code> versus <code>print</code>) and Lesson 005 (Boolean values and <code>not</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a <strong>method</strong> and call it through an instance, with Python supplying <code>self</code>.</li>
+    <li>Write a method that accepts a valid change <strong>once</strong> and rejects a repeat.</li>
+    <li>Use an <strong>early return</strong> so a failed request leaves the state untouched.</li>
+    <li>Separate the <strong>result</strong> of a request from the <strong>state</strong> it leaves behind.</li>
+    <li>Spot code that makes a second request when it meant to report the first.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 025, after <code>desk = second</code>, why does a change made through <code>desk</code> show up in <code>second</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: one reader, two visitors</h2>
+  <p>Two visitors ask for the same e-reader, one after the other. The first should get it. The second should be told no, and the reader's record shouldn't change. After each request, a desk worker needs two facts: <em>Did this request succeed?</em> and <em>Can the next visitor borrow this device?</em> Are those the same question?</p>
+  <p>They aren't: after the first request, the answers are "yes" and "no". Today you'll write a <strong>method</strong>, a function that belongs to the class, that accepts a valid change exactly once. You'll also explain how its return value differs from the state it leaves behind.</p>
+  <h2>1 · Ask a device to act</h2>
+  <p>A <strong>method</strong> is a function defined inside the class, which you call through an instance. <code>reader.check_out</code> gives you the method <strong>bound</strong> to <code>reader</code>; add parentheses to call it, and Python supplies <code>reader</code> as <code>self</code>. For this class, <code>reader.check_out()</code> has the same effect as <code>Device.check_out(reader)</code>. Use the first form: it reads as a request to this device.</p>
+  <p>Write the desk worker's two questions at the top of two columns: <em>succeeded?</em> and <em>available now?</em>. The method's <strong>return value</strong> answers the first. The <strong>attribute</strong> answers the second.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In <code>reader.check_out()</code>, what is <code>self</code> inside the method?</p>
+      <span class="opt"><code>reader</code>, supplied by Python</span>
+      <span class="opt">The class <code>Device</code></span>
+      <span class="opt">Nothing; the call has no arguments</span>
+      
+    </div>
+    <div class="q">
+      <p>Which call has the same effect as <code>reader.check_out()</code>?</p>
+      <span class="opt"><code>Device.check_out(reader)</code></span>
+      <span class="opt"><code>check_out(reader)</code></span>
+      <span class="opt"><code>reader.check_out</code></span>
+      
+    </div>
+  <h2>2 · Trace a second request</h2>
 <pre>class Device:
     def __init__(self):
         self.available = True
@@ -42,16 +77,96 @@ reader = Device()
 for attempt in [1, 2]:
     accepted = reader.check_out()
     print(attempt, accepted, reader.available)</pre>
-<p>The first row is <code>1 True False</code>. Success makes the reader unavailable. The second is <code>2 False False</code>. The early return ends that call before it can change anything. A failed request still returns useful information.</p>
-<h2>14–20 min · Catch a misleading observation</h2>
-<p>Start fresh. Replace the loop with <code>request = reader.check_out</code>. Inspect availability before and after calling <code>request()</code>. Which line did the work? Now imagine printing a second call instead of printing the stored result of the first. Why might you tell a visitor that their successful loan failed?</p>
-<h2>20–28 min · Reverse the change</h2>
-<p>Write <code>return_device(self)</code> inside Device. A device already on the shelf should reject a return. Otherwise put it back and report success. On a new instance try return, checkout, return, return. Record the state before, the result and the state after each call. Verify that both rejected requests leave the same state they found.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A teammate proposes returning availability as the result of every checkout. Give one request for which that would misreport success. Explain the role of the early return.</p>
-<p>Save your answer as <code>lesson_026_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first row is <code>1 True False</code>: the request succeeded, and the reader is now unavailable. The second is <code>2 False False</code>. On the second call the <code>if</code> test is true, so the <strong>early return</strong> ends the call before it can change anything. A failed request still returns useful information: <code>False</code> tells the desk to say no.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>If the list were <code>[1, 2, 3]</code>, what would the third row be?</p>
+      <span class="opt"><code>3 False False</code></span>
+      <span class="opt"><code>3 True False</code></span>
+      <span class="opt"><code>3 False True</code></span>
+      
+    </div>
+    <div class="q">
+      <p>On the second call, which lines of <code>check_out</code> run?</p>
+      <span class="opt">The <code>if</code> test and <code>return False</code>, and nothing after them</span>
+      <span class="opt">Every line, but <code>available</code> is already <code>False</code></span>
+      <span class="opt">Only <code>return True</code></span>
+      
+    </div>
+  <h2>3 · Catch a misleading observation</h2>
+  <p>Start fresh, and replace the loop with <code>request = reader.check_out</code>. That line only <strong>names</strong> the bound method; nothing happens yet, and <code>reader.available</code> is still <code>True</code>. It changes when you call <code>request()</code>: the parentheses do the work.</p>
+  <p>Every call is a new request. Store the result with <code>accepted = reader.check_out()</code> and print <code>accepted</code>, and you report the request that really happened. Print <code>reader.check_out()</code> instead, and you make a <strong>second</strong> request. Its <code>False</code> would tell a visitor that their successful loan had failed.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>On a fresh reader, after <code>request = reader.check_out</code>, what is <code>reader.available</code>?</p>
+      <span class="opt"><code>True</code>: nothing has been called yet</span>
+      <span class="opt"><code>False</code></span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+    <div class="q">
+      <p>On a fresh reader, <code>accepted = reader.check_out()</code> runs, then <code>print(reader.check_out())</code>. What prints?</p>
+      <span class="opt"><code>False</code>, even though the visitor's loan succeeded</span>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+  <h2>4 · Worked example: a desk log</h2>
+  <p>The desk handles four requests for two devices and logs each one: the state before, the result, and the state after. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: log each request&#x27;s result and the state it leaves
+class Device:
+    def __init__(self, tag):
+        self.tag = tag
+        self.available = True
+    def check_out(self):
+        if not self.available:
+            return False
+        self.available = False
+        return True
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#method-objects">Python Tutorial · Method Objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+reader = Device(&quot;E1&quot;)
+tablet = Device(&quot;T1&quot;)
+print(&quot;tag before result after&quot;)
+for device in [reader, reader, tablet, reader]:
+    before = device.available
+    accepted = device.check_out()
+    print(device.tag, before, accepted, device.available)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Read across each row. Both rejected rows leave exactly the state they found: <code>False</code> before and <code>False</code> after. The tablet's request succeeds because the tablet has its own <code>available</code> attribute; the reader's loans don't touch it.</p>
+  <p>Now change the last line to print <code>device.check_out()</code> in place of <code>accepted</code>, and predict the four rows before you run it. Which rows now misreport a successful loan?</p>
+  <h2>5 · Methods on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A rejected checkout must leave the device exactly as it found it. Which line makes sure of that?</p>
+      <span class="opt"><code>return False</code> inside the <code>if</code>, before <code>self.available = False</code> can run</span>
+      <span class="opt"><code>self.available = True</code> at the start of the method</span>
+      <span class="opt"><code>return True</code> at the end</span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Example</th><th>Meaning</th></tr>
+    <tr><td>method</td><td><code>def check_out(self):</code> inside the class</td><td>a function that every instance can use</td></tr>
+    <tr><td>call</td><td><code>reader.check_out()</code></td><td>a request to this device; Python passes <code>reader</code> as <code>self</code></td></tr>
+    <tr><td>bound method</td><td><code>reader.check_out</code></td><td>names the request without making it</td></tr>
+    <tr><td>early return</td><td><code>if not self.available: return False</code></td><td>rejects the request before anything changes</td></tr>
+    <tr><td>result vs state</td><td><code>accepted</code> vs <code>reader.available</code></td><td>did this request succeed? vs can the next visitor borrow it?</td></tr>
+  </table>
+  <p>The rule for the day: <strong>the return value reports what happened to this request; the attributes describe what's true now. Reject early, before you change anything.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>return_device(self)</code> inside <code>Device</code>. A device already on the shelf should reject a return; otherwise, put it back and report success. On a new instance, try return, checkout, return, return. For each call, record the state before, the result and the state after. Check that both rejected requests leave the state they found.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A teammate proposes returning availability as the result of every checkout. Give one request for which that would misreport success. Explain the role of the early return.</strong> Save your answer to <code>submissions/lesson_026_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Method Objects</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/classes.html#method-objects">docs.python.org/3/tutorial/classes.html</a>. It explains why <code>x.f()</code> does the same as calling the class's function with <code>x</code> as the first argument. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-012 is due <strong>Wed Jan 27, 11:59 p.m. CT</strong>; tasks 2 and 3 are methods like today's, with the same success convention. On Tue Jan 26, finish the pack with <a href="class_027.html">Lesson 027: independent histories</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#method-objects">Python Tutorial · Method Objects</a></p>
+</div>
+
+
+</body></html>

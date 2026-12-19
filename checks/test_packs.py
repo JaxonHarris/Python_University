@@ -9,6 +9,7 @@ from unittest import TestCase
 from tools.course_calendar import ROOT, read_schedule
 from tools.packs import PACKS
 from tools.study_lesson import render
+from tools.add_lesson_nav import BLOCK as COURSE_BAR
 from checks.private_material import needs_private_material
 
 EXAMPLES={
@@ -111,53 +112,53 @@ EXAMPLES={
     49: ('acf615186ad439cfe7120837f079e4088dee41f14593d107352d27ace78d1d60',["True True True\nTrue False False\nTrue True False\nTrue True False\nTrue\nTrue False"]),
     50: ('efb96f9ffe5c9601f44907eee325957d58f98c0e56da37e67a0ad8bd8b82ff04',["3 10 [B-07A] [B-07A]\nB 07 A\n14 20 [C-10] [C-10]\nC 10 None\n{'site': 'C', 'row': '10', 'rev': None}"]),
     51: ('9437f610bd559b8800c457a0cd565ea19956da45754e60ceec667c9f9a56d900',["Bay\\1:07, Ax2:09,Bay\\1/10,\n['Bay\\\\1:07', 'Ax2:09', 'Bay\\\\1/10', '']"]),
-    46: ('6ad441ca51c9f7ea8f5a48d80bc786d1c57338f57c526d21626e0942b0c96b95',["True True\nEast M7 True\nEast"]),
-    47: ('485effad9f3e51a9542e7c760eca6bfcdabff0d306f5f9bb838183506ef0c176',["width Card\nbranch Card\nready\nHill 12"]),
-    48: ('f59a1efc728245a516ea9acca90e3e13c7939f1d7666d484337cc5555a593cca',["body\nbefore Card\nhook 2\nafter Card\nStamp Bay"]),
-    43: ('abd331f94a0290cf26d68e07ef0053871ff916b5d0d7e1aba202bf6c7b449da7',['East-1 Map\nWest-1 Atlas\nEast-2 Guide']),
-    44: ('e44e873a4f4f812b42afcb44c463a04b54f0ea4f5bf8fdd053048772e4bb7e0d',["start lookup\nfound\n('Hill', 'M7')\nstart lookup\nmissing code\nlookup Locate one title."]),
-    45: ('e80bf3700b829a92e58a990ce1fbc9b541cf150c8c344cb458d79c0488fe4220',['make desk\nmake book\napply book\napply desk\nready\nenter desk\nenter book\ndesk(book(MAP))']),
-    40: ('de3d54659fd5ad9cf5db88646a2beef9391f9bb5fa4dfdcd740fee2ca4d5a878',['unfinished\nLoans 3']),
-    41: ('8120c7c451f0d5b181fc8a5e915b62fbc349536dde7809099133ff1e68054902',['Meridian | 0 loans\nValueError\nTypeError\nMeridian | 4 loans']),
-    42: ('47f76d1b90b6eddecab5f8274c9c35d263b8a769fa0a7dcda17c16ea68abd543',['[0]\n[Total 5]']),
-    37: ('08e3f1a97c302341d8a2602821f49e05e0e20a9b3ce83efc2d2ff1b367b44730',
+    46: ('8dd2bc098ac554a146f316a059620f0758accbec820aaa0669ceca0faf987daa',["True True\nEast M7 True\nEast"]),
+    47: ('72a74bbcfc9c4a0b695c5d86431332c92a9e982c1cb7e7ddc69c4e706e9288dc',["width Card\nbranch Card\nready\nHill 12"]),
+    48: ('0188b3e10cb97900a38aa9b2918f620476333b6d2feb82fd2848033f69a8f4af',["body\nbefore Card\nhook 2\nafter Card\nStamp Bay"]),
+    43: ('61b75f52744b6b4e3c3b3363c9e3d8f674e9375ffa32f4176df22d9c97f50ffc',['East-1 Map\nWest-1 Atlas\nEast-2 Guide']),
+    44: ('c734195fc54b78ec14c0d04923616752ffe076524924ea8ea2fea7c3d79d831e',["start lookup\nfound\n('Hill', 'M7')\nstart lookup\nmissing code\nlookup Locate one title."]),
+    45: ('bdb8c73b601a2a74c8e94fb1d6367248f1ad1af9ed6198b8b2a7b1267dfd3202',['make desk\nmake book\napply book\napply desk\nready\nenter desk\nenter book\ndesk(book(MAP))']),
+    40: ('8464dfec65068a4d7d8135f77ed80dcd8e4a046e7c83fc189bc9a243306ec50d',['unfinished\nLoans 3']),
+    41: ('7f9ab23c1c53fa1b6c5c2889b1f0a707f0954561dc23c727d1ac811c11e579d1',['Meridian | 0 loans\nValueError\nTypeError\nMeridian | 4 loans']),
+    42: ('9838e0a96afe6c41f463a183d5d2116088f95424b4f54c6fefc0f8d29103eae4',['[0]\n[Total 5]']),
+    37: ('8157ebf7e04ee22e66149b9b15fc8e88b3aa89ae56cd6c542cb89a6e26b37676',
          ['1 1 True\n1 2 True\n2 3 True\n2 3 True\n65 A',"'  Bay-A  ' BayA\n0 -1 1\nTrue True"]),
-    38: ('e2689a434788a864fa6e7a2b3918ce5a30aeca9d92c31945f896f7d81b5f0ef3',['shelf 3\nShelfRangeError outside shelf range\ninvalid number\nattempts 3']),
-    39: ('3eb656f653c92693964bc9621842b27844fc35e27375438fa790dd1b3ba961e1',["['Desk', 'Trim', 'Stamp', 'Ticket', 'object']\n'#A'\nTrue False"]),
-    34: ('01da6d626e94ecfc292a208ed4a061e4fba9e8c2d5282a12dd4c20d0793fbe12',["{'Hill': 5}\n{}",'8\n44']),
-    35: ('c11cf814355b1fbeafd97122f0ee3f7b70fec93679777c3626d261ca6bef8c84',['']),
-    36: ('84937c455132d423ca2a457f87f7a690e4a5da408ea88e01873372c389bde440',["([('Z', 3), ('A', 3)], 1)"]),
-    31: ('9292888a33ee0154aff52bad1505f53e13001d9b90c927cc1d50c7ec60a4fa09',['0 0\n12 2\n13 3']),
-    32: ('bd5dbead75405c637ee60571338b387148a3d2258871575ac3fa9a9de2b4a6f7',["['branch', 'count']\n['Bay, East', '4'] 5\n['Hill', '0'] 1"]),
-    33: ('afd3fcd2151dbb2ec63f9e38a528fb2ed3754e537df5e0306c463eab951248ab',['Bay East False\nHill True']),
-    28: ('4f0354b24361b9d392051297da6050ef5194aa45fe50f282fc3b263145157e68',['Loan B4\nLoan K2 x3']),
-    29: ('5df8409d0aa4e3735f9facf08297483dfc9f0179a920d83f68a34f0a1d8ecb2b',['Cart count 0 0 False\nCart count 1 1 True']),
-    30: ('a5b44a68ff60cd9c895b123f12d5a68b786896b529ece8817f38cae67545b46e',['accepted 2\nrejected\nrejected\naccepted 0','No batch received']),
-    25: ('6321cdde0f86d9f2102554a9c6f28370b3dc3b923b59b72736cbf32f49bcd1f2',['M1 False\nM2 True']),
-    26: ('c4cae1af3cd1dc8b07e0a303aab2cbf9770e747e365d67b3bf706d49bd512cdc',['1 True False\n2 False False']),
-    27: ('bdcb3cbea789c8cc404bf395046f47ea9131e24af0db59041278bc95d4d2005f',["Bay ['out']\nTrue","True False\n['out'] []"]),
-    22: ('55bb372c2ee26b3e6e37e8115f9bc9b618c57c380df4eabf14fe3d53d40f5b59',
+    38: ('4286c06bcb313a06b974a6c20792ad14d50bd9f136938c5c9e42840588b0e0d6',['shelf 3\nShelfRangeError outside shelf range\ninvalid number\nattempts 3']),
+    39: ('5682775b56a9264a665e3b79317d286fcfffd60b83e4612ca0a77616fb1f743e',["['Desk', 'Trim', 'Stamp', 'Ticket', 'object']\n'#A'\nTrue False"]),
+    34: ('2a7296bf0fdabaa943dc9cdfe1d9c26a592cd3b1f3670f3cf0bb10d0ed164d17',["{'Hill': 5}\n{}",'8\n44']),
+    35: ('6afb811aad54e5c7e45819b8f427ec3d83b826eb5ff4b961d5884f1fe5a63ce5',['']),
+    36: ('39ac12129ec5d21869839b1a6accd5de8cc07e13fd09e4dad6c8b62cc3bc1035',["([('Z', 3), ('A', 3)], 1)"]),
+    31: ('953d211ef9712468432ffb104c06491470d3770ea78f52506f471e925b7a3727',['0 0\n12 2\n13 3']),
+    32: ('39a0ea9f4cb83232b2b9e028aab1cf881d422d8e6718dc060e1614c0ac22a087',["['branch', 'count']\n['Bay, East', '4'] 5\n['Hill', '0'] 1"]),
+    33: ('d4293a69b51b37323834952b2a90f6484259b07089cf077694498a203dffb49f',['Bay East False\nHill True']),
+    28: ('9d6b6b5288b9b2d028da0e220859adcdb400c0b2884a22785031407072f537ef',['Loan B4\nLoan K2 x3']),
+    29: ('d3fb2cd7d9a2b6772b8ea745b8c6167c838dad575f6848cba985c030048c4015',['Cart count 0 0 False\nCart count 1 1 True']),
+    30: ('8895f4e5257e773f765bfc7c864164a6f5789951a1c608f2f12cf6d2318b3f45',['accepted 2\nrejected\nrejected\naccepted 0','No batch received']),
+    25: ('894cc2056fc865f1a8079336a0bb325a6a6890b14cebd7cb126ee18686f56a57',['M1 False\nM2 True']),
+    26: ('1f8301db7c4a3d906d732aa736feb6b855538ef9285edf01f2172bbf331a6fda',['1 True False\n2 False False']),
+    27: ('46e95cd4aa111e93bc410e71bb339ae5c5a75528f70b720d5fb7876304e67ab8',["Bay ['out']\nTrue","True False\n['out'] []"]),
+    22: ('202b090ef6f4b6dcd5e5fb08864f57b050fc8ae01087d654485b123bfa03c518',
          ['[42, 17, 31, 17]\n[17, 17, 31, 42]\n4 5','None\n[17, 31, 42]\n[17, 31, 42]',"['11', '20', '3']\n[20, 11, 3]"]),
-    23: ('76e5c748be68ad66ca117deb44168fb7da943325e9d36b6cd0f556018fa7b100',
+    23: ('2fba23e6a1a7fea48bfd02600834a804f7ca07872df5cffaefb6d978d878c6e3',
          ["6\n[('M4', 2), ('Z9', 6), ('A1', 6)]","[('Z9', 6), ('A1', 6), ('M4', 2)]\n[('Z9', 6), ('M4', 2), ('A1', 6)]","[('A1', 'Bay'), ('Z9', 'Bay'), ('M4', 'Hill')]"]),
-    24: ('ccbb86b551bb8591d68844f622e7a21463a82a264fd3debe81ea41828cae21a2',
+    24: ('0bff264db8918fc583d53ce09d6fa3416c07e909b84195bc9f90edf26329d0dc',
          ['8\n17','enter 2\nenter 1\nenter 0\nleave 1\nleave 2\n2']),
-    19: ('956ab409914b9d309a3e4306894133963b1d4b2f0f4b3c1489e217d3b59559f7',
+    19: ('a75656e697d5837676f06f2fe74d4d96af85cc981e427fa4f5944d53c9834d03',
          ['(1, 2)\n(-1, 4)\n(-1, 0)', 'Found 17 after 1']),
-    20: ('ca416c6c464cb04a0603a558295a0311a86300696e36b0de1ac73e787d759307',
+    20: ('3ef6a77dcdbf02eeaf4298fb8eed9d8a27f6e6bd0d8670af872e5739ac7d4651',
          ['(4, 3)\n(-1, 3)']),
-    21: ('59379e84daef9c016e5eddc70b87e6957d5ba52a29740421d48729f7a4118a41',
+    21: ('f6bada3166d758d2bb26d540530a65789f3df8e5f0e083fff0b927150caee726',
          ['7 3\n15 4\n31 5']),
-    16: ('780cfbfb21848700244081ac2cc5e1ed26be12ad31489aa8dc3f9989028eaef9',
+    16: ('6d9812d80b176b3319f6109164642e9460980f8c96b674d357b36de34860d2ac',
          ['2\n2\n0\nFalse','North 0 5\nWest 0 3\nNorth 5 7','West 2\nNorth 1']),
-    17: ('4c264b3c5653cb421b797276d0b07dc3df957a5a927bd503d191b1252336eafc',
+    17: ('18ae0cfb3861620fb2c63c2b80799e54adbc92f0ac43a1e1809893c3f3b10761',
          ["['Bay', 'Bay']", "['Bay', 'Bay']\n[12, 8, 16]", "{'Bay': 8, 'Pine': 4}\n{'Bay': 14}"]),
-    13: ('110a6213520752101835af70513b859cef69a986ead25096e82b9ef878670183',
-         ["['B7', 'B2', 'B5']\n['B7', 'B2', 'B5']", "['R8', 'R3']\n['R9', 'R3', 'R4']", "['A1', 'A3']"]),
-    14: ('a1ed39847df8bf196e49bb8207331db3f64930905cb66ed29e1ab8852b8b7fca',
-         ['West T4\nT4','1 4\nT4 West','West T4\nEast D9\nWest T4']),
-    15: ('e968882db33d41d33cb50d7bf7f541cf66393dfee820b89f19bc9e1e7303d5cd',
-         ["3 2\nFalse\n3","2\n{'B5'}\n{'Z1'}","['K8', 'J1', 'C3']"]),
+    13: ('393a1adda2481ac44f8679455301cae5ccb61d68c48f05df32ab2ce7f1d6db16',
+         ["['B7', 'B2', 'B5']\n['B7', 'B2', 'B5']", "['B7', 'B2']\n['B5']", "['R8', 'R3']\n['R9', 'R3', 'R4']", "['A1', 'A3']"]),
+    14: ('991f7d99d80e74ce159a2f2aeeb49ec0dfb84cf8a1cb649845ee1df3c1808251',
+         ['West T4\nT4', "('T4', 'West') ('T4', 'East')", '1 4\nT4 West', 'West T4\nEast D9\nWest T4']),
+    15: ('7caf49f3811a13f4054c3682d01b553b2eb8fc89f78848b964a91494d7f02631',
+         ['3 2\nFalse\n3', "2\n{'B5'}\n{'Z1'}", "['K8', 'J1', 'C3']"]),
 }
 
 
@@ -190,7 +191,7 @@ class PackTests(TestCase):
             row=next(r for r in rows if r['id']=='class-L%03d'%n)
             src=ROOT/f'lessons/src/class_{n:03}.md'
             output=ROOT/f'lessons/week_{(n-1)//3+1:02}/class_{n:03}.html'
-            self.assertEqual(render(src.read_text(),row),output.read_text())
+            self.assertEqual(render(src.read_text(),row),COURSE_BAR.sub('',output.read_text()))
 
     def test_code_in_lessons_and_handouts(self):
         from html import unescape
@@ -201,6 +202,13 @@ class PackTests(TestCase):
             for path in [folder/f'class_{n:03}.html', folder/f'lesson_{n:03}_printable.html']:
                 html = path.read_text()
                 actual = [unescape(s) for s in re.findall(r'<pre>(.*?)</pre>',html,re.S)]
+                if src.startswith('---\nformat: deep\n'):
+                    boxes = re.findall(r'```(python|runbox)\n(.*?)\n```',src,re.S)
+                    if path.name.startswith('lesson_'):
+                        expected = [code for kind,code in boxes]
+                    else:
+                        editors = [unescape(s) for s in re.findall(r'<textarea spellcheck="false">(.*?)</textarea>',html,re.S)]
+                        self.assertEqual(editors, [code for kind,code in boxes if kind=='runbox'], path)
                 self.assertEqual(actual, expected, path)
                 self.assertNotIn('```', html, path)
 
@@ -211,6 +219,26 @@ class PackTests(TestCase):
             if n == 96 and sys.version_info < (3, 10):
                 executable = os.environ.get('COURSE_PY312', 'python3.12')
             self.assertEqual([run(code, executable) for code in snippets],results)
+
+    def test_quiz_pages(self):
+        import json
+        from tools.pack_quiz import render as quiz_page
+        specs=sorted((ROOT/'lessons/src').glob('quiz_*.json'))
+        self.assertTrue(specs)
+        for path in specs:
+            spec=json.loads(path.read_text())
+            page=ROOT/f'lessons/week_{spec["pack"]:02}/quiz_week_{spec["pack"]:02}.html'
+            self.assertEqual(quiz_page(spec),page.read_text(),path)
+            self.assertIn(f'quiz_week_{spec["pack"]:02}.html',(page.parent/'README.md').read_text())
+
+    def test_deep_runboxes(self):
+        for n in range(13, 3*len(PACKS)+1):
+            src = (ROOT/f'lessons/src/class_{n:03}.md').read_text()
+            if not src.startswith('---\nformat: deep\n'):continue
+            pairs = re.findall(r'^```runbox\n(.*?)\n```\n\n```output\n(.*?)\n```$',src,re.M|re.S)
+            self.assertTrue(pairs, n)
+            for code, shown in pairs:
+                self.assertEqual(run(code), shown.rstrip(), n)
 
     def test_week05(self):
         src=reviewed(ROOT/'instructor/keys/week_05_keys.md','576d5bee03c00e58782e33b58867a3c6a469798fe0ba0f8c2e6326ce3e89df90')
@@ -231,7 +259,7 @@ assert expected=={"A","B"}
         self.assertEqual(run(code),'')
 
     def test_l018_and_week06(self):
-        examples=reviewed(ROOT/'lessons/src/class_018.md','16abe333ef0f3ded679f5505a9200bc082b2d9656a992b931f27b5b376eda574')
+        examples=reviewed(ROOT/'lessons/src/class_018.md','5ae5d1391cc3cc9d32643addbf412e15ef4c3d2fd9e1cea30191a41baca15ffb')
         demo='\n'.join(examples)
         self.assertEqual(run(demo+'\n'+demo+'''
 with open("practice_summary.txt", encoding="utf-8") as report:

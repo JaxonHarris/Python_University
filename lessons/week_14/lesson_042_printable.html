@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L042 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L042 · Structural interfaces</h1>
-<p>Wednesday, Feb 17, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a substitute</h2>
-<p>A partner library already has a renderer with the right behavior. Its class belongs to another team. Must they change the inheritance tree for our desk to use it? Today you will specify a small protocol and test an independent implementation against the same expectations.</p>
-<h2>3–8 min · Describe what the caller needs</h2>
-<p>A protocol describes the operations a caller depends on. Structural typing means a type checker can recognize a compatible implementation by its members, even when the class never inherits from the protocol. The actual call uses ordinary Python method lookup.</p>
-<p>Our desk needs exactly one operation. It supplies a count and expects a string. The ellipsis in the protocol method stands in for an implementation. The independent classes below do the work.</p>
-<h2>8–15 min · Switch providers</h2>
+<div>
+  <p>Python University · Pack 14 · Lesson 042 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 042: Structural interfaces</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_042_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Feb 17, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 041 (template methods and shared checks), Lesson 034 (type hints) and Lesson 027 (instance attributes made fresh in <code>__init__</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Describe a <strong>protocol</strong>: the operations a caller depends on, and nothing more.</li>
+    <li>Explain <strong>structural typing</strong>: a class fits by having the right members, not by inheriting.</li>
+    <li>Write a function that accepts any provider with a compatible <code>render</code>.</li>
+    <li>Explain why a protocol describes <strong>shape</strong>, never <strong>behavior</strong>, and choose tests that check behavior.</li>
+    <li>Choose between a shared base class and a protocol.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 041, why did <code>Rogue</code> print <code>-1 loans</code> when <code>Board</code> rejected <code>-1</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a renderer from another team</h2>
+  <p>A partner library already has a renderer with exactly the right behavior. But its class belongs to another team, and it doesn't inherit from our <code>Report</code>. Must they change their inheritance tree for our desk to use it?</p>
+  <p>No. Our desk only ever <strong>calls</strong> <code>render(count)</code> and uses the string it gets back, so any object that can do that will work. Today you'll write that requirement down as a small <strong>protocol</strong>, and test an independent implementation against the same expectations.</p>
+  <h2>1 · Describe what the caller needs</h2>
+  <p>A <strong>protocol</strong> describes the operations a caller depends on. With <strong>structural typing</strong>, a type checker recognizes a compatible implementation by its members, even when the class never inherits from the protocol. The actual call at runtime uses ordinary method lookup, as always.</p>
+  <p>Our desk needs exactly one operation: it supplies a count and expects a string. In the protocol below, the method's body is <code>...</code>, an ellipsis, which stands in for an implementation. The independent classes do the real work.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does the <code>Renderer</code> protocol promise a caller?</p>
+      <span class="opt">An object with a <code>render</code> method that takes a count and returns a string</span>
+      <span class="opt">An object that inherits from <code>Renderer</code></span>
+      <span class="opt">A particular way of formatting the count</span>
+      
+    </div>
+    <div class="q">
+      <p>Does <code>Compact</code> need to be written <code>class Compact(Renderer):</code> for <code>ticket</code> to accept it?</p>
+      <span class="opt">No: it fits by having a compatible <code>render</code> method</span>
+      <span class="opt">Yes, or Python raises <code>TypeError</code></span>
+      <span class="opt">Yes, or the protocol's <code>...</code> runs instead</span>
+      
+    </div>
+  <h2>2 · Switch providers</h2>
 <pre>from typing import Protocol
 class Renderer(Protocol):
     def render(self, count: int) -&gt; str:
@@ -44,16 +79,114 @@ def ticket(provider: Renderer, count: int) -&gt; str:
     return "[" + provider.render(count) + "]"
 print(ticket(Compact(), 0))
 print(ticket(Partner(), 5))</pre>
-<p>Expect <code>[0]</code> and <code>[Total 5]</code>. Neither implementation declares Renderer as a base. Both support the call. An abstract base remains useful for a family that shares validation code. A protocol lets a consumer accept a separate family too.</p>
-<h2>15–20 min · Distinguish shape from behavior</h2>
-<p>Change Partner in a practice copy so it always returns <code>"Total 1"</code>. The signature and return type still fit. Which input could let a weak test pass? Which two inputs would expose the mistake? The annotation itself runs no validation. An optional runtime_checkable protocol checks for members without confirming their full signatures or results.</p>
-<h2>20–28 min · Write a recording substitute</h2>
-<p>Build a Recorder with an instance list and a compatible render method. Store each count before returning its text. Call ticket twice with the same recorder. Check the exact output strings and the order of recorded counts. Then create a second recorder and show its history starts empty. Explain why storing history on the class would spoil this test.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State the smallest promise ticket needs. Give one failure a type checker could flag and another that requires an example with a known result. When would you choose a shared implementation as well as a protocol?</p>
-<p>Save your answer as <code>lesson_042_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Expect <code>[0]</code> and <code>[Total 5]</code>. Neither class declares <code>Renderer</code> as a base, and both support the call. The hint <code>provider: Renderer</code> tells readers and type checkers what <code>ticket</code> needs; at runtime, Python simply looks up <code>render</code> on whatever object arrives.</p>
+  <p>An abstract base, as in Lessons 040 and 041, remains useful for a family that shares <strong>validation code</strong>. A protocol lets a consumer accept a <strong>separate</strong> family too, one that shares nothing with yours except the operation.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What would <code>ticket(Partner(), 0)</code> return?</p>
+      <span class="opt"><code>'[Total 0]'</code></span>
+      <span class="opt"><code>'[0]'</code></span>
+      <span class="opt"><code>'Total 0'</code></span>
+      
+    </div>
+    <div class="q">
+      <p>You pass <code>ticket</code> an object with no <code>render</code> method at all. When does the problem appear?</p>
+      <span class="opt">When <code>ticket</code> calls <code>provider.render(count)</code>, which raises <code>AttributeError</code></span>
+      <span class="opt">When the object is created</span>
+      <span class="opt">Never, because the protocol supplies <code>render</code></span>
+      
+    </div>
+  <h2>3 · Distinguish shape from behavior</h2>
+  <p>In a practice copy, change <code>Partner</code> so its <code>render</code> always returns <code>"Total 1"</code>. Its signature and return type still fit the protocol perfectly. A weak test that tries only a count of 1 would pass, while two other inputs, such as 0 and 5, would expose the mistake.</p>
+  <p>The annotation itself runs no validation. An optional <code>@runtime_checkable</code> protocol lets <code>isinstance</code> check that the members <strong>exist</strong>, but it doesn't confirm their parameters or their results.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>Partner.render</code> now always returns <code>"Total 1"</code>. Which single test would still pass?</p>
+      <span class="opt"><code>ticket(Partner(), 1) == "[Total 1]"</code></span>
+      <span class="opt"><code>ticket(Partner(), 0) == "[Total 0]"</code></span>
+      <span class="opt"><code>ticket(Partner(), 5) == "[Total 5]"</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What can a protocol describe, even with a type checker's help?</p>
+      <span class="opt">The shape: member names, parameters and types</span>
+      <span class="opt">That each result is correct</span>
+      <span class="opt">That the class has been tested</span>
+      
+    </div>
+  <h2>4 · Worked example: shape passes, behavior decides</h2>
+  <p>This protocol is <code>@runtime_checkable</code>, so <code>isinstance</code> can check a provider's shape. Four providers go through the same steps: a shape check, then three tickets with known answers. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a shape check, then examples with known results
+from typing import Protocol, runtime_checkable
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/typing.html#typing.Protocol">Python Standard Library · typing.Protocol</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+@runtime_checkable
+class Renderer(Protocol):
+    def render(self, count: int) -&gt; str:
+        ...
+
+class Compact:
+    def render(self, count: int) -&gt; str:
+        return str(count)
+
+class Partner:
+    def render(self, count: int) -&gt; str:
+        return &quot;Total &quot; + str(count)
+
+class Stuck:
+    def render(self, count: int) -&gt; str:
+        return &quot;Total 1&quot;
+
+class Shelf:
+    def label(self) -&gt; str:
+        return &quot;A1&quot;
+
+def ticket(provider: Renderer, count: int) -&gt; str:
+    return &quot;[&quot; + provider.render(count) + &quot;]&quot;
+
+for provider in [Compact(), Partner(), Stuck(), Shelf()]:
+    name = type(provider).__name__
+    if not isinstance(provider, Renderer):
+        print(name, &quot;has no render&quot;)
+        continue
+    tickets = []
+    for count in [0, 1, 5]:
+        tickets.append(ticket(provider, count))
+    print(name, tickets)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The shape check sorts out <code>Shelf</code>, which has no <code>render</code> at all. It lets <code>Stuck</code> through, because <code>Stuck</code> has the right member; only the known results for 0 and 5 show that its count is wrong. With a count of 1 alone, <code>Stuck</code> would have looked exactly like <code>Partner</code>.</p>
+  <p>Now give <code>Shelf</code> a method <code>render(self)</code> with no count parameter, and predict what happens before you run it.</p>
+  <h2>5 · Base class or protocol?</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A family of renderers must all apply the same nonnegative check. Which tool lets them share that code?</p>
+      <span class="opt">An abstract base class with a template method</span>
+      <span class="opt">A protocol</span>
+      <span class="opt">A type hint</span>
+      
+    </div>
+  <table>
+    <tr><th>Question</th><th>Abstract base class</th><th>Protocol</th></tr>
+    <tr><td>must implementations inherit from it?</td><td>yes</td><td>no; matching members are enough</td></tr>
+    <tr><td>can it share code, such as validation?</td><td>yes, in its methods</td><td>no; it only describes</td></tr>
+    <tr><td>what does Python check at runtime?</td><td>abstract names, at construction</td><td>nothing, unless it's <code>@runtime_checkable</code> and you call <code>isinstance</code></td></tr>
+    <tr><td>what catches a wrong result?</td><td>a test with known results</td><td>a test with known results</td></tr>
+  </table>
+  <p>The rule for the day: <strong>describe the smallest promise the caller needs, accept anything with that shape, and test behavior with known results.</strong></p>
+  <p><strong>Independent practice</strong> Build a <code>Recorder</code> with an instance list and a compatible <code>render</code> method that stores each count before returning its text. Call <code>ticket</code> twice with the same recorder, and check the exact output strings and the order of the recorded counts. Then create a second recorder and show that its history starts empty. Why would storing the history on the class spoil this test?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State the smallest promise <code>ticket</code> needs. Give one failure a type checker could flag, and another that requires an example with a known result. When would you choose a shared implementation as well as a protocol?</strong> Save your answer to <code>submissions/lesson_042_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/typing.html#typing.Protocol"><code>typing.Protocol</code></a>, then the one for <a href="https://docs.python.org/3/library/typing.html#typing.runtime_checkable"><code>runtime_checkable</code></a>. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-017 is due <strong>Thu Feb 18, 11:59 p.m. CT</strong>. The Pack 14 lab, checkout report providers built from an abstract base and a protocol, and the Pack 14 quiz are on <strong>Sat Mar 27</strong>. Pack 15 starts on Thu Feb 18 with <a href="../week_15/class_043.html">Lesson 043: higher-order functions and closures</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/typing.html#typing.Protocol">Python Standard Library · typing.Protocol</a></p>
+</div>
+
+
+</body></html>

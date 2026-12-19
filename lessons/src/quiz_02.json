@@ -1,0 +1,49 @@
+{
+ "pack": 2,
+ "title": "Decisions and validation",
+ "groups": {"Comparisons": ["Q1", "Q2", "Q3", "Q7"], "Boolean logic": ["Q4", "Q5", "Q8", "Q9"], "Branches and loops": ["Q6", "Q10"]},
+ "sections": [
+  {"title": "Comparisons", "questions": [
+   {"id": "Q1", "title": "A chain", "prompt": "What does `3 < 4 <= 5` evaluate to, and why?",
+    "parts": [{"label": "Value", "check": "exact", "accept": ["True"]}, {"label": "Why", "explain": true}],
+    "model": "`True`. A chain checks each link: `3 < 4` is True and `4 <= 5` is True, so the whole chain is True."},
+   {"id": "Q2", "title": "Two chains", "prompt": "What is the value of `1 <= 2 <= 3`? What is the value of `3 <= 2 <= 1`? Explain in one sentence what chained comparisons do.",
+    "parts": [{"label": "1 <= 2 <= 3", "check": "exact", "accept": ["True"]}, {"label": "3 <= 2 <= 1", "check": "exact", "accept": ["False"]}, {"label": "What chains do", "explain": true}],
+    "model": "`True` and `False` (the first link `3 <= 2` is already False). A chain tests that each value sits correctly between its neighbours, like `a <= b and b <= c`."},
+   {"id": "Q3", "title": "One equals sign", "prompt": "What does this print, and why?",
+    "code": "x = 5\nif x == 5:\n    print(\"equal\")\nif x = 5:\n    print(\"again\")",
+    "parts": [{"label": "What happens", "check": "patterns", "patterns": ["syntaxerror|syntax error"], "sample": "SyntaxError, nothing prints"}, {"label": "Why", "explain": true}],
+    "model": "Nothing prints: Python reports a `SyntaxError` at `if x = 5:`. It reads the whole program before running any line, so even the first `if` never runs. Use `==` to compare."},
+   {"id": "Q7", "title": "Password length", "prompt": "A colleague writes this to check for a password length of 8 or more. What is wrong with it, and what is the corrected line?",
+    "code": "if len(password) = 8:\n    print(\"ok\")",
+    "parts": [{"label": "Corrected line", "code": true, "check": "patterns", "patterns": ["^\\s*if\\s+(len\\(\\s*password\\s*\\)\\s*>=\\s*8|8\\s*<=\\s*len\\(\\s*password\\s*\\)|not\\s+len\\(\\s*password\\s*\\)\\s*<\\s*8)\\s*:\\s*$"], "sample": "if len(password) >= 8:"}, {"label": "What was wrong", "explain": true}],
+    "model": "`if len(password) >= 8:`. A single `=` is assignment, which is a syntax error in a condition, and `== 8` would still reject longer passwords."}
+  ]},
+  {"title": "Boolean logic", "questions": [
+   {"id": "Q4", "title": "Truth table", "prompt": "Give `A and B`, `A or B` and `not A` for each row: row 1 is `A = True, B = False`; row 2 is `A = False, B = False`.",
+    "parts": [
+     {"label": "Row 1: A and B", "check": "exact", "accept": ["False"]}, {"label": "Row 1: A or B", "check": "exact", "accept": ["True"]}, {"label": "Row 1: not A", "check": "exact", "accept": ["False"]},
+     {"label": "Row 2: A and B", "check": "exact", "accept": ["False"]}, {"label": "Row 2: A or B", "check": "exact", "accept": ["False"]}, {"label": "Row 2: not A", "check": "exact", "accept": ["True"]}],
+    "model": "Row 1: False, True, False. Row 2: False, False, True."},
+   {"id": "Q5", "title": "Short circuits", "prompt": "What is the value of `True or (1 / 0)`? What is the value of `False and (1 / 0)`? Explain what Python does in each case.",
+    "parts": [{"label": "True or (1 / 0)", "check": "exact", "accept": ["True"]}, {"label": "False and (1 / 0)", "check": "exact", "accept": ["False"]}, {"label": "What Python does", "explain": true}],
+    "model": "`True` and `False`, with no error. `or` stops at a true left side and `and` stops at a false left side, so the division is never evaluated."},
+   {"id": "Q8", "title": "Membership", "prompt": "Is `\"an\" in \"banana\"` True or False? Is `\"z\" not in \"banana\"` True or False? What do `in` and `not in` test, and what type do they return?",
+    "parts": [{"label": "\"an\" in \"banana\"", "check": "exact", "accept": ["True"]}, {"label": "\"z\" not in \"banana\"", "check": "exact", "accept": ["True"]}, {"label": "Return type", "check": "patterns", "patterns": ["bool"], "sample": "bool"}, {"label": "What they test", "explain": true}],
+    "model": "Both are `True`. `in` and `not in` are membership tests (a substring test for strings) and return a `bool`."},
+   {"id": "Q9", "title": "Working age", "prompt": "Write one condition (using `and`, `or` or `not`) that is True exactly when `age` is at least 18 but not 65 or older. Just the condition, no `if`.",
+    "parts": [{"label": "Condition", "code": true, "check": "patterns", "patterns": ["^\\s*(age\\s*>=\\s*18\\s+and\\s+(age\\s*<\\s*65|not\\s*\\(?\\s*age\\s*>=\\s*65\\s*\\)?|65\\s*>\\s*age)|18\\s*<=\\s*age\\s+and\\s+age\\s*<\\s*65|(age\\s*<\\s*65|not\\s*\\(?\\s*age\\s*>=\\s*65\\s*\\)?)\\s+and\\s+age\\s*>=\\s*18|18\\s*<=\\s*age\\s*<\\s*65)\\s*$"], "sample": "age >= 18 and age < 65"}],
+    "model": "`age >= 18 and age < 65`. `age >= 18 and not age >= 65` and `18 <= age < 65` are also correct."}
+  ]},
+  {"title": "Branches and loops", "questions": [
+   {"id": "Q6", "title": "Which branch", "prompt": "For each value of `n`, which line prints?",
+    "code": "if n < 0:\n    print(\"negative\")\nelif n == 0:\n    print(\"zero\")\nelif n < 10:\n    print(\"small positive\")\nelse:\n    print(\"big\")",
+    "parts": [{"label": "n = -3", "check": "exact", "accept": ["negative"]}, {"label": "n = 0", "check": "exact", "accept": ["zero"]}, {"label": "n = 8", "check": "exact", "accept": ["small positive"]}, {"label": "n = 7", "check": "exact", "accept": ["small positive"]}],
+    "model": "negative, zero, small positive, small positive. Only the first true branch runs."},
+   {"id": "Q10", "title": "Retry loop", "prompt": "The user types `\"abc\"`, then `\"10\"`. How many times does the loop body run, and what is `n` at the end?",
+    "code": "text = input(\"Enter a whole number: \")\nwhile not text.isdigit():\n    print(\"That is not a whole number. Try again.\")\n    text = input(\"Enter a whole number: \")\nn = int(text)",
+    "parts": [{"label": "Times the body runs", "check": "patterns", "patterns": ["^\\s*(1|once|one)\\s*\\.?\\s*$"], "sample": "1"}, {"label": "n at the end", "check": "exact", "accept": ["10"]}, {"label": "Trace", "explain": true}],
+    "model": "Once, and `n` is `10`. `\"abc\"` isn't digits, so the body runs and asks again; `\"10\"` is digits, so the loop ends."}
+  ]}
+ ]
+}

@@ -14,6 +14,7 @@ from tools.packs import PACKS
 from tools.release import ROOT, payload
 from tools.print_lessons import printable
 from tools.render_lesson import render
+from tools.add_lesson_nav import BLOCK as COURSE_BAR
 from checks.test_packs import EXAMPLES
 from checks.private_material import needs_private_material
 
@@ -70,10 +71,10 @@ def classroom(n):
 @needs_private_material
 class CoursePacks(TestCase):
     def test_early_traces(self):
-        self.assertEqual(render(ROOT/'lessons/src/class_007.md'),classroom(7).read_text())
+        self.assertEqual(render(ROOT/'lessons/src/class_007.md'),COURSE_BAR.sub('',classroom(7).read_text()))
         for n,pins in enumerate(PINS):
             page = classroom(n).read_text()
-            examples = re.findall(r'<textarea(?! id="exit")[^>]*>(.*?)</textarea>',page,re.S)
+            examples = re.findall(r'<textarea(?! id="(?:exit|recallAnswer)")[^>]*>(.*?)</textarea>',page,re.S)
             traces = json.loads(re.search(r'const traces = (.*);',page)[1])
             self.assertEqual(len(examples),len(pins))
             self.assertEqual(len(traces),len(pins))
@@ -110,13 +111,16 @@ class CoursePacks(TestCase):
                 self.assertIn('exit ticket',sheet.lower())
                 if n!=1:
                     self.assertEqual(sheet,printable(path,f'{n:03}'))
-                if n<13:
+                source=(ROOT/f'lessons/src/class_{n:03}.md').read_text() if n>=13 else ''
+                if n<13 or source.startswith('---\nformat: deep\n'):
                     self.assertIn('Recall · 2 minutes',page)
+                    self.assertIn('id="recallCard"',page)
+                    self.assertIn('id="checkRecall"',page)
+                    self.assertNotIn('recallKey',sheet)
                     self.assertIn('independent practice',page.lower())
                     self.assertIn('id="saveExit"',page)
                     self.assertNotIn('Run box',page)
                     continue
-                source=(ROOT/f'lessons/src/class_{n:03}.md').read_text()
                 slots=[(int(a),int(b)) for a,b in re.findall(r'^## (\d+)–(\d+) min',source,re.M)]
                 self.assertEqual(len(slots),6)
                 self.assertEqual(slots[0][0],0)

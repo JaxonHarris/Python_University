@@ -19,17 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L046 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L046 · Building classes with type</h1>
-<p>Tuesday, Feb 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall where attributes live</h2>
-<p>A printed label says East M7. Which part could a whole branch share, and which part belongs to one item? Sketch a class with a branch attribute and a code set in its initializer. Today you will build that same kind of class from a dictionary and identify exactly when an instance appears.</p>
-<h2>3–8 min · Read the two forms of type</h2>
-<p>With one argument, <code>type(value)</code> reports the object's class. With three, <code>type(name, bases, namespace)</code> creates a class. Supply a name string, a tuple of base classes and a dictionary of attributes. The dictionary can contain ordinary functions. Accessing one through an instance binds that instance as the first argument. This is how a separately written function can become a method.</p>
-<h2>8–16 min · Make a branch label</h2>
-<p>Meridian Library has a fixed list of approved branch names. Trace the code in three steps. Mark the line that makes a class, the one that makes a label and the one that retrieves a bound method.</p>
+<div>
+  <p>Python University · Pack 16 · Lesson 046 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 046: Building classes with type</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_046_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Feb 23, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 027 (class and instance attributes), Lesson 028 (inheritance and <code>__init__</code>) and Lesson 045 (decorator factories). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell the two forms of <code>type</code> apart: one argument reports a class, three arguments create one.</li>
+    <li>Build a class from a name, a tuple of bases and a dictionary of attributes.</li>
+    <li>Explain how a function written outside any class becomes a bound method.</li>
+    <li>Spot the missing comma that turns <code>(Label,)</code> into plain <code>Label</code>.</li>
+    <li>Make one class per branch in a loop, without the loop-variable trap.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 045, what does the expression <code>frame("desk")</code> produce? If a function decorated with <code>@frame("desk")</code> is then called three times, how many times does <code>make desk</code> print?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a class for each branch</h2>
+  <p>A printed label says <code>East M7</code>. Every label from the East branch shares the branch, <code>East</code>, while the code, <code>M7</code>, belongs to one item. In Lesson 027 terms, the branch could be a <strong>class attribute</strong> and the code an <strong>instance attribute</strong> set in <code>__init__</code>. Sketch that class before you read on.</p>
+  <p>Meridian Library has a fixed list of approved branch names, and wants one label class per branch without writing a <code>class</code> statement for each one. Today you'll build that kind of class from a dictionary, with one call to <code>type</code>, and identify exactly when a class appears and when an instance appears.</p>
+  <h2>1 · Two forms of type</h2>
+  <p>With <strong>one</strong> argument, <code>type(value)</code> reports the object's class: <code>type("M7")</code> is <code>str</code>. With <strong>three</strong> arguments, <code>type(name, bases, namespace)</code> creates a brand-new class:</p>
+  <ul>
+    <li><code>name</code> is a string, and becomes the class's <code>__name__</code>.</li>
+    <li><code>bases</code> is a tuple of parent classes: <code>(Label,)</code> means one parent, <code>Label</code>.</li>
+    <li><code>namespace</code> is a dictionary of class attributes. Its values can be data, such as a branch name, or ordinary functions.</li>
+  </ul>
+  <p>A <code>class</code> statement does the same job for you: Python collects the body's names into a namespace, then builds the class from the name, the bases and that namespace. Lesson 048 shows where that step can be customized.</p>
+  <p>A function stored in a class's namespace becomes a method. When you look it up through an instance, Python <strong>binds</strong> that instance as the first argument, <code>self</code>. So a function written outside any class can still become a method.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>type("Label", (), {})</code> return?</p>
+      <span class="opt">A new class named <code>Label</code>, with <code>object</code> as its only base</span>
+      <span class="opt">The string <code>"Label"</code></span>
+      <span class="opt">An instance of a class named <code>Label</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>ticket</code> was made by calling a class. What does <code>type(ticket)</code> return?</p>
+      <span class="opt">That class</span>
+      <span class="opt">A new copy of that class</span>
+      <span class="opt">The class's name, as a string</span>
+      
+    </div>
+  <h2>2 · Make a branch label</h2>
+  <p>Mark three lines in the code below: the one that makes a class, the one that makes a label and the one that looks up a bound method. Then predict all three printed lines.</p>
 <pre>class Label:
     def __init__(self, code):
         self.code = code
@@ -42,16 +84,98 @@ print(type(ticket) is EastLabel, type(EastLabel) is type)
 print(ticket.show(), isinstance(ticket, Label))
 fields["branch"] = "West"
 print(EastLabel.branch)</pre>
-<p>Both identity checks succeed. The new class inherits Label's initializer. Python supplies ticket when calling show. The class still says East after the dictionary entry changes because type copied the namespace. Objects inside that dictionary can still be shared.</p>
-<h2>16–21 min · Diagnose a missing comma</h2>
-<p>Replace <code>(Label,)</code> with <code>(Label)</code> in a scratch copy. Predict the failure before running. Parentheses alone group an expression. The comma makes a one-element tuple. Restore it, then give EastLabel a second instance. Change one code and show why the second instance keeps its own value.</p>
-<h2>21–28 min · Build two classes</h2>
-<p>Write a function that accepts a trusted branch string and returns a new subclass of Label with that branch and show. Generate Hill and Lake in a loop. Check both results after the loop. Reading self.branch avoids a method that closes over one changing loop variable. Explain when a single class taking branch as an instance argument would be simpler.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name one inherited attribute and one newly supplied attribute. Explain why calling type with three arguments created no ticket.</p>
-<p>Save your answer as <code>lesson_046_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The <code>type</code> line makes a class, and nothing else: no label exists yet. <code>EastLabel("M7")</code> makes the first label. <code>EastLabel</code> has no initializer of its own, so Python finds <code>Label.__init__</code> through the bases, and it sets <code>code</code> on the new instance. <code>ticket.show</code> finds <code>render</code> in the class and binds <code>ticket</code> as <code>self</code>, so <code>self.branch</code> comes from the class and <code>self.code</code> from the instance.</p>
+  <p>Both identity checks print <code>True</code>: <code>ticket</code> is an <code>EastLabel</code>, and <code>EastLabel</code> is itself an object whose type is <code>type</code>. The last line still prints <code>East</code> after the dictionary entry changes, because <code>type</code> <strong>copied</strong> the namespace into the new class. The copy is shallow: a list stored in <code>fields</code> would still be shared by the dictionary and the class.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After <code>fields["branch"] = "West"</code>, what would <code>ticket.show()</code> return?</p>
+      <span class="opt"><code>East M7</code>: the class kept its own copy of the namespace</span>
+      <span class="opt"><code>West M7</code></span>
+      <span class="opt">An <code>AttributeError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>When <code>ticket.show()</code> runs, where does <code>render</code> find <code>self.branch</code>?</p>
+      <span class="opt">On the class: <code>ticket</code> has no <code>branch</code> of its own</span>
+      <span class="opt">On the instance, set by <code>__init__</code></span>
+      <span class="opt">In the <code>fields</code> dictionary, read again at each call</span>
+      
+    </div>
+  <h2>3 · Diagnose a missing comma</h2>
+  <p>In a scratch copy, replace <code>(Label,)</code> with <code>(Label)</code>, and predict the failure before you run it. Parentheses on their own only group an expression, so <code>(Label)</code> is just the class <code>Label</code>. The <strong>comma</strong> is what makes a one-element tuple. <code>type</code> checks its second argument and raises <code>TypeError</code>, saying that the argument must be a tuple.</p>
+  <p>Restore the comma, then give <code>EastLabel</code> a second instance with its own code. Change one label's code and print both: each call to <code>__init__</code> set <code>code</code> on its own <code>self</code>, so the other label keeps its value.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Without the comma, what is <code>(Label)</code>?</p>
+      <span class="opt">The class <code>Label</code> itself, inside grouping parentheses</span>
+      <span class="opt">A tuple holding <code>Label</code></span>
+      <span class="opt">An empty tuple</span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>second = EastLabel("K2")</code> added, what does <code>ticket.code = "M8"</code> change?</p>
+      <span class="opt">Only <code>ticket</code>: <code>second.code</code> is still <code>K2</code></span>
+      <span class="opt">Both labels, because they share a class</span>
+      <span class="opt">Nothing: <code>code</code> belongs to the class</span>
+      
+    </div>
+  <h2>4 · Worked example: classes made in a loop</h2>
+  <p>The approved branches arrive as a list. This loop makes one class per branch, each with two methods: <code>show</code> reads <code>self.branch</code>, and <code>late</code> reads the loop variable <code>branch</code> directly. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: classes made in a loop, two ways to write show
+class Label:
+    def __init__(self, code):
+        self.code = code
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/functions.html#type">Python Built-in Functions · type</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def render(self):
+    return f&quot;{self.branch} {self.code}&quot;
+
+made = []
+for branch in [&quot;Hill&quot;, &quot;Lake&quot;, &quot;Bay&quot;]:
+    def late(self):
+        return f&quot;{branch} {self.code}&quot;
+    fields = {&quot;branch&quot;: branch, &quot;show&quot;: render, &quot;late&quot;: late}
+    made.append(type(branch + &quot;Label&quot;, (Label,), fields))
+
+for cls in made:
+    label = cls(&quot;A1&quot;)
+    print(cls.__name__, label.show(), &quot;|&quot;, label.late())
+print(made[0] is made[1], issubclass(made[2], Label))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Each pass makes a new class, so <code>made[0] is made[1]</code> is <code>False</code>, and every class still inherits from <code>Label</code>. <code>show</code> gives the right branch, because each class keeps its own <code>branch</code> in its namespace. <code>late</code> reads the variable <code>branch</code> when it's <strong>called</strong>, not when it's defined, and by then the loop has finished with <code>branch</code> set to <code>Bay</code>. That's the trap in today's FAQ reading, and reading <code>self.branch</code> avoids it.</p>
+  <p>Now add <code>"Pier"</code> to the end of the list, and predict all five lines before you run it.</p>
+  <h2>5 · Classes from type on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which call creates a class instead of reporting one?</p>
+      <span class="opt"><code>type("HillLabel", (Label,), {"branch": "Hill"})</code></span>
+      <span class="opt"><code>type(ticket)</code></span>
+      <span class="opt"><code>type(EastLabel)</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it gives you</th></tr>
+    <tr><td><code>type(value)</code></td><td>the class of <code>value</code></td></tr>
+    <tr><td><code>type(name, bases, namespace)</code></td><td>a new class, built from a copy of the namespace</td></tr>
+    <tr><td><code>(Label,)</code></td><td>a one-element tuple; the comma makes the tuple</td></tr>
+    <tr><td><code>EastLabel("M7")</code></td><td>a new instance of <code>EastLabel</code></td></tr>
+    <tr><td><code>ticket.show()</code></td><td><code>render</code>, called with <code>ticket</code> as <code>self</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong><code>type(name, bases, namespace)</code> is a <code>class</code> statement written as a call. Give it a real tuple of bases, and let methods reach shared data through <code>self</code>.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that accepts a trusted branch string and returns a new subclass of <code>Label</code> with that branch and <code>show</code>. Generate Hill and Lake in a loop, then check both results after the loop: because <code>show</code> reads <code>self.branch</code>, no method depends on the changing loop variable. Explain when a single class that takes the branch as an instance argument would be simpler.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name one attribute that <code>EastLabel</code> inherited and one that it was newly given. Explain why calling <code>type</code> with three arguments created no ticket.</strong> Save your answer to <code>submissions/lesson_046_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/functions.html#type"><code>type</code></a> in the built-in functions. Read the three-argument form, and what the name, the bases tuple and the dictionary each become. Then read the Python FAQ entry <a href="https://docs.python.org/3/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result">Why do lambdas defined in a loop with different values all return the same result?</a> Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-019, a branch label factory, is due <strong>Fri Feb 26, 11:59 p.m. CT</strong>; its <code>make_label</code> builds on today's practice. On Wed Feb 24, continue with <a href="class_047.html">Lesson 047: cooperative subclass hooks</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/functions.html#type">Python Built-in Functions · type</a></p>
+</div>
+
+
+</body></html>

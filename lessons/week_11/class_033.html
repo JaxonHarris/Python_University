@@ -1,30 +1,113 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L033 · Command-line arguments</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L033 · Command-line arguments</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 11</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L033 · Command-line arguments</h1>
-<p>Wednesday, Feb 03, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the entry point</h2>
-<p>Why should a program wait until its main function runs before reading commands from a user? Today you will define a command-line interface, predict how text becomes a number and test a command without reopening Terminal.</p>
-<h2>3–8 min · Describe the inputs</h2>
-<p>A command-line interface lets the caller supply values when launching a program. The standard library module <code>argparse</code> can turn the words after the script name into named attributes. A positional argument gets its meaning from its place. An option begins with a flag such as <code>--minimum</code>.</p>
-<p>Use a parser for the input rules. Keep the calculation separate so another program can call it without supplying command-line words.</p>
-<h2>8–15 min · Rehearse a command</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 11 · Lesson 033 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 033: Command-line arguments</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_033_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Feb 3, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 032 (reading records and converting text fields), Lesson 031 (modules and the <code>__main__</code> guard) and Lesson 030 (reporting a broken rule). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a <strong>command-line interface</strong> is, and tell a <strong>positional</strong> argument from an <strong>option</strong>.</li>
+    <li>Define arguments with <code>argparse</code>, including a type conversion and a default.</li>
+    <li>Rehearse a command by passing a list of strings to <code>main</code>, before using real arguments.</li>
+    <li>Tell a <strong>conversion</strong> error apart from a broken <strong>rule</strong>, and report each one clearly.</li>
+    <li>Keep the calculation apart from the parser, so other code can reuse it.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;quot&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 032, why does <code>csv.reader</code> keep <code>Bay, East</code> in one field when <code>line.split(",")</code> breaks it apart?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The writer put <strong>quotes</strong> around the field because it contains a comma, and the reader understands that quoting, so the comma inside the quotes isn't treated as a separator. <code>split(",")</code> treats every comma alike and ignores the quotes.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: check a delivery from Terminal</h2>
+  <p>A clerk wants to check one delivery without editing any code: type the branch and the count when launching the program, and get an answer. Recall Lesson 031: why should a program wait until its <code>main</code> function runs before it reads anything from the user?</p>
+  <p>Because importing the file must stay quiet. A program that read its inputs at the top level would do so even when another file only wanted one of its functions. Today you'll define a command-line interface, predict how its text becomes a number, and test a command without reopening Terminal.</p>
+  <h2>1 · Describe the inputs</h2>
+  <p>A <strong>command-line interface</strong> lets the caller supply values when launching a program, as in <code>python3 delivery.py "Bay East" 2 --minimum 2</code>. The standard library module <code>argparse</code> turns the words after the script name into named attributes.</p>
+  <ul>
+    <li>A <strong>positional</strong> argument gets its meaning from its place: the first word is the branch, the second is the count.</li>
+    <li>An <strong>option</strong> begins with a flag such as <code>--minimum</code>. It can usually be left out, and then it takes a default.</li>
+  </ul>
+  <p>Let the parser handle the input rules. Keep the calculation in its own function, so another program can call it without supplying command-line words.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>In <code>python3 delivery.py Hill 3 --minimum 4</code>, which word is an option's flag?</p>
+      <span class="opt" data-correct="1"><code>--minimum</code></span>
+      <span class="opt"><code>Hill</code></span>
+      <span class="opt"><code>3</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>How does a positional argument get its meaning?</p>
+      <span class="opt" data-correct="1">From its place among the words after the script name</span>
+      <span class="opt">From a flag in front of it</span>
+      <span class="opt">From its type</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Rehearse a command</h2>
 <pre>import argparse
 def qualifies(count, minimum):
     return count &gt;= minimum
@@ -40,41 +123,208 @@ def main(argv):
 if __name__ == "__main__":
     main(["Bay East", "2"])
     main(["Hill", "3", "--minimum", "3"])</pre>
-<p>The first call uses the default. Expect <code>Bay East False</code> then <code>Hill True</code>. The strings in each list stand for the arguments after the script name. A space inside one string stays part of one argument. Conversion by <code>type=int</code> accepts negative integers too, so the program checks that rule separately.</p>
-<h2>15–20 min · Switch to real arguments</h2>
-<p>Save as <code>delivery.py</code>. Replace both calls inside the guard with one indented <code>main(None)</code>. Passing None to parse_args reads the program's actual arguments. Try <code>python3 delivery.py --help</code> and then <code>python3 delivery.py "Bay East" 2 --minimum 2</code>. The quotes keep the branch together. What changed at the threshold?</p>
-<h2>20–28 min · Separate two errors</h2>
-<p>Try the counts <code>many</code> and <code>-2</code> in separate runs. Which error comes from conversion? Which reaches your rule? The default parser reports an invalid argument and stops that run. Now add an optional <code>--unit</code> with <code>choices=["books", "kits"]</code> and a default of <code>"books"</code>. Display the chosen unit. Test both allowed values and one typo.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write a list of argument strings that represents a branch with a space, a count of zero and a minimum of zero. Predict the result and explain why importing the file should never parse those arguments.</p>
-<p>Save your answer as <code>lesson_033_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.parse_args">Python Standard Library · ArgumentParser.parse_args</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_033_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first call leaves out <code>--minimum</code>, so it uses the default, 3. Expect <code>Bay East False</code>, then <code>Hill True</code>. Each list of strings stands for the words after the script name. A space inside one string stays part of <strong>one</strong> argument, which is how <code>Bay East</code> arrives as a single branch.</p>
+  <p><code>type=int</code> converts the count's text to a number. It would accept <code>-2</code> as well, so the program checks that rule itself and reports a break with <code>parser.error</code>, which prints a usage message and stops the run.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What would <code>main(["Lake", "5", "--minimum", "6"])</code> print?</p>
+      <span class="opt" data-correct="1"><code>Lake False</code></span>
+      <span class="opt"><code>Lake True</code></span>
+      <span class="opt"><code>Lake 5 6</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What type does <code>args.count</code> have after parsing?</p>
+      <span class="opt" data-correct="1"><code>int</code>, because of <code>type=int</code></span>
+      <span class="opt"><code>str</code>, as it was typed</span>
+      <span class="opt"><code>float</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Switch to real arguments</h2>
+  <p>Save the code as <code>delivery.py</code>. Replace both calls inside the guard with one indented line, <code>main(None)</code>. Passing <code>None</code> to <code>parse_args</code> makes it read the program's <strong>actual</strong> arguments.</p>
+  <p>Try <code>python3 delivery.py --help</code> first: <code>argparse</code> writes the usage message for you, from your <code>add_argument</code> lines. Then try <code>python3 delivery.py "Bay East" 2 --minimum 2</code>. The quotes keep the branch together in the shell, just as one string did in the list. What changed at the threshold?</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>What does <code>python3 delivery.py "Bay East" 2 --minimum 2</code> print?</p>
+      <span class="opt" data-correct="1"><code>Bay East True</code>, because 2 meets a minimum of 2</span>
+      <span class="opt"><code>Bay East False</code></span>
+      <span class="opt">An error, because the branch has a space in it</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Without the quotes, <code>python3 delivery.py Bay East 2</code> gives the parser three words. What happens?</p>
+      <span class="opt" data-correct="1"><code>East</code> lands in the count's place, so the conversion fails and the run stops</span>
+      <span class="opt">It prints <code>Bay East False</code></span>
+      <span class="opt">The parser joins <code>Bay</code> and <code>East</code> for you</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: what the parser makes</h2>
+  <p>Here is the parser on its own, given three lists of words. The middle list puts the option <strong>first</strong>. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: what the parser makes from each list of words
+import argparse
+
+parser = argparse.ArgumentParser(description="Check one delivery")
+parser.add_argument("branch")
+parser.add_argument("count", type=int)
+parser.add_argument("--minimum", type=int, default=3)
+
+for words in [["Bay East", "2"], ["--minimum", "1", "Oak", "4"], ["Lake", "-2"]]:
+    args = parser.parse_args(words)
+    print(args.branch, args.count, args.minimum, type(args.count))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Every count arrives as an <code>int</code>, because <code>type=int</code> converted the text. The option can come before the positional words: the parser matches it by its flag, not by its place. And <code>-2</code> passes the conversion, because it's a perfectly good integer, so only the program's own rule, in <code>main</code>, can reject it.</p>
+  <p>Now add <code>["Pine", "many"]</code> as a fourth list, predict what happens, then run it. Which lines still print, and where does the error message come from?</p>
+  <h2>5 · Command lines on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Which run reaches the program's own nonnegative rule: <code>delivery.py Hill many</code> or <code>delivery.py Hill -2</code>?</p>
+      <span class="opt" data-correct="1"><code>Hill -2</code>: it converts to an <code>int</code>, then breaks the rule</span>
+      <span class="opt"><code>Hill many</code></span>
+      <span class="opt">Both of them</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>Meaning</th></tr>
+    <tr><td>positional</td><td><code>parser.add_argument("branch")</code></td><td>its meaning comes from its place</td></tr>
+    <tr><td>converted</td><td><code>parser.add_argument("count", type=int)</code></td><td>text becomes an <code>int</code>, or the run stops with a usage error</td></tr>
+    <tr><td>option</td><td><code>parser.add_argument("--minimum", type=int, default=3)</code></td><td>named by its flag; uses the default when left out</td></tr>
+    <tr><td>rehearse</td><td><code>main(["Hill", "3"])</code></td><td>a list of strings stands in for the real words</td></tr>
+    <tr><td>real run</td><td><code>main(None)</code> inside the guard</td><td>reads the program's actual arguments</td></tr>
+    <tr><td>your own rule</td><td><code>parser.error("counts must be nonnegative")</code></td><td>reports a broken rule and stops the run</td></tr>
+  </table>
+  <p>The rule for the day: <strong>let the parser turn words into typed values, check your own rules after parsing, and keep the calculation in a plain function.</strong></p>
+  <p><strong>Independent practice</strong> Run <code>delivery.py</code> with the counts <code>many</code> and <code>-2</code> in separate runs, and read each error message. Then add an optional <code>--unit</code> with <code>choices=["books", "kits"]</code> and a default of <code>"books"</code>, and display the chosen unit. Test both allowed values and one typo.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write a list of argument strings that represents a branch with a space, a count of zero and a minimum of zero. Predict the result, and explain why importing the file should never parse those arguments.</strong> Save your answer to <code>submissions/lesson_033_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>ArgumentParser.parse_args</strong> in the <code>argparse</code> documentation at <a href="https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.parse_args">docs.python.org/3/library/argparse.html</a>. Read the start of that section and its examples; the rest of the page is reference to come back to. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-014 is due <strong>Thu Feb 4, 11:59 p.m. CT</strong>; its <code>main</code> uses <code>argparse</code> like today's. The Pack 11 lab, a branch delivery report built from a CSV file and command-line options, and the Pack 11 quiz are on <strong>Sat Mar 6</strong>. Pack 12 starts on Thu Feb 4 with <a href="../week_12/class_034.html">Lesson 034: type hints and validation</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser.parse_args">Python Standard Library · ArgumentParser.parse_args</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "033";
+  const traces = ["Bay East 2 3 <class 'int'>\nOak 4 1 <class 'int'>\nLake -2 3 <class 'int'>\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 33, "total": 147, "pack": 11, "guide": "lessons/week_11/README.md", "prev": {"short": "L032", "title": "L032 · Paths and CSV records", "path": "lessons/week_11/class_032.html"}, "next": {"short": "L034", "title": "L034 · Type hints and validation", "path": "lessons/week_12/class_034.html"}, "task": {"short": "Homework HW-014", "path": "lessons/week_11/hw_014.py"}} replaced by that lesson's place in the course. */

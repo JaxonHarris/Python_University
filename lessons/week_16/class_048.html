@@ -1,30 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L048 · Metaclasses and class keywords</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L048 · Metaclasses and class keywords</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 16</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L048 · Metaclasses and class keywords</h1>
-<p>Thursday, Feb 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a class option</h2>
-<p>A parent receives branch through <code>__init_subclass__</code>. What would happen if every option reached object? Meridian now wants to reserve an attribute and supply it before any parent hook can inspect the new class. Today you will trace that earlier step.</p>
-<h2>3–8 min · Locate the metaclass</h2>
-<p>A metaclass is the class of a class. Python usually uses type. For an ordinary class statement Python selects a compatible metaclass, prepares a namespace and runs the class body in it. The metaclass then receives the name, bases, populated namespace and extra class keywords. Its <code>__new__</code> can check that namespace before delegating to type. The special metaclass selection keyword itself stays out of the subclass hooks.</p>
-<h2>8–17 min · Stamp the namespace</h2>
-<p>Predict which message comes first. Identify which layer consumes edition and which consumes branch.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 16 · Lesson 048 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 048: Metaclasses and class keywords</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_048_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Feb 25, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 047 (cooperative subclass hooks), Lesson 046 (building classes with type) and Lesson 039 (<code>super()</code> and the method resolution order). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a metaclass is: the class of a class.</li>
+    <li>Write a metaclass <code>__new__</code> that checks and edits a class namespace before the class exists.</li>
+    <li>Trace the class body, the metaclass and a parent hook in order.</li>
+    <li>Say which layer consumes each class keyword, and why <code>metaclass=</code> reaches neither.</li>
+    <li>Choose between a parent hook and a metaclass for a rule.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;TypeError|type error|error|raise|fail|reject|exception&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 047, what happens when a class keyword that no hook takes reaches <code>object.__init_subclass__</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>object.__init_subclass__</code> accepts <strong>no</strong> keyword arguments, so an option that no hook takes, such as a misspelled <code>colour="blue"</code>, raises <strong><code>TypeError</code></strong> while the <code>class</code> statement runs, and the class is never created.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: reserve a field</h2>
+  <p>A parent receives <code>branch</code> through <code>__init_subclass__</code>, but by the time that hook runs, the class already exists. Meridian now wants to <strong>reserve</strong> an attribute named <code>stamp</code>, so that no card class can define its own, and to supply it from an <code>edition</code> keyword before any parent hook can inspect the new class.</p>
+  <p>That means acting one step earlier than Lesson 047's hooks. Today you'll trace that earlier step.</p>
+  <h2>1 · Locate the metaclass</h2>
+  <p>A <strong>metaclass</strong> is the class of a class. For ordinary classes it is <code>type</code>: <code>type(Branch)</code> is <code>type</code>, just as <code>type(ticket)</code> was <code>EastLabel</code> in Lesson 046. For a <code>class</code> statement, Python:</p>
+  <ul>
+    <li>picks a compatible metaclass, from a <code>metaclass=</code> keyword or from the bases,</li>
+    <li>prepares a namespace and runs the class body in it,</li>
+    <li>calls the metaclass with the name, the bases, the filled namespace and the other class keywords.</li>
+  </ul>
+  <p>A metaclass that subclasses <code>type</code> can override <code>__new__</code> to check that namespace <strong>before</strong> delegating to <code>type.__new__</code>, which builds the class. The <code>metaclass=</code> keyword itself is consumed by Python's machinery, so neither <code>__new__</code> nor any subclass hook receives it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What is the metaclass of an ordinary class such as <code>class Label:</code>?</p>
+      <span class="opt" data-correct="1"><code>type</code></span>
+      <span class="opt"><code>object</code></span>
+      <span class="opt">It has none</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which class keyword does Python keep for itself, so that no hook receives it?</p>
+      <span class="opt" data-correct="1"><code>metaclass=</code></span>
+      <span class="opt"><code>edition=</code></span>
+      <span class="opt"><code>branch=</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Stamp the namespace</h2>
+  <p>Predict which message comes first. Identify which layer consumes <code>edition</code>, and which consumes <code>branch</code>.</p>
 <pre>class Stamp(type):
     def __new__(mcls, name, bases, namespace, *, edition, **options):
         print("before", name)
@@ -42,41 +127,216 @@ class Branch:
 class Card(Branch, metaclass=Stamp, edition=2, branch="Bay"):
     print("body")
 print(type(Card).__name__, Card().branch)</pre>
-<p>The body prints first. Stamp writes the edition before delegating. During that delegation type creates Card and triggers the parent hook, which already sees 2. Stamp then finishes. The final line reports Stamp and Bay. Forward the original namespace intact, including any special entries Python supplies for methods using super.</p>
-<h2>17–22 min · Break the contract</h2>
-<p>Add <code>stamp = 9</code> in Card's body. Does the parent hook run? Restore the example, then remove <code>**options</code> from the delegation call only. Trace why the required branch disappears. Repair the call before continuing.</p>
-<h2>22–28 min · Decide who owns a rule</h2>
-<p>Require edition to be a positive integer, excluding booleans. Add validation before delegation. Predict and check results for True, zero and 3. Record which definitions reach the hook. If the only requirement were to save a branch name on future subclasses, explain how a parent hook alone could do it.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give the type of Card and the type of Card(). Name the precise operation during which Branch sees the new class.</p>
-<p>Save your answer as <code>lesson_048_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#creating-the-class-object">Python Data Model · Creating the class object</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_048_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The body runs first, so <code>body</code> prints before anything else. Then Python calls <code>Stamp</code>: its <code>__new__</code> takes <code>edition</code>, prints <code>before Card</code> and writes the edition into the namespace <strong>before</strong> delegating. During that delegation, <code>type</code> creates <code>Card</code> and triggers the parent hook, which takes <code>branch</code> and already sees a stamp of 2. Then <code>Stamp</code> finishes with <code>after Card</code>, and the final line reports <code>Stamp</code> and <code>Bay</code>.</p>
+  <p>Always forward the original namespace, edited but intact: Python may have put special entries in it, such as the one that lets <code>super()</code> work inside the class's methods.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>If <code>Card</code>'s body printed <code>"body end"</code> on a second line, where would it appear?</p>
+      <span class="opt" data-correct="1">Right after <code>body</code>, before <code>before Card</code></span>
+      <span class="opt">After <code>after Card</code></span>
+      <span class="opt">Between <code>hook 2</code> and <code>after Card</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What happens if <code>Stamp</code> writes <code>namespace["stamp"] = edition</code> after its <code>super().__new__(...)</code> call instead of before it?</p>
+      <span class="opt" data-correct="1">The hook fails with <code>AttributeError</code>: <code>Card</code> has no <code>stamp</code> yet when the hook runs</span>
+      <span class="opt"><code>hook 2</code> prints, slightly later</span>
+      <span class="opt"><code>hook None</code> prints</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Break the contract</h2>
+  <p>Add <code>stamp = 9</code> to <code>Card</code>'s body. Does the parent hook run? Restore the example, then remove <code>**options</code> from the delegation call only, and trace why the required <code>branch</code> disappears. Repair the call before you continue.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With <code>stamp = 9</code> in the body, which lines print before the error?</p>
+      <span class="opt" data-correct="1"><code>body</code> and <code>before Card</code></span>
+      <span class="opt"><code>body</code>, <code>before Card</code> and <code>hook 9</code></span>
+      <span class="opt">None</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Without <code>**options</code> in the delegation call, what goes wrong?</p>
+      <span class="opt" data-correct="1"><code>Branch</code>'s hook is called without <code>branch</code>, and raises <code>TypeError</code></span>
+      <span class="opt"><code>Card</code> is created without a branch</span>
+      <span class="opt"><code>Stamp</code> raises <code>ValueError</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: who sees which keyword</h2>
+  <p>Each layer now prints the keywords it can see. <code>Mini</code> subclasses <code>Card</code> and names no metaclass. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: who sees which class keyword
+class Stamp(type):
+    def __new__(mcls, name, bases, namespace, *, edition, **options):
+        print("Stamp sees", name, edition, sorted(options))
+        namespace["stamp"] = edition
+        return super().__new__(mcls, name, bases, namespace, **options)
+
+class Branch:
+    def __init_subclass__(cls, *, branch, **options):
+        print("Branch sees", cls.__name__, branch, sorted(options))
+        super().__init_subclass__(**options)
+        cls.branch = branch
+
+class Card(Branch, metaclass=Stamp, edition=2, branch="Bay"):
+    pass
+
+class Mini(Card, edition=3, branch="Pier"):
+    pass
+
+for cls in [Card, Mini]:
+    print(cls.__name__, type(cls).__name__, cls.stamp, cls.branch)
+print(issubclass(Stamp, type), isinstance(Mini, type))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>Stamp</code> sees <code>branch</code> among the options it forwards, but never <code>metaclass</code>: Python consumed that keyword itself. <code>Branch</code> sees nothing left over, so <code>object</code> receives nothing. <code>Mini</code> names no metaclass, yet <code>Stamp</code> runs again: Python picks the metaclass from the bases, and <code>Card</code>'s metaclass is <code>Stamp</code>. The last line shows that <code>Stamp</code> is a kind of <code>type</code>, so <code>Mini</code> is still an ordinary class in every other way.</p>
+  <p>Now delete <code>edition=3</code> from <code>Mini</code>'s header. Predict which layer complains, and whether any line about <code>Mini</code> prints.</p>
+  <h2>5 · Metaclasses on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Why does <code>Stamp.__new__</code> check the namespace before calling <code>super().__new__</code>?</p>
+      <span class="opt" data-correct="1">So a bad class is rejected before <code>type</code> builds it and runs the parent hooks</span>
+      <span class="opt">Because <code>type.__new__</code> empties the namespace</span>
+      <span class="opt">Because <code>__new__</code> can't raise an error after delegating</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Layer</th><th>Receives</th><th>Today's job</th></tr>
+    <tr><td>class body</td><td>a fresh namespace</td><td>runs first and fills the namespace</td></tr>
+    <tr><td><code>Stamp.__new__</code></td><td>name, bases, namespace and <code>edition</code></td><td>reserves <code>stamp</code> and fills it in</td></tr>
+    <tr><td><code>Branch.__init_subclass__</code></td><td>the new class and <code>branch</code></td><td>saves <code>branch</code> on the class</td></tr>
+    <tr><td><code>object.__init_subclass__</code></td><td>whatever is left</td><td>must receive nothing</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a metaclass checks the namespace before the class exists, and a parent hook works on the class once it does. Every layer forwards the options it doesn't own.</strong></p>
+  <p><strong>Independent practice</strong> Require <code>edition</code> to be a positive integer, excluding booleans, and add the validation before delegation. Predict and check the results for <code>True</code>, <code>0</code> and <code>3</code>, and record which definitions reach the hook. If the only requirement were to save a branch name on future subclasses, explain how a parent hook alone could do it.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give the type of <code>Card</code> and the type of <code>Card()</code>. Name the precise operation during which <code>Branch</code> sees the new class.</strong> Save your answer to <code>submissions/lesson_048_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/reference/datamodel.html#creating-the-class-object">Creating the class object</a> in the Python data model. Find the numbered steps that <code>type.__new__</code> runs after it creates the class object, and the paragraph on how it copies the namespace. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-019, the branch label factory, is due <strong>Fri Feb 26, 11:59 p.m. CT</strong>. The Pack 16 lab, a Meridian card registry built with a metaclass and cooperative hooks, and the Pack 16 quiz are on <strong>Sat Apr 10</strong>. Pack 17 starts on Fri Feb 26 with <a href="../week_17/class_049.html">Lesson 049: search, match and fullmatch</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#creating-the-class-object">Python Data Model · Creating the class object</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "048";
+  const traces = ["Stamp sees Card 2 ['branch']\nBranch sees Card Bay []\nStamp sees Mini 3 ['branch']\nBranch sees Mini Pier []\nCard Stamp 2 Bay\nMini Stamp 3 Pier\nTrue True\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 48, "total": 147, "pack": 16, "guide": "lessons/week_16/README.md", "prev": {"short": "L047", "title": "L047 · Cooperative subclass hooks", "path": "lessons/week_16/class_047.html"}, "next": {"short": "L049", "title": "L049 · Search, match and fullmatch", "path": "lessons/week_17/class_049.html"}, "task": {"short": "Homework HW-019", "path": "lessons/week_16/hw_019.py"}} replaced by that lesson's place in the course. */

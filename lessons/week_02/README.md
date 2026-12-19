@@ -40,7 +40,7 @@ their own; the links are for checking your understanding against the source.
 |---|---|---|---|
 | HW-003 | Mon Dec 28, 11:59 p.m. CT | 30 min | [`hw_003.py`](hw_003.py) — conditions, boolean logic & validation. |
 | Weekend Lab | Sat Jan 2 | 60–90 min, flexible | [`lab_week_02.py`](lab_week_02.py) — Build a "movie rating" program with a validated age input. |
-| Week 2 Quiz | Sat Jan 2 after the lab | 30 min, timed, closed-book | [`quiz_week_02.md`](quiz_week_02.md) — 10 questions. No notes, no browser tabs. |
+| Week 2 Quiz | Sat Jan 2 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_02.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_02.md). |
 
 Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit all ten quiz responses together after the timer stops.
 

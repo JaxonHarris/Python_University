@@ -1,0 +1,277 @@
+{
+ "pack": 10,
+ "title": "Inheritance and exceptions",
+ "notes": [
+  "Use a fresh copy of this setup for each of Q1–6."
+ ],
+ "setup": "class Box:\n    def __init__(self):\n        self.items = []\n    def title(self):\n        return \"box\"\n    def ticket(self):\n        return self.title() + \" ready\"\n\nclass Drop(Box):\n    def title(self):\n        return \"night \" + super().title()\n    def __len__(self):\n        return len(self.items)\n    def __str__(self):\n        return self.title() + \" \" + str(len(self))\n\nd = Drop()",
+ "groups": {
+  "Inheritance": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Special methods": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Exceptions": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Inheritance",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Inherited initializer",
+     "prompt": "Which initializer supplies `items`, and why does `Drop` have access to it?",
+     "parts": [
+      {
+       "label": "Initializer",
+       "check": "patterns",
+       "patterns": [
+        "box"
+       ],
+       "sample": "Box.__init__"
+      },
+      {
+       "label": "Why Drop has it",
+       "explain": true
+      }
+     ],
+     "model": "`Box.__init__`. `Drop` defines no initializer, so it inherits the one from `Box`."
+    },
+    {
+     "id": "Q2",
+     "title": "Method lookup",
+     "prompt": "Predict `d.ticket()` and identify the first `title` method it calls.",
+     "parts": [
+      {
+       "label": "d.ticket()",
+       "check": "exact",
+       "accept": [
+        "night box ready"
+       ]
+      },
+      {
+       "label": "First title method called",
+       "check": "patterns",
+       "patterns": [
+        "drop"
+       ],
+       "sample": "Drop.title"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`night box ready`. The inherited `ticket` calls `self.title()`, which finds `Drop.title` first; that calls `Box.title` through `super()`."
+    },
+    {
+     "id": "Q3",
+     "title": "Calling yourself",
+     "prompt": "What goes wrong if the call to `super().title()` is changed to `self.title()`?",
+     "parts": [
+      {
+       "label": "What goes wrong",
+       "check": "patterns",
+       "patterns": [
+        "recursionerror|recursion error|recursion limit|infinite|forever|never (stops|ends)"
+       ],
+       "sample": "RecursionError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`self.title()` finds `Drop.title` again, which calls itself without end until `RecursionError`."
+    }
+   ]
+  },
+  {
+   "title": "Special methods",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "String and length",
+     "prompt": "After `d.items.append(\"A\")`, what does `print(d)` display? Trace the count.",
+     "parts": [
+      {
+       "label": "Printed text",
+       "check": "exact",
+       "accept": [
+        "night box 1"
+       ]
+      },
+      {
+       "label": "Trace the count",
+       "explain": true
+      }
+     ],
+     "model": "`night box 1`. `__str__` calls `len(self)`, which returns the length of `items`: 1."
+    },
+    {
+     "id": "Q5",
+     "title": "Truth and identity",
+     "prompt": "For a fresh `d`, predict `bool(d)` and `d is None`. Explain the difference.",
+     "parts": [
+      {
+       "label": "bool(d)",
+       "check": "exact",
+       "accept": [
+        "False"
+       ]
+      },
+      {
+       "label": "d is None",
+       "check": "exact",
+       "accept": [
+        "False"
+       ]
+      },
+      {
+       "label": "The difference",
+       "explain": true
+      }
+     ],
+     "model": "`False` and `False`. An empty `Drop` has length 0, so it is falsy, but the object exists, so it isn't `None`."
+    },
+    {
+     "id": "Q6",
+     "title": "A bad length",
+     "prompt": "Someone returns `\"0\"` from the length method. What rule does this break, and what should the empty result be?",
+     "parts": [
+      {
+       "label": "Correct empty result",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(integer\\s+)?0\\s*$|^\\s*int(eger)?\\s*0\\s*$"
+       ],
+       "sample": "0"
+      },
+      {
+       "label": "Rule broken",
+       "explain": true
+      }
+     ],
+     "model": "`__len__` must return a non-negative integer. Return `0`, not the string `\"0\"`."
+    }
+   ]
+  },
+  {
+   "title": "Exceptions",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Skip bad input",
+     "prompt": "Trace the output. Which line causes the exception?",
+     "code": "for text in [\"3\", \"?\", \"1\"]:\n    try:\n        n = int(text)\n    except ValueError:\n        print(\"skip\")\n    else:\n        print(n + 1)",
+     "parts": [
+      {
+       "label": "Output, one line per print",
+       "check": "tokens",
+       "accept": [
+        "4 skip 2"
+       ]
+      },
+      {
+       "label": "Line that raises",
+       "check": "patterns",
+       "patterns": [
+        "int\\(\\s*text\\s*\\)|int\\(\\s*[\"']\\?[\"']\\s*\\)|n\\s*=\\s*int"
+       ],
+       "sample": "n = int(text)"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`4`, `skip`, `2`. `int(\"?\")` raises `ValueError`, so that pass prints `skip` and skips `else`."
+    },
+    {
+     "id": "Q8",
+     "title": "One handler for the loop",
+     "prompt": "Move `try` outside the entire loop in Q7, keeping the conversion and success print inside the loop and a single handler afterward. What is the output now, and why?",
+     "parts": [
+      {
+       "label": "Output, one line per print",
+       "check": "tokens",
+       "accept": [
+        "4 skip"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Only `4` and `skip`. The exception leaves the whole loop, and control resumes after the handler, so `\"1\"` is never processed."
+    },
+    {
+     "id": "Q9",
+     "title": "Guard a slot",
+     "prompt": "Write a guard that raises `ValueError` if an integer `slot` is outside 0 through 3 inclusive. Give a failing boundary example.",
+     "parts": [
+      {
+       "label": "Your guard",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "(if\\s+not\\s*\\(?\\s*0\\s*<=\\s*slot\\s*<=\\s*3\\s*\\)?|if\\s+slot\\s*<\\s*0\\s+or\\s+slot\\s*>\\s*3|if\\s+slot\\s*>\\s*3\\s+or\\s+slot\\s*<\\s*0)\\s*:",
+        "raise\\s+ValueError"
+       ],
+       "sample": "if not 0 <= slot <= 3:\n    raise ValueError(\"invalid slot\")"
+      },
+      {
+       "label": "Failing boundary example",
+       "check": "patterns",
+       "patterns": [
+        "(^|\\D)(-\\s*1|4)(\\D|$)"
+       ],
+       "sample": "4"
+      }
+     ],
+     "model": "`if not 0 <= slot <= 3: raise ValueError(\"invalid slot\")`. Either `-1` or `4` fails at the boundary."
+    },
+    {
+     "id": "Q10",
+     "title": "Missing or empty",
+     "prompt": "A reader returns `None` for a missing file and an empty list for an empty file. Write the condition that detects only the missing file, and name the exception the reader should handle.",
+     "parts": [
+      {
+       "label": "Condition",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(if\\s+)?\\w+\\s+is\\s+None\\s*:?\\s*$"
+       ],
+       "sample": "if rows is None:"
+      },
+      {
+       "label": "Exception to handle",
+       "check": "patterns",
+       "patterns": [
+        "filenotfounderror"
+       ],
+       "sample": "FileNotFoundError"
+      },
+      {
+       "label": "Why not a truth check",
+       "explain": true
+      }
+     ],
+     "model": "`if rows is None:`, and handle `FileNotFoundError`. A truth check like `if not rows:` would also catch the empty list."
+    }
+   ]
+  }
+ ]
+}

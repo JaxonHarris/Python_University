@@ -1,30 +1,113 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L029 · Readable objects and length</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L029 · Readable objects and length</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 10</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L029 · Readable objects and length</h1>
-<p>Thursday, Jan 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a method result</h2>
-<p>What does a label method return? How is that different from printing the label inside the method? Today you will make a custom object work with <code>str</code> and <code>len</code> and predict its truth value when empty.</p>
-<h2>3–8 min · Speak the caller's language</h2>
-<p>Python gives certain method names a special role. The double underscores on both ends explain the nickname “dunder”. Define these methods on the class. Use the familiar built-in functions at the call site.</p>
-<p>When asked for a readable description, <code>__str__</code> must return a string. When asked for a size, <code>__len__</code> must return a nonnegative integer. Decide what one unit means before you write the code. A cart containing three tags could hold many more than three individual book pages.</p>
-<h2>8–15 min · Predict three columns</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 10 · Lesson 029 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 029: Readable objects and length</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_029_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jan 28, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 028 (subclasses, overriding and <code>super()</code>), Lesson 026 (methods that return a result) and Lesson 024 (<code>RecursionError</code> from a call that never stops). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a <strong>dunder</strong> method is, and how Python calls it for you.</li>
+    <li>Write <code>__str__</code> so <code>print</code> and <code>str()</code> show a readable description.</li>
+    <li>Write <code>__len__</code> so <code>len()</code> works, after deciding what one unit means.</li>
+    <li>Predict an object's <strong>truth value</strong> from its length, and tell empty apart from absent with <code>is None</code>.</li>
+    <li>Trace the chain of calls behind printing an object.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;self|kit.s|kit\\.label|overrid|own version|first&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 028, <code>ticket</code> is defined only on <code>Item</code>. Why does <code>Kit("K2", 3).ticket()</code> still show the kit's piece count?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Inside the inherited <code>ticket</code>, <code>self</code> is still the <strong>kit</strong> that received the call. So <code>self.label()</code> finds <code>Kit.label</code> first, and that override adds the piece count to the base label it gets from <code>super().label()</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a cart that explains itself</h2>
+  <p>A desk volunteer prints a cart object and sees something like <code>&lt;__main__.Cart object at 0x7f3a...&gt;</code>. That's no help to anyone. Recall Lesson 028: what does a <code>label</code> method return, and how is that different from printing the label inside the method?</p>
+  <p><code>label</code> <strong>returns</strong> a string for the caller to use; printing inside it would show text and hand back <code>None</code>. Today you'll make a custom object work with the built-in functions <code>str</code> and <code>len</code>, and predict its truth value when it's empty.</p>
+  <h2>1 · Speak the caller's language</h2>
+  <p>Python gives certain method names a special role. The double underscores at both ends explain the nickname <strong>dunder</strong>, short for "double underscore". You define these methods on the class, but you don't call them by name. You use the familiar built-in functions, and Python calls the method for you.</p>
+  <ul>
+    <li><code>print(cart)</code> and <code>str(cart)</code> ask for a readable description, so Python calls <code>cart.__str__()</code>, which must <strong>return</strong> a string.</li>
+    <li><code>len(cart)</code> asks for a size, so Python calls <code>cart.__len__()</code>, which must return a whole number, zero or more.</li>
+  </ul>
+  <p>Decide what one unit means before you write the code. A cart holding three tags could hold far more than three individual pages.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Which call makes Python run <code>cart.__len__()</code>?</p>
+      <span class="opt" data-correct="1"><code>len(cart)</code></span>
+      <span class="opt"><code>cart.len()</code></span>
+      <span class="opt"><code>print(cart)</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>What must <code>__str__</code> do with its description?</p>
+      <span class="opt" data-correct="1">Return it, as a string</span>
+      <span class="opt">Print it</span>
+      <span class="opt">Store it in <code>self.text</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Predict three columns</h2>
 <pre>class Cart:
     def __init__(self):
         self.tags = []
@@ -36,41 +119,214 @@ cart = Cart()
 print(cart, len(cart), bool(cart))
 cart.tags.append("K4")
 print(cart, len(cart), bool(cart))</pre>
-<p>Expect <code>Cart count 0 0 False</code> followed by <code>Cart count 1 1 True</code>. Printing asks for text. The text calculation asks for the cart's length. That method asks for the length of a different object, the list. Trace this last step carefully. Calling <code>len(self)</code> inside this length method would start the same question over again.</p>
-<h2>15–20 min · Empty or absent?</h2>
-<p>Without a custom <code>__bool__</code>, Python can use length for a truth check. A cart with zero tags still exists even though <code>if cart</code> skips its body. Use <code>cart is None</code> when you need to distinguish absence from emptiness. A length method alone supplies no instructions for looping through tags. Loop over <code>cart.tags</code> here.</p>
-<h2>20–28 min · Count the work</h2>
-<p>Write a <code>Tray</code> with a list of synthetic request IDs. Its length counts all requests including repeats. Its string displays only the count and a short caption. Try an empty tray, then add the same request twice. Save <code>str(tray)</code> in a variable, add another request and print both the saved string and the tray. Explain why the counts differ.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe the chain of calls behind printing an empty tray. Why would printing a caption inside its string method and returning nothing break the caller's expectation?</p>
-<p>Save your answer as <code>lesson_029_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#object.__len__">Python Data Model · object.__len__</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_029_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Expect <code>Cart count 0 0 False</code>, then <code>Cart count 1 1 True</code>. Printing asks for text, so Python calls <code>__str__</code>. The text needs the cart's length, so <code>len(self)</code> calls <code>__len__</code>. That method asks for the length of a <strong>different</strong> object, the list <code>self.tags</code>. Trace that last step carefully: writing <code>len(self)</code> inside <code>__len__</code> would ask the same question again and again, and Python would stop it with <code>RecursionError</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>After two more tags are appended, what does <code>print(cart)</code> show?</p>
+      <span class="opt" data-correct="1"><code>Cart count 3</code></span>
+      <span class="opt"><code>Cart count 1</code></span>
+      <span class="opt"><code>['K4', ...]</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Inside <code>__len__</code>, what would <code>return len(self)</code> do?</p>
+      <span class="opt" data-correct="1">Call <code>__len__</code> again and again, until Python raises <code>RecursionError</code></span>
+      <span class="opt">Return the number of tags</span>
+      <span class="opt">Return 0</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Empty or absent?</h2>
+  <p>Without a custom <code>__bool__</code> method, Python uses the length for a truth check: a length of 0 is false, and anything else is true. So <code>if cart:</code> skips its body for an empty cart, but an empty cart still <strong>exists</strong>. When a variable might hold <code>None</code> instead of a cart, test <code>cart is None</code> to tell absence from emptiness.</p>
+  <p>A length method doesn't let you loop over a cart: <code>for tag in cart:</code> raises <code>TypeError</code>, because <code>Cart</code> gives Python no instructions for looping. Loop over <code>cart.tags</code> instead.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>For an empty cart, what does <code>if cart: print("busy")</code> do?</p>
+      <span class="opt" data-correct="1">Prints nothing: an empty cart counts as false</span>
+      <span class="opt">Prints <code>busy</code>, because the cart exists</span>
+      <span class="opt">Raises <code>TypeError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p><code>cart</code> holds an empty <code>Cart</code>. What is <code>cart is None</code>?</p>
+      <span class="opt" data-correct="1"><code>False</code>: an empty cart isn't the same as no cart</span>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>TypeError</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: the calls behind the built-ins</h2>
+  <p>This copy of <code>Cart</code> prints a line whenever a dunder method starts. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: watch Python call the dunder methods for you
+class Cart:
+    def __init__(self):
+        self.tags = []
+    def __len__(self):
+        print("  __len__ runs")
+        return len(self.tags)
+    def __str__(self):
+        print("  __str__ runs")
+        return "Cart count " + str(len(self))
+
+cart = Cart()
+print(cart)
+if cart:
+    print("busy")
+else:
+    print("empty")
+cart.tags.append("K4")
+cart.tags.append("K4")
+print(len(cart), bool(cart))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Every built-in on the outside became a dunder call on the inside. <code>print</code> asked <code>__str__</code> for text, and <code>__str__</code> asked <code>__len__</code> for the count. <code>if cart:</code> and <code>bool(cart)</code> both asked <code>__len__</code>, because the class has no <code>__bool__</code>. The same tag appended twice counts twice: this length counts entries, repeats included.</p>
+  <p>Now add a <code>__bool__</code> method that prints <code>"  __bool__ runs"</code> and returns <code>True</code>, and predict which lines change before you run it.</p>
+  <h2>5 · Dunder methods on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Which method should a <code>Tray</code> class define so that <code>len(tray)</code> works?</p>
+      <span class="opt" data-correct="1"><code>__len__</code></span>
+      <span class="opt"><code>len</code></span>
+      <span class="opt"><code>__length__</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>You write</th><th>Python calls</th><th>Must return</th></tr>
+    <tr><td><code>print(cart)</code> or <code>str(cart)</code></td><td><code>cart.__str__()</code></td><td>a string</td></tr>
+    <tr><td><code>len(cart)</code></td><td><code>cart.__len__()</code></td><td>a whole number, 0 or more</td></tr>
+    <tr><td><code>if cart:</code> or <code>bool(cart)</code></td><td><code>cart.__bool__()</code> if the class has one, otherwise <code>cart.__len__()</code></td><td><code>True</code> or <code>False</code>, or a length</td></tr>
+    <tr><td><code>cart is None</code></td><td>no method: it checks identity</td><td><code>True</code> only when there is no cart at all</td></tr>
+  </table>
+  <p>The rule for the day: <strong>use the built-ins on the outside and define the dunders on the inside. <code>__str__</code> and <code>__len__</code> must return their answers, and empty isn't the same as <code>None</code>.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>Tray</code> that holds a list of synthetic request IDs. Its length counts every request, repeats included; its string shows only the count and a short caption. Try an empty tray, then add the same request twice. Save <code>str(tray)</code> in a variable, add another request, and print both the saved string and the tray. Why do the counts differ?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe the chain of calls behind printing an empty tray. Why would printing a caption inside its string method, and returning nothing, break the caller's expectation?</strong> Save your answer to <code>submissions/lesson_029_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entries for <a href="https://docs.python.org/3/reference/datamodel.html#object.__len__"><code>object.__len__</code></a> and <a href="https://docs.python.org/3/reference/datamodel.html#object.__str__"><code>object.__str__</code></a> in the Python data model reference. They're short but formal: read them for what each method must return. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-013 is due <strong>Mon Feb 1, 11:59 p.m. CT</strong>; its <code>__len__</code> and <code>__str__</code> tasks match today's. On Fri Jan 29, finish the pack with <a href="class_030.html">Lesson 030: raising and catching exceptions</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#object.__len__">Python Data Model · object.__len__</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "029";
+  const traces = ["  __str__ runs\n  __len__ runs\nCart count 0\n  __len__ runs\nempty\n  __len__ runs\n  __len__ runs\n2 True\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 29, "total": 147, "pack": 10, "guide": "lessons/week_10/README.md", "prev": {"short": "L028", "title": "L028 · Inheritance and overriding", "path": "lessons/week_10/class_028.html"}, "next": {"short": "L030", "title": "L030 · Raising and catching exceptions", "path": "lessons/week_10/class_030.html"}, "task": null} replaced by that lesson's place in the course. */

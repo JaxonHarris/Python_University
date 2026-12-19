@@ -72,7 +72,7 @@ PRIVATE.update({'tools/exam_page.py','tools/exam_template.tmpl','checks/test_pap
 for paper in PAPERS:
     PRIVATE.update({f'lessons/src/{paper}.json',f'instructor/keys/{paper}.md'})
 PRIVATE.update({'instructor/keys/opening_practicals.md','checks/test_pack_audit.py','checks/early_browser.py'})
-PRIVATE.update({'tools/packs.py','tools/study_lesson.py','checks/test_packs.py'})
+PRIVATE.update({'tools/packs.py','tools/study_lesson.py','tools/pack_quiz.py','checks/test_packs.py'})
 PUBLIC.add('lessons/labcheck.py')
 PRIVATE.add('checks/test_labs.py')
 for number,(hw,_) in enumerate(PACKS,1):
@@ -80,6 +80,9 @@ for number,(hw,_) in enumerate(PACKS,1):
     PRIVATE.add('instructor/keys/'+w+'_keys.md')
     for file in ['README.md',f'hw_{hw:03}.py',f'lab_{w}.py',f'check_lab_{w}.py',f'quiz_{w}.md',f'flashcards_{w}.tsv']:
         PUBLIC.add('lessons/'+w+'/'+file)
+    if (ROOT/'lessons'/w/f'quiz_{w}.html').exists():
+        PUBLIC.add(f'lessons/{w}/quiz_{w}.html')
+        PRIVATE.add(f'lessons/src/quiz_{number:02}.json')
     # Worked lab copies and the files submitted with them stay private.
     PRIVATE.update(p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'instructor/labs'/f'lab_{w}').glob('*'))
                    if p.is_file())

@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L032 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L032 · Paths and CSV records</h1>
-<p>Tuesday, Feb 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a delimiter</h2>
-<p>A delivery comes from a branch named <code>Bay, East</code>. Why might splitting every line on a comma create a third column? Today you will write two CSV records and recover the original names and numeric counts.</p>
-<h2>3–8 min · Decide what a path means</h2>
-<p><code>Path</code> represents a location. Making a Path does not create a file. A relative path such as <code>Path("deliveries.csv")</code> is interpreted from the working directory when opened. Check <code>Path.cwd()</code> before you run. You can join a folder and filename with <code>folder / "deliveries.csv"</code> when folder is a Path.</p>
-<p>Use a new practice folder. Mode <code>"x"</code> creates a file only if that name is free. A repeat run raises <code>FileExistsError</code> to protect your first copy. Use a fresh filename if you repeat the demonstration.</p>
-<h2>8–15 min · Round-trip two records</h2>
+<div>
+  <p>Python University · Pack 11 · Lesson 032 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 032: Paths and CSV records</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_032_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Feb 2, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 031 (importing modules), Lesson 030 (<code>try</code> and <code>except ValueError</code>) and Lessons 010–011 (reading and writing files, and splitting lines). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Name a file with a <code>Path</code>, and say what a relative path is relative to.</li>
+    <li>Create a file only if its name is still free, with mode <code>"x"</code>.</li>
+    <li>Write rows with <code>csv.writer</code> and read them back with <code>csv.reader</code>, including a field that contains a comma.</li>
+    <li>Take the header with <code>next(reader, None)</code>, and convert a field from text before doing arithmetic.</li>
+    <li>Explain why splitting lines on commas yourself breaks on quoted fields.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 031, why does a module's demonstration go inside <code>if __name__ == "__main__":</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a comma inside a name</h2>
+  <p>A delivery report arrives from a branch named <code>Bay, East</code>. Recall Lesson 010, where you split each line of a file on a separator. Why might splitting every line on a comma create a third column?</p>
+  <p>Because the comma inside <code>Bay, East</code> looks exactly like a separator: <code>"Bay, East,4".split(",")</code> gives three pieces. Today you'll write two records with Python's <code>csv</code> module, which protects that comma with quotes, and recover the original names and numeric counts.</p>
+  <h2>1 · Decide what a path means</h2>
+  <p>A <code>Path</code>, from the <code>pathlib</code> module, represents a <strong>location</strong>. Making one doesn't create a file. A <strong>relative</strong> path such as <code>Path("deliveries.csv")</code> is interpreted from the <strong>working directory</strong>, the folder you launched Python from, when the file is opened. Check <code>Path.cwd()</code> if you're unsure where that is. When <code>folder</code> is a <code>Path</code>, <code>folder / "deliveries.csv"</code> joins a folder and a filename.</p>
+  <p>Use a new practice folder. Mode <code>"x"</code> creates a file only if that name is free. Run the same code a second time and <code>open</code> raises <code>FileExistsError</code>, which protects your first copy. Use a fresh filename if you repeat the demonstration.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>Path("deliveries.csv")</code> do on its own?</p>
+      <span class="opt">Names a location; no file is created</span>
+      <span class="opt">Creates an empty file</span>
+      <span class="opt">Opens the file for reading</span>
+      
+    </div>
+    <div class="q">
+      <p>A program opens <code>deliveries.csv</code> with mode <code>"x"</code>, and that file already exists. What happens?</p>
+      <span class="opt"><code>FileExistsError</code>: mode <code>"x"</code> refuses to replace a file</span>
+      <span class="opt">The file is overwritten</span>
+      <span class="opt">The new rows are added to the end</span>
+      
+    </div>
+  <h2>2 · Round-trip two records</h2>
 <pre>from pathlib import Path
 import csv
 path = Path("deliveries.csv")
@@ -43,16 +78,96 @@ with path.open(encoding="utf-8", newline="") as source:
     print(next(reader, None))
     for row in reader:
         print(row, int(row[1]) + 1)</pre>
-<p>The first line shows the two column names. The next line contains <code>['Bay, East', '4']</code> and 5. Hill's count becomes 1 in the calculation. The file still holds the original counts. Empty newline handling lets the CSV module manage line endings.</p>
-<h2>15–20 min · Read what was written</h2>
-<p>Inspect the file in a plain text editor. Find the quotes that protect the comma. The reader removes the surrounding CSV quotes and returns strings. The call <code>next(reader, None)</code> consumes the header or returns None if no record exists. A header alone leaves zero rows for the loop.</p>
-<h2>20–28 min · Validate a delivery</h2>
-<p>Copy just the reading part with its imports and path into a second file. Verify the header equals <code>["branch", "count"]</code>. Before indexing each data row, check its length is two. Convert the second field inside a ValueError handler. Track how many rows you skip. Try a short row and a nonnumeric count in a practice copy. Check that later valid records survive.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why the comma in Bay, East stays inside one field and why adding 1 requires a conversion. Which comparison would catch a swapped header?</p>
-<p>Save your answer as <code>lesson_032_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first print shows the two column names, taken with <code>next(reader, None)</code>. The next line is <code>['Bay, East', '4'] 5</code>: the comma stayed inside one field, and the count came back as the <strong>text</strong> <code>'4'</code>, so it needs <code>int()</code> before you can add 1. Hill's count becomes 1 in the calculation, but the file still holds the original 0.</p>
+  <p>Opening the file with <code>newline=""</code> lets the <code>csv</code> module manage line endings itself; its documentation asks for that when writing and when reading.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>row[1]</code> hold for the Bay, East row?</p>
+      <span class="opt">The text <code>'4'</code></span>
+      <span class="opt">The number <code>4</code></span>
+      <span class="opt"><code>' East'</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Why does the program write <code>int(row[1]) + 1</code> rather than <code>row[1] + 1</code>?</p>
+      <span class="opt">The reader returns text, and adding a number to text raises <code>TypeError</code></span>
+      <span class="opt"><code>int</code> rounds the count</span>
+      <span class="opt"><code>row[1]</code> is <code>None</code></span>
+      
+    </div>
+  <h2>3 · Read what was written</h2>
+  <p>Open <code>deliveries.csv</code> in a plain text editor. You'll see <code>"Bay, East",4</code>: the writer put <strong>quotes</strong> around the field that contains a comma, so a reader can tell that comma apart from the separators. The reader removes those quotes and returns every field as a string.</p>
+  <p>The call <code>next(reader, None)</code> takes <strong>one</strong> row from the reader: here, the header. If the file had no rows at all, it would return <code>None</code> instead of raising an error. Once the header is taken, the <code>for</code> loop sees only the data rows, so a file that holds just a header gives the loop nothing to do.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The file holds only the header line. What does the <code>for</code> loop print?</p>
+      <span class="opt">Nothing: <code>next</code> already took the only row</span>
+      <span class="opt">The header again</span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+    <div class="q">
+      <p>The file is completely empty. What does <code>next(reader, None)</code> return?</p>
+      <span class="opt"><code>None</code></span>
+      <span class="opt"><code>[]</code></span>
+      <span class="opt">It raises an error</span>
+      
+    </div>
+  <h2>4 · Worked example: two ways to read one file</h2>
+  <p>This version writes the same rows with mode <code>"w"</code>, so you can run it again, then reads the file twice: once by splitting each line yourself, once with <code>csv.reader</code>. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a quoted comma, read two ways
+from pathlib import Path
+import csv
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/csv.html#csv.reader">Python Standard Library · csv.reader</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+path = Path(&quot;deliveries_demo.csv&quot;)
+with path.open(&quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as out:
+    writer = csv.writer(out)
+    writer.writerow([&quot;branch&quot;, &quot;count&quot;])
+    writer.writerow([&quot;Bay, East&quot;, 4])
+    writer.writerow([&quot;Hill&quot;, 0])
+
+for line in path.read_text(encoding=&quot;utf-8&quot;).splitlines():
+    print(line, &quot;-&gt;&quot;, line.split(&quot;,&quot;))
+with path.open(encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as source:
+    for row in csv.reader(source):
+        print(row)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The quotes really are in the file, as Section 3 said. Splitting the line yourself treats every comma alike, so the Bay, East row comes apart into three pieces, with the quote marks stuck to them. <code>csv.reader</code> understands the quoting and returns the two fields the writer started with, both as text.</p>
+  <p>Now add the row <code>["Lake", "2, maybe"]</code> to the writer, and predict both readings of it before you run it.</p>
+  <h2>5 · CSV files on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>folder</code> is <code>Path("returns")</code>. What does <code>folder / "deliveries.csv"</code> give?</p>
+      <span class="opt">A path to <code>deliveries.csv</code> inside the <code>returns</code> folder</span>
+      <span class="opt">A number, the result of a division</span>
+      <span class="opt"><code>TypeError</code>, because you can't divide by text</span>
+      
+    </div>
+  <table>
+    <tr><th>Step</th><th>Code</th><th>Remember</th></tr>
+    <tr><td>name a file</td><td><code>path = Path("deliveries.csv")</code></td><td>relative to the working directory</td></tr>
+    <tr><td>create it once</td><td><code>path.open("x", encoding="utf-8", newline="")</code></td><td><code>FileExistsError</code> if the name is taken</td></tr>
+    <tr><td>write a row</td><td><code>writer.writerow(["Bay, East", 4])</code></td><td>a comma inside a field gets quoted</td></tr>
+    <tr><td>read rows</td><td><code>csv.reader(source)</code></td><td>every field comes back as text</td></tr>
+    <tr><td>take the header</td><td><code>next(reader, None)</code></td><td><code>None</code> if there are no rows at all</td></tr>
+    <tr><td>use a count</td><td><code>int(row[1])</code></td><td>convert before any arithmetic</td></tr>
+  </table>
+  <p>The rule for the day: <strong>let the <code>csv</code> module handle commas and quotes, and convert each field from text yourself.</strong></p>
+  <p><strong>Independent practice</strong> Copy just the reading part, with its imports and path, into a second file. Check that the header equals <code>["branch", "count"]</code>. Before indexing each data row, check that its length is two. Convert the second field inside a <code>ValueError</code> handler, and count the rows you skip. Try a short row and a non-numeric count in a practice copy, and check that later valid records survive.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why the comma in Bay, East stays inside one field, and why adding 1 needs a conversion. Which comparison would catch a swapped header?</strong> Save your answer to <code>submissions/lesson_032_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/csv.html#csv.reader"><code>csv.reader</code></a> in the <code>csv</code> documentation, then <a href="https://docs.python.org/3/library/pathlib.html#pathlib.Path.open"><code>Path.open</code></a> in <code>pathlib</code>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-014 is due <strong>Thu Feb 4, 11:59 p.m. CT</strong>. On Wed Feb 3, finish the pack with <a href="class_033.html">Lesson 033: command-line arguments</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/csv.html#csv.reader">Python Standard Library · csv.reader</a></p>
+</div>
+
+
+</body></html>

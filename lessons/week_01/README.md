@@ -40,7 +40,7 @@ their own; the links are for checking your understanding against the source.
 | HW-001 | Submitted and passed | 20–30 min | From Lesson 001. `submissions/hw_001/hw_001.py` |
 | HW-002 | Mon Dec 21, 11:59 p.m. CT | 30 min | [`hw_002.py`](hw_002.py) — types, arithmetic & variables. |
 | Weekend Lab | Sat Dec 26 | 60–90 min, flexible | [`lab_week_01.py`](lab_week_01.py) — Build & debug a small "unit converter" program. |
-| Week 1 Quiz | Sat Dec 26 after the lab | 30 min, timed, closed-book | [`quiz_week_01.md`](quiz_week_01.md) — 10 questions. No notes, no browser tabs. |
+| Week 1 Quiz | Sat Dec 26 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_01.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_01.md). |
 
 Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit all ten quiz responses together after the timer stops.
 

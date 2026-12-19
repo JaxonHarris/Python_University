@@ -1,84 +1,357 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L013 · List aliases and shallow copies</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L013 · List aliases and shallow copies</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 05</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L013 · List aliases and shallow copies</h1>
-<p>Tuesday, Jan 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Predict a change</h2>
-<p>Meridian Library records the book IDs in a return bin before a second shift arrives. Yesterday's file is safe on disk, but the team also needs an unchanged list in memory. Recall what assignment did when two names referred to the same number. Will it work the same way when you add an item to a list?</p>
-<p>By the end, draw which names share a list, preserve a snapshot of a flat list and explain the limit of a shallow copy. Start with your L012 distinction between returning a value and printing it.</p>
-<h2>3–9 min · Two names for one list</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 5 · Lesson 013 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 013: List aliases and shallow copies</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_013_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jan 5, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 012 (<code>def</code>, parameters, <code>return</code> vs <code>print</code>, functions feeding functions) and Lesson 003 (assignment binds a name to a value). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Draw a <strong>name → object</strong> diagram for any short list program and use it to predict output.</li>
+    <li>Tell <strong>rebinding</strong> a name (<code>working = [...]</code>) apart from <strong>mutating</strong> a list (<code>working.append(...)</code>).</li>
+    <li>Keep an unchanged snapshot of a flat list with <code>.copy()</code> and explain why <code>=</code> does not copy.</li>
+    <li>Explain the limit of a <strong>shallow</strong> copy: inner lists are still shared.</li>
+    <li>Write a function that returns a new list and leaves the caller's list alone.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;none&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 012, what does a function hand back when it has no <code>return</code> line?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>None</code>. A function with no <code>return</code> line still hands back a value, and that value is <code>None</code>, so <code>x = f()</code> stores <code>None</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: one bin, two clipboards</h2>
+  <p>Pack 5 moves to <strong>Meridian Library</strong>, a fictional branch network. All IDs, branches and events in this course are <strong>synthetic</strong>. Every evening the return desk scans each book dropped in the bin. The scans arrive as a list of book IDs, in order, and a repeated ID matters: it means a book was <strong>scanned twice</strong>, which the desk counts as a separate event.</p>
+  <p>Tonight a second shift arrives at 8 p.m. The supervisor wants two things: a <strong>working list</strong> the new shift can add to, and an <strong>unchanged snapshot</strong> of what the first shift recorded. You'll try the obvious approach first, watch it fail, and learn why.</p>
+  <p>The tool for the whole lesson is a diagram. Write each <strong>name</strong> on the left. Draw each <strong>list object</strong> as a rectangle on the right. Draw an <strong>arrow</strong> from a name to the object it refers to. Every question tonight is answered by asking: <em>which rectangle does this arrow point to, and did the rectangle change or did the arrow move?</em></p>
+  <h2>1 · Two names for one list</h2>
+  <p>Here is the obvious way to make a "second copy":</p>
 <pre>start = ["B7", "B2"]
 working = start
 working.append("B5")
 print(start)
 print(working)</pre>
-<p>On paper, draw one rectangle containing two IDs. Draw an arrow from each name to that rectangle. The assignment binds a second name to the existing list. Both names are aliases. Appending changes the contents of that one rectangle, so both prints include B5.</p>
-<p>Now replace the append line with <code>working = ["B5"]</code>. Draw a second rectangle. Move only the arrow from working. This assignment changes which list working names. Predict the two printouts and check your drawing.</p>
-<h2>9–15 min · Preserve an earlier state</h2>
+  <p><code>working = start</code> does <strong>not</strong> build a new list. Assignment binds a name to an object that already exists. After that line there is <strong>one rectangle</strong> with <strong>two arrows</strong> pointing at it. The two names are <strong>aliases</strong>. <code>.append</code> changes the contents of that one rectangle, so both prints show <code>['B7', 'B2', 'B5']</code>. The first shift's record has been changed, even though no line mentions <code>start</code> after the assignment.</p>
+  <p>This is the same rule you used with numbers in Pack 1. <code>x = 5</code> then <code>y = x</code> gives two arrows to one <code>5</code>. Numbers can't change in place, so it never mattered. Lists <strong>can</strong> change in place, so now it matters a great deal.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p><code>a = ["P"]</code>, then <code>b = a</code>, then <code>b.append("Q")</code>. What does <code>print(a)</code> show?</p>
+      <span class="opt"><code>['P']</code>, because only <code>b</code> was changed</span>
+      <span class="opt" data-correct="1"><code>['P', 'Q']</code>, because <code>a</code> and <code>b</code> are arrows to the same list</span>
+      <span class="opt">An error, because a list can't have two names</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>How many list objects exist after <code>a = ["P"]</code> and <code>b = a</code>?</p>
+      <span class="opt" data-correct="1">One, with two names pointing at it</span>
+      <span class="opt">Two, one for each name</span>
+      <span class="opt">Zero until something is appended</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Rebinding moves an arrow; mutating changes a box</h2>
+  <p>Now change one line. Replace the append with a new assignment:</p>
+<pre>start = ["B7", "B2"]
+working = start
+working = ["B5"]
+print(start)
+print(working)</pre>
+  <p><code>["B5"]</code> builds a <strong>new rectangle</strong>, and <code>working = ...</code> <strong>moves the arrow</strong> from the old list to the new one. Nothing happened to the old rectangle, so <code>start</code> still prints <code>['B7', 'B2']</code> and <code>working</code> prints <code>['B5']</code>.</p>
+  <p>Keep both moves on a card beside you:</p>
+  <table>
+    <tr><th>Code</th><th>What it does to the diagram</th><th>Other names see it?</th></tr>
+    <tr><td><code>working = ["B5"]</code></td><td>builds a new box, moves <code>working</code>'s arrow</td><td>No</td></tr>
+    <tr><td><code>working.append("B5")</code></td><td>changes the box <code>working</code> points to</td><td>Yes, every alias</td></tr>
+    <tr><td><code>working[0] = "B9"</code></td><td>replaces one slot inside that box</td><td>Yes, every alias</td></tr>
+  </table>
+  <p>A name followed by <code>=</code> moves an arrow. A dot method like <code>.append</code>, or an index assignment like <code>working[0] = ...</code>, changes the box.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p><code>a = ["P"]</code>, <code>b = a</code>, <code>b = ["Q"]</code>. What does <code>print(a, b)</code> show?</p>
+      <span class="opt"><code>['Q'] ['Q']</code></span>
+      <span class="opt" data-correct="1"><code>['P'] ['Q']</code>, because <code>b = ["Q"]</code> moved only <code>b</code>'s arrow</span>
+      <span class="opt"><code>['P', 'Q'] ['Q']</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p><code>a = ["P", "R"]</code>, <code>b = a</code>, <code>b[0] = "Z"</code>. What does <code>print(a)</code> show?</p>
+      <span class="opt"><code>['P', 'R']</code>, because index assignment builds a new list</span>
+      <span class="opt" data-correct="1"><code>['Z', 'R']</code>, because index assignment changes the shared box</span>
+      <span class="opt">An error, because you can't assign to an index</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Preserve an earlier state with <code>.copy()</code></h2>
+  <p>To keep the first shift's record, you need a <strong>second rectangle</strong> with the same contents. That is what <code>.copy()</code> does:</p>
 <pre>received = ["R8", "R3"]
 snapshot = received.copy()
 received.append("R4")
 received[0] = "R9"
 print(snapshot)
 print(received)</pre>
-<p>A copy has its own outer list. At first both lists hold references to the same strings. Appending a string or replacing a slot in received leaves the snapshot's slots alone. The first line therefore shows R8 and R3. The second shows R9, R3 and R4. Removing the call to copy would lose both pieces of history.</p>
-<p>A common mistake is to assign the result of append back to the list name. Append changes the list in place and returns <code>None</code>. If the variable now prints None, look for that assignment before examining the loop.</p>
-<h2>15–21 min · Find the shared inner list</h2>
+  <p><code>.copy()</code> builds a new outer list whose slots point to the same strings. Now there are two rectangles and each name has its own. Appending to <code>received</code> and replacing its first slot change only <code>received</code>'s rectangle. The output is <code>['R8', 'R3']</code> then <code>['R9', 'R3', 'R4']</code>. Delete <code>.copy()</code> and both lines would show the changes, and the history would be gone.</p>
+  <p>Two other spellings build the same kind of copy: <code>list(received)</code> and <code>received[:]</code>. Use whichever reads best. This course uses <code>.copy()</code> because the name says what it does.</p>
+  <p>A common mistake: <code>received = received.append("R4")</code>. <code>.append</code> changes the list in place and <strong>returns <code>None</code></strong> (Lesson 012: no <code>return</code>, so <code>None</code>). The assignment then moves <code>received</code>'s arrow to <code>None</code>, and the list is lost. If a list variable suddenly prints <code>None</code>, look for this line first.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p><code>ids = ["A1"]</code>, then <code>ids = ids.append("A2")</code>. What does <code>print(ids)</code> show?</p>
+      <span class="opt"><code>['A1', 'A2']</code></span>
+      <span class="opt" data-correct="1"><code>None</code>, because <code>.append</code> returns <code>None</code> and the name was rebound to it</span>
+      <span class="opt"><code>['A1']</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p><code>log = ["T1", "T2"]</code>, <code>keep = log.copy()</code>, <code>log.append("T3")</code>. What is <code>len(keep)</code>?</p>
+      <span class="opt" data-correct="1"><code>2</code>, because <code>keep</code> is a separate outer list</span>
+      <span class="opt"><code>3</code>, because the copy follows the original</span>
+      <span class="opt"><code>0</code>, because <code>.copy()</code> makes an empty list</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · The limit: a shallow copy shares inner lists</h2>
+  <p>Sometimes a list holds other lists. Here the desk keeps one inner list per bin:</p>
 <pre>bins = [["A1"], ["B2"]]
 earlier = bins.copy()
 bins[0].append("A3")
 print(earlier[0])</pre>
-<p>Trace the outer lists and the two inner lists separately. Each outer list still points to the same first inner list. The new ID is visible through either path. This is why copy is called shallow. Replace the append line with <code>bins[0] = ["A3"]</code>, start from the top and predict again. Which arrow moved?</p>
-<p>For today's flat file of string IDs, copying the outer list is sufficient. For independent bins you would need to copy each inner list as well. Choose your approach based on what will change.</p>
-<h2>21–28 min · Build an intake preview</h2>
-<p>Write a function named <code>preview(ids, incoming)</code> that returns a list containing the original IDs followed by one incoming ID. Leave the caller's list unchanged. Preserve repeated IDs because the desk is counting scan events.</p>
-<p>Try a list containing two identical values and then an empty list. For each call, print both the return value and the original argument. Append another ID to the result. If the original changes, redraw your arrows and find the shared list.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the difference between assigning a new list to working and appending to working. Give one example where a shallow copy is sufficient and one where an inner object would still be shared.</p>
-<p>Save your answer as <code>lesson_013_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_013_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Draw it carefully. <code>.copy()</code> built a new <strong>outer</strong> rectangle, but its two slots point to the <strong>same inner</strong> rectangles as before. <code>bins[0].append("A3")</code> follows <code>bins</code>'s arrow to the outer box, then slot 0's arrow to the first inner box, and changes <strong>that</strong> box. <code>earlier[0]</code> follows a different outer box to the same inner box, so it prints <code>['A1', 'A3']</code>. This is why <code>.copy()</code> is called a <strong>shallow</strong> copy: it copies one level.</p>
+  <p>Now replace the append line with <code>bins[0] = ["A3"]</code>. This time you change a slot of <code>bins</code>'s <strong>outer</strong> box to point at a new inner list. <code>earlier</code>'s outer box is separate, so <code>earlier[0]</code> still prints <code>['A1']</code>. Same rule as Section 2, one level deeper: did a box change, or did an arrow move?</p>
+  <p>For tonight's flat list of string IDs, a shallow copy is all you need, because strings can't change in place. When the inner items can change, you would copy each inner list too. Choose your copy based on <strong>what will change</strong>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p><code>grid = [["x"], ["y"]]</code>, <code>snap = grid.copy()</code>, <code>grid[1].append("z")</code>. What does <code>print(snap[1])</code> show?</p>
+      <span class="opt"><code>['y']</code>, because <code>snap</code> is a copy</span>
+      <span class="opt" data-correct="1"><code>['y', 'z']</code>, because both outer lists share the same inner list</span>
+      <span class="opt">An error, because <code>snap[1]</code> doesn't exist</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=8">
+      <p>Same start, but the third line is <code>grid[1] = ["z"]</code>. What does <code>print(snap[1])</code> show now?</p>
+      <span class="opt" data-correct="1"><code>['y']</code>, because only <code>grid</code>'s outer slot was pointed at a new list</span>
+      <span class="opt"><code>['z']</code></span>
+      <span class="opt"><code>['y', 'z']</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>5 · Worked example: the shift handover</h2>
+  <p>Here is the whole handover as one program. The function <code>handover</code> takes the first shift's list and the second shift's new scans, and <strong>returns</strong> the combined working list. It must not change the caller's list. Predict the four printed lines first, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: shift handover at the Meridian return desk
+def handover(first_shift, new_scans):
+    working = first_shift.copy()
+    for book in new_scans:
+        working.append(book)
+    return working
+
+first = ["B7", "B2", "B7"]
+second = ["B5", "B2"]
+combined = handover(first, second)
+print(first)
+print(combined)
+print(len(first), len(combined))
+print(first is combined)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Walk through it with your diagram. Inside the function, <code>first_shift</code> is a <strong>new arrow to the caller's list</strong>. Parameters are aliases too. <code>working = first_shift.copy()</code> builds a second rectangle, and every <code>append</code> goes into that one. The function returns <code>working</code>'s rectangle, and <code>combined</code> points at it. So <code>first</code> still has its three scans, repeats included, and <code>combined</code> has all five. The last line uses <code>is</code>, which asks <em>"are these two arrows pointing at the same object?"</em> It prints <code>False</code>: two rectangles.</p>
+  <p>Now break it on purpose. Delete <code>.copy()</code> from the function and predict again. <code>first</code> will print five items, and <code>first is combined</code> becomes <code>True</code>. The function changed its caller's data without saying so, which is the bug this lesson is about.</p>
+  <h2>6 · Rules for the wall</h2>
+  <table>
+    <tr><th>Situation</th><th>Write</th><th>Why</th></tr>
+    <tr><td>Two names, <strong>one</strong> list (on purpose)</td><td><code>b = a</code></td><td>both see every change</td></tr>
+    <tr><td>A snapshot of a flat list</td><td><code>b = a.copy()</code></td><td>separate outer list</td></tr>
+    <tr><td>A function that must not touch its input</td><td>copy first, then change the copy</td><td>parameters are aliases</td></tr>
+    <tr><td>Add one item</td><td><code>a.append(x)</code> with no <code>=</code></td><td><code>.append</code> returns <code>None</code></td></tr>
+    <tr><td>A list of lists you'll change inside</td><td>copy each inner list too</td><td><code>.copy()</code> is shallow</td></tr>
+  </table>
+  <p>The rule of thumb for the week: <strong><code>=</code> names, <code>.copy()</code> duplicates, methods mutate.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>preview(ids, incoming)</code> to return a list with the original IDs followed by one incoming ID. Leave the caller's list unchanged and keep repeated IDs, because the desk counts scan events. Call it with <code>["B2", "B2"]</code> and then with <code>[]</code>. After each call, print the result and the original, append another ID to the result, and print the original again. If the original changed, redraw your arrows and find the shared list.</p>
+  <h2>7 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>What is the difference between <code>working = ["B5"]</code> and <code>working.append("B5")</code> when another name also points at the list? Give one example where a shallow copy is enough and one where an inner list would still be shared.</strong> Save your answer to <code>submissions/lesson_013_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>8 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>5.1 More on Lists</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">docs.python.org/3/tutorial/datastructures.html</a>. Read the method list and note which methods return <code>None</code>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-008 (copies, tuples and a distinct count) is due <strong>Fri Jan 8, 11:59 p.m. CT</strong>. The Pack 5 lab and quiz are on <strong>Sat Jan 23</strong>. On Wed Jan 6, continue with <a href="class_014.html">Lesson 014: tuples and unpacking</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "013";
+  const traces = ["['B7', 'B2', 'B7']\n['B7', 'B2', 'B7', 'B5', 'B2']\n3 5\nFalse\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 13, "total": 147, "pack": 5, "guide": "lessons/week_05/README.md", "prev": {"short": "L012", "title": "L012 · def, parameters, return vs print and the Meridian pipeline", "path": "lessons/week_04/class_012.html"}, "next": {"short": "L014", "title": "L014 · Tuples and unpacking", "path": "lessons/week_05/class_014.html"}, "task": null} replaced by that lesson's place in the course. */

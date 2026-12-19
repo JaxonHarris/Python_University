@@ -1,30 +1,109 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L027 · Independent histories</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L027 · Independent histories</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 09</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L027 · Independent histories</h1>
-<p>Tuesday, Jan 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall an alias</h2>
-<p>If two names refer to one list and you append through the first, what does the second show? Today you will diagnose a shared history bug and prove two devices can record events independently.</p>
-<h2>3–8 min · Decide what belongs together</h2>
-<p>A class body runs when Python defines the class. An assignment there creates a class attribute. A shared library name is useful. A shared borrowing history would put one device's activity on another's record.</p>
-<p>For the ordinary data attributes here, Python looks on the instance first and then on its class. Appending changes the list it finds. It does not create a list on the instance.</p>
-<h2>8–14 min · Reproduce the fault</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 9 · Lesson 027 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 027: Independent histories</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_027_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jan 26, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 026 (methods, early returns and results versus state), Lesson 025 (<code>__init__</code> and <code>self</code>) and Lesson 013 (two names for one list). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a <strong>class attribute</strong>, shared by every instance, apart from an <strong>instance attribute</strong>, one per object.</li>
+    <li>Predict where Python finds <code>a.branch</code>: on the instance first, then on its class.</li>
+    <li>Use <code>is</code> to test whether two names refer to the very same object, and explain why <code>==</code> can't.</li>
+    <li>Fix a shared-history bug by making a fresh list in <code>__init__</code>.</li>
+    <li>Test independence after every step, not just on the final values.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;before|early|first|unchang|untouch|leave|same|found|no change|nothing&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 026, why does <code>check_out</code> test availability and return <code>False</code> <em>before</em> it sets <code>self.available = False</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> So a rejected request leaves the device <strong>exactly as it found it</strong>. The early <code>return False</code> ends the call before any change can happen, and its result reports that this request failed, separately from the device's state.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: one loan, two records</h2>
+  <p>Recall Lesson 013: if two names refer to one list and you append through the first, what does the second show? Now picture two devices at the Bay branch, each with a borrowing history. Device A goes out once. Device B has never left the shelf. What should B's history show?</p>
+  <p>It should be empty. Today you'll diagnose a bug that puts A's loan on B's record, fix it, and prove that two devices can record events independently.</p>
+  <h2>1 · Decide what belongs together</h2>
+  <p>A class body runs once, when Python defines the class. An assignment directly in the class body, outside any method, makes a <strong>class attribute</strong>: one value, stored on the class and shared by every instance. A shared branch name is useful. A shared borrowing history would put one device's activity on another's record.</p>
+  <p>When you read an attribute, Python looks on the <strong>instance first</strong>, then on its <strong>class</strong>. So <code>a.history.append("out")</code> <em>reads</em> <code>a.history</code>, finds the class's list, and changes that list. It doesn't make a list on the instance.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A class body contains <code>branch = "Bay"</code>. After making three devices, how many <code>branch</code> values exist?</p>
+      <span class="opt" data-correct="1">One, stored on the class and shared by all three</span>
+      <span class="opt">Three, one per device</span>
+      <span class="opt">None until <code>__init__</code> runs</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p><code>a</code> has no <code>history</code> of its own, but its class does. What does <code>a.history</code> give?</p>
+      <span class="opt" data-correct="1">The class's list</span>
+      <span class="opt"><code>AttributeError</code></span>
+      <span class="opt">A new empty list for <code>a</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Reproduce the fault</h2>
 <pre>class Device:
     branch = "Bay"
     history = []
@@ -33,8 +112,23 @@ b = Device()
 a.history.append("out")
 print(b.branch, b.history)
 print(a.history is b.history)</pre>
-<p>The idle device shows <code>Bay ['out']</code>. The <code>is</code> operator tests whether both expressions refer to the very same object. Here it prints <code>True</code>. Equality alone cannot diagnose this problem because two fresh empty lists also compare equal.</p>
-<h2>14–20 min · Change when the list is made</h2>
+  <p>The idle device B shows <code>Bay ['out']</code>: A's loan appears on B's record. The <code>is</code> operator tests whether two expressions refer to the <strong>very same object</strong>, and here it prints <code>True</code>: there is only one history list, and it lives on the class. Equality alone can't diagnose this, because two separate empty lists also compare equal with <code>==</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What do <code>[] == []</code> and <code>[] is []</code> give?</p>
+      <span class="opt" data-correct="1"><code>True</code>, then <code>False</code>: equal contents, but two separate lists</span>
+      <span class="opt"><code>True</code>, then <code>True</code></span>
+      <span class="opt"><code>False</code>, then <code>False</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>After the code above, what does <code>print(Device.history)</code> show?</p>
+      <span class="opt" data-correct="1"><code>['out']</code></span>
+      <span class="opt"><code>[]</code></span>
+      <span class="opt"><code>AttributeError</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Change when the list is made</h2>
 <pre>class Device:
     branch = "Bay"
     def __init__(self):
@@ -46,39 +140,201 @@ b = Device()
 print(a.history == b.history, a.history is b.history)
 a.record("out")
 print(a.history, b.history)</pre>
-<p>Expect <code>True False</code>, then <code>['out'] []</code>. Trace each initialization separately. Now assign <code>b.branch = "Hill"</code>. Predict the values of <code>a.branch</code>, <code>b.branch</code> and <code>Device.branch</code>. Which lookup stops at the instance?</p>
-<h2>20–28 min · Keep a truthful record</h2>
-<p>Combine the checkout method from L026 with a fresh list per device. Record only successful checkouts. Try two checkouts on A before touching B. Then borrow B. Write the exact histories after each step. Explain why inspecting only the final lists could hide an error if you checked just their equality.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Show how one append can expose a shared list even when the two devices are separate objects. Name one attribute that makes sense on this class and one that belongs on each instance.</p>
-<p>Save your answer as <code>lesson_027_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">Python Tutorial · Class and Instance Variables</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_027_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Now <code>__init__</code> runs once per device, and each run makes a <strong>fresh</strong> list. Expect <code>True False</code>: the two histories are equal, both empty, but they aren't the same list. Then <code>['out'] []</code>: A's loan stays on A's record. <code>branch</code> is still a class attribute, which is fine, because it really is shared.</p>
+  <p>Now assign <code>b.branch = "Hill"</code>. Assigning through an instance always creates or changes an attribute <strong>on that instance</strong>. So <code>b.branch</code> is <code>"Hill"</code>, while <code>a.branch</code> and <code>Device.branch</code> are still <code>"Bay"</code>: the lookup for <code>b.branch</code> stops at the instance.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>After <code>b.branch = "Hill"</code>, what does <code>print(a.branch, Device.branch)</code> show?</p>
+      <span class="opt" data-correct="1"><code>Bay Bay</code></span>
+      <span class="opt"><code>Hill Hill</code></span>
+      <span class="opt"><code>Bay Hill</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>In the fixed class, what does <code>a.record("out")</code> change?</p>
+      <span class="opt" data-correct="1">Only <code>a.history</code>, the list made during <code>a</code>'s own <code>__init__</code> call</span>
+      <span class="opt">Both histories, because both devices share a class</span>
+      <span class="opt">Nothing until <code>b</code> records an event too</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: check after every step</h2>
+  <p>The same steps run on two classes: one with a shared class list, one with a fresh list per device. Each device borrows once. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: the same steps on a shared list and on fresh lists
+class SharedDevice:
+    history = []
+    def record(self, event):
+        self.history.append(event)
+
+class FreshDevice:
+    def __init__(self):
+        self.history = []
+    def record(self, event):
+        self.history.append(event)
+
+a = SharedDevice()
+b = SharedDevice()
+a.record("out")
+print("shared", a.history, b.history)
+b.record("out")
+print("shared", a.history, b.history, a.history == b.history)
+
+c = FreshDevice()
+d = FreshDevice()
+c.record("out")
+print("fresh ", c.history, d.history)
+d.record("out")
+print("fresh ", c.history, d.history, c.history == d.history)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Compare the two final lines. Both end with <strong>equal</strong> histories, so a check that only compares the final lists with <code>==</code> would pass the broken class. Checking after each step catches it: after A's first loan, the shared version already shows a loan on B, and every device's history has two loans by the end.</p>
+  <p>Now add <code>print(a.history is b.history, c.history is d.history)</code> as the last line, and predict it before you run it.</p>
+  <h2>5 · Class or instance?</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Which attribute should a device class make in <code>__init__</code>?</p>
+      <span class="opt" data-correct="1"><code>history</code>, a list that must be separate for every device</span>
+      <span class="opt"><code>branch</code>, when every device is at the same branch</span>
+      <span class="opt">Neither; both belong in the class body</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Kind</th><th>Made by</th><th>Shared?</th><th>Good for</th></tr>
+    <tr><td>class attribute</td><td>an assignment directly in the class body</td><td>yes, by every instance</td><td>a value that really is the same for all, such as <code>branch = "Bay"</code></td></tr>
+    <tr><td>instance attribute</td><td><code>self.name = ...</code> in <code>__init__</code> or another method</td><td>no, one per object</td><td>each device's own state, such as <code>history</code> or <code>available</code></td></tr>
+  </table>
+  <p>Reading <code>a.x</code> looks on the instance first, then on the class. Assigning <code>a.x = ...</code> always sets the attribute on the instance.</p>
+  <p>The rule for the day: <strong>anything one object can change for itself belongs on <code>self</code>, made fresh in <code>__init__</code>. Check independence after every step, and use <code>is</code> to ask whether two names share one object.</strong></p>
+  <p><strong>Independent practice</strong> Combine the <code>check_out</code> method from Lesson 026 with a fresh history list per device. Record only <strong>successful</strong> checkouts. Try two checkouts on A before touching B, then borrow B. Write the exact histories after each step. Then explain why checking only that the final lists are equal could hide a shared-list error.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Show how one append can expose a shared list even when the two devices are separate objects. Name one attribute that makes sense on this class and one that belongs on each instance.</strong> Save your answer to <code>submissions/lesson_027_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Class and Instance Variables</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">docs.python.org/3/tutorial/classes.html</a>. Its <code>tricks</code> example is today's bug, with dogs instead of devices. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-012 is due <strong>Wed Jan 27, 11:59 p.m. CT</strong>. The Pack 9 lab, a device desk that replays a list of requests, and the Pack 9 quiz are on <strong>Sat Feb 20</strong>. Pack 10 starts on Wed Jan 27 with <a href="../week_10/class_028.html">Lesson 028: inheritance and overriding</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">Python Tutorial · Class and Instance Variables</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "027";
+  const traces = ["shared ['out'] ['out']\nshared ['out', 'out'] ['out', 'out'] True\nfresh  ['out'] []\nfresh  ['out'] ['out'] True\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 27, "total": 147, "pack": 9, "guide": "lessons/week_09/README.md", "prev": {"short": "L026", "title": "L026 · Methods and state changes", "path": "lessons/week_09/class_026.html"}, "next": {"short": "L028", "title": "L028 · Inheritance and overriding", "path": "lessons/week_10/class_028.html"}, "task": {"short": "Homework HW-012", "path": "lessons/week_09/hw_012.py"}} replaced by that lesson's place in the course. */

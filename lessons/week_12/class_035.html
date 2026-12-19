@@ -1,30 +1,109 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L035 · Repeatable tests</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L035 · Repeatable tests</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 12</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L035 · Repeatable tests</h1>
-<p>Friday, Feb 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a boundary</h2>
-<p>For a rule accepting zero and rejecting negatives, choose two neighboring inputs that would expose an accidental change from less than to less than or equal. Today you will turn those examples into repeatable checks with the standard library.</p>
-<h2>3–8 min · Choose the evidence</h2>
-<p>A test sets up an input, calls the code under study and checks an observable result. Work out the expectation independently. Copying the calculation into the test could repeat the same mistake twice.</p>
-<p>The unittest runner recognizes methods whose names start with <code>test</code> on a <code>unittest.TestCase</code> subclass. Give each method a name that tells the reader which promise failed. Save this as <code>test_quantity.py</code> in a practice folder.</p>
-<h2>8–15 min · Read two different checks</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 12 · Lesson 035 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 035: Repeatable tests</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_035_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Feb 5, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 034 (hints, conversions and checks), Lesson 031 (the <code>__main__</code> guard) and Lesson 028 (subclasses, which <code>unittest.TestCase</code> relies on). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Describe a test's three parts: set up an input, call the code, check a result you can observe.</li>
+    <li>Write a <code>unittest.TestCase</code> with <code>assertEqual</code> and <code>assertRaises</code>.</li>
+    <li>Run tests with <code>python3 test_quantity.py -v</code> and with <code>python3 -m unittest</code>.</li>
+    <li>Read the runner's report, and tell a <strong>failure</strong> apart from an <strong>error</strong>.</li>
+    <li>Choose boundary cases that would catch an accidental change from <code>&lt;</code> to <code>&lt;=</code>.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;describ|document|doesn.t (check|enforce|convert)|not (checked|enforced)|never|only a hint|ignor|checker|run&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 034, <code>twice("4")</code> returned <code>'44'</code> even though its parameter was hinted <code>count: int</code>. Why didn't the hint stop it?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> A hint only <strong>describes</strong> what the function expects. Python doesn't check or convert annotations while the program runs, so <code>"4" * 2</code> simply repeated the string. Only a conversion or a check in the code, or a separate type checker, would catch it.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: protect a boundary</h2>
+  <p>A quantity rule accepts zero and rejects negatives. Which two neighboring inputs would expose an accidental change from <code>count &lt; 0</code> to <code>count &lt;= 0</code>?</p>
+  <p><code>0</code> and <code>-1</code>: zero must still be accepted, and minus one must still be rejected. Changing <code>&lt;</code> to <code>&lt;=</code> flips the answer for zero only, so a set of examples that never tries zero would miss it. Today you'll turn examples like these into repeatable checks with the standard library's <code>unittest</code> module.</p>
+  <h2>1 · Choose the evidence</h2>
+  <p>A <strong>test</strong> sets up an input, calls the code under study, and checks a result you can observe. Work out the expected result <strong>independently</strong>, by hand: copying the calculation into the test could repeat the same mistake twice, and then the test would agree with the bug.</p>
+  <p>The <code>unittest</code> runner finds methods whose names start with <code>test</code> on a subclass of <code>unittest.TestCase</code>, which is inheritance from Lesson 028. Give each method a name that tells the reader which promise failed. Save the code in Section 2 as <code>test_quantity.py</code> in a practice folder.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Which method will the <code>unittest</code> runner find and run?</p>
+      <span class="opt" data-correct="1"><code>def test_zero_allowed(self):</code></span>
+      <span class="opt"><code>def check_zero(self):</code></span>
+      <span class="opt"><code>def zero_test(self):</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Why work out a test's expected value by hand, instead of copying the function's calculation?</p>
+      <span class="opt" data-correct="1">A copied calculation repeats any mistake, so the test would agree with the bug</span>
+      <span class="opt">Copying code into a test is a syntax error</span>
+      <span class="opt"><code>unittest</code> can't call your functions</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Read two different checks</h2>
 <pre>import unittest
 def quantity(raw: str) -&gt; int:
     count = int(raw)
@@ -39,41 +118,223 @@ class QuantityTests(unittest.TestCase):
             quantity("-1")
 if __name__ == "__main__":
     unittest.main()</pre>
-<p>Run <code>python3 test_quantity.py -v</code>. Expect two tests and OK. The first compares the result with zero. The second passes when the indented call raises ValueError or a subclass. Returning a sentinel such as -1 instead would fail the check. A different unexpected exception appears as an error.</p>
-<h2>15–20 min · Watch a check fail</h2>
-<p>In a practice copy, temporarily change the condition to <code>count &lt;= 0</code>. Predict the affected method and run again. The valid case now raises an unexpected exception. Restore the original comparison. Then change the expected zero to 1. Notice how the runner reports a failed comparison. Restore the expectation too.</p>
-<h2>20–28 min · Add evidence</h2>
-<p>Write separate methods for a positive count and for nonnumeric text. Keep only the call you expect to fail inside the exception check. Run the file directly and then run <code>python3 -m unittest -v test_quantity</code> from its folder. Both runs should find four tests. Which line keeps importing the file from starting a second runner?</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe a defect that a positive example alone could miss. Write the name and assertion for a test that detects it. Why is a run reporting zero tests insufficient evidence?</p>
-<p>Save your answer as <code>lesson_035_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/unittest.html#basic-example">Python Standard Library · Basic example</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_035_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Run <code>python3 test_quantity.py -v</code>. Expect two tests and <code>OK</code>. The first method compares the result with zero using <code>assertEqual</code>. The second passes only when the indented call inside <code>with self.assertRaises(ValueError):</code> raises <code>ValueError</code>. If <code>quantity</code> returned a sentinel such as <code>-1</code> instead of raising, that check would <strong>fail</strong>.</p>
+  <p>The guard at the bottom works as in Lesson 031: running the file directly starts the runner, but importing it doesn't.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p><code>quantity</code> is changed to return <code>-1</code> for a negative instead of raising. What does <code>test_negative_rejected</code> report?</p>
+      <span class="opt" data-correct="1">A failure: <code>ValueError</code> was expected but never raised</span>
+      <span class="opt">OK, because <code>-1</code> still signals a rejection</span>
+      <span class="opt">An error in <code>test_zero_allowed</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>self.assertEqual(quantity("0"), 0)</code> check?</p>
+      <span class="opt" data-correct="1">That calling <code>quantity("0")</code> returns exactly <code>0</code></span>
+      <span class="opt">That a function named <code>quantity</code> exists</span>
+      <span class="opt">That <code>0</code> equals <code>0</code>, which is always true</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Watch a check fail</h2>
+  <p>In a practice copy, temporarily change the condition to <code>count &lt;= 0</code>, predict which method is affected, and run again. <code>test_zero_allowed</code> now meets an exception it didn't expect, before it can compare anything, so the runner reports an <strong>error</strong>, marked <code>E</code>, rather than a failure. Restore the original comparison.</p>
+  <p>Then change the expected <code>0</code> in <code>assertEqual</code> to <code>1</code>. This time the call works but the comparison is false, so the runner reports a <strong>failure</strong>, marked <code>F</code>, and shows both values. Restore the expectation too. A failure means a promise was broken; an error means the test couldn't finish.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With the condition changed to <code>count &lt;= 0</code>, what does the runner report for <code>test_zero_allowed</code>?</p>
+      <span class="opt" data-correct="1">An error: <code>quantity("0")</code> raised before the comparison</span>
+      <span class="opt">A failure: the comparison found the wrong value</span>
+      <span class="opt">OK</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>With the expected value changed to <code>1</code>, what does the runner report?</p>
+      <span class="opt" data-correct="1">A failure, showing <code>0 != 1</code></span>
+      <span class="opt">An error</span>
+      <span class="opt">OK, because <code>quantity("0")</code> still works</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: the runner's bookkeeping, by hand</h2>
+  <p>This example runs the same two checks against the original <code>quantity</code> and the <code>&lt;=</code> version, recording <code>error</code> when a call raises unexpectedly. Functions are values, as in Lesson 023, so a loop can try each version in turn. Predict both lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: the same two checks against two versions
+def quantity(raw):
+    count = int(raw)
+    if count &lt; 0:
+        raise ValueError("negative count")
+    return count
+
+def quantity_bug(raw):
+    count = int(raw)
+    if count &lt;= 0:
+        raise ValueError("negative count")
+    return count
+
+for label, version in [("original", quantity), ("with &lt;=", quantity_bug)]:
+    try:
+        zero_ok = version("0") == 0
+    except ValueError:
+        zero_ok = "error"
+    try:
+        version("-1")
+        negative_rejected = False
+    except ValueError:
+        negative_rejected = True
+    print(label, zero_ok, negative_rejected)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The negative check passes for <strong>both</strong> versions, so on its own it can't tell them apart. Only the zero check, the boundary, catches the bug, and it catches it as an error, because the buggy version raises instead of returning. <code>unittest</code> keeps exactly this record for every test method, and names the one that broke.</p>
+  <p>Now add a third version that returns <code>-1</code> for a negative count instead of raising, add it to the loop, and predict its line before you run it.</p>
+  <h2>5 · Tests on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Inside <code>with self.assertRaises(ValueError):</code>, what should be indented?</p>
+      <span class="opt" data-correct="1">Only the one call you expect to raise</span>
+      <span class="opt">The whole test class</span>
+      <span class="opt">Every call in the test, so that none can crash</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>Meaning</th></tr>
+    <tr><td>test class</td><td><code>class QuantityTests(unittest.TestCase):</code></td><td>groups related tests</td></tr>
+    <tr><td>test method</td><td><code>def test_zero_allowed(self):</code></td><td>the runner finds names that start with <code>test</code></td></tr>
+    <tr><td>value check</td><td><code>self.assertEqual(quantity("0"), 0)</code></td><td>fails if the result differs</td></tr>
+    <tr><td>exception check</td><td><code>with self.assertRaises(ValueError):</code></td><td>fails if the indented call doesn't raise it</td></tr>
+    <tr><td>run directly</td><td><code>python3 test_quantity.py -v</code></td><td>the guard calls <code>unittest.main()</code></td></tr>
+    <tr><td>run as a module</td><td><code>python3 -m unittest -v test_quantity</code></td><td>the runner imports the file and finds the tests</td></tr>
+    <tr><td><code>F</code> in the report</td><td>a failure</td><td>a check ran, and it was false</td></tr>
+    <tr><td><code>E</code> in the report</td><td>an error</td><td>an unexpected exception stopped the test</td></tr>
+  </table>
+  <p>The rule for the day: <strong>test the boundary from both sides, work out each expectation by hand, and read <code>F</code> and <code>E</code> differently.</strong></p>
+  <p><strong>Independent practice</strong> Add separate methods for a positive count and for non-numeric text, keeping only the call you expect to fail inside the exception check. Run the file directly, then run <code>python3 -m unittest -v test_quantity</code> from its folder; both runs should find four tests. Which line keeps importing the file from starting a second runner?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe a defect that a positive example alone could miss. Write the name and assertion for a test that detects it. Why is a run reporting zero tests insufficient evidence?</strong> Save your answer to <code>submissions/lesson_035_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Basic example</strong> in the <code>unittest</code> documentation at <a href="https://docs.python.org/3/library/unittest.html#basic-example">docs.python.org/3/library/unittest.html</a>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-015 is due <strong>Tue Feb 9, 11:59 p.m. CT</strong>; it asks for five test methods like today's. On Mon Feb 8, finish the pack with <a href="class_036.html">Lesson 036: cumulative report review</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/unittest.html#basic-example">Python Standard Library · Basic example</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "035";
+  const traces = ["original True True\nwith <= error True\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 35, "total": 147, "pack": 12, "guide": "lessons/week_12/README.md", "prev": {"short": "L034", "title": "L034 · Type hints and validation", "path": "lessons/week_12/class_034.html"}, "next": {"short": "L036", "title": "L036 · Cumulative report review", "path": "lessons/week_12/class_036.html"}, "task": {"short": "Week 7 lab", "path": "lessons/week_07/lab_week_07.py"}} replaced by that lesson's place in the course. */

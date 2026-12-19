@@ -1,30 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L046 · Building classes with type</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L046 · Building classes with type</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 16</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L046 · Building classes with type</h1>
-<p>Tuesday, Feb 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall where attributes live</h2>
-<p>A printed label says East M7. Which part could a whole branch share, and which part belongs to one item? Sketch a class with a branch attribute and a code set in its initializer. Today you will build that same kind of class from a dictionary and identify exactly when an instance appears.</p>
-<h2>3–8 min · Read the two forms of type</h2>
-<p>With one argument, <code>type(value)</code> reports the object's class. With three, <code>type(name, bases, namespace)</code> creates a class. Supply a name string, a tuple of base classes and a dictionary of attributes. The dictionary can contain ordinary functions. Accessing one through an instance binds that instance as the first argument. This is how a separately written function can become a method.</p>
-<h2>8–16 min · Make a branch label</h2>
-<p>Meridian Library has a fixed list of approved branch names. Trace the code in three steps. Mark the line that makes a class, the one that makes a label and the one that retrieves a bound method.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 16 · Lesson 046 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 046: Building classes with type</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_046_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Feb 23, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 027 (class and instance attributes), Lesson 028 (inheritance and <code>__init__</code>) and Lesson 045 (decorator factories). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell the two forms of <code>type</code> apart: one argument reports a class, three arguments create one.</li>
+    <li>Build a class from a name, a tuple of bases and a dictionary of attributes.</li>
+    <li>Explain how a function written outside any class becomes a bound method.</li>
+    <li>Spot the missing comma that turns <code>(Label,)</code> into plain <code>Label</code>.</li>
+    <li>Make one class per branch in a loop, without the loop-variable trap.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;decorat&quot;, &quot;once|one time|only one|1 time&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 045, what does the expression <code>frame("desk")</code> produce? If a function decorated with <code>@frame("desk")</code> is then called three times, how many times does <code>make desk</code> print?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>frame("desk")</code> returns a <strong>decorator</strong>, the inner <code>decorate</code> function, and Python applies that decorator to the function below the <code>@</code> line. <code>make desk</code> prints <strong>once</strong>, when the <code>@</code> line is evaluated at definition time. The three calls print only their <code>enter</code> lines and results.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a class for each branch</h2>
+  <p>A printed label says <code>East M7</code>. Every label from the East branch shares the branch, <code>East</code>, while the code, <code>M7</code>, belongs to one item. In Lesson 027 terms, the branch could be a <strong>class attribute</strong> and the code an <strong>instance attribute</strong> set in <code>__init__</code>. Sketch that class before you read on.</p>
+  <p>Meridian Library has a fixed list of approved branch names, and wants one label class per branch without writing a <code>class</code> statement for each one. Today you'll build that kind of class from a dictionary, with one call to <code>type</code>, and identify exactly when a class appears and when an instance appears.</p>
+  <h2>1 · Two forms of type</h2>
+  <p>With <strong>one</strong> argument, <code>type(value)</code> reports the object's class: <code>type("M7")</code> is <code>str</code>. With <strong>three</strong> arguments, <code>type(name, bases, namespace)</code> creates a brand-new class:</p>
+  <ul>
+    <li><code>name</code> is a string, and becomes the class's <code>__name__</code>.</li>
+    <li><code>bases</code> is a tuple of parent classes: <code>(Label,)</code> means one parent, <code>Label</code>.</li>
+    <li><code>namespace</code> is a dictionary of class attributes. Its values can be data, such as a branch name, or ordinary functions.</li>
+  </ul>
+  <p>A <code>class</code> statement does the same job for you: Python collects the body's names into a namespace, then builds the class from the name, the bases and that namespace. Lesson 048 shows where that step can be customized.</p>
+  <p>A function stored in a class's namespace becomes a method. When you look it up through an instance, Python <strong>binds</strong> that instance as the first argument, <code>self</code>. So a function written outside any class can still become a method.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What does <code>type("Label", (), {})</code> return?</p>
+      <span class="opt" data-correct="1">A new class named <code>Label</code>, with <code>object</code> as its only base</span>
+      <span class="opt">The string <code>"Label"</code></span>
+      <span class="opt">An instance of a class named <code>Label</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p><code>ticket</code> was made by calling a class. What does <code>type(ticket)</code> return?</p>
+      <span class="opt" data-correct="1">That class</span>
+      <span class="opt">A new copy of that class</span>
+      <span class="opt">The class's name, as a string</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Make a branch label</h2>
+  <p>Mark three lines in the code below: the one that makes a class, the one that makes a label and the one that looks up a bound method. Then predict all three printed lines.</p>
 <pre>class Label:
     def __init__(self, code):
         self.code = code
@@ -37,41 +123,215 @@ print(type(ticket) is EastLabel, type(EastLabel) is type)
 print(ticket.show(), isinstance(ticket, Label))
 fields["branch"] = "West"
 print(EastLabel.branch)</pre>
-<p>Both identity checks succeed. The new class inherits Label's initializer. Python supplies ticket when calling show. The class still says East after the dictionary entry changes because type copied the namespace. Objects inside that dictionary can still be shared.</p>
-<h2>16–21 min · Diagnose a missing comma</h2>
-<p>Replace <code>(Label,)</code> with <code>(Label)</code> in a scratch copy. Predict the failure before running. Parentheses alone group an expression. The comma makes a one-element tuple. Restore it, then give EastLabel a second instance. Change one code and show why the second instance keeps its own value.</p>
-<h2>21–28 min · Build two classes</h2>
-<p>Write a function that accepts a trusted branch string and returns a new subclass of Label with that branch and show. Generate Hill and Lake in a loop. Check both results after the loop. Reading self.branch avoids a method that closes over one changing loop variable. Explain when a single class taking branch as an instance argument would be simpler.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name one inherited attribute and one newly supplied attribute. Explain why calling type with three arguments created no ticket.</p>
-<p>Save your answer as <code>lesson_046_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/functions.html#type">Python Built-in Functions · type</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_046_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The <code>type</code> line makes a class, and nothing else: no label exists yet. <code>EastLabel("M7")</code> makes the first label. <code>EastLabel</code> has no initializer of its own, so Python finds <code>Label.__init__</code> through the bases, and it sets <code>code</code> on the new instance. <code>ticket.show</code> finds <code>render</code> in the class and binds <code>ticket</code> as <code>self</code>, so <code>self.branch</code> comes from the class and <code>self.code</code> from the instance.</p>
+  <p>Both identity checks print <code>True</code>: <code>ticket</code> is an <code>EastLabel</code>, and <code>EastLabel</code> is itself an object whose type is <code>type</code>. The last line still prints <code>East</code> after the dictionary entry changes, because <code>type</code> <strong>copied</strong> the namespace into the new class. The copy is shallow: a list stored in <code>fields</code> would still be shared by the dictionary and the class.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>After <code>fields["branch"] = "West"</code>, what would <code>ticket.show()</code> return?</p>
+      <span class="opt" data-correct="1"><code>East M7</code>: the class kept its own copy of the namespace</span>
+      <span class="opt"><code>West M7</code></span>
+      <span class="opt">An <code>AttributeError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>When <code>ticket.show()</code> runs, where does <code>render</code> find <code>self.branch</code>?</p>
+      <span class="opt" data-correct="1">On the class: <code>ticket</code> has no <code>branch</code> of its own</span>
+      <span class="opt">On the instance, set by <code>__init__</code></span>
+      <span class="opt">In the <code>fields</code> dictionary, read again at each call</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a missing comma</h2>
+  <p>In a scratch copy, replace <code>(Label,)</code> with <code>(Label)</code>, and predict the failure before you run it. Parentheses on their own only group an expression, so <code>(Label)</code> is just the class <code>Label</code>. The <strong>comma</strong> is what makes a one-element tuple. <code>type</code> checks its second argument and raises <code>TypeError</code>, saying that the argument must be a tuple.</p>
+  <p>Restore the comma, then give <code>EastLabel</code> a second instance with its own code. Change one label's code and print both: each call to <code>__init__</code> set <code>code</code> on its own <code>self</code>, so the other label keeps its value.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Without the comma, what is <code>(Label)</code>?</p>
+      <span class="opt" data-correct="1">The class <code>Label</code> itself, inside grouping parentheses</span>
+      <span class="opt">A tuple holding <code>Label</code></span>
+      <span class="opt">An empty tuple</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>With <code>second = EastLabel("K2")</code> added, what does <code>ticket.code = "M8"</code> change?</p>
+      <span class="opt" data-correct="1">Only <code>ticket</code>: <code>second.code</code> is still <code>K2</code></span>
+      <span class="opt">Both labels, because they share a class</span>
+      <span class="opt">Nothing: <code>code</code> belongs to the class</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: classes made in a loop</h2>
+  <p>The approved branches arrive as a list. This loop makes one class per branch, each with two methods: <code>show</code> reads <code>self.branch</code>, and <code>late</code> reads the loop variable <code>branch</code> directly. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: classes made in a loop, two ways to write show
+class Label:
+    def __init__(self, code):
+        self.code = code
+
+def render(self):
+    return f"{self.branch} {self.code}"
+
+made = []
+for branch in ["Hill", "Lake", "Bay"]:
+    def late(self):
+        return f"{branch} {self.code}"
+    fields = {"branch": branch, "show": render, "late": late}
+    made.append(type(branch + "Label", (Label,), fields))
+
+for cls in made:
+    label = cls("A1")
+    print(cls.__name__, label.show(), "|", label.late())
+print(made[0] is made[1], issubclass(made[2], Label))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Each pass makes a new class, so <code>made[0] is made[1]</code> is <code>False</code>, and every class still inherits from <code>Label</code>. <code>show</code> gives the right branch, because each class keeps its own <code>branch</code> in its namespace. <code>late</code> reads the variable <code>branch</code> when it's <strong>called</strong>, not when it's defined, and by then the loop has finished with <code>branch</code> set to <code>Bay</code>. That's the trap in today's FAQ reading, and reading <code>self.branch</code> avoids it.</p>
+  <p>Now add <code>"Pier"</code> to the end of the list, and predict all five lines before you run it.</p>
+  <h2>5 · Classes from type on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Which call creates a class instead of reporting one?</p>
+      <span class="opt" data-correct="1"><code>type("HillLabel", (Label,), {"branch": "Hill"})</code></span>
+      <span class="opt"><code>type(ticket)</code></span>
+      <span class="opt"><code>type(EastLabel)</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it gives you</th></tr>
+    <tr><td><code>type(value)</code></td><td>the class of <code>value</code></td></tr>
+    <tr><td><code>type(name, bases, namespace)</code></td><td>a new class, built from a copy of the namespace</td></tr>
+    <tr><td><code>(Label,)</code></td><td>a one-element tuple; the comma makes the tuple</td></tr>
+    <tr><td><code>EastLabel("M7")</code></td><td>a new instance of <code>EastLabel</code></td></tr>
+    <tr><td><code>ticket.show()</code></td><td><code>render</code>, called with <code>ticket</code> as <code>self</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong><code>type(name, bases, namespace)</code> is a <code>class</code> statement written as a call. Give it a real tuple of bases, and let methods reach shared data through <code>self</code>.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that accepts a trusted branch string and returns a new subclass of <code>Label</code> with that branch and <code>show</code>. Generate Hill and Lake in a loop, then check both results after the loop: because <code>show</code> reads <code>self.branch</code>, no method depends on the changing loop variable. Explain when a single class that takes the branch as an instance argument would be simpler.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name one attribute that <code>EastLabel</code> inherited and one that it was newly given. Explain why calling <code>type</code> with three arguments created no ticket.</strong> Save your answer to <code>submissions/lesson_046_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/functions.html#type"><code>type</code></a> in the built-in functions. Read the three-argument form, and what the name, the bases tuple and the dictionary each become. Then read the Python FAQ entry <a href="https://docs.python.org/3/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result">Why do lambdas defined in a loop with different values all return the same result?</a> Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-019, a branch label factory, is due <strong>Fri Feb 26, 11:59 p.m. CT</strong>; its <code>make_label</code> builds on today's practice. On Wed Feb 24, continue with <a href="class_047.html">Lesson 047: cooperative subclass hooks</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/functions.html#type">Python Built-in Functions · type</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "046";
+  const traces = ["HillLabel Hill A1 | Bay A1\nLakeLabel Lake A1 | Bay A1\nBayLabel Bay A1 | Bay A1\nFalse True\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 46, "total": 147, "pack": 16, "guide": "lessons/week_16/README.md", "prev": {"short": "L045", "title": "L045 · Decorator factories and stacking", "path": "lessons/week_15/class_045.html"}, "next": {"short": "L047", "title": "L047 · Cooperative subclass hooks", "path": "lessons/week_16/class_047.html"}, "task": {"short": "Homework HW-018", "path": "lessons/week_15/hw_018.py"}} replaced by that lesson's place in the course. */

@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L041 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L041 · Shared validation and template methods</h1>
-<p>Tuesday, Feb 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a boundary</h2>
-<p>Two renderers once disagreed about whether zero checkouts was valid. Where should that rule live? Today you will put validation in a shared method and show that a rejected value never reaches the formatting step.</p>
-<h2>3–8 min · Fix the sequence</h2>
-<p>The Template Method pattern puts the sequence of steps in a base method. It delegates a particular step to a method the subclass implements. Here the sequence is to check the input, request a body and attach the library name.</p>
-<p>A leading underscore marks an internal helper by convention. Clients should use the public method. A caller that deliberately calls the helper can bypass the shared checks.</p>
-<h2>8–15 min · Trace both paths</h2>
+<div>
+  <p>Python University · Pack 14 · Lesson 041 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 041: Shared validation and template methods</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_041_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Feb 16, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 040 (abstract methods), Lesson 038 (exception classes and handlers) and Lesson 035 (testing a boundary from both sides). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Put a sequence of steps in one base method and delegate a single step to subclasses: the <strong>Template Method</strong> pattern.</li>
+    <li>Show that a rejected value never reaches the subclass's step.</li>
+    <li>Read a leading underscore as "internal helper", and explain what calling it directly would bypass.</li>
+    <li>Catch two anticipated exception types with one tuple.</li>
+    <li>Explain why <code>True</code> passes <code>isinstance(..., int)</code> but fails <code>type(...) is int</code>.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 040, a <code>Receipt</code> whose <code>render</code> took no count could still be constructed. Why didn't the abstract base catch that mistake?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: one rule, many renderers</h2>
+  <p>Two renderers once disagreed about whether zero checkouts was valid: the receipt accepted it, and the board rejected it. Recall Lesson 035: a boundary like zero needs tests on both sides. But where should the rule itself <strong>live</strong>?</p>
+  <p>In one place, shared by every renderer, so the receipt and the board can't drift apart. Today you'll put validation in a shared base method, and show that a rejected value never reaches the formatting step.</p>
+  <h2>1 · Fix the sequence</h2>
+  <p>The <strong>Template Method</strong> pattern puts the sequence of steps in a base-class method and delegates one particular step to a method that each subclass implements. Here, the base <code>render</code> does three things in order: check the input, ask the subclass for a body, and attach the library name. Subclasses supply only <code>_body</code>.</p>
+  <p>A leading underscore, as in <code>_body</code>, marks an <strong>internal helper</strong> by convention. Clients should call the public method, <code>render</code>. Nothing stops a caller from calling <code>_body</code> directly, but that bypasses the shared checks.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In this design, which method should a desk program call?</p>
+      <span class="opt"><code>render</code>, the public method with the checks</span>
+      <span class="opt"><code>_body</code>, because it does the formatting</span>
+      <span class="opt">Either one; they give the same result</span>
+      
+    </div>
+    <div class="q">
+      <p>A caller writes <code>board._body(-5)</code>. What happens?</p>
+      <span class="opt">It returns <code>'-5 loans'</code>: calling the helper directly skips the checks</span>
+      <span class="opt">It raises <code>ValueError</code></span>
+      <span class="opt">Python refuses to call a name that starts with <code>_</code></span>
+      
+    </div>
+  <h2>2 · Trace both paths</h2>
 <pre>from abc import ABC, abstractmethod
 class Report(ABC):
     def render(self, count: int) -&gt; str:
@@ -50,16 +85,109 @@ for value in [0, -1, True, 4]:
         print(board.render(value))
     except (TypeError, ValueError) as error:
         print(type(error).__name__)</pre>
-<p>Read the four results in order. Zero produces a full report. The negative raises ValueError. True raises TypeError. Four produces another full report. A tuple of exception types lets this demonstration handle either anticipated failure. Other exceptions propagate.</p>
-<h2>15–20 min · Test the exact type rule</h2>
-<p>Python treats bool as a subclass of int. This printer accepts only plain integers. Compare <code>isinstance(True, int)</code> with <code>type(True) is int</code>. The exact check excludes other int subclasses too. Decide whether this is desirable before reusing it elsewhere.</p>
-<h2>20–28 min · Observe delegation</h2>
-<p>Create a RecordingBoard subclass. Start a fresh calls list on each instance. Override _body to append the input and then delegate to the inherited Board implementation with super. Run the same four requests. Compare your recorded list with the four outputs. Would a test checking only the final text prove the invalid calls never reached _body?</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Why would overriding render in each subclass make a later policy change harder? Explain which two tests protect the boundary. The optional <code>@final</code> marker can warn a type checker about overriding a method. Python still permits an override at runtime.</p>
-<p>Save your answer as <code>lesson_041_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Read the four results in order. Zero produces a full report, <code>Meridian | 0 loans</code>. <code>-1</code> raises <code>ValueError</code> in the shared check. <code>True</code> raises <code>TypeError</code>, for a reason Section 3 explains. <code>4</code> produces another full report. <code>except (TypeError, ValueError) as error</code> catches <strong>either</strong> anticipated failure, because a tuple of exception types matches any of them. Any other exception would still propagate.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What would <code>board.render(12)</code> return?</p>
+      <span class="opt"><code>'Meridian | 12 loans'</code></span>
+      <span class="opt"><code>'12 loans'</code></span>
+      <span class="opt">It raises <code>ValueError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What would <code>board.render("4")</code> do?</p>
+      <span class="opt">Raise <code>TypeError</code>, because <code>"4"</code> isn't a plain <code>int</code></span>
+      <span class="opt">Return <code>'Meridian | 4 loans'</code></span>
+      <span class="opt">Raise <code>ValueError</code></span>
+      
+    </div>
+  <h2>3 · Test the exact type rule</h2>
+  <p>Python treats <code>bool</code> as a <strong>subclass</strong> of <code>int</code>: in arithmetic, <code>True</code> behaves like 1 and <code>False</code> like 0. So <code>isinstance(True, int)</code> is <code>True</code>, while <code>type(True) is int</code> is <code>False</code>, because <code>True</code>'s exact type is <code>bool</code>. This printer accepts only <strong>plain</strong> integers, so it uses the exact check, which excludes <code>True</code>, <code>False</code> and every other <code>int</code> subclass. Decide whether that's what you want before you reuse the check elsewhere.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>isinstance(False, int)</code> give?</p>
+      <span class="opt"><code>True</code>: <code>bool</code> is a subclass of <code>int</code></span>
+      <span class="opt"><code>False</code></span>
+      <span class="opt"><code>TypeError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>True + True</code> give?</p>
+      <span class="opt"><code>2</code></span>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>TypeError</code></span>
+      
+    </div>
+  <h2>4 · Worked example: who keeps the shared rule?</h2>
+  <p>Two subclasses supply only a body. A third, <code>Rogue</code>, overrides <code>render</code> itself. Each one gets a valid count and a negative one. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one shared check, two bodies, and one class that skips it
+from abc import ABC, abstractmethod
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/typing.html#typing.final">Python Standard Library · typing.final</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+class Report(ABC):
+    def render(self, count: int) -&gt; str:
+        if type(count) is not int:
+            raise TypeError(&quot;integer required&quot;)
+        if count &lt; 0:
+            raise ValueError(&quot;negative count&quot;)
+        return &quot;Meridian | &quot; + self._body(count)
+    @abstractmethod
+    def _body(self, count: int) -&gt; str:
+        pass
+
+class Board(Report):
+    def _body(self, count: int) -&gt; str:
+        return str(count) + &quot; loans&quot;
+
+class Receipt(Report):
+    def _body(self, count: int) -&gt; str:
+        return &quot;Loans: &quot; + str(count)
+
+class Rogue(Board):
+    def render(self, count: int) -&gt; str:
+        return &quot;Meridian | &quot; + self._body(count)
+
+for report in [Board(), Receipt(), Rogue()]:
+    for value in [2, -1]:
+        try:
+            print(type(report).__name__, report.render(value))
+        except ValueError:
+            print(type(report).__name__, &quot;rejected&quot;, value)</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>Board</code> and <code>Receipt</code> share every check and differ only in their bodies, so a later policy change would be one edit to <code>Report.render</code>. <code>Rogue</code> overrides <code>render</code> itself, so the shared check never runs for it, and <code>-1 loans</code> reaches the page. The pattern protects only the classes that leave <code>render</code> alone.</p>
+  <p>Now add <code>True</code> to the inner list of values, and predict what happens before you run it. Which line would you change so the loop reports it instead?</p>
+  <h2>5 · Template methods on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The library adds a rule that counts over 500 are rejected. With this design, how many methods need to change?</p>
+      <span class="opt">One: the base class's <code>render</code></span>
+      <span class="opt">One in every subclass</span>
+      <span class="opt">None, because <code>_body</code> handles it</span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>Job</th></tr>
+    <tr><td>template method</td><td><code>render</code> in the base class</td><td>fixes the order: check, body, library name</td></tr>
+    <tr><td>shared checks</td><td><code>type(count) is not int</code> and <code>count &lt; 0</code></td><td>one rule for every subclass</td></tr>
+    <tr><td>step to supply</td><td><code>@abstractmethod</code> above <code>def _body(...)</code></td><td>each subclass formats its own body</td></tr>
+    <tr><td>internal helper</td><td>the leading <code>_</code> in <code>_body</code></td><td>callers use <code>render</code>, not <code>_body</code></td></tr>
+    <tr><td>two anticipated errors</td><td><code>except (TypeError, ValueError) as error:</code></td><td>one handler for either type</td></tr>
+  </table>
+  <p>The rule for the day: <strong>put the sequence and the checks in one base method, and let subclasses fill in only the step that differs.</strong></p>
+  <p><strong>Independent practice</strong> Create a <code>RecordingBoard</code> subclass of <code>Board</code> that starts a fresh <code>calls</code> list on each instance. Override <code>_body</code> to append the count it receives, then delegate to <code>Board</code>'s version with <code>super()</code>. Run the same four requests from Section 2, and compare the recorded list with the four outputs. Would a test that checked only the final text prove that the invalid calls never reached <code>_body</code>?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Why would overriding <code>render</code> in each subclass make a later policy change harder? Explain which two tests protect the boundary.</strong> Save your answer to <code>submissions/lesson_041_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/typing.html#typing.final"><code>typing.final</code></a>. The <code>@final</code> marker asks a type checker to warn when a subclass overrides a method such as <code>render</code>. Python itself still allows the override at runtime, as <code>Rogue</code> showed. Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-017 is due <strong>Thu Feb 18, 11:59 p.m. CT</strong>; its <code>show</code> method is a template method like today's <code>render</code>. On Wed Feb 17, finish the pack with <a href="class_042.html">Lesson 042: structural interfaces</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/typing.html#typing.final">Python Standard Library · typing.final</a></p>
+</div>
+
+
+</body></html>

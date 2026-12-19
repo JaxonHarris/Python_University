@@ -9,6 +9,10 @@ batches into useful totals. All examples are synthetic.
 Each class meets from 8:30 to 9:00 p.m. Central. Predict results first, then
 check them in a new working folder. Download the exit ticket before closing.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Fri Jan 8 | [L016 · Totals by key](class_016.html) | [Print](lesson_016_printable.html) | [Dictionaries](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) |
@@ -25,7 +29,7 @@ interpreter for file exercises.
 |---|---|---|
 | Wed Jan 13 by 11:59 p.m. CT | [HW-009 · Busy branches](hw_009.py) | 30 minutes, open-book |
 | Sat Jan 30 | [Lab · Closing report](lab_week_06.py) | Flexible 60–90 minutes, open-book |
-| Sat Jan 30 after the lab | [Quiz · 10 questions](quiz_week_06.md) | 30 minutes, timed, closed-book |
+| Sat Jan 30 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_06.html) ([paper copy](quiz_week_06.md)) | 30 minutes, timed, closed-book |
 
 Jan 16 and 23 are reserved for earlier packs. Mon Jan 18 and Sundays are
 clear. Review with [12 flashcards](flashcards_week_06.tsv) or the

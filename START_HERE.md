@@ -16,12 +16,12 @@ finished; missed slots shift forward and never get compressed.
 | Tue Dec 22 | [L005 · Comparisons and boolean logic](lessons/week_02/class_005.html) |
 | Wed Dec 23 | [L006 · Input validation](lessons/week_02/class_006.html) |
 | Thu Dec 24 | [L007 · while loops and lists](lessons/week_03/class_007.html) |
-| Sat Dec 26 | [Week 1 converter lab](lessons/week_01/lab_week_01.py), then [timed quiz](lessons/week_01/quiz_week_01.md) |
+| Sat Dec 26 | [Week 1 converter lab](lessons/week_01/lab_week_01.py), then [timed quiz](lessons/week_01/quiz_week_01.html) |
 | Mon Dec 28 | [L008 · for loops, range() and string methods](lessons/week_03/class_008.html) and [HW-003](lessons/week_02/hw_003.py), due 11:59 p.m. CT |
 | Tue Dec 29 | [L009 · break, continue and dictionaries](lessons/week_03/class_009.html) |
 | Wed Dec 30 | [L010 · Reading files](lessons/week_04/class_010.html) |
 | Thu Dec 31 | [L011 · Writing files](lessons/week_04/class_011.html) and [HW-004](lessons/week_03/hw_004.py), due 11:59 p.m. CT |
-| Sat Jan 2 | [Week 2 lab](lessons/week_02/lab_week_02.py), then [timed quiz](lessons/week_02/quiz_week_02.md) |
+| Sat Jan 2 | [Week 2 lab](lessons/week_02/lab_week_02.py), then [timed quiz](lessons/week_02/quiz_week_02.html) |
 
 Classes run 8:30 to 9:00 p.m. Central. Start the timer when you're ready.
 For each prediction, write down what you expect before you run the example.

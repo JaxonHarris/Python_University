@@ -7,6 +7,11 @@ does not have them, so checks that read them are skipped there with a reason.
 
 A check is skipped only when the whole private folder is absent. If the folder
 exists and a file inside it is missing, the check still fails as before.
+
+The repository itself ships some lesson sources (the deep-format lessons and the
+quiz specs), so lessons/src/ can exist in a checkout that has no private
+material. Without instructor/, any other lesson source that is missing is
+treated as private material too.
 """
 from contextlib import contextmanager
 from functools import wraps
@@ -28,6 +33,9 @@ def missing_private(path):
     for folder, reason in PRIVATE.items():
         if path.is_relative_to(folder) and not folder.is_dir():
             return reason
+    if (path.is_relative_to(ROOT/'lessons/src') and not (ROOT/'instructor').is_dir()
+            and not path.exists()):
+        return 'lessons/src/ holds only the shipped sources: the rest stay in the private release ZIP'
     return None
 
 

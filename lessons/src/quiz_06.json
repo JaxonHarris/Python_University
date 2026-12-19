@@ -1,0 +1,253 @@
+{
+ "pack": 6,
+ "title": "Branch reporting",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Totals by key": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Comprehensions": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Clean input and output": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Totals by key",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Missing or zero",
+     "prompt": "Predict both lines. Explain why the membership tests matter.",
+     "code": "d = {\"A\": 0}\nprint(d.get(\"A\", 0), d.get(\"B\", 0))\nprint(\"A\" in d, \"B\" in d)",
+     "parts": [
+      {
+       "label": "First line",
+       "check": "exact",
+       "accept": [
+        "0 0"
+       ]
+      },
+      {
+       "label": "Second line",
+       "check": "exact",
+       "accept": [
+        "True False"
+       ]
+      },
+      {
+       "label": "Why membership matters",
+       "explain": true
+      }
+     ],
+     "model": "`0 0`, then `True False`. `.get` with a fallback can't tell a stored zero from a missing key, and it doesn't insert B; `in` tells them apart."
+    },
+    {
+     "id": "Q2",
+     "title": "Trace three deliveries",
+     "prompt": "Give the contents of `totals` after each pass. What change would count deliveries instead of loans?",
+     "code": "totals = {}\nfor name, n in [(\"W\", 3), (\"E\", 1), (\"W\", 2)]:\n    totals[name] = totals.get(name, 0) + n",
+     "parts": [
+      {
+       "label": "After pass 1",
+       "check": "tokens",
+       "accept": [
+        "W 3"
+       ]
+      },
+      {
+       "label": "After pass 2",
+       "check": "tokens",
+       "accept": [
+        "W 3 E 1"
+       ]
+      },
+      {
+       "label": "After pass 3",
+       "check": "tokens",
+       "accept": [
+        "W 5 E 1"
+       ]
+      },
+      {
+       "label": "Change to count deliveries",
+       "explain": true
+      }
+     ],
+     "model": "`{'W': 3}`, then `{'W': 3, 'E': 1}`, then `{'W': 5, 'E': 1}`. Add `1` instead of `n` to count deliveries."
+    },
+    {
+     "id": "Q3",
+     "title": "A disappearing branch",
+     "prompt": "A student puts `totals = {}` inside the loop at the start of each pass in Q2. What final dictionary results, and why?",
+     "parts": [
+      {
+       "label": "Final dictionary",
+       "check": "tokens",
+       "accept": [
+        "W 2"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`{'W': 2}`. Each pass starts with a fresh empty dictionary, so only the last pass survives."
+    }
+   ]
+  },
+  {
+   "title": "Comprehensions",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Filter and transform",
+     "prompt": "Predict the list and describe when the multiplication takes place.",
+     "code": "print([n * 3 for n in [2, 0, 4, 2] if n >= 2])",
+     "parts": [
+      {
+       "label": "Printed list",
+       "check": "exact",
+       "accept": [
+        "[6, 12, 6]"
+       ]
+      },
+      {
+       "label": "When the multiplication happens",
+       "explain": true
+      }
+     ],
+     "model": "`[6, 12, 6]`. The filter runs first; each value that passes is multiplied by 3."
+    },
+    {
+     "id": "Q5",
+     "title": "Repeated key",
+     "prompt": "What does this print? Why is the result unsuitable for computing a total?",
+     "code": "rows = [(\"Blue\", 6), (\"Blue\", 0)]\nprint({k: v for k, v in rows})",
+     "parts": [
+      {
+       "label": "Output",
+       "check": "exact",
+       "accept": [
+        "{'Blue': 0}"
+       ]
+      },
+      {
+       "label": "Why it can't give a total",
+       "explain": true
+      }
+     ],
+     "model": "`{'Blue': 0}`. A key appears once, so the later value replaces the earlier one and the 6 is lost."
+    },
+    {
+     "id": "Q6",
+     "title": "Select the small branches",
+     "prompt": "Write one dictionary comprehension using `totals.items()` that retains only sites with totals strictly below 4, preserving their amounts. Describe what happens to an amount of 4.",
+     "parts": [
+      {
+       "label": "Your comprehension",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*\\{\\s*(\\w+)\\s*:\\s*(\\w+)\\s+for\\s+\\1\\s*,\\s*\\2\\s+in\\s+totals\\.items\\(\\)\\s+if\\s+(\\2\\s*<\\s*4|4\\s*>\\s*\\2)\\s*\\}\\s*$"
+       ],
+       "sample": "{site: n for site, n in totals.items() if n < 4}"
+      },
+      {
+       "label": "What happens to 4",
+       "explain": true
+      }
+     ],
+     "model": "`{site: n for site, n in totals.items() if n < 4}`. A total of exactly 4 is left out because the comparison is strict."
+    }
+   ]
+  },
+  {
+   "title": "Clean input and output",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Count the fields",
+     "prompt": "A line reads `\"Bay|2|3\\n\"`. Explain the result of calling `line.strip().split(\"|\")` and the check needed before unpacking two fields.",
+     "parts": [
+      {
+       "label": "How many strings",
+       "check": "exact",
+       "accept": [
+        "3"
+       ]
+      },
+      {
+       "label": "The result and the check",
+       "explain": true
+      }
+     ],
+     "model": "Three strings: `'Bay'`, `'2'` and `'3'`. Check that there are exactly two fields before unpacking into two names."
+    },
+    {
+     "id": "Q8",
+     "title": "Validate a quantity",
+     "prompt": "For a field stripped of surrounding whitespace, apply the rule of one to three decimal digits. Which of `\"007\"`, `\"-2\"`, `\"\"` and `\"1000\"` pass? Explain why the conversion belongs after the check.",
+     "parts": [
+      {
+       "label": "Values that pass",
+       "check": "set",
+       "accept": [
+        "007"
+       ]
+      },
+      {
+       "label": "Why convert after checking",
+       "explain": true
+      }
+     ],
+     "model": "Only `\"007\"` passes. `\"-2\"` has a sign, `\"\"` is empty and `\"1000\"` has four digits. Checking first avoids conversion errors and enforces the limit before the number is used."
+    },
+    {
+     "id": "Q9",
+     "title": "Write the report again",
+     "prompt": "A script regenerates the entire summary each evening. Explain what would happen on a second run using append mode with identical input. Write a context-manager header that replaces `summary.txt` using UTF-8.",
+     "parts": [
+      {
+       "label": "Your header",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*with\\s+open\\(\\s*[\"']summary\\.txt[\"']\\s*,\\s*(mode\\s*=\\s*)?[\"']w[\"']\\s*,\\s*encoding\\s*=\\s*[\"']utf-?8[\"']\\s*\\)\\s+as\\s+\\w+\\s*:\\s*$"
+       ],
+       "sample": "with open(\"summary.txt\", \"w\", encoding=\"utf-8\") as out:"
+      },
+      {
+       "label": "What append mode would do",
+       "explain": true
+      }
+     ],
+     "model": "A second full copy of the summary would be added after the first. `with open(\"summary.txt\", \"w\", encoding=\"utf-8\") as out:`"
+    },
+    {
+     "id": "Q10",
+     "title": "Limit the disclosure",
+     "prompt": "A damaged row contains a person's name instead of an approved branch. Describe two specific decisions that keep it out of the exported summary while still giving the manager evidence of a data-quality problem.",
+     "parts": [
+      {
+       "label": "Your two decisions",
+       "explain": true
+      }
+     ],
+     "model": "Check each name against the approved set of branches and leave rejected text out of the export. Count the rejected rows and report only that count alongside the approved totals."
+    }
+   ]
+  }
+ ]
+}
