@@ -1,21 +1,36 @@
 """Device desk · Sat Feb 13, 2027 before quiz · open-book, 60–90 min
 Submit submissions/lab_week_09/lab_week_09.py with your trace and
-reasoning in comments. All tags are synthetic. Keep visitor data out.
+reasoning in the answer spaces. All tags are synthetic. Keep visitor data out.
 """
+# HOW TO DO THIS LAB
+#   1. Copy this file to submissions/lab_week_09/lab_week_09.py and
+#      work only in that copy.
+#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#      Answers go in the ANSWER spaces, which are ordinary Python values.
+#   3. Check your work as often as you like. From the course folder run
+#          python3 lessons/week_09/check_lab_week_09.py
+#      It runs your copy and lists each part as done, fix or to do.
+#   4. Submit when nothing is left to fix or to do.
+
 requests = [("M1", "in"), ("M1", "out"), ("M1", "out"),
             ("M2", "out"), ("M1", "in"), ("M2", "hold"), ("M9", "out")]
 
 
+# =====================================================================
+# PARTS 1 AND 2 · THE DEVICE CLASS (25–30 min)
+
+
 class Device:
-    # TODO 1 (10 min) Give the class a shared branch name "Bay".
-    # Each instance needs a tag, available=True and its own empty history.
+    # TODO YOUR CODE, Part 1 (10 min): give the class a shared branch
+    # name "Bay". Each instance needs a tag, available=True and its own
+    # empty history.
     def __init__(self, tag):
         pass
 
-    # TODO 2 (15–20 min) Borrow only if available, return only if out.
-    # On acceptance change availability, append "out" or "in" to the
-    # device history and return True. On rejection return False and
-    # preserve every attribute and history entry.
+    # TODO YOUR CODE, Part 2 (15–20 min): borrow only if available,
+    # return only if out. On acceptance change availability, append "out"
+    # or "in" to the device history and return True. On rejection return
+    # False and preserve every attribute and history entry.
     def check_out(self):
         pass
 
@@ -23,19 +38,59 @@ class Device:
         pass
 
 
+# =====================================================================
+# PART 3 · REPLAY THE REQUESTS (20–30 min)
+
+
 def replay(events):
-    # TODO 3 (20–30 min) Start a new desk on every call with a dictionary
+    # TODO YOUR CODE: start a new desk on every call with a dictionary
     # mapping M1 and M2 to separate Device objects. Dispatch each pair
     # in order. Unknown tags or actions count as rejected with no changes.
     # Return (desk, rejected_count). Do not change the input list.
     pass
 
 
-# TODO 4 (15–30 min) Call replay and print each tag, availability,
-# history and the total rejections. Predict the sample before running.
-# Check that M1 ends available and M2 stays out. Try no events, a
-# repeated return, and a one-device checkout. Verify the idle history
-# stays empty and a new replay cannot change the first result.
-# Explain why putting history in the class body would break your checks.
+# =====================================================================
+# PART 4 · REPORT AND TEST (15–30 min)
+# TODO ANSWER: predict the sample BEFORE running. Give each device as
+# (available, history), for example (False, ["out"]).
+
+PREDICTION = {
+    "M1": ...,
+    "M2": ...,
+    "rejected": ...,
+}
+
+# TODO YOUR CODE: call replay(requests) and print each tag, its
+# availability and its history on one line, then the total rejections,
+# for example
+#   M1 True ['out', 'in']
+#   Rejected 4
+
+
+# Now call replay with each list below and record the rejected count.
+#   "no events"            []
+#   "repeated return"      [("M1", "out"), ("M1", "in"), ("M1", "in")]
+#   "one-device checkout"  [("M2", "out")]
+# TODO ANSWER: replace each ... with the rejected count you observed.
+OBSERVED_REJECTED = {
+    "no events": ...,
+    "repeated return": ...,
+    "one-device checkout": ...,
+}
+IDLE_HISTORY_EMPTY = ...   # after the one-device checkout, is M1's history empty? True or False
+FIRST_RESULT_CHANGED = ...   # does a second replay change the first result's devices? True or False
+
+
+# =====================================================================
+# PART 5 · EXPLAIN (5–10 min)
+# TODO ANSWER: why would putting history = [] in the class body (shared
+# by every Device) break your checks? 2 to 4 sentences.
+
+SHARED_HISTORY_PROBLEM = """
+
+"""
+
+
 # Credit /40: setup and isolation 8, transitions 10, routing and count 10,
 # test evidence 8, explanation and clear synthetic report 4.
