@@ -18,14 +18,21 @@ written answers without running them. It reports three kinds of line:
 
 Written explanations are scored by hand with the rubric. The checker only
 confirms that they are filled in and the right length.
+
+From Week 17 on, the labs ask you to write functions and your own unit
+tests. The checker then runs hidden checks on each function, runs your
+tests, and also runs your tests against blank copies of your functions:
+a test that still passes when the function does nothing is not testing it.
 """
 import ast
+import base64
 import json
 import math
 import re
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,6 +148,149 @@ result["asked"] = asked[0]
 real_stdout.write("\n" + "@@LABCHECK@@" + json.dumps(result))
 '''
 
+# TEST_RUNNER is added to the child process when a lab has unit tests. It
+# runs each test on its own with a time limit and reports one short result
+# per test: pass, fail, error, todo (NotImplementedError) or slow.
+TEST_RUNNER = r'''
+import ast as _ast, base64 as _b64, json as _json, traceback as _tb
+import unittest as _ut, zlib as _zlib
+
+
+class _TooSlow(BaseException):
+    pass
+
+
+def _ring(*_):
+    raise _TooSlow()
+
+
+def _timer(seconds):
+    try:
+        import signal
+        signal.signal(signal.SIGALRM, _ring)
+        signal.setitimer(signal.ITIMER_REAL, seconds, 0.5)
+    except (ImportError, AttributeError, ValueError):
+        pass
+
+
+def _stop_timer():
+    try:
+        import signal
+        signal.setitimer(signal.ITIMER_REAL, 0)
+    except (ImportError, AttributeError, ValueError):
+        pass
+
+
+class _Result(_ut.TestResult):
+    def __init__(self):
+        _ut.TestResult.__init__(self)
+        self.kind, self.text = "pass", ""
+
+    def _note(self, test, err):
+        if self.kind != "pass":
+            return
+        kind, value, trace = err
+        if kind is _TooSlow:
+            self.kind, self.text = "slow", "did not finish within a few seconds (an endless loop?)"
+            return
+        if kind is NotImplementedError:
+            self.kind, self.text = "todo", "NotImplementedError"
+            return
+        first = (str(value).strip().splitlines() or [""])[0]
+        if issubclass(kind, AssertionError):
+            self.kind, text = "fail", first or "an assertion failed"
+        else:
+            path = globals().get("__file__")
+            frames = [f for f in _tb.extract_tb(trace) if f.filename == path]
+            where = " (line %d)" % frames[-1].lineno if frames else ""
+            self.kind, text = "error", kind.__name__ + (": " + first if first else "") + where
+        describe = getattr(test, "_subDescription", None)
+        if describe is not None and getattr(test, "params", None):
+            text = describe() + " " + text
+        self.text = text
+
+    def addFailure(self, test, err):
+        _ut.TestResult.addFailure(self, test, err)
+        self._note(test, err)
+
+    def addError(self, test, err):
+        _ut.TestResult.addError(self, test, err)
+        self._note(test, err)
+
+    def addSubTest(self, test, subtest, err):
+        _ut.TestResult.addSubTest(self, test, subtest, err)
+        if err is not None:
+            self._note(subtest, err)
+
+
+def _run_one(test, seconds=3):
+    result = _Result()
+    _timer(seconds)
+    try:
+        test.run(result)
+    except _TooSlow:
+        result.kind, result.text = "slow", "did not finish within a few seconds (an endless loop?)"
+    finally:
+        _stop_timer()
+    return [result.kind, result.text[:220]]
+
+
+def _test_cases(space):
+    loader = _ut.TestLoader()
+    found = []
+    for name in sorted(space):
+        value = space[name]
+        if isinstance(value, type) and issubclass(value, _ut.TestCase) \
+                and value.__module__ == space.get("__name__"):
+            for method in loader.getTestCaseNames(value):
+                found.append((name + "." + method, value(method)))
+    return found
+
+
+def _hidden(packed):
+    data = _json.loads(_zlib.decompress(_b64.b64decode(packed)).decode("utf-8"))
+    space = dict(globals())
+    exec(compile(data["source"], "<hidden checks>", "exec"), space)
+    found = []
+    for name in data["tests"]:
+        owner, method = name["name"].split(".")
+        found.append(_run_one(space[owner](method)))
+    return found
+
+
+def _own():
+    return [[name] + _run_one(test) for name, test in _test_cases(globals())]
+
+
+class _Blank(BaseException):
+    """Raised by a blank function. It is not an Exception, so a test
+    expecting an error cannot mistake it for the right one."""
+
+
+def _own_blank(blank_source):
+    blanks = {}
+    for node in _ast.parse(blank_source).body:
+        node.body = [_ast.Raise(exc=_ast.Call(func=_ast.Name(id="_Blank", ctx=_ast.Load()),
+                                              args=[], keywords=[]), cause=None)]
+        blanks[node.name] = _ast.fix_missing_locations(node)
+    path = globals()["__file__"]
+    with open(path, encoding="utf-8") as handle:
+        tree = _ast.parse(handle.read(), path)
+    space = {"__name__": globals()["__name__"], "__file__": path, "__builtins__": __builtins__,
+             "_Blank": _Blank}
+    keep = (_ast.Import, _ast.ImportFrom, _ast.FunctionDef, _ast.AsyncFunctionDef,
+            _ast.ClassDef, _ast.Assign, _ast.AnnAssign)
+    for node in tree.body:
+        if isinstance(node, (_ast.FunctionDef, _ast.AsyncFunctionDef)) and node.name in blanks:
+            node = blanks[node.name]
+        if isinstance(node, keep):
+            try:
+                exec(compile(_ast.Module([node], []), path, "exec"), space)
+            except BaseException:
+                pass
+    return dict((name, _run_one(test)[0]) for name, test in _test_cases(space))
+'''
+
 
 class Run:
     """What happened when the program ran with one set of sample input."""
@@ -221,6 +371,7 @@ class Lab:
         self.hints = set()
         self.kept = []
         self.current = None
+        self._tests = None
         self.title = title
         self._say("Week %d lab check · %s" % (week, title))
         if not self.path.is_file():
@@ -331,6 +482,63 @@ class Lab:
         if high and count > high:
             return self.fix("%s has %d sentences; keep it to %d or fewer." % (name, count, high))
         return self.done("%s written (%d sentence%s)" % (name, count, "" if count == 1 else "s"))
+
+    def words(self, name, what, low=1, high=None):
+        """Check a written note has between low and high words."""
+        if not self.filled(name, what):
+            return False
+        value = self.answers[name]
+        if not isinstance(value, str):
+            return self.fix("%s should be text in quotes." % name)
+        count = len(value.split())
+        if count < low:
+            return self.fix("%s has %d words; write at least %d." % (name, count, low))
+        if high and count > high:
+            return self.fix("%s has %d words; keep it to %d or fewer." % (name, count, high))
+        return self.done("%s written (%d words)" % (name, count))
+
+    def written(self, name, what):
+        """An answer space that only needs to be filled in."""
+        if not self.filled(name, what):
+            return False
+        return self.done("%s written" % name)
+
+    def entries(self, name, what, count):
+        """A list (or dictionary) answer that needs count filled-in entries."""
+        if not self.filled(name, what):
+            return False
+        value = self.answers[name]
+        if isinstance(value, dict):
+            keys = list(value)
+            items = [value[k] for k in keys]
+        elif isinstance(value, (list, tuple)):
+            keys = list(range(1, len(value) + 1))
+            items = list(value)
+        else:
+            return self.fix("%s should be a list of %d entries." % (name, count))
+        if len(items) != count:
+            return self.fix("%s should have %d entries, not %d." % (name, count, len(items)))
+        empty = [key for key, item in zip(keys, items) if self.blank(item)]
+        if empty:
+            return self.todo("%s: entry %r is still empty" % (name, empty[0]))
+        return self.done("%s: %d entries written" % (name, count))
+
+    def rows(self, name, expected, what, hint=None, same=None):
+        """A table answer (a dictionary): check it row by row."""
+        if not self.filled(name, what):
+            return False
+        value = self.answers[name]
+        if not isinstance(value, dict):
+            return self.fix("%s should stay a dictionary like the starter." % name)
+        equal = same or (lambda a, b: a == b)
+        empty = [key for key in expected if self.blank(value.get(key, Ellipsis))]
+        wrong = [key for key in expected if key not in empty and not equal(value.get(key), expected[key])]
+        if wrong:
+            return self.fix("%s: the row for %r is %s; check it again" % (name, wrong[0], _short(value.get(wrong[0]))),
+                            hint)
+        if empty:
+            return self.todo("%s: %d row%s still empty" % (name, len(empty), "" if len(empty) == 1 else "s"))
+        return self.done("%s: all %d rows match" % (name, len(expected)))
 
     # ----- running the program ---------------------------------------
     def run(self, inputs=(), args=(), files=None, main=True, calls=(), timeout=4, keep=False,
@@ -457,12 +665,110 @@ class Lab:
 
     def matches(self, name, actual, what, hint=None, same=None):
         """An answer space that must equal what really happened."""
-        if not self.filled(name, what):
+        if name not in self.answers or isinstance(self.answers[name], NotLiteral):
+            self.value(name)
             return False
         value = self.answers[name]
-        equal = same(value, actual) if same else value == actual
-        return self.check(equal, "%s: %r" % (name, value),
-                          hint or "Run it again and record what actually happens.")
+        equal = value is not Ellipsis and (same(value, actual) if same else value == actual)
+        if equal:
+            return self.done("%s: %r" % (name, value))
+        if not self.filled(name, what):
+            return False
+        return self.fix("%s: %r" % (name, value), hint or "Run it again and record what actually happens.")
+
+    # ----- functions and unit tests ----------------------------------
+    def check_functions(self, packed, parts, timeout=60):
+        """Run the hidden checks and report them part by part.
+
+        packed  the hidden checks from the checker file
+        parts   [(part title, [function names])] in lab order. Each check
+                is listed under the last part whose functions it uses.
+        """
+        data = _unpack(packed)
+        functions = [name for _, names in parts for name in names]
+        blank = "\n\n".join(_segment(self.starter_source, name) for name in functions)
+        run = self.run(main=False, setup=TEST_RUNNER, timeout=timeout,
+                       calls=["_hidden(%r)" % packed, "_own()", "_own_blank(%r)" % blank])
+        self._tests = run
+        if run.problem():
+            self.part(parts[0][0])
+            self.fix("your file %s" % run.problem(),
+                     "The hidden checks and your tests run after the file loads.")
+            return False
+        hidden = run.calls[0]
+        results = hidden.value if hidden.ok else None
+        for index, (title, names) in enumerate(parts):
+            self.part(title)
+            for number, test in enumerate(data["tests"]):
+                if _part_of(test["uses"], parts) != index:
+                    continue
+                label = test["label"]
+                waiting = [name for name in test["uses"] if self.untouched(name)]
+                if len(waiting) == len(test["uses"]):
+                    self.todo("%s: not written yet" % label)
+                    continue
+                if results is None:
+                    self.fix("%s: the hidden checks could not run: %s" % (label, hidden.error))
+                    continue
+                kind, text = results[number]
+                if kind == "pass":
+                    self.done(label)
+                elif kind == "todo":
+                    self.todo("%s: waits for %s" % (label, ", ".join(waiting) or
+                                                   "a function that still raises NotImplementedError"))
+                else:
+                    self.fix("%s: %s" % (label, text))
+        return True
+
+    def check_tests(self, owner, placeholder, at_least=5, fixtures=()):
+        """Report on the student's own unit tests (run by check_functions)."""
+        if self.untouched(owner):
+            return self.todo("%s still holds only the placeholder %s" % (owner, placeholder),
+                             "Replace %s with at least %d test methods." % (placeholder, at_least))
+        run = self._tests
+        if run is None or run.problem() or len(run.calls) < 3 or not run.calls[1].ok:
+            reason = run.problem() if run is not None and run.problem() else (
+                run.calls[1].error if run is not None and len(run.calls) > 1 else "they did not start")
+            return self.fix("your tests could not run: %s" % reason)
+        own = run.calls[1].value
+        blank = run.calls[2].value if run.calls[2].ok else {}
+        count = len(own)
+        if self.untouched("%s.%s" % (owner, placeholder)):
+            self.fix("%s is still the placeholder" % placeholder,
+                     "Delete it or turn it into a real test.")
+        if not self.check(count >= at_least, "your file has %d test method%s" % (count, "" if count == 1 else "s"),
+                          "Write at least %d test methods. Each name must start with test." % at_least) and not count:
+            return False
+        failing = [item for item in own if item[1] != "pass"]
+        if failing:
+            name, kind, text = failing[0]
+            self.fix("%d of your %d tests fail; first %s: %s" % (len(failing), count, name.split(".")[-1], text),
+                     "Run python3 %s.py -v and read the first failure." % self.name)
+        else:
+            self.done("all %d of your tests pass" % count)
+        hollow = [name for name, kind in sorted(blank.items())
+                  if kind == "pass" and not self._mentions(name, fixtures)]
+        if hollow:
+            shown = ", ".join(name.split(".")[-1] for name in hollow[:3])
+            return self.fix("%s still pass%s when your functions are blank, so %s not test them"
+                            % (shown, "" if len(hollow) > 1 else "es", "they do" if len(hollow) > 1 else "it does"),
+                            "Each test should call your functions and check what they return or raise.")
+        return self.done("each test fails when your functions are blank, so each one tests them")
+
+    def tests_run(self, name="TESTS_RUN"):
+        """The answer space that records how many tests ran."""
+        run = self._tests
+        if run is None or run.problem() or len(run.calls) < 2 or not run.calls[1].ok:
+            return self.written(name, "record how many tests ran")
+        return self.matches(name, len(run.calls[1].value), "record how many tests ran",
+                            "Run python3 %s.py -v and copy N from the line Ran N tests." % self.name)
+
+    def _mentions(self, test_name, names):
+        """True when a test method uses any of the given names."""
+        if not names:
+            return False
+        node = _node(self.source, test_name)
+        return node is not None and any(isinstance(n, ast.Name) and n.id in names for n in ast.walk(node))
 
 
 class NotLiteral:
@@ -508,19 +814,8 @@ def variant(source, replace):
 
 def _definition(source, name):
     """ast.dump of a top-level def/class, or Class.method, or None."""
-    try:
-        body = ast.parse(source).body
-    except SyntaxError:
-        return None
-    for part in name.split("."):
-        found = None
-        for node in body:
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == part:
-                found = node
-        if found is None:
-            return None
-        body = found.body
-    return ast.dump(found)
+    node = _node(source, name)
+    return None if node is None else ast.dump(node)
 
 
 def text_difference(got, want):
@@ -574,3 +869,66 @@ def same_text(a, b):
     """Compare two messages, ignoring case, outer spaces and final punctuation."""
     clean = lambda s: " ".join(str(s).split()).strip().rstrip(".!").lower()
     return clean(a) == clean(b)
+
+
+def approx(a, b):
+    """Compare nested values, allowing tiny differences between floats."""
+    if isinstance(a, float) or isinstance(b, float):
+        return close(a, b, 1e-9) if not isinstance(a, bool) and not isinstance(b, bool) else a == b
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return type(a) == type(b) and len(a) == len(b) and all(approx(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(approx(a[k], b[k]) for k in a)
+    return a == b
+
+
+def _unpack(packed):
+    return json.loads(zlib.decompress(base64.b64decode(packed)).decode("utf-8"))
+
+
+def _node(source, name):
+    """The ast node of a top-level def/class, or Class.method, or None."""
+    try:
+        body = ast.parse(source).body
+    except SyntaxError:
+        return None
+    found = None
+    for part in name.split("."):
+        found = None
+        for node in body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.name == part:
+                found = node
+        if found is None:
+            return None
+        body = found.body
+    return found
+
+
+def _segment(source, name):
+    """The source text of a top-level function, for blank copies."""
+    node = _node(source, name)
+    lines = source.splitlines()
+    start = min([node.lineno] + [d.lineno for d in node.decorator_list])
+    return "\n".join(lines[start - 1:node.end_lineno])
+
+
+def _part_of(uses, parts):
+    """The index of the last part whose functions a check uses."""
+    found = 0
+    for index, (_, names) in enumerate(parts):
+        if any(name in names for name in uses):
+            found = index
+    return found
+
+
+def rounded(a, b):
+    """Compare nested values with floats rounded to two decimal places."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return round(a, 2) == round(b, 2)
+    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return type(a) == type(b) and len(a) == len(b) and all(rounded(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(rounded(a[k], b[k]) for k in a)
+    return a == b

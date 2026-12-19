@@ -9,6 +9,18 @@ All three selected versions belong to the reviewed release target.
 Each inventory is a set of (package name, version string) pairs.
 Only completed checks count in the observed inventory.
 """
+# HOW TO DO THIS LAB
+#   1. Copy this file to submissions/lab_week_28/lab_week_28.py and
+#      work only in that copy.
+#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#      TODO YOUR CODE for functions and tests, TODO ANSWER for the
+#      answer spaces near the end. Answers are ordinary Python values.
+#   3. Check your work as often as you like. From the course folder run
+#          python3 lessons/week_28/check_lab_week_28.py
+#      It runs hidden checks on your functions, runs your own tests and
+#      lists each part as done, fix or to do.
+#   4. Submit when nothing is left to fix or to do.
+
 import unittest
 
 EXPECTED = {("desk", "2"), ("cards", "4"), ("ink", "1")}
@@ -19,15 +31,23 @@ DEPENDENCIES = {"complete": False, "open": []}
 # No raw source, secret or vulnerability details are needed.
 
 
+# =====================================================================
+# PART 1 · COVERAGE (15 min)
+
+
 def coverage(expected, observed):
-    # TODO (15 min) Return a pair of sorted lists: (missing, unexpected).
+    # TODO YOUR CODE: Return a pair of sorted lists: (missing, unexpected).
     # Compare full pairs. A wrong version can appear on both sides
     # under different version strings. Preserve all inputs.
     raise NotImplementedError
 
 
+# =====================================================================
+# PART 2 · THE DECISION (25 min)
+
+
 def decision(expected, observed, source, dependencies):
-    # TODO (25 min) Use coverage. Return ("hold", sorted_reasons) when
+    # TODO YOUR CODE: Use coverage. Return ("hold", sorted_reasons) when
     # any issue exists, otherwise ("review", []). No auto-approval.
     # Each report is a dict with keys "complete" and "open". The latter
     # is a list of finding IDs. Only the Boolean True means completed.
@@ -44,19 +64,60 @@ def decision(expected, observed, source, dependencies):
     raise NotImplementedError
 
 
+# =====================================================================
+# PART 3 · YOUR TESTS (20 min)
+
+
 class EvidenceTests(unittest.TestCase):
-    # TODO (20 min) Check the supplied case, clean evidence, empty target,
-    # a transitive omission, wrong version, a numeric completion flag,
+    # TODO YOUR CODE: replace test_pending with at least five test
+    # methods. Check the supplied case, clean evidence, empty target, a
+    # transitive omission, wrong version, a numeric completion flag,
     # several unresolved findings and unchanged inputs.
+    # Run them with:  python3 lab_week_28.py -v
     def test_pending(self):
         self.fail("Replace with evidence tests")
 
 
-# TODO (15 min) Record the decision for the supplied case, affected
-# dependency path, owners and what would count as a successful retest.
-# Draft one message for maintainers and one for the release lead.
-# Explain why a passing report cannot authorize distribution by itself.
+# =====================================================================
+# PART 4 · DECISION RECORD AND MESSAGES (15 min)
+
+
 # Keep both messages in this file. Send nothing.
+
+# TODO ANSWER: run python3 lab_week_28.py -v and record what you saw.
+TESTS_RUN = ...   # the number in "Ran N tests"
+
+# TODO ANSWER: fill in each space below.
+
+# What decision(EXPECTED, OBSERVED, SOURCE, DEPENDENCIES) returned.
+SAMPLE_DECISION = ...
+
+# The affected dependency path. 1 to 2 sentences.
+DEPENDENCY_PATH = """
+
+"""
+
+# Owners, and what would count as a successful retest. 2 to 4 sentences.
+OWNERS_AND_RETEST = """
+
+"""
+
+# Draft message for maintainers (send nothing). 2 to 5 sentences.
+MAINTAINER_MESSAGE = """
+
+"""
+
+# Draft message for the release lead (send nothing). 2 to 4 sentences.
+LEAD_MESSAGE = """
+
+"""
+
+# Why can a passing report not authorize distribution by itself?
+# 1 to 3 sentences.
+WHY_NOT_AUTHORIZE = """
+
+"""
+
 
 if __name__ == "__main__":
     unittest.main()

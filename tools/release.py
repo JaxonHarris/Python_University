@@ -78,10 +78,8 @@ PRIVATE.add('checks/test_labs.py')
 for number,(hw,_) in enumerate(PACKS,1):
     w=f'week_{number:02}'
     PRIVATE.add('instructor/keys/'+w+'_keys.md')
-    for file in ['README.md',f'hw_{hw:03}.py',f'lab_{w}.py',f'quiz_{w}.md',f'flashcards_{w}.tsv']:
+    for file in ['README.md',f'hw_{hw:03}.py',f'lab_{w}.py',f'check_lab_{w}.py',f'quiz_{w}.md',f'flashcards_{w}.tsv']:
         PUBLIC.add('lessons/'+w+'/'+file)
-    if (ROOT/'lessons'/w/f'check_lab_{w}.py').is_file():
-        PUBLIC.add(f'lessons/{w}/check_lab_{w}.py')
     # Worked lab copies and the files submitted with them stay private.
     PRIVATE.update(p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'instructor/labs'/f'lab_{w}').glob('*'))
                    if p.is_file())

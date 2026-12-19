@@ -8,6 +8,18 @@ each tuple represents an independently reviewed test record in this model.
 The provenance flag represents an external review already performed.
 You are not implementing signatures or authorizing distribution.
 """
+# HOW TO DO THIS LAB
+#   1. Copy this file to submissions/lab_week_23/lab_week_23.py and
+#      work only in that copy.
+#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#      TODO YOUR CODE for functions and tests, TODO ANSWER for the
+#      answer spaces near the end. Answers are ordinary Python values.
+#   3. Check your work as often as you like. From the course folder run
+#          python3 lessons/week_23/check_lab_week_23.py
+#      It runs hidden checks on your functions, runs your own tests and
+#      lists each part as done, fix or to do.
+#   4. Submit when nothing is left to fix or to do.
+
 from hashlib import sha256
 import unittest
 
@@ -26,14 +38,22 @@ CANDIDATES = [
 ]
 
 
+# =====================================================================
+# PART 1 · WHEEL TAGS (10 min)
+
+
 def tags(name):
-    # TODO (10 min) Return a tuple of the last three fields without
+    # TODO YOUR CODE: Return a tuple of the last three fields without
     # the file extension. A build number may appear before these fields.
     raise NotImplementedError
 
 
+# =====================================================================
+# PART 2 · THE REVIEW (25 min)
+
+
 def review(records, accepted):
-    # TODO (25 min) Return (filename, sorted_list_of_reasons) tuples
+    # TODO YOUR CODE: Return (filename, sorted_list_of_reasons) tuples
     # sorted by filename. Filenames are unique. Include every candidate.
     # Report all applicable labels exactly once:
     # "target"       tag triple absent from accepted
@@ -47,17 +67,55 @@ def review(records, accepted):
     raise NotImplementedError
 
 
+# =====================================================================
+# PART 3 · YOUR TESTS (25 min)
+
+
 class ReleaseTests(unittest.TestCase):
-    # TODO (25 min) Include clean, changed bytes, mixed tag triple,
-    # several simultaneous failures, numeric 1 as a result, a build
-    # number, empty input, sorted output and input preservation.
+    # TODO YOUR CODE: replace test_pending with at least five test
+    # methods. Include clean, changed bytes, mixed tag triple, several
+    # simultaneous failures, numeric 1 as a result, a build number,
+    # empty input, sorted output and input preservation.
+    # Run them with:  python3 lab_week_23.py -v
     def test_pending(self):
         self.fail("Replace with independent expected results")
 
 
-# TODO (15 min) Write the decision for each candidate. Explain the limits
-# of digest and path checks. Identify a reviewer and the new evidence
-# required after a rebuild. Compare the internal and public release paths.
+# =====================================================================
+# PART 4 · DECISION RECORD (15 min)
+
+
+# TODO ANSWER: run python3 lab_week_23.py -v and record what you saw.
+TESTS_RUN = ...   # the number in "Ran N tests"
+
+# TODO ANSWER: fill in each space below.
+
+# What review(CANDIDATES, ACCEPTED) returned.
+CANDIDATE_RESULTS = ...
+
+# The decision for each candidate, one sentence each.
+DECISIONS = {
+    "desk-1-py3-none-any.whl": ...,
+    "desk-2-cp312-cp312-win_amd64.whl": ...,
+    "desk-3-py3-none-linux_x86_64.whl": ...,
+}
+
+# The limits of the digest and path checks. 2 to 4 sentences.
+CHECK_LIMITS = """
+
+"""
+
+# Who reviews, and what new evidence is required after a rebuild?
+# 1 to 3 sentences.
+REBUILD_EVIDENCE = """
+
+"""
+
+# Compare the internal and public release paths. 2 to 4 sentences.
+PATH_COMPARISON = """
+
+"""
+
 
 if __name__ == "__main__":
     unittest.main()

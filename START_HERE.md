@@ -145,3 +145,7 @@ work at any time from the course folder, using the lab's week number:
 The checker runs your copy and lists each part as done, fix or to do. It
 confirms that written answers are filled in, but those are scored by hand
 with the rubric at the end of the lab.
+
+From Week 17 on, each lab asks for functions and your own unit tests. The
+checker runs hidden checks on your functions, runs your tests, and makes
+sure each test would fail if the function it tests did nothing.

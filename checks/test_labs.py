@@ -63,4 +63,4 @@ class LabCheckerTests(TestCase):
                 done, summary = check(week, copy)
                 self.assertIsNotNone(summary, done.stdout + done.stderr)
                 self.assertEqual(done.returncode, 0, done.stdout)
-                self.assertNotIn("TODO YOUR CODE", copy.read_text(encoding="utf-8"))
+                self.assertNotRegex(copy.read_text(encoding="utf-8"), r"(?m)^\s*# TODO (YOUR CODE|ANSWER)")
