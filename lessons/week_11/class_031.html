@@ -1,30 +1,113 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L031 · Importing a module</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L031 · Importing a module</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 11</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L031 · Importing a module</h1>
-<p>Friday, Jan 29, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a function call</h2>
-<p>Meridian Library packs returns into crates. Each crate holds six books. How many crates hold 12 books? What changes at 13? Today you will reuse a function from a second file and keep the demonstration quiet during import.</p>
-<h2>3–8 min · Where names come from</h2>
-<p>A module gives code its own collection of names, called a namespace. A Python source file can be a module. The standard library supplies others. With <code>import math</code>, use <code>math.ceil</code> to round upward to the nearest integer. With <code>from math import ceil</code>, the name <code>ceil</code> becomes available directly. The second form alone does not bind the name <code>math</code>.</p>
-<p>Create a fresh practice folder. Save this example there as <code>crates.py</code>. Avoid naming a file <code>math.py</code> or <code>csv.py</code> because local files can hide modules you meant to import.</p>
-<h2>8–14 min · Run the file directly</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 11 · Lesson 031 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 031: Importing a module</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_031_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jan 29, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 030 (handling one bad row inside a loop), Lesson 012 (functions that return a value) and Lesson 002 (division and floor division with <code>//</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a <strong>module</strong> and its <strong>namespace</strong> are.</li>
+    <li>Import names in two ways, <code>import math</code> and <code>from math import ceil</code>, and say which names each one makes available.</li>
+    <li>Write an <code>if __name__ == "__main__":</code> guard and explain what it protects.</li>
+    <li>Predict exactly what prints when a file is run directly, and when it's imported.</li>
+    <li>Avoid naming a file after a module you mean to import.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;next|later|rest|remaining|continu|carr|keep|each row|every row|other rows|lost|skip|stop&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 030, why does the <code>try</code> go inside the loop when every row must still be processed?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Inside the loop, a bad row raises during its own pass: the handler deals with it, and the loop carries on with the <strong>next</strong> row. With the <code>try</code> around the whole loop, the first bad row jumps past the loop, and every later row is lost.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: crates of returns</h2>
+  <p>Meridian Library packs returned books into crates, and each crate holds six books. How many crates hold 12 books? What changes at 13?</p>
+  <p>Twelve books fill exactly 2 crates. Thirteen need a third crate for the one book left over, so the count rounds <strong>up</strong>. Floor division, <code>13 // 6</code>, gives 2 and would leave a book on the floor. Today you'll round up with a function from Python's <code>math</code> module, put your own function in a file that a second program can reuse, and keep that file's demonstration quiet when it's imported.</p>
+  <h2>1 · Where names come from</h2>
+  <p>A <strong>module</strong> gives code its own collection of names, called a <strong>namespace</strong>. Any Python source file can be a module, and the standard library supplies many more.</p>
+  <ul>
+    <li>After <code>import math</code>, the name <code>math</code> refers to the module, and you reach its functions with a dot: <code>math.ceil(13 / 6)</code> rounds up to 3.</li>
+    <li>After <code>from math import ceil</code>, the name <code>ceil</code> is available directly. That form alone does <strong>not</strong> bind the name <code>math</code>.</li>
+  </ul>
+  <p>Make a fresh practice folder for today. Don't name a file after a module you mean to import, such as <code>csv.py</code> or <code>random.py</code>: a local file with that name can hide the real module.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What does <code>math.ceil(7 / 6)</code> return?</p>
+      <span class="opt" data-correct="1"><code>2</code></span>
+      <span class="opt"><code>1</code></span>
+      <span class="opt"><code>1.1666666666666667</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A program has only <code>from math import ceil</code>. What does <code>math.ceil(2.5)</code> do?</p>
+      <span class="opt" data-correct="1">Raises <code>NameError</code>: the name <code>math</code> was never bound</span>
+      <span class="opt">Returns <code>3</code></span>
+      <span class="opt">Returns <code>2</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Run the file directly</h2>
 <pre>import math
 def crates_needed(books):
     return math.ceil(books / 6)
@@ -33,39 +116,203 @@ def main():
         print(count, crates_needed(count))
 if __name__ == "__main__":
     main()</pre>
-<p>Assume small, nonnegative integer counts. From that folder run <code>python3 crates.py</code>. Expect the pairs <code>0 0</code>, <code>12 2</code> and <code>13 3</code>. Running the file directly sets its special name to <code>"__main__"</code>. The guard at the bottom then calls the demonstration.</p>
-<h2>14–20 min · Import the same code</h2>
-<p>Save <code>import crates</code> followed on a new line by <code>print(crates.crates_needed(7))</code> in <code>desk.py</code> alongside crates.py. Run <code>python3 desk.py</code>. Predict how many lines appear.</p>
-<p>On first import, Python runs the module's top-level statements, including the definitions. Inside the imported file, <code>__name__</code> is now <code>"crates"</code>. The guard skips the demonstration. Only the caller's line prints, showing 2. A print outside the guard would still run during import.</p>
-<h2>20–28 min · Give the caller a choice</h2>
-<p>Change desk.py to use <code>from crates import crates_needed</code>. Update the call to match. Add cases for 6 and 7. Then add a function in crates.py that computes unused spaces. Call it from the desk and show that direct execution still produces the original three lines. Trace both paths on paper if needed.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A teammate sees the demo every time they start a new program that imports crates. Which statement would you look for outside the guard, and why should the function definitions remain outside it?</p>
-<p>Save your answer as <code>lesson_031_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts">Python Tutorial · Executing modules as scripts</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_031_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script></body></html>
+  <p>Assume small, nonnegative whole-number counts. Save the code as <code>crates.py</code> in your practice folder, and run <code>python3 crates.py</code> from that folder. Expect the pairs <code>0 0</code>, <code>12 2</code> and <code>13 3</code>.</p>
+  <p>Every module has a special name, <code>__name__</code>. Running a file directly sets that file's <code>__name__</code> to <code>"__main__"</code>, so the <strong>guard</strong> at the bottom is true, and it calls <code>main()</code>, the demonstration.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What would <code>crates_needed(6)</code> return?</p>
+      <span class="opt" data-correct="1"><code>1</code></span>
+      <span class="opt"><code>2</code></span>
+      <span class="opt"><code>0</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>When you run <code>python3 crates.py</code>, what is <code>__name__</code> inside that file?</p>
+      <span class="opt" data-correct="1"><code>"__main__"</code></span>
+      <span class="opt"><code>"crates"</code></span>
+      <span class="opt"><code>"crates.py"</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Import the same code</h2>
+  <p>Next to <code>crates.py</code>, save a second file, <code>desk.py</code>, with two lines: <code>import crates</code>, then <code>print(crates.crates_needed(7))</code>. Predict how many lines will appear, then run <code>python3 desk.py</code>.</p>
+  <p>The first time a module is imported, Python runs its top-level statements, including the <code>def</code> lines that create its functions. Inside the imported file, <code>__name__</code> is now <code>"crates"</code>, so the guard is false and the demonstration is skipped. Only <code>desk.py</code>'s own line prints: <code>2</code>. A <code>print</code> <strong>outside</strong> the guard would still run during the import.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>How many lines does <code>python3 desk.py</code> print?</p>
+      <span class="opt" data-correct="1">1: the guard skips the demonstration during the import</span>
+      <span class="opt">4: the three demonstration lines, then <code>2</code></span>
+      <span class="opt">0</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p><code>crates.py</code> gains a line <code>print("crates loaded")</code> at the top level, outside the guard. What does <code>python3 desk.py</code> print now?</p>
+      <span class="opt" data-correct="1"><code>crates loaded</code>, then <code>2</code></span>
+      <span class="opt">Only <code>2</code></span>
+      <span class="opt"><code>2</code>, then <code>crates loaded</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: where each name comes from</h2>
+  <p>This file uses both import forms and shows the names Python sets. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: two import forms, and the name each module gets
+import math
+from math import ceil
+
+def crates_needed(books):
+    return math.ceil(books / 6)
+
+print("this file runs as", __name__)
+print("the math module is named", math.__name__)
+for books in [0, 6, 7, 12, 13]:
+    print(books, crates_needed(books), ceil(books / 6), books // 6)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The file you run is always <code>__main__</code>; an imported module keeps its own name, which is how the guard tells the two situations apart. The second and third columns agree, because <code>math.ceil</code> and <code>ceil</code> are the same function reached by two names. The last column is floor division: it matches only when the books fill their crates exactly, and it comes up one crate short for 7 and 13.</p>
+  <p>Now add <code>from math import floor</code> and a fifth column, <code>floor(books / 6)</code>, and predict it before you run it. Which column does it match?</p>
+  <h2>5 · Modules on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>You save a practice file as <code>csv.py</code>, then run a program in the same folder that says <code>import csv</code>. Which <code>csv</code> does it get?</p>
+      <span class="opt" data-correct="1">Your own <code>csv.py</code>, which hides the standard library's module</span>
+      <span class="opt">The standard library's <code>csv</code>, always</span>
+      <span class="opt">An error, because two modules share a name</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>You write</th><th>Names you get</th><th>Use it as</th></tr>
+    <tr><td><code>import math</code></td><td><code>math</code></td><td><code>math.ceil(13 / 6)</code></td></tr>
+    <tr><td><code>from math import ceil</code></td><td><code>ceil</code> only</td><td><code>ceil(13 / 6)</code></td></tr>
+    <tr><td><code>import crates</code></td><td><code>crates</code>, from <code>crates.py</code> in the same folder</td><td><code>crates.crates_needed(7)</code></td></tr>
+    <tr><td><code>if __name__ == "__main__":</code></td><td>none</td><td>runs its body only when the file is run directly</td></tr>
+  </table>
+  <p>The rule for the day: <strong>definitions go at the top level, demonstrations go inside the guard. Then one file works both as a program and as a module.</strong></p>
+  <p><strong>Independent practice</strong> Change <code>desk.py</code> to use <code>from crates import crates_needed</code>, and update the call to match. Add cases for 6 and 7. Then add a function to <code>crates.py</code> that computes the unused spaces in the crates, call it from <code>desk.py</code>, and show that running <code>crates.py</code> directly still prints the original three lines.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A teammate sees the demonstration every time they start a program that imports <code>crates</code>. Which statement would you look for outside the guard, and why should the function definitions stay outside it?</strong> Save your answer to <code>submissions/lesson_031_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Executing modules as scripts</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts">docs.python.org/3/tutorial/modules.html</a>. It's short; if you have time, read the start of the modules chapter too. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-014 (crate counter) is due <strong>Wed Feb 3, 11:59 p.m. CT</strong>; it builds on today's crates and guard. On Mon Feb 1, continue with <a href="class_032.html">Lesson 032: paths and CSV records</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts">Python Tutorial · Executing modules as scripts</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "031";
+  const traces = ["this file runs as __main__\nthe math module is named math\n0 0 0 0\n6 1 1 1\n7 2 2 1\n12 2 2 2\n13 3 3 2\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+</body></html>

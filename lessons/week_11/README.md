@@ -6,6 +6,10 @@ Turn Meridian Library's branch report into a reusable tool. Bring Pack 6 row val
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 16, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Fri Jan 29 | [L031 · Importing a module](class_031.html) | [Print](lesson_031_printable.html) | [Executing modules as scripts](https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts) |
