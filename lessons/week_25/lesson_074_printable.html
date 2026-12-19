@@ -19,18 +19,64 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L074 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L074 · Follow a name through its scopes</h1>
-<p>Friday, Apr 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Which branch wins?</h2>
-<p>Meridian has a module default, an enclosing branch setting and a temporary override. All three use the name zone. Recall what a call frame holds. Today you will locate the binding used by a function and explain when a deferred import can fail.</p>
-<h2>3–9 min · Locate a name</h2>
-<p>A namespace associates names with objects. In an ordinary nested function, a bare name typically resolves through local bindings, enclosing function scopes, module globals and finally built-ins. The initials spell LEGB. This is about where the function was defined. A same-named local in an unrelated caller does not replace a global in the callee.</p>
-<p>An assignment in a function usually makes its target local throughout that function. Reading that local before it has a value raises UnboundLocalError. The declarations global and nonlocal instead direct assignment to a module binding or an existing enclosing function binding, respectively.</p>
-<h2>9–16 min · Trace three bindings</h2>
-<p>Predict what each diagnostic reports. The first line in show creates a new local name. It does not replace the enclosing value.</p>
+<div>
+  <p>Python University · Pack 25 · Lesson 074 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 074: Follow a name through its scopes</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_074_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Apr 2, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 043 (closures and <code>nonlocal</code>), Lesson 031 (importing a module) and Lesson 073 (slots and conversion hooks). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Locate the binding a bare name uses, through the local, enclosing, global and built-in scopes.</li>
+    <li>Explain why an assignment anywhere in a function makes the name local in the whole function.</li>
+    <li>Predict <code>UnboundLocalError</code>, and repair it with <code>nonlocal</code> or <code>global</code>.</li>
+    <li>Build independent counters with a closure and <code>nonlocal</code>.</li>
+    <li>Weigh a deferred <code>import</code> inside a function, and avoid name collisions between imports.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 073, after <code>book.number = 9</code>, what does <code>bytes(book)</code> return? Does the slotted <code>Book</code> have an instance dictionary?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: which zone wins?</h2>
+  <p>Meridian's code has a module default, an enclosing branch setting and a temporary desk override, and all three use the name <code>zone</code>. A bug report says that a receipt printed the wrong zone. Before you change anything, you need to know which of the three bindings each function actually reads.</p>
+  <p>Recall that each call to a function gets its own <strong>frame</strong>, with its own local variables. Today you'll locate the binding used by a function, explain why reading a name can fail even when another binding exists, and see why a deferred import can fail long after the program starts.</p>
+  <h2>1 · Locate a name</h2>
+  <p>A <strong>namespace</strong> associates names with objects. In an ordinary nested function, a bare name is looked up in four places, in this order:</p>
+  <ul>
+    <li><strong>L</strong>ocal: names bound in the current function call.</li>
+    <li><strong>E</strong>nclosing: names bound in the functions this function is written inside.</li>
+    <li><strong>G</strong>lobal: names bound at the top level of the module.</li>
+    <li><strong>B</strong>uilt-in: names such as <code>print</code> and <code>len</code>.</li>
+  </ul>
+  <p>The initials spell <strong>LEGB</strong>. The search follows where the function was <strong>defined</strong>, not where it is called from: a local named <code>zone</code> in some unrelated caller never replaces the global <code>zone</code> that the callee sees.</p>
+  <p>Python decides at compile time which names are local. An <strong>assignment</strong> to a name anywhere in a function, such as <code>zone = "desk"</code>, makes that name local throughout the whole function, even on the lines before the assignment. Reading such a local before it has a value raises <code>UnboundLocalError</code>. Two declarations change the target of an assignment:</p>
+  <ul>
+    <li><code>global zone</code> makes assignments in the function rebind the <strong>module</strong> binding.</li>
+    <li><code>nonlocal zone</code> makes them rebind an <strong>existing</strong> binding in the nearest enclosing function.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A module sets <code>zone = "main"</code>. A function <code>def f(): zone = "desk"</code> is called once. What is the module's <code>zone</code> afterwards?</p>
+      <span class="opt"><code>"desk"</code>: the function changed it</span>
+      <span class="opt"><code>"main"</code>: the assignment created a new local inside <code>f</code></span>
+      <span class="opt"><code>UnboundLocalError</code> is raised during the call</span>
+      
+    </div>
+    <div class="q">
+      <p>Which scope is searched right after the local scope of a nested function?</p>
+      <span class="opt">The global scope of the module</span>
+      <span class="opt">The scope of whichever function called it</span>
+      <span class="opt">The scope of the function it was written inside</span>
+      
+    </div>
+  <h2>2 · Trace three bindings</h2>
+  <p>Predict what each diagnostic reports. The first line in show creates a new local name. It does not replace the enclosing value.</p>
 <pre>zone = "main"
 def make_reader():
     zone = "annex"
@@ -43,18 +89,123 @@ def make_reader():
     return read
 reader = make_reader()
 print(reader(), zone)</pre>
-<p>Inside show the local is desk. The sibling function read closes over the annex binding from make_reader. The global is main. The returned reader still reaches annex after make_reader returns. Use locals and globals for inspection here. Avoid printing entire namespaces, which may contain private information.</p>
-<h2>16–22 min · Explain a delayed failure</h2>
-<p>On paper, insert <code>print(zone)</code> just before the assignment inside show. Decide what fails and why the enclosing value cannot rescue that read. Then remove the print and declare <code>nonlocal zone</code> at the start of show. Replace the locals lookup with a direct zone reference before tracing the new result.</p>
-<p>An import also binds a name. Placing <code>import decimal</code> inside a receipt function defers that import until the function runs. A previously initialized module can be reused from the import cache. This can reduce startup work when the feature is rare, but a missing dependency might first surface during a customer request.</p>
-<h2>22–28 min · Remove a collision</h2>
-<p>Suppose two modules provide a function called render. Importing each under the same local name can silently replace the first binding. Draw an explicit import plan using module aliases and qualified calls. Contrast it with importing every public name using a wildcard. Identify whose code would run when an imported module initializes and why module origins deserve review.</p>
-<p>Write a nested counter whose inner function advances an enclosing integer using nonlocal. Create two counters and verify their independence. Explain what would change if they shared one module global.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Predict the effect of assigning to a global name inside a function without a global declaration. Suggest a test that exercises a rarely used deferred import before release.</p>
-<p>Save your answer as <code>lesson_074_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first line prints <code>desk annex main</code>. Inside <code>show</code>, the assignment makes <code>zone</code> a local, so <code>locals()["zone"]</code> is <code>desk</code>. Its sibling <code>read</code> has no <code>zone</code> of its own, so it finds the <strong>enclosing</strong> one from <code>make_reader</code>: <code>annex</code>. <code>globals()["zone"]</code> reads the module binding, <code>main</code>.</p>
+  <p>The second line prints <code>annex main</code>. The returned <code>reader</code> still reaches <code>annex</code> after <code>make_reader</code> has returned, because a closure keeps the enclosing binding alive. The module's <code>zone</code> was never touched.</p>
+  <p>Use <code>locals()</code> and <code>globals()</code> only for small inspections like this one. Printing a whole namespace can expose everything a module has loaded, including private configuration.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Inside <code>show</code>, which <code>zone</code> does <code>read()</code> return?</p>
+      <span class="opt"><code>desk</code>, because <code>show</code> called it</span>
+      <span class="opt"><code>annex</code>, the binding where <code>read</code> was defined</span>
+      <span class="opt"><code>main</code>, because <code>read</code> has no local <code>zone</code></span>
+      
+    </div>
+  <h2>3 · Explain a delayed failure</h2>
+  <p>On paper, insert <code>print(zone)</code> just before the assignment inside <code>show</code>. The assignment still makes <code>zone</code> local in the <strong>whole</strong> body of <code>show</code>, so the new line reads a local that has no value yet, and the call raises <code>UnboundLocalError: cannot access local variable 'zone' where it is not associated with a value</code>. The enclosing <code>annex</code> can't rescue the read: Python never looks past the local scope for a name it has already classified as local.</p>
+  <p>Now remove the <code>print</code>, add <code>nonlocal zone</code> as the first line of <code>show</code>, and replace <code>locals()["zone"]</code> with a direct <code>zone</code>. The assignment now rebinds the <strong>enclosing</strong> variable, so <code>show</code> prints <code>desk desk main</code>, and the final line prints <code>desk main</code>: <code>read</code> and the returned <code>reader</code> see the change because they share that binding.</p>
+  <p>The same failure appears with globals. A function that does <code>total = total + 1</code> on a module-level <code>total</code>, without <code>global total</code>, raises <code>UnboundLocalError</code> on its first call. Prefer returning a new value, or a closure with <code>nonlocal</code>, over many functions rebinding one module global.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>print(zone)</code> inserted before <code>zone = "desk"</code> in <code>show</code>, what happens when <code>show()</code> runs?</p>
+      <span class="opt">It prints <code>annex</code>, then assigns <code>desk</code></span>
+      <span class="opt">It prints <code>main</code>, the global value</span>
+      <span class="opt">It raises <code>UnboundLocalError</code>, because <code>zone</code> is local throughout <code>show</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>nonlocal zone</code> added to <code>show</code>, what does the final <code>print(reader(), zone)</code> show?</p>
+      <span class="opt"><code>desk main</code></span>
+      <span class="opt"><code>annex main</code></span>
+      <span class="opt"><code>desk desk</code></span>
+      
+    </div>
+  <h2>4 · Worked example: counters and a deferred import</h2>
+  <p>Each counter below keeps its own <code>count</code> in the enclosing call that made it. <code>make_broken</code> is the same idea without <code>nonlocal</code>. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: independent counters, and one that forgot nonlocal
+def make_counter(branch):
+    count = 0
+    def advance():
+        nonlocal count
+        count += 1
+        return f&quot;{branch} {count}&quot;
+    return advance
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/executionmodel.html#resolution-of-names">Python 3.12 · Resolution of names</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def make_broken():
+    count = 0
+    def advance():
+        count += 1
+        return count
+    return advance
+
+east = make_counter(&quot;East&quot;)
+west = make_counter(&quot;West&quot;)
+print(east(), east(), west())
+print(east.__code__.co_freevars)
+try:
+    make_broken()()
+except UnboundLocalError as error:
+    print(type(error).__name__, &quot;-&quot;, error)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Each call to <code>make_counter</code> creates a fresh enclosing scope, so <code>west</code> starts at 1 no matter how often <code>east</code> has run. <code>co_freevars</code> lists the enclosing names that <code>advance</code> uses. In <code>make_broken</code>, <code>count += 1</code> is an assignment, so <code>count</code> is local to the inner <code>advance</code> and the read half of <code>+=</code> fails. If both counters shared one module global instead, every branch would advance the same number.</p>
+  <p>An <code>import</code> statement is an assignment too: it binds a name in the current scope. Placed inside a function, it is <strong>deferred</strong> until the function runs. The first import runs the module's top-level code and caches the module in <code>sys.modules</code>; later imports reuse the cached module. Predict the three lines below.</p>
+    <div>
+      <pre># Deferred imports: the cost and the failure both wait for the call
+import sys
+
+def receipt(total):
+    from decimal import Decimal
+    return Decimal(total).quantize(Decimal(&quot;0.01&quot;))
+
+def barcode(code):
+    import meridian_barcodes
+    return meridian_barcodes.draw(code)
+
+print(&quot;decimal&quot; in sys.modules)
+print(receipt(&quot;3.5&quot;), &quot;decimal&quot; in sys.modules)
+try:
+    barcode(&quot;BK-007&quot;)
+except ModuleNotFoundError as error:
+    print(&quot;failed at call time:&quot;, error.name)</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>decimal</code> is loaded only when the first receipt is printed, which can save startup work if the feature is rare. The price shows in <code>barcode</code>: defining it succeeded even though the fictional <code>meridian_barcodes</code> doesn't exist, and the failure appears only when a customer first needs a barcode. A test that calls each deferred path before release finds that failure first.</p>
+  <p>Imports can also collide. If two modules each provide <code>render</code>, then <code>from labels import render</code> followed by <code>from receipts import render</code> leaves only the second binding; the same happens with <code>from labels import *</code> followed by <code>from receipts import *</code>. Import the modules instead, under distinct names, and call them qualified: <code>import labels as lab</code>, <code>import receipts as rec</code>, then <code>lab.render(...)</code> and <code>rec.render(...)</code>. Remember too that importing a module <strong>runs its code</strong>, so review where every imported module comes from.</p>
+  <h2>5 · Scopes on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After <code>from labels import *</code> and then <code>from receipts import *</code>, and both define <code>render</code>, which <code>render</code> is bound?</p>
+      <span class="opt">The one from <code>labels</code>, because it was imported first</span>
+      <span class="opt">Python raises <code>ImportError</code> for the duplicate name</span>
+      <span class="opt">The one from <code>receipts</code>: the later import rebinds the name</span>
+      
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it does</th></tr>
+    <tr><td>bare <code>zone</code></td><td>looked up local, enclosing, global, then built-in</td></tr>
+    <tr><td><code>zone = ...</code> in a function</td><td>makes <code>zone</code> local in the whole function</td></tr>
+    <tr><td>read before that assignment</td><td><code>UnboundLocalError</code></td></tr>
+    <tr><td><code>nonlocal zone</code></td><td>assignments rebind the nearest enclosing function's <code>zone</code></td></tr>
+    <tr><td><code>global zone</code></td><td>assignments rebind the module's <code>zone</code></td></tr>
+    <tr><td><code>import x</code> inside a function</td><td>binds <code>x</code> locally, loads the module on the first call</td></tr>
+    <tr><td><code>import labels as lab</code></td><td>one module, one name, qualified calls such as <code>lab.render</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>where a function is written decides what its bare names mean, and one assignment makes a name local everywhere in that function. Use <code>nonlocal</code> or <code>global</code> only on purpose, and test every deferred import before release.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>make_tally(start)</code> that returns a function <code>add(n)</code> which advances an enclosing total with <code>nonlocal</code> and returns it. Create two tallies, call them in an interleaved order, and check that they stay independent. Then write one test that calls a function containing a deferred import, so a missing dependency fails in the test run instead of at the desk.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Predict the effect of assigning to a global name inside a function without a <code>global</code> declaration. Suggest a test that exercises a rarely used deferred import before release.</strong> Save your answer to <code>submissions/lesson_074_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/reference/executionmodel.html#resolution-of-names">Resolution of names</a> in the execution model. Find the sentence that explains why a name bound anywhere in a block is local throughout that block, and the paragraphs on <code>global</code> and <code>nonlocal</code>. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-028, the shelf label protocol, is due <strong>Tue Apr 6, 11:59 p.m. CT</strong>. On Mon Apr 5, finish the pack with <a href="class_075.html">Lesson 075: design a lazy module interface</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/reference/executionmodel.html#resolution-of-names">Python 3.12 · Resolution of names</a></p>
+</div>
+
+
+</body></html>

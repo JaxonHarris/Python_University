@@ -1,31 +1,122 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L080 · Group consecutive deliveries</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L080 · Group consecutive deliveries</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 27</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L080 · Group consecutive deliveries</h1>
-<p>Monday, Apr 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Decide whether order matters</h2>
-<p>A branch sends two batches of return records. The shift supervisor wants consecutive runs of work. Finance wants one total per branch. Recall why reading an iterator twice can give two different results. Today you will build a transformation pipeline and predict when sorting would destroy useful information.</p>
-<h2>3–9 min · Connect small operations</h2>
-<p>A higher-order function takes a function or produces one. For example, groupby accepts a key function that selects a grouping value from each record. chain walks one iterable after another. starmap unpacks each row into separate arguments for a callable. accumulate yields successive running results, using addition by default.</p>
-<p>A closure can retain a setting from an enclosing scope. A partial object can instead bind an argument now and leave the remaining arguments for later. Binding one argument of a two-argument function gives us a convenient single-argument operation. Currying goes further by expressing a multi-argument operation as a sequence of single-argument calls.</p>
-<h2>9–16 min · Read the run report</h2>
-<p>Predict the order of the keys and the running totals. The two batches meet in the middle of a run.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 27 · Lesson 080 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 080: Group consecutive deliveries</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_080_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Apr 12, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 079 (<code>send</code>, <code>throw</code>, <code>close</code> and <code>yield from</code>), plus earlier work with iterators, closures and <code>sorted</code> with a <code>key</code> function. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Group <strong>consecutive</strong> records with <code>itertools.groupby</code> and a key function.</li>
+    <li>Explain when sorting first helps, and when it destroys the chronological runs you need.</li>
+    <li>Build a small pipeline with <code>chain</code>, <code>starmap</code>, <code>partial</code>, <code>accumulate</code> and <code>reduce</code>.</li>
+    <li>Tell a partial object, a closure and a curried function apart.</li>
+    <li>Avoid the shared-iterator trap: consume each group before <code>groupby</code> moves on.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;\\b0\\b|zero&quot;, &quot;\\b3\\b|three&quot;, &quot;return|final|yield from&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 079, what did <code>print(next(g))</code> show for the fresh <code>desk</code> generator, and what did <code>g.send(3)</code> return? How is the value that <code>counter</code> <strong>returned</strong> different from the totals it yielded?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>print(next(g))</code> shows <strong>0</strong>, the first total yielded by <code>counter</code>. A sent integer passes <strong>through</strong> <code>desk</code> into <code>counter</code>, so <code>g.send(3)</code> returns the next yielded total, <strong>3</strong>. The <strong>return value</strong> of <code>counter</code> (2 in the trace) is different: it becomes the value of <code>yield from</code>, which <code>desk</code> stores in <code>final</code> and yields as <code>("final", 2)</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: runs or totals?</h2>
+  <p>A branch sends two batches of return records, each a pair such as <code>("A", 2)</code>: a branch code and a copy count. Two people want different answers from the same records:</p>
+  <ul>
+    <li>The <strong>shift supervisor</strong> wants consecutive <em>runs</em> of work: "A delivered 2, then B delivered 4 in a row, then A came back with 4."</li>
+    <li><strong>Finance</strong> wants one total per branch for the day: "A 6, B 4."</li>
+  </ul>
+  <p>Keep one fact about iterators in mind: an iterator can be read only once, so a second pass over the same object finds it empty. Today you'll build a pipeline of small operations on such iterators, and decide when sorting is helpful and when it would erase the supervisor's answer.</p>
+  <h2>1 · Connect small operations</h2>
+  <p>A <strong>higher-order function</strong> takes a function as an argument or returns one. The <code>itertools</code> and <code>functools</code> modules are full of them:</p>
+  <ul>
+    <li><code>groupby(iterable, key=f)</code> walks the input once and yields pairs <code>(key, group)</code> for each run of <strong>adjacent</strong> items with the same <code>f(item)</code>. It never looks back, so a key that reappears later starts a new group.</li>
+    <li><code>chain(a, b)</code> yields everything from <code>a</code>, then everything from <code>b</code>, without building a combined list.</li>
+    <li><code>starmap(f, rows)</code> <strong>unpacks</strong> each row into separate arguments: for the row <code>("A", 2)</code> it calls <code>f("A", 2)</code>, not <code>f(("A", 2))</code>.</li>
+    <li><code>accumulate(values)</code> yields successive running results, using addition by default: <code>3, 1, 4</code> gives <code>3, 4, 8</code>.</li>
+    <li><code>reduce(f, values, initial)</code> folds everything into <strong>one</strong> result. With <code>add</code> and initial value <code>0</code>, <code>3, 1, 4</code> gives just <code>8</code>, and an empty input gives <code>0</code>. Without the initial value, an empty input raises <code>TypeError</code>.</li>
+    <li><code>itemgetter(0)</code> from <code>operator</code> makes a function that returns <code>row[0]</code>, a convenient key function.</li>
+  </ul>
+  <p>To fix a setting ahead of time, you have three tools. A <strong>closure</strong> keeps a value from an enclosing scope (Pack 15). <code>partial(adjust, 0)</code> makes a <strong>partial object</strong> that remembers the first argument now and accepts the rest later: calling it with <code>("A", 2)</code> unpacked runs <code>adjust(0, "A", 2)</code>. <strong>Currying</strong> goes further, turning a three-argument function into a chain of one-argument calls: <code>adjust(0)("A")(2)</code>. Python doesn't curry automatically; <code>partial</code> binds some arguments in one step.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What group keys does <code>groupby</code> produce for the consecutive records <code>E, E, W, E</code>, without sorting?</p>
+      <span class="opt"><code>E, W</code></span>
+      <span class="opt" data-correct="1"><code>E, W, E</code></span>
+      <span class="opt"><code>E, E, W, E</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p><code>f = partial(adjust, 0)</code>, where <code>adjust(offset, branch, count)</code> takes three arguments. <code>starmap(f, [("B", 3)])</code> makes which call?</p>
+      <span class="opt"><code>adjust(0, ("B", 3))</code></span>
+      <span class="opt"><code>adjust("B", 3, 0)</code></span>
+      <span class="opt" data-correct="1"><code>adjust(0, "B", 3)</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Read the run report</h2>
+  <p>Predict the order of the keys and the running totals. The two batches meet in the middle of a run: <code>first</code> ends with B and <code>second</code> starts with B.</p>
 <pre>from itertools import chain, groupby, starmap, accumulate
 from functools import partial, reduce
 from operator import add, itemgetter
@@ -42,42 +133,227 @@ for branch, group in groupby(rows, key=itemgetter(0)):
 print(list(accumulate(totals)))
 print(reduce(add, totals, 0))
 print(list(rows))</pre>
-<p>Both B deliveries are adjacent. A occurs in two separate runs. The three run totals are 2, 4 and 4. Accumulation yields 2, 6 and 10. Reduction with add and initial value zero gives the single total 10, or zero on empty input. The final read of rows produces an empty list.</p>
-<h2>16–22 min · Avoid losing a group</h2>
-<p>Each group shares the source iterator with the outer groupby. Advancing the outer iterator can discard the unconsumed part of the previous group. Consume a group before advancing. If you need its rows later, materialize that group while it is current.</p>
-<p>Trace the original rows after sorting by branch. To produce one result per branch with groupby, bring equal keys together using the same key function. Sorting materializes the data. A dictionary can instead aggregate unsorted input in one pass when retaining a total per distinct key is affordable.</p>
-<h2>22–28 min · Compare two implementations</h2>
-<p>Rebuild the pipeline with offset 1. Determine whether the adjustment applies once per delivery or once per run. Write a plain loop that computes the same run totals. Compare the two versions on an empty batch and a branch that returns after an interruption. Explain which version makes the business rule easier to review.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>For the keys A, B, A give the number of chronological groups and the number of distinct branches. Explain why caching three unconsumed group iterators in a list is unreliable.</p>
-<p>Save your answer as <code>lesson_080_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/itertools.html#itertools.groupby">Python 3.12 · itertools.groupby</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_080_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p><code>chain</code> joins the batches, so both B deliveries are <strong>adjacent</strong> and form one run, while A occurs in two separate runs. The three run totals are <code>A 2</code>, <code>B 4</code> and <code>A 4</code>. <code>accumulate</code> turns <code>[2, 4, 4]</code> into the running totals <code>[2, 6, 10]</code>. <code>reduce(add, totals, 0)</code> gives only the final <code>10</code>, and would give <code>0</code> for an empty day.</p>
+  <p>The last line prints <code>[]</code>. <code>rows</code> is a <code>starmap</code> iterator, and <code>groupby</code> already consumed it, so there's nothing left. Nothing in this pipeline built a list of the rows themselves: each record flowed through once.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>For the numbers <code>3, 1, 4</code>, what do <code>list(accumulate(nums))</code> and <code>reduce(add, nums, 0)</code> give?</p>
+      <span class="opt" data-correct="1"><code>[3, 4, 8]</code> and <code>8</code></span>
+      <span class="opt"><code>[3, 4, 8]</code> and <code>[0, 3, 4, 8]</code></span>
+      <span class="opt"><code>8</code> and <code>[3, 4, 8]</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>In the code above, why does <code>print(list(rows))</code> show <code>[]</code>?</p>
+      <span class="opt"><code>starmap</code> skips rows whose offset is 0</span>
+      <span class="opt" data-correct="1"><code>rows</code> is a one-pass iterator, and <code>groupby</code> already consumed every row</span>
+      <span class="opt"><code>groupby</code> deletes items from <code>first</code> and <code>second</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Avoid losing a group</h2>
+  <p>Each <code>group</code> is not a list: it is a view onto the <strong>same</strong> source iterator that the outer <code>groupby</code> reads. When the outer loop advances to the next key, it skips past whatever is left of the previous group, and that group becomes empty. So:</p>
+  <ul>
+    <li>Consume a group <strong>before</strong> asking for the next key, as the <code>sum</code> above does.</li>
+    <li>If you need the rows later, materialize the group <strong>while it is current</strong>: <code>(key, list(group))</code>.</li>
+    <li><code>list(groupby(...))</code> stores the keys correctly but leaves every saved group iterator <strong>empty</strong> in Python 3.12.</li>
+  </ul>
+  <p>Now trace the same records after <code>sorted(rows, key=itemgetter(0))</code>. Sorting brings equal keys together, so <code>groupby</code> gives <strong>one result per branch</strong>: <code>A 6</code>, <code>B 4</code>. That's Finance's answer, but the supervisor's three runs are gone. Two more costs: <code>sorted</code> builds a full list of the data, and you must sort with the <strong>same</strong> key function you group by. If per-branch totals are all you need, a dictionary can aggregate unsorted input in one pass, keeping one total per distinct key.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p><code>saved = list(groupby("AABA"))</code>. What does <code>[list(g) for k, g in saved]</code> give?</p>
+      <span class="opt"><code>[['A', 'A'], ['B'], ['A']]</code></span>
+      <span class="opt"><code>[['A', 'A', 'A'], ['B']]</code></span>
+      <span class="opt" data-correct="1"><code>[[], [], []]</code>: the outer iterator moved past every group before it was read</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>The supervisor needs chronological runs of deliveries. Why would sorting by branch be a mistake?</p>
+      <span class="opt"><code>groupby</code> raises an error on sorted input</span>
+      <span class="opt" data-correct="1">Sorting merges separated runs of the same branch, so the run boundaries are lost</span>
+      <span class="opt">Sorting changes the copy counts</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: runs, branch totals and a saved-group trap</h2>
+  <p>The same four deliveries answer three questions: chronological runs, branch totals by sorting, and branch totals with a dictionary. The last two lines contrast saving group iterators with saving lists. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: runs, branch totals and a saved-group trap
+from itertools import groupby
+from operator import itemgetter
+
+deliveries = [("E", 2), ("E", 1), ("W", 5), ("E", 4)]
+branch = itemgetter(0)
+
+runs = [(key, sum(n for _, n in group))
+        for key, group in groupby(deliveries, key=branch)]
+print("runs  ", runs)
+
+ordered = sorted(deliveries, key=branch)
+merged = [(key, sum(n for _, n in group))
+          for key, group in groupby(ordered, key=branch)]
+print("sorted", merged)
+
+totals = {}
+for key, n in deliveries:
+    totals[key] = totals.get(key, 0) + n
+print("dict  ", totals)
+
+saved = list(groupby(deliveries, key=branch))
+print("saved ", [(key, list(group)) for key, group in saved])
+kept = [(key, list(group)) for key, group in groupby(deliveries, key=branch)]
+print("kept  ", [(key, len(rows)) for key, rows in kept])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The runs keep E's two visits apart. Sorting (stable, so E's rows keep their order) and the dictionary both give one total per branch, <code>E 7</code> and <code>W 5</code>, but the dictionary didn't need to sort or hold a sorted copy. The <code>saved</code> line shows three keys and three <strong>empty</strong> groups. The <code>kept</code> line called <code>list(group)</code> while each group was current, so every row survived. Here <code>deliveries</code> is a list, so <code>groupby</code> can read it again on each line; with a one-pass iterator, only the first pipeline would get any rows.</p>
+  <p>Now move <code>("W", 5)</code> to the end of the list and predict the <code>runs</code> and <code>sorted</code> lines.</p>
+  <h2>5 · Pipelines on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>How many chronological groups and how many distinct branches are there in the keys <code>A, B, A</code>?</p>
+      <span class="opt">2 groups and 2 branches</span>
+      <span class="opt">3 groups and 3 branches</span>
+      <span class="opt" data-correct="1">3 groups and 2 branches</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Tool</th><th>Gives you</th><th>Watch out for</th></tr>
+    <tr><td><code>groupby(it, key=f)</code></td><td>runs of adjacent equal keys</td><td>consume each group before the next</td></tr>
+    <tr><td><code>sorted(it, key=f)</code></td><td>equal keys together</td><td>builds a list; erases chronology</td></tr>
+    <tr><td><code>chain(a, b)</code></td><td><code>a</code> then <code>b</code>, lazily</td><td>runs can join across the boundary</td></tr>
+    <tr><td><code>starmap(f, rows)</code></td><td><code>f(*row)</code> for each row</td><td>one-pass iterator</td></tr>
+    <tr><td><code>partial(f, x)</code></td><td><code>f</code> with <code>x</code> bound first</td><td>binds now, rest later</td></tr>
+    <tr><td><code>accumulate</code> / <code>reduce</code></td><td>running results / one result</td><td><code>reduce</code> needs an initial value for empty input</td></tr>
+  </table>
+  <p>The rule for the day: <strong>decide first whether the question is about runs or about totals. <code>groupby</code> only groups neighbours, so sort only when chronology doesn't matter, and consume each group while it is current.</strong></p>
+  <p><strong>Independent practice</strong> Rebuild the Section 2 pipeline with <code>partial(adjust, 1)</code>, and decide whether the adjustment applies once per delivery or once per run (predict <code>A 3</code>, <code>B 6</code>, <code>A 5</code> or something else, then check). Write a plain <code>for</code> loop that computes the same run totals without <code>groupby</code>. Compare both versions on an empty batch and on a branch that returns after an interruption, and explain which version makes the business rule easier to review.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>For the keys A, B, A, give the number of chronological groups and the number of distinct branches. Explain why caching three unconsumed group iterators in a list is unreliable.</strong> Save your answer to <code>submissions/lesson_080_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/itertools.html#itertools.groupby"><code>itertools.groupby</code></a> in the standard library documentation. Read the paragraph about the returned group sharing the underlying iterable, and the advice to sort with the same key function. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-030, the batch checkpoint generator, is due <strong>Wed Apr 14, 11:59 p.m. CT</strong>. On Tue Apr 13, finish the pack with <a href="class_081.html">Lesson 081: measure reuse and eviction</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/itertools.html#itertools.groupby">Python 3.12 · itertools.groupby</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "080";
+  const traces = ["runs   [('E', 3), ('W', 5), ('E', 4)]\nsorted [('E', 7), ('W', 5)]\ndict   {'E': 7, 'W': 5}\nsaved  [('E', []), ('W', []), ('E', [])]\nkept   [('E', 2), ('W', 1), ('E', 1)]\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L080", "at": 80, "total": 147, "pack": 27, "guide": "lessons/week_27/README.md", "prev": {"short": "L079", "title": "L079 · Send values through a generator", "path": "lessons/week_27/class_079.html"}, "next": {"short": "L081", "title": "L081 · Measure reuse and eviction", "path": "lessons/week_27/class_081.html"}, "task": null} replaced by that lesson's place in the course. */

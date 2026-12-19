@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L075 · Design a lazy module interface</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L075 · Design a lazy module interface</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 25</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L075 · Design a lazy module interface</h1>
-<p>Monday, Apr 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A small public surface</h2>
-<p>Meridian’s package exposes a status and a catalog summary. The summary costs work to compute. Recall the difference between a bare name and a qualified attribute. Today you will design a discoverable public interface that builds one value on demand and signals unknown names correctly.</p>
-<h2>3–9 min · Three different questions</h2>
-<p>A package’s __init__.py can import selected names and declare <code>__all__</code> to specify exports for wildcard imports. Each listed name must be available when requested. Ordinary clients should prefer explicit imports. A name omitted from the list can still be accessible directly. Export declarations cannot enforce confidentiality.</p>
-<p>When ordinary lookup of a module attribute fails, Python can call a module-level <code>__getattr__</code> with the missing name. A separate zero-argument <code>__dir__</code> can suggest names for discovery. A bare global lookup inside the module bypasses that attribute fallback. Listing a name does not produce its value.</p>
-<h2>9–16 min · Trace a lazy attribute</h2>
-<p>This module exists only in memory. ModuleType gives us a module object without creating files. Predict the first result and how many builds happen across the two reads. Both hooks are ordinary functions assigned to the module.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 25 · Lesson 075 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 075: Design a lazy module interface</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_075_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Apr 5, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 031 (importing a module), Lesson 074 (scopes and deferred imports) and Lesson 073 (slots and conversion hooks). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell apart three module features: the export list <code>__all__</code>, a module <code>__dir__</code> and a module <code>__getattr__</code>.</li>
+    <li>Build a module attribute on first access and store it, so the second read does no work.</li>
+    <li>Choose an observation, such as <code>vars(module)</code>, that does not trigger the build you're trying to watch.</li>
+    <li>Explain why a wildcard import or <code>hasattr</code> can build an expensive value.</li>
+    <li>Decide when a cached value is stale, and refresh it by deleting it.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;unbound&quot;, &quot;nonlocal|non-local|non local&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 074, a function reads <code>zone</code> on the line before <code>zone = "desk"</code>. What exception is raised, and why? Which declaration lets an inner function advance a counter that belongs to its enclosing function?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Reading <code>zone</code> before <code>zone = "desk"</code> raises <strong><code>UnboundLocalError</code></strong>: the assignment makes <code>zone</code> local in the whole function, and the local has no value yet. To make an inner function advance a counter in its enclosing function, declare <strong><code>nonlocal</code></strong>, so the assignment rebinds the existing enclosing variable instead of creating a new local.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a small public surface</h2>
+  <p>Each Meridian branch gets a small Python module that callers use like this: <code>desk.status</code> says whether the branch is open, and <code>desk.summary</code> describes its catalog. The status is cheap. The summary costs real work, because it has to look through every book code at the branch, and most callers never ask for it.</p>
+  <p>Lesson 074 showed that a bare name such as <code>zone</code> is looked up through scopes. Today's names are <strong>qualified</strong>: <code>desk.summary</code> is an attribute read on a module object, and a module can take part in that read. You'll design an interface that lists its public names, builds the summary only when someone asks for it, and still reports a misspelled name as an error.</p>
+  <h2>1 · Three different questions</h2>
+  <p>A module answers three separate questions, and each one has its own tool:</p>
+  <ul>
+    <li><strong>What does <code>from desk import *</code> copy?</strong> The list <code>__all__</code>. If a module defines it, a wildcard import copies exactly the names listed, and every listed name must be available when the import asks for it. A name <strong>left out</strong> of <code>__all__</code> is still an ordinary attribute: <code>desk.helper</code> works as usual. <code>__all__</code> is a promise about wildcard imports, not a lock, so it can't keep anything confidential.</li>
+    <li><strong>What does <code>dir(desk)</code> show?</strong> A module-level <code>__dir__</code> function, taking <strong>no</strong> arguments, can return the list of names to show for discovery. Listing a name does not produce its value.</li>
+    <li><strong>What happens when <code>desk.summary</code> isn't there?</strong> When ordinary lookup of a module attribute fails, Python calls a module-level <code>__getattr__</code> with the missing name, a string. It either returns a value or raises <code>AttributeError</code>.</li>
+  </ul>
+  <p>Both hooks are plain functions stored <strong>in the module</strong>. Neither receives a <code>self</code> argument: <code>__getattr__</code> gets only the name, and <code>__dir__</code> gets nothing.</p>
+  <p>The fallback applies to <strong>attribute</strong> reads from outside, such as <code>desk.summary</code> or <code>getattr(desk, "summary")</code>. Code inside the module that uses the bare global name <code>summary</code> doesn't go through attribute access, so it gets a <code>NameError</code>, not the hook. Ordinary clients should prefer explicit imports, such as <code>from desk import status</code>, over wildcards.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A module defines <code>helper</code> normally but leaves it out of <code>__all__</code>. What does <code>desk.helper</code> give?</p>
+      <span class="opt"><code>AttributeError</code>, because <code>helper</code> isn't exported</span>
+      <span class="opt"><code>None</code></span>
+      <span class="opt" data-correct="1">The <code>helper</code> function: <code>__all__</code> only controls wildcard imports</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p><code>desk.__dir__</code> returns <code>["status", "summary"]</code>, and <code>summary</code> hasn't been built. Does <code>dir(desk)</code> build it?</p>
+      <span class="opt">Yes: <code>dir</code> reads every name it lists</span>
+      <span class="opt" data-correct="1">No: listing a name and producing its value are separate hooks</span>
+      <span class="opt">No, but it raises <code>AttributeError</code> for <code>summary</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace a lazy attribute</h2>
+  <p>This module exists only in memory. ModuleType gives us a module object without creating files. Predict the first result and how many builds happen across the two reads. Both hooks are ordinary functions assigned to the module.</p>
 <pre>from types import ModuleType
 desk = ModuleType("desk")
 desk.status = "open"
@@ -41,43 +126,265 @@ desk.__getattr__ = missing
 desk.__dir__ = lambda: list(desk.__all__)
 print(dir(desk), events)
 print(desk.summary, desk.summary, events)</pre>
-<p>The directory includes both names without computing the summary. The first read assigns the result to an ordinary attribute. The second read finds that value and bypasses missing. The module hook accepts only the name. It does not receive an automatic self argument.</p>
-<h2>16–22 min · Choose an observation</h2>
-<p>Before the first read, compare <code>hasattr(desk, "summary")</code> with testing whether the string summary occurs in <code>vars(desk)</code>. The former attempts an attribute read and can cause work. The latter inspects the existing namespace. Which observation preserves a cold cache? Explain why a spelling error should raise AttributeError rather than returning a generic result.</p>
-<p>A wildcard import can request every name listed in __all__, including an expensive one. A custom directory listing alone cannot prevent this. Describe how an explicit import of status changes the work needed at startup.</p>
-<h2>22–28 min · Decide when to refresh</h2>
-<p>Adapt the example so a synthetic count changes after the first read. Observe the cached value. On paper or in a scratch copy, delete the stored summary attribute, then read it again. Count the builds and describe when a production system should invalidate its cached result.</p>
-<p>Add a second module with an independent event list. Predict what could go wrong if both missing-name functions write to the first module. Design a test using two different counts.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the separate roles of the export list, directory hook and missing-attribute hook. Which observation could verify that merely listing names leaves a catalog unbuilt?</p>
-<p>Save your answer as <code>lesson_075_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access">Python 3.12 · Customizing module attribute access</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_075_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first line prints <code>['status', 'summary'] []</code>. <code>dir(desk)</code> called the module's <code>__dir__</code>, which returned a copy of <code>__all__</code>, and nothing was built. <code>list(...)</code> makes a fresh list each time, so a caller who changes the result can't change <code>__all__</code>.</p>
+  <p>The second line prints <code>3 titles 3 titles ['built']</code>: <strong>one</strong> build for two reads. The first <code>desk.summary</code> finds no such attribute, so Python calls <code>missing("summary")</code>. That function records the build, stores the result as an <strong>ordinary</strong> attribute and returns it. The second read finds that stored attribute and never reaches <code>missing</code>. The hook only runs when normal lookup fails.</p>
+  <p>Any other name, such as <code>desk.sumary</code>, reaches the first <code>if</code> and raises <code>AttributeError</code>. That matters: <code>hasattr</code>, <code>getattr(desk, name, default)</code> and the import system all rely on <code>AttributeError</code> meaning "no such attribute". A hook that returned a generic value for every unknown name would hide spelling mistakes, and would make every <code>hasattr</code> check say <code>True</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>After the two reads, how many times has <code>missing</code> run?</p>
+      <span class="opt">Twice, once per read</span>
+      <span class="opt" data-correct="1">Once: the second read finds the stored attribute</span>
+      <span class="opt">Never: <code>__dir__</code> already built it</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>desk.sumary</code>, with the typo, do?</p>
+      <span class="opt">Returns <code>"3 titles"</code>, because the hook handles missing names</span>
+      <span class="opt" data-correct="1">Raises <code>AttributeError</code></span>
+      <span class="opt">Returns <code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Choose an observation</h2>
+  <p>You want to test that nothing has been built yet. How you <strong>look</strong> matters:</p>
+  <ul>
+    <li><code>hasattr(desk, "summary")</code> really reads the attribute, and turns an <code>AttributeError</code> into <code>False</code>. On a cold module the read reaches <code>missing</code>, so checking for the summary <strong>builds</strong> it.</li>
+    <li><code>"summary" in vars(desk)</code> looks in the module's namespace dictionary and never calls the hook. It's the observation that keeps a cold cache cold.</li>
+  </ul>
+  <p>Imports are attribute reads too. <code>from desk import status</code> reads only <code>status</code>. <code>from desk import *</code> reads <strong>every</strong> name in <code>__all__</code>, including the expensive one, and a custom <code>__dir__</code> can't prevent that. The runbox registers the in-memory module in <code>sys.modules</code> so that the import statements can find it. Predict all four lines.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Which observations and imports build the summary?
+import sys
+from types import ModuleType
+
+desk = ModuleType("desk")
+desk.status = "open"
+desk.__all__ = ["status", "summary"]
+events = []
+def missing(name):
+    if name != "summary":
+        raise AttributeError(name)
+    events.append("built")
+    desk.summary = "3 titles"
+    return desk.summary
+desk.__getattr__ = missing
+
+print("summary" in vars(desk), events)
+sys.modules["desk"] = desk
+from desk import status
+print(status, events)
+names = {}
+exec("from desk import *", names)
+print(sorted(k for k in names if k != "__builtins__"), events)
+del desk.summary
+print(hasattr(desk, "summary"), events)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Looking in <code>vars</code> and the explicit import of <code>status</code> build nothing. The wildcard import copies both listed names, so it builds the summary. After <code>del desk.summary</code> the cache is empty again, and <code>hasattr</code> answers <code>True</code>, but only by building a second time.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Which check tells you whether <code>summary</code> is cached, without building it?</p>
+      <span class="opt" data-correct="1"><code>"summary" in vars(desk)</code></span>
+      <span class="opt"><code>hasattr(desk, "summary")</code></span>
+      <span class="opt"><code>"summary" in dir(desk)</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: when the cache goes stale</h2>
+  <p>In the lab, each branch module is made by a function, and the summary counts the <strong>distinct</strong> book codes in a list that grows when deliveries arrive. Read <code>make_branch</code> and predict the five lines, paying attention to the third.</p>
+    <div id="runbox2">
+      <textarea spellcheck="false"># Worked example: a lazy summary, a stale read and a refresh
+from types import ModuleType
+
+def make_branch(name, codes, events):
+    branch = ModuleType(name)
+    branch.status = "open"
+    branch.__all__ = ["status", "summary"]
+    def missing(attr):
+        if attr != "summary":
+            raise AttributeError(f"module {name!r} has no attribute {attr!r}")
+        events.append("built")
+        branch.summary = f"{name}/{len(set(codes))}"
+        return branch.summary
+    branch.__getattr__ = missing
+    branch.__dir__ = lambda: list(branch.__all__)
+    return branch
+
+codes = ["A", "B", "A"]
+events = []
+bay = make_branch("Bay", codes, events)
+print(dir(bay), "summary" in vars(bay), events)
+print(bay.summary, bay.summary, events)
+codes.append("C")
+print(bay.summary, events)
+del bay.summary
+print(bay.summary, events)
+try:
+    bay.sumary
+except AttributeError as error:
+    print("AttributeError:", error)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The codes hold two distinct values, so the first build gives <code>Bay/2</code>. When a delivery adds <code>C</code>, the summary is <strong>stale</strong>: ordinary lookup finds the stored <code>Bay/2</code> and the hook never runs, so nothing notices the new code. Deleting the stored attribute <strong>invalidates</strong> the cache, and the next read rebuilds <code>Bay/3</code>. The typo still raises <code>AttributeError</code>, now with a message in the same style as Python's own.</p>
+  <p>Notice that <code>missing</code> reaches <code>name</code>, <code>codes</code>, <code>events</code> and <code>branch</code> through the enclosing scope of <code>make_branch</code>: that's Lesson 074's closure at work. Each call to <code>make_branch</code> gives a new module with its <strong>own</strong> hook. If a second module's hook wrote to the first module instead, the second branch would rebuild on every read, and the first could show the wrong branch's summary.</p>
+  <p>Who should invalidate? The code that <strong>accepts</strong> a delivery knows the data changed, so it should delete the summary right after the change, or follow a stated refresh policy, such as rebuilding at most once a minute. Now remove <code>del bay.summary</code>, and predict the fourth line before you run it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>In <code>make_branch</code>, why does <code>bay.summary</code> grow from <code>Bay/2</code> to <code>Bay/3</code> only after <code>del bay.summary</code>?</p>
+      <span class="opt"><code>len(set(codes))</code> was computed when <code>make_branch</code> ran</span>
+      <span class="opt" data-correct="1">The hook reads <code>codes</code> again, but only runs once the stored attribute is gone</span>
+      <span class="opt"><code>codes.append</code> makes a new list that the hook can't see until it is deleted</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>5 · Module hooks on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A new record arrives after <code>summary</code> was built. Why does the next <code>desk.summary</code> still give the old value?</p>
+      <span class="opt"><code>__getattr__</code> caches its last return value automatically</span>
+      <span class="opt"><code>__dir__</code> keeps a copy of every listed value</span>
+      <span class="opt" data-correct="1">Ordinary lookup finds the stored attribute, so the hook never runs again</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it does</th></tr>
+    <tr><td><code>__all__ = ["status", "summary"]</code></td><td>the names a wildcard import copies; it hides nothing</td></tr>
+    <tr><td><code>def __dir__():</code></td><td>the names <code>dir(module)</code> shows; builds nothing</td></tr>
+    <tr><td><code>def __getattr__(name):</code></td><td>runs only when ordinary lookup fails; returns a value or raises <code>AttributeError</code></td></tr>
+    <tr><td><code>module.summary = value</code> inside the hook</td><td>stores the result, so later reads skip the hook</td></tr>
+    <tr><td><code>"summary" in vars(module)</code></td><td>checks the cache without building</td></tr>
+    <tr><td><code>hasattr(module, "summary")</code></td><td>reads the attribute, so it can build</td></tr>
+    <tr><td><code>del module.summary</code></td><td>invalidates; the next read rebuilds</td></tr>
+  </table>
+  <p>The rule for the day: <strong><code>__all__</code> says what a wildcard copies, <code>__dir__</code> says what to show, and <code>__getattr__</code> supplies what's missing. Store an expensive value once, observe it with <code>vars</code>, and delete it when its data changes.</strong></p>
+  <p><strong>Independent practice</strong> Make two branch modules with <code>make_branch</code>, each with its own codes and its own events list, for example <code>["A", "B"]</code> and <code>["K"]</code>. Read each summary twice and check both events lists. Then write <code>invalidate(module)</code> that removes only a cached summary, does nothing when no summary is cached, and never triggers a build. Test it before any read, after a read, and twice in a row.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain the separate roles of the export list, the directory hook and the missing-attribute hook. Which observation could verify that merely listing names leaves a catalog unbuilt?</strong> Save your answer to <code>submissions/lesson_075_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access">Customizing module attribute access</a> in the Python data model. Find what a module <code>__getattr__</code> must raise, and the sentence that says when it is called. Pairs with Sections 1, 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-028, the shelf label protocol, is due <strong>Tue Apr 6, 11:59 p.m. CT</strong>. The Pack 25 lab, Meridian branch modules, and the Pack 25 quiz are on <strong>Sat Jun 12</strong>. Pack 26 starts on Tue Apr 6 with <a href="../week_26/class_076.html">Lesson 076: check an interface contract</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access">Python 3.12 · Customizing module attribute access</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "075";
+  const traces = ["False []\nopen []\n['status', 'summary'] ['built']\nTrue ['built', 'built']\n", "['status', 'summary'] False []\nBay/2 Bay/2 ['built']\nBay/2 ['built']\nBay/3 ['built', 'built']\nAttributeError: module 'Bay' has no attribute 'sumary'\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L075", "at": 75, "total": 147, "pack": 25, "guide": "lessons/week_25/README.md", "prev": {"short": "L074", "title": "L074 · Follow a name through its scopes", "path": "lessons/week_25/class_074.html"}, "next": {"short": "L076", "title": "L076 · Check an interface contract", "path": "lessons/week_26/class_076.html"}, "task": {"short": "Homework HW-028", "path": "lessons/week_25/hw_028.py"}} replaced by that lesson's place in the course. */

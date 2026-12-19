@@ -1,31 +1,118 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L094 · Recognize a feed version</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L094 · Recognize a feed version</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 32</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L094 · Recognize a feed version</h1>
-<p>Friday, Apr 30, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · One branch, two readers</h2>
-<p>Recall what the Pack 31 sign shows when a count is zero. What happens if a new reader returns two fields called capacity and held instead of free? Today you will route a record to its intended parser and reject an unsupported version without guessing a count.</p>
-<h2>3–9 min · Write down the agreement</h2>
-<p>A contract describes field names, allowed values, units and failure behavior. Version 1 reports free desks directly. Version 2 reports total desks and the number held at the same instant. A held desk consumes exactly one place. Both records refer to the same branch and exclude desks under repair from capacity.</p>
-<p>The old reader supplies untagged rows. Have its trusted adapter attach a version at the boundary. Inside the migration exercise, every row needs an explicit version. A missing tag in this tagged stream is an error. Guessing the format from the presence of free would be ambiguous during a transition when a producer might send both sets of fields.</p>
-<h2>9–16 min · Separate routing and validation</h2>
-<p>Predict the required fields for each example. Does this helper prove that a count is valid?</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 32 · Lesson 094 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 094: Recognize a feed version</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_094_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Apr 30, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 093 (limiting the public response), Lesson 091 (separating decisions from delivery) and Lesson 092 (injecting a branch reader). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Write a versioned data contract: field names, allowed values, units and failure behaviour.</li>
+    <li>Route each record by an explicit <code>version</code> tag, never by guessing from which fields are present.</li>
+    <li>Reject a missing, Boolean, string or unknown tag with a clear error.</li>
+    <li>Tell a <strong>presence</strong> check apart from a <strong>value</strong> check, and say why truthiness is wrong for counts.</li>
+    <li>Explain why silently defaulting a missing tag to version 1 hides a producer error.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;branch&quot;, &quot;state&quot;, &quot;true|unchanged|still|not change|didn.?t change|same|untouched&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 093, <code>sign("Bay", raw)</code> ran after the supplier added an <code>internal</code> field. Which keys did the reply have? After <code>reply["state"] = "pending"</code>, what did <code>raw["open"]</code> print?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The reply had exactly the keys <strong><code>branch</code></strong> and <strong><code>state</code></strong>, because <code>sign</code> built a new dictionary from approved fields and ignored <code>internal</code>. After <code>reply["state"] = "pending"</code>, <code>raw["open"]</code> still printed <strong><code>True</code></strong>: changing the new dictionary left the source record unchanged.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: one branch, two readers</h2>
+  <p>Recall the Pack 31 sign: with a free count of zero, it shows <strong>full</strong>. Now Meridian adds a new reader that sends two fields, <code>capacity</code> and <code>held</code>, instead of <code>free</code>. Feed that record to the old sign code, and <code>row["free"]</code> raises <code>KeyError</code>; feed it to code that tests <code>row.get("free")</code>, and the missing count comes back as <code>None</code>, which is falsy just like zero, so a branch with free desks shows <em>full</em>.</p>
+  <p>Today you'll route each record to the parser it was written for, and reject a record whose version you don't support, without guessing a count.</p>
+  <h2>1 · Write down the agreement</h2>
+  <p>A <strong>contract</strong> describes field names, allowed values, units and failure behaviour. Here are the two versions:</p>
+  <table>
+    <tr><th>Version</th><th>Fields</th><th>Meaning</th></tr>
+    <tr><td>1</td><td><code>free</code></td><td>free desks, directly</td></tr>
+    <tr><td>2</td><td><code>capacity</code>, <code>held</code></td><td>total desks and desks held, at the same instant</td></tr>
+  </table>
+  <p>A held desk consumes exactly one place. Both versions describe the same branch, and both exclude desks under repair from capacity.</p>
+  <p>The old reader supplies <strong>untagged</strong> rows. Have its trusted <strong>adapter</strong> attach <code>"version": 1</code> at the boundary, where you know for certain which reader produced the row. Inside the new, tagged stream, every row needs an explicit version, and a missing tag is an <strong>error</strong>.</p>
+  <p>Why not guess the format from the fields? During a transition, a producer may send <strong>both</strong> <code>free</code> and <code>capacity</code>. "It has <code>free</code>, so it's version 1" is then ambiguous, and might pick a stale <code>free</code> value. The tag is the only field whose job is to say which parser applies.</p>
+  <p>The same reasoning rules out a <strong>default</strong>. <code>row.get("version", 1)</code> on a version 2 row that lost its tag quietly sends it to the version 1 parser. If that row still carries an old <code>free</code> field, the parser reads it without complaint and the sign shows a wrong count. The producer's bug becomes invisible.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A producer sends both <code>free</code> and <code>capacity</code> in one record. Which field should select the parser?</p>
+      <span class="opt"><code>free</code>, because version 1 is the older, trusted format</span>
+      <span class="opt"><code>capacity</code>, because it's the newer field</span>
+      <span class="opt" data-correct="1"><code>version</code>, the explicit, validated tag</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A tagged stream loses <code>version</code> on one record. Why avoid <code>row.get("version", 1)</code>?</p>
+      <span class="opt" data-correct="1">It could send an incomplete version 2 row through the version 1 parser and hide the producer's error</span>
+      <span class="opt"><code>get</code> raises <code>KeyError</code> when the key is missing</span>
+      <span class="opt">Version 1 rows never need a tag, so there's no risk</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Separate routing and validation</h2>
+  <p>Predict the required fields for each example. Does this helper prove that a count is valid?</p>
 <pre>def required(row):
     version = row.get("version")
     if type(version) is not int:
@@ -40,41 +127,240 @@ rows = [{"version": 1, "free": 0},
         {"version": 2, "capacity": 4}]
 for row in rows:
     print([key for key in required(row) if key not in row])</pre>
-<p>The first list is empty. The second contains held. The list reports absence alone. A field containing None would pass this presence check. Testing truthiness would introduce another bug by treating zero as missing.</p>
-<h2>16–22 min · Trace the failure path</h2>
-<p>Try a Boolean tag, a string tag and an integer 3 on paper. Trace the first failing line for each. If a rejected record reaches a sign, show unknown through the existing public contract. Keep the reason for rejection available as a small internal category. Avoid copying raw rows into diagnostics.</p>
-<h2>22–28 min · Build an independent check</h2>
-<p>Write a function that accepts a tagged dictionary and returns True only when all required fields are present. Reuse required. Let its errors propagate. Test an extra field, an absent field and zero. Add a second check for exact nonnegative integers and explain which result changes for None.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State one rule for an old untagged source and one for a missing tag inside the new stream. Explain how silently defaulting to version 1 could hide a producer error.</p>
-<p>Save your answer as <code>lesson_094_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_094_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>It prints <code>[]</code> and then <code>['held']</code>. The first row is version 1 and has <code>free</code>, so nothing is missing. The second is version 2 with <code>capacity</code> but no <code>held</code>.</p>
+  <p>Notice what <code>required</code> does <strong>not</strong> do. It <strong>routes</strong>: it chooses which fields to require. The list comprehension checks <strong>presence</strong> only: is the key in the dictionary? A row like <code>{"version": 1, "free": None}</code> passes, because the key is present even though its value isn't a count. Checking <strong>values</strong> is a separate step.</p>
+  <p>Don't fix that by testing truthiness. <code>if row.get("free"):</code> treats <code>0</code> exactly like a missing field, because both <code>0</code> and <code>None</code> are falsy. But zero free desks is a valid, important fact: it means <em>full</em>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does the list comprehension print for <code>{"version": 1, "free": None}</code>?</p>
+      <span class="opt"><code>['free']</code>, because <code>None</code> means missing</span>
+      <span class="opt" data-correct="1"><code>[]</code>: <code>free</code> is present, whatever its value</span>
+      <span class="opt">It raises <code>ValueError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Why is <code>if row.get("free"):</code> insufficient for a required count?</p>
+      <span class="opt"><code>get</code> raises <code>KeyError</code> for a missing field</span>
+      <span class="opt" data-correct="1">Zero and absence both fail a truth test, so a full branch looks like a missing count</span>
+      <span class="opt">It accepts <code>0</code> but rejects <code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Trace the failure path</h2>
+  <p>Trace three bad tags through <code>required</code>, and find the first line that fails for each:</p>
+  <ul>
+    <li><code>True</code>: <code>type(True)</code> is <code>bool</code>, not <code>int</code>, so the first <code>if</code> raises <code>missing or invalid tag</code>. Without that exact check, <code>True == 1</code> is true in Python, and the row would be routed to version 1.</li>
+    <li><code>"2"</code>: a string, so the first <code>if</code> raises the same error.</li>
+    <li><code>3</code>: an <code>int</code>, so it passes the type check, matches neither 1 nor 2, and reaches <code>unsupported version</code>.</li>
+  </ul>
+  <p>If a rejected record reaches the sign, show <strong>unknown</strong> through the existing public contract from Pack 31. Don't invent a count. Keep the reason for rejection available as a small internal category, such as <code>"missing or invalid tag"</code>, and avoid copying raw rows into diagnostics, just as in Lesson 093.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>What does <code>required({"version": 3, "free": 1})</code> do?</p>
+      <span class="opt">Returns <code>("free",)</code>, because the row has <code>free</code></span>
+      <span class="opt">Raises <code>missing or invalid tag</code></span>
+      <span class="opt" data-correct="1">Raises <code>unsupported version</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A record is rejected for a missing tag. What should the public sign show?</p>
+      <span class="opt"><code>full</code>, the safest guess</span>
+      <span class="opt" data-correct="1"><code>unknown</code>, using the existing public contract</span>
+      <span class="opt">The raw row, so staff can see the problem</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: presence checks and value checks</h2>
+  <p><code>complete</code> reuses <code>required</code> and returns <code>True</code> only when every required field is present; it lets <code>required</code>'s errors propagate. <code>valid_counts</code> adds a value check: each required field must be an exact nonnegative integer. <code>tag_old</code> is the old reader's adapter. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: presence checks, value checks and the tag rules
+def required(row):
+    version = row.get("version")
+    if type(version) is not int:
+        raise ValueError("missing or invalid tag")
+    if version == 1:
+        return ("free",)
+    if version == 2:
+        return ("capacity", "held")
+    raise ValueError("unsupported version")
+
+def complete(row):
+    return all(key in row for key in required(row))
+
+def valid_counts(row):
+    return all(type(row.get(key)) is int and row[key] &gt;= 0
+               for key in required(row))
+
+def tag_old(row):
+    # Trusted adapter at the boundary of the old, untagged reader
+    return {**row, "version": 1}
+
+cases = [("extra", {"version": 1, "free": 2, "note": "x"}),
+         ("absent", {"version": 2, "capacity": 4}),
+         ("zero", {"version": 1, "free": 0}),
+         ("None", {"version": 1, "free": None})]
+for name, row in cases:
+    print(name, complete(row), valid_counts(row))
+
+for row in [{"version": True, "free": 1}, {"version": "2"}, {"version": 3}]:
+    try:
+        complete(row)
+    except ValueError as error:
+        print(repr(row["version"]), "-&gt;", error)
+
+print(tag_old({"free": 2}), complete(tag_old({"free": 2})))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>An extra field doesn't matter: both checks pass. An absent field fails both. Zero passes both, as it must. The interesting line is <code>None</code>: <code>complete</code> says <code>True</code> because the key is present, and only <code>valid_counts</code> says <code>False</code>. That's the result that changes when you add a value check.</p>
+  <p>The three bad tags fail where Section 3 predicted, and <code>complete</code> doesn't catch the errors: an invalid tag is a different problem from a missing count, so it propagates to the caller. Finally, the adapter tags an old row at the boundary, and the tagged row passes.</p>
+  <p>Now add <code>("negative", {"version": 2, "capacity": 4, "held": -1})</code> to <code>cases</code> and predict its line.</p>
+  <h2>5 · Versions on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Which rule fits the old, untagged reader?</p>
+      <span class="opt">Default every missing tag to 1, everywhere in the stream</span>
+      <span class="opt">Guess the version from whichever fields are present</span>
+      <span class="opt" data-correct="1">Its trusted adapter attaches <code>version: 1</code> at the boundary</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Code or idea</th><th>What it does</th></tr>
+    <tr><td><code>type(version) is not int</code></td><td>rejects a missing tag, <code>True</code> and <code>"2"</code></td></tr>
+    <tr><td><code>if version == 1</code> / <code>== 2</code></td><td>routes to the right required fields</td></tr>
+    <tr><td><code>raise ValueError("unsupported version")</code></td><td>refuses to guess about version 3</td></tr>
+    <tr><td><code>key not in row</code></td><td>checks presence, not value</td></tr>
+    <tr><td><code>type(row.get(key)) is int and row[key] &gt;= 0</code></td><td>checks the value too</td></tr>
+    <tr><td><code>{**row, "version": 1}</code></td><td>the old reader's adapter tags rows at the boundary</td></tr>
+  </table>
+  <p>The rule for the day: <strong>route by an explicit, validated version tag; check presence and value as separate steps; and never default a missing tag inside a tagged stream.</strong></p>
+  <p><strong>Independent practice</strong> Write a function <code>parse(row)</code> that calls <code>required</code>, checks each required value with the exact nonnegative integer test, and returns the free count: <code>row["free"]</code> for version 1 and <code>row["capacity"] - row["held"]</code> for version 2. Raise <code>ValueError</code> for any failure, including <code>held &gt; capacity</code>. Test it with an extra field, an absent field, zero, <code>None</code> and a Boolean tag.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State one rule for an old untagged source and one for a missing tag inside the new stream. Explain how silently defaulting to version 1 could hide a producer error.</strong> Save your answer to <code>submissions/lesson_094_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Dictionary get</a> in the standard types reference. Note what <code>get</code> returns when the key is missing and no default is given, and compare it with <code>d[key]</code> and <code>key in d</code>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-035, versioned shelf counts, is due <strong>Wed May 5, 11:59 p.m. CT</strong>; its <code>slots</code> function routes by an exact integer <code>version</code>, as today. On Mon May 3, continue with <a href="class_095.html">Lesson 095: normalize equivalent records</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "094";
+  const traces = ["extra True True\nabsent False False\nzero True True\nNone True False\nTrue -> missing or invalid tag\n'2' -> missing or invalid tag\n3 -> unsupported version\n{'free': 2, 'version': 1} True\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L094", "at": 94, "total": 147, "pack": 32, "guide": "lessons/week_32/README.md", "prev": {"short": "L093", "title": "L093 · Limit the public response", "path": "lessons/week_31/class_093.html"}, "next": {"short": "L095", "title": "L095 · Normalize equivalent records", "path": "lessons/week_32/class_095.html"}, "task": {"short": "Homework HW-034", "path": "lessons/week_31/hw_034.py"}} replaced by that lesson's place in the course. */
