@@ -1,30 +1,109 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L025 · Classes and instances</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L025 · Classes and instances</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 09</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L025 · Classes and instances</h1>
-<p>Thursday, Jan 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a record</h2>
-<p>Two devices sit at the Meridian Library desk. How would you record their IDs and availability with dictionaries? What happens if you give one dictionary two names? Today you will build two independent devices, read their attributes and predict which one changes.</p>
-<h2>3–8 min · Give each device a starting state</h2>
-<p>A class defines a kind of object. Each particular device is an instance. Calling <code>Device("M1")</code> makes an instance and Python calls its initializer, <code>__init__</code>, to set starting values. The double underscores are part of the name.</p>
-<p>The first parameter, conventionally named <code>self</code>, refers to the new device here. Python supplies it. You supply the tag. In <code>self.tag = tag</code> the right side reads the local parameter. The left side saves an attribute on this device so another line can read it after the initializer finishes.</p>
-<h2>8–14 min · Two calls, two objects</h2>
+<div class="wrap">
+  <p class="meta">Python University · Pack 9 · Lesson 025 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 025: Classes and instances</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_025_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jan 21, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 013 (two names for one list, drawn as arrows), Lesson 012 (defining functions with parameters) and Lesson 009 (dictionaries as records). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a <strong>class</strong> and make <strong>instances</strong> of it by calling the class.</li>
+    <li>Explain what <code>__init__</code> and <code>self</code> do when an instance is made.</li>
+    <li>Read and change an <strong>attribute</strong> with dot notation, and predict which object changes.</li>
+    <li>Tell a second <strong>name</strong> for a device apart from a second <strong>device</strong>.</li>
+    <li>Count objects by counting calls to the class, not by comparing tags.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;base&quot;, &quot;progress|closer|smaller|n ?- ?1|move|step|shrink|reduc&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 024, what two parts does every recursive function need, and what goes wrong without the second?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> A <strong>base case</strong> that is answered directly, such as <code>n == 0</code> returning 0, and a <strong>progress step</strong> that moves each call closer to it, such as calling with <code>n - 1</code>. Without progress, no call ever reaches the base case, and Python raises <code>RecursionError</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: two devices at the desk</h2>
+  <p>Two tablets sit at the Meridian Library desk, tagged M1 and M2. With what you already know, how would you record each device's tag and whether it's available? What happens if you give one of those records two names?</p>
+  <p>Two dictionaries would work, such as <code>{"tag": "M1", "available": True}</code>, and two names for one dictionary would show the same change, just as two names for one list did in Lesson 013. Today you'll meet a better way to describe a <em>kind</em> of thing: a <strong>class</strong>. You'll build two independent devices, read their attributes, and predict which one changes.</p>
+  <h2>1 · Give each device a starting state</h2>
+  <p>A <strong>class</strong> defines a kind of object. Each particular device is an <strong>instance</strong> of it. Calling <code>Device("M1")</code> makes a new instance, and Python then calls its <strong>initializer</strong>, <code>__init__</code>, to set its starting values. The double underscores on each side are part of the name.</p>
+  <p>The first parameter, named <code>self</code> by convention, refers to the new device being set up. Python supplies it; you supply the tag. In <code>self.tag = tag</code>, the right side reads the local parameter <code>tag</code>. The left side saves an <strong>attribute</strong> on this device, so other lines can read it after the initializer has finished.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>In <code>first = Device("M1")</code>, who supplies the value of <code>self</code>?</p>
+      <span class="opt" data-correct="1">Python: it's the new device being set up</span>
+      <span class="opt">You do, with <code>"M1"</code></span>
+      <span class="opt">The name <code>first</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Inside <code>__init__</code>, what does <code>self.tag = tag</code> do?</p>
+      <span class="opt" data-correct="1">Saves the parameter's value as an attribute on this device</span>
+      <span class="opt">Compares the attribute with the parameter</span>
+      <span class="opt">Makes a second device</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Two calls, two objects</h2>
 <pre>class Device:
     def __init__(self, tag):
         self.tag = tag
@@ -34,38 +113,211 @@ second = Device("M2")
 first.available = False
 print(first.tag, first.available)
 print(second.tag, second.available)</pre>
-<p>Draw two boxes. Put the tag and Boolean inside each. Cross out only the value targeted by the assignment. You should see <code>M1 False</code> and <code>M2 True</code>. The names on the left of the dots tell you which box to inspect.</p>
-<h2>14–20 min · Follow an alias</h2>
-<p>Add <code>desk = second</code> and then <code>desk.available = False</code>. Predict both print lines if you repeat them. Assignment gives the existing device another name. Draw a second arrow pointing to its box. Now replace the assignment to desk with <code>desk = Device("M2")</code> in a fresh run. Count the boxes even when the tags match.</p>
-<h2>20–28 min · Build a locker</h2>
-<p>Define <code>Locker</code> with a number and a starting <code>locked</code> value of <code>True</code>. Construct lockers 4 and 5. Unlock only 5. Print both numbers and states. Try a third locker numbered 5. Verify that it starts locked. Explain why checking uniqueness would need information about other lockers.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain to a desk volunteer why two names can show the same change. Which expression in your program makes a fresh locker, and where does its number live after initialization?</p>
-<p>Save your answer as <code>lesson_025_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-objects">Python Tutorial · Class Objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_025_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script></body></html>
+  <p>Draw two boxes, one for each call to <code>Device</code>, with an arrow from each name, as in Lesson 013. Put the tag and the Boolean inside each box. The assignment <code>first.available = False</code> changes only the box that <code>first</code> points to, so the prints show <code>M1 False</code> and <code>M2 True</code>. The name to the left of each dot tells you which box to inspect.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>How many <code>Device</code> objects exist after the code above runs?</p>
+      <span class="opt" data-correct="1">2, one for each call to <code>Device</code></span>
+      <span class="opt">1, because there's only one class</span>
+      <span class="opt">3</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>After the code above, what does <code>print(second.available)</code> show?</p>
+      <span class="opt" data-correct="1"><code>True</code></span>
+      <span class="opt"><code>False</code></span>
+      <span class="opt"><code>M2</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Follow an alias</h2>
+  <p>Add <code>desk = second</code>, then <code>desk.available = False</code>, and repeat the two prints. Assignment doesn't copy a device; it gives the existing device another <strong>name</strong>. Draw a second arrow pointing at the M2 box. Both prints now show <code>False</code>, because there is still only one M2 box.</p>
+  <p>Now, in a fresh run, write <code>desk = Device("M2")</code> instead. That's a <strong>call</strong> to the class, so it builds a new box, even though its tag matches. Setting <code>desk.available = False</code> leaves <code>second</code> alone. Count the boxes by counting calls to <code>Device</code>, never by comparing tags.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>After <code>desk = second</code> and <code>desk.available = False</code>, what does <code>print(second.available)</code> show?</p>
+      <span class="opt" data-correct="1"><code>False</code>: <code>desk</code> and <code>second</code> name the same device</span>
+      <span class="opt"><code>True</code>: <code>desk</code> is a copy</span>
+      <span class="opt"><code>AttributeError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>After <code>desk = Device("M2")</code> and <code>desk.available = False</code>, what does <code>print(second.available)</code> show?</p>
+      <span class="opt" data-correct="1"><code>True</code>: <code>desk</code> is a new device that happens to share a tag</span>
+      <span class="opt"><code>False</code>: the tags match, so it's the same device</span>
+      <span class="opt"><code>M2</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a second name or a second device?</h2>
+  <p>Here are both cases in one run. Draw the boxes and arrows as you read, then predict all four lines and press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a second name versus a second device
+class Device:
+    def __init__(self, tag):
+        self.tag = tag
+        self.available = True
+
+first = Device("M1")
+second = Device("M2")
+desk = second
+desk.available = False
+print(first.tag, first.available)
+print(second.tag, second.available)
+
+spare = Device("M2")
+print(spare.tag, spare.available)
+spare.available = False
+second.available = True
+print(desk.available, spare.available)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Three calls to <code>Device</code> make three boxes: M1, M2 and a spare M2. <code>desk</code> isn't a box of its own; it's a second arrow to the first M2 box. That's why setting <code>desk.available</code> changed <code>second</code>, and why setting <code>second.available</code> back to <code>True</code> shows through <code>desk</code>. The spare shares a tag, and nothing else.</p>
+  <p>Now add <code>print(first.color)</code> as the last line, and predict what happens before you run it. Which line would have to exist for that attribute to be there?</p>
+  <h2>5 · Classes on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>After <code>a = Device("M3")</code> and then <code>b = a</code>, how many <code>Device</code> objects are there?</p>
+      <span class="opt" data-correct="1">1: <code>b = a</code> draws a second arrow, not a second box</span>
+      <span class="opt">2, one for each name</span>
+      <span class="opt">0, until an attribute changes</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Term</th><th>Example</th><th>Meaning</th></tr>
+    <tr><td>class</td><td><code>class Device:</code></td><td>a description of a kind of object</td></tr>
+    <tr><td>instance</td><td><code>Device("M1")</code></td><td>one object made from the class; every call makes a new one</td></tr>
+    <tr><td>initializer</td><td><code>def __init__(self, tag):</code></td><td>sets the starting attributes of each new instance</td></tr>
+    <tr><td><code>self</code></td><td><code>self.available = True</code></td><td>the instance being set up or used, supplied by Python</td></tr>
+    <tr><td>attribute</td><td><code>first.tag</code></td><td>a value stored on one instance</td></tr>
+    <tr><td>alias</td><td><code>desk = second</code></td><td>a second name, not a second device</td></tr>
+  </table>
+  <p>The rule for the day: <strong>every call to the class makes a new object; assigning a name only draws a new arrow.</strong></p>
+  <p><strong>Independent practice</strong> Define <code>Locker</code> with a number and a starting <code>locked</code> value of <code>True</code>. Construct lockers 4 and 5, unlock only 5, and print both numbers and states. Then make a third locker, also numbered 5, and check that it starts locked. Why would checking that locker numbers are unique need information about the other lockers?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain to a desk volunteer why two names can show the same change. Which expression in your program makes a fresh locker, and where does its number live after initialization?</strong> Save your answer to <code>submissions/lesson_025_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Class Objects</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/classes.html#class-objects">docs.python.org/3/tutorial/classes.html</a>. Read the part about <code>__init__</code> closely and skim the rest. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-012 (room reservations) is due <strong>Tue Jan 26, 11:59 p.m. CT</strong>; its first task is an initializer like today's. On Fri Jan 22, continue with <a href="class_026.html">Lesson 026: methods and state changes</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-objects">Python Tutorial · Class Objects</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "025";
+  const traces = ["M1 True\nM2 False\nM2 True\nTrue False\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+</body></html>

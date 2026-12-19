@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L027 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L027 · Independent histories</h1>
-<p>Monday, Jan 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall an alias</h2>
-<p>If two names refer to one list and you append through the first, what does the second show? Today you will diagnose a shared history bug and prove two devices can record events independently.</p>
-<h2>3–8 min · Decide what belongs together</h2>
-<p>A class body runs when Python defines the class. An assignment there creates a class attribute. A shared library name is useful. A shared borrowing history would put one device's activity on another's record.</p>
-<p>For the ordinary data attributes here, Python looks on the instance first and then on its class. Appending changes the list it finds. It does not create a list on the instance.</p>
-<h2>8–14 min · Reproduce the fault</h2>
+<div>
+  <p>Python University · Pack 9 · Lesson 027 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 027: Independent histories</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_027_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jan 25, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 026 (methods, early returns and results versus state), Lesson 025 (<code>__init__</code> and <code>self</code>) and Lesson 013 (two names for one list). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a <strong>class attribute</strong>, shared by every instance, apart from an <strong>instance attribute</strong>, one per object.</li>
+    <li>Predict where Python finds <code>a.branch</code>: on the instance first, then on its class.</li>
+    <li>Use <code>is</code> to test whether two names refer to the very same object, and explain why <code>==</code> can't.</li>
+    <li>Fix a shared-history bug by making a fresh list in <code>__init__</code>.</li>
+    <li>Test independence after every step, not just on the final values.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 026, why does <code>check_out</code> test availability and return <code>False</code> <em>before</em> it sets <code>self.available = False</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: one loan, two records</h2>
+  <p>Recall Lesson 013: if two names refer to one list and you append through the first, what does the second show? Now picture two devices at the Bay branch, each with a borrowing history. Device A goes out once. Device B has never left the shelf. What should B's history show?</p>
+  <p>It should be empty. Today you'll diagnose a bug that puts A's loan on B's record, fix it, and prove that two devices can record events independently.</p>
+  <h2>1 · Decide what belongs together</h2>
+  <p>A class body runs once, when Python defines the class. An assignment directly in the class body, outside any method, makes a <strong>class attribute</strong>: one value, stored on the class and shared by every instance. A shared branch name is useful. A shared borrowing history would put one device's activity on another's record.</p>
+  <p>When you read an attribute, Python looks on the <strong>instance first</strong>, then on its <strong>class</strong>. So <code>a.history.append("out")</code> <em>reads</em> <code>a.history</code>, finds the class's list, and changes that list. It doesn't make a list on the instance.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A class body contains <code>branch = "Bay"</code>. After making three devices, how many <code>branch</code> values exist?</p>
+      <span class="opt">One, stored on the class and shared by all three</span>
+      <span class="opt">Three, one per device</span>
+      <span class="opt">None until <code>__init__</code> runs</span>
+      
+    </div>
+    <div class="q">
+      <p><code>a</code> has no <code>history</code> of its own, but its class does. What does <code>a.history</code> give?</p>
+      <span class="opt">The class's list</span>
+      <span class="opt"><code>AttributeError</code></span>
+      <span class="opt">A new empty list for <code>a</code></span>
+      
+    </div>
+  <h2>2 · Reproduce the fault</h2>
 <pre>class Device:
     branch = "Bay"
     history = []
@@ -38,8 +73,23 @@ b = Device()
 a.history.append("out")
 print(b.branch, b.history)
 print(a.history is b.history)</pre>
-<p>The idle device shows <code>Bay ['out']</code>. The <code>is</code> operator tests whether both expressions refer to the very same object. Here it prints <code>True</code>. Equality alone cannot diagnose this problem because two fresh empty lists also compare equal.</p>
-<h2>14–20 min · Change when the list is made</h2>
+  <p>The idle device B shows <code>Bay ['out']</code>: A's loan appears on B's record. The <code>is</code> operator tests whether two expressions refer to the <strong>very same object</strong>, and here it prints <code>True</code>: there is only one history list, and it lives on the class. Equality alone can't diagnose this, because two separate empty lists also compare equal with <code>==</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What do <code>[] == []</code> and <code>[] is []</code> give?</p>
+      <span class="opt"><code>True</code>, then <code>False</code>: equal contents, but two separate lists</span>
+      <span class="opt"><code>True</code>, then <code>True</code></span>
+      <span class="opt"><code>False</code>, then <code>False</code></span>
+      
+    </div>
+    <div class="q">
+      <p>After the code above, what does <code>print(Device.history)</code> show?</p>
+      <span class="opt"><code>['out']</code></span>
+      <span class="opt"><code>[]</code></span>
+      <span class="opt"><code>AttributeError</code></span>
+      
+    </div>
+  <h2>3 · Change when the list is made</h2>
 <pre>class Device:
     branch = "Bay"
     def __init__(self):
@@ -51,14 +101,84 @@ b = Device()
 print(a.history == b.history, a.history is b.history)
 a.record("out")
 print(a.history, b.history)</pre>
-<p>Expect <code>True False</code>, then <code>['out'] []</code>. Trace each initialization separately. Now assign <code>b.branch = "Hill"</code>. Predict the values of <code>a.branch</code>, <code>b.branch</code> and <code>Device.branch</code>. Which lookup stops at the instance?</p>
-<h2>20–28 min · Keep a truthful record</h2>
-<p>Combine the checkout method from L026 with a fresh list per device. Record only successful checkouts. Try two checkouts on A before touching B. Then borrow B. Write the exact histories after each step. Explain why inspecting only the final lists could hide an error if you checked just their equality.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Show how one append can expose a shared list even when the two devices are separate objects. Name one attribute that makes sense on this class and one that belongs on each instance.</p>
-<p>Save your answer as <code>lesson_027_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Now <code>__init__</code> runs once per device, and each run makes a <strong>fresh</strong> list. Expect <code>True False</code>: the two histories are equal, both empty, but they aren't the same list. Then <code>['out'] []</code>: A's loan stays on A's record. <code>branch</code> is still a class attribute, which is fine, because it really is shared.</p>
+  <p>Now assign <code>b.branch = "Hill"</code>. Assigning through an instance always creates or changes an attribute <strong>on that instance</strong>. So <code>b.branch</code> is <code>"Hill"</code>, while <code>a.branch</code> and <code>Device.branch</code> are still <code>"Bay"</code>: the lookup for <code>b.branch</code> stops at the instance.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After <code>b.branch = "Hill"</code>, what does <code>print(a.branch, Device.branch)</code> show?</p>
+      <span class="opt"><code>Bay Bay</code></span>
+      <span class="opt"><code>Hill Hill</code></span>
+      <span class="opt"><code>Bay Hill</code></span>
+      
+    </div>
+    <div class="q">
+      <p>In the fixed class, what does <code>a.record("out")</code> change?</p>
+      <span class="opt">Only <code>a.history</code>, the list made during <code>a</code>'s own <code>__init__</code> call</span>
+      <span class="opt">Both histories, because both devices share a class</span>
+      <span class="opt">Nothing until <code>b</code> records an event too</span>
+      
+    </div>
+  <h2>4 · Worked example: check after every step</h2>
+  <p>The same steps run on two classes: one with a shared class list, one with a fresh list per device. Each device borrows once. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the same steps on a shared list and on fresh lists
+class SharedDevice:
+    history = []
+    def record(self, event):
+        self.history.append(event)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">Python Tutorial · Class and Instance Variables</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+class FreshDevice:
+    def __init__(self):
+        self.history = []
+    def record(self, event):
+        self.history.append(event)
+
+a = SharedDevice()
+b = SharedDevice()
+a.record(&quot;out&quot;)
+print(&quot;shared&quot;, a.history, b.history)
+b.record(&quot;out&quot;)
+print(&quot;shared&quot;, a.history, b.history, a.history == b.history)
+
+c = FreshDevice()
+d = FreshDevice()
+c.record(&quot;out&quot;)
+print(&quot;fresh &quot;, c.history, d.history)
+d.record(&quot;out&quot;)
+print(&quot;fresh &quot;, c.history, d.history, c.history == d.history)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Compare the two final lines. Both end with <strong>equal</strong> histories, so a check that only compares the final lists with <code>==</code> would pass the broken class. Checking after each step catches it: after A's first loan, the shared version already shows a loan on B, and every device's history has two loans by the end.</p>
+  <p>Now add <code>print(a.history is b.history, c.history is d.history)</code> as the last line, and predict it before you run it.</p>
+  <h2>5 · Class or instance?</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which attribute should a device class make in <code>__init__</code>?</p>
+      <span class="opt"><code>history</code>, a list that must be separate for every device</span>
+      <span class="opt"><code>branch</code>, when every device is at the same branch</span>
+      <span class="opt">Neither; both belong in the class body</span>
+      
+    </div>
+  <table>
+    <tr><th>Kind</th><th>Made by</th><th>Shared?</th><th>Good for</th></tr>
+    <tr><td>class attribute</td><td>an assignment directly in the class body</td><td>yes, by every instance</td><td>a value that really is the same for all, such as <code>branch = "Bay"</code></td></tr>
+    <tr><td>instance attribute</td><td><code>self.name = ...</code> in <code>__init__</code> or another method</td><td>no, one per object</td><td>each device's own state, such as <code>history</code> or <code>available</code></td></tr>
+  </table>
+  <p>Reading <code>a.x</code> looks on the instance first, then on the class. Assigning <code>a.x = ...</code> always sets the attribute on the instance.</p>
+  <p>The rule for the day: <strong>anything one object can change for itself belongs on <code>self</code>, made fresh in <code>__init__</code>. Check independence after every step, and use <code>is</code> to ask whether two names share one object.</strong></p>
+  <p><strong>Independent practice</strong> Combine the <code>check_out</code> method from Lesson 026 with a fresh history list per device. Record only <strong>successful</strong> checkouts. Try two checkouts on A before touching B, then borrow B. Write the exact histories after each step. Then explain why checking only that the final lists are equal could hide a shared-list error.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Show how one append can expose a shared list even when the two devices are separate objects. Name one attribute that makes sense on this class and one that belongs on each instance.</strong> Save your answer to <code>submissions/lesson_027_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Class and Instance Variables</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">docs.python.org/3/tutorial/classes.html</a>. Its <code>tricks</code> example is today's bug, with dogs instead of devices. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-012 is due <strong>Tue Jan 26, 11:59 p.m. CT</strong>. The Pack 9 lab, a device desk that replays a list of requests, and the Pack 9 quiz are on <strong>Sat Feb 13</strong>. Pack 10 starts on Tue Jan 26 with <a href="../week_10/class_028.html">Lesson 028: inheritance and overriding</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables">Python Tutorial · Class and Instance Variables</a></p>
+</div>
+
+
+</body></html>

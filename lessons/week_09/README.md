@@ -6,6 +6,10 @@ Meridian Library lends devices. Can the desk reject a duplicate checkout without
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict the output on paper, use the timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python Tutorial references checked Dec 16, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Thu Jan 21 | [L025 · Classes and instances](class_025.html) | [Print](lesson_025_printable.html) | [Class Objects](https://docs.python.org/3/tutorial/classes.html#class-objects) |
