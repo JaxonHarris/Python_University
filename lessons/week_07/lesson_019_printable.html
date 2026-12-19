@@ -19,18 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L019 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L019 · Linear search</h1>
-<p>Tuesday, Jan 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Find the first scan</h2>
-<p>Meridian Library recorded book IDs in arrival order. A clerk wants to know where ID 20 first appeared in the log 10, 20, 30, 20. Before writing code, give its zero-based position and the number of entries you would inspect. Why do those two numbers differ?</p>
-<p>By the end you will write a first-match search, handle an absent target safely and distinguish an index from the cost of finding it.</p>
-<h2>3–8 min · Define the promise</h2>
-<p>A search needs an agreement about its inputs and results. Here the input is a list of integer IDs in any order plus one target. Return a pair containing the first matching index and the number of list entries inspected. Call one inspection a probe. If no ID matches, put -1 in the index slot.</p>
-<p>Python's list.index method also finds the first match, but a missing target raises ValueError. Our function gives us an explicit miss and a count. Do not use a returned -1 as an index. On a nonempty list it would retrieve the last element and make an unsuccessful search look successful.</p>
-<h2>8–15 min · Walk the log</h2>
+<div>
+  <p>Python University · Pack 7 · Lesson 019 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 019: Linear search</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_019_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jan 12, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 018 (guards that run before a risky step), Lesson 014 (returning and unpacking a pair) and Lesson 008 (<code>for i in range(len(...))</code> and indexes). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State a search's <strong>agreement</strong>: what it takes, what it returns for a hit, and what it returns for a <strong>miss</strong>.</li>
+    <li>Write a <strong>first-match linear search</strong> that returns <code>(index, probes)</code>, and trace it by hand.</li>
+    <li>Explain why the first match can return <strong>immediately</strong>, but a miss is only known after <strong>every</strong> position.</li>
+    <li>Use a result safely: test <code>position != -1</code>, never just <code>if position</code>.</li>
+    <li>Tell the <strong>position</strong> of a match apart from the <strong>cost</strong> of finding it.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 018, why does the quantity check come before <code>int(text)</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: find the first scan</h2>
+  <p>Meridian Library records book IDs in <strong>arrival order</strong>, and an ID can appear more than once. A clerk wants to know where ID 20 <strong>first</strong> appeared in the log <code>10, 20, 30, 20</code>. Before any code: give its zero-based position, and the number of entries you'd have to look at to find it. Why are those two numbers different?</p>
+  <p>This pack is about <strong>searching</strong>: finding a value in a list, and measuring how much work that takes. Today's search is the simplest one, looking at the entries one by one from the front. It works on any list, in any order. Tomorrow's needs sorted data and does far less work. By Lesson 021 you'll be able to say which to use and why.</p>
+  <h2>1 · Define the promise</h2>
+  <p>A search needs an <strong>agreement</strong> about its inputs and results before anyone writes it. Here:</p>
+  <ul>
+    <li><strong>Input:</strong> a list of integer IDs in any order, plus one <code>target</code>.</li>
+    <li><strong>Hit:</strong> return a pair: the <strong>first</strong> matching index, and the number of list entries inspected.</li>
+    <li><strong>Miss:</strong> put <code>-1</code> in the index slot, and still report the count.</li>
+  </ul>
+  <p>One inspection of one list position is a <strong>probe</strong>. The probe count is the <em>cost</em> of the search; the index is its <em>answer</em>.</p>
+  <p>Python's built-in <code>list.index</code> also finds the first match, but for a missing target it raises <code>ValueError</code>. Our function makes a miss an ordinary result you can test. One warning comes with that choice: <strong>never use a returned <code>-1</code> as an index.</strong> On a non-empty list, <code>ids[-1]</code> quietly reads the <em>last</em> element, and an unsuccessful search would look like a success.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>[10, 20].index(40)</code> do?</p>
+      <span class="opt">Raises <code>ValueError</code>, because 40 isn't in the list</span>
+      <span class="opt">Returns <code>-1</code></span>
+      <span class="opt">Returns <code>None</code></span>
+      
+    </div>
+    <div class="q">
+      <p>A search returns <code>-1</code> and the program prints <code>ids[-1]</code> for <code>ids = [17, 23, 31]</code>. What prints?</p>
+      <span class="opt"><code>31</code>, the last element, which looks like a real result</span>
+      <span class="opt">An <code>IndexError</code></span>
+      <span class="opt"><code>None</code></span>
+      
+    </div>
+  <h2>2 · Walk the log</h2>
 <pre>def first_scan(ids, target):
     probes = 0
     for i in range(len(ids)):
@@ -42,24 +82,104 @@ log = [10, 20, 30, 20]
 print(first_scan(log, 20))
 print(first_scan(log, 40))
 print(first_scan([], 10))</pre>
-<p>At index 0 the count reaches one and the ID is 10. At index 1 the count reaches two and 20 matches. The return ends the whole call. The later 20 never enters the count. Looking for 40 visits all four positions. An empty list provides no positions, so the final pair is (-1, 0).</p>
-<p>The indentation of the miss return is part of the algorithm. One unequal item only tells you to look farther. A miss is established once the loop has exhausted every position. Before any pass at index i, every earlier entry has been checked and none matched.</p>
-<h2>15–21 min · Use a result without losing index zero</h2>
+  <p>Trace <code>i</code>, <code>probes</code> and <code>ids[i]</code>. At index 0 the count reaches one and the ID is 10, no match. At index 1 the count reaches two and 20 matches. <code>return</code> ends the <strong>whole call</strong>, so the later 20 is never inspected: the result is <code>(1, 2)</code>. Looking for 40 visits all four positions and returns <code>(-1, 4)</code>. An empty list has no positions, so the loop never runs and the result is <code>(-1, 0)</code>.</p>
+  <p>Look at where <code>return -1, probes</code> sits: <strong>after</strong> the loop, not inside it. One unequal item only tells you to look further. A miss is established only when the loop has run out of positions. That's the reasoning to hold onto: <em>before the pass at index <code>i</code>, every earlier entry has been checked, and none matched.</em> When the loop ends, that covers the whole list.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>first_scan([7, 7, 7], 7)</code> return?</p>
+      <span class="opt"><code>(0, 1)</code></span>
+      <span class="opt"><code>(2, 3)</code></span>
+      <span class="opt"><code>(0, 3)</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>first_scan([3, 1, 4], 9)</code> return?</p>
+      <span class="opt"><code>(-1, 3)</code></span>
+      <span class="opt"><code>(-1, 0)</code></span>
+      <span class="opt"><code>(3, 3)</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Someone indents <code>return -1, probes</code> into the loop, level with the <code>if</code>. What does <code>first_scan([10, 20], 20)</code> return?</p>
+      <span class="opt"><code>(-1, 1)</code>, because the first mismatch ends the call</span>
+      <span class="opt"><code>(1, 2)</code>, the same as before</span>
+      <span class="opt"><code>(-1, 2)</code></span>
+      
+    </div>
+  <h2>3 · Use a result without losing index zero</h2>
 <pre>ids = [17, 23, 31]
 position, probes = (0, 1)
 if position != -1:
     print("Found", ids[position], "after", probes)
 else:
     print("No match")</pre>
-<p>Replace the pair with (-1, 3). Predict what the program prints. Now consider changing the condition to just <code>if position</code>. Zero is false in a condition and -1 is true. That shorter test would reverse both cases. Use a comparison that matches the search agreement.</p>
-<h2>21–28 min · Find the last scan</h2>
-<p>In a separate function, return the last matching index instead of the first. Work from left to right. Decide what you need to remember when you see a match and whether it is safe to return immediately. Preserve the same two-field result and count every inspected entry.</p>
-<p>Try a duplicated target, a first-position-only hit, a missing target and empty input. Record the predicted pair before each call. Compare the effort with the first-match version on the opening log.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why the first match is safe to return immediately and the first mismatch is not. Give a test that would expose an incorrectly indented miss return.</p>
-<p>Save your answer as <code>lesson_019_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The pair <code>(0, 1)</code> stands for a hit at the very first position. The condition compares with the agreed miss value, <code>-1</code>, so this prints <code>Found 17 after 1</code>. Replace the pair with <code>(-1, 3)</code> and predict: <code>No match</code>.</p>
+  <p>Now consider the shorter test <code>if position:</code>. In a condition, <code>0</code> is <strong>false</strong> and <code>-1</code> is <strong>true</strong>. That test would call a hit at index 0 a miss, and call a real miss a hit, which then reads <code>ids[-1]</code>. Both mistakes are silent. Always test against the agreement: <code>position != -1</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>if position:</code> instead, and the pair <code>(0, 1)</code>, what prints?</p>
+      <span class="opt"><code>No match</code>, because 0 is false</span>
+      <span class="opt"><code>Found 17 after 1</code></span>
+      <span class="opt">An error</span>
+      
+    </div>
+    <div class="q">
+      <p>Which condition matches the search agreement for "found it"?</p>
+      <span class="opt"><code>position != -1</code></span>
+      <span class="opt"><code>position</code></span>
+      <span class="opt"><code>position &gt; 0</code></span>
+      
+    </div>
+  <h2>4 · Worked example: report a search safely</h2>
+  <p>Here is the search wrapped in a <code>report</code> function that turns a result into a sentence for the clerk. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: report a search result safely
+def first_scan(ids, target):
+    probes = 0
+    for i in range(len(ids)):
+        probes += 1
+        if ids[i] == target:
+            return i, probes
+    return -1, probes
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists, list.index</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def report(ids, target):
+    position, probes = first_scan(ids, target)
+    if position != -1:
+        return str(target) + &quot; at index &quot; + str(position) + &quot; after &quot; + str(probes)
+    return str(target) + &quot; missing after &quot; + str(probes)
+
+log = [10, 20, 30, 20]
+for target in [10, 20, 40]:
+    print(report(log, target))
+print(report([], 10))
+print(log)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Read the cost column. A target at the front costs one probe; one at index 1 costs two; a miss costs <strong>every</strong> position, four here. The empty list costs nothing and still gives a clear answer. The last line confirms the search only reads the log; it never changes it.</p>
+  <p>Now break it. Change the test in <code>report</code> to <code>if position:</code> and predict all five lines again. The 10 at index 0 becomes "missing after 1", and 40 becomes "40 at index -1 after 4". Nothing crashes, which is exactly why this bug survives.</p>
+  <h2>5 · The search agreement on one card</h2>
+  <table>
+    <tr><th>Case</th><th>Example</th><th>Result</th></tr>
+    <tr><td>hit at the front</td><td><code>first_scan([10, 20], 10)</code></td><td><code>(0, 1)</code></td></tr>
+    <tr><td>hit later</td><td><code>first_scan([10, 20, 30, 20], 20)</code></td><td><code>(1, 2)</code>, the first 20</td></tr>
+    <tr><td>miss</td><td><code>first_scan([10, 20], 40)</code></td><td><code>(-1, 2)</code>, every position probed</td></tr>
+    <tr><td>empty list</td><td><code>first_scan([], 10)</code></td><td><code>(-1, 0)</code></td></tr>
+    <tr><td>using the result</td><td><code>if position != -1:</code></td><td>never <code>if position:</code></td></tr>
+  </table>
+  <p>The rule of thumb: <strong>a hit can stop early; a miss must look everywhere.</strong></p>
+  <p><strong>Independent practice</strong> In a separate function, return the <strong>last</strong> matching index instead of the first. Work from left to right. Decide what you need to remember when you see a match, and whether it is safe to return immediately. Keep the same two-field result and count every inspected entry. Try a duplicated target, a hit only at the first position, a missing target and an empty list, writing the predicted pair before each call. Compare the effort with <code>first_scan</code> on the opening log.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why the first match is safe to return immediately, but the first mismatch is not. Give a test that would expose an incorrectly indented miss return.</strong> Save your answer to <code>submissions/lesson_019_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>5.1 More on Lists</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">docs.python.org/3/tutorial/datastructures.html</a>: read the entry for <code>list.index</code>, including what happens for a missing value. Then try the linear trace on the <a href="search.html">interactive search desk</a>.</p>
+  <p><strong>Coming up:</strong> HW-010 (first and last scans) is due <strong>Fri Jan 15, 11:59 p.m. CT</strong>. On Wed Jan 13, continue with <a href="class_020.html">Lesson 020: binary search</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/datastructures.html#more-on-lists">Python Tutorial · More on Lists, list.index</a></p>
+</div>
+
+
+</body></html>

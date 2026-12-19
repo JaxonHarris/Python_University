@@ -19,18 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L021 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L021 · Probe counts and Big O</h1>
-<p>Thursday, Jan 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Compare the work</h2>
-<p>Recall the two searches. On a catalog of seven increasing IDs, where would you put a target so a linear search finds it on its first probe? Where would you put it to give binary search the same advantage?</p>
-<p>By the end you will measure probes on deliberately chosen inputs, distinguish a worst case from an individual run and explain growth to someone deciding how to organize a catalog.</p>
-<h2>3–9 min · Decide what you measure</h2>
-<p>Let n be the number of IDs. One probe reads one list position selected by the search. Count that read once even if the program checks both equality and order. Never count a position the search did not reach. An empty list costs zero probes in either algorithm.</p>
-<p>For an absent target, a linear scan checks n entries. Binary search on a sorted list discards about half the possible positions after every failed probe. Trace the remaining sizes on the rightmost path for 15 entries. The sequence is 15, 7, 3, 1, 0. That is four probes, since the zero at the end means there is no next probe.</p>
-<h2>9–15 min · Model a difficult miss</h2>
+<div>
+  <p>Python University · Pack 7 · Lesson 021 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 021: Probe counts and Big O</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_021_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jan 14, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 020 (binary search with inclusive bounds), Lesson 019 (linear search and the probe count) and Lesson 007 (<code>while</code> loops). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Count probes the same way for both searches, and never count a position the search didn't reach.</li>
+    <li>Find a search's <strong>worst case</strong> on purpose, instead of trusting one lucky run.</li>
+    <li>Model binary search's worst miss by <strong>repeated halving</strong>, and check the model against real counts.</li>
+    <li>Read <strong>O(1)</strong>, <strong>O(log n)</strong> and <strong>O(n)</strong> as statements about growth, and say what they leave out.</li>
+    <li>Advise a branch which search to use, counting the cost of preparing the data.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 020, why must a too-small probe set <code>low = mid + 1</code> rather than <code>low = mid</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: compare the work</h2>
+  <p>Recall the two searches. On a catalog of seven increasing IDs, where would you put a target so a linear search finds it on its first probe? Where would you put it to give binary search the same advantage?</p>
+  <p>Each search has a lucky spot: the front of the list for linear search, the middle for binary search. Neither lucky run says much about how the search behaves in general. By the end of this lesson you'll measure probes on inputs chosen on purpose, tell a <strong>worst case</strong> apart from one run, and explain growth to someone deciding how to organize a catalog.</p>
+  <h2>1 · Decide what you measure</h2>
+  <p>Let <strong>n</strong> be the number of IDs. One <strong>probe</strong> reads one list position that the search chose. Count that read once, even if the program compares the value twice, first for equality and then for order. Never count a position the search didn't reach. An empty list costs zero probes in either search.</p>
+  <p>For an absent target, a linear scan has to check all n entries. Binary search on a sorted list discards about half of the remaining candidates after every failed probe. Follow the remaining sizes along the rightmost path for 15 entries, seeking an ID above the largest: 15, 7, 3, 1, 0. That's <strong>four</strong> probes; the zero at the end means there is no next probe.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A linear search looks for an ID that isn't in a list of 50 IDs. How many probes does it make?</p>
+      <span class="opt">50, one for every position</span>
+      <span class="opt">49</span>
+      <span class="opt">6</span>
+      
+    </div>
+    <div class="q">
+      <p>Binary search seeks an ID above the largest of 31 sorted IDs. The remaining sizes go 31, 15, 7, 3, 1, 0. How many probes?</p>
+      <span class="opt">5</span>
+      <span class="opt">6</span>
+      <span class="opt">31</span>
+      
+    </div>
+  <h2>2 · Model a difficult miss</h2>
 <pre>for n in [7, 15, 31]:
     remaining = n
     probes = 0
@@ -38,19 +72,126 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
         remaining = remaining // 2
         probes += 1
     print(n, probes)</pre>
-<p>The program models how the larger remaining half shrinks for a miss above the maximum with the lower-middle rule. It prints sizes 7, 15 and 31 paired with 3, 4 and 5. The first column also gives the probe count for a linear miss. This model counts steps without actually searching for any ID.</p>
-<p>Extend the list of sizes to include 0, 1, 2 and 8. Draw the intervals for eight IDs and check exactly when the fourth probe becomes necessary. Avoid assuming that one example covers all targets.</p>
-<h2>15–21 min · Name the growth</h2>
-<p>Big O describes an upper bound on growth as the input grows. We use a close bound for each worst case. Linear search takes O(n) probes. Roughly doubling the number of entries doubles its worst-case work. Binary search uses O(log n) probes. Here log base two describes repeated halving. Doubling a nonempty catalog adds just one probe to its worst-case bound.</p>
-<p>Finding the middle entry immediately is a constant amount of work, O(1), even in a very large catalog. A single fast result cannot establish the worst case. Probe counts also omit the time to create, sort or validate the list and the cost of individual Python operations. No elapsed time in seconds follows directly from a Big O label.</p>
-<h2>21–28 min · Advise the branch</h2>
-<p>Compare two situations. A volunteer needs one lookup in a short, unsorted donation list. A clerk makes hundreds of lookups against a catalog that arrives sorted and is verified once. Pick a search for each. Include the cost of preparing the data and whether the original position matters.</p>
-<p>For evidence, draw a table with columns for target, linear probes and binary probes. Use the L020 catalog. Try the first, middle and last IDs, then a missing ID beyond the end. Compare your trace with the step-through view in the pack guide.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain in two sentences why a search can use fewer probes overall yet lose to a linear scan on a particular request. State one cost your probe table does not measure.</p>
-<p>Save your answer as <code>lesson_021_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Read this as a <strong>model</strong>, not a search. <code>remaining</code> is the size of the larger half that's left after each failed probe, for a miss above the largest ID with the lower-middle rule. The program prints each size with its probe count: 7 with 3, 15 with 4 and 31 with 5. The first column is also the probe count for a <strong>linear</strong> miss. The model never looks at an ID; it only counts halvings.</p>
+  <p>Each of these sizes is one less than a power of two, so every halving lands exactly. Try 8 on paper: the candidates go 8, 4, 2, 1, 0, so a fourth probe becomes necessary as soon as the catalog grows past seven. Don't assume one example covers every target; Section 4 checks the model against real searches.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>If the list of sizes also held 63, what extra line would the model print?</p>
+      <span class="opt"><code>63 6</code></span>
+      <span class="opt"><code>63 5</code></span>
+      <span class="opt"><code>63 32</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What would the model print for a size of <code>1</code>?</p>
+      <span class="opt"><code>1 1</code></span>
+      <span class="opt"><code>1 0</code></span>
+      <span class="opt">Nothing; the loop doesn't run</span>
+      
+    </div>
+  <h2>3 · Name the growth</h2>
+  <p><strong>Big O</strong> describes an upper bound on how the work grows as the input grows. We'll use the closest simple bound for each worst case.</p>
+  <ul>
+    <li>Linear search takes <strong>O(n)</strong> probes: double the number of entries, and its worst-case work doubles.</li>
+    <li>Binary search takes <strong>O(log n)</strong> probes, where log base two counts repeated halvings. Doubling a non-empty catalog adds just <strong>one</strong> probe to its worst case: 1,000 sorted IDs need at most 10, and 2,000 need at most 11.</li>
+    <li><strong>O(1)</strong> means a constant amount of work that doesn't grow with n. Reading <code>ids[mid]</code> is O(1), however large the catalog is.</li>
+  </ul>
+  <p>A single fast result can't establish the worst case. Binary search might hit on its first probe in a catalog of a million IDs. That's its <strong>best</strong> case, and it says nothing about the target you'll look up next. Probe counts also leave things out: the time to build, sort or check the list, and the cost of each Python operation. No time in seconds follows directly from a Big O label.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A sorted catalog grows from 1,000 to 2,000 IDs. What happens to binary search's worst-case probe count?</p>
+      <span class="opt">It goes up by one, from 10 to 11</span>
+      <span class="opt">It doubles, from 10 to 20</span>
+      <span class="opt">It stays at 10</span>
+      
+    </div>
+    <div class="q">
+      <p>Binary search finds an ID on its first probe in a catalog of a million IDs. What does that show?</p>
+      <span class="opt">Only a best case; its worst case there is still 20 probes</span>
+      <span class="opt">That binary search is O(1)</span>
+      <span class="opt">That a linear search would have needed a million probes</span>
+      
+    </div>
+  <h2>4 · Worked example: measure the worst miss</h2>
+  <p>Here are both searches from this pack, run on catalogs of increasing size. Each catalog holds the IDs 1 to n, and the target is n + 1: a miss above the largest ID, the worst case for both searches. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: measure the worst miss for both searches
+def first_scan(ids, target):
+    probes = 0
+    for i in range(len(ids)):
+        probes += 1
+        if ids[i] == target:
+            return i, probes
+    return -1, probes
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/bisect.html#performance-notes">Python Standard Library · bisect Performance Notes</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def locate(ids, target):
+    low = 0
+    high = len(ids) - 1
+    probes = 0
+    while low &lt;= high:
+        mid = (low + high) // 2
+        value = ids[mid]
+        probes += 1
+        if value == target:
+            return mid, probes
+        if value &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1, probes
+
+print(&quot;n linear binary&quot;)
+for n in [0, 1, 2, 7, 8, 15, 16, 1000, 2000]:
+    ids = []
+    for i in range(n):
+        ids.append(i + 1)
+    where, linear = first_scan(ids, n + 1)
+    where, binary = locate(ids, n + 1)
+    print(n, linear, binary)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Read the columns. The linear count always equals n. The binary count matches the model from Section 2, and it grows by one each time n doubles: 7 to 8 adds a probe, 15 to 16 adds another, and 1,000 to 2,000 adds one more. An empty catalog costs nothing in either search.</p>
+  <p>Now save the code, change both targets from <code>n + 1</code> to <code>1</code>, the smallest ID, and predict the two columns before you run it. Which search is the lucky one now?</p>
+  <h2>5 · Advise the branch</h2>
+  <p>Compare two situations. A volunteer needs <strong>one</strong> lookup in a short, unsorted donation list. A clerk makes <strong>hundreds</strong> of lookups against a catalog that arrives sorted and is checked once. Which search fits each? Count the cost of preparing the data, and ask whether the original positions matter.</p>
+  <p>For the volunteer, linear search wins. Sorting has to look at every entry at least once, so it can't beat a single scan, and it moves the entries, so their original positions would be lost. For the clerk, the check is paid once, and every lookup after that is O(log n): binary search wins by a wide margin.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A volunteer needs one lookup in a short, unsorted donation list, and the position in that list matters. Which search fits?</p>
+      <span class="opt">Linear search: sorting first can't beat one scan, and it moves the entries</span>
+      <span class="opt">Binary search, after sorting the list</span>
+      <span class="opt">Binary search on the unsorted list</span>
+      
+    </div>
+    <div class="q">
+      <p>A clerk makes hundreds of lookups against a catalog that arrives sorted and is checked once. Which search fits?</p>
+      <span class="opt">Binary search: each lookup is O(log n) after the one-time check</span>
+      <span class="opt">Linear search, because it works on any order</span>
+      <span class="opt">Either one; their counts are the same</span>
+      
+    </div>
+  <table>
+    <tr><th>Term</th><th>Read it as</th><th>In this pack</th></tr>
+    <tr><td>O(1)</td><td>the work doesn't grow with n</td><td>reading <code>ids[mid]</code></td></tr>
+    <tr><td>O(log n)</td><td>about one more step each time n doubles</td><td>binary search, worst case</td></tr>
+    <tr><td>O(n)</td><td>the work grows in step with n</td><td>linear search, worst case</td></tr>
+    <tr><td>best case</td><td>the luckiest input</td><td>the first probe hits</td></tr>
+    <tr><td>worst case</td><td>the input that forces the most work</td><td>a miss above the largest ID</td></tr>
+  </table>
+  <p>The rule for the day: <strong>judge a search by a worst case you chose on purpose, and remember what the count leaves out.</strong></p>
+  <p><strong>Independent practice</strong> Draw a table with columns for target, linear probes and binary probes, using the Lesson 020 catalog <code>4, 8, 12, 16, 20, 24, 28</code>. Fill it in for the first, middle and last IDs, then for 32, a missing ID beyond the end. Compare your trace with the step-through view on the <a href="search.html">interactive search desk</a>. Which row makes linear search look better than binary search, and does that row change which one you'd recommend for many lookups?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two sentences: <strong>Explain why a search can use fewer probes overall yet lose to a linear scan on a particular request. State one cost your probe table does not measure.</strong> Save your answer to <code>submissions/lesson_021_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Performance Notes</strong> in the <code>bisect</code> documentation at <a href="https://docs.python.org/3/library/bisect.html#performance-notes">docs.python.org/3/library/bisect.html</a>. Notice which step is O(log n) and which is O(n) when a value is inserted into a sorted list. Pairs with Sections 3 and 5.</p>
+  <p><strong>Coming up:</strong> HW-010 is due <strong>Fri Jan 15, 11:59 p.m. CT</strong>. The Pack 7 lab, a catalog lookup study like Section 4, and the Pack 7 quiz are on <strong>Sat Jan 30</strong>. Pack 8 starts on Fri Jan 15 with <a href="../week_08/class_022.html">Lesson 022: sorting without losing the log</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/bisect.html#performance-notes">Python Standard Library · bisect Performance Notes</a></p>
+</div>
+
+
+</body></html>

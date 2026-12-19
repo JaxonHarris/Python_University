@@ -14,6 +14,10 @@ on paper. Count one probe per inspected list position.
 Each class runs 8:30–9:00 p.m. Central for 30 minutes. Save your exit ticket
 before closing. Use a separate local file for code practice.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Tue Jan 12 | [L019 · Linear search](class_019.html) | [Print](lesson_019_printable.html) | [More on Lists · list.index](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists) |
