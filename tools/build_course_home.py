@@ -19,6 +19,7 @@ except Exception:
     PRIVATE = {'MISSION.md', 'PROFESSOR.md', 'HANDOFF.md', 'BACKLOG.md', 'BUILD_AUDIT.md'}
 
 OUT = ROOT / 'dashboard' / 'docs.js'
+CODE_OUT = ROOT / 'dashboard' / 'code-files.js'
 SKIP = {'.git', 'instructor', 'submissions', 'node_modules', '__pycache__', 'src', 'releases'}
 LISTED = {'.md', '.html', '.py', '.tsv', '.csv', '.ics'}
 
@@ -40,6 +41,24 @@ def bundle(files, read=lambda name: (ROOT / name).read_text(encoding='utf-8')):
     return 'const DOCS = ' + body + ';\n'
 
 
+def viewable_code(files):
+    """Python files a learner opens from the course: starters, labs, checkers."""
+    return [name for name in files if name.startswith('lessons/') and name.endswith('.py')]
+
+
+def code_bundle(files, read=lambda name: (ROOT / name).read_text(encoding='utf-8')):
+    """Return code-files.js text: the .py files shown by code.html."""
+    body = json.dumps({name: read(name) for name in viewable_code(files)}, ensure_ascii=False, separators=(',', ':'))
+    return 'const CODE = ' + body.replace('</', '<\\/') + ';\n'
+
+
+def student_code_bundle(public):
+    """code-files.js for the student pack, built from student views of public files."""
+    from tools.release import student_view
+    files = sorted(name for name in public if (ROOT / name).is_file())
+    return code_bundle(files, lambda name: student_view(name, (ROOT / name).read_bytes()).decode('utf-8'))
+
+
 def student_bundle(public):
     """docs.js for the student pack: only files in that pack, each in its student view.
 
@@ -54,6 +73,7 @@ def student_bundle(public):
 def build():
     files = list(course_files())
     OUT.write_text(bundle(files), encoding='utf-8')
+    CODE_OUT.write_text(code_bundle(files), encoding='utf-8')
     return len(files), sum(name.endswith('.md') for name in files)
 
 
