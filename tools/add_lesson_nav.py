@@ -13,6 +13,8 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 START, END = '<!-- course-bar -->', '<!-- /course-bar -->'
 BLOCK = re.compile(re.escape(START) + r'.*?' + re.escape(END), re.S)
+QUIZ_START, QUIZ_END = '<!-- quiz-recorder -->', '<!-- /quiz-recorder -->'
+QUIZ_BLOCK = re.compile(re.escape(QUIZ_START) + r'.*?' + re.escape(QUIZ_END), re.S)
 
 
 def course_rows():
@@ -32,7 +34,7 @@ def split(item):
 
 def data_for(rows, lessons, i):
     row = lessons[i]
-    data = dict(at=i + 1, total=len(lessons), pack=pack_of(row['path']),
+    data = dict(id=row['id'], at=i + 1, total=len(lessons), pack=pack_of(row['path']),
                 guide=f"lessons/week_{pack_of(row['path']):02}/README.md", prev=None, next=None, task=None)
     for key, other in (('prev', lessons[i - 1] if i else None), ('next', lessons[i + 1] if i + 1 < len(lessons) else None)):
         if other:
@@ -67,6 +69,28 @@ def main():
             page.write_text(new, encoding='utf-8')
             changed += 1
     print(f'Updated the course bar on {changed} lesson pages.')
+    add_quiz_recorders(rows)
+
+
+def add_quiz_recorders(rows):
+    """Inline the score recorder into each auto-checked quiz page (safe to re-run)."""
+    script = (ROOT / 'tools' / 'quiz_recorder.js').read_text(encoding='utf-8')
+    changed = 0
+    for page in sorted(ROOT.glob('lessons/week_*/quiz_week_*.html')):
+        pack = int(re.search(r'quiz_week_(\d+)', page.name).group(1))
+        quiz_id = next((r['id'] for r in rows if r['type'] == 'quiz' and pack_of(r['path']) == pack), f'quiz-Week-{pack}')
+        old = page.read_text(encoding='utf-8')
+        text = QUIZ_BLOCK.sub('', old)
+        if '</body>' not in text or 'scoreLine' not in text:
+            continue
+        payload = json.dumps(dict(id=quiz_id, pack=pack))
+        block = f"{QUIZ_START}<script>\n{script.replace('__QUIZ__', payload)}</script>{QUIZ_END}"
+        cut = text.rindex('</body>')
+        new = text[:cut] + block + text[cut:]
+        if new != old:
+            page.write_text(new, encoding='utf-8')
+            changed += 1
+    print(f'Updated the score recorder on {changed} quiz pages.')
 
 
 if __name__ == '__main__':
