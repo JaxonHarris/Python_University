@@ -1,6 +1,6 @@
 # Pack 34 quiz · Bounded queues
 
-Saturday Aug 14, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 34 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Aug 21, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 34 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. An empty line receives four requests on its only tick. With unlimited space and one worker, how many finish?
 

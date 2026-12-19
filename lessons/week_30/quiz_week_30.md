@@ -1,6 +1,6 @@
 # Pack 30 quiz · Gateways and tracing
 
-Saturday Jul 17, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 30 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Jul 24, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 30 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Identify the arguments of a WSGI application and the type of each body chunk it yields.
 

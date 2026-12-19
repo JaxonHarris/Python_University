@@ -1,5 +1,5 @@
 """Pack 49 lab · Meridian decision rehearsal
-Saturday Nov 27, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Dec 4, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_49.py with tests, results and a decision note in comments.
 
 Rehearse a fictional trial decision in memory. No real service, release

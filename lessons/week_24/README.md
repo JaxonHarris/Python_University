@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Fri Mar 26 | [L070 · Find the first wrong update](class_070.html) | [Print](lesson_070_printable.html) | [Debugger commands](https://docs.python.org/3.12/library/pdb.html#debugger-commands) |
-| Mon Mar 29 | [L071 · Read the failure path](class_071.html) | [Print](lesson_071_printable.html) | [traceback.extract_tb](https://docs.python.org/3.12/library/traceback.html#traceback.extract_tb) |
-| Tue Mar 30 | [L072 · Measure work and allocation](class_072.html) | [Print](lesson_072_printable.html) | [Introduction to the profilers](https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers) |
+| Mon Mar 29 | [L070 · Find the first wrong update](class_070.html) | [Print](lesson_070_printable.html) | [Debugger commands](https://docs.python.org/3.12/library/pdb.html#debugger-commands) |
+| Tue Mar 30 | [L071 · Read the failure path](class_071.html) | [Print](lesson_071_printable.html) | [traceback.extract_tb](https://docs.python.org/3.12/library/traceback.html#traceback.extract_tb) |
+| Wed Mar 31 | [L072 · Measure work and allocation](class_072.html) | [Print](lesson_072_printable.html) | [Introduction to the profilers](https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers) |
 
 ## A field guide for the lab
 
@@ -24,8 +24,8 @@ For a synthetic memory experiment, read [tracemalloc · Compute differences](htt
 
 | When | Task | Conditions |
 |---|---|---|
-| Wed Mar 31 by 11:59 p.m. CT | [HW-027 · First threshold crossing](hw_027.py) | 30 minutes, open-book |
-| Sat May 29 | [Lab · Meridian summary diagnosis](lab_week_24.py) | Flexible 60–90 minutes, open-book |
-| Sat May 29 after the lab | [Quiz · 10 questions](quiz_week_24.md) | 30 minutes, timed, closed-book |
+| Thu Apr 1 by 11:59 p.m. CT | [HW-027 · First threshold crossing](hw_027.py) | 30 minutes, open-book |
+| Sat Jun 5 | [Lab · Meridian summary diagnosis](lab_week_24.py) | Flexible 60–90 minutes, open-book |
+| Sat Jun 5 after the lab | [Quiz · 10 questions](quiz_week_24.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, rehearse the distinction between a caller’s total time and its own work. Use the [12-card deck](flashcards_week_24.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

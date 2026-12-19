@@ -1,6 +1,6 @@
 # Pack 40 quiz · Data inventories
 
-Saturday Sep 25, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 40 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Oct 2, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 40 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. A report draws directly from a log that draws from the desk. What is the report’s immediate source?
 

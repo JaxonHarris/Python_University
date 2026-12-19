@@ -1,5 +1,5 @@
 """HW-046 · Effective source dates · 30 minutes, open-book
-Due Tue Jun 22, 2027 by 11:59 p.m. CT.
+Due Wed Jun 23, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_046/hw_046.py with tests and notes in comments.
 
 Meridian records carry date objects for the first active and first

@@ -1,6 +1,6 @@
 # Pack 48 quiz · Executive tradeoffs
 
-Saturday Nov 20, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 48 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Nov 27, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 48 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. A trial costs 90 units to set up and 10 units per week. What is the four-week cost before request charges?
 

@@ -1,5 +1,5 @@
 """Pack 33 lab · Reader latency review
-Saturday Aug 7, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Aug 14, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_33.py with tests, results and a decision note in comments.
 
 All observations are synthetic successful waits in whole milliseconds.

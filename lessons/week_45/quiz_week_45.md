@@ -1,6 +1,6 @@
 # Pack 45 quiz · Group monitoring
 
-Saturday Oct 30, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 45 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Nov 6, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 45 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. A kiosk offers DESK three times in ten cases. What is its automatic coverage?
 

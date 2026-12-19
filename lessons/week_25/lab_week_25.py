@@ -1,5 +1,5 @@
 """Pack 25 lab · Meridian branch modules
-Saturday Jun 5, 2027 before the quiz · Flexible 60–90 minutes, open-book
+Saturday Jun 12, 2027 before the quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_25.py with tests, observed results and design notes.
 Use synthetic data only. Work entirely in memory. No package imports
 from files you create, module registration or external services.

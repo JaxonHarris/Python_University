@@ -1,5 +1,5 @@
 """Pack 45 lab · Meridian monitoring review
-Saturday Oct 30, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Nov 6, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_45.py with tests, results and a decision note in comments.
 
 Use only fictional counts from two consecutive weeks. A window is a dict

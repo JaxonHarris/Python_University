@@ -1,5 +1,5 @@
 """HW-034 · Room display policy · 30 minutes, open-book
-Due Thu Apr 29, 2027 by 11:59 p.m. CT.
+Due Fri Apr 30, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_034/hw_034.py with tests and notes in comments.
 
 A study room has seats and bookings. The desk needs one of three labels.

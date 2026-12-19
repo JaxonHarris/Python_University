@@ -1,6 +1,6 @@
 # Pack 25 quiz · Data models and namespaces
 
-Saturday Jun 5, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 25 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Jun 12, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 25 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. A slotted class directly inherits object and declares only code. Compare assigning code with assigning colour on a new instance. Assume normal attribute handling.
 

@@ -1,5 +1,5 @@
 """Pack 20 lab · Meridian stock updates
-Saturday May 1, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday May 8, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_20.py as the Pack 20 lab with test results in comments.
 Use an in-memory simulation of PUT /stock/7. No network or real records.
 

@@ -1,5 +1,5 @@
 """Pack 32 lab · Desk feed migration
-Saturday Jul 31, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Aug 7, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_32.py with tests, results and a decision note in comments.
 
 Use only synthetic pairs of feeds. Each feed is a list of (id, row) tuples.

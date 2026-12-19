@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Tue Jun 8 | [L121 · Project a minimal report](class_121.html) | [Print](lesson_121_printable.html) | [Dictionary comprehensions](https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries) |
-| Wed Jun 9 | [L122 · Calculate the review date](class_122.html) | [Print](lesson_122_printable.html) | [timedelta objects](https://docs.python.org/3.12/library/datetime.html#timedelta-objects) |
-| Thu Jun 10 | [L123 · Verify the scope of a check](class_123.html) | [Print](lesson_123_printable.html) | [Set intersection](https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection) |
+| Wed Jun 9 | [L121 · Project a minimal report](class_121.html) | [Print](lesson_121_printable.html) | [Dictionary comprehensions](https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries) |
+| Thu Jun 10 | [L122 · Calculate the review date](class_122.html) | [Print](lesson_122_printable.html) | [timedelta objects](https://docs.python.org/3.12/library/datetime.html#timedelta-objects) |
+| Fri Jun 11 | [L123 · Verify the scope of a check](class_123.html) | [Print](lesson_123_printable.html) | [Set intersection](https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection) |
 
 ## Audit scope
 
@@ -20,8 +20,8 @@ Use a dry run that reports findings and leaves every input unchanged. Never dele
 
 | When | Task | Conditions |
 |---|---|---|
-| Fri Jun 11 by 11:59 p.m. CT | [HW-044 · Staffing projection](hw_044.py) | 30 minutes, open-book |
-| Sat Oct 2 | [Lab · Meridian retention review](lab_week_41.py) | Flexible 60–90 minutes, open-book |
-| Sat Oct 2 after the lab | [Quiz · 10 questions](quiz_week_41.md) | 30 minutes, timed, closed-book |
+| Mon Jun 14 by 11:59 p.m. CT | [HW-044 · Staffing projection](hw_044.py) | 30 minutes, open-book |
+| Sat Oct 9 | [Lab · Meridian retention review](lab_week_41.py) | Flexible 60–90 minutes, open-book |
+| Sat Oct 9 after the lab | [Quiz · 10 questions](quiz_week_41.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, distinguish a copy that was checked and empty from one that could not be checked. Use the [12-card deck](flashcards_week_41.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

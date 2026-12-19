@@ -1,5 +1,5 @@
 """HW-035 · Versioned shelf counts · 30 minutes, open-book
-Due Tue May 4, 2027 by 11:59 p.m. CT.
+Due Wed May 5, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_035/hw_035.py with tests and notes in comments.
 
 Route fictional shelf records by the exact integer field version.

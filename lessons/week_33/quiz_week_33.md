@@ -1,6 +1,6 @@
 # Pack 33 quiz · Latency evidence
 
-Saturday Aug 7, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 33 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Aug 14, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 33 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Reader A includes formatting in its timer and reader B excludes it. Can the results isolate lookup speed?
 

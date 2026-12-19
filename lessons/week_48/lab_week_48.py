@@ -1,5 +1,5 @@
 """Pack 48 lab · Meridian trial briefing
-Saturday Nov 20, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Nov 27, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_48.py with tests, results and a decision note in comments.
 
 All figures are synthetic. Compare a four-week baseline and a trial

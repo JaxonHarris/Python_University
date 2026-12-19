@@ -1,5 +1,5 @@
 """HW-026 · Notice metadata review · 30 minutes, open-book
-Due Fri Mar 26, 2027 by 11:59 p.m. CT.
+Due Mon Mar 29, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_026/hw_026.py with tests and reasoning in comments.
 
 Use the synthetic parsed tables below. No actual package build or TOML

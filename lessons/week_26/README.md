@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Mon Apr 5 | [L076 · Check an interface contract](class_076.html) | [Print](lesson_076_printable.html) | [Runtime-checkable protocols](https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable) |
-| Tue Apr 6 | [L077 · Trace cooperative methods](class_077.html) | [Print](lesson_077_printable.html) | [Built-in super](https://docs.python.org/3.12/library/functions.html#super) |
-| Wed Apr 7 | [L078 · Register and build a formatter](class_078.html) | [Print](lesson_078_printable.html) | [Subclass hooks](https://docs.python.org/3.12/reference/datamodel.html#object.__init_subclass__) |
+| Tue Apr 6 | [L076 · Check an interface contract](class_076.html) | [Print](lesson_076_printable.html) | [Runtime-checkable protocols](https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable) |
+| Wed Apr 7 | [L077 · Trace cooperative methods](class_077.html) | [Print](lesson_077_printable.html) | [Built-in super](https://docs.python.org/3.12/library/functions.html#super) |
+| Thu Apr 8 | [L078 · Register and build a formatter](class_078.html) | [Print](lesson_078_printable.html) | [Subclass hooks](https://docs.python.org/3.12/reference/datamodel.html#object.__init_subclass__) |
 
 ## Choose a small extension point
 
@@ -24,8 +24,8 @@ Read [ABC registration](https://docs.python.org/3.12/library/abc.html#abc.ABCMet
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu Apr 8 by 11:59 p.m. CT | [HW-029 · Receipt chain](hw_029.py) | 30 minutes, open-book |
-| Sat Jun 12 | [Lab · Meridian formatter factory](lab_week_26.py) | Flexible 60–90 minutes, open-book |
-| Sat Jun 12 after the lab | [Quiz · 10 questions](quiz_week_26.md) | 30 minutes, timed, closed-book |
+| Fri Apr 9 by 11:59 p.m. CT | [HW-029 · Receipt chain](hw_029.py) | 30 minutes, open-book |
+| Sat Jun 26 | [Lab · Meridian formatter factory](lab_week_26.py) | Flexible 60–90 minutes, open-book |
+| Sat Jun 26 after the lab | [Quiz · 10 questions](quiz_week_26.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, draw the path from a class definition to a later factory call. Use the [12-card deck](flashcards_week_26.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

@@ -1,6 +1,6 @@
 # Pack 31 quiz · Service boundaries
 
-Saturday Jul 24, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 31 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Jul 31, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 31 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. A display switches from a file to a memory table with the same data contract. Which component changes first?
 

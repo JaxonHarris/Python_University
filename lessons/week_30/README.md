@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Apr 21 | [L088 · Trace two gateway contracts](class_088.html) | [Print](lesson_088_printable.html) | [WSGI reference utilities](https://docs.python.org/3.12/library/wsgiref.html) |
-| Thu Apr 22 | [L089 · Keep request context separate](class_089.html) | [Print](lesson_089_printable.html) | [ContextVar.reset](https://docs.python.org/3.12/library/contextvars.html#contextvars.ContextVar.reset) |
-| Fri Apr 23 | [L090 · Budget for service visibility](class_090.html) | [Print](lesson_090_printable.html) | [Logger.isEnabledFor](https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor) |
+| Thu Apr 22 | [L088 · Trace two gateway contracts](class_088.html) | [Print](lesson_088_printable.html) | [WSGI reference utilities](https://docs.python.org/3.12/library/wsgiref.html) |
+| Fri Apr 23 | [L089 · Keep request context separate](class_089.html) | [Print](lesson_089_printable.html) | [ContextVar.reset](https://docs.python.org/3.12/library/contextvars.html#contextvars.ContextVar.reset) |
+| Mon Apr 26 | [L090 · Budget for service visibility](class_090.html) | [Print](lesson_090_printable.html) | [Logger.isEnabledFor](https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor) |
 
 ## Two paper exercises
 
@@ -30,8 +30,8 @@ Checked Dec 17, 2026. The examples above are offline teaching models. These sect
 
 | When | Task | Conditions |
 |---|---|---|
-| Mon Apr 26 by 11:59 p.m. CT | [HW-033 · Response envelope checks](hw_033.py) | 30 minutes, open-book |
-| Sat Jul 17 | [Lab · Meridian request context](lab_week_30.py) | Flexible 60–90 minutes, open-book |
-| Sat Jul 17 after the lab | [Quiz · 10 questions](quiz_week_30.md) | 30 minutes, timed, closed-book |
+| Tue Apr 27 by 11:59 p.m. CT | [HW-033 · Response envelope checks](hw_033.py) | 30 minutes, open-book |
+| Sat Jul 24 | [Lab · Meridian request context](lab_week_30.py) | Flexible 60–90 minutes, open-book |
+| Sat Jul 24 after the lab | [Quiz · 10 questions](quiz_week_30.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, trace the first response event and the lifetime of its request ID. Use the [12-card deck](flashcards_week_30.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

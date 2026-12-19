@@ -1,6 +1,6 @@
 # Pack 44 quiz · Classifier evaluation
 
-Saturday Oct 23, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 44 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Oct 30, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 44 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Hours is positive. A location question goes to hours. Which cell increases?
 

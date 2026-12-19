@@ -1,5 +1,5 @@
 """Pack 18 lab · Meridian display and export
-Saturday Apr 17, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Apr 24, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_18.py as the Pack 18 lab with test evidence in comments.
 Use fictional records only. Work entirely with strings in memory.
 
