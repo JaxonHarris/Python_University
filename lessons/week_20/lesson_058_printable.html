@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L058 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L058 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L058 · HTTP methods and resources</h1>
+<p>Wednesday, Mar 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the catalog</h2>
+<p>A desk needs one book's title. Another desk wants to change it. Why might they use the same path with different methods? Today you will model a request, select the right operation and read the status before using the response body.</p>
+<h2>3–9 min · Map a resource</h2>
+<p>A client sends an HTTP request to a server. A URL can specify a scheme, host, port and path. Our simulation keeps only the method and path. A resource is the thing being addressed. A representation is the data sent about it. REST is an architectural style with constraints including a uniform interface, separate client and server responsibilities, stateless requests, cacheability and layers. Each request should carry the context needed to process it. The server can still store books.</p>
+<p>Use GET to retrieve a representation. POST asks a resource to process supplied content, often creating a member of a collection. PUT creates or replaces the state at a chosen target. PATCH applies a partial change. DELETE removes the association with the target. Repeating an identical PUT has the same intended effect as applying it once. Repeating a POST may create another entry.</p>
+<h2>9–17 min · Read three responses</h2>
+<p>This function simulates a read-only endpoint in memory. Predict the status, headers and body for each request.</p>
+<pre>from http import HTTPStatus
+books = {"/books/7": "Atlas"}
+def dispatch(method, path):
+    if path not in books:
+        return HTTPStatus.NOT_FOUND, {}, None
+    if method != "GET":
+        return HTTPStatus.METHOD_NOT_ALLOWED, {"Allow": "GET"}, None
+    return HTTPStatus.OK, {}, books[path]
+for request in [("GET", "/books/7"), ("GET", "/books/9"), ("PUT", "/books/7")]:
+    status, headers, body = dispatch(*request)
+    print(status.value, headers, body)</pre>
+<p>The existing book returns 200. The missing path returns 404. The unsupported operation on the known book returns 405 with an Allow field. No packets are sent.</p>
+<h2>17–22 min · Choose the next step</h2>
+<p>The first digit groups responses. A 1xx is informational, 2xx successful, 3xx redirection, 4xx a client error and 5xx a server error. A 201 can point to a created resource with Location. A 204 carries no content. Explain why a client should avoid decoding a 204 as JSON.</p>
+<h2>22–28 min · Trace an update</h2>
+<p>On paper draw a POST to a collection followed by a GET of the new path. Supply a 201 response, a Location and a representation for the second response. Compare retrying the creation with retrying a read. Add an assertion for the simulated Allow header.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain the difference between 404 and 405. Which part of the example would you inspect before displaying a title?</p>
+<p>Save your answer as <code>lesson_058_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/http.html#http.HTTPStatus">Python Standard Library · HTTPStatus</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

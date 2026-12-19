@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L102 · Choose an overflow policy</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 34</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L102 · Choose an overflow policy</h1>
+<p>Tuesday, May 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A crowded line</h2>
+<p>Meridian has room for two waiting requests. Three arrive while the line is empty, just after service. Which two stay? Today you will implement an explicit rejection policy, reconcile counts and decide how much waiting space to offer.</p>
+<h2>3–9 min · Decide what happens at the limit</h2>
+<p>Admit in arrival order until there is no space. Reject each additional request and record the event. Keep admitted work in order. A deque with maxlen behaves differently when full. Appending at the right automatically removes an item at the left. That would evict the oldest waiting request without a rejection notice for the newcomer.</p>
+<p>More waiting room can reduce rejections during a short burst. It cannot make a worker faster. With a continuing excess of arrivals, a finite line must eventually turn work away under this policy.</p>
+<h2>9–16 min · Account for every request</h2>
+<p>One earlier request occupies a place after the service step. Predict how many newcomers the following admission step accepts. Counter provides zero for a missing count.</p>
+<pre>from collections import Counter, deque
+
+line = deque(["A"])
+events = Counter()
+for token in "BCD":
+    if len(line) &lt; 2:
+        line.append(token)
+        events["admitted"] += 1
+    else:
+        events["rejected"] += 1
+print(list(line))
+print(events["admitted"], events["rejected"], events["completed"])</pre>
+<p>B takes the remaining place. C and D are rejected. The event counts are one admitted, two rejected and zero completed during admission. The starting token explains why the ending depth is two despite only one new admission.</p>
+<h2>16–22 min · Compare two limits</h2>
+<p>Start empty with batches ABC followed by three empty ticks. Serve one before arrivals. Trace limits of one and three. For each limit, record rejected tokens and completed waits. A report of average completed wait alone rewards the smaller line for excluding two requests. Which outcome would a rejected visitor want reported?</p>
+<h2>22–28 min · Add a reconciliation check</h2>
+<p>Write a function testing whether initial depth plus total arrivals equals completed plus rejected plus ending depth. Give it one valid trace and another with a missing rejection. Explain why the same equality can still hold when departures violate FIFO. Suggest a separate test for that defect.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give a manager one benefit and one cost of a larger line. State which observation would persuade you to investigate worker capacity instead.</p>
+<p>Save your answer as <code>lesson_102_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_102_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L109 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L109 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L109 · Identify a repeated command</h1>
+<p>Thursday, May 20, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A reply goes missing</h2>
+<p>A worker reserves a book. The reply disappears before the desk receives it. Recall why a second read was acceptable in the last pack. What could happen if we blindly repeated this write? Today you will classify a command as new, replayed or conflicting.</p>
+<h2>3–9 min · Identify the intention</h2>
+<p>An operation is idempotent when repeating it has the same intended effect as applying it once. For a reservation, a second delivery of the same command should consume no additional stock. Meridian also wants the original result back on each replay.</p>
+<p>Give each intended action a new operation key before the first send. Reuse that key on every retry. Two independent requests can have identical details. Generating a key from the book code alone would merge them. Generating a new key on every attempt would let duplicates through.</p>
+<p>Store the operation key, the fields defining the action and the result. In this small model the book code is the only such field. A match on the key with a different book is a conflict. Reject it without changing the first record.</p>
+<h2>9–16 min · Trace a receipt lookup</h2>
+<p>This example only classifies incoming requests. Predict all three decisions and whether the ledger changes.</p>
+<pre>receipts = {"R1": ("Iris", "reserved")}
+
+def inspect(key, book):
+    if key not in receipts:
+        return "new"
+    original, outcome = receipts[key]
+    if original != book:
+        return "conflict"
+    return outcome
+
+for pair in [("R1", "Iris"), ("R2", "Iris"), ("R1", "Elm")]:
+    print(inspect(*pair))</pre>
+<p>R1 and Iris recover the stored success. R2 represents new work for the same book. Reusing R1 for Elm conflicts. No path writes to the ledger. A new decision is permission for the next processing step in this single-worker model.</p>
+<h2>16–22 min · Keep a refusal stable</h2>
+<p>Suppose R3 originally received unavailable. The library later restocks the book. A delayed copy of R3 arrives. Sketch what happens if the worker checks current stock before consulting the receipt. Which action should a visitor take if they deliberately want another try after restocking?</p>
+<h2>22–28 min · Extend the identity check</h2>
+<p>Write a classifier for stored triples of book, pickup branch and outcome. Reject a reused key when either book or branch differs. Test the same book at a second branch and a second key with identical details. Describe how long old deliveries could still arrive and why deleting receipts early matters.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give a pair of messages that should share a key and another pair that should have distinct keys. Explain why comparing only the message bodies fails.</p>
+<p>Save your answer as <code>lesson_109_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python 3.12 · Dictionary membership</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

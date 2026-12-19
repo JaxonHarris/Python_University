@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L114 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L114 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L114 · Verify a mitigation</h1>
+<p>Thursday, May 27, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Silence after a change</h2>
+<p>A responder routes lookups back to the previous reader. The timeout alert stops. Recall how a missing observation differs from a good one. Today you will verify that traffic returned, check two reporting windows and write a qualified update.</p>
+<h2>3–9 min · Define recovery before looking</h2>
+<p>A mitigation is an action intended to reduce harm. It can help even while the underlying defect remains unknown. Record who owns the decision, what changed, when it changed and how to reverse it. In this paper incident the desk lead owns the response and the analyst checks results.</p>
+<p>Meridian requires two consecutive complete five-minute windows immediately after the change. Each must contain at least 50 lookups with at most two percent bad outcomes. Verify completeness against the entry ledger first. This temporary incident rule is separate from the longer-term service objective. A passing check supports continued observation.</p>
+<h2>9–16 min · Require positive evidence</h2>
+<p>Assume the inputs already represent consecutive complete windows in order. Each pair is total and bad. Predict what the built-in all returns on an empty iterable.</p>
+<pre>def acceptable(pair):
+    total, bad = pair
+    return total &gt;= 50 and 100 * bad &lt;= 2 * total
+
+for windows in [[], [(50, 1)], [(50, 1), (100, 2)], [(50, 0), (50, 2)]]:
+    ok = all(acceptable(w) for w in windows)
+    print(ok, len(windows) == 2 and ok)</pre>
+<p>With no windows the first test returns True because no element failed the predicate. The length check prevents both the empty sample and the single good interval from being called recovery. Two matching windows pass. Two failures in fifty exceed the limit even if the preceding interval was perfect.</p>
+<h2>16–22 min · Check the gaps</h2>
+<p>Suppose the change happened at minute 10. The next two reports span minutes 10 through 15 and 20 through 25, with endpoints excluded on the right. Mark the missing interval. Explain why the number of reports alone is insufficient. Decide what to tell the lead if entry counts also disagree with final outcome counts.</p>
+<h2>22–28 min · Write the incident update</h2>
+<p>Write a function that accepts a change tick and two window start ticks and checks alignment in five-minute steps. Test a gap and a duplicate. Then draft three short sentences covering visitor impact, action taken and evidence still needed. Name an owner and the next check time. Keep search terms and individual tokens out of the update.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one reason a passing check might be temporary. State which evidence you would request before declaring a root cause.</p>
+<p>Save your answer as <code>lesson_114_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#all">Python 3.12 · all</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

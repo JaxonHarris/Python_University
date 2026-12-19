@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L070 · Find the first wrong update</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 24</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L070 · Find the first wrong update</h1>
+<p>Friday, Mar 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Find a wrong answer without a crash</h2>
+<p>Meridian Library assigns a volunteer to the branch with the largest queue. If two queues tie, the earlier branch wins. The program sometimes chooses the wrong branch without raising an exception. Recall how a test can expose a plausible wrong result. Today you will locate the first incorrect state change and design a regression case.</p>
+<h2>3–9 min · Choose the observation</h2>
+<p>A print shows the value you requested when execution reached that line. A debugger lets you pause and ask new questions about the current state. In a normal Python 3.12 setup, <code>breakpoint()</code> invokes a hook that starts pdb by default. A configured hook may select a different debugger or disable the pause. Keep debugger commands on paper today.</p>
+<p>At a pdb prompt, <code>list</code> shows nearby source and <code>p best</code> evaluates a name in the selected frame. A frame holds one active call’s execution state. Use <code>step</code> to follow execution into a Python call or <code>next</code> to advance in the current function. A stop at a line normally occurs before that line executes.</p>
+<h2>9–16 min · Catch the first bad update</h2>
+<p>The function takes a nonempty list of queue sizes and returns a zero-based index. Write the expected winner for each case. Trace the code exactly as supplied, including its defect.</p>
+<pre>def winner(sizes):
+    best = 0
+    for i in range(1, len(sizes)):
+        if sizes[i] &gt;= sizes[best]:
+            best = i
+    return best
+for sizes in ([2, 8, 4], [8, 8, 4], [9]):
+    print(winner(sizes))</pre>
+<p>The first example selects index 1 correctly. The tie also returns 1 even though index 0 arrived first. The single entry returns 0. Starting the loop at 1 is intentional because index 0 is already the initial candidate. The equality case replaces a valid winner.</p>
+<h2>16–22 min · Pause only when needed</h2>
+<p>Number the example starting at 1 on the def line. In a paper session use <code>break 5, sizes[i] == sizes[best]</code> in this example file. Then use <code>continue</code> to run to the next stop. When the tie reaches the assignment, record i, best and the two counts. Use next and compare best again. Explain why a breakpoint on the return alone makes the cause harder to see.</p>
+<p>A plain <code>break</code> lists breakpoints. Use <code>disable 1</code> to keep breakpoint 1 but stop triggering it. Use <code>clear 1</code> to remove it. A temporary breakpoint made with tbreak removes itself after the first hit.</p>
+<h2>22–28 min · Repair the policy</h2>
+<p>In a scratch copy or on paper, change one comparison to preserve the earlier winner. Predict the result on a three-way tie and on a tie followed by a larger queue. Write tests that fail on the original and pass after repair. Explain why a test containing only distinct counts would miss this fault.</p>
+<p>Use <code>return</code> to run until the current function returns and <code>quit</code> to leave debugging. Jump changes which statement runs next and can skip required setup. It has restrictions and cannot undo prior assignments. Use a fresh run for verification.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give the smallest input that reveals the tie fault, its expected index and the first incorrect assignment. Name one command you would use to verify the state immediately before it.</p>
+<p>Save your answer as <code>lesson_070_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/pdb.html#debugger-commands">Python 3.12 · Debugger commands</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_070_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

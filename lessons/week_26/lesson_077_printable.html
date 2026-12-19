@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L077 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L077 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L077 · Trace cooperative methods</h1>
+<p>Tuesday, Apr 06, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Follow a receipt through two extensions</h2>
+<p>One Meridian extension adds a branch prefix. A second marks a receipt as reviewed. Both inherit the same plain receipt. Recall how Python selects a method when the instance does not define the name itself. Today you will predict the order of a cooperative call and diagnose two different reasons a class definition can fail.</p>
+<h2>3–9 min · Build one search order</h2>
+<p>The method resolution order, or MRO, is a sequence of classes Python searches for inherited attributes. In ordinary Python classes, C3 builds that sequence while preserving the declared order of direct bases and the relative order already required by each base. A shared ancestor appears only once.</p>
+<p>To merge two base orders, write both orders and the direct base list on separate lines. Take the first available head that is absent from every remaining list’s tail. Remove it wherever it starts a list, then repeat. If no head qualifies while lists remain, the requirements conflict.</p>
+<h2>9–16 min · Trace a diamond</h2>
+<p>Predict the class order and the returned text for both calls. Read each plus sign as adding a label before the rest of the chain.</p>
+<pre>class Receipt:
+    def render(self):
+        return "receipt"
+class Branch(Receipt):
+    def render(self):
+        return "Bay " + super().render()
+class Reviewed(Receipt):
+    def render(self):
+        return "checked " + super().render()
+class Copy(Branch, Reviewed):
+    pass
+print([cls.__name__ for cls in Copy.mro()])
+print(Copy().render())
+print(Branch().render())</pre>
+<p>Copy starts with Branch. Receipt must wait because it still follows Reviewed in another base order. Reviewed comes next, then Receipt and object. Inside Branch, super continues after Branch in the receiver’s MRO. It reaches Reviewed for a Copy and Receipt for a plain Branch.</p>
+<h2>16–22 min · Diagnose a lost step</h2>
+<p>Trace the effect of calling <code>Receipt.render(self)</code> directly from Branch. Which label would disappear from a Copy? Cooperative methods need compatible signatures and must delegate exactly where intended. The final Receipt method supplies the base result.</p>
+<p>On paper define Left with bases Branch and Reviewed and Right with the reverse order. A child of both would require Branch before Reviewed and Reviewed before Branch. Diagnose why Python cannot create that child even if it never calls render.</p>
+<h2>22–28 min · Distinguish a metaclass conflict</h2>
+<p>A metaclass creates class objects. Suppose two unrelated subclasses of type create two independent bases. A combined class needs a metaclass compatible with both, meaning a subclass of each required metaclass or one that is itself the appropriate common subtype. Merely having type as a common ancestor does not satisfy that rule.</p>
+<p>Draw a separate case with only one custom metaclass and one ordinary base. Explain whether the custom metaclass meets the selection rule. When independent hooks interact, consider composing two objects instead of combining their class creation rules.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Reverse Copy’s two bases and predict the new receipt text. Explain why the next implementation reached by super can depend on the concrete receiver.</p>
+<p>Save your answer as <code>lesson_077_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#super">Python 3.12 · Built-in super</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

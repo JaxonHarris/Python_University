@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L124 · Define the routing boundary</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 42</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L124 · Define the routing boundary</h1>
+<p>Friday, Jun 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A narrow job</h2>
+<p>Meridian’s director wants an AI assistant to reduce desk queues. Recall the difference between a task and a field needed for that task. What is the smallest decision that would help someone find the library’s opening hours? Today you will define a routing task, exclude actions beyond its authority and choose evidence of success.</p>
+<h2>3–9 min · Draw the decision boundary</h2>
+<p>A router selects a destination. Start with a menu that points to two public information pages, hours and location. It has no access to accounts, cannot place a hold and cannot decide whether a visitor may borrow a book. The desk remains an option for everyone.</p>
+<p>A baseline is a simple approach against which to compare a proposed change. A fixed menu is cheap to inspect and easy to test. A learned classifier might handle more ways of asking a question, but it could also route an unfamiliar request incorrectly. Measure both versions on the same labeled cases before recommending a change.</p>
+<h2>9–16 min · Give the menu a contract</h2>
+<p>Predict what happens to a request to change a reservation. Which line would have to change to support a new public topic?</p>
+<pre>pages = {"hours": "H", "location": "L"}
+
+def choose(selection):
+    return pages.get(selection, "DESK")
+
+for choice in ["hours", "renew", "location", ""]:
+    print(choose(choice))</pre>
+<p>The known choices return page IDs. The unsupported action and empty choice both return DESK. That label means the interface should offer a desk option. It sends no request. The lookup takes only the selection and needs no visitor history.</p>
+<h2>16–22 min · Count more than clicks</h2>
+<p>Suppose a menu directs eight of ten cases to a page and two to the desk. You cannot tell how many visitors reached the right page from those counts. Add an independently chosen expected destination to each case. Mark a wrong page separately from a desk referral. Explain why counting every desk referral as a failure could encourage guessing.</p>
+<h2>22–28 min · Write a scope test</h2>
+<p>Write tests for both page IDs, a blank and an account question. Add a public events page on paper. List the owner who should approve that destination, the new test and one case that must still go to the desk. Describe a way to count outcomes without retaining visitor text.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Write a one-sentence purpose for the router, one decision it must leave to staff and one comparison you would require before adopting a learned model.</p>
+<p>Save your answer as <code>lesson_124_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_124_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

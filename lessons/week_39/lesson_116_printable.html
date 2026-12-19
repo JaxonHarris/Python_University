@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L116 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L116 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L116 · Compare a candidate with a control</h1>
+<p>Tuesday, Jun 01, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Compare the same work</h2>
+<p>A new reader answers successful lookups faster but produces twice as many timeouts. Recall why excluding failures changes the denominator. Today you will compare matched requests and decide whether a candidate deserves a wider trial.</p>
+<h2>3–9 min · Limit exposure</h2>
+<p>A canary release offers a change to a small group before widening exposure. The existing version is the control. A candidate is the proposed replacement. Here we rehearse the decision offline by replaying identical synthetic requests against both versions. No visitors or live readers participate.</p>
+<p>Before comparing rates, check the request IDs and independent expected results. If the candidate disagrees with a known answer, stop. If evidence is missing, hold for investigation. With complete correct replies, inspect latency against a stated limit. Choose the criteria before examining results.</p>
+<h2>9–16 min · Find a shared defect</h2>
+<p>Each mapping gives a branch label per synthetic snapshot. Predict what comparing the readers directly would miss.</p>
+<pre>expected = {"A": "full", "B": "space", "C": "space"}
+control = {"B": "full", "A": "full", "C": "space"}
+candidate = {"A": "full", "B": "full", "C": "space"}
+print(control.keys() == candidate.keys() == expected.keys())
+print(control == candidate)
+print(sorted(k for k in expected if candidate[k] != expected[k]))</pre>
+<p>All ID sets match. The readers agree on every label, including the wrong result at B. The separately calculated answer reveals the shared defect. A candidate that agrees with a flawed control can still harm visitors.</p>
+<h2>16–22 min · Define a latency guard</h2>
+<p>Imagine every label has now been corrected. For paired durations of 80 and 100 milliseconds on the control, compare 90 and 90 on the candidate. The total is unchanged. If each request must stay within five milliseconds of its own previous duration on the slow side, determine which pair violates the rule. Explain why checking only the total would miss that regression.</p>
+<h2>22–28 min · Build an evidence check</h2>
+<p>Write a function accepting expected and observed mappings. Return missing, unexpected and mismatched ID sets. Compute mismatches only over shared keys. Try reordered IDs, absent observations and two empty mappings. Specify a separate minimum sample rule so an empty comparison cannot authorize expansion.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one reason to stop a trial and one reason to collect more evidence. Explain why passing a small replay cannot establish future reliability.</p>
+<p>Save your answer as <code>lesson_116_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dictionary-view-objects">Python 3.12 · Dictionary views</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

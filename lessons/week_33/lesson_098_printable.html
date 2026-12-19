@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L098 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L098 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L098 · Read the slow end of a sample</h1>
+<p>Wednesday, May 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Can a bad wait disappear?</h2>
+<p>One visitor waits half a second. Ninety-nine others wait ten milliseconds each. Predict whether the 95th percentile must reveal the long wait. Today you will calculate a percentile by hand, test a boundary and state what the number omits.</p>
+<h2>3–9 min · Choose a convention</h2>
+<p>Sort the durations from smallest to largest. For a nonempty sample of size n, our nearest-rank p95 is the observation at position ceil(95 × n / 100), counting positions from one. The ceiling rounds up to the next integer when the product is fractional. Subtract one to obtain the Python index.</p>
+<p>At least 95 percent of observations are at or below that value. Ties can make this proportion larger. Other percentile conventions interpolate between values. State the convention whenever comparing reports.</p>
+<h2>9–16 min · Move the boundary</h2>
+<p>For exactly 100 observations, the target is position 95. Predict when that position first contains a slow request.</p>
+<pre>from math import ceil
+
+for slow in (1, 5, 6):
+    times = [500] * slow + [10] * (100 - slow)
+    rank = ceil(95 * len(times) / 100)
+    ordered = sorted(times)
+    print(slow, ordered[rank - 1], max(times))</pre>
+<p>With one or five slow requests, position 95 still holds 10. With six slow requests, just 94 are fast and p95 jumps to 500. The maximum is 500 in all three samples. Reporting p95 alone would hide the single long wait. Reporting only the maximum would hide the change in frequency.</p>
+<h2>16–22 min · Small samples and ties</h2>
+<p>Find p95 for 19 observations. Repeat for 20. Write the positions before choosing the indices. Use one 500 and fill every other position with 10. Explain how adding a fast observation can change p95 without improving the worst wait. A sample percentile describes these observations. It offers no guarantee for tomorrow.</p>
+<h2>22–28 min · Write a threshold counter</h2>
+<p>Write a function counting waits strictly above 100 milliseconds. Test 99, 100 and 101 together. Pair that count with sample size, p95 and maximum for each worked dataset. Decide how to label an empty sample so it cannot be mistaken for a zero wait.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A director says p95 of 10 means nobody waited more than 10 milliseconds. Give the smallest counterexample you can construct under today’s convention.</p>
+<p>Save your answer as <code>lesson_098_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/math.html#math.ceil">Python 3.12 · ceil</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

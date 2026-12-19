@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L081 · Measure reuse and eviction</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 27</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L081 · Measure reuse and eviction</h1>
+<p>Monday, Apr 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Reuse a calculated label</h2>
+<p>The desk repeatedly builds display labels for the same branches. Yesterday’s iterator stopped producing results after one pass. Could caching that iterator make it reusable? Today you will predict cache hits and eviction, then decide which results are safe to share.</p>
+<h2>3–9 min · Define the cache key</h2>
+<p>Memoization retains a function result for reuse with the same arguments. functools.cache has no entry limit. An lru_cache with a positive maxsize retains a bounded number of entries. When full, adding a new key evicts the least recently used entry. Reading a cached value counts as recent use.</p>
+<p>The cache needs hashable arguments. An ordinary list raises TypeError as a key. A tuple of strings is a possible alternative if the sequence content and order fully define the calculation. A hit skips the function body, so avoid caching operations whose purpose is to perform an action every time.</p>
+<h2>9–16 min · Follow two available slots</h2>
+<p>Use a table with columns for request, hit or miss, and keys from oldest to newest. The print inside the function marks actual computations for this demonstration. Predict which labels appear twice in the computation log.</p>
+<pre>from functools import lru_cache
+@lru_cache(maxsize=2)
+def label(code):
+    print("build", code)
+    return f"Branch {code}"
+for code in ("A", "B", "A", "C", "B"):
+    label(code)
+info = label.cache_info()
+print(info.hits, info.misses, info.currsize)
+label.cache_clear()
+print(label.cache_info().currsize)</pre>
+<p>The second A is a hit. It makes B the least recently used key. C displaces B, so the last B must be computed again. The report shows one hit, four misses and two entries. Clearing releases the cache’s references and resets its statistics.</p>
+<h2>16–22 min · Make freshness explicit</h2>
+<p>Suppose a label depends on a changing catalog as well as a branch code. If only the code is in the key, an earlier result can survive a rename. Pass a meaningful revision or invalidate the cache on an accepted change. A growing sequence of revisions still consumes space until eviction or clearing.</p>
+<p>Caching a generator retains the same iterator. One caller can exhaust it for the next. A mutable cached list can also expose one caller’s changes to another. For a small reusable collection consider caching immutable values, then creating a fresh iterator for each reader.</p>
+<h2>22–28 min · Evaluate the trade</h2>
+<p>Trace A, B, A, C, B with capacity one and again with no limit. Compare the number of builds. Add an argument for the catalog revision and test two revisions for the same branch. Decide whether updating one branch should invalidate every entry.</p>
+<p>For a real decision, compare repeated work saved with lookup cost and retained objects. An entry limit is a count, not a byte budget. Use the measurement skills from Pack 24 to propose a representative benchmark and a memory check.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one example of a stale result despite a cache hit. State which input or invalidation event the design missed, then name a test that exposes it.</p>
+<p>Save your answer as <code>lesson_081_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functools.html#functools.lru_cache">Python 3.12 · functools.lru_cache</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_081_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

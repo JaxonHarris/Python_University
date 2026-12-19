@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L051 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L051 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L051 · Literal patterns and replacement callbacks</h1>
+<p>Monday, Mar 01, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall literal text</h2>
+<p>What else could a pattern written as A.2 match besides A.2? Meridian needs to replace one exact branch alias immediately before a shelf separator. Today you will distinguish pattern syntax from replacement syntax and preserve empty fields for review.</p>
+<h2>3–8 min · Assign two roles</h2>
+<p>Use <code>re.escape</code> on a literal fragment before combining it with trusted pattern syntax. It escapes characters that have regex meaning. Replacement strings follow different rules. For instance, a backslash and a digit can refer to a captured group. A replacement function receives a match and returns text directly, so backslashes in its result stay literal. For a plain literal replacement without any pattern logic, consider <code>str.replace</code>.</p>
+<h2>8–16 min · Follow a replacement</h2>
+<p>A shelf uses either a colon or slash between branch and row. Predict which entries change and what happens to a final comma.</p>
+<pre>import re
+def rename(text, old, new):
+    if len(text) &gt; 80 or not old:
+        raise ValueError("check input")
+    pattern = re.escape(old) + r"(?P&lt;sep&gt;[:/])"
+    def change(hit):
+        return new + hit.group("sep")
+    return re.sub(pattern, change, text)
+note = "A.2:07, Ax2:09,A.2/10,"
+updated = rename(note, "A.2", r"Bay\1")
+print(updated)
+print(re.split(r", *", updated))</pre>
+<p>The literal dot excludes Ax2. The callback keeps each separator and writes the backslash and digit as supplied. The split consumes a comma and any following ordinary spaces. The trailing delimiter leaves an empty string. Keeping it lets a reviewer distinguish a missing field from a shorter record.</p>
+<h2>16–21 min · Find a boundary mistake</h2>
+<p>Try <code>XA.2:07</code>. The pattern can replace an alias inside a longer name. The length check limits the note size but cannot enforce field boundaries. Split first and use fullmatch on each entry when the alias must occupy the whole branch field. Keep patterns simple and place limits before scanning.</p>
+<h2>21–28 min · Design a strict version</h2>
+<p>Accept a comma-separated note up to 80 characters. Require each entry to contain the exact old alias, either separator and two ASCII digits. Reject the entire note if any entry fails. Keep the separator and digits during replacement. Test an alias containing a plus sign, a prefixed alias, an empty field and a literal backslash in the replacement.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain which input belongs in re.escape and which belongs in the callback. Give an example where keeping an empty field prevents a misleading report.</p>
+<p>Save your answer as <code>lesson_051_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.sub">Python Standard Library · re.sub</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

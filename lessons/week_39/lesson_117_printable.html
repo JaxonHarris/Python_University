@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L117 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L117 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L117 · Rehearse a reader rollback</h1>
+<p>Wednesday, Jun 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Restoring the previous reader</h2>
+<p>A candidate stores new receipts while it is active. The lead restores the previous reader. Recall how a repeated key protects a reservation. What happens if that reader cannot recognize a new receipt? Today you will check rollback compatibility without deleting completed work.</p>
+<h2>3–9 min · Preserve the meaning of old and new records</h2>
+<p>A software rollback changes which code handles future work. Data already committed can remain. The previous reader needs to recover the original command identity and result from any receipt it might encounter. Treat an unreadable receipt as uncertainty. Treating it as an absent key risks repeating a write.</p>
+<p>One strategy is to introduce readers that understand both formats before changing writers. Keep writing a compatible shape while the previous reader remains a fallback. Retire older fields only after the required recovery path has been reviewed.</p>
+<h2>9–16 min · Replay two candidate receipts</h2>
+<p>This simplified previous reader expects a JSON object with a key and result. Which change can it tolerate? Assume valid JSON objects for this example.</p>
+<pre>import json
+
+def previous(text):
+    receipt = json.loads(text)
+    return receipt["key"], receipt["result"]
+
+samples = ['{"key":"R1","result":"reserved","version":2}',
+           '{"key":"R2","outcome":"unavailable"}']
+for sample in samples:
+    try:
+        print(previous(sample))
+    except KeyError as error:
+        print("missing", error.args[0])</pre>
+<p>The extra version field is ignored by this reader. A renamed result field breaks the lookup. A stricter reader could reject extra fields too. Test the actual fallback contract. A successful parse by itself cannot show that a result still means the same thing.</p>
+<h2>16–22 min · Check both directions</h2>
+<p>Draw a grid with old and new writers down the side and old and new readers across the top. Mark the cell for fallback after a new write. Mark the cell for a new reader opening an older receipt. Supply one example for each, including an unavailable outcome that should remain unavailable after restocking.</p>
+<h2>22–28 min · Rehearse a stop decision</h2>
+<p>Write a function comparing the previous reader’s returned pair to an independently expected pair. Test the added field, renamed result and a valid but changed result. Return False for a missing field or malformed JSON. Explain to the release lead why deleting the incompatible rows would destroy evidence.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State what must remain true for a receipt after rollback. Give one safe next step when the rehearsal fails before the trial begins.</p>
+<p>Save your answer as <code>lesson_117_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/json.html#json.loads">Python 3.12 · JSON decoding</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

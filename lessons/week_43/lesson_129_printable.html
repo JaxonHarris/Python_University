@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L129 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L129 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L129 · Keep claims tied to evidence</h1>
+<p>Monday, Jun 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The extra sentence</h2>
+<p>A public notice says Bay closes at six. The assistant adds that the return desk closes then too. Which part has evidence? Today you will tie a claim to its source IDs, check for disagreement and withhold unsupported additions.</p>
+<h2>3–9 min · Keep each claim checkable</h2>
+<p>A grounded reply makes claims supported by the supplied evidence. A source ID lets a reviewer find the record. Merely placing an ID beside a sentence does not establish support. Compare the claim’s subject, date and meaning with the source.</p>
+<p>For this exercise one request asks for one fact. All eligible records use standardized values such as 18:00. If all agree, return that value and the supporting IDs. With no records or multiple distinct values, offer the desk. A majority vote could repeat the same outdated information across duplicate copies.</p>
+<h2>9–16 min · Group sources by value</h2>
+<p>The mapping below has already passed the scope and date checks. Predict the result when a third source disagrees.</p>
+<pre>def reply(evidence):
+    support = {}
+    for key, value in evidence.items():
+        support.setdefault(value, []).append(key)
+    if len(support) != 1:
+        return "DESK"
+    value, keys = next(iter(support.items()))
+    return value, sorted(keys)
+
+print(reply({"B2": "18:00", "B1": "18:00"}))
+print(reply({"B2": "18:00", "B1": "18:00", "B3": "17:00"}))
+print(reply({}))</pre>
+<p>The first pair agrees and both IDs are returned in a stable order. The second input has two distinct times, so the router abstains. The empty input also produces DESK. A reviewer needs a separate reason to distinguish missing evidence from a conflict.</p>
+<h2>16–22 min · Audit a proposed reply</h2>
+<p>A synthetic notice applies to Bay on June 21 and says the main building closes at 18:00. Review the sentence “Bay and Hill close at 18:00 every Monday.” Circle each expansion beyond the evidence. Rewrite the sentence for just the supported branch, date and facility. Attach the notice ID B1.</p>
+<h2>22–28 min · Separate two questions</h2>
+<p>Write a function that accepts two independently filtered evidence mappings, one for building hours and one for returns. Call reply separately for each. Test agreement on the building and missing evidence on returns. Draft a response that makes the partial answer and the remaining question clear.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Name one reason to abstain despite several matching records. Describe one review you would add if a model later paraphrased the verified fact.</p>
+<p>Save your answer as <code>lesson_129_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

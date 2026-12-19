@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L050 · Named groups and match positions</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 17</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L050 · Named groups and match positions</h1>
+<p>Friday, Feb 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the scanner</h2>
+<p>A shelf note can mention several books. Why would fullmatch on the entire sentence miss a useful code? Today you will extract repeated references in order and keep the original positions so a clerk can highlight them.</p>
+<h2>3–8 min · Capture fields</h2>
+<p>Meridian marks a shelf reference with square brackets. Inside is a branch letter, a hyphen, two digits and an optional revision letter. A backslash makes each bracket literal in the pattern. The syntax <code>(?P&lt;row&gt;[0-9]{2})</code> names a captured field row. The question mark in the opening syntax introduces the group extension. A question mark after a closing parenthesis makes the entire group optional.</p>
+<h2>8–16 min · Trace the highlights</h2>
+<p>Write the index above each character in the note. Predict what the second match will contain in rev. Compare each reported span with a Python slice.</p>
+<pre>import re
+ref = re.compile(r"\[(?P&lt;site&gt;[A-Z])-(?P&lt;row&gt;[0-9]{2})(?P&lt;rev&gt;[A-Z])?\]")
+note = "At [B-07A] or [C-10]."
+for hit in ref.finditer(note):
+    start, stop = hit.span()
+    print(start, stop, hit.group(0), note[start:stop])
+    print(hit.group("site"), hit.group("row"), hit.group("rev"))
+print(ref.fullmatch("[C-10]").groupdict())</pre>
+<p>The iterator yields non-overlapping matches from left to right. The span starts at the opening bracket and ends just past the closing bracket. Group zero contains the complete match. The row remains text, preserving its leading zero. The second revision is None. A request for a nonexistent group name would raise IndexError instead. The final dictionary includes every named field.</p>
+<h2>16–21 min · Compare two absences</h2>
+<p>Add <code>[C-1]</code> and another <code>[B-07A]</code> to the note. Count the matches. The malformed token produces no match at all. A missing optional revision still permits a match. Compare findall on this same pattern with finditer. With several captures, findall gives tuples of captured strings and omits span information.</p>
+<h2>21–28 min · Make a highlight list</h2>
+<p>Write a function returning a list of pairs containing the row text and the span of just that row. Try <code>hit.span("row")</code>. Include duplicates. Test adjacent references, a note with none and a malformed token between two good ones. Check each pair by slicing the original note.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Describe how to distinguish a failed search, an absent optional field and a misspelled group name. Which of these signals a programming mistake?</p>
+<p>Save your answer as <code>lesson_050_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.finditer">Python Standard Library · re.finditer</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_050_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L074 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L074 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L074 · Follow a name through its scopes</h1>
+<p>Thursday, Apr 01, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Which branch wins?</h2>
+<p>Meridian has a module default, an enclosing branch setting and a temporary override. All three use the name zone. Recall what a call frame holds. Today you will locate the binding used by a function and explain when a deferred import can fail.</p>
+<h2>3–9 min · Locate a name</h2>
+<p>A namespace associates names with objects. In an ordinary nested function, a bare name typically resolves through local bindings, enclosing function scopes, module globals and finally built-ins. The initials spell LEGB. This is about where the function was defined. A same-named local in an unrelated caller does not replace a global in the callee.</p>
+<p>An assignment in a function usually makes its target local throughout that function. Reading that local before it has a value raises UnboundLocalError. The declarations global and nonlocal instead direct assignment to a module binding or an existing enclosing function binding, respectively.</p>
+<h2>9–16 min · Trace three bindings</h2>
+<p>Predict what each diagnostic reports. The first line in show creates a new local name. It does not replace the enclosing value.</p>
+<pre>zone = "main"
+def make_reader():
+    zone = "annex"
+    def read():
+        return zone
+    def show():
+        zone = "desk"
+        print(locals()["zone"], read(), globals()["zone"])
+    show()
+    return read
+reader = make_reader()
+print(reader(), zone)</pre>
+<p>Inside show the local is desk. The sibling function read closes over the annex binding from make_reader. The global is main. The returned reader still reaches annex after make_reader returns. Use locals and globals for inspection here. Avoid printing entire namespaces, which may contain private information.</p>
+<h2>16–22 min · Explain a delayed failure</h2>
+<p>On paper, insert <code>print(zone)</code> just before the assignment inside show. Decide what fails and why the enclosing value cannot rescue that read. Then remove the print and declare <code>nonlocal zone</code> at the start of show. Replace the locals lookup with a direct zone reference before tracing the new result.</p>
+<p>An import also binds a name. Placing <code>import decimal</code> inside a receipt function defers that import until the function runs. A previously initialized module can be reused from the import cache. This can reduce startup work when the feature is rare, but a missing dependency might first surface during a customer request.</p>
+<h2>22–28 min · Remove a collision</h2>
+<p>Suppose two modules provide a function called render. Importing each under the same local name can silently replace the first binding. Draw an explicit import plan using module aliases and qualified calls. Contrast it with importing every public name using a wildcard. Identify whose code would run when an imported module initializes and why module origins deserve review.</p>
+<p>Write a nested counter whose inner function advances an enclosing integer using nonlocal. Create two counters and verify their independence. Explain what would change if they shared one module global.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Predict the effect of assigning to a global name inside a function without a global declaration. Suggest a test that exercises a rarely used deferred import before release.</p>
+<p>Save your answer as <code>lesson_074_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/executionmodel.html#resolution-of-names">Python 3.12 · Resolution of names</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

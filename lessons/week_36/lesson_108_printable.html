@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L108 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L108 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L108 · Probe after a pause</h1>
+<p>Wednesday, May 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Stop adding pressure</h2>
+<p>Every visitor gets a second attempt during an outage. Recall the maximum load for 100 visitors. How could one lookup learn from the failures of earlier lookups? Today you will trace a circuit breaker across requests and verify that only one recovery probe is admitted.</p>
+<h2>3–9 min · Remember the reader’s condition</h2>
+<p>A circuit breaker controls whether a call may start. Closed allows normal traffic. In this exercise two consecutive unsuccessful lookups open the breaker. A success resets the streak. Open skips calls until a cooldown expires. A skipped visitor still receives no usable answer and belongs in the visitor indicator.</p>
+<p>The first arrival at or after expiry gets one trial call. While that call is outstanding the breaker is half-open. A successful probe closes it and clears the streak. A failed probe opens it for a fresh cooldown measured from the failure. Probes get no retries. This is a local policy for one reader.</p>
+<h2>9–16 min · Reserve the trial</h2>
+<p>Start with an already open breaker. Two arrivals share the same timestamp. Predict whether both are allowed through before either reports its outcome.</p>
+<pre>from enum import Enum
+
+class State(Enum):
+    CLOSED = 1
+    OPEN = 2
+    HALF_OPEN = 3
+
+def admit(state, now, until):
+    if state == State.OPEN and now &gt;= until:
+        return State.HALF_OPEN, "probe"
+    if state == State.CLOSED:
+        return state, "normal"
+    return state, "skip"
+
+state = State.OPEN
+for now in (9, 10, 10):
+    state, decision = admit(state, now, 10)
+    print(now, decision)</pre>
+<p>The first request is early. The second reserves the probe. The third sees the updated state and skips. This sequential simulation assumes callers cannot read the old state simultaneously. Multiple workers would need coordination around the check and state change.</p>
+<h2>16–22 min · Trace the failure path</h2>
+<p>On paper the probe fails at time 12. Set the cooldown to five ticks. List the next decision for arrivals at 16 and 17. Explain why a skipped arrival should not extend the cooldown. What would happen if arrivals occurred every tick and each skip restarted the timer?</p>
+<h2>22–28 min · Implement the outcome step</h2>
+<p>Write a function for a completed probe. Accept a success flag, finish tick and cooldown. Return the new state and the next eligible tick, using None when closed. Test both outcomes and a later second outage. Keep state outside the per-request function so the next arrival sees it.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain the difference between a retry within a lookup and a probe after a pause. Give one reason that a single successful probe cannot establish sustained recovery.</p>
+<p>Save your answer as <code>lesson_108_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/enum.html#enum.Enum">Python 3.12 · Enum members</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

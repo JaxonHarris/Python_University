@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L050 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L050 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L050 · Named groups and match positions</h1>
+<p>Friday, Feb 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the scanner</h2>
+<p>A shelf note can mention several books. Why would fullmatch on the entire sentence miss a useful code? Today you will extract repeated references in order and keep the original positions so a clerk can highlight them.</p>
+<h2>3–8 min · Capture fields</h2>
+<p>Meridian marks a shelf reference with square brackets. Inside is a branch letter, a hyphen, two digits and an optional revision letter. A backslash makes each bracket literal in the pattern. The syntax <code>(?P&lt;row&gt;[0-9]{2})</code> names a captured field row. The question mark in the opening syntax introduces the group extension. A question mark after a closing parenthesis makes the entire group optional.</p>
+<h2>8–16 min · Trace the highlights</h2>
+<p>Write the index above each character in the note. Predict what the second match will contain in rev. Compare each reported span with a Python slice.</p>
+<pre>import re
+ref = re.compile(r"\[(?P&lt;site&gt;[A-Z])-(?P&lt;row&gt;[0-9]{2})(?P&lt;rev&gt;[A-Z])?\]")
+note = "At [B-07A] or [C-10]."
+for hit in ref.finditer(note):
+    start, stop = hit.span()
+    print(start, stop, hit.group(0), note[start:stop])
+    print(hit.group("site"), hit.group("row"), hit.group("rev"))
+print(ref.fullmatch("[C-10]").groupdict())</pre>
+<p>The iterator yields non-overlapping matches from left to right. The span starts at the opening bracket and ends just past the closing bracket. Group zero contains the complete match. The row remains text, preserving its leading zero. The second revision is None. A request for a nonexistent group name would raise IndexError instead. The final dictionary includes every named field.</p>
+<h2>16–21 min · Compare two absences</h2>
+<p>Add <code>[C-1]</code> and another <code>[B-07A]</code> to the note. Count the matches. The malformed token produces no match at all. A missing optional revision still permits a match. Compare findall on this same pattern with finditer. With several captures, findall gives tuples of captured strings and omits span information.</p>
+<h2>21–28 min · Make a highlight list</h2>
+<p>Write a function returning a list of pairs containing the row text and the span of just that row. Try <code>hit.span("row")</code>. Include duplicates. Test adjacent references, a note with none and a malformed token between two good ones. Check each pair by slicing the original note.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Describe how to distinguish a failed search, an absent optional field and a misspelled group name. Which of these signals a programming mistake?</p>
+<p>Save your answer as <code>lesson_050_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.finditer">Python Standard Library · re.finditer</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>
