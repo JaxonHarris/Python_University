@@ -19,18 +19,57 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L084 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L084 · Review source and dependency evidence</h1>
-<p>Friday, Apr 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Decide what a report covers</h2>
-<p>Meridian’s release reviewer receives a clean source report and an incomplete dependency report. Recall why a direct requirement can introduce another package. Today you will classify two kinds of evidence, detect missing coverage and write a decision a release lead can verify.</p>
-<h2>3–9 min · Ask the right question</h2>
-<p>A static analysis tool such as Bandit inspects Python source structure for selected risky patterns. Examples include embedded credentials and use of dynamic evaluation. A finding is a reason for review. Determine what the code does and replace unsafe behavior where appropriate. Never copy a suspected secret into a ticket.</p>
-<p>A dependency audit such as pip-audit compares identified packages and versions against known advisory information. Include indirect dependencies. Record the lockfile or inventory identity, target, tool version, advisory date, exclusions and failures. A report cannot establish the absence of undisclosed issues.</p>
-<h2>9–16 min · Check the denominator</h2>
-<p>These names are fictional. Each pair identifies a package and selected version on the same target. The checked set represents completed checks. A finding is a separate status. Predict the missing entries, then compare the release decisions for two runs.</p>
+<div>
+  <p>Python University · Pack 28 · Lesson 084 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 084: Review source and dependency evidence</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_084_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Apr 16, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 083 (choosing a verification mechanism), Lesson 082 (validation), plus earlier work with sets, dependency resolution and lockfiles from Pack 22. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell the question a static source check answers from the question a dependency audit answers.</li>
+    <li>Use set difference to find missing and unexpected package versions in a report.</li>
+    <li>Explain why "no findings" from an incomplete or partial check is not a clean result.</li>
+    <li>Trace an indirect dependency back to the direct requirement that introduced it.</li>
+    <li>Write a release decision that a release lead can verify, with evidence for a manager and for a maintainer.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 083, which operation belongs after a successful login when the hash policy has changed? What does a <code>True</code> result from <code>compare_digest</code> prove, and what doesn't it prove?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a clean report and a short one</h2>
+  <p>Meridian's release reviewer receives two reports for a proposed release. The <strong>source report</strong> is clean: no open warnings. The <strong>dependency report</strong> is also free of findings, but it stopped before it reached every package.</p>
+  <p>In Pack 22 you saw how a direct requirement can pull in another package that you never named. Today you'll classify the two kinds of evidence, detect missing coverage with sets, and write a decision a release lead can verify. Every package name and report here is fictional, and the tools themselves stay on paper.</p>
+  <h2>1 · Ask the right question</h2>
+  <p>Each tool answers one question, and a release needs both:</p>
+  <ul>
+    <li>A <strong>static analysis</strong> tool such as <strong>Bandit</strong> inspects Python <strong>source structure</strong> for selected risky patterns, without running the code. Examples: <strong>B105</strong> flags a possible embedded password string, and <strong>B307</strong> flags a call to <code>eval</code>. A finding is a <strong>reason for review</strong>, not a verdict: determine what the code does, and replace unsafe behaviour where appropriate. Never copy a suspected secret into a ticket.</li>
+    <li>A <strong>dependency audit</strong> such as <strong>pip-audit</strong> compares the identified packages and <strong>versions</strong> against known advisory information. Include <strong>indirect</strong> dependencies. Record the lockfile or inventory identity, the target, the tool version, the advisory date, exclusions and failures, and check that the tool version supports the lock format you gave it.</li>
+  </ul>
+  <p>Neither report can establish the absence of undisclosed issues. A source scan says nothing about a vulnerable package version, and an audit says nothing about an <code>eval</code> in your own code.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which question does a static source check such as Bandit answer?</p>
+      <span class="opt">Does any installed package version have a published advisory?</span>
+      <span class="opt">Does our source code contain selected risky patterns, such as a call to <code>eval</code>?</span>
+      <span class="opt">Has every indirect dependency been examined?</span>
+      
+    </div>
+    <div class="q">
+      <p>The static checker has no open warnings, but the dependency audit skipped an indirect package in the lockfile. Can the release pass a policy that requires exact coverage?</p>
+      <span class="opt">Yes: no warnings anywhere means the release is clean</span>
+      <span class="opt">Yes, if the skipped package is indirect</span>
+      <span class="opt">No: source review can't stand in for an advisory check of the skipped package</span>
+      
+    </div>
+  <h2>2 · Check the denominator</h2>
+  <p>These names are fictional. Each pair identifies a package and its selected version on the same target. The <code>checked</code> set represents completed checks. A finding is a separate status. Predict the missing entries, then compare the release decisions for two runs.</p>
 <pre>expected = {("desk", "2"), ("sheet", "4"), ("ink", "1")}
 first = {("desk", "2"), ("sheet", "3")}
 second = expected.copy()
@@ -38,18 +77,119 @@ for checked, findings in [(first, set()), (second, {"CASE-7"})]:
     missing = expected - checked
     print(sorted(missing))
     print("hold" if missing or findings else "review")</pre>
-<p>The first run checked a different sheet version and omitted ink. An empty findings list cannot repair that gap. In the second run every expected pair is present but an issue remains open. Both runs stay on hold. The example checks only two conditions. A complete policy would also check scan success, scope, unexpected entries and whether the expected inventory itself is complete.</p>
-<h2>16–22 min · Trace the dependency</h2>
-<p>Draw a graph with desk depending on sheet and sheet depending on ink. If a report flags ink, identify the direct requirement that introduced it. Check whether an approved compatible update exists, regenerate the affected resolution through the normal review process and verify service behavior. Repeat the audit against the revised selection. Keep all commands and remediation here on paper.</p>
-<p>In a continuous integration workflow, a failed tool invocation should be recorded separately from a completed report with no findings. Preserve evidence for the reviewed revision and prevent a failed check from silently becoming approval.</p>
-<h2>22–28 min · Write a release decision</h2>
-<p>Propose a small decision function that accepts a completion flag and the three sets above. Also reject unexpected package versions. Include a test for a failed scan returning no findings and one for a complete report with an open issue. Use the exact Boolean True for the completion flag.</p>
-<p>Write two sentences for a manager. Name the blocked release, impact, owner and next decision point. For a maintainer add a reproducible description of what evidence was missing and how to verify the repair. Leave identifying data out of both versions.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one question static source review answers and one that dependency review answers. Explain why zero reported issues cannot establish complete coverage.</p>
-<p>Save your answer as <code>lesson_084_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first run prints <code>[('ink', '1'), ('sheet', '4')]</code> and <code>hold</code>. It checked a <strong>different</strong> sheet version, <code>3</code>, and never reached ink. Because the pairs include the version, <code>("sheet", "3")</code> does not count for <code>("sheet", "4")</code>. An empty findings list can't repair that gap: zero issues out of an incomplete denominator is not a clean result.</p>
+  <p>The second run prints <code>[]</code> and <code>hold</code>: every expected pair is present, but <code>CASE-7</code> remains open. Both runs stay on hold. This example checks only two conditions. A complete policy would also check scan success, scope, <strong>unexpected</strong> entries, and whether the expected inventory itself is complete.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In the first run, why is <code>("sheet", "4")</code> reported missing?</p>
+      <span class="opt">Sets ignore tuples that share a first element</span>
+      <span class="opt">The run checked <code>("sheet", "3")</code>, a different pair, so the expected version was never examined</span>
+      <span class="opt"><code>sorted</code> drops one of the sheet entries</span>
+      
+    </div>
+    <div class="q">
+      <p><code>checked</code> is <code>{("desk", "2"), ("sheet", "3")}</code>. Which expression finds the version that was checked but never approved?</p>
+      <span class="opt"><code>checked - expected</code></span>
+      <span class="opt"><code>expected - checked</code></span>
+      <span class="opt"><code>expected &amp; checked</code></span>
+      
+    </div>
+  <h2>3 · Trace the dependency</h2>
+  <p>Draw a graph: <code>desk</code> depends on <code>sheet</code>, and <code>sheet</code> depends on <code>ink</code>. Only <code>desk</code> appears in Meridian's own requirements; <code>ink</code> is <strong>indirect</strong>. If a report flags ink, follow the edges back to identify the direct requirement that introduced it. Then, on paper:</p>
+  <ul>
+    <li>Check whether an approved compatible update exists.</li>
+    <li>Regenerate the affected resolution through the normal review process, and verify the service still behaves correctly.</li>
+    <li>Repeat the audit against the revised selection.</li>
+  </ul>
+  <p>In a continuous integration workflow, a <strong>failed tool invocation</strong> must be recorded separately from a <strong>completed report with no findings</strong>. Both can produce an empty findings list. Preserve the evidence for the reviewed revision, and make sure a failed check can never silently become approval.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The scanner returned no findings but stopped before completion. What's the decision?</p>
+      <span class="opt">Approve: there were no findings</span>
+      <span class="opt">Approve, and rerun the scan after release</span>
+      <span class="opt">Hold until a completed run on the intended target, with its coverage and revision recorded</span>
+      
+    </div>
+    <div class="q">
+      <p>A report flags <code>ink</code>, which Meridian never listed directly. Where do you start the repair?</p>
+      <span class="opt">Add <code>ink</code> to the ignore list</span>
+      <span class="opt">Trace <code>ink</code> back through <code>sheet</code> to <code>desk</code>, the direct requirement that introduced it</span>
+      <span class="opt">Delete <code>ink</code> from the lockfile by hand</span>
+      
+    </div>
+  <h2>4 · Worked example: a release decision that checks its own denominator</h2>
+  <p>This <code>decide</code> function accepts a completion flag and the three sets, and returns <code>hold</code> or <code>review</code> with every reason. It uses the exact Boolean <code>True</code> for completion, so a stray string such as <code>"yes"</code> can't pass. It also rejects unexpected versions. The last line traces ink back to the direct requirement. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a release decision that checks its own denominator
+expected = {(&quot;desk&quot;, &quot;2&quot;), (&quot;sheet&quot;, &quot;4&quot;), (&quot;ink&quot;, &quot;1&quot;)}
+requires = {&quot;desk&quot;: [&quot;sheet&quot;], &quot;sheet&quot;: [&quot;ink&quot;], &quot;ink&quot;: []}
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def decide(completed, checked, findings):
+    reasons = []
+    if completed is not True:
+        reasons.append(&quot;scan incomplete&quot;)
+    if expected - checked:
+        reasons.append(f&quot;missing {sorted(expected - checked)}&quot;)
+    if checked - expected:
+        reasons.append(f&quot;unexpected {sorted(checked - expected)}&quot;)
+    if findings:
+        reasons.append(f&quot;open {sorted(findings)}&quot;)
+    return (&quot;hold&quot;, reasons) if reasons else (&quot;review&quot;, reasons)
+
+runs = {
+    &quot;failed, empty&quot;: (&quot;yes&quot;, set(), set()),
+    &quot;wrong version&quot;: (True, {(&quot;desk&quot;, &quot;2&quot;), (&quot;sheet&quot;, &quot;3&quot;), (&quot;ink&quot;, &quot;1&quot;)}, set()),
+    &quot;open issue&quot;: (True, set(expected), {&quot;CASE-7&quot;}),
+    &quot;clean&quot;: (True, set(expected), set()),
+}
+for name, (completed, checked, findings) in runs.items():
+    decision, reasons = decide(completed, checked, findings)
+    print(f&quot;{name:13} {decision:6} {reasons}&quot;)
+
+def path_to(target, start=&quot;desk&quot;):
+    if start == target:
+        return [start]
+    for child in requires[start]:
+        rest = path_to(target, child)
+        if rest:
+            return [start] + rest
+    return []
+print(&quot; -&gt; &quot;.join(path_to(&quot;ink&quot;)))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The failed scan has no findings at all, yet it collects two reasons to hold: it isn't complete, and nothing was checked. The wrong-version run is caught twice, once as a missing pair and once as an unexpected one. The open issue holds a fully covered run. Only the complete, fully covered, finding-free run moves on, and even then the decision is <code>review</code>, not automatic approval. The path shows that fixing ink means revisiting the resolution under <code>desk</code>.</p>
+  <p>Now add <code>("quill", "1")</code> to the clean run's <code>checked</code> set and predict its line.</p>
+  <h2>5 · Evidence on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why can't zero reported issues establish complete coverage?</p>
+      <span class="opt">Tools always report at least one issue on real projects</span>
+      <span class="opt">Indirect dependencies never have advisories</span>
+      <span class="opt">Zero issues says nothing about which packages and versions were actually examined</span>
+      
+    </div>
+  <table>
+    <tr><th>Evidence</th><th>Answers</th><th>Cannot show</th></tr>
+    <tr><td>static source check (Bandit)</td><td>does our code contain selected risky patterns?</td><td>vulnerable package versions</td></tr>
+    <tr><td>dependency audit (pip-audit)</td><td>do the examined versions have known advisories?</td><td>undisclosed issues; packages it skipped</td></tr>
+    <tr><td><code>expected - checked</code></td><td>which approved pairs were never examined</td><td>whether <code>expected</code> itself is complete</td></tr>
+    <tr><td><code>checked - expected</code></td><td>which versions appeared without approval</td><td>whether they are safe</td></tr>
+    <tr><td>completion flag <code>is True</code></td><td>the run finished</td><td>that it covered the right target</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a clean result counts only over a complete denominator. Check coverage and completion first, then findings, and hold on any gap.</strong></p>
+  <p><strong>Independent practice</strong> Write tests for your own decision function: one for a failed scan that returned no findings, and one for a complete report with an open issue. Then write two sentences for a manager that name the blocked release, the impact, the owner and the next decision point. For a maintainer, add a reproducible description of which evidence was missing and how to verify the repair. Leave identifying data out of both versions.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one question static source review answers and one that dependency review answers. Explain why zero reported issues cannot establish complete coverage.</strong> Save your answer to <code>submissions/lesson_084_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Set types</a> in the standard library documentation. Read difference (<code>-</code>), intersection (<code>&amp;</code>) and the subset test <code>&lt;=</code>, and how each would describe report coverage. The pack guide also links the Bandit and pip-audit documentation for background. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-031, branch count validation, is due <strong>Mon Apr 19, 11:59 p.m. CT</strong>. The Pack 28 lab, the Meridian release evidence review, and the Pack 28 quiz are on <strong>Sat Jul 10</strong>. Pack 29 starts on Mon Apr 19 with <a href="../week_29/class_085.html">Lesson 085: protect shared work</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
+</div>
+
+
+</body></html>

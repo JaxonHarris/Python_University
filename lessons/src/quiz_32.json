@@ -1,0 +1,246 @@
+{
+ "pack": 32,
+ "title": "Change a service contract safely",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Recognizing versions": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Normalizing records": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Comparing feeds": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Recognizing a feed version",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Two optional fields",
+     "prompt": "A producer sends both `free` and `capacity` in one row. Which field should select the parser?",
+     "code": "row = {\"branch\": \"Bay\", \"version\": 2, \"free\": 3, \"capacity\": 8, \"held\": 5}",
+     "parts": [
+      {
+       "label": "Field",
+       "check": "patterns",
+       "patterns": [
+        "version"
+       ],
+       "sample": "The explicit, validated version field"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "The explicit `version` field, after validating it. Optional fields such as `free` and `capacity` can appear in more than one format, so their presence is not a reliable signal."
+    },
+    {
+     "id": "Q2",
+     "title": "A missing version",
+     "prompt": "A tagged stream loses `version` on one record. Why avoid a default of 1?",
+     "code": "row = {\"branch\": \"Hill\", \"capacity\": 6, \"held\": 2}\nversion = row.get(\"version\", 1)   # risky",
+     "parts": [
+      {
+       "label": "What to do",
+       "check": "patterns",
+       "patterns": [
+        "reject|refuse|error|raise|invalid|fail"
+       ],
+       "sample": "Reject the record"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Reject it. A default of 1 could send an incomplete new-format row through the old parser, which would then misread or silently accept it."
+    },
+    {
+     "id": "Q3",
+     "title": "A truth test on a count",
+     "prompt": "Why is testing `if row.get(\"free\")` insufficient for required counts?",
+     "code": "row = {\"branch\": \"Bay\", \"free\": 0}\nif row.get(\"free\"):\n    ...",
+     "parts": [
+      {
+       "label": "Why",
+       "check": "patterns",
+       "patterns": [
+        "zero|\\b0\\b|falsy|false"
+       ],
+       "sample": "0 is falsy, so a real zero looks the same as a missing field"
+      },
+      {
+       "label": "What to check instead",
+       "explain": true
+      }
+     ],
+     "model": "Zero and absence both fail a truth test, so a legitimate count of 0 is treated like a missing field. Check presence (`\"free\" in row`) and then validate the value's type and range."
+    }
+   ]
+  },
+  {
+   "title": "Normalizing equivalent records",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Every desk held",
+     "prompt": "A feed reports `capacity` 8 and `held` 8. What is the normalized count of free desks?",
+     "parts": [
+      {
+       "label": "Free desks",
+       "check": "exact",
+       "accept": [
+        "0",
+        "zero"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Zero. Each held desk consumes one of the eight available places, so 8 - 8 leaves none free."
+    },
+    {
+     "id": "Q5",
+     "title": "More holds than places",
+     "prompt": "Why reject holds greater than capacity instead of returning zero?",
+     "code": "capacity, held = 6, 9",
+     "parts": [
+      {
+       "label": "Why",
+       "check": "patterns",
+       "patterns": [
+        "model|impossib|invalid|corrupt|violat|hide|hid|mask|conceal|bad data|wrong"
+       ],
+       "sample": "It is impossible under the model; zero would hide corrupt input"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "It violates the model: a branch cannot hold more desks than it has. Clamping to zero would hide corrupt input as a legitimate full branch."
+    },
+    {
+     "id": "Q6",
+     "title": "Frozen is not validated",
+     "prompt": "Does a frozen data class with an `int` annotation reject a string during ordinary generated initialization?",
+     "code": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Snapshot:\n    free: int\n\nSnapshot(\"4\")",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "exact",
+       "accept": [
+        "No"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. `frozen=True` only blocks later assignments to fields, and the annotation alone does not validate inputs, so `Snapshot(\"4\")` is created without error."
+    },
+    {
+     "id": "Q7",
+     "title": "Equal or identical",
+     "prompt": "Two independently created `Snapshot(4)` objects compare equal. Must they be identical?",
+     "code": "a = Snapshot(4)\nb = Snapshot(4)\nprint(a == b, a is b)",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "exact",
+       "accept": [
+        "No"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. The generated `__eq__` compares field values for this class, while identity (`is`) tests whether both names refer to the same object. Two separate constructions give two objects."
+    }
+   ]
+  },
+  {
+   "title": "Comparing before switching",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Reversed order",
+     "prompt": "Two feeds have equal lengths but reversed order. Does `zip(..., strict=True)` match observations by ID?",
+     "code": "old = [(\"A\", 3), (\"B\", 1)]\nnew = [(\"B\", 1), (\"A\", 3)]\npairs = list(zip(old, new, strict=True))",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "exact",
+       "accept": [
+        "No"
+       ]
+      },
+      {
+       "label": "Reason, and what to do instead",
+       "explain": true
+      }
+     ],
+     "model": "No. `zip` pairs items by position and `strict=True` only checks that the lengths match. Verify the IDs in each pair, or index both feeds by unique ID before comparing."
+    },
+    {
+     "id": "Q9",
+     "title": "Two rows become one",
+     "prompt": "How could two observations for ID `A` become one during indexing?",
+     "code": "index = {}\nfor obs_id, count in [(\"A\", 3), (\"A\", 5)]:\n    index[obs_id] = count",
+     "parts": [
+      {
+       "label": "How",
+       "check": "patterns",
+       "patterns": [
+        "replac|overwrit|same key|duplicate|last|clobber|lost"
+       ],
+       "sample": "Assigning to the same key replaces the earlier value"
+      },
+      {
+       "label": "How to prevent it",
+       "explain": true
+      }
+     ],
+     "model": "Assigning to the same dictionary key replaces the previous value, so only the last observation for `A` survives. Detect duplicates (for example `if key in index: raise ...`) before inserting."
+    },
+    {
+     "id": "Q10",
+     "title": "Agreement is not correctness",
+     "prompt": "All replay counts agree between the old and new converters. Why keep an independent expected result?",
+     "parts": [
+      {
+       "label": "Why",
+       "check": "patterns",
+       "patterns": [
+        "shar|both|same (mistake|error|bug|assumption)|common|wrong together|agree.*wrong|mistak"
+       ],
+       "sample": "Both converters could share the same mistaken assumption"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Both converters could share a mistaken assumption, so agreement only shows consistency. A separately calculated expected case checks the underlying meaning."
+    }
+   ]
+  }
+ ]
+}

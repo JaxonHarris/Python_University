@@ -1,31 +1,122 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L073 · One record for print and scan</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L073 · One record for print and scan</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 25</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L073 · One record for print and scan</h1>
-<p>Thursday, Apr 1, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · One record, two readers</h2>
-<p>A branch printer needs a label like BK-007. A scanner expects the ASCII bytes for that same label. Recall how the format specification in an f-string reaches an object. Today you will implement both representations and predict when a record can acquire extra fields.</p>
-<h2>3–9 min · Separate storage from conversion</h2>
-<p>By default, an ordinary user-defined instance can store attributes in an instance dictionary. With <code>__slots__</code> a class can reserve specific storage locations. The class creates descriptors to read and write those locations. A simple slotted subclass of object has no instance dictionary unless it requests one. Assigning an existing slot can still change the record.</p>
-<p>Formatting asks the type’s <code>__format__</code> method for text. The specifier follows the colon inside the field. An empty specifier is a valid request. Calling bytes on our record invokes <code>__bytes__</code>, which must produce bytes. Decide explicitly which text encoding belongs to the scanner contract.</p>
-<h2>9–16 min · Trace the label</h2>
-<p>This example assumes an integer identifier from 0 through 999. Predict the output of each line before tracing. Watch how the scanner uses the same formatting rule as the printer.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 25 · Lesson 073 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 073: One record for print and scan</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_073_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Apr 1, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 027 (class and instance attributes), Lesson 037 (Unicode and UTF-8 bytes) and Lesson 072 (measuring time and memory). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what <code>__slots__</code> changes about where an instance keeps its attributes.</li>
+    <li>Predict which assignments a slotted record accepts and which raise <code>AttributeError</code>.</li>
+    <li>Write <code>__format__</code> so that an f-string field such as <code>{book:label}</code> gives a custom text.</li>
+    <li>Write <code>__bytes__</code> that reuses the same formatting rule and names its encoding.</li>
+    <li>Predict when a subclass quietly gains an instance dictionary, and how <code>__slots__ = ()</code> prevents it.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;includ|exclud|call|child|helper|inside|nested|sub&quot;, &quot;4|four&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 072, what is the difference between <strong>tottime</strong> and <strong>cumtime</strong> in a cProfile report? How many times was <code>count_branch</code> called for the four requests?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <strong>cumtime</strong> (cumulative time) includes the time spent in the functions a function calls; <strong>tottime</strong> (internal time) leaves that time out. <code>count_branch</code> was called <strong>4</strong> times, once per request, including twice for <code>A</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: one record, two readers</h2>
+  <p>A branch printer needs a label like <code>BK-007</code>. A handheld scanner at the same desk expects the <strong>ASCII bytes</strong> for that same label. If the printer and the scanner each build the label their own way, sooner or later they disagree, and a book scans as a different book from the one on its spine.</p>
+  <p>Meridian also keeps thousands of these records in memory at once, and wants each record to hold exactly the fields it declares and nothing more. Recall from Lesson 043 that the part after the colon in <code>f"{count:03d}"</code> is a <strong>format specification</strong>. Today you'll see that this specification is handed to the object itself, implement both representations from one rule, and predict when a record can pick up extra fields after all.</p>
+  <h2>1 · Separate storage from conversion</h2>
+  <p>Two separate ideas meet in today's record.</p>
+  <p><strong>Storage.</strong> By default, an ordinary instance keeps its attributes in an instance dictionary, <code>obj.__dict__</code>, so you can attach any name to it at any time. A class that declares <code>__slots__ = ("number",)</code> instead reserves a fixed storage location for each listed name:</p>
+  <ul>
+    <li>Python creates a <strong>descriptor</strong> on the class for each slot, here <code>Book.number</code>, which reads and writes that location.</li>
+    <li>A slotted class whose only base is <code>object</code> has <strong>no instance dictionary</strong> unless it lists <code>"__dict__"</code> among its slots. Assigning an undeclared name, such as <code>book.colour = "red"</code>, raises <code>AttributeError</code>.</li>
+    <li>A slot is still <strong>writable</strong>: <code>book.number = 9</code> changes the record. Slots fix which names exist, not their values.</li>
+    <li>A slot that was never assigned has no value: reading it raises <code>AttributeError</code> too.</li>
+  </ul>
+  <p><strong>Conversion.</strong> Two built-ins ask the object to describe itself:</p>
+  <ul>
+    <li><code>format(book, spec)</code> and every f-string field such as <code>{book:label}</code> call <code>type(book).__format__(book, spec)</code>. The <code>spec</code> is the text after the colon, and an empty <code>spec</code> (<code>{book}</code> or <code>format(book)</code>) is a perfectly valid request. <code>__format__</code> must return a <code>str</code>.</li>
+    <li><code>bytes(book)</code> calls <code>__bytes__</code>, which must return a <code>bytes</code> object. Returning a string raises <code>TypeError: __bytes__ returned non-bytes (type str)</code>.</li>
+  </ul>
+  <p>Text becomes bytes only through an <strong>encoding</strong>. The scanner contract says ASCII, so the code should say ASCII explicitly instead of relying on a default.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p><code>Book</code> declares <code>__slots__ = ("number",)</code> and inherits directly from <code>object</code>. What happens on <code>book.colour = "red"</code>?</p>
+      <span class="opt">The name is stored in <code>book.__dict__</code>, like any other attribute</span>
+      <span class="opt">Python silently ignores the assignment</span>
+      <span class="opt" data-correct="1"><code>AttributeError</code>: there is no slot called <code>colour</code> and no instance dictionary</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which method does <code>f"{book:label}"</code> call, and with what argument?</p>
+      <span class="opt"><code>__str__</code>, with no argument</span>
+      <span class="opt" data-correct="1"><code>__format__</code>, with the string <code>"label"</code></span>
+      <span class="opt"><code>__format__</code>, with the string <code>":label"</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace the label</h2>
+  <p>This example assumes an integer identifier from 0 through 999. Predict the output of each line before tracing. Watch how the scanner uses the same formatting rule as the printer.</p>
 <pre>class Book:
     __slots__ = ("number",)
     def __init__(self, number):
@@ -42,42 +133,242 @@ book = Book(7)
 print(f"{book} {book:label}", bytes(book))
 book.number = 9
 print(format(book, "label"), hasattr(book, "__dict__"))</pre>
-<p>The default presentation gives 7. The label pads the numeric field to three digits. The b prefix in the displayed bytes representation helps you recognize its type. After reassignment, the label ends in 009 even though there is no instance dictionary.</p>
-<h2>16–22 min · Follow inheritance</h2>
-<p>A subclass with no slots declaration normally gains an instance dictionary. A subclass declaring <code>__slots__ = ()</code> adds no storage and retains the parent’s restriction in this hierarchy. If a base already provides an instance dictionary, a slotted child still inherits it. Two independent bases that both add nonempty instance slot layouts can conflict during class creation.</p>
-<p>Sketch a Book subclass named Special that adds a shelf slot. Compare assigning shelf and assigning a misspelled attribute. What changes when Special omits the slots declaration entirely?</p>
-<h2>22–28 min · Compare the cost</h2>
-<p>Implement the two Special variants in separate scratch examples. Check dictionary presence and attribute writes. For a large catalog, design an experiment comparing both versions with equal inputs. Use Pack 24’s live allocation measurements and repeated access trials. Include the cost of any separate attribute dictionaries. Avoid claiming a fixed saving from the size of one object.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain how to reuse the display rule in the binary conversion. Give a counterexample to the claim that a record with slots cannot change.</p>
-<p>Save your answer as <code>lesson_073_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#object.__slots__">Python 3.12 · Object slots</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_073_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first line prints <code>7 BK-007 b'BK-007'</code>. The field <code>{book}</code> passes an empty specifier, so <code>__format__</code> returns <code>str(self.number)</code>, which is <code>7</code>. The field <code>{book:label}</code> passes <code>"label"</code>, and the inner f-string pads the number to three digits with <code>03d</code>. <code>bytes(book)</code> calls <code>__bytes__</code>, which asks <code>format</code> for the <strong>same</strong> label and encodes it as ASCII. The <code>b</code> prefix in the printed value tells you it is a <code>bytes</code> object, not a string.</p>
+  <p>The second line prints <code>BK-009 False</code>. The slot accepted the new number, even though the record has no instance dictionary, and <code>bytes(book)</code> would now give <code>b'BK-009'</code> too, because it reuses the rule instead of keeping a copy.</p>
+  <p>Two cautions. First, <code>print(book)</code> and <code>str(book)</code> do <strong>not</strong> call <code>__format__</code>: they use <code>__str__</code>, which this class doesn't define, so you'd see the default <code>&lt;__main__.Book object at ...&gt;</code> text. Second, any other specifier, such as <code>{book:wide}</code>, reaches the final line and raises <code>ValueError</code>. That is better than quietly printing something the scanner can't read.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>After <code>book.number = 9</code>, what does <code>bytes(book)</code> return?</p>
+      <span class="opt"><code>b'BK-007'</code>: the bytes were fixed when the record was made</span>
+      <span class="opt" data-correct="1"><code>b'BK-009'</code>: <code>__bytes__</code> formats the current number each time</span>
+      <span class="opt"><code>AttributeError</code>: a slotted attribute can't be reassigned</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>f"{book:wide}"</code> do?</p>
+      <span class="opt">Returns <code>"7"</code>, because unknown specifiers are ignored</span>
+      <span class="opt">Returns <code>"BK-007"</code>, the default label</span>
+      <span class="opt" data-correct="1">Raises <code>ValueError("unknown format")</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Follow inheritance</h2>
+  <p>Slots are inherited, but the <strong>restriction</strong> is only as strong as the weakest class in the hierarchy:</p>
+  <ul>
+    <li>A subclass with <strong>no</strong> <code>__slots__</code> declaration gains an instance dictionary again, so any name can be attached to its instances.</li>
+    <li>A subclass that declares <code>__slots__ = ()</code> adds no storage and keeps the parent's restriction.</li>
+    <li>A subclass that declares <code>__slots__ = ("shelf",)</code> adds exactly one new location, <code>shelf</code>, and still refuses misspelled names.</li>
+    <li>If a base already provides an instance dictionary, a slotted child still inherits that dictionary: slots can't take it away.</li>
+    <li>Two independent bases that both add nonempty slot layouts can't be combined: <code>class Both(A, B)</code> raises <code>TypeError: multiple bases have instance lay-out conflict</code> while the class is being created.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p><code>class Loose(Book): pass</code> declares no slots. What does <code>Loose(7).shelf = "C4"</code> do?</p>
+      <span class="opt" data-correct="1">It works: <code>Loose</code> instances have an instance dictionary again</span>
+      <span class="opt">It raises <code>AttributeError</code>, because <code>Book</code> declared slots</span>
+      <span class="opt">It raises <code>TypeError</code> while <code>Loose</code> is being defined</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p><code>class Plain(Book): __slots__ = ()</code>. Which statement is true of <code>Plain(7)</code>?</p>
+      <span class="opt">It has an empty instance dictionary</span>
+      <span class="opt" data-correct="1">It has no instance dictionary and refuses <code>shelf</code>, just like a <code>Book</code></span>
+      <span class="opt">It has no slots at all, so even <code>number</code> is refused</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: three subclasses compared</h2>
+  <p>Here are three subclasses of the same <code>Book</code>: <code>Special</code> adds a <code>shelf</code> slot, <code>Plain</code> declares empty slots, and <code>Loose</code> declares nothing. Each one tries a correct assignment, <code>shelf</code>, and a misspelled one, <code>shlef</code>. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: three subclasses of a slotted Book
+class Book:
+    __slots__ = ("number",)
+    def __init__(self, number):
+        self.number = number
+    def __format__(self, spec):
+        if spec == "":
+            return str(self.number)
+        if spec == "label":
+            return f"BK-{self.number:03d}"
+        raise ValueError("unknown format")
+    def __bytes__(self):
+        return format(self, "label").encode("ascii")
+
+class Special(Book):
+    __slots__ = ("shelf",)
+
+class Plain(Book):
+    __slots__ = ()
+
+class Loose(Book):
+    pass
+
+for cls in [Special, Plain, Loose]:
+    item = cls(42)
+    try:
+        item.shelf = "C4"
+        shelf = item.shelf
+    except AttributeError:
+        shelf = "refused"
+    try:
+        item.shlef = "C5"
+        typo = "stored"
+    except AttributeError:
+        typo = "refused"
+    print(cls.__name__, hasattr(item, "__dict__"), shelf, typo, bytes(item))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>Special</code> accepts its declared <code>shelf</code> and refuses the typo, with no dictionary. <code>Plain</code> has only the inherited <code>number</code> slot, so it refuses both names. <code>Loose</code> has an instance dictionary again, so it stores the typo <strong>silently</strong>: a misspelled field would go unnoticed. All three reuse the same <code>__bytes__</code>, so the scanner bytes agree everywhere.</p>
+  <p>Is a slotted record smaller? Usually, because each instance skips its own dictionary, but don't promise a fixed saving from the size of one object. For a large catalog, compare the two versions with equal inputs using Lesson 072's live-allocation measurements with <code>tracemalloc</code>, repeat the trials, and include the cost of every separate instance dictionary.</p>
+  <p>Now change <code>Plain</code> so that it declares <code>__slots__ = ("__dict__",)</code>, and predict its line before you run it.</p>
+  <h2>5 · Slots and conversions on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Why does <code>__bytes__</code> call <code>format(self, "label")</code> instead of building its own string?</p>
+      <span class="opt">Because <code>__bytes__</code> is not allowed to use f-strings</span>
+      <span class="opt">Because <code>bytes()</code> passes the specifier <code>"label"</code> automatically</span>
+      <span class="opt" data-correct="1">So the printer and the scanner can never disagree: there is one rule for the label</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it does</th></tr>
+    <tr><td><code>__slots__ = ("number",)</code></td><td>reserves one storage location; no instance dictionary on a direct <code>object</code> subclass</td></tr>
+    <tr><td><code>book.number = 9</code></td><td>allowed: a slot is writable</td></tr>
+    <tr><td><code>book.colour = "red"</code></td><td><code>AttributeError</code>: no such slot and no dictionary</td></tr>
+    <tr><td><code>class Loose(Book): pass</code></td><td>dictionary returns; any name can be attached</td></tr>
+    <tr><td><code>class Plain(Book): __slots__ = ()</code></td><td>no new storage; the restriction stays</td></tr>
+    <tr><td><code>f"{book:label}"</code></td><td><code>book.__format__("label")</code>, which must return <code>str</code></td></tr>
+    <tr><td><code>bytes(book)</code></td><td><code>book.__bytes__()</code>, which must return <code>bytes</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>slots fix which names a record can hold, not whether their values can change. Write the display rule once in <code>__format__</code>, and let <code>__bytes__</code> reuse it with an explicit encoding.</strong></p>
+  <p><strong>Independent practice</strong> Write a slotted <code>Shelf</code> with <code>aisle</code> and <code>bay</code> fields, where <code>format(shelf, "")</code> gives <code>C4</code>, <code>format(shelf, "tag")</code> gives <code>C-04</code>, and <code>bytes(shelf)</code> gives <code>b'C-04'</code> by reusing the tag rule. Check both bay boundaries, 0 and 99, an unknown specifier and a misspelled attribute. Then add a subclass with no new fields that keeps the original layout.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain how to reuse the display rule in the binary conversion. Give a counterexample to the claim that a record with slots cannot change.</strong> Save your answer to <code>submissions/lesson_073_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/reference/datamodel.html#object.__slots__"><code>__slots__</code></a> in the Python data model. Read the notes on what happens when a subclass omits <code>__slots__</code>, and on multiple bases with slots. Pairs with Sections 1, 3 and 4.</p>
+  <p><strong>Coming up:</strong> HW-028, the shelf label protocol, is due <strong>Tue Apr 6, 11:59 p.m. CT</strong>; its <code>Shelf</code> is today's practice. On Fri Apr 2, continue with <a href="class_074.html">Lesson 074: follow a name through its scopes</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#object.__slots__">Python 3.12 · Object slots</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "073";
+  const traces = ["Special False C4 refused b'BK-042'\nPlain False refused refused b'BK-042'\nLoose True C4 stored b'BK-042'\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L073", "at": 73, "total": 147, "pack": 25, "guide": "lessons/week_25/README.md", "prev": {"short": "L072", "title": "L072 · Measure work and allocation", "path": "lessons/week_24/class_072.html"}, "next": {"short": "L074", "title": "L074 · Follow a name through its scopes", "path": "lessons/week_25/class_074.html"}, "task": {"short": "Homework HW-027", "path": "lessons/week_24/hw_027.py"}} replaced by that lesson's place in the course. */

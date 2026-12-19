@@ -19,18 +19,63 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L079 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L079 · Send values through a generator</h1>
-<p>Friday, Apr 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Suspend a count</h2>
-<p>Meridian Library counts incoming returns. A branch wants the current total after each delivery, a way to reset it and a way to close the counter early. Recall why a generator can resume after yielding a value. Today you will trace data moving in both directions and identify which generator receives an exception.</p>
-<h2>3–9 min · Read both sides of yield</h2>
-<p>Calling a generator function creates an iterator. Its body begins when you advance it. In <code>count = yield total</code>, total travels out first. The generator pauses before assigning count. On resumption, the incoming value becomes the result of the yield expression.</p>
-<p>Use next or send(None) to reach the first yield. Sending a non-None value to a new generator raises TypeError because no yield is waiting for it. Once suspended, send resumes the generator and normally returns its next yielded value. Calling throw injects an exception at the pause. A handler there may recover and yield again.</p>
-<h2>9–16 min · Trace a delegated counter</h2>
-<p>The outer generator delegates to a counter. In this contract an integer adds to the total and None finishes the count. Predict the result of each operation, including the cleanup message.</p>
+<div>
+  <p>Python University · Pack 27 · Lesson 079 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 079: Send values through a generator</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_079_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Apr 9, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 078 (a class registry built with <code>__init_subclass__</code>), plus earlier work with iterators, generator functions with <code>yield</code>, and <code>try</code>/<code>except</code>/<code>finally</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Read <code>count = yield total</code> in two halves: what goes out, and what comes back in.</li>
+    <li>Prime a fresh generator with <code>next</code> or <code>send(None)</code>, and explain the <code>TypeError</code> you get otherwise.</li>
+    <li>Use <code>send</code>, <code>throw</code> and <code>close</code>, and predict what each call returns.</li>
+    <li>Trace <code>yield from</code>: which generator receives a sent value or a thrown exception, and where the subgenerator's <code>return</code> value ends up.</li>
+    <li>Explain why cleanup in <code>finally</code> must not <code>yield</code>.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 078, at what moment did the <code>formats</code> dictionary gain the <code>"badge"</code> entry? After <code>a = make("badge")</code> and <code>b = make("badge")</code>, what did <code>a is b</code> print, and why?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a counter that waits</h2>
+  <p>Meridian Library counts incoming returns at the desk. A branch wants three things from one counter: the <strong>current total</strong> after each delivery, a way to <strong>reset</strong> it to zero, and a way to <strong>close</strong> it early at the end of a shift.</p>
+  <p>A generator already knows how to pause at <code>yield</code> and resume later, keeping its local variables. Until now, values only came <strong>out</strong> of a generator. Today you'll also send values <strong>in</strong>, inject an exception at the pause, and pass a whole conversation through a second generator with <code>yield from</code>.</p>
+  <h2>1 · Read both sides of yield</h2>
+  <p>Calling a generator function runs <strong>none</strong> of its body. It creates a generator object, an iterator, and the body starts only when you advance it. A <code>yield</code> used as an expression has two sides. Take <code>amount = yield total</code>:</p>
+  <ul>
+    <li>First, <code>total</code> travels <strong>out</strong> to the caller, as the result of <code>next(g)</code> or <code>g.send(...)</code>.</li>
+    <li>Then the generator <strong>pauses</strong>. <code>amount</code> is not assigned yet.</li>
+    <li>When the caller resumes it with <code>g.send(value)</code>, that <code>value</code> becomes the result of the <code>yield</code> expression, and only now is <code>amount</code> assigned. Resuming with <code>next(g)</code> is the same as <code>g.send(None)</code>.</li>
+  </ul>
+  <p>That gives the start-up rule: a brand-new generator is not paused at any <code>yield</code>, so there's nowhere to put a sent value. <code>g.send(3)</code> on a fresh generator raises <code>TypeError: can't send non-None value to a just-started generator</code>. <strong>Prime</strong> it first with <code>next(g)</code> or <code>g.send(None)</code>, which runs the body to the first <code>yield</code>.</p>
+  <p>Two more methods act on a paused generator:</p>
+  <ul>
+    <li><code>g.throw(exc)</code> raises <code>exc</code> <strong>at the paused <code>yield</code></strong>. If a handler there catches it and the generator reaches another <code>yield</code>, <code>throw</code> returns that newly yielded value. If nothing catches it, the exception comes back out of the <code>throw</code> call.</li>
+    <li><code>g.close()</code> raises <code>GeneratorExit</code> at the pause. <code>finally</code> blocks run, and the generator ends.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>g</code> was just created from a generator function that starts with <code>value = yield 0</code>. What does <code>g.send(4)</code> do?</p>
+      <span class="opt">Runs to the first <code>yield</code>, stores 4 in <code>value</code>, and returns 0</span>
+      <span class="opt">Returns 4</span>
+      <span class="opt">Raises <code>TypeError</code>: no <code>yield</code> is paused yet to receive the 4</span>
+      
+    </div>
+    <div class="q">
+      <p>A primed generator is paused at <code>amount = yield total</code>, with <code>total</code> equal to 5. The caller runs <code>g.send(2)</code>. What is assigned to <code>amount</code>, and when?</p>
+      <span class="opt">5, as soon as <code>yield total</code> ran</span>
+      <span class="opt">2, when <code>send</code> resumes the generator</span>
+      <span class="opt"><code>None</code>, because <code>send</code> only works with <code>next</code></span>
+      
+    </div>
+  <h2>2 · Trace a delegated counter</h2>
+  <p>The outer generator, <code>desk</code>, delegates to <code>counter</code> with <code>yield from</code>. The contract: an integer adds to the total, <code>ValueError</code> resets it, and <code>None</code> finishes the count. Predict all six printed lines, including where <code>counter closed</code> appears.</p>
 <pre>def counter():
     total = 0
     try:
@@ -55,18 +100,111 @@ print(g.throw(ValueError("reset")))
 print(g.send(2))
 print(g.send(None))
 g.close()</pre>
-<p>The first pause reports zero. The delivery raises the total to three. The reset is handled inside counter and yields zero again. After the next delivery the total is two. Finishing runs the inner finally before the outer generator yields its final pair. The final close ends the suspended outer generator.</p>
-<h2>16–22 min · Follow a different ending</h2>
-<p>When the subgenerator returns, yield from receives its return value. The return is separate from the ordinary values the subgenerator yields. After the final pair, another next would exhaust desk and raise StopIteration.</p>
-<p>Trace a fresh run that stops just after the first delivery using close. While delegation is active, closing the outer generator closes the inner generator too. GeneratorExit triggers cleanup. A generator that tries to yield during this shutdown can cause RuntimeError. Which message remains, and which final pair disappears?</p>
-<h2>22–28 min · Try an unhandled failure</h2>
-<p>Create a fresh desk and prime it. Throw a synthetic LookupError instead of ValueError. Catch it at the caller and record the order of cleanup and handling. Repeat with a normal finish. Explain why next after priming is a finish signal for this particular contract.</p>
-<p>Compare this incremental counter with retaining every delivery in a list. Give a reason to choose each approach. Think about replaying earlier records and the memory needed during a long shift.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Draw the path of one sent integer through desk and counter. Distinguish the next yielded total from the value returned by the subgenerator at completion.</p>
-<p>Save your answer as <code>lesson_079_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Line by line:</p>
+  <ul>
+    <li><code>next(g)</code> starts <code>desk</code>, which immediately enters <code>counter</code>. The first pause reports <code>0</code>.</li>
+    <li><code>send(3)</code> passes <strong>through</strong> <code>desk</code> straight into <code>counter</code>, so the delivery raises the total to <code>3</code>, and the next <code>yield</code> reports it.</li>
+    <li><code>throw(ValueError("reset"))</code> is also forwarded to <code>counter</code>, the generator that is actually paused. Its inner handler sets the total to zero, <code>continue</code> loops back, and the next <code>yield</code> reports <code>0</code>. That <code>0</code> is what <code>throw</code> returns.</li>
+    <li><code>send(2)</code> brings the total to <code>2</code>.</li>
+    <li><code>send(None)</code> makes <code>counter</code> execute <code>return total</code>. Its <code>finally</code> runs first, printing <code>counter closed</code>. The return value, <code>2</code>, becomes the value of the whole <code>yield from</code> expression, so <code>final</code> is <code>2</code>, and <code>desk</code> yields <code>("final", 2)</code>.</li>
+    <li><code>g.close()</code> ends <code>desk</code>, paused at its last <code>yield</code>. <code>desk</code> has no <code>finally</code>, so nothing prints.</li>
+  </ul>
+  <p>Notice that <code>desk</code> never touches the integers. While delegation is active, <code>yield from</code> forwards every <code>send</code>, <code>throw</code> and <code>close</code> to the subgenerator, and passes every value the subgenerator yields back to the caller.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>g.throw(ValueError("reset"))</code> return in the trace above?</p>
+      <span class="opt">The <code>ValueError</code> object</span>
+      <span class="opt"><code>3</code>, the total before the reset</span>
+      <span class="opt"><code>0</code>, the value <code>counter</code> yields after handling the exception</span>
+      
+    </div>
+    <div class="q">
+      <p>When <code>counter</code> executes <code>return total</code>, where does the <code>2</code> go?</p>
+      <span class="opt">It becomes the value of <code>yield from counter()</code>, so <code>final</code> is <code>2</code></span>
+      <span class="opt">The caller's <code>send(None)</code> returns <code>2</code> directly</span>
+      <span class="opt">It's lost: a generator's return value is always ignored</span>
+      
+    </div>
+  <h2>3 · Follow a different ending</h2>
+  <p>A subgenerator's <code>return</code> value is separate from the ordinary values it yields. A plain <code>for</code> loop over <code>counter()</code> would never see it; only <code>yield from</code> (or catching <code>StopIteration</code> and reading its <code>value</code>) collects it. After <code>desk</code> yields its final pair, one more <code>next(g)</code> would exhaust <code>desk</code> and raise <code>StopIteration</code>.</p>
+  <p>Now trace a fresh run that stops early: <code>g = desk()</code>, <code>next(g)</code>, <code>g.send(3)</code>, then <code>g.close()</code>. Delegation is still active, so closing the outer generator <strong>closes the inner one too</strong>: <code>GeneratorExit</code> is raised inside <code>counter</code> at its pause, its <code>finally</code> prints <code>counter closed</code>, and both generators end. The <code>("final", ...)</code> pair never appears, because <code>desk</code> never resumes past its <code>yield from</code>.</p>
+  <p>Cleanup code must accept that ending. If a generator <strong>yields</strong> while it's being closed, for example inside a <code>finally</code> that runs because of <code>GeneratorExit</code>, Python raises <code>RuntimeError: generator ignored GeneratorExit</code>. Release resources in <code>finally</code>, and let the generator finish.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A fresh <code>desk</code> is primed, sent <code>3</code>, then closed. Which of these appears?</p>
+      <span class="opt"><code>('final', 3)</code> and then <code>counter closed</code></span>
+      <span class="opt"><code>counter closed</code> only</span>
+      <span class="opt">Nothing: <code>close</code> skips <code>finally</code> blocks</span>
+      
+    </div>
+    <div class="q">
+      <p>A generator's <code>finally</code> block contains <code>yield "bye"</code>. What happens when the paused generator is closed?</p>
+      <span class="opt"><code>close()</code> returns <code>"bye"</code></span>
+      <span class="opt">The <code>yield</code> is skipped and the generator closes quietly</span>
+      <span class="opt"><code>close()</code> raises <code>RuntimeError</code>, because the generator ignored <code>GeneratorExit</code></span>
+      
+    </div>
+  <h2>4 · Worked example: one shift, two counts</h2>
+  <p>This <code>shift</code> generator delegates to <code>counter</code> <strong>twice</strong>: once for the morning, once for the evening. Each counter labels its totals and returns its final count. Predict all nine lines, especially where the two <code>close</code> lines appear, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one shift, two delegated counts
+def counter(label):
+    total = 0
+    try:
+        while True:
+            amount = yield f&quot;{label} {total}&quot;
+            if amount is None:
+                return total
+            total += amount
+    finally:
+        print(&quot;close&quot;, label)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#generator.send">Python 3.12 · Generator methods</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def shift():
+    morning = yield from counter(&quot;am&quot;)
+    evening = yield from counter(&quot;pm&quot;)
+    yield (&quot;day&quot;, morning, evening, morning + evening)
+
+g = shift()
+print(&quot;start&quot;, next(g))
+for amount in [3, 4, None, 5, None]:
+    print(&quot;send&quot;, amount, &quot;-&gt;&quot;, g.send(amount))
+g.close()
+print(&quot;done&quot;, g.gi_frame is None)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The first <code>None</code> finishes the morning counter: its <code>finally</code> prints <code>close am</code> <strong>during</strong> the <code>send</code> call, before <code>print</code> can show the result. <code>shift</code> stores <code>7</code> in <code>morning</code> and immediately enters the second <code>yield from</code>, so that same <code>send</code> returns the evening counter's first value, <code>pm 0</code>. The second <code>None</code> returns <code>5</code>, and <code>shift</code> yields the day's summary. After <code>close</code>, the generator has no frame left: <code>gi_frame</code> is <code>None</code>.</p>
+  <p>Now change the list to <code>[3, None, None]</code> and predict every line before you run it.</p>
+  <h2>5 · Generator methods on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In the desk contract, why does <code>next(g)</code> on a primed generator finish the count?</p>
+      <span class="opt"><code>next</code> always closes a generator</span>
+      <span class="opt"><code>next(g)</code> is the same as <code>g.send(None)</code>, and <code>None</code> is this contract's finish signal</span>
+      <span class="opt"><code>next</code> skips the <code>yield</code> and runs <code>return</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Call</th><th>What it does at the pause</th><th>What it returns</th></tr>
+    <tr><td><code>next(g)</code> / <code>g.send(None)</code></td><td>resumes; the <code>yield</code> expression gives <code>None</code></td><td>the next yielded value</td></tr>
+    <tr><td><code>g.send(value)</code></td><td>resumes; the <code>yield</code> expression gives <code>value</code></td><td>the next yielded value</td></tr>
+    <tr><td><code>g.throw(exc)</code></td><td>raises <code>exc</code> at the <code>yield</code></td><td>the next yielded value, if handled</td></tr>
+    <tr><td><code>g.close()</code></td><td>raises <code>GeneratorExit</code>; <code>finally</code> runs</td><td><code>None</code></td></tr>
+    <tr><td><code>x = yield from sub()</code></td><td>forwards all of the above to <code>sub</code></td><td><code>x</code> gets <code>sub</code>'s <code>return</code> value</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a value leaves at <code>yield</code> before a sent value comes back in, so prime first. While <code>yield from</code> is active, every <code>send</code>, <code>throw</code> and <code>close</code> goes to the subgenerator, and its <code>return</code> value goes to the delegator.</strong></p>
+  <p><strong>Independent practice</strong> Create a fresh <code>desk</code>, prime it, and throw a fictional <code>LookupError("shelf")</code> instead of <code>ValueError</code>. Catch it at the caller and record the order of the cleanup message and your handler's message; then try <code>next(g)</code> once more and record what happens. Repeat with a normal finish. Finally, compare this incremental counter with keeping every delivery in a list: give one reason to choose each, thinking about replaying earlier records and the memory needed during a long shift.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Draw the path of one sent integer through <code>desk</code> and <code>counter</code>. Distinguish the next yielded total from the value returned by the subgenerator when it completes.</strong> Save your answer to <code>submissions/lesson_079_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/reference/expressions.html#generator.send">Generator-iterator methods</a> in the Python language reference. Read <code>send</code>, <code>throw</code> and <code>close</code>, and the note on sending a non-<code>None</code> value to a just-started generator. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-030, a batch checkpoint generator, is due <strong>Wed Apr 14, 11:59 p.m. CT</strong>; its <code>batch</code> generator uses today's <code>send</code>, <code>return</code> and <code>finally</code>. On Mon Apr 12, continue with <a href="class_080.html">Lesson 080: group consecutive deliveries</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#generator.send">Python 3.12 · Generator methods</a></p>
+</div>
+
+
+</body></html>

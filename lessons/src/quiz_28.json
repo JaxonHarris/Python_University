@@ -1,0 +1,257 @@
+{
+ "pack": 28,
+ "title": "Defensive programming and release evidence",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Validation at the boundary": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Verification mechanisms": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7",
+   "Q8"
+  ],
+  "Release evidence": [
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Validating input",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Unpickling first",
+     "prompt": "Why is checking the resulting dictionary after unpickling an unknown file too late?",
+     "parts": [
+      {
+       "label": "What loading can do",
+       "check": "patterns",
+       "patterns": [
+        "code|execut|run|invoke|call"
+       ],
+       "sample": "Loading can execute code"
+      },
+      {
+       "label": "What to do instead",
+       "explain": true
+      }
+     ],
+     "model": "Reconstructing objects can execute code during `pickle.load` itself, before any check runs. Refuse untrusted pickles before deserialization and accept a data-only format such as JSON."
+    },
+    {
+     "id": "Q2",
+     "title": "A Boolean count",
+     "prompt": "A JSON object has the right fields but its `copies` value is `true`. Why can `isinstance(value, int)` give the wrong decision for an integer-only rule?",
+     "code": "import json\nvalue = json.loads('{\"branch\": \"Bay\", \"copies\": true}')[\"copies\"]\nprint(isinstance(value, int))",
+     "parts": [
+      {
+       "label": "Printed value",
+       "check": "exact",
+       "accept": [
+        "True"
+       ]
+      },
+      {
+       "label": "Correct check",
+       "check": "patterns",
+       "patterns": [
+        "type\\s*\\(.*\\)\\s*(is|==)\\s*int|exact type|bool"
+       ],
+       "sample": "type(value) is int"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "It prints `True`: JSON `true` decodes to `True`, and `bool` is a subclass of `int`. For an integer-only rule check the exact type, `type(value) is int` (or reject `bool` explicitly)."
+    },
+    {
+     "id": "Q3",
+     "title": "An apostrophe in a query",
+     "prompt": "A branch name contains an apostrophe. How should it enter a SQLite query, and what separate decision still belongs to application policy?",
+     "parts": [
+      {
+       "label": "How it enters the query",
+       "check": "patterns",
+       "patterns": [
+        "placeholder|parameter|bind|bound|\\?"
+       ],
+       "sample": "Bind it with a ? placeholder"
+      },
+      {
+       "label": "What policy still decides",
+       "explain": true
+      }
+     ],
+     "model": "Bind it as a parameter with a `?` placeholder. The application still validates that the name is a permitted branch (and the count's range) and authorizes the request."
+    }
+   ]
+  },
+  {
+   "title": "Choosing a verification mechanism",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Hash or encrypt",
+     "prompt": "Why should a service that only needs to verify passwords prefer an adaptive password hash to reversible encryption?",
+     "parts": [
+      {
+       "label": "Does verification need the original back?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b|not need|never|doesn|does not"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No: verification never needs the original password. An adaptive password hash such as Argon2id is one-way and adds adjustable work, while reversible storage means anyone holding the key can recover every password."
+    },
+    {
+     "id": "Q5",
+     "title": "Separate salts",
+     "prompt": "Two enrollment records use identical password inputs. What purpose does a separate random salt serve for each?",
+     "parts": [
+      {
+       "label": "Effect on the two records",
+       "check": "patterns",
+       "patterns": [
+        "differ|different|distinct|unique|not (the )?same|separat"
+       ],
+       "sample": "The two records differ"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Independent salts make the two records different even though the inputs match, which prevents straightforward reuse of precomputed results across records."
+    },
+    {
+     "id": "Q6",
+     "title": "Outdated parameters",
+     "prompt": "After a successful password verification, the library reports that the stored configuration is outdated. What is the next step? Contrast a mismatch.",
+     "parts": [
+      {
+       "label": "Next step",
+       "check": "patterns",
+       "patterns": [
+        "rehash|re-hash|hash .*again|new (hash|verifier|record)|replace|update"
+       ],
+       "sample": "Rehash the verified candidate and replace the record"
+      },
+      {
+       "label": "Contrast with a mismatch",
+       "explain": true
+      }
+     ],
+     "model": "Hash the verified candidate with the current settings and replace the record through the authorized update path. A mismatch denies access and must never authorize a replacement."
+    },
+    {
+     "id": "Q7",
+     "title": "What compare_digest proves",
+     "prompt": "Does a successful `compare_digest` call prove that a particular organization created either input? Explain its actual role.",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Its actual role",
+       "explain": true
+      }
+     ],
+     "model": "No. It compares two compatible values for equality while avoiding content-dependent early exit. It does not establish where either value came from."
+    },
+    {
+     "id": "Q8",
+     "title": "Recovering a report",
+     "prompt": "An archive owner must recover a report. Which property of authenticated encryption supports this need, and who must protect the key?",
+     "parts": [
+      {
+       "label": "Property",
+       "check": "patterns",
+       "patterns": [
+        "decrypt|recover|revers|read back|integrity"
+       ],
+       "sample": "An authorized key holder can decrypt it"
+      },
+      {
+       "label": "Who protects the key",
+       "check": "patterns",
+       "patterns": [
+        "owner|service|archive|key holder|administrator"
+       ],
+       "sample": "The service owner"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "It is reversible for an authorized key holder, who can decrypt and also verify integrity. The service owner must control key access, storage and rotation."
+    }
+   ]
+  },
+  {
+   "title": "Release evidence",
+   "questions": [
+    {
+     "id": "Q9",
+     "title": "A skipped indirect package",
+     "prompt": "A static checker has no open warnings. The lockfile contains an indirect package that was skipped by the dependency review. Can the release pass an exact-coverage policy?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. Source review does not establish advisory coverage for an unexamined indirect dependency, so coverage is incomplete."
+    },
+    {
+     "id": "Q10",
+     "title": "An incomplete scan",
+     "prompt": "The scanner returned no findings but stopped before completion. Give a decision and one item of evidence that would support reopening review.",
+     "parts": [
+      {
+       "label": "Decision",
+       "check": "patterns",
+       "patterns": [
+        "hold|block|reject|fail|not (approve|release|pass)|do not"
+       ],
+       "sample": "Hold"
+      },
+      {
+       "label": "Evidence to reopen review",
+       "explain": true
+      }
+     ],
+     "model": "Hold. Reopen review on an independently verified completed run on the intended target, preserving its coverage, findings and revision evidence."
+    }
+   ]
+  }
+ ]
+}

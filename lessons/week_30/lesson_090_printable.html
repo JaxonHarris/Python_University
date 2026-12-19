@@ -19,18 +19,82 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L090 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
+<div>
+  <p>Python University · Pack 30 · Lesson 090 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 090: Budget for service visibility</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_090_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Apr 26, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 089 (request context with <code>ContextVar</code>), Lesson 088 (gateway contracts) and Lesson 087 (limit concurrent tasks). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a log, a metric and a trace apart, and read a trace's spans by trace ID, span ID and parent span ID.</li>
+    <li>Compute a span's own time without double counting its children.</li>
+    <li>Follow trace context across a handoff by injecting and extracting a header, and spot a lost one.</li>
+    <li>Compare head and tail sampling, and explain why a separate failure count is still needed.</li>
+    <li>Estimate the retained volume of traces, and keep a disabled debug call from doing expensive work.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 089, what does <code>request_id.set(code)</code> return, and why reset it in <code>finally</code>? If a handler is awaited directly and never resets, what does the caller see afterwards?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: follow the slow request</h2>
+  <p>A desk request at Meridian takes 90 milliseconds. Inside it, a catalog lookup takes 60 milliseconds. Someone adds the two and reports 150 milliseconds of work. That's double counting: the 60 milliseconds happened <strong>during</strong> the 90, not after it.</p>
+  <p>Branch staff say the status page feels slow. Today you'll draw a trace of one request, estimate what it costs to keep such traces, and choose evidence that helps diagnose a delay without collecting private content, such as request bodies or patron details.</p>
+  <h2>1 · Connect operations</h2>
+  <p>Three kinds of evidence answer different questions:</p>
+  <ul>
+    <li>A <strong>log</strong> records an <strong>event</strong>: "catalog lookup failed for R2".</li>
+    <li>A <strong>metric</strong> <strong>summarizes</strong> measurements: the number of requests, or how many failed, per minute.</li>
+    <li>A <strong>trace</strong> <strong>connects</strong> the operations of one flow, such as one request passing from desk to catalog.</li>
+  </ul>
+  <p>A trace is made of <strong>spans</strong>. Each span describes one operation, with its timing and its own <strong>span ID</strong>. Related spans share a <strong>trace ID</strong>. A child span also records its <strong>parent's span ID</strong>, and that field is what shows direct ancestry: two spans with the same trace ID belong to the same flow, but only <code>child.parent == parent.span</code> says one is the direct child of the other. A request label alone, like the ID from Lesson 089, need not encode any of those relationships.</p>
+  <p>Here is one request as three invented span records. Each span's <strong>own</strong> time is its total minus its direct children's totals:</p>
+    <div>
+      <pre># Three spans from one desk request: who is whose parent, and where time went
+spans = [
+    {&quot;name&quot;: &quot;desk&quot;, &quot;trace&quot;: &quot;T7&quot;, &quot;span&quot;: &quot;S1&quot;, &quot;parent&quot;: None, &quot;ms&quot;: 90},
+    {&quot;name&quot;: &quot;catalog&quot;, &quot;trace&quot;: &quot;T7&quot;, &quot;span&quot;: &quot;S2&quot;, &quot;parent&quot;: &quot;S1&quot;, &quot;ms&quot;: 60},
+    {&quot;name&quot;: &quot;index&quot;, &quot;trace&quot;: &quot;T7&quot;, &quot;span&quot;: &quot;S3&quot;, &quot;parent&quot;: &quot;S2&quot;, &quot;ms&quot;: 25},
+]
+by_id = {s[&quot;span&quot;]: s for s in spans}
 
-<main>
-<h1>L090 · Budget for service visibility</h1>
-<p>Monday, Apr 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Follow the slow request</h2>
-<p>A desk request takes 90 milliseconds. The catalog lookup takes 60 milliseconds inside that request. Recall why adding parent and child durations can double count work. Today you will draw a trace, estimate the cost of observing it and choose evidence that helps diagnose a delay without collecting private content.</p>
-<h2>3–9 min · Connect operations</h2>
-<p>A log records an event. A metric summarizes measurements such as the number of requests. A trace connects operations for one flow. Each span describes an operation with timing and a span ID. Related spans share a trace ID. A child records its parent’s span ID. A request label alone need not encode those relationships.</p>
-<p>In OpenTelemetry a tracer provider supplies tracers. A tracer creates spans. A sampler helps decide which observations to record or export. Span processors can batch finished spans and pass them to an exporter. For this lesson, all traces are small invented records. No collector or external account is needed.</p>
-<h2>9–16 min · Calculate the cost</h2>
-<p>The service records one root span per request and a variable number of children. A teaching policy retains two named traces in full. Separately, a debug log would format an expensive detail. Predict how many spans are kept and whether formatting happens.</p>
+for s in spans:
+    children = [c[&quot;ms&quot;] for c in spans if c[&quot;parent&quot;] == s[&quot;span&quot;]]
+    own = s[&quot;ms&quot;] - sum(children)
+    parent = by_id[s[&quot;parent&quot;]][&quot;name&quot;] if s[&quot;parent&quot;] else &quot;-&quot;
+    print(f&#x27;{s[&quot;name&quot;]:8} parent={parent:8} total={s[&quot;ms&quot;]} own={own}&#x27;)
+
+print(&quot;sum of totals:&quot;, sum(s[&quot;ms&quot;] for s in spans))
+desk, catalog, index = spans
+print(&quot;index is a direct child of desk?&quot;, index[&quot;parent&quot;] == desk[&quot;span&quot;])</pre>
+      <div> </div>
+      
+    </div>
+  <p>Adding the totals gives 175 milliseconds for a request that took 90. <code>index</code> shares trace <code>T7</code> with <code>desk</code>, yet it is not desk's direct child: its parent is <code>S2</code>, the catalog span.</p>
+  <p>In <strong>OpenTelemetry</strong>, the common open standard for this, a <strong>tracer provider</strong> supplies <strong>tracers</strong>, and a tracer creates spans. A <strong>sampler</strong> helps decide which traces to record or export. <strong>Span processors</strong> can batch finished spans and pass them to an <strong>exporter</strong>, which sends them to a collector. In this lesson every trace is a small invented record: no collector or external account is needed.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Two spans share a trace ID. Which field shows that one is the direct child of the other?</p>
+      <span class="opt">The trace ID, since it is shared</span>
+      <span class="opt">The start times, since the child starts later</span>
+      <span class="opt">The child's parent span ID, which must equal the parent's span ID</span>
+      
+    </div>
+    <div class="q">
+      <p>A 90 ms desk span has one child, a 60 ms catalog span. How much time did the desk span spend outside its child?</p>
+      <span class="opt">30 ms</span>
+      <span class="opt">90 ms</span>
+      <span class="opt">150 ms</span>
+      
+    </div>
+  <h2>2 · Calculate the cost</h2>
+  <p>The service records one root span per request and a variable number of children. A teaching policy retains two named traces in full. Separately, a debug log would format an expensive detail. Predict how many spans are kept and whether the formatting happens.</p>
 <pre>import logging
 spans = {"T1": 3, "T2": 1, "T3": 4, "T4": 2}
 chosen = {"T1", "T4"}
@@ -44,18 +108,167 @@ def detail():
 if log.isEnabledFor(logging.DEBUG):
     log.debug("detail %s", detail())
 print(len(work))</pre>
-<p>The retained traces contain five of ten spans. Keeping half the traces need not preserve half the spans in another workload. Debug is disabled, so the guard skips the calculation. Passing detail() as a normal argument without the guard would evaluate it before the logger could decide.</p>
-<h2>16–22 min · Preserve the connection</h2>
-<p>When one service calls another, a propagator can inject the active trace context into outgoing headers. The receiving side extracts it and starts a related span. A background worker with no incoming context can accidentally start a separate trace. Inspect trace IDs and parent IDs around the handoff. Never treat a trace header as proof of authorization.</p>
-<p>Head sampling decides early, before the final outcome is known. Tail sampling can consider completed outcomes such as latency or failure, but needs buffering and processing. A rare error may be missed by an early decision. Plan a separate way to count every failure.</p>
-<h2>22–28 min · Make a budget</h2>
-<p>Imagine 1,000 requests with three spans each. Exactly 100 traces are kept and every retained span occupies 600 bytes before indexing. Calculate the raw retained volume. List two costs this estimate omits, including one that affects request latency.</p>
-<p>A blocking log destination can slow the request path. A queue can move delivery work to another thread, but it still needs capacity, a full-queue policy and shutdown handling. Propose one low-volume operational event and one sensitive field to exclude. State what would reveal dropped events.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A branch reports missing child spans and rising response time. Give one context check, one measurement of logging overhead and a sampling decision you could defend to a manager.</p>
-<p>Save your answer as <code>lesson_090_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first line prints <code>2 5 10</code>: two traces chosen, and they hold 3 + 2 = <strong>five</strong> of the ten spans. Keeping half the traces kept exactly half the spans here only by coincidence; in another workload the busy traces might be the ones kept, or skipped. Budget in <strong>spans</strong>, not traces.</p>
+  <p>The second line prints <code>0</code>. The logger's level is <code>INFO</code>, so <code>isEnabledFor(logging.DEBUG)</code> is <code>False</code>, and the guard skips the whole <code>log.debug(...)</code> line, including the call to <code>detail()</code>.</p>
+  <p>Why the guard? Python evaluates <strong>every argument before calling</strong> a function. <code>log.debug</code> can decide to discard the record, but only after it has been called, and by then its arguments already exist. <code>logging</code> does help a little: with <code>"detail %s"</code> and a separate argument, the <code>%</code> formatting happens only if the record is emitted. An f-string is formatted before the call, every time:</p>
+    <div>
+      <pre># What a disabled debug call still costs, with and without a guard
+import logging
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor">Python 3.12 · Logger.isEnabledFor</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+log = logging.Logger(&quot;desk&quot;, level=logging.INFO)
+calls = []
+
+class Detail:
+    def __str__(self):
+        calls.append(&quot;str&quot;)
+        return &quot;summary&quot;
+
+def detail():
+    calls.append(&quot;built&quot;)
+    return Detail()
+
+log.debug(&quot;detail %s&quot;, detail())               # argument built, never formatted
+print(calls)
+calls.clear()
+log.debug(f&quot;detail {detail()}&quot;)                # built and formatted up front
+print(calls)
+calls.clear()
+if log.isEnabledFor(logging.DEBUG):            # guard: nothing runs
+    log.debug(&quot;detail %s&quot;, detail())
+print(calls)</pre>
+      <div> </div>
+      
+    </div>
+  <p>With <code>%s</code>, <code>detail()</code> still ran, but <code>str()</code> never did. With the f-string, both ran for a message nobody will see. With the guard, neither ran. Use the guard when building the argument is itself expensive, and prefer <code>%s</code>-style arguments over f-strings in logging calls in general.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Debug logging is disabled. <code>log.debug("detail %s", detail())</code> runs without a guard. Does <code>detail()</code> run?</p>
+      <span class="opt">No: the logger sees the level and skips the arguments</span>
+      <span class="opt">Yes: arguments are evaluated before <code>log.debug</code> is even called</span>
+      <span class="opt">Only if <code>detail()</code> returns a string</span>
+      
+    </div>
+    <div class="q">
+      <p>In the same disabled logger, which call converts a <code>Detail</code> object to text?</p>
+      <span class="opt"><code>log.debug("detail %s", detail())</code></span>
+      <span class="opt">Neither: a disabled logger never formats anything</span>
+      <span class="opt"><code>log.debug(f"detail {detail()}")</code></span>
+      
+    </div>
+  <h2>3 · Preserve the connection</h2>
+  <p>When one service calls another, a <strong>propagator</strong> can <strong>inject</strong> the active trace context into the outgoing headers. The receiving side <strong>extracts</strong> it and starts its span with that context as the parent. If the header is lost, the receiver has nothing to extract and starts a <strong>new, separate trace</strong>. The same happens to a background worker that starts with no incoming context. So inspect trace IDs and parent IDs on both sides of every handoff.</p>
+  <p>Here a simplified header, in the spirit of the W3C <code>traceparent</code> header, carries the trace ID and the sender's span ID:</p>
+    <div>
+      <pre># Inject trace context into headers at the desk, extract it at the catalog
+import itertools
+
+ids = itertools.count(1)
+
+def start_span(name, parent=None):
+    trace = parent[&quot;trace&quot;] if parent else f&quot;T{next(ids)}&quot;
+    return {&quot;name&quot;: name, &quot;trace&quot;: trace, &quot;span&quot;: f&quot;S{next(ids)}&quot;,
+            &quot;parent&quot;: parent[&quot;span&quot;] if parent else None}
+
+def inject(span, headers):
+    headers[&quot;traceparent&quot;] = f&#x27;{span[&quot;trace&quot;]}-{span[&quot;span&quot;]}&#x27;
+
+def extract(headers):
+    if &quot;traceparent&quot; not in headers:
+        return None
+    trace, span = headers[&quot;traceparent&quot;].split(&quot;-&quot;)
+    return {&quot;trace&quot;: trace, &quot;span&quot;: span}
+
+desk = start_span(&quot;desk&quot;)
+for keep_header in (True, False):
+    headers = {&quot;accept&quot;: &quot;text/plain&quot;}
+    if keep_header:
+        inject(desk, headers)
+    lookup = start_span(&quot;catalog lookup&quot;, parent=extract(headers))
+    print(desk[&quot;trace&quot;], desk[&quot;span&quot;], &quot;-&gt;&quot;, lookup[&quot;trace&quot;], lookup[&quot;parent&quot;])</pre>
+      <div> </div>
+      
+    </div>
+  <p>With the header, the catalog span joined trace <code>T1</code> with parent <code>S2</code>, the desk span. Without it, the lookup started trace <code>T4</code> with no parent: both spans still exist, but nothing connects them, and the desk trace shows a <strong>missing child</strong>. That's the expected result when the header is lost.</p>
+  <p>Never treat a trace header as proof of <strong>authorization</strong>. Any caller can send one; it says which flow a request belongs to, not who may do what.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The catalog receives a request whose trace header was dropped on the way. What does its lookup span look like?</p>
+      <span class="opt">It joins the desk's trace, because both are part of the same request</span>
+      <span class="opt">It starts a new trace with no parent, so the desk trace shows a missing child</span>
+      <span class="opt">No span is recorded at all</span>
+      
+    </div>
+  <h2>4 · Worked example: a sampling budget</h2>
+  <p><strong>Head sampling</strong> decides early, when the trace starts, before its outcome is known. <strong>Tail sampling</strong> decides after the trace completes, so it can consider latency or failure, but it must <strong>buffer</strong> every trace until then, which costs memory and processing. Here 1,000 invented requests have three spans each, every kept span occupies 600 bytes before indexing, and five requests fail. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a retention budget, head sampling and the failures it misses
+SPAN_BYTES = 600
+failed = {7, 23, 41, 560, 868}
+requests = [{&quot;n&quot;: n, &quot;spans&quot;: 3, &quot;failed&quot;: n in failed} for n in range(1, 1001)]
+
+def report(label, kept):
+    spans = sum(r[&quot;spans&quot;] for r in kept)
+    caught = sum(r[&quot;failed&quot;] for r in kept)
+    print(f&quot;{label}: {len(kept)} traces, {spans} spans, {spans * SPAN_BYTES:,} bytes, &quot;
+          f&quot;{caught} of {len(failed)} failures&quot;)
+
+head = [r for r in requests if r[&quot;n&quot;] % 10 == 0]        # decided at the start
+report(&quot;head 1 in 10&quot;, head)
+
+tail = [r for r in requests if r[&quot;n&quot;] % 10 == 0 or r[&quot;failed&quot;]]   # decided at the end
+report(&quot;tail + errors&quot;, tail)
+
+failure_count = sum(r[&quot;failed&quot;] for r in requests)      # a metric counts them all
+print(&quot;failure counter:&quot;, failure_count)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Head sampling kept exactly 100 traces: 300 spans and 180,000 bytes of raw retained volume. It kept <strong>one</strong> failure, request 560, because the decision was made before anyone knew which requests would fail. One in ten traces kept does <strong>not</strong> mean one in ten failures kept: here it was one in five, and with rare errors it could easily be none.</p>
+  <p>The tail rule kept every failure for only 7,200 more bytes, but to do that it had to hold <strong>all 1,000</strong> traces until each finished. And the plain <strong>counter</strong> saw all five failures without storing a single span: plan a separate way, such as a metric, to count every failure, whatever the sampler keeps.</p>
+  <p>The 180,000 bytes also leave costs out. Indexing and storage overhead come on top; exporting spans uses CPU and network; tail sampling needs the buffer; and, on the <strong>request path</strong>, creating spans and writing logs add latency to every request, kept or not.</p>
+  <p>Now change the head rule to <code>r["n"] % 20 == 0</code>, and predict the first line before you run it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does tail sampling need that head sampling does not?</p>
+      <span class="opt">A trace ID on every span</span>
+      <span class="opt">A buffer that holds each trace until it completes, so the outcome can be judged</span>
+      <span class="opt">A collector that counts every failure</span>
+      
+    </div>
+  <h2>5 · Service visibility on one card</h2>
+  <p>A <strong>blocking</strong> log destination, such as a slow disk or network sink, can slow the request path, because the request waits while each record is written. A queue, such as Python's <code>QueueHandler</code> with a <code>QueueListener</code>, moves delivery work to another thread. It still needs a <strong>capacity</strong>, a <strong>policy</strong> for a full queue (drop or block, decided on purpose) and <strong>shutdown handling</strong> so queued records are flushed. Count dropped records, so that a gap in the logs is itself visible. Log low-volume operational events, such as "catalog unavailable", and exclude sensitive fields such as request bodies and card numbers.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>One in ten traces is kept by a decision at the start. Must one in ten failures be retained?</p>
+      <span class="opt">Yes: sampling is uniform, so every outcome is kept at the same rate</span>
+      <span class="opt">Yes, as long as there are more than ten failures</span>
+      <span class="opt">No: the decision is made before the outcome is known, so rare failures can be missed</span>
+      
+    </div>
+  <table>
+    <tr><th>Idea</th><th>What to remember</th></tr>
+    <tr><td>log, metric, trace</td><td>an event, a summary, a connected flow</td></tr>
+    <tr><td>trace ID</td><td>which flow a span belongs to</td></tr>
+    <tr><td>parent span ID</td><td>which span is its direct parent</td></tr>
+    <tr><td>own time</td><td>total minus direct children's totals</td></tr>
+    <tr><td>inject / extract</td><td>carry trace context through headers across a handoff</td></tr>
+    <tr><td>head / tail sampling</td><td>decide at the start / decide after the outcome, with buffering</td></tr>
+    <tr><td><code>isEnabledFor</code> guard</td><td>skip building an expensive argument for a disabled level</td></tr>
+    <tr><td><code>QueueHandler</code></td><td>moves delivery off the request path; needs capacity, a full-queue policy and shutdown</td></tr>
+  </table>
+  <p>The rule for the day: <strong>Connect spans by trace and parent IDs, budget retention in spans and bytes, count every failure separately from sampling, and never build expensive log arguments for a disabled level.</strong></p>
+  <p><strong>Independent practice</strong> Estimate the volume for your own small policy: 2,000 requests, four spans each, one in twenty traces kept, 500 bytes per span. Then write a check that takes a list of span records and reports any span whose parent ID names no span in the same trace. Finally, propose one low-volume operational event, one sensitive field to exclude, and the number you would watch to reveal dropped log records.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A branch reports missing child spans and rising response time. Give one context check, one measurement of logging overhead, and a sampling decision you could defend to a manager.</strong> Save your answer to <code>submissions/lesson_090_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor">Logger.isEnabledFor</a> in the <code>logging</code> documentation. Then read the section <a href="https://docs.python.org/3.12/howto/logging.html#optimization">Optimization</a> in the Logging HOWTO, which shows the same guard for expensive arguments. Pairs with Section 2.</p>
+  <p><strong>Coming up:</strong> HW-033, response envelope checks, is due <strong>Tue Apr 27, 11:59 p.m. CT</strong>. The Pack 30 lab, Meridian request context, and the Pack 30 quiz are on <strong>Sat Jul 24</strong>. Pack 31 starts on Tue Apr 27 with <a href="../week_31/class_091.html">Lesson 091: separate decisions from delivery</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor">Python 3.12 · Logger.isEnabledFor</a></p>
+</div>
+
+
+</body></html>

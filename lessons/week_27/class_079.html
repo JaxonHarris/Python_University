@@ -1,31 +1,120 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L079 · Send values through a generator</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L079 · Send values through a generator</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 27</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L079 · Send values through a generator</h1>
-<p>Friday, Apr 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Suspend a count</h2>
-<p>Meridian Library counts incoming returns. A branch wants the current total after each delivery, a way to reset it and a way to close the counter early. Recall why a generator can resume after yielding a value. Today you will trace data moving in both directions and identify which generator receives an exception.</p>
-<h2>3–9 min · Read both sides of yield</h2>
-<p>Calling a generator function creates an iterator. Its body begins when you advance it. In <code>count = yield total</code>, total travels out first. The generator pauses before assigning count. On resumption, the incoming value becomes the result of the yield expression.</p>
-<p>Use next or send(None) to reach the first yield. Sending a non-None value to a new generator raises TypeError because no yield is waiting for it. Once suspended, send resumes the generator and normally returns its next yielded value. Calling throw injects an exception at the pause. A handler there may recover and yield again.</p>
-<h2>9–16 min · Trace a delegated counter</h2>
-<p>The outer generator delegates to a counter. In this contract an integer adds to the total and None finishes the count. Predict the result of each operation, including the cleanup message.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 27 · Lesson 079 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 079: Send values through a generator</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_079_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Apr 9, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 078 (a class registry built with <code>__init_subclass__</code>), plus earlier work with iterators, generator functions with <code>yield</code>, and <code>try</code>/<code>except</code>/<code>finally</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Read <code>count = yield total</code> in two halves: what goes out, and what comes back in.</li>
+    <li>Prime a fresh generator with <code>next</code> or <code>send(None)</code>, and explain the <code>TypeError</code> you get otherwise.</li>
+    <li>Use <code>send</code>, <code>throw</code> and <code>close</code>, and predict what each call returns.</li>
+    <li>Trace <code>yield from</code>: which generator receives a sent value or a thrown exception, and where the subgenerator's <code>return</code> value ends up.</li>
+    <li>Explain why cleanup in <code>finally</code> must not <code>yield</code>.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;defin|class statement|class is created|creat|header|hook|when .*badge&quot;, &quot;false|two|separate|different|not the same|new&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 078, at what moment did the <code>formats</code> dictionary gain the <code>"badge"</code> entry? After <code>a = make("badge")</code> and <code>b = make("badge")</code>, what did <code>a is b</code> print, and why?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The dictionary changes when the <strong>class statement</strong> for <code>Badge</code> runs: the hook stores <code>formats["badge"] = Badge</code> at definition time, before any request. Two calls to <code>make("badge")</code> build <strong>two separate instances</strong>, so <code>a is b</code> is <strong>False</strong>; the registry stores the class, not a shared object.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a counter that waits</h2>
+  <p>Meridian Library counts incoming returns at the desk. A branch wants three things from one counter: the <strong>current total</strong> after each delivery, a way to <strong>reset</strong> it to zero, and a way to <strong>close</strong> it early at the end of a shift.</p>
+  <p>A generator already knows how to pause at <code>yield</code> and resume later, keeping its local variables. Until now, values only came <strong>out</strong> of a generator. Today you'll also send values <strong>in</strong>, inject an exception at the pause, and pass a whole conversation through a second generator with <code>yield from</code>.</p>
+  <h2>1 · Read both sides of yield</h2>
+  <p>Calling a generator function runs <strong>none</strong> of its body. It creates a generator object, an iterator, and the body starts only when you advance it. A <code>yield</code> used as an expression has two sides. Take <code>amount = yield total</code>:</p>
+  <ul>
+    <li>First, <code>total</code> travels <strong>out</strong> to the caller, as the result of <code>next(g)</code> or <code>g.send(...)</code>.</li>
+    <li>Then the generator <strong>pauses</strong>. <code>amount</code> is not assigned yet.</li>
+    <li>When the caller resumes it with <code>g.send(value)</code>, that <code>value</code> becomes the result of the <code>yield</code> expression, and only now is <code>amount</code> assigned. Resuming with <code>next(g)</code> is the same as <code>g.send(None)</code>.</li>
+  </ul>
+  <p>That gives the start-up rule: a brand-new generator is not paused at any <code>yield</code>, so there's nowhere to put a sent value. <code>g.send(3)</code> on a fresh generator raises <code>TypeError: can't send non-None value to a just-started generator</code>. <strong>Prime</strong> it first with <code>next(g)</code> or <code>g.send(None)</code>, which runs the body to the first <code>yield</code>.</p>
+  <p>Two more methods act on a paused generator:</p>
+  <ul>
+    <li><code>g.throw(exc)</code> raises <code>exc</code> <strong>at the paused <code>yield</code></strong>. If a handler there catches it and the generator reaches another <code>yield</code>, <code>throw</code> returns that newly yielded value. If nothing catches it, the exception comes back out of the <code>throw</code> call.</li>
+    <li><code>g.close()</code> raises <code>GeneratorExit</code> at the pause. <code>finally</code> blocks run, and the generator ends.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p><code>g</code> was just created from a generator function that starts with <code>value = yield 0</code>. What does <code>g.send(4)</code> do?</p>
+      <span class="opt">Runs to the first <code>yield</code>, stores 4 in <code>value</code>, and returns 0</span>
+      <span class="opt">Returns 4</span>
+      <span class="opt" data-correct="1">Raises <code>TypeError</code>: no <code>yield</code> is paused yet to receive the 4</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A primed generator is paused at <code>amount = yield total</code>, with <code>total</code> equal to 5. The caller runs <code>g.send(2)</code>. What is assigned to <code>amount</code>, and when?</p>
+      <span class="opt">5, as soon as <code>yield total</code> ran</span>
+      <span class="opt" data-correct="1">2, when <code>send</code> resumes the generator</span>
+      <span class="opt"><code>None</code>, because <code>send</code> only works with <code>next</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace a delegated counter</h2>
+  <p>The outer generator, <code>desk</code>, delegates to <code>counter</code> with <code>yield from</code>. The contract: an integer adds to the total, <code>ValueError</code> resets it, and <code>None</code> finishes the count. Predict all six printed lines, including where <code>counter closed</code> appears.</p>
 <pre>def counter():
     total = 0
     try:
@@ -50,43 +139,228 @@ print(g.throw(ValueError("reset")))
 print(g.send(2))
 print(g.send(None))
 g.close()</pre>
-<p>The first pause reports zero. The delivery raises the total to three. The reset is handled inside counter and yields zero again. After the next delivery the total is two. Finishing runs the inner finally before the outer generator yields its final pair. The final close ends the suspended outer generator.</p>
-<h2>16–22 min · Follow a different ending</h2>
-<p>When the subgenerator returns, yield from receives its return value. The return is separate from the ordinary values the subgenerator yields. After the final pair, another next would exhaust desk and raise StopIteration.</p>
-<p>Trace a fresh run that stops just after the first delivery using close. While delegation is active, closing the outer generator closes the inner generator too. GeneratorExit triggers cleanup. A generator that tries to yield during this shutdown can cause RuntimeError. Which message remains, and which final pair disappears?</p>
-<h2>22–28 min · Try an unhandled failure</h2>
-<p>Create a fresh desk and prime it. Throw a synthetic LookupError instead of ValueError. Catch it at the caller and record the order of cleanup and handling. Repeat with a normal finish. Explain why next after priming is a finish signal for this particular contract.</p>
-<p>Compare this incremental counter with retaining every delivery in a list. Give a reason to choose each approach. Think about replaying earlier records and the memory needed during a long shift.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Draw the path of one sent integer through desk and counter. Distinguish the next yielded total from the value returned by the subgenerator at completion.</p>
-<p>Save your answer as <code>lesson_079_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#generator.send">Python 3.12 · Generator methods</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_079_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Line by line:</p>
+  <ul>
+    <li><code>next(g)</code> starts <code>desk</code>, which immediately enters <code>counter</code>. The first pause reports <code>0</code>.</li>
+    <li><code>send(3)</code> passes <strong>through</strong> <code>desk</code> straight into <code>counter</code>, so the delivery raises the total to <code>3</code>, and the next <code>yield</code> reports it.</li>
+    <li><code>throw(ValueError("reset"))</code> is also forwarded to <code>counter</code>, the generator that is actually paused. Its inner handler sets the total to zero, <code>continue</code> loops back, and the next <code>yield</code> reports <code>0</code>. That <code>0</code> is what <code>throw</code> returns.</li>
+    <li><code>send(2)</code> brings the total to <code>2</code>.</li>
+    <li><code>send(None)</code> makes <code>counter</code> execute <code>return total</code>. Its <code>finally</code> runs first, printing <code>counter closed</code>. The return value, <code>2</code>, becomes the value of the whole <code>yield from</code> expression, so <code>final</code> is <code>2</code>, and <code>desk</code> yields <code>("final", 2)</code>.</li>
+    <li><code>g.close()</code> ends <code>desk</code>, paused at its last <code>yield</code>. <code>desk</code> has no <code>finally</code>, so nothing prints.</li>
+  </ul>
+  <p>Notice that <code>desk</code> never touches the integers. While delegation is active, <code>yield from</code> forwards every <code>send</code>, <code>throw</code> and <code>close</code> to the subgenerator, and passes every value the subgenerator yields back to the caller.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>g.throw(ValueError("reset"))</code> return in the trace above?</p>
+      <span class="opt">The <code>ValueError</code> object</span>
+      <span class="opt"><code>3</code>, the total before the reset</span>
+      <span class="opt" data-correct="1"><code>0</code>, the value <code>counter</code> yields after handling the exception</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>When <code>counter</code> executes <code>return total</code>, where does the <code>2</code> go?</p>
+      <span class="opt" data-correct="1">It becomes the value of <code>yield from counter()</code>, so <code>final</code> is <code>2</code></span>
+      <span class="opt">The caller's <code>send(None)</code> returns <code>2</code> directly</span>
+      <span class="opt">It's lost: a generator's return value is always ignored</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Follow a different ending</h2>
+  <p>A subgenerator's <code>return</code> value is separate from the ordinary values it yields. A plain <code>for</code> loop over <code>counter()</code> would never see it; only <code>yield from</code> (or catching <code>StopIteration</code> and reading its <code>value</code>) collects it. After <code>desk</code> yields its final pair, one more <code>next(g)</code> would exhaust <code>desk</code> and raise <code>StopIteration</code>.</p>
+  <p>Now trace a fresh run that stops early: <code>g = desk()</code>, <code>next(g)</code>, <code>g.send(3)</code>, then <code>g.close()</code>. Delegation is still active, so closing the outer generator <strong>closes the inner one too</strong>: <code>GeneratorExit</code> is raised inside <code>counter</code> at its pause, its <code>finally</code> prints <code>counter closed</code>, and both generators end. The <code>("final", ...)</code> pair never appears, because <code>desk</code> never resumes past its <code>yield from</code>.</p>
+  <p>Cleanup code must accept that ending. If a generator <strong>yields</strong> while it's being closed, for example inside a <code>finally</code> that runs because of <code>GeneratorExit</code>, Python raises <code>RuntimeError: generator ignored GeneratorExit</code>. Release resources in <code>finally</code>, and let the generator finish.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A fresh <code>desk</code> is primed, sent <code>3</code>, then closed. Which of these appears?</p>
+      <span class="opt"><code>('final', 3)</code> and then <code>counter closed</code></span>
+      <span class="opt" data-correct="1"><code>counter closed</code> only</span>
+      <span class="opt">Nothing: <code>close</code> skips <code>finally</code> blocks</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>A generator's <code>finally</code> block contains <code>yield "bye"</code>. What happens when the paused generator is closed?</p>
+      <span class="opt"><code>close()</code> returns <code>"bye"</code></span>
+      <span class="opt">The <code>yield</code> is skipped and the generator closes quietly</span>
+      <span class="opt" data-correct="1"><code>close()</code> raises <code>RuntimeError</code>, because the generator ignored <code>GeneratorExit</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: one shift, two counts</h2>
+  <p>This <code>shift</code> generator delegates to <code>counter</code> <strong>twice</strong>: once for the morning, once for the evening. Each counter labels its totals and returns its final count. Predict all nine lines, especially where the two <code>close</code> lines appear, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: one shift, two delegated counts
+def counter(label):
+    total = 0
+    try:
+        while True:
+            amount = yield f"{label} {total}"
+            if amount is None:
+                return total
+            total += amount
+    finally:
+        print("close", label)
+
+def shift():
+    morning = yield from counter("am")
+    evening = yield from counter("pm")
+    yield ("day", morning, evening, morning + evening)
+
+g = shift()
+print("start", next(g))
+for amount in [3, 4, None, 5, None]:
+    print("send", amount, "-&gt;", g.send(amount))
+g.close()
+print("done", g.gi_frame is None)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The first <code>None</code> finishes the morning counter: its <code>finally</code> prints <code>close am</code> <strong>during</strong> the <code>send</code> call, before <code>print</code> can show the result. <code>shift</code> stores <code>7</code> in <code>morning</code> and immediately enters the second <code>yield from</code>, so that same <code>send</code> returns the evening counter's first value, <code>pm 0</code>. The second <code>None</code> returns <code>5</code>, and <code>shift</code> yields the day's summary. After <code>close</code>, the generator has no frame left: <code>gi_frame</code> is <code>None</code>.</p>
+  <p>Now change the list to <code>[3, None, None]</code> and predict every line before you run it.</p>
+  <h2>5 · Generator methods on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>In the desk contract, why does <code>next(g)</code> on a primed generator finish the count?</p>
+      <span class="opt"><code>next</code> always closes a generator</span>
+      <span class="opt" data-correct="1"><code>next(g)</code> is the same as <code>g.send(None)</code>, and <code>None</code> is this contract's finish signal</span>
+      <span class="opt"><code>next</code> skips the <code>yield</code> and runs <code>return</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Call</th><th>What it does at the pause</th><th>What it returns</th></tr>
+    <tr><td><code>next(g)</code> / <code>g.send(None)</code></td><td>resumes; the <code>yield</code> expression gives <code>None</code></td><td>the next yielded value</td></tr>
+    <tr><td><code>g.send(value)</code></td><td>resumes; the <code>yield</code> expression gives <code>value</code></td><td>the next yielded value</td></tr>
+    <tr><td><code>g.throw(exc)</code></td><td>raises <code>exc</code> at the <code>yield</code></td><td>the next yielded value, if handled</td></tr>
+    <tr><td><code>g.close()</code></td><td>raises <code>GeneratorExit</code>; <code>finally</code> runs</td><td><code>None</code></td></tr>
+    <tr><td><code>x = yield from sub()</code></td><td>forwards all of the above to <code>sub</code></td><td><code>x</code> gets <code>sub</code>'s <code>return</code> value</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a value leaves at <code>yield</code> before a sent value comes back in, so prime first. While <code>yield from</code> is active, every <code>send</code>, <code>throw</code> and <code>close</code> goes to the subgenerator, and its <code>return</code> value goes to the delegator.</strong></p>
+  <p><strong>Independent practice</strong> Create a fresh <code>desk</code>, prime it, and throw a fictional <code>LookupError("shelf")</code> instead of <code>ValueError</code>. Catch it at the caller and record the order of the cleanup message and your handler's message; then try <code>next(g)</code> once more and record what happens. Repeat with a normal finish. Finally, compare this incremental counter with keeping every delivery in a list: give one reason to choose each, thinking about replaying earlier records and the memory needed during a long shift.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Draw the path of one sent integer through <code>desk</code> and <code>counter</code>. Distinguish the next yielded total from the value returned by the subgenerator when it completes.</strong> Save your answer to <code>submissions/lesson_079_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/reference/expressions.html#generator.send">Generator-iterator methods</a> in the Python language reference. Read <code>send</code>, <code>throw</code> and <code>close</code>, and the note on sending a non-<code>None</code> value to a just-started generator. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-030, a batch checkpoint generator, is due <strong>Wed Apr 14, 11:59 p.m. CT</strong>; its <code>batch</code> generator uses today's <code>send</code>, <code>return</code> and <code>finally</code>. On Mon Apr 12, continue with <a href="class_080.html">Lesson 080: group consecutive deliveries</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#generator.send">Python 3.12 · Generator methods</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "079";
+  const traces = ["start am 0\nsend 3 -> am 3\nsend 4 -> am 7\nclose am\nsend None -> pm 0\nsend 5 -> pm 5\nclose pm\nsend None -> ('day', 7, 5, 12)\ndone True\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L079", "at": 79, "total": 147, "pack": 27, "guide": "lessons/week_27/README.md", "prev": {"short": "L078", "title": "L078 · Register and build a formatter", "path": "lessons/week_26/class_078.html"}, "next": {"short": "L080", "title": "L080 · Group consecutive deliveries", "path": "lessons/week_27/class_080.html"}, "task": {"short": "Homework HW-029", "path": "lessons/week_26/hw_029.py"}} replaced by that lesson's place in the course. */

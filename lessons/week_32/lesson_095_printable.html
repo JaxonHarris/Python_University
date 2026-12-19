@@ -19,18 +19,55 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L095 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L095 · Normalize equivalent records</h1>
-<p>Monday, May 3, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · What must stay the same?</h2>
-<p>A branch reports two desks free. Its replacement reader reports six desks with four held. Recall why the sign cannot safely interpret an absent field as zero. Today you will convert both formats to a single value and test whether the results agree.</p>
-<h2>3–9 min · Pick one internal meaning</h2>
-<p>Normalization turns different representations into a common form. Store a free count so the service can still distinguish one free desk from many. Reducing both to a yes or no at ingestion would hide some conversion mistakes. Preserve the public labels by applying the same policy after conversion.</p>
-<p>A data class gives the count a name and generates value comparisons between instances of the same class. The frozen setting prevents ordinary reassignment of fields. Type annotations describe the intended values. Validation still belongs at the boundary.</p>
-<h2>9–16 min · Convert a pair of valid inputs</h2>
-<p>The example assumes the version and all required fields were already checked and every count is an exact nonnegative integer. Predict what the equality operator compares.</p>
+<div>
+  <p>Python University · Pack 32 · Lesson 095 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 095: Normalize equivalent records</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_095_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon May 3, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 094 (recognizing a feed version), Lesson 091 (separating decisions from delivery) and Lesson 093 (limiting the public response). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Convert two record formats into one internal value, a free count.</li>
+    <li>Explain why keeping a count is safer than reducing everything to yes or no at intake.</li>
+    <li>Use a frozen data class, and say what it does and does not guarantee.</li>
+    <li>Tell value equality (<code>==</code>) apart from identity (<code>is</code>) for data class instances.</li>
+    <li>Write a count guard that rejects <code>False</code>, <code>1.0</code> and negative numbers but accepts zero.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 094, what did <code>complete</code> return for <code>{"version": 1, "free": None}</code>, and which check was needed to reject it?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: what must stay the same?</h2>
+  <p>The Bay branch's old reader reports <strong>two desks free</strong>. Its replacement reports <strong>six desks with four held</strong>. These describe the same situation, and the sign must say the same thing for both. Recall from Lesson 094 why the sign can't read an absent <code>free</code> field as zero: zero means <em>full</em>, while absent means <em>no observation</em>, and mixing them up shows a wrong answer with full confidence.</p>
+  <p>Today you'll convert both formats to a single value, then test whether the results agree.</p>
+  <h2>1 · Pick one internal meaning</h2>
+  <p><strong>Normalization</strong> turns different representations into a common form. Pick the form carefully. Store a <strong>free count</strong>, not a yes-or-no answer. If both formats were reduced to "space or not" at intake, a converter that computed 9 free desks instead of 1 would still say "space", and the mistake would be invisible. A count keeps the evidence. The public labels stay the same because the same policy runs <strong>after</strong> conversion.</p>
+  <p>A <strong>data class</strong> gives the count a name. <code>@dataclass</code> writes <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code> for you, and the generated <code>__eq__</code> compares field values between instances of the <strong>same class</strong>. <code>Snapshot(2) == 2</code> is <code>False</code>: a bare number is not a snapshot.</p>
+  <p><code>frozen=True</code> makes ordinary assignment to a field, such as <code>snap.free = 5</code>, raise <code>FrozenInstanceError</code>, a subclass of <code>AttributeError</code>. That protects against accidental edits. It isn't a security barrier, and it does no validation.</p>
+  <p><strong>Type annotations</strong> such as <code>free: int</code> describe the intended values. The generated <code>__init__</code> does <strong>not</strong> check them: <code>Snapshot("4")</code> is created without complaint. Validation still belongs at the boundary, in your own code.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Does a frozen data class with <code>free: int</code> reject <code>Snapshot("4")</code> during ordinary generated initialization?</p>
+      <span class="opt">Yes: the annotation makes <code>__init__</code> raise <code>TypeError</code></span>
+      <span class="opt">Yes: <code>frozen=True</code> refuses values of the wrong type</span>
+      <span class="opt">No: freezing limits later assignment, and the annotation alone doesn't validate</span>
+      
+    </div>
+    <div class="q">
+      <p><code>snap = Snapshot(2)</code>. What does <code>snap.free = 3</code> do?</p>
+      <span class="opt">Raises <code>FrozenInstanceError</code></span>
+      <span class="opt">Changes <code>free</code> to 3</span>
+      <span class="opt">Creates a new <code>Snapshot(3)</code> and leaves <code>snap</code> alone</span>
+      
+    </div>
+  <h2>2 · Convert a pair of valid inputs</h2>
+  <p>The example assumes the version and all required fields were already checked and every count is an exact nonnegative integer. Predict what the equality operator compares.</p>
 <pre>from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -49,16 +86,114 @@ a = direct(2)
 b = from_holds(6, 4)
 print(a == b, a is b)
 print(from_holds(3, 3).free)</pre>
-<p>The instances compare equal yet occupy different objects. All three desks held yields zero free. Rejecting holds above capacity prevents a damaged snapshot from being silently treated as a legitimate full branch.</p>
-<h2>16–22 min · Test the assumptions</h2>
-<p>For each free count from zero through three, draw two different valid pairs of capacity and held that imply that count. Change both members of a pair by adding one. Verify that free stays constant. Now imagine held represents reservations for groups of varying sizes. Which line would still execute but lose its meaning?</p>
-<h2>22–28 min · Add a guard</h2>
-<p>Write a small validator for an incoming count. Check it with False, 1.0, minus one and zero. Use it before either conversion. Decide how to hand the normalized value to the original classifier that expects a dictionary with a free field. Keep unrelated fields out of that dictionary.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give two inputs that lead to the same public label yet different normalized counts. Which comparison would expose that difference?</p>
-<p>Save your answer as <code>lesson_095_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>It prints <code>True False</code> and then <code>0</code>. <code>a</code> and <code>b</code> are two separately created objects, so <code>a is b</code> is <code>False</code>. But the generated <code>__eq__</code> compares their <code>free</code> fields, 2 and 2, so <code>a == b</code> is <code>True</code>. With all three desks held, <code>from_holds(3, 3)</code> gives zero free: each held desk consumes one place.</p>
+  <p><code>from_holds</code> <strong>rejects</strong> holds above capacity instead of clamping the result to zero. Five holds on three desks is not a full branch; it's a damaged snapshot, perhaps a double-counted hold. Returning <code>Snapshot(0)</code> would make it look like a legitimate full branch, and nobody would investigate.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A feed reports capacity 8 and held 8. What does <code>from_holds(8, 8).free</code> return?</p>
+      <span class="opt">It raises <code>ValueError</code>, because no desks remain</span>
+      <span class="opt"><code>0</code>: each held desk consumes one of the eight places</span>
+      <span class="opt"><code>8</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Two independently created <code>Snapshot(4)</code> objects compare equal. Must they be identical (<code>is</code>)?</p>
+      <span class="opt">Yes: equal frozen objects are always the same object</span>
+      <span class="opt">No: <code>==</code> compares field values, while <code>is</code> tests whether they are the same object</span>
+      <span class="opt">Yes, because <code>frozen=True</code> caches instances</span>
+      
+    </div>
+    <div class="q">
+      <p>Why does <code>from_holds(3, 5)</code> raise instead of returning <code>Snapshot(0)</code>?</p>
+      <span class="opt">Because a <code>Snapshot</code> can't hold zero</span>
+      <span class="opt">Clamping would hide a corrupt snapshot as a legitimate full branch</span>
+      <span class="opt">Because subtraction can't produce a negative <code>int</code></span>
+      
+    </div>
+  <h2>3 · Test the assumptions</h2>
+  <p>For each free count from 0 through 3, write two different valid <code>(capacity, held)</code> pairs that give it. For example, free 1 comes from <code>(1, 0)</code> and from <code>(4, 3)</code>. Now add one to <strong>both</strong> members of any pair, such as <code>(4, 3)</code> becoming <code>(5, 4)</code>. Free stays the same, because the extra desk and the extra hold cancel out. That's a property you can test for many pairs, not just one example.</p>
+  <p>Now imagine that <code>held</code> means <strong>reservations for groups of varying sizes</strong>, so one hold might block three desks. The line <code>capacity - held</code> would still execute and still return an <code>int</code>, but it would lose its meaning: it would subtract groups from desks. No error appears. That's why the contract says each held desk consumes <strong>exactly one</strong> place, and why a contract change needs a version change.</p>
+  <h2>4 · Worked example: guard, normalize, then reuse the old classifier</h2>
+  <p><code>count</code> is a small guard for one incoming count. Both converters use it. The last part hands normalized values to the Pack 31 classifier, which expects a dictionary with a <code>free</code> field. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: guard, normalize, then reuse the old classifier
+from dataclasses import dataclass, FrozenInstanceError
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass">Python 3.12 · Data classes</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+@dataclass(frozen=True)
+class Snapshot:
+    free: int
+
+def count(value):
+    if type(value) is not int or value &lt; 0:
+        raise ValueError(f&quot;invalid count {value!r}&quot;)
+    return value
+
+def direct(free):
+    return Snapshot(count(free))
+
+def from_holds(capacity, held):
+    capacity, held = count(capacity), count(held)
+    if held &gt; capacity:
+        raise ValueError(&quot;inconsistent snapshot&quot;)
+    return Snapshot(capacity - held)
+
+for value in (False, 1.0, -1, 0):
+    try:
+        print(repr(value), &quot;-&gt;&quot;, count(value))
+    except ValueError as error:
+        print(repr(value), &quot;-&gt;&quot;, error)
+
+print(Snapshot(&quot;4&quot;), Snapshot(4) == 4)
+snap = from_holds(6, 4)
+try:
+    snap.free = 5
+except FrozenInstanceError as error:
+    print(type(error).__name__, error)
+
+def classify(row):
+    # The Pack 31 classifier: it expects a dict with a free field
+    return &quot;space&quot; if row[&quot;free&quot;] else &quot;full&quot;
+
+one, nine = direct(1), from_holds(12, 3)
+print(classify({&quot;free&quot;: one.free}), classify({&quot;free&quot;: nine.free}))
+print(one == nine, one == direct(1), one is direct(1))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The guard rejects <code>False</code> (its type is <code>bool</code>), <code>1.0</code> (a <code>float</code>) and <code>-1</code>, and accepts zero. <code>Snapshot("4")</code> is created anyway, because the generated initializer doesn't check annotations, which is why <code>direct</code> and <code>from_holds</code> call <code>count</code> first. <code>Snapshot(4) == 4</code> is <code>False</code>: equality only compares snapshots with snapshots. Assigning to a field of a frozen instance raises.</p>
+  <p>The classifier gets a fresh dictionary with <strong>only</strong> the <code>free</code> field, so unrelated fields stay out of it, as in Lesson 093. One free desk and nine free desks both produce <code>space</code>, the same public label. Comparing the normalized snapshots exposes the difference: <code>one == nine</code> is <code>False</code>. Equal snapshots made separately are still distinct objects.</p>
+  <p>Now call <code>from_holds(True, 0)</code> and <code>from_holds(4, 4.0)</code> in a scratch copy, and predict the error message for each.</p>
+  <h2>5 · Normalization on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Old feed <code>free=1</code>; new feed <code>capacity=12, held=3</code>. Both signs say "space". Which comparison exposes the difference?</p>
+      <span class="opt"><code>classify(old_row) == classify(new_row)</code></span>
+      <span class="opt"><code>direct(1) == from_holds(12, 3)</code>, which is <code>False</code></span>
+      <span class="opt"><code>direct(1) is from_holds(12, 3)</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it does</th></tr>
+    <tr><td><code>@dataclass(frozen=True)</code></td><td>generates <code>__init__</code>, <code>__repr__</code> and <code>__eq__</code>; blocks ordinary field assignment</td></tr>
+    <tr><td><code>free: int</code></td><td>describes the intended type; not checked at runtime</td></tr>
+    <tr><td><code>a == b</code></td><td>compares field values of two snapshots</td></tr>
+    <tr><td><code>a is b</code></td><td>asks whether they are the same object</td></tr>
+    <tr><td><code>count(value)</code></td><td>rejects <code>bool</code>, <code>float</code> and negatives; accepts zero</td></tr>
+    <tr><td><code>from_holds(capacity, held)</code></td><td>rejects <code>held &gt; capacity</code> instead of clamping</td></tr>
+  </table>
+  <p>The rule for the day: <strong>normalize both formats into one validated count, compare the counts rather than the labels, and keep validation at the boundary, because annotations and freezing don't do it for you.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>unittest</code> test that checks the "add one to both" property for every valid pair with capacity 0 through 5, using <code>from_holds</code>. Add tests that <code>count</code> rejects <code>False</code>, <code>1.0</code> and <code>-1</code> and accepts <code>0</code>. Then write <code>to_row(snap)</code> that returns <code>{"free": snap.free}</code> and a test that its result has exactly one key.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give two inputs that lead to the same public label yet different normalized counts. Which comparison would expose that difference?</strong> Save your answer to <code>submissions/lesson_095_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass">Data classes</a>, the <code>@dataclass</code> decorator. Find the <code>eq</code> and <code>frozen</code> parameters, and the sentence saying <code>__eq__</code> compares instances "as if it were a tuple of its fields". Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-035, versioned shelf counts, is due <strong>Wed May 5, 11:59 p.m. CT</strong>. On Tue May 4, finish the pack with <a href="class_096.html">Lesson 096: compare before switching</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass">Python 3.12 · Data classes</a></p>
+</div>
+
+
+</body></html>

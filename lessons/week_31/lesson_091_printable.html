@@ -19,18 +19,76 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L091 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
+<div>
+  <p>Python University · Pack 31 · Lesson 091 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 091: Separate decisions from delivery</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_091_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Apr 27, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 090 (budgeting for service visibility), Lesson 035 (repeatable tests) and Lesson 030 (raising and catching exceptions). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Split a service into a reader, a policy and a presenter, and say which one owns a given change.</li>
+    <li>Write a policy as a pure function: its result depends only on its arguments, and it touches nothing outside.</li>
+    <li>Turn a hidden input, such as today's date from a global clock, into an explicit argument.</li>
+    <li>Explain why an exact type check is needed to keep <code>True</code> and <code>False</code> out of a count.</li>
+    <li>Find the smallest test that catches a wrong comparison, and say what a passing policy test cannot prove.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 090, the logger was set to INFO and <code>log.debug("detail %s", detail())</code> sat behind <code>if log.isEnabledFor(logging.DEBUG):</code>. How many times did <code>detail()</code> run? What would change if you removed the guard?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: the wasted trip</h2>
+  <p>Meridian's Bay branch display says a study desk is free, but every desk is reserved, and a visitor makes a wasted trip. Before you read on, write down two plausible causes.</p>
+  <p>Here are three: the <strong>data</strong> was wrong or stale (the source still listed a released hold), the <strong>rule</strong> was wrong (it treated "all held" as "space"), or the <strong>display</strong> was wrong (it showed the right answer with the wrong words). None of them needs the visitor's name to diagnose: you need the counts, the rule and the words on the sign. Today you'll pull the rule out on its own, so you can test it without a display, a file or a person.</p>
+  <h2>1 · Draw the boundary</h2>
+  <p>Split the service into three parts that change for different reasons:</p>
+  <ul>
+    <li>The <strong>reader</strong> obtains a snapshot of the counts. Switching from a file to an in-memory table changes the reader, and nothing else, as long as it delivers the same values.</li>
+    <li>The <strong>policy</strong> decides whether an unreserved desk remains. A new reservation rule changes the policy.</li>
+    <li>The <strong>presenter</strong> turns the decision into words. Translating the sign changes the presenter.</li>
+  </ul>
+  <p>Write the policy's <strong>contract</strong> before its code. The inputs are whole, nonnegative counts: <code>total</code> desks and <code>held</code> active holds. Each hold reserves exactly one desk, and holds can't exceed desks. The result is a Boolean. Inconsistent counts <strong>raise an error</strong>, so the caller can mark the snapshot unusable instead of showing a guess. A valid zero and a missing count mean different things: zero holds is a fact, while a missing count is no observation at all.</p>
+  <p>A <strong>pure function</strong> depends only on its arguments and changes nothing outside itself: no printing, no files, no clock. A rule that quietly reads today's date from a global clock is not pure, because the same call gives different answers on different days. Make the date an argument instead, and yesterday's decision becomes reproducible.</p>
+    <div>
+      <pre>import datetime
 
-<main>
-<h1>L091 · Separate decisions from delivery</h1>
-<p>Tuesday, Apr 27, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The wasted trip</h2>
-<p>Meridian’s Bay branch advertises a desk when all its desks are reserved. A visitor makes a wasted trip. Identify two plausible causes. Which can you diagnose without seeing the visitor’s name? Today you will isolate one business rule and test it independently of the display.</p>
-<h2>3–9 min · Draw the boundary</h2>
-<p>A reader obtains a snapshot. A policy determines whether an unreserved desk remains. A presenter turns the result into words. These parts change for different reasons. Switching from a file to memory changes the reader. A new reservation rule changes the policy. Translating the sign changes the presenter.</p>
-<p>Write the policy contract first. Inputs are nonnegative whole counts for total desks and active holds. Each hold reserves one desk. Holds cannot exceed desks. The result is a Boolean. Inconsistent counts must raise an error so a caller can mark the snapshot unusable. A valid zero and a missing count have different meanings.</p>
-<h2>9–16 min · Trace a pure function</h2>
-<p>Predict both lines. Circle each operation that interacts with the outside world.</p>
+def closed_now():
+    # Hidden input: the answer depends on when you run it
+    return datetime.date.today().weekday() == 6
+
+def closed_on(weekday):
+    # Explicit input: Monday is 0, Sunday is 6
+    return weekday == 6
+
+print([closed_on(day) for day in (5, 6)])
+print(closed_on(6) == closed_on(6))</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>closed_now()</code> is never called here, and that's the point: its result can't be written in the output block, because it depends on the day you run it. <code>closed_on</code> gives the same answer for the same argument every time.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Meridian moves the counts from a file to an in-memory table with the same data contract. Which part changes first?</p>
+      <span class="opt">The policy, because the data now comes from somewhere else</span>
+      <span class="opt">The reader: the policy still receives the same values</span>
+      <span class="opt">The presenter, because the sign must be rebuilt</span>
+      
+    </div>
+    <div class="q">
+      <p>A rule calls the global clock to find today's weekday. What makes yesterday's decision reproducible?</p>
+      <span class="opt">Running the rule again tomorrow at the same time</span>
+      <span class="opt">Logging the rule's result</span>
+      <span class="opt">Passing the date (or weekday) to the rule as an argument</span>
+      
+    </div>
+  <h2>2 · Trace a pure function</h2>
+  <p>Predict both lines. Circle each operation that interacts with the outside world.</p>
 <pre>def walk_in(total, held):
     if any(type(n) is not int for n in (total, held)):
         raise ValueError("invalid count")
@@ -40,16 +98,103 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 
 for pair in [(3, 2), (3, 3)]:
     print(pair, walk_in(*pair))</pre>
-<p>One free desk gives True. Equality gives False. The loop prints, while the function depends only on the supplied counts and leaves its environment unchanged. An exact type check intentionally excludes Boolean values, which otherwise participate in integer comparisons.</p>
-<h2>16–22 min · Find the missing test</h2>
-<p>A colleague changes the last comparison to greater than or equal. Write the smallest valid counterexample. Now replace the consistency check with a check for negative numbers alone. Find an input that would slip through. Explain why counting such an input as a full branch would conceal a data problem.</p>
-<h2>22–28 min · Prepare a change request</h2>
-<p>The director wants to reserve one additional desk for maintenance whenever a branch has at least five desks. Sketch a revised rule and work through totals of four and five with one free desk. Would the reader need to change? What if the rule depended on a maintenance flag available only in the source?</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name the owner of each change for a new data store, a revised eligibility rule and a translated sign. State one limitation of a passing policy test.</p>
-<p>Save your answer as <code>lesson_091_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>It prints <code>(3, 2) True</code> and then <code>(3, 3) False</code>. One free desk gives <code>True</code>; equality means every desk is held, so <code>False</code>. The only outside interaction is the <code>print</code> in the loop. The function itself reads nothing but its two arguments and changes nothing.</p>
+  <p>Why the exact check <code>type(n) is not int</code>? In Python, <code>bool</code> is a <strong>subclass</strong> of <code>int</code>: <code>True == 1</code> and <code>False == 0</code>, and <code>isinstance(True, int)</code> is <code>True</code>. So a comparison like <code>0 &lt;= held</code> happily accepts <code>False</code>, and <code>walk_in(True, 0)</code> would return <code>True</code> without the type check. A Boolean in a count field almost always means a bug upstream, such as a flag in the wrong column, so this contract rejects it. <code>type(True)</code> is <code>bool</code>, not <code>int</code>, so the exact check catches it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>walk_in(3, False)</code> do?</p>
+      <span class="opt">Returns <code>True</code>, because <code>False</code> counts as zero holds</span>
+      <span class="opt">Raises <code>ValueError("invalid count")</code></span>
+      <span class="opt">Raises <code>TypeError</code>, because <code>bool</code> and <code>int</code> can't be compared</span>
+      
+    </div>
+    <div class="q">
+      <p>Without the first <code>if</code> block, what would <code>walk_in(True, 0)</code> return?</p>
+      <span class="opt"><code>True</code>: <code>True</code> behaves as 1 and <code>False</code> would behave as 0 in comparisons</span>
+      <span class="opt"><code>False</code>, because <code>True</code> is not a number</span>
+      <span class="opt">It would raise <code>TypeError</code> at the comparison</span>
+      
+    </div>
+  <h2>3 · Find the missing test</h2>
+  <p>A colleague changes the last line to <code>return total &gt;= held</code>. Write the smallest valid counterexample before you read on.</p>
+  <p>Every valid pair has <code>held &lt;= total</code>, so <code>total &gt;= held</code> is <strong>always</strong> <code>True</code>: the mutant says "space" even when every desk is held. The smallest valid input that exposes it is <code>(0, 0)</code>: a branch with no desks and no holds, where the right answer is <code>False</code>. Any equal pair, such as <code>(3, 3)</code>, works too. A test suite with only "one free desk" cases passes for both versions, so the <strong>boundary</strong> case is the one that matters.</p>
+  <p>Now imagine replacing the consistency check with a check for negative numbers alone. The input <code>(2, 3)</code> slips through: three holds on two desks. The rule returns <code>False</code>, and the sign says "full". That looks like a normal busy day, so the data problem, perhaps a double-counted hold, stays hidden. Raising the error lets the caller show "unknown" and report a bad snapshot.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which test case catches the <code>&gt;=</code> mutant?</p>
+      <span class="opt"><code>(3, 2)</code>, expecting <code>True</code></span>
+      <span class="opt"><code>(5, 1)</code>, expecting <code>True</code></span>
+      <span class="opt"><code>(3, 3)</code>, expecting <code>False</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With only a negative-number check, what does <code>walk_in(2, 3)</code> return?</p>
+      <span class="opt">It raises <code>ValueError("inconsistent counts")</code></span>
+      <span class="opt"><code>False</code>, so a corrupt snapshot looks like a full branch</span>
+      <span class="opt"><code>True</code>, because 3 is not negative</span>
+      
+    </div>
+  <h2>4 · Worked example: a maintenance reserve</h2>
+  <p>The director wants one extra desk held back for maintenance whenever a branch has <strong>at least five</strong> desks. Only the policy changes: it needs <code>total</code>, which it already receives. Below, the policy gets the reserve, a small table of cases checks it, and the same table is run against the <code>&gt;=</code> mutant to see which cases would catch that mistake. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a maintenance reserve, a case table and a mutant
+def walk_in(total, held):
+    if any(type(n) is not int for n in (total, held)):
+        raise ValueError(&quot;invalid count&quot;)
+    if not 0 &lt;= held &lt;= total:
+        raise ValueError(&quot;inconsistent counts&quot;)
+    reserve = 1 if total &gt;= 5 else 0
+    return total - held &gt; reserve
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions">Python 3.12 · Defining functions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def mutant(total, held):
+    # A colleague&#x27;s edit: &gt;= in place of &gt;
+    reserve = 1 if total &gt;= 5 else 0
+    return total - held &gt;= reserve
+
+cases = [(4, 3, True), (5, 4, False), (5, 3, True), (0, 0, False)]
+for total, held, expected in cases:
+    got = walk_in(total, held)
+    caught = mutant(total, held) != expected
+    print(total, held, got, got == expected, &quot;catches mutant&quot; if caught else &quot;misses mutant&quot;)
+for bad in [(2, 3), (3, True)]:
+    try:
+        walk_in(*bad)
+    except ValueError as error:
+        print(bad, &quot;rejected:&quot;, error)</pre>
+      <div> </div>
+      
+    </div>
+  <p>With four desks and one free, there is no reserve, so a walk-in is possible. With five desks and one free, that one desk is the reserve, so the answer is <code>False</code>. All four cases pass for the real rule, but only the two <strong>boundary</strong> cases catch the mutant: cases with spare room agree under both comparisons. The last two lines show the guards still working.</p>
+  <p>The reader didn't change, because the new rule only needs <code>total</code>. If the rule depended on a maintenance <strong>flag</strong> that only the data source knows, the reader would have to supply it, and the contract between reader and policy would change too.</p>
+  <p>Now change the threshold to six desks. Predict which line of output changes before you run it.</p>
+  <h2>5 · Boundaries on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The sign must switch from English to Spanish. Who owns the change?</p>
+      <span class="opt">The policy</span>
+      <span class="opt">The reader</span>
+      <span class="opt">The presenter</span>
+      
+    </div>
+  <table>
+    <tr><th>Part</th><th>Input</th><th>Output</th><th>Changes when</th></tr>
+    <tr><td>reader</td><td>a branch code</td><td>counts for one snapshot</td><td>the data store changes</td></tr>
+    <tr><td>policy</td><td><code>total</code>, <code>held</code> (and any date, as an argument)</td><td><code>True</code> or <code>False</code>, or <code>ValueError</code></td><td>the eligibility rule changes</td></tr>
+    <tr><td>presenter</td><td>the decision</td><td>words on the sign</td><td>the wording or language changes</td></tr>
+  </table>
+  <p>The rule for the day: <strong>keep the decision in a pure function with explicit inputs, reject bad counts loudly, and test the boundary where the answer flips.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>test_walk_in</code> with <code>unittest</code>: one case each for spare room, equality, zero desks, <code>held &gt; total</code> and a Boolean count, using <code>assertRaises</code> for the last two. Run your tests against the <code>&gt;=</code> mutant and confirm at least one fails. Then write one sentence: what would a passing test suite still not tell you about the Bay sign?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name the owner of each change: a new data store, a revised eligibility rule and a translated sign. State one limitation of a passing policy test.</strong> Save your answer to <code>submissions/lesson_091_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions">Defining functions</a> in the Python tutorial. Notice that a function's body can read names from outside it, and think about which of those reads would make a policy impure. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-034, the room display policy, is due <strong>Fri Apr 30, 11:59 p.m. CT</strong>; its <code>room</code> rule uses today's exact-type and boundary checks. On Wed Apr 28, continue with <a href="class_092.html">Lesson 092: inject a branch reader</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions">Python 3.12 · Defining functions</a></p>
+</div>
+
+
+</body></html>

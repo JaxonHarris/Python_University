@@ -1,0 +1,269 @@
+{
+ "pack": 29,
+ "title": "Coordinating threads, processes and tasks",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Threads, locks and queues": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Processes and handoffs": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Async tasks and limits": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Threads, locks and queues",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Threads and the GIL",
+     "prompt": "Why might threads improve throughput for blocking reads without speeding up a pure Python arithmetic loop on ordinary CPython 3.12?",
+     "parts": [
+      {
+       "label": "What limits the arithmetic loop",
+       "check": "patterns",
+       "patterns": [
+        "\\bgil\\b|global\\s+interpreter\\s+lock|interpreter\\s+lock"
+       ],
+       "sample": "the GIL"
+      },
+      {
+       "label": "Why blocking reads can still overlap",
+       "explain": true
+      }
+     ],
+     "model": "On ordinary CPython 3.12 the global interpreter lock (GIL) lets only one thread at a time run Python bytecode, so a pure Python arithmetic loop gains nothing. Threads can still overlap **waits**: while one thread waits on a blocking read, another can run."
+    },
+    {
+     "id": "Q2",
+     "title": "Two workers, one total",
+     "prompt": "Two workers read the same old total before adding different deliveries. What can go wrong? Specify which steps must share one lock.",
+     "parts": [
+      {
+       "label": "What can go wrong",
+       "check": "patterns",
+       "patterns": [
+        "lost|los[ei]|overwr|overrid|erase|clobber|wip|vanish|race|wrong|incorrect|miss"
+       ],
+       "sample": "a lost update: the later write overwrites the other"
+      },
+      {
+       "label": "Steps under one lock",
+       "check": "patterns",
+       "patterns": [
+        "read",
+        "calc|comput|add|sum|increment|new value|update",
+        "writ|store|save|assign"
+       ],
+       "sample": "read, calculate and write"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "A **lost update**: both read 10, one writes 12 and the other writes 13, so one delivery vanishes. The whole read, calculate and write must happen under the same lock, and every update must take that lock."
+    },
+    {
+     "id": "Q3",
+     "title": "Checking empty first",
+     "prompt": "Why is checking `Queue.empty()` before a separate `get` unreliable with two consumers? Give a safe alternative for a prefilled queue.",
+     "parts": [
+      {
+       "label": "Safe alternative",
+       "check": "patterns",
+       "patterns": [
+        "get_nowait|nowait|block\\s*=\\s*false",
+        "empty"
+       ],
+       "sample": "get_nowait() and stop on queue.Empty"
+      },
+      {
+       "label": "Why the check is unreliable",
+       "explain": true
+      }
+     ],
+     "model": "Between the `empty()` check and the `get`, the other consumer can take the last item, and a blocking `get` would then wait forever. For a fully prefilled, finite queue, call `get_nowait()` and stop when it raises `Empty`."
+    },
+    {
+     "id": "Q4",
+     "title": "Two locks",
+     "prompt": "How could acquiring two locks in opposite orders cause a deadlock? Propose a preventive rule.",
+     "parts": [
+      {
+       "label": "Preventive rule",
+       "check": "patterns",
+       "patterns": [
+        "order|sequence|same\\s+(way|first)|always\\s+(take|acquire|lock)"
+       ],
+       "sample": "acquire both locks in one consistent order"
+      },
+      {
+       "label": "How the deadlock happens",
+       "explain": true
+      }
+     ],
+     "model": "Worker 1 holds A and waits for B while worker 2 holds B and waits for A; neither can continue. Make every worker acquire the locks in one consistent order, for example always A before B."
+    }
+   ]
+  },
+  {
+   "title": "Processes and handoffs",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "A list after sending",
+     "prompt": "A parent appends to a list after sending it over a local `multiprocessing` `Pipe`. Why might the worker see a different list?",
+     "code": "from multiprocessing import Pipe\nreceive, send = Pipe(duplex=False)\ncounts = [2, 5]\nsend.send((\"Bay\", counts))\ncounts.append(4)\nbranch, delivered = receive.recv()",
+     "parts": [
+      {
+       "label": "What the pipe carries",
+       "check": "patterns",
+       "patterns": [
+        "seriali|pickl|cop(y|ied)|bytes|snapshot|reconstruct|rebuil|new (list|object)"
+       ],
+       "sample": "a serialized copy, rebuilt as a new list"
+      },
+      {
+       "label": "Why the append doesn't show",
+       "explain": true
+      }
+     ],
+     "model": "The pipe sends a **serialized** message when `send` runs. The receiver reconstructs a new list from those bytes, holding the earlier contents; a later append to the parent's list changes only the parent's object."
+    },
+    {
+     "id": "Q6",
+     "title": "Spawn and the main guard",
+     "prompt": "Why should process startup be guarded by the main check when using spawn? Where should the target function be defined?",
+     "parts": [
+      {
+       "label": "What a spawn child does with the main module",
+       "check": "patterns",
+       "patterns": [
+        "import|re-?run|load|execut"
+       ],
+       "sample": "imports it"
+      },
+      {
+       "label": "Where to define the target",
+       "check": "patterns",
+       "patterns": [
+        "module|top|global|outside"
+       ],
+       "sample": "at module level"
+      },
+      {
+       "label": "Why the guard is needed",
+       "explain": true
+      }
+     ],
+     "model": "A spawn child starts a fresh interpreter and **imports** the main module. Without `if __name__ == \"__main__\":`, that import would run the startup code again and try to launch more workers. Define the target at importable module (top) level so the child can find it by name."
+    },
+    {
+     "id": "Q7",
+     "title": "After a timed join",
+     "prompt": "A timed `join` on a worker returns. What should you inspect before assuming the worker finished successfully?",
+     "parts": [
+      {
+       "label": "What to inspect",
+       "check": "patterns",
+       "patterns": [
+        "alive|exit\\s*_?code|exit status|status|result|output|evidence|error"
+       ],
+       "sample": "is_alive(), the exit code and the expected result"
+      },
+      {
+       "label": "Why join alone isn't enough",
+       "explain": true
+      }
+     ],
+     "model": "`join(timeout=...)` returns `None` whether or not the worker ended. Check whether it is still alive; for a process, inspect `exitcode` (0 means a normal exit) and verify the expected output arrived. For a thread, collect explicit success or error evidence."
+    }
+   ]
+  },
+  {
+   "title": "Async tasks and limits",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Reverse finishing order",
+     "prompt": "Three tasks passed to `gather` complete in reverse order. How are their successful results arranged?",
+     "parts": [
+      {
+       "label": "Order of the results",
+       "check": "patterns",
+       "patterns": [
+        "argument|input|original|passed|given|request|call|same order|listed"
+       ],
+       "sample": "in argument order"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "In the order of the arguments passed to `gather`, not in finishing order. `gather` places each result at its awaitable's position."
+    },
+    {
+     "id": "Q9",
+     "title": "Two permits, many starts",
+     "prompt": "A semaphore admits two tasks simultaneously. Can the application still start 20 tasks in one second? Explain.",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*yes\\b"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "Explain",
+       "explain": true
+      }
+     ],
+     "model": "Yes. The semaphore caps **active** tasks, not starts over time. Fast tasks release their permits quickly and later tasks reuse them. A rate limit must count starts against a clock."
+    },
+    {
+     "id": "Q10",
+     "title": "Timeout before retry",
+     "prompt": "A caller times out waiting for a remote operation. Can it assume that the operation never happened? What should it check before retrying?",
+     "parts": [
+      {
+       "label": "Can it assume that?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "What to check before retrying",
+       "check": "patterns",
+       "patterns": [
+        "state|status|idempot|record|ledger|confirm|exist|whether|happened|complet|result|log"
+       ],
+       "sample": "the operation's state, or a documented idempotency key"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. A timeout only ends the caller's waiting; the far side may already have accepted or finished the work. Check the operation's state, or use a documented idempotency mechanism, so a retry does not cause a duplicate effect."
+    }
+   ]
+  }
+ ]
+}
