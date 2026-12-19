@@ -6,6 +6,10 @@ Meridian Library wants a small staffing report and a repeatable way to check old
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Wed Jun 9 | [L121 · Project a minimal report](class_121.html) | [Print](lesson_121_printable.html) | [Dictionary comprehensions](https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries) |
@@ -22,6 +26,6 @@ Use a dry run that reports findings and leaves every input unchanged. Never dele
 |---|---|---|
 | Mon Jun 14 by 11:59 p.m. CT | [HW-044 · Staffing projection](hw_044.py) | 30 minutes, open-book |
 | Sat Oct 9 | [Lab · Meridian retention review](lab_week_41.py) | Flexible 60–90 minutes, open-book |
-| Sat Oct 9 after the lab | [Quiz · 10 questions](quiz_week_41.md) | 30 minutes, timed, closed-book |
+| Sat Oct 9 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_41.html) ([paper copy](quiz_week_41.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, distinguish a copy that was checked and empty from one that could not be checked. Use the [12-card deck](flashcards_week_41.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

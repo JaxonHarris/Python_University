@@ -1,32 +1,117 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L109 · Identify a repeated command</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L109 · Identify a repeated command</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 37</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L109 · Identify a repeated command</h1>
-<p>Friday, May 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A reply goes missing</h2>
-<p>A worker reserves a book. The reply disappears before the desk receives it. Recall why a second read was acceptable in the last pack. What could happen if we blindly repeated this write? Today you will classify a command as new, replayed or conflicting.</p>
-<h2>3–9 min · Identify the intention</h2>
-<p>An operation is idempotent when repeating it has the same intended effect as applying it once. For a reservation, a second delivery of the same command should consume no additional stock. Meridian also wants the original result back on each replay.</p>
-<p>Give each intended action a new operation key before the first send. Reuse that key on every retry. Two independent requests can have identical details. Generating a key from the book code alone would merge them. Generating a new key on every attempt would let duplicates through.</p>
-<p>Store the operation key, the fields defining the action and the result. In this small model the book code is the only such field. A match on the key with a different book is a conflict. Reject it without changing the first record.</p>
-<h2>9–16 min · Trace a receipt lookup</h2>
-<p>This example only classifies incoming requests. Predict all three decisions and whether the ledger changes.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 37 · Lesson 109 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 109: Identify a repeated command</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_109_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri May 21, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 106 (choosing when to retry), Lesson 108 (probing after a pause) and dictionary lookups with <code>in</code>. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define an idempotent command and explain why a repeated write is riskier than a repeated read.</li>
+    <li>Decide when two messages should share an operation key and when they need different keys.</li>
+    <li>Classify an incoming request as new, replayed or conflicting with one dictionary lookup.</li>
+    <li>Keep a stored refusal stable even after the stock changes.</li>
+    <li>Explain why comparing message bodies alone cannot tell a retry from a new request.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;probe&quot;, &quot;skip|half&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 108, a breaker is open until tick 10. Arrivals come at ticks 9, 10 and 10, and none of them has reported an outcome yet. What decision does each arrival get, and why is the second arrival at tick 10 not allowed through?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The arrival at tick 9 is early and gets <strong>skip</strong>. The first arrival at tick 10 reserves the <strong>probe</strong> and moves the breaker to half-open. The second arrival at tick 10 sees the updated <strong>half-open</strong> state and also gets skip, so only one trial call starts.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a reply goes missing</h2>
+  <p>A worker reserves a book for a visitor at the desk. The reply disappears before the desk receives it. The desk can't tell whether the reservation happened, so it sends the request again.</p>
+  <p>In the last pack, a second branch lookup was acceptable because a lookup only reads: repeating it changes nothing in the catalog. A reservation is a <strong>write</strong>. It takes one copy out of stock. If the worker blindly repeated it, one visitor could hold two copies, and the next visitor could find the shelf empty for no reason.</p>
+  <p>Meridian Library is moving from read-only lookups to synthetic reservation commands. Today you'll classify each incoming command as <strong>new</strong>, <strong>replayed</strong> or <strong>conflicting</strong>, and decide what the worker should do with each.</p>
+  <h2>1 · Identify the intention</h2>
+  <p>An operation is <strong>idempotent</strong> when repeating it has the same intended effect as applying it once. For a reservation, a second delivery of the same command should consume no additional stock. Meridian also wants the original result back on each replay, so the desk sees the same answer it would have seen the first time.</p>
+  <p>To recognize a repeat, the worker needs something that names the <strong>intended action</strong>, not just its details. Give each intended action a new <strong>operation key</strong> before the first send, and reuse that key on every retry of that action.</p>
+  <p>Two mistakes break this rule in opposite directions:</p>
+  <ul>
+    <li>Two independent requests can have identical details. Two visitors might both ask for Iris at the same branch. Generating a key from the book code alone would merge them, and the second visitor would silently receive the first visitor's result.</li>
+    <li>Generating a new key on every attempt would let duplicates through, because each retry would look like brand-new work.</li>
+  </ul>
+  <p>The worker stores the operation key, the fields that define the action and the result. In this small model the book code is the only such field. A match on the key with a different book is a <strong>conflict</strong>: the key already names another action. Reject it without changing the first record.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A desk loses the reply to its request for Iris and sends the request again. Which key should the retry carry?</p>
+      <span class="opt" data-correct="1">The same key as the first attempt, so the worker can recognize the repeat</span>
+      <span class="opt">A fresh key, because it is a new attempt</span>
+      <span class="opt">A key built from the book code, so every Iris request matches</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Two visitors deliberately reserve Iris at the same branch, one minute apart. Should their requests share a key?</p>
+      <span class="opt" data-correct="1">No: they are two intended actions, even though the details match</span>
+      <span class="opt">Yes: identical details mean an identical command</span>
+      <span class="opt">Only if the first request succeeded</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace a receipt lookup</h2>
+  <p>This example only classifies incoming requests. It never touches stock. Predict all three printed lines, and whether the <code>receipts</code> dictionary changes.</p>
 <pre>receipts = {"R1": ("Iris", "reserved")}
 
 def inspect(key, book):
@@ -39,41 +124,214 @@ def inspect(key, book):
 
 for pair in [("R1", "Iris"), ("R2", "Iris"), ("R1", "Elm")]:
     print(inspect(*pair))</pre>
-<p>R1 and Iris recover the stored success. R2 represents new work for the same book. Reusing R1 for Elm conflicts. No path writes to the ledger. A new decision is permission for the next processing step in this single-worker model.</p>
-<h2>16–22 min · Keep a refusal stable</h2>
-<p>Suppose R3 originally received unavailable. The library later restocks the book. A delayed copy of R3 arrives. Sketch what happens if the worker checks current stock before consulting the receipt. Which action should a visitor take if they deliberately want another try after restocking?</p>
-<h2>22–28 min · Extend the identity check</h2>
-<p>Write a classifier for stored triples of book, pickup branch and outcome. Reject a reused key when either book or branch differs. Test the same book at a second branch and a second key with identical details. Describe how long old deliveries could still arrive and why deleting receipts early matters.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a pair of messages that should share a key and another pair that should have distinct keys. Explain why comparing only the message bodies fails.</p>
-<p>Save your answer as <code>lesson_109_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python 3.12 · Dictionary membership</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_109_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>R1 and Iris recover the stored success, so the first line is <code>reserved</code>. R2 represents new work for the same book, so the second line is <code>new</code>. Reusing R1 for Elm conflicts, so the third line is <code>conflict</code>. No path writes to the ledger: <code>receipts</code> still holds one entry afterward.</p>
+  <p>Three details of the code matter. <code>key not in receipts</code> tests the dictionary's <strong>keys</strong>, not its values, and it does so without raising <code>KeyError</code> for a missing key. <code>inspect(*pair)</code> unpacks each tuple into the two arguments. The line <code>original, outcome = receipts[key]</code> runs only after the membership test, so it can't fail.</p>
+  <p>A <code>new</code> decision is permission for the next processing step in this single-worker model. With one worker handling commands in order, nothing else can insert R2 between the check and the write.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What would <code>inspect("R1", "Iris")</code> return if the stored receipt were <code>("Iris", "unavailable")</code>?</p>
+      <span class="opt" data-correct="1"><code>unavailable</code>: a replay returns whatever outcome was stored</span>
+      <span class="opt"><code>reserved</code>, because the book matches</span>
+      <span class="opt"><code>new</code>, because the first attempt failed</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>After the loop runs, how many entries does <code>receipts</code> hold?</p>
+      <span class="opt" data-correct="1">One: classifying a request never writes to the ledger</span>
+      <span class="opt">Two: R2 was added as new work</span>
+      <span class="opt">Three: one per request</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Keep a refusal stable</h2>
+  <p>Suppose R3 originally asked for Elm and received <code>unavailable</code>, because no copies were on the shelf. The library later restocks Elm. Then a delayed copy of R3 arrives.</p>
+  <p>Sketch what happens if the worker checks current stock <strong>before</strong> consulting the receipt. It would find a copy, reserve it and answer <code>reserved</code>. The desk already told the visitor "unavailable", so now a copy is held for someone who walked away, and the same key has two different answers.</p>
+  <p>Consulting the receipt first keeps the answer stable: R3 is a replay, so it gets the stored <code>unavailable</code> and changes nothing. A refusal is an outcome too, and it belongs to the original command.</p>
+  <p>If a visitor deliberately wants another try after restocking, that is a <strong>new intended action</strong>. The desk should send it with a new key, such as R4.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A delayed copy of R3 arrives after Elm is restocked. What should the worker answer?</p>
+      <span class="opt" data-correct="1"><code>unavailable</code>, the stored outcome, with no change to stock</span>
+      <span class="opt"><code>reserved</code>, because a copy is now available</span>
+      <span class="opt"><code>conflict</code>, because the stock changed</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: classify first, then act</h2>
+  <p>This worker combines the receipt lookup with the stock change. It consults the receipt first and touches stock only for new work. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: classify first, then act only on new work
+stock = {"Iris": 1, "Elm": 0}
+receipts = {}
+
+def process(key, book):
+    if key in receipts:
+        original, outcome = receipts[key]
+        if original != book:
+            return "conflict"
+        return outcome
+    if stock[book] &gt; 0:
+        stock[book] -= 1
+        outcome = "reserved"
+    else:
+        outcome = "unavailable"
+    receipts[key] = (book, outcome)
+    return outcome
+
+for key, book in [("R1", "Iris"), ("R1", "Iris"), ("R2", "Iris"), ("R3", "Elm"), ("R1", "Elm")]:
+    print(key, book, process(key, book))
+stock["Elm"] = 2
+print("R3 again:", process("R3", "Elm"))
+print(stock, len(receipts))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The second R1 is a replay, so it returns <code>reserved</code> without taking another copy. R2 has the same details but a different key, so it is new work, and it finds Iris empty. R3 stores a refusal. Reusing R1 for Elm conflicts, and the conflict writes nothing. After restocking, the delayed R3 still returns <code>unavailable</code>, and both Elm copies stay on the shelf. Three receipts exist: R1, R2 and R3.</p>
+  <p>Now add <code>("R4", "Elm")</code> as one more call after the restock, and predict its answer, the final stock and the receipt count before you run it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>In the worked example, why did R2 get <code>unavailable</code> even though its details match R1?</p>
+      <span class="opt" data-correct="1">It has a different key, so it is new work, and R1 already took the only Iris copy</span>
+      <span class="opt">It conflicts with R1</span>
+      <span class="opt">The worker replays R1's outcome for any matching book</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>5 · Repeated commands on one card</h2>
+  <table>
+    <tr><th>Incoming request</th><th>Decision</th><th>Effect on stock and receipts</th></tr>
+    <tr><td>key not stored</td><td>new</td><td>process once, then store book and outcome</td></tr>
+    <tr><td>key stored, same book</td><td>replay</td><td>return the stored outcome; change nothing</td></tr>
+    <tr><td>key stored, different book</td><td>conflict</td><td>reject; keep the first record unchanged</td></tr>
+    <tr><td>deliberate second try</td><td>new key</td><td>treated as new work</td></tr>
+  </table>
+  <p>The rule for the day: <strong>one key names one intended action. Look up the receipt before you look at stock, and let every replay return the original outcome.</strong></p>
+  <p><strong>Independent practice</strong> Write a classifier for stored triples of book, pickup branch and outcome. Reject a reused key when either the book or the branch differs. Test the same book at a second branch and a second key with identical details. Then describe how long old deliveries could still arrive, and why deleting receipts early matters: a delayed copy that finds no receipt would look like new work.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a pair of messages that should share a key and another pair that should have distinct keys. Explain why comparing only the message bodies fails.</strong> Save your answer to <code>submissions/lesson_109_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Mapping types, dict</a> in the standard types documentation. Find the entries for <code>key in d</code> and <code>d[key]</code>, and note which one raises <code>KeyError</code> for a missing key. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-040, replaying a ticket request, is due <strong>Wed May 26, 11:59 p.m. CT</strong>; its <code>ticket</code> function builds on today's worked example. On Mon May 24, continue with <a href="class_110.html">Lesson 110: commit related writes together</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python 3.12 · Dictionary membership</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "109";
+  const traces = ["R1 Iris reserved\nR1 Iris reserved\nR2 Iris unavailable\nR3 Elm unavailable\nR1 Elm conflict\nR3 again: unavailable\n{'Iris': 0, 'Elm': 2} 3\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 109, "total": 147, "pack": 37, "guide": "lessons/week_37/README.md", "prev": {"short": "L108", "title": "L108 · Probe after a pause", "path": "lessons/week_36/class_108.html"}, "next": {"short": "L110", "title": "L110 · Commit related writes together", "path": "lessons/week_37/class_110.html"}, "task": {"short": "Homework HW-039", "path": "lessons/week_36/hw_039.py"}} replaced by that lesson's place in the course. */

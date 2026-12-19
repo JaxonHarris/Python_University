@@ -1,0 +1,241 @@
+{
+ "pack": 36,
+ "title": "Retry limits",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Retry counts": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Deadlines": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Breaker": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Counting retries",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Retries and calls",
+     "prompt": "A policy permits two retries. How many total calls can one lookup make?",
+     "parts": [
+      {
+       "label": "Total calls",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])(3|three)\\b(?!\\.\\d)"
+       ],
+       "sample": "3"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Three. The first attempt comes before the two retries."
+    },
+    {
+     "id": "Q2",
+     "title": "A lost reservation response",
+     "prompt": "Why avoid automatically repeating a reservation after a lost response?",
+     "parts": [
+      {
+       "label": "The risk",
+       "check": "patterns",
+       "patterns": [
+        "commit|book\\w* twice|double|duplicate|two (reservations|bookings)|already (succeeded|happened|done|went through|applied|booked|reserved)|twice"
+       ],
+       "sample": "The first attempt may already have committed"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The first attempt may already have committed. Repeating the operation could book the desk twice."
+    },
+    {
+     "id": "Q3",
+     "title": "Zero free desks",
+     "prompt": "A valid lookup returns zero free desks. Should a timeout-only policy retry it?",
+     "parts": [
+      {
+       "label": "Retry it?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. Zero is a successful answer that reports no free desks, not a timeout."
+    },
+    {
+     "id": "Q4",
+     "title": "Layered retries",
+     "prompt": "Two layers each permit one retry. What is the maximum number of underlying calls?",
+     "parts": [
+      {
+       "label": "Maximum calls",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])(4|four)\\b(?!\\.\\d)"
+       ],
+       "sample": "4"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Four. Each of the two outer attempts can make two inner calls: 2 × 2."
+    }
+   ]
+  },
+  {
+   "title": "Deadlines and budgets",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Remaining budget",
+     "prompt": "A 200 ms budget has spent 120 ms on a read and 25 ms on a pause. What remains?",
+     "parts": [
+      {
+       "label": "Remaining",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])55\\b(?!\\.\\d)"
+       ],
+       "sample": "55 ms"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "55 ms. The read and the pause both consume the same allowance: 200 - 120 - 25."
+    },
+    {
+     "id": "Q6",
+     "title": "Starting at the deadline",
+     "prompt": "Can a new attempt start exactly at the deadline under this policy?",
+     "parts": [
+      {
+       "label": "Can it start?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. There is no positive allowance remaining to pass to the reader."
+    },
+    {
+     "id": "Q7",
+     "title": "A correct but late result",
+     "prompt": "Why check the completion time even for a correct result?",
+     "parts": [
+      {
+       "label": "What could be wrong",
+       "check": "patterns",
+       "patterns": [
+        "late|deadline|allowance|budget|too slow|exceed|over (the )?time|objective|slo\\b|too long|miss"
+       ],
+       "sample": "It might have exceeded the allowance"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The operation might have exceeded its allowance. A correct but late result still misses the objective."
+    }
+   ]
+  },
+  {
+   "title": "The circuit breaker",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Earliest probe",
+     "prompt": "A breaker opens at tick 4 for five ticks. An idle arrival at 8 is skipped. When is the earliest probe?",
+     "parts": [
+      {
+       "label": "Earliest probe tick",
+       "check": "patterns",
+       "patterns": [
+        "(?<![\\d.])(9|nine)\\b(?!\\.\\d)"
+       ],
+       "sample": "Tick 9"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Tick 9. The open period runs from 4 for five ticks, and a skipped arrival leaves the original expiry unchanged."
+    },
+    {
+     "id": "Q9",
+     "title": "One probe at a time",
+     "prompt": "What prevents two sequential arrivals at expiry from both becoming probes?",
+     "parts": [
+      {
+       "label": "What prevents it",
+       "check": "patterns",
+       "patterns": [
+        "half[- ]?open|reserv|flag|mark|state|outstanding|in flight|lock|claim|record"
+       ],
+       "sample": "Reserve the half-open state on the first admission"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Reserve the half-open state when the first arrival is admitted. The second arrival then sees the outstanding probe and is skipped."
+    },
+    {
+     "id": "Q10",
+     "title": "Skipped visitors",
+     "prompt": "Should a visitor skipped by the breaker disappear from the visitor indicator?",
+     "parts": [
+      {
+       "label": "Disappear?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|n|false|not|never|it does not|it doesn't|does not|doesn't|nope|should not|shouldn't|cannot|can't|it cannot|it can't)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. The visitor submitted an eligible request and received no usable answer, so it counts as a bad event."
+    }
+   ]
+  }
+ ]
+}

@@ -19,18 +19,54 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L102 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L102 · Choose an overflow policy</h1>
-<p>Wednesday, May 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A crowded line</h2>
-<p>Meridian has room for two waiting requests. Three arrive while the line is empty, just after service. Which two stay? Today you will implement an explicit rejection policy, reconcile counts and decide how much waiting space to offer.</p>
-<h2>3–9 min · Decide what happens at the limit</h2>
-<p>Admit in arrival order until there is no space. Reject each additional request and record the event. Keep admitted work in order. A deque with maxlen behaves differently when full. Appending at the right automatically removes an item at the left. That would evict the oldest waiting request without a rejection notice for the newcomer.</p>
-<p>More waiting room can reduce rejections during a short burst. It cannot make a worker faster. With a continuing excess of arrivals, a finite line must eventually turn work away under this policy.</p>
-<h2>9–16 min · Account for every request</h2>
-<p>One earlier request occupies a place after the service step. Predict how many newcomers the following admission step accepts. Counter provides zero for a missing count.</p>
+<div>
+  <p>Python University · Pack 34 · Lesson 102 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 102: Choose an overflow policy</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_102_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed May 12, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 100 (the ledger of arrivals, completions and depth) and Lesson 101 (FIFO service with <code>deque</code>, <code>append</code> and <code>popleft</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Apply an explicit policy at a full line: admit in order, reject the excess and record it.</li>
+    <li>Explain why <code>deque(maxlen=...)</code> is the wrong tool for that policy.</li>
+    <li>Count events with <code>Counter</code>, which reports zero for a missing count.</li>
+    <li>Reconcile initial depth and arrivals with completions, rejections and ending depth.</li>
+    <li>Weigh a larger line against a smaller one using both loss and wait.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 101, arrivals were added with <code>append</code>. Which deque method served the oldest request, and why did token D have no completed wait at the end of the trace?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a crowded line</h2>
+  <p>Meridian has room for two waiting requests. Three arrive while the line is empty, just after service. Which two stay? Lessons 100 and 101 assumed unlimited room, so every request eventually completed or stayed visible in the line. A real branch has a limit, and something must happen at it.</p>
+  <p>Today you will implement an explicit rejection policy, reconcile counts and decide how much waiting space to offer.</p>
+  <h2>1 · Decide what happens at the limit</h2>
+  <p>Admit in arrival order until there is no space. Reject each additional request and record the event. Keep admitted work in order. So in the scenario, the first two arrivals stay and the third is rejected, with a record that says so.</p>
+  <p>A deque with maxlen behaves differently when full. Appending at the right automatically removes an item at the left. That would evict the oldest waiting request without a rejection notice for the newcomer. The oldest request, the one that has waited longest, is exactly the one our policy protects, and the deque discards it without raising an error or returning anything.</p>
+  <p>More waiting room can reduce rejections during a short burst. It cannot make a worker faster. With a continuing excess of arrivals, a finite line must eventually turn work away under this policy.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A line with room for two is empty after service, and A, B and C arrive in that order. Under today's policy, what happens?</p>
+      <span class="opt">A and B are admitted; C is rejected and the rejection is recorded</span>
+      <span class="opt">B and C are admitted, because the newest requests are kept</span>
+      <span class="opt">All three are admitted and the line holds three</span>
+      
+    </div>
+    <div class="q">
+      <p><code>line = deque(["A", "B"], maxlen=2)</code>, then <code>line.append("C")</code>. What is <code>list(line)</code>?</p>
+      <span class="opt"><code>['B', 'C']</code>: A, the oldest, is silently evicted</span>
+      <span class="opt"><code>['A', 'B']</code>: the append is ignored</span>
+      <span class="opt">An <code>IndexError</code> is raised because the line is full</span>
+      
+    </div>
+  <h2>2 · Account for every request</h2>
+  <p>One earlier request occupies a place after the service step. Predict how many newcomers the following admission step accepts. Counter provides zero for a missing count.</p>
 <pre>from collections import Counter, deque
 
 line = deque(["A"])
@@ -43,16 +79,98 @@ for token in "BCD":
         events["rejected"] += 1
 print(list(line))
 print(events["admitted"], events["rejected"], events["completed"])</pre>
-<p>B takes the remaining place. C and D are rejected. The event counts are one admitted, two rejected and zero completed during admission. The starting token explains why the ending depth is two despite only one new admission.</p>
-<h2>16–22 min · Compare two limits</h2>
-<p>Start empty with batches ABC followed by three empty ticks. Serve one before arrivals. Trace limits of one and three. For each limit, record rejected tokens and completed waits. A report of average completed wait alone rewards the smaller line for excluding two requests. Which outcome would a rejected visitor want reported?</p>
-<h2>22–28 min · Add a reconciliation check</h2>
-<p>Write a function testing whether initial depth plus total arrivals equals completed plus rejected plus ending depth. Give it one valid trace and another with a missing rejection. Explain why the same equality can still hold when departures violate FIFO. Suggest a separate test for that defect.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give a manager one benefit and one cost of a larger line. State which observation would persuade you to investigate worker capacity instead.</p>
-<p>Save your answer as <code>lesson_102_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>B takes the remaining place. C and D are rejected. The event counts are one admitted, two rejected and zero completed during admission. The starting token explains why the ending depth is two despite only one new admission.</p>
+  <p><code>Counter</code> is a dictionary subclass built for counting. Reading a missing key such as <code>events["completed"]</code> returns <code>0</code> instead of raising <code>KeyError</code>, and <code>+= 1</code> works on a key that has never been set. Reading a missing key does not add it to the counter.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In this example, what does <code>events["completed"]</code> print, and why?</p>
+      <span class="opt"><code>0</code>: a <code>Counter</code> reports zero for a key that was never counted</span>
+      <span class="opt">Nothing: the line raises <code>KeyError</code></span>
+      <span class="opt"><code>1</code>, because A is in the line</span>
+      
+    </div>
+    <div class="q">
+      <p>A line starts with one request, receives seven arrivals, completes four and rejects two. What is the ending depth?</p>
+      <span class="opt">2, because 1 + 7 = 4 + 2 + ending depth</span>
+      <span class="opt">3, because 7 - 4 = 3</span>
+      <span class="opt">1, because 7 - 4 - 2 = 1</span>
+      
+    </div>
+  <h2>3 · Compare two limits</h2>
+  <p>Start empty with batches ABC followed by three empty ticks. Serve one before arrivals. Trace limits of one and three. For each limit, record rejected tokens and completed waits. A report of average completed wait alone rewards the smaller line for excluding two requests. Which outcome would a rejected visitor want reported?</p>
+  <p>With a limit of one, A is admitted at tick 0 and B and C are rejected. A completes at tick 1 after one tick, so the average completed wait is 1. With a limit of three, all three are admitted, and they complete at ticks 1, 2 and 3 with waits 1, 2 and 3, an average of 2. The smaller line looks twice as fast while serving a third of the visitors. Report rejections and waits side by side.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why can the average completed wait favor the smaller line unfairly?</p>
+      <span class="opt">Rejected requests never complete, so their loss is missing from the average</span>
+      <span class="opt">A smaller line makes the worker faster</span>
+      <span class="opt">The average includes rejected requests as zero waits</span>
+      
+    </div>
+  <h2>4 · Worked example: eviction versus an explicit policy</h2>
+  <p>The first three lines show what <code>maxlen</code> does. The function <code>run</code> applies today's policy with one worker and checks the reconciliation on every run. Predict all three printed lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: silent eviction versus an explicit rejection policy
+from collections import Counter, deque
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+full = deque([&quot;A&quot;, &quot;B&quot;], maxlen=2)
+full.append(&quot;C&quot;)
+print(&quot;maxlen keeps&quot;, list(full))
+
+def run(batches, limit):
+    line = deque()
+    events = Counter()
+    for batch in batches:
+        if line:
+            line.popleft()
+            events[&quot;completed&quot;] += 1
+        for token in batch:
+            if len(line) &lt; limit:
+                line.append(token)
+            else:
+                events[&quot;rejected&quot;] += 1
+    arrivals = sum(len(batch) for batch in batches)
+    assert arrivals == events[&quot;completed&quot;] + events[&quot;rejected&quot;] + len(line)
+    return events[&quot;completed&quot;], events[&quot;rejected&quot;], len(line)
+
+for limit in (1, 2):
+    print(limit, run([&quot;AB&quot;, &quot;CD&quot;, &quot;&quot;, &quot;&quot;], limit))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The bounded deque keeps B and C and drops A with no trace at all. <code>run</code> never relies on <code>maxlen</code>: it checks <code>len(line) &lt; limit</code> before every append and counts each rejection. With a limit of one, B is rejected at tick 0 and D at tick 1, because C took the place A had just freed. With a limit of two, only D is rejected. Both runs pass the <code>assert</code>: four arrivals equal completions plus rejections plus the empty ending line.</p>
+  <p>Now change the limits to <code>(0, 3)</code> and predict both tuples before you run it. What does a limit of zero mean for every arrival?</p>
+  <h2>5 · Overflow policy on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A trace passes the check <code>initial + arrivals == completed + rejected + ending</code>. Does that prove the departures were FIFO?</p>
+      <span class="opt">No: the check counts requests but says nothing about their order</span>
+      <span class="opt">Yes: any order violation would break the equality</span>
+      <span class="opt">Yes, as long as the ending depth is zero</span>
+      
+    </div>
+  <table>
+    <tr><th>Code or idea</th><th>What it does</th></tr>
+    <tr><td><code>if len(line) &lt; limit:</code></td><td>check space before admitting</td></tr>
+    <tr><td><code>events["rejected"] += 1</code></td><td>record the excess explicitly</td></tr>
+    <tr><td><code>deque(maxlen=n)</code></td><td>evicts the oldest on a full append; not a rejection policy</td></tr>
+    <tr><td><code>Counter()[key]</code></td><td><code>0</code> for a missing key, no <code>KeyError</code></td></tr>
+    <tr><td>initial + arrivals = completed + rejected + ending</td><td>every request accounted for</td></tr>
+    <tr><td>larger line</td><td>fewer rejections, longer waits, same worker speed</td></tr>
+  </table>
+  <p>The rule for the day: <strong>Check for space before you append, and record every rejection. A full report shows completions, rejections, waits and what is still waiting; a balanced count does not prove FIFO.</strong></p>
+  <p><strong>Independent practice</strong> Write a function testing whether initial depth plus total arrivals equals completed plus rejected plus ending depth. Give it one valid trace and another with a missing rejection. Explain why the same equality can still hold when departures violate FIFO. Suggest a separate test for that defect.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give a manager one benefit and one cost of a larger line. State which observation would persuade you to investigate worker capacity instead.</strong> Save your answer to <code>submissions/lesson_102_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Counter objects</a> in the <code>collections</code> module. Find the sentence on what a missing element returns, and try <code>most_common</code> on a small example. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-037, the backlog trace, is due <strong>Thu May 13, 11:59 p.m. CT</strong>. The Pack 34 lab, Meridian queue limits, and the Pack 34 quiz are on <strong>Sat Aug 21</strong>. Pack 35 starts on Thu May 13 with <a href="../week_35/class_103.html">Lesson 103: count the right requests</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+</div>
+
+
+</body></html>
