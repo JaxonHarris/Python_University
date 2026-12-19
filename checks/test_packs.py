@@ -147,9 +147,9 @@ EXAMPLES={
          ['(4, 3)\n(-1, 3)']),
     21: ('59379e84daef9c016e5eddc70b87e6957d5ba52a29740421d48729f7a4118a41',
          ['7 3\n15 4\n31 5']),
-    16: ('780cfbfb21848700244081ac2cc5e1ed26be12ad31489aa8dc3f9989028eaef9',
+    16: ('6d9812d80b176b3319f6109164642e9460980f8c96b674d357b36de34860d2ac',
          ['2\n2\n0\nFalse','North 0 5\nWest 0 3\nNorth 5 7','West 2\nNorth 1']),
-    17: ('4c264b3c5653cb421b797276d0b07dc3df957a5a927bd503d191b1252336eafc',
+    17: ('18ae0cfb3861620fb2c63c2b80799e54adbc92f0ac43a1e1809893c3f3b10761',
          ["['Bay', 'Bay']", "['Bay', 'Bay']\n[12, 8, 16]", "{'Bay': 8, 'Pine': 4}\n{'Bay': 14}"]),
     13: ('393a1adda2481ac44f8679455301cae5ccb61d68c48f05df32ab2ce7f1d6db16',
          ["['B7', 'B2', 'B5']\n['B7', 'B2', 'B5']", "['B7', 'B2']\n['B5']", "['R8', 'R3']\n['R9', 'R3', 'R4']", "['A1', 'A3']"]),
@@ -256,7 +256,7 @@ assert expected=={"A","B"}
         self.assertEqual(run(code),'')
 
     def test_l018_and_week06(self):
-        examples=reviewed(ROOT/'lessons/src/class_018.md','16abe333ef0f3ded679f5505a9200bc082b2d9656a992b931f27b5b376eda574')
+        examples=reviewed(ROOT/'lessons/src/class_018.md','5ae5d1391cc3cc9d32643addbf412e15ef4c3d2fd9e1cea30191a41baca15ffb')
         demo='\n'.join(examples)
         self.assertEqual(run(demo+'\n'+demo+'''
 with open("practice_summary.txt", encoding="utf-8") as report:

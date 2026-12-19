@@ -9,6 +9,10 @@ batches into useful totals. All examples are synthetic.
 Each class meets from 8:30 to 9:00 p.m. Central. Predict results first, then
 check them in a new working folder. Download the exit ticket before closing.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Thu Jan 7 | [L016 · Totals by key](class_016.html) | [Print](lesson_016_printable.html) | [Dictionaries](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) |

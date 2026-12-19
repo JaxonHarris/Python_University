@@ -14,8 +14,10 @@ event list for counts and order.
 
 Classes run 8:30–9:00 p.m. Central for 30 minutes. Use the built-in timer
 or work from the print copy. Start each class by recalling the previous one.
-Each class page has prediction questions with instant feedback and a worked
-example whose checked output you can reveal or save as a `.py` file.
+
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
 
 | January 2027 | Lesson | Paper copy | Python Tutorial |
 |---|---|---|---|
