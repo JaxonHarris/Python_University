@@ -2847,7 +2847,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 42 lab. Timed and closed-book.",
    "id": "quiz-Week-42",
-   "path": "lessons/week_42/quiz_week_42.md"
+   "path": "lessons/week_42/quiz_week_42.html"
   },
   {
    "date": "2027-10-23",
@@ -2867,7 +2867,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 43 lab. Timed and closed-book.",
    "id": "quiz-Week-43",
-   "path": "lessons/week_43/quiz_week_43.md"
+   "path": "lessons/week_43/quiz_week_43.html"
   },
   {
    "date": "2027-10-30",
@@ -2887,7 +2887,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 44 lab. Timed and closed-book.",
    "id": "quiz-Week-44",
-   "path": "lessons/week_44/quiz_week_44.md"
+   "path": "lessons/week_44/quiz_week_44.html"
   },
   {
    "date": "2027-11-06",
@@ -2907,7 +2907,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 45 lab. Timed and closed-book.",
    "id": "quiz-Week-45",
-   "path": "lessons/week_45/quiz_week_45.md"
+   "path": "lessons/week_45/quiz_week_45.html"
   },
   {
    "date": "2027-11-13",
@@ -2927,7 +2927,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 46 lab. Timed and closed-book.",
    "id": "quiz-Week-46",
-   "path": "lessons/week_46/quiz_week_46.md"
+   "path": "lessons/week_46/quiz_week_46.html"
   },
   {
    "date": "2027-11-20",
@@ -2947,7 +2947,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 47 lab. Timed and closed-book.",
    "id": "quiz-Week-47",
-   "path": "lessons/week_47/quiz_week_47.md"
+   "path": "lessons/week_47/quiz_week_47.html"
   },
   {
    "date": "2027-11-27",
@@ -2967,7 +2967,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 48 lab. Timed and closed-book.",
    "id": "quiz-Week-48",
-   "path": "lessons/week_48/quiz_week_48.md"
+   "path": "lessons/week_48/quiz_week_48.html"
   },
   {
    "date": "2027-12-04",
@@ -2987,7 +2987,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 49 lab. Timed and closed-book.",
    "id": "quiz-Week-49",
-   "path": "lessons/week_49/quiz_week_49.md"
+   "path": "lessons/week_49/quiz_week_49.html"
   }
  ],
  "decks": {

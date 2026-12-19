@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L124 · Define the routing boundary</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L124 · Define the routing boundary</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 42</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L124 · Define the routing boundary</h1>
-<p>Monday, Jun 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A narrow job</h2>
-<p>Meridian’s director wants an AI assistant to reduce desk queues. Recall the difference between a task and a field needed for that task. What is the smallest decision that would help someone find the library’s opening hours? Today you will define a routing task, exclude actions beyond its authority and choose evidence of success.</p>
-<h2>3–9 min · Draw the decision boundary</h2>
-<p>A router selects a destination. Start with a menu that points to two public information pages, hours and location. It has no access to accounts, cannot place a hold and cannot decide whether a visitor may borrow a book. The desk remains an option for everyone.</p>
-<p>A baseline is a simple approach against which to compare a proposed change. A fixed menu is cheap to inspect and easy to test. A learned classifier might handle more ways of asking a question, but it could also route an unfamiliar request incorrectly. Measure both versions on the same labeled cases before recommending a change.</p>
-<h2>9–16 min · Give the menu a contract</h2>
-<p>Predict what happens to a request to change a reservation. Which line would have to change to support a new public topic?</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 42 · Lesson 124 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 124: Define the routing boundary</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_124_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jun 14, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 123 (verifying the scope of a check), Lesson 009 (dictionaries, <code>.get()</code> and <code>in</code>) and Lesson 121 (projecting a minimal report). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State the purpose of a router as one narrow decision: which public page to suggest.</li>
+    <li>List decisions that stay with staff, such as accounts, holds and borrowing.</li>
+    <li>Use <code>dict.get</code> with a default so every unsupported selection offers the desk.</li>
+    <li>Evaluate a router against independently chosen expected destinations, not click counts.</li>
+    <li>Explain why a simple baseline must be measured before any learned model is considered.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;unchecked|not checked|no check|absent|missing|no evidence|not observed&quot;, &quot;0|zero|none|empty|no (match|target|id)&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 123, the scope was primary, cache and snapshot, and <code>observed</code> had entries only for primary (an empty set) and cache. What did the snapshot print, what did the primary print, and why do those two results mean different things?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The snapshot printed <strong><code>unchecked</code></strong>, because it is absent from <code>observed</code>: nobody supplied evidence for it. The primary printed <strong>0</strong>: it was checked and its empty set lists no target IDs. Defaulting both to an empty set would erase that difference.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a narrow job</h2>
+  <p>Meridian's director wants an AI assistant to reduce the queues at the help desk. Before anyone talks about models, the team has to agree on the job. Recall the difference between a task and a field needed for that task: a visitor who wants the opening hours needs a page, not a library card number.</p>
+  <p>So what is the smallest decision that would help someone find the opening hours? Today you'll define a routing task, exclude actions beyond its authority and choose evidence that would show whether it works.</p>
+  <h2>1 · Draw the decision boundary</h2>
+  <p>A <strong>router</strong> selects a destination. It does not answer the question itself. Start with a menu that points to two public information pages, hours and location. Its boundary is drawn on purpose:</p>
+  <ul>
+    <li>It has no access to accounts.</li>
+    <li>It cannot place a hold.</li>
+    <li>It cannot decide whether a visitor may borrow a book.</li>
+    <li>The desk remains an option for everyone, whatever the router suggests.</li>
+  </ul>
+  <p>A <strong>baseline</strong> is a simple approach against which you compare a proposed change. A fixed menu is cheap to inspect and easy to test: you can read every route it will ever produce. A learned classifier might handle more ways of asking a question, but it could also route an unfamiliar request to the wrong page with confidence. Measure both versions on the <strong>same labeled cases</strong> before you recommend a change.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Which of these decisions belongs inside the router's boundary?</p>
+      <span class="opt">Whether a visitor may borrow a reference book</span>
+      <span class="opt">Whether a hold can be placed on a waitlisted title</span>
+      <span class="opt" data-correct="1">Which public page, hours or location, to suggest for a menu choice</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Why keep the fixed menu even if a learned model is proposed later?</p>
+      <span class="opt">A fixed menu can never send a visitor to the desk</span>
+      <span class="opt" data-correct="1">It is a baseline: both versions are measured on the same labeled cases before any change</span>
+      <span class="opt">A learned model is not allowed to read menu choices</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Give the menu a contract</h2>
+  <p>Predict what happens to a request to change a reservation. Which line would have to change to support a new public topic?</p>
 <pre>pages = {"hours": "H", "location": "L"}
 
 def choose(selection):
@@ -33,41 +118,214 @@ def choose(selection):
 
 for choice in ["hours", "renew", "location", ""]:
     print(choose(choice))</pre>
-<p>The known choices return page IDs. The unsupported action and empty choice both return DESK. That label means the interface should offer a desk option. It sends no request. The lookup takes only the selection and needs no visitor history.</p>
-<h2>16–22 min · Count more than clicks</h2>
-<p>Suppose a menu directs eight of ten cases to a page and two to the desk. You cannot tell how many visitors reached the right page from those counts. Add an independently chosen expected destination to each case. Mark a wrong page separately from a desk referral. Explain why counting every desk referral as a failure could encourage guessing.</p>
-<h2>22–28 min · Write a scope test</h2>
-<p>Write tests for both page IDs, a blank and an account question. Add a public events page on paper. List the owner who should approve that destination, the new test and one case that must still go to the desk. Describe a way to count outcomes without retaining visitor text.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write a one-sentence purpose for the router, one decision it must leave to staff and one comparison you would require before adopting a learned model.</p>
-<p>Save your answer as <code>lesson_124_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_124_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The known choices return page IDs, <code>H</code> and <code>L</code>. The unsupported action, <code>renew</code>, and the empty choice both return <code>DESK</code>, because <code>dict.get</code> returns its second argument when the key is missing. A new public topic needs only a new entry in the <code>pages</code> dictionary; <code>choose</code> itself never changes.</p>
+  <p><code>DESK</code> is a label, not an action. It means the interface should offer a desk option. It sends no request and contacts no one. The lookup takes only the selection, so it needs no visitor history, no name and no account.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>choose("renew")</code> return?</p>
+      <span class="opt"><code>"H"</code>, the first page in the dictionary</span>
+      <span class="opt"><code>None</code>, because <code>renew</code> is not a key</span>
+      <span class="opt" data-correct="1"><code>"DESK"</code>, the default passed to <code>get</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>After <code>choose</code> returns <code>"DESK"</code>, what has happened?</p>
+      <span class="opt">A staff member has been sent the visitor's request</span>
+      <span class="opt" data-correct="1">Nothing yet: the label tells the interface to offer the desk option</span>
+      <span class="opt">The visitor's reservation has been queued for a change</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a misleading count</h2>
+  <p>Suppose a menu directs eight of ten cases to a page and two to the desk. Is that 80% success? You cannot tell. Those counts say where visitors were sent, not whether they reached the <strong>right</strong> page.</p>
+  <p>Fix the measurement first. Give each case an <strong>expected destination</strong> that someone chose independently, before running the router. Then sort every result into one of three bins: right page, wrong page, desk offer. A wrong page is a confident mistake: the visitor leaves with bad information. A desk offer is slower, but it is honest.</p>
+  <p>Now consider a team that counts every desk referral as a failure. The easiest way to improve that number is to stop offering the desk and guess a page instead. The count goes up while visitors get worse answers.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A router sends 8 of 10 cases to a page. What else must you know to judge it?</p>
+      <span class="opt" data-correct="1">How many of those 8 matched an independently chosen expected destination</span>
+      <span class="opt">How fast the page loaded for each visitor</span>
+      <span class="opt">How many pages the library website has in total</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: a baseline and a guesser</h2>
+  <p>Here are two routers measured on the same six labeled cases. <code>choose</code> offers the desk for anything unknown. <code>guess</code> sends anything unknown to the hours page. Predict both lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: same labeled cases, two routers
+pages = {"hours": "H", "location": "L"}
+
+def choose(selection):
+    return pages.get(selection, "DESK")
+
+def guess(selection):
+    return pages.get(selection, "H")
+
+cases = [("hours", "H"), ("location", "L"), ("renew", "DESK"),
+         ("", "DESK"), ("hours", "H"), ("parking", "L")]
+
+for router in [choose, guess]:
+    right = wrong = desk = 0
+    for selection, expected in cases:
+        result = router(selection)
+        if result == "DESK":
+            desk += 1
+        elif result == expected:
+            right += 1
+        else:
+            wrong += 1
+    print(router.__name__, "right", right, "wrong", wrong, "desk", desk)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Both routers get the same three cases right. If you only counted desk referrals as failures, <code>guess</code> would look better: zero referrals. The labeled cases show the cost. It sent a renewal, a blank and a parking question to the hours page, three confident wrong routes. Notice too that <code>choose</code> offered the desk for <code>parking</code>, whose expected page was <code>L</code>: a missed route that a future table entry might fix, after an owner approves it.</p>
+  <p>Now add <code>("events", "DESK")</code> to <code>cases</code> and predict both lines before you run it.</p>
+  <h2>5 · The routing boundary on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>Which measurement could reward a router for guessing?</p>
+      <span class="opt">Counting wrong pages separately from desk offers</span>
+      <span class="opt">Comparing two routers on the same labeled cases</span>
+      <span class="opt" data-correct="1">Treating every desk referral as a failure</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Idea</th><th>What it means for the router</th></tr>
+    <tr><td>purpose</td><td>suggest a public page for a menu choice, nothing more</td></tr>
+    <tr><td>staff decisions</td><td>accounts, holds and borrowing never go through the router</td></tr>
+    <tr><td><code>pages.get(selection, "DESK")</code></td><td>unknown or empty choices fall back to the desk option</td></tr>
+    <tr><td><code>DESK</code></td><td>a label that offers the desk; it contacts no one</td></tr>
+    <tr><td>baseline</td><td>a simple router every proposal is measured against</td></tr>
+    <tr><td>expected destination</td><td>chosen independently, so right, wrong and desk can be counted</td></tr>
+  </table>
+  <p>The rule for the day: <strong>give the router one narrow job, send everything outside it to the desk option, and judge it on labeled cases with wrong pages counted apart from desk offers.</strong></p>
+  <p><strong>Independent practice</strong> Write tests for both page IDs, a blank and an account question such as <code>"my fines"</code>. Then add a public events page on paper only. List the owner who should approve that destination, the new test you would write and one case that must still go to the desk. Finally, describe a way to count outcomes, such as a tally of right, wrong and desk, without keeping any visitor text.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write a one-sentence purpose for the router, name one decision it must leave to staff and describe one comparison you would require before adopting a learned model.</strong> Save your answer to <code>submissions/lesson_124_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 5 minutes): the entry for <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get"><code>dict.get</code></a> in the mapping types section. Find what <code>get</code> returns when the key is missing and no default is given. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-045, normalize a menu choice, is due <strong>Thu Jun 17, 11:59 p.m. CT</strong>. On Tue Jun 15, continue with <a href="class_125.html">Lesson 125: build a repeatable baseline</a>, where typed phrases replace exact menu keys.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "124";
+  const traces = ["choose right 3 wrong 0 desk 3\nguess right 3 wrong 3 desk 0\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 124, "total": 147, "pack": 42, "guide": "lessons/week_42/README.md", "prev": {"short": "L123", "title": "L123 · Verify the scope of a check", "path": "lessons/week_41/class_123.html"}, "next": {"short": "L125", "title": "L125 · Build a repeatable baseline", "path": "lessons/week_42/class_125.html"}, "task": {"short": "Homework HW-044", "path": "lessons/week_41/hw_044.py"}} replaced by that lesson's place in the course. */

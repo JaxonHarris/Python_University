@@ -19,34 +19,145 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L134 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L134 · Stress-test a small sample</h1>
-<p>Tuesday, Jun 29, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · How much can one case matter?</h2>
-<p>The kiosk recorded two referrals in four requests. The web recorded fifty in a hundred. Recall how to compare those fractions. Today you will quantify the effect of changing just one decision and distinguish that calculation from a prediction about future requests.</p>
-<h2>3–9 min · Hold the denominator fixed</h2>
-<p>In a group of n requests, changing one automatic route to a referral increases the referral fraction by one divided by n. This assumes an automatic case exists to change. Changing a referral back moves the same distance in the opposite direction when a referral exists. Adding a new observation instead would change the denominator too.</p>
-<p>A movement from 50 percent to 75 percent is 25 percentage points. Relative to the original 50 percent, it is a 50 percent increase. Label your units. A small denominator lets one case shift the rate substantially.</p>
-<h2>9–16 min · Keep the arithmetic exact</h2>
-<p>Fraction represents a ratio of integers exactly. Predict both new rates and the differences in percentage points.</p>
+<div>
+  <p>Python University · Pack 45 · Lesson 134 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 134: Stress-test a small sample</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_134_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jun 29, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 133 (comparing outcomes by channel), Lesson 131 (checking the denominators) and Lesson 132 (comparing costs and coverage). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Calculate how far one changed decision moves a rate when the denominator is fixed.</li>
+    <li>Tell percentage points apart from a relative percent change, and label both.</li>
+    <li>Use <code>Fraction</code> to keep rate arithmetic exact.</li>
+    <li>Apply a local sparse-evidence flag without treating the threshold as proof of a good sample.</li>
+    <li>Report a small result without promising anything about future requests.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 133, how would you compare a kiosk with two referrals in four requests and a web form with fifty referrals in a hundred? What must you report beside the two rates?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: how much can one case matter?</h2>
+  <p>The kiosk recorded two referrals in four requests. The web recorded fifty in a hundred. Both rates are one half, and Lesson 133 taught you to report the counts beside them. Today you'll see why that matters: you'll quantify the effect of changing <strong>just one decision</strong>, and keep that calculation apart from any prediction about future requests.</p>
+  <p>The Meridian desk lead wants to know which channel's rate is fragile before anyone acts on it. All counts in this pack are synthetic.</p>
+  <h2>1 · Hold the denominator fixed</h2>
+  <p>In a group of <code>n</code> requests, changing one automatic route to a referral increases the referral fraction by <code>1/n</code>. Three conditions keep that statement honest:</p>
+  <ul>
+    <li>An automatic case must <strong>exist</strong> to change. If every request was already referred, the rate can't rise.</li>
+    <li>Changing a referral back to an automatic route moves the same distance <strong>down</strong>, when a referral exists.</li>
+    <li><strong>Adding</strong> a new observation is different: it changes the denominator too.</li>
+  </ul>
+  <p>A move from 50 percent to 75 percent is <strong>25 percentage points</strong>. Relative to the original 50 percent, it is a <strong>50 percent increase</strong>. Both numbers are correct, so label your units. A small denominator lets one case shift the rate a long way.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In a group of 4 requests, how far can one changed decision move the referral rate?</p>
+      <span class="opt">4 percentage points</span>
+      <span class="opt">1 percentage point</span>
+      <span class="opt">25 percentage points</span>
+      
+    </div>
+    <div class="q">
+      <p>A referral rate rises from 20 percent to 30 percent. Which description is correct?</p>
+      <span class="opt">10 percentage points, which is a 50 percent relative increase</span>
+      <span class="opt">10 percent, and nothing else</span>
+      <span class="opt">50 percentage points</span>
+      
+    </div>
+  <h2>2 · Keep the arithmetic exact</h2>
+  <p><code>Fraction</code> represents a ratio of integers exactly, so <code>Fraction(2, 4)</code> is stored and printed as <code>1/2</code>. Predict both new rates and the differences in percentage points.</p>
 <pre>from fractions import Fraction
 
 for offers, total in [(2, 4), (50, 100)]:
     before = Fraction(offers, total)
     after = Fraction(offers + 1, total)
     print(before, after, 100 * (after - before))</pre>
-<p>The kiosk moves from one half to three quarters, a change of 25 points. The web moves from one half to 51 hundredths, one point. The calculation measures sensitivity to a single changed decision. It does not estimate a confidence interval or the chance of the next visitor asking for assistance.</p>
-<h2>16–22 min · Keep sparse evidence visible</h2>
-<p>The desk lead wants a flag when a comparison contains fewer than twenty observations on either side. This is a local review policy. Crossing twenty does not guarantee a representative sample. Keep the count, note sparse evidence and request more observations. If all rows came from the same test script, repetition may contribute little new information.</p>
-<h2>22–28 min · Test the extremes</h2>
-<p>Write a helper returning the smallest and largest possible referral counts after changing at most one outcome. Keep the total fixed. Try zero of five, five of five and two of five. Handle zero volume separately before computing rates. Explain why a group with no evidence should remain visible in the report.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>One channel has no wrong routes among two automatic choices. Write a sentence reporting that observation without promising the next choice will be correct.</p>
-<p>Save your answer as <code>lesson_134_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The kiosk moves from one half to three quarters, a change of <code>25</code> points. The web moves from one half to <code>51/100</code>, a change of <code>1</code> point. Multiplying a <code>Fraction</code> by 100 gives another <code>Fraction</code>, and a whole-number fraction prints without a denominator.</p>
+  <p>This calculation measures <strong>sensitivity</strong> to a single changed decision. It does not estimate a confidence interval, and it says nothing about the chance that the next visitor will ask for assistance.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>print(Fraction(50, 100))</code> show?</p>
+      <span class="opt"><code>50/100</code></span>
+      <span class="opt"><code>0.5</code></span>
+      <span class="opt"><code>1/2</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Does the one-case calculation give a confidence interval for the kiosk's rate?</p>
+      <span class="opt">Yes: 25 points either side is the interval</span>
+      <span class="opt">No: it describes one fixed change, not sampling uncertainty</span>
+      <span class="opt">Yes, once the result is written as a <code>Fraction</code></span>
+      
+    </div>
+  <h2>3 · Keep sparse evidence visible</h2>
+  <p>The desk lead wants a flag when a comparison contains <strong>fewer than twenty</strong> observations on either side. This is a <strong>local review policy</strong>, not a law of statistics. Crossing twenty doesn't guarantee a representative sample. When the flag fires:</p>
+  <ul>
+    <li>keep the count in the report,</li>
+    <li>note that the evidence is sparse,</li>
+    <li>request more observations.</li>
+  </ul>
+  <p>Count what the observations actually contribute, too. If all the rows came from the same test script, repetition may add little new information, however many rows there are.</p>
+  <p>Don't drop a sparse or empty group from the report. A channel that vanishes looks the same as a channel with no problems.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A comparison has 19 kiosk requests and 120 web requests. Under the desk lead's rule, what happens?</p>
+      <span class="opt">No flag: the total is well over twenty</span>
+      <span class="opt">The comparison is flagged as sparse, and the counts stay in the report</span>
+      <span class="opt">The kiosk group is removed from the report</span>
+      
+    </div>
+  <h2>4 · Worked example: one decision across four groups</h2>
+  <p>Each group gains one referral while its total stays fixed. The loop prints the starting count, the change in percentage points, the relative change in percent and the sparse flag. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: how far one changed decision moves a rate
+from fractions import Fraction
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Python 3.12 · Fraction objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+for offers, total in [(2, 4), (1, 5), (10, 20), (50, 100)]:
+    before = Fraction(offers, total)
+    after = Fraction(offers + 1, total)
+    points = 100 * (after - before)
+    relative = 100 * (after - before) / before
+    flag = &quot;sparse&quot; if total &lt; 20 else &quot;enough&quot;
+    print(f&quot;{offers}/{total}&quot;, points, relative, flag)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The point change is always <code>100/total</code>, whatever the starting count. The relative change depends on the starting rate as well: one more referral in <code>1/5</code> <strong>doubles</strong> the rate, a 100 percent relative increase, while the point change is only 20. That's why a headline that says "referrals doubled" needs the counts beside it. The group of twenty reaches the local threshold exactly, because the flag uses <code>total &lt; 20</code>.</p>
+  <p>Now add <code>(0, 5)</code> to the list and predict what happens. Which line fails, and why does the relative change need a guard?</p>
+  <h2>5 · Sensitivity on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A channel has 5 referrals in 5 fixed requests. What is the largest referral count after changing at most one outcome?</p>
+      <span class="opt">6</span>
+      <span class="opt">5: no automatic case is left to change</span>
+      <span class="opt">4</span>
+      
+    </div>
+  <table>
+    <tr><th>Quantity</th><th>Formula</th><th>2/5 to 3/5</th><th>50/100 to 51/100</th></tr>
+    <tr><td>point change</td><td>later rate minus earlier rate, times 100</td><td>20 points</td><td>1 point</td></tr>
+    <tr><td>relative change</td><td>point change over earlier rate, times 100</td><td>50 percent</td><td>2 percent</td></tr>
+    <tr><td>one-case limit</td><td><code>100 / n</code> points, with <code>n</code> fixed</td><td>20 points</td><td>1 point</td></tr>
+    <tr><td>sparse flag</td><td><code>n &lt; 20</code> on either side</td><td>flagged</td><td>not flagged</td></tr>
+  </table>
+  <p>The rule for the day: <strong>say how far one case can move a rate, label points and percent separately, and keep small groups visible with their counts.</strong></p>
+  <p><strong>Independent practice</strong> Write a helper that returns the smallest and largest possible referral counts after changing at most one outcome, with the total fixed. Try zero of five, five of five and two of five. Handle zero volume separately before computing any rate. Then explain in one sentence why a group with no evidence should stay visible in the report.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>One channel has no wrong routes among two automatic choices. Write a sentence reporting that observation without promising the next choice will be correct.</strong> Save your answer to <code>submissions/lesson_134_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Fraction objects</a> in the <code>fractions</code> module. Read the constructor forms that take two integers, and note how a fraction is normalized to lowest terms. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-048, channel outcomes, is due <strong>Thu Jul 1, 11:59 p.m. CT</strong>; its tests should include the zero-volume case from today's practice. On Wed Jun 30, continue with <a href="class_135.html">Lesson 135: investigate a change over time</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Python 3.12 · Fraction objects</a></p>
+</div>
+
+
+</body></html>

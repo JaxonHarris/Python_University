@@ -1,31 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L136 · Give reviewers authority to intervene</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L136 · Give reviewers authority to intervene</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 46</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L136 · Give reviewers authority to intervene</h1>
-<p>Thursday, Jul 1, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Who can change the answer?</h2>
-<p>A visitor asks where Bay is and gets the hours page H. Recall what a DESK option actually does. Could a five-second pause on the wrong page help? Today you will specify who can intervene, what evidence they need and which decision they can change.</p>
-<h2>3–9 min · Give the reviewer a real choice</h2>
-<p>A review process needs a visible way to request help. Meridian offers that option beside every route, including automatic ones. A visitor can decline it. Accepting review puts a case into a queue. It cannot by itself confirm that anyone has examined the issue.</p>
-<p>A desk reviewer can inspect the visitor’s selected topic and the current public directory. They may confirm H, redirect to location L or escalate to the service lead when the evidence conflicts. The reviewer may change this case. A change to the routing rules requires separate testing and approval.</p>
-<h2>9–16 min · Preserve the first choice</h2>
-<p>The following fictional decision was supplied by a reviewer. Predict which route remains on the original record after a corrected record is made.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 46 · Lesson 136 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 136: Give reviewers authority to intervene</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_136_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jul 1, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 126 (abstain and offer a next step), Lesson 133 (compare outcomes by channel) and Lesson 135 (investigate a change over time). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain why a DESK offer or a waiting period is not, by itself, evidence that anyone reviewed a route.</li>
+    <li>Say what a desk reviewer may change, what is reserved for the service lead, and what needs separate testing and approval.</li>
+    <li>Record a reviewer's decision as a new named tuple while the original record keeps the first route.</li>
+    <li>Redesign a review screen so the reviewer can challenge the router instead of just confirming it.</li>
+    <li>Write a case check that keeps a pending decision distinct from a confirmation.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;16&quot;, &quot;34&quot;, &quot;kiosk|mix|share|volume|traffic|weight|more requests|channel&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 135, kiosk requests were referred to the desk 40 percent of the time and web requests 10 percent of the time. One week had 20 kiosk and 80 web requests, the next had 80 kiosk and 20 web. What were the two pooled referral rates, and why did the pooled rate change?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The pooled referral rate rose from <strong>16 percent</strong> (8 kiosk + 8 web offers out of 100) to <strong>34 percent</strong> (32 + 2 out of 100), even though neither channel's rate moved. The <strong>traffic mix</strong> changed: more requests came through the kiosk, which refers more often, so the pooled rate gives the kiosk more weight.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: who can change the answer?</h2>
+  <p>A visitor asks where the Bay branch is and gets the hours page, H, instead of the location page, L. Beside every route, including automatic ones, Meridian Library shows a DESK option that offers staff assistance. Recall from Lesson 126 what that option actually does: it offers help. It doesn't check or change anything on its own.</p>
+  <p>Some teams add a five-second pause before an automatic page appears, and call that a review. Would a pause have fixed the Bay visitor's route? Nobody looked at the case during those five seconds, so nothing about the decision changed. Today you'll specify <strong>who</strong> can intervene, <strong>what evidence</strong> they need and <strong>which decision</strong> they can change.</p>
+  <h2>1 · Give the reviewer a real choice</h2>
+  <p>A review process needs a visible way to request help. Meridian offers that option beside every route. A visitor can decline it. Accepting review puts a case into a <strong>queue</strong>. A queued case only means that a request is waiting: it doesn't confirm that anyone has examined the issue.</p>
+  <p>Authority comes in three levels in this exercise:</p>
+  <ul>
+    <li>A <strong>desk reviewer</strong> can inspect the visitor's selected topic and the current public directory. They may confirm H, redirect to L, or escalate to the service lead when the evidence conflicts.</li>
+    <li>The <strong>service lead</strong> resolves escalated cases, such as two public notices that disagree.</li>
+    <li>A change to the <strong>routing rules</strong> affects every future visitor, so it requires separate testing and approval. A reviewer changes this case, not the router.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A visitor accepted review two minutes ago and the case is in the queue. What does that establish?</p>
+      <span class="opt">A reviewer has confirmed the route</span>
+      <span class="opt" data-correct="1">A request is waiting; nobody has examined the case yet</span>
+      <span class="opt">The routing rule will be changed</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A desk reviewer finds that "where is Bay" should go to L, not H. What may they change?</p>
+      <span class="opt">The routing rule, so future visitors get L</span>
+      <span class="opt">Nothing: only the service lead may change a route</span>
+      <span class="opt" data-correct="1">This case's final page, from H to L</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Preserve the first choice</h2>
+  <p>The following fictional decision was supplied by a reviewer. Predict which route remains on the original record after a corrected record is made, and predict both printed lines.</p>
 <pre>from collections import namedtuple
 
 Review = namedtuple("Review", "case original final reason")
@@ -33,41 +117,223 @@ pending = Review("C7", "H", None, None)
 checked = pending._replace(final="L", reason="topic_mismatch")
 print(pending.original, pending.final)
 print(checked.original, checked.final, checked.reason)</pre>
-<p>The original still has no final decision. The second record retains H and adds L with a short reason. The named tuple method returns a new value. A case token connects the two records without including visitor text. The example records a supplied judgment. Nothing in the data structure proves that the reviewer had adequate evidence.</p>
-<h2>16–22 min · Test the review design</h2>
-<p>Suppose the reviewer sees only the router’s recommendation and a button marked confirm. List two changes that would let them challenge it. Consider showing the selected topic and independent directory entry before revealing the automated choice. Decide what happens if the directory itself is out of date.</p>
-<h2>22–28 min · Write a case check</h2>
-<p>Write a function that accepts an original page and a proposed final page. Return whether the page changed. Reject values outside H and L. Keep a pending decision distinct from confirmation. Test an unchanged H, a correction to L and a missing final decision. Draft a sentence explaining the correction to the visitor.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name one action a desk reviewer can take, one action reserved for the service lead and one piece of evidence worth retaining for a challenge.</p>
-<p>Save your answer as <code>lesson_136_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.namedtuple">Python 3.12 · Named tuples</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_136_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first line prints <code>H None</code>: the original record still has no final decision. The second prints <code>H L topic_mismatch</code>. A named tuple is immutable, so <code>_replace</code> doesn't edit <code>pending</code>. It <strong>returns a new value</strong> with the fields you name changed and every other field copied. The corrected record keeps H as <code>original</code>, adds L as <code>final</code> and gives a short reason.</p>
+  <p>Keeping the first route matters. It lets staff compare the router's choice with the reviewed outcome, and it helps reproduce the original mistake later. The case token <code>C7</code> connects the two records without storing anything the visitor typed. One limit stays: this example records a <strong>supplied</strong> judgment. Nothing in the data structure proves that the reviewer had adequate evidence.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>After the <code>_replace</code> call, what is <code>pending.final</code>?</p>
+      <span class="opt"><code>"L"</code>, because <code>_replace</code> changed it</span>
+      <span class="opt" data-correct="1"><code>None</code>, because <code>_replace</code> returned a new record</span>
+      <span class="opt">An <code>AttributeError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Why is it useful that <code>checked.original</code> is still <code>H</code>?</p>
+      <span class="opt">It hides the router's mistake from the visitor</span>
+      <span class="opt">It makes the record shorter</span>
+      <span class="opt" data-correct="1">It lets staff compare the router's choice with the reviewed outcome and reproduce the mistake</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Test the review design</h2>
+  <p>Suppose the reviewer's screen shows only the router's recommendation and a button marked <strong>Confirm</strong>. List two changes that would let them challenge it. One strong design shows the visitor's selected topic and the independent directory entry <strong>before</strong> revealing the automated choice, so the reviewer forms a view from the evidence first. A second button, <strong>Redirect</strong>, and a third, <strong>Escalate</strong>, give them a real choice.</p>
+  <p>Now decide what happens if the directory itself is out of date, or two current notices disagree about Bay. The reviewer shouldn't pick one at random. The evidence can't support a single confident answer, so the case goes to the designated lead.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Two current public notices give different addresses for Bay. What should the desk reviewer do?</p>
+      <span class="opt" data-correct="1">Escalate to the service lead</span>
+      <span class="opt">Confirm the router's page, since it was chosen automatically</span>
+      <span class="opt">Pick the newer-looking notice and redirect</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why show the selected topic and directory entry before the router's choice?</p>
+      <span class="opt">It makes the screen load faster</span>
+      <span class="opt" data-correct="1">The reviewer judges the evidence before seeing a suggestion that could anchor them</span>
+      <span class="opt">The router's choice is never needed</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: who may change this case</h2>
+  <p>Here the desk reviewer's allowed actions are written down as a set. <code>act</code> returns a new record and a note, and refuses any action outside the set. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: who may change this case
+from collections import namedtuple
+
+Review = namedtuple("Review", "case original final reason")
+ALLOWED = {"desk": {"confirm", "redirect", "escalate"}}
+
+def act(review, role, action, page=None):
+    if action not in ALLOWED.get(role, set()):
+        return review, "refused"
+    if action == "confirm":
+        return review._replace(final=review.original, reason="match"), "ok"
+    if action == "redirect":
+        return review._replace(final=page, reason="topic_mismatch"), "ok"
+    return review._replace(reason="conflict"), "ok"
+
+pending = Review("C7", "H", None, None)
+steps = [("desk", "confirm", None), ("desk", "redirect", "L"),
+         ("desk", "escalate", None), ("desk", "change_rule", None)]
+for role, action, page in steps:
+    record, note = act(pending, role, action, page)
+    print(action, record.final, record.reason, note)
+print(pending)
+try:
+    pending.final = "L"
+except AttributeError:
+    print("records are read-only")</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Each action starts from the same <code>pending</code> record, so the four results don't affect one another. Escalation leaves <code>final</code> as <code>None</code>: the case is still unresolved, and the reason <code>conflict</code> tells the lead why. <code>change_rule</code> is refused because rule changes need separate testing and approval, not a desk click. The last two lines show that <code>pending</code> was never edited, and that assigning to a field of a named tuple raises <code>AttributeError</code>.</p>
+  <p>Now add a <code>"lead"</code> entry to <code>ALLOWED</code> with <code>{"confirm", "redirect"}</code>, and predict what <code>act(pending, "lead", "change_rule")</code> returns.</p>
+  <h2>5 · Human review on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Does a five-second wait before an automatic page establish that someone reviewed it?</p>
+      <span class="opt">Yes, if no visitor complains during the wait</span>
+      <span class="opt">Yes, because the page could have been changed</span>
+      <span class="opt" data-correct="1">No: elapsed time is not evidence that anyone examined or changed the decision</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Item</th><th>What it means at Meridian</th></tr>
+    <tr><td>DESK option</td><td>an offer of help, shown beside every route</td></tr>
+    <tr><td>queued case</td><td>a review request is waiting; nobody has examined it yet</td></tr>
+    <tr><td>desk reviewer</td><td>may confirm, redirect between H and L, or escalate</td></tr>
+    <tr><td>service lead</td><td>resolves escalated conflicts in the evidence</td></tr>
+    <tr><td>routing rule change</td><td>separate testing and approval, never a single case</td></tr>
+    <tr><td><code>_replace</code></td><td>returns a new record; the original keeps the first route</td></tr>
+  </table>
+  <p>The rule for the day: <strong>review means a named person with real evidence and a real choice. Record their decision as a new record and keep the first route.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that accepts an original page and a proposed final page and returns whether the page changed. Reject values outside H and L with <code>ValueError</code>. Keep a pending decision, <code>None</code>, distinct from a confirmation: return <code>"pending"</code> rather than <code>False</code>. Test an unchanged H, a correction to L and a missing final decision. Then draft one plain sentence that explains the correction to the visitor.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name one action a desk reviewer can take, one action reserved for the service lead and one piece of evidence worth retaining for a challenge.</strong> Save your answer to <code>submissions/lesson_136_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.namedtuple">Named tuples</a> in the <code>collections</code> documentation. Find <code>_replace</code> and check that it returns a new instance. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-049, a review disposition function, is due <strong>Wed Jul 7, 11:59 p.m. CT</strong>; it builds on today's practice. On Fri Jul 2, continue with <a href="class_137.html">Lesson 137: trace a contested decision</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.namedtuple">Python 3.12 · Named tuples</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "136";
+  const traces = ["confirm H match ok\nredirect L topic_mismatch ok\nescalate None conflict ok\nchange_rule None None refused\nReview(case='C7', original='H', final=None, reason=None)\nrecords are read-only\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 136, "total": 147, "pack": 46, "guide": "lessons/week_46/README.md", "prev": {"short": "L135", "title": "L135 · Investigate a change over time", "path": "lessons/week_45/class_135.html"}, "next": {"short": "L137", "title": "L137 · Trace a contested decision", "path": "lessons/week_46/class_137.html"}, "task": {"short": "Homework HW-048", "path": "lessons/week_45/hw_048.py"}} replaced by that lesson's place in the course. */

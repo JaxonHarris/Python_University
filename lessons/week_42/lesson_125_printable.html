@@ -19,34 +19,146 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L125 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L125 · Build a repeatable baseline</h1>
-<p>Tuesday, Jun 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · How many ways to ask?</h2>
-<p>Recall why an exact menu returns DESK for an unsupported selection. Would you expect opening hours and OPENING   HOURS to have different destinations? Today you will normalize a phrase, compare it with a small approved vocabulary and test what remains unmatched.</p>
-<h2>3–9 min · Specify every transformation</h2>
-<p>A deterministic rule gives the same result for the same input and configuration. Casefolding prepares text for case-insensitive matching. Splitting with no argument separates runs of whitespace and omits empty pieces. Joining with one space gives a consistent separator. These steps do not translate the request or determine its meaning.</p>
-<p>Use the same normalization for the approved phrases and incoming examples. If two phrases collapse to the same key with different destinations, resolve the conflict before using the table. An ordinary dictionary assignment could silently replace the earlier value.</p>
-<h2>9–16 min · Try the edge cases</h2>
-<p>Predict which inputs produce exactly the same normalized string. Inspect punctuation and the extra word carefully.</p>
+<div>
+  <p>Python University · Pack 42 · Lesson 125 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 125: Build a repeatable baseline</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_125_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jun 15, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 124 (defining the routing boundary), Lesson 010 (<code>.strip()</code> and <code>.split()</code>) and Lesson 009 (dictionaries, <code>.get()</code> and <code>in</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Normalize a phrase with <code>casefold</code>, <code>split</code> and a single-space <code>join</code>, and say what each step does.</li>
+    <li>Predict which inputs reach the same key and which still fall back to the desk.</li>
+    <li>Explain why exact matching avoids misleading prefixes such as <code>find users</code>.</li>
+    <li>Apply the same normalization to the approved phrases and to incoming text.</li>
+    <li>Detect two approved phrases that collapse to one key with different destinations.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 124, why did <code>choose("renew")</code> return <code>DESK</code>, and what does that label do?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: how many ways to ask?</h2>
+  <p>Lesson 124's menu compared exact keys. Now Meridian wants visitors to type a short phrase instead of picking from a list. Would you expect <code>opening hours</code> and <code>OPENING   HOURS</code> to have different destinations? No visitor would. A computer comparing strings character by character would.</p>
+  <p>Today you'll normalize a phrase, compare it with a small approved vocabulary and test what remains unmatched. The result is still a <strong>baseline</strong>: a repeatable rule that anyone can read and test, and that a later proposal must beat.</p>
+  <h2>1 · Specify every transformation</h2>
+  <p>A <strong>deterministic</strong> rule gives the same result for the same input and configuration. Today's rule has three steps, and each one has a precise job:</p>
+  <ul>
+    <li><code>casefold()</code> prepares text for case-insensitive matching. It is stronger than <code>lower()</code>: <code>"Straße".casefold()</code> is <code>"strasse"</code>.</li>
+    <li><code>split()</code> with <strong>no argument</strong> separates runs of whitespace (spaces, tabs, newlines) and omits empty pieces, including those at the ends.</li>
+    <li><code>" ".join(...)</code> puts exactly one space between the pieces that remain.</li>
+  </ul>
+  <p>None of these steps translates the request or works out its meaning. Punctuation stays exactly where it was.</p>
+  <p>Use the <strong>same</strong> normalization for the approved phrases and for the incoming examples. If the table keeps a raw <code>"Opening Hours"</code> while visitors are normalized to <code>"opening hours"</code>, the match can never happen. And if two approved phrases collapse to the same key with different destinations, resolve the conflict before using the table. An ordinary dictionary assignment would silently replace the earlier value.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>" ".join("   ".split())</code> produce?</p>
+      <span class="opt">A single space, <code>" "</code></span>
+      <span class="opt">An empty string, <code>""</code></span>
+      <span class="opt">A <code>ValueError</code>, because there is nothing to join</span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>" ".join("BRANCH\tMap".casefold().split())</code> produce?</p>
+      <span class="opt"><code>"BRANCH Map"</code></span>
+      <span class="opt"><code>"branch\tmap"</code></span>
+      <span class="opt"><code>"branch map"</code></span>
+      
+    </div>
+  <h2>2 · Try the edge cases</h2>
+  <p>Predict which inputs produce exactly the same normalized string. Inspect punctuation and the extra word carefully.</p>
 <pre>def normalize(text):
     return " ".join(text.casefold().split())
 
 routes = {"opening hours": "H", "find us": "L"}
 for text in [" Opening   HOURS ", "opening hours?", "find us", "find users"]:
     print(routes.get(normalize(text), "DESK"))</pre>
-<p>The first phrase matches H. The question mark remains attached to hours, so the next phrase falls back. The third matches L. The last phrase begins with the same characters as find us but refers to a different task. Exact matching avoids this misleading prefix.</p>
-<h2>16–22 min · Compare two policies</h2>
-<p>Try stripping a single trailing question mark after normalization. Test a lone question mark, two question marks and a space before the mark. Write the intended treatment of each before changing any code. More matches can help visitors, but every new transformation can merge previously distinct inputs.</p>
-<h2>22–28 min · Check for collisions</h2>
-<p>Write a function that takes a list of phrase and destination pairs and builds a normalized lookup table. Reject an empty key and raise ValueError if a normalized key already points elsewhere. Test two spellings of the same phrase with the same destination, then with different destinations. Keep the original list unchanged.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name a useful normalization and a case it still misses. Explain why a higher match count alone does not establish better routing.</p>
-<p>Save your answer as <code>lesson_125_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first phrase matches <code>H</code>: case and extra spaces disappear. The question mark stays attached to <code>hours</code>, so <code>opening hours?</code> is a different key and falls back to <code>DESK</code>. The third matches <code>L</code>. The last phrase begins with the same characters as <code>find us</code>, but it refers to a different task. A rule that matched by prefix, such as <code>startswith</code>, would send it to the location page. Exact matching avoids this misleading prefix.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which input reaches the key <code>"opening hours"</code>?</p>
+      <span class="opt"><code>"opening hours?"</code></span>
+      <span class="opt"><code>"\tOpening HOURS\n"</code></span>
+      <span class="opt"><code>"opening-hours"</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Why does <code>find users</code> go to the desk instead of the location page?</p>
+      <span class="opt"><code>casefold</code> removes the letters after <code>us</code></span>
+      <span class="opt">The whole normalized phrase is compared, and <code>find users</code> is not a key</span>
+      <span class="opt"><code>split</code> treats <code>users</code> as two words</span>
+      
+    </div>
+  <h2>3 · Diagnose a silent collision</h2>
+  <p>Suppose the approved list holds two entries written by different staff: <code>("Opening Hours", "H")</code> and <code>("opening  hours", "L")</code>. Build a table with a plain loop, <code>table[normalize(phrase)] = page</code>, and predict the result before you trace it.</p>
+  <p>Both phrases normalize to <code>"opening hours"</code>. The first assignment stores <code>H</code>. The second assignment <strong>replaces</strong> it with <code>L</code>, and nothing complains. The table ends as <code>{"opening hours": "L"}</code>, and the disagreement between the two staff members has disappeared.</p>
+  <p>The fix is to check before storing. If the normalized key is already present <strong>with a different page</strong>, raise <code>ValueError</code> and name the key. If it is present with the same page, the two spellings agree, and there is nothing to resolve. An empty key, such as one from an all-whitespace phrase, should be rejected too: no visitor phrase should match it on purpose.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Two approved phrases normalize to the same key and point to different pages. What should the table builder do?</p>
+      <span class="opt">Keep the later page, since it is the most recent edit</span>
+      <span class="opt">Keep both pages and choose one at random</span>
+      <span class="opt">Raise <code>ValueError</code> so an owner resolves the conflict</span>
+      
+    </div>
+  <h2>4 · Worked example: compare two policies</h2>
+  <p>A colleague suggests stripping a single trailing question mark after normalization, so that <code>opening hours?</code> matches. Before changing anything, write down what you <strong>intend</strong> for a lone <code>?</code>, for two question marks and for a space before the mark. Then predict each line, and press <strong>Show example output</strong>. Each line shows the stripped key, the result without stripping and the result with it.</p>
+    <div>
+      <pre># Worked example: the same inputs under two policies
+def normalize(text):
+    return &quot; &quot;.join(text.casefold().split())
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#str.casefold">Python 3.12 · String casefolding</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def strip_mark(text):
+    key = normalize(text)
+    if key.endswith(&quot;?&quot;):
+        key = key[:-1]
+    return key
+
+routes = {&quot;opening hours&quot;: &quot;H&quot;, &quot;find us&quot;: &quot;L&quot;}
+for text in [&quot;opening hours?&quot;, &quot;opening hours??&quot;, &quot;?&quot;, &quot;opening hours ?&quot;, &quot;Find US&quot;]:
+    plain = routes.get(normalize(text), &quot;DESK&quot;)
+    stripped = routes.get(strip_mark(text), &quot;DESK&quot;)
+    print(repr(strip_mark(text)), plain, stripped)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The new policy gains one match. Two question marks lose only one, and a lone <code>?</code> becomes an empty key, which still goes to the desk here. The space before the mark is the surprise: normalization ran <strong>first</strong>, so removing <code>?</code> leaves a trailing space that no key has. More matches can help visitors, but every new transformation can also merge inputs that used to be distinct. Decide the treatment on paper, then test it.</p>
+  <p>Now add <code>"find us?"</code> to the list and predict its line before you run it.</p>
+  <h2>5 · Normalization on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A new rule matches more phrases than the old one. What does that show on its own?</p>
+      <span class="opt">That the new rule routes visitors better</span>
+      <span class="opt">Nothing yet: the extra matches must be checked against expected destinations</span>
+      <span class="opt">That the old rule had a bug</span>
+      
+    </div>
+  <table>
+    <tr><th>Step</th><th>What it does</th><th>What it leaves alone</th></tr>
+    <tr><td><code>text.casefold()</code></td><td>removes case differences</td><td>punctuation and spacing</td></tr>
+    <tr><td><code>.split()</code></td><td>separates on runs of whitespace, drops empty pieces</td><td>the characters inside each piece</td></tr>
+    <tr><td><code>" ".join(pieces)</code></td><td>puts one space between pieces</td><td>the order of the pieces</td></tr>
+    <tr><td><code>routes.get(key, "DESK")</code></td><td>matches the whole key or offers the desk</td><td>prefixes such as <code>find users</code></td></tr>
+    <tr><td>conflict check</td><td>rejects one key with two pages</td><td>agreeing spellings of one page</td></tr>
+  </table>
+  <p>The rule for the day: <strong>normalize both sides of the lookup the same way, match whole phrases only, and refuse to build a table in which one key points to two pages.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes a list of <code>(phrase, page)</code> pairs and builds a normalized lookup table. Reject an empty key, and raise <code>ValueError</code> if a normalized key already points elsewhere. Test two spellings of the same phrase with the same page, then with different pages. Check afterward that the original list is unchanged.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name one useful normalization and a case it still misses. Explain why a higher match count alone does not establish better routing.</strong> Save your answer to <code>submissions/lesson_125_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 5 minutes): the entry for <a href="https://docs.python.org/3.12/library/stdtypes.html#str.casefold"><code>str.casefold</code></a> in the string methods. Find the German example and how it differs from <code>lower()</code>. Then read the entry for <code>str.split</code> just below it, and the difference between <code>split()</code> and <code>split(" ")</code>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-045, normalize a menu choice, is due <strong>Thu Jun 17, 11:59 p.m. CT</strong>; its <code>menu</code> function uses exactly today's three steps. On Wed Jun 16, finish the pack with <a href="class_126.html">Lesson 126: abstain and offer a next step</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#str.casefold">Python 3.12 · String casefolding</a></p>
+</div>
+
+
+</body></html>

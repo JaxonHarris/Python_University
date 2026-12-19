@@ -19,18 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L124 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L124 · Define the routing boundary</h1>
-<p>Monday, Jun 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A narrow job</h2>
-<p>Meridian’s director wants an AI assistant to reduce desk queues. Recall the difference between a task and a field needed for that task. What is the smallest decision that would help someone find the library’s opening hours? Today you will define a routing task, exclude actions beyond its authority and choose evidence of success.</p>
-<h2>3–9 min · Draw the decision boundary</h2>
-<p>A router selects a destination. Start with a menu that points to two public information pages, hours and location. It has no access to accounts, cannot place a hold and cannot decide whether a visitor may borrow a book. The desk remains an option for everyone.</p>
-<p>A baseline is a simple approach against which to compare a proposed change. A fixed menu is cheap to inspect and easy to test. A learned classifier might handle more ways of asking a question, but it could also route an unfamiliar request incorrectly. Measure both versions on the same labeled cases before recommending a change.</p>
-<h2>9–16 min · Give the menu a contract</h2>
-<p>Predict what happens to a request to change a reservation. Which line would have to change to support a new public topic?</p>
+<div>
+  <p>Python University · Pack 42 · Lesson 124 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 124: Define the routing boundary</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_124_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jun 14, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 123 (verifying the scope of a check), Lesson 009 (dictionaries, <code>.get()</code> and <code>in</code>) and Lesson 121 (projecting a minimal report). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>State the purpose of a router as one narrow decision: which public page to suggest.</li>
+    <li>List decisions that stay with staff, such as accounts, holds and borrowing.</li>
+    <li>Use <code>dict.get</code> with a default so every unsupported selection offers the desk.</li>
+    <li>Evaluate a router against independently chosen expected destinations, not click counts.</li>
+    <li>Explain why a simple baseline must be measured before any learned model is considered.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 123, the scope was primary, cache and snapshot, and <code>observed</code> had entries only for primary (an empty set) and cache. What did the snapshot print, what did the primary print, and why do those two results mean different things?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a narrow job</h2>
+  <p>Meridian's director wants an AI assistant to reduce the queues at the help desk. Before anyone talks about models, the team has to agree on the job. Recall the difference between a task and a field needed for that task: a visitor who wants the opening hours needs a page, not a library card number.</p>
+  <p>So what is the smallest decision that would help someone find the opening hours? Today you'll define a routing task, exclude actions beyond its authority and choose evidence that would show whether it works.</p>
+  <h2>1 · Draw the decision boundary</h2>
+  <p>A <strong>router</strong> selects a destination. It does not answer the question itself. Start with a menu that points to two public information pages, hours and location. Its boundary is drawn on purpose:</p>
+  <ul>
+    <li>It has no access to accounts.</li>
+    <li>It cannot place a hold.</li>
+    <li>It cannot decide whether a visitor may borrow a book.</li>
+    <li>The desk remains an option for everyone, whatever the router suggests.</li>
+  </ul>
+  <p>A <strong>baseline</strong> is a simple approach against which you compare a proposed change. A fixed menu is cheap to inspect and easy to test: you can read every route it will ever produce. A learned classifier might handle more ways of asking a question, but it could also route an unfamiliar request to the wrong page with confidence. Measure both versions on the <strong>same labeled cases</strong> before you recommend a change.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which of these decisions belongs inside the router's boundary?</p>
+      <span class="opt">Whether a visitor may borrow a reference book</span>
+      <span class="opt">Whether a hold can be placed on a waitlisted title</span>
+      <span class="opt">Which public page, hours or location, to suggest for a menu choice</span>
+      
+    </div>
+    <div class="q">
+      <p>Why keep the fixed menu even if a learned model is proposed later?</p>
+      <span class="opt">A fixed menu can never send a visitor to the desk</span>
+      <span class="opt">It is a baseline: both versions are measured on the same labeled cases before any change</span>
+      <span class="opt">A learned model is not allowed to read menu choices</span>
+      
+    </div>
+  <h2>2 · Give the menu a contract</h2>
+  <p>Predict what happens to a request to change a reservation. Which line would have to change to support a new public topic?</p>
 <pre>pages = {"hours": "H", "location": "L"}
 
 def choose(selection):
@@ -38,16 +79,97 @@ def choose(selection):
 
 for choice in ["hours", "renew", "location", ""]:
     print(choose(choice))</pre>
-<p>The known choices return page IDs. The unsupported action and empty choice both return DESK. That label means the interface should offer a desk option. It sends no request. The lookup takes only the selection and needs no visitor history.</p>
-<h2>16–22 min · Count more than clicks</h2>
-<p>Suppose a menu directs eight of ten cases to a page and two to the desk. You cannot tell how many visitors reached the right page from those counts. Add an independently chosen expected destination to each case. Mark a wrong page separately from a desk referral. Explain why counting every desk referral as a failure could encourage guessing.</p>
-<h2>22–28 min · Write a scope test</h2>
-<p>Write tests for both page IDs, a blank and an account question. Add a public events page on paper. List the owner who should approve that destination, the new test and one case that must still go to the desk. Describe a way to count outcomes without retaining visitor text.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write a one-sentence purpose for the router, one decision it must leave to staff and one comparison you would require before adopting a learned model.</p>
-<p>Save your answer as <code>lesson_124_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The known choices return page IDs, <code>H</code> and <code>L</code>. The unsupported action, <code>renew</code>, and the empty choice both return <code>DESK</code>, because <code>dict.get</code> returns its second argument when the key is missing. A new public topic needs only a new entry in the <code>pages</code> dictionary; <code>choose</code> itself never changes.</p>
+  <p><code>DESK</code> is a label, not an action. It means the interface should offer a desk option. It sends no request and contacts no one. The lookup takes only the selection, so it needs no visitor history, no name and no account.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>choose("renew")</code> return?</p>
+      <span class="opt"><code>"H"</code>, the first page in the dictionary</span>
+      <span class="opt"><code>None</code>, because <code>renew</code> is not a key</span>
+      <span class="opt"><code>"DESK"</code>, the default passed to <code>get</code></span>
+      
+    </div>
+    <div class="q">
+      <p>After <code>choose</code> returns <code>"DESK"</code>, what has happened?</p>
+      <span class="opt">A staff member has been sent the visitor's request</span>
+      <span class="opt">Nothing yet: the label tells the interface to offer the desk option</span>
+      <span class="opt">The visitor's reservation has been queued for a change</span>
+      
+    </div>
+  <h2>3 · Diagnose a misleading count</h2>
+  <p>Suppose a menu directs eight of ten cases to a page and two to the desk. Is that 80% success? You cannot tell. Those counts say where visitors were sent, not whether they reached the <strong>right</strong> page.</p>
+  <p>Fix the measurement first. Give each case an <strong>expected destination</strong> that someone chose independently, before running the router. Then sort every result into one of three bins: right page, wrong page, desk offer. A wrong page is a confident mistake: the visitor leaves with bad information. A desk offer is slower, but it is honest.</p>
+  <p>Now consider a team that counts every desk referral as a failure. The easiest way to improve that number is to stop offering the desk and guess a page instead. The count goes up while visitors get worse answers.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A router sends 8 of 10 cases to a page. What else must you know to judge it?</p>
+      <span class="opt">How many of those 8 matched an independently chosen expected destination</span>
+      <span class="opt">How fast the page loaded for each visitor</span>
+      <span class="opt">How many pages the library website has in total</span>
+      
+    </div>
+  <h2>4 · Worked example: a baseline and a guesser</h2>
+  <p>Here are two routers measured on the same six labeled cases. <code>choose</code> offers the desk for anything unknown. <code>guess</code> sends anything unknown to the hours page. Predict both lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: same labeled cases, two routers
+pages = {&quot;hours&quot;: &quot;H&quot;, &quot;location&quot;: &quot;L&quot;}
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def choose(selection):
+    return pages.get(selection, &quot;DESK&quot;)
+
+def guess(selection):
+    return pages.get(selection, &quot;H&quot;)
+
+cases = [(&quot;hours&quot;, &quot;H&quot;), (&quot;location&quot;, &quot;L&quot;), (&quot;renew&quot;, &quot;DESK&quot;),
+         (&quot;&quot;, &quot;DESK&quot;), (&quot;hours&quot;, &quot;H&quot;), (&quot;parking&quot;, &quot;L&quot;)]
+
+for router in [choose, guess]:
+    right = wrong = desk = 0
+    for selection, expected in cases:
+        result = router(selection)
+        if result == &quot;DESK&quot;:
+            desk += 1
+        elif result == expected:
+            right += 1
+        else:
+            wrong += 1
+    print(router.__name__, &quot;right&quot;, right, &quot;wrong&quot;, wrong, &quot;desk&quot;, desk)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Both routers get the same three cases right. If you only counted desk referrals as failures, <code>guess</code> would look better: zero referrals. The labeled cases show the cost. It sent a renewal, a blank and a parking question to the hours page, three confident wrong routes. Notice too that <code>choose</code> offered the desk for <code>parking</code>, whose expected page was <code>L</code>: a missed route that a future table entry might fix, after an owner approves it.</p>
+  <p>Now add <code>("events", "DESK")</code> to <code>cases</code> and predict both lines before you run it.</p>
+  <h2>5 · The routing boundary on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which measurement could reward a router for guessing?</p>
+      <span class="opt">Counting wrong pages separately from desk offers</span>
+      <span class="opt">Comparing two routers on the same labeled cases</span>
+      <span class="opt">Treating every desk referral as a failure</span>
+      
+    </div>
+  <table>
+    <tr><th>Idea</th><th>What it means for the router</th></tr>
+    <tr><td>purpose</td><td>suggest a public page for a menu choice, nothing more</td></tr>
+    <tr><td>staff decisions</td><td>accounts, holds and borrowing never go through the router</td></tr>
+    <tr><td><code>pages.get(selection, "DESK")</code></td><td>unknown or empty choices fall back to the desk option</td></tr>
+    <tr><td><code>DESK</code></td><td>a label that offers the desk; it contacts no one</td></tr>
+    <tr><td>baseline</td><td>a simple router every proposal is measured against</td></tr>
+    <tr><td>expected destination</td><td>chosen independently, so right, wrong and desk can be counted</td></tr>
+  </table>
+  <p>The rule for the day: <strong>give the router one narrow job, send everything outside it to the desk option, and judge it on labeled cases with wrong pages counted apart from desk offers.</strong></p>
+  <p><strong>Independent practice</strong> Write tests for both page IDs, a blank and an account question such as <code>"my fines"</code>. Then add a public events page on paper only. List the owner who should approve that destination, the new test you would write and one case that must still go to the desk. Finally, describe a way to count outcomes, such as a tally of right, wrong and desk, without keeping any visitor text.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write a one-sentence purpose for the router, name one decision it must leave to staff and describe one comparison you would require before adopting a learned model.</strong> Save your answer to <code>submissions/lesson_124_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 5 minutes): the entry for <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get"><code>dict.get</code></a> in the mapping types section. Find what <code>get</code> returns when the key is missing and no default is given. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-045, normalize a menu choice, is due <strong>Thu Jun 17, 11:59 p.m. CT</strong>. On Tue Jun 15, continue with <a href="class_125.html">Lesson 125: build a repeatable baseline</a>, where typed phrases replace exact menu keys.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
+</div>
+
+
+</body></html>

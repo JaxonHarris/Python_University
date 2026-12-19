@@ -1,31 +1,117 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L141 · Check evidence before a decision</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L141 · Check evidence before a decision</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 47</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L141 · Check evidence before a decision</h1>
-<p>Friday, Jul 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The green report from last week</h2>
-<p>The desk referral test passed on release A. The director is considering release B. Recall what changed in the inventory. Today you will classify evidence as missing, mismatched, failed or supporting review and decide who must act next.</p>
-<h2>3–9 min · Require evidence for the proposed version</h2>
-<p>A release gate is a checkpoint before the scope of a trial can expand. The policy owner defines mandatory checks in advance. A reviewer needs the control ID, version tested, responsible role, result and a way to inspect the underlying evidence. A version label here identifies the complete configuration.</p>
-<p>Meridian stops the proposal on a confirmed failure for the proposed version. If a mandatory check lacks usable evidence, hold for follow-up. If all checks pass, send the file for human review. Even then the director can decline because of unresolved impact, staffing constraints or uncertainty outside the tests.</p>
-<h2>9–16 min · Reconcile the evidence</h2>
-<p>Assume one observation per control and only pass or fail results. Predict which concern takes priority. Keep all findings even when one decides the outcome.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 47 · Lesson 141 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 141: Check evidence before a decision</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_141_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jul 9, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 140 (risks, controls and owners), Lesson 139 (versions in an inventory) and Lesson 017 (comprehensions). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a release gate is, and who defines its mandatory checks.</li>
+    <li>List what a reviewer needs from each evidence record: control, version tested, role, result and a way to inspect it.</li>
+    <li>Sort evidence into failed, missing or mismatched, and supporting review, and keep every finding.</li>
+    <li>Map failures and gaps to the outcomes stop, hold and review, in that order of priority.</li>
+    <li>Explain why a passing gate prepares a proposal for a human decision instead of approving it.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;no_review|review&quot;, &quot;field_test|field&quot;, &quot;evidence|test|observ|works|prove|show&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 140, which risk had no mapped control, and which control had no owner entry? Does assigning that owner show that the control works?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>no_review</code> had <strong>no control</strong>: nothing addressed a review option that visitors can't reach. <code>field_test</code> was mentioned but had <strong>no owner</strong> entry. Adding an owner closes only a documentation gap; it takes a test or an observation to show that the control <strong>works</strong>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: the green report from last week</h2>
+  <p>Last week's desk referral test passed on <strong>release A</strong>. The director is now considering <strong>release B</strong>. In Lesson 139 you saw that B changed the notices and the review rule, so the review queue is not the same system that passed. Lesson 140 gave each risk a control and each control an owner.</p>
+  <p>Today you'll check whether the evidence actually covers the proposed version, classify each finding as failed, missing, mismatched or supporting review, and decide who must act next.</p>
+  <h2>1 · Require evidence for the proposed version</h2>
+  <p>A <strong>release gate</strong> is a checkpoint before the scope of a trial can expand. The <strong>policy owner</strong> defines the mandatory checks in advance, so nobody picks the checks after seeing the results. For each check, a reviewer needs:</p>
+  <ul>
+    <li>the <strong>control ID</strong>, such as <code>scope</code> or <code>export</code>;</li>
+    <li>the <strong>version tested</strong>, which here identifies the complete configuration, not just the model;</li>
+    <li>the <strong>responsible role</strong>;</li>
+    <li>the <strong>result</strong>, pass or fail;</li>
+    <li>a way to <strong>inspect</strong> the underlying evidence.</li>
+  </ul>
+  <p>Meridian's gate has three outcomes. A confirmed failure on the proposed version means <strong>stop</strong>. If a mandatory check lacks usable evidence, <strong>hold</strong> for follow-up. If every check passes, send the file for <strong>human review</strong>. Even then the director can decline, because of unresolved impact, staffing limits or uncertainty that the tests don't measure.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A mandatory test passed only on version A. Does it cover version B under this gate?</p>
+      <span class="opt">Yes: the test name is the same</span>
+      <span class="opt" data-correct="1">No: B needs its own applicable evidence</span>
+      <span class="opt">Yes, if the classifier weights did not change</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Every mandatory check passes on B. What happens next?</p>
+      <span class="opt">The trial starts automatically</span>
+      <span class="opt">The gate approves the trial for a fixed period</span>
+      <span class="opt" data-correct="1">The file goes to the director, who can still decline</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Reconcile the evidence</h2>
+  <p>Assume one observation per control and only pass or fail results. Predict which concern takes priority. Keep all findings, even when one of them decides the outcome.</p>
 <pre>required = {"scope", "review", "export"}
 records = {"scope": ("B", "pass"), "review": ("A", "pass"),
            "export": ("B", "fail")}
@@ -35,41 +121,203 @@ failed = sorted(k for k, result in current.items() if result == "fail")
 missing = sorted(required - current.keys())
 print(failed, missing)
 print("stop" if failed else "hold" if missing else "review")</pre>
-<p>The export failure stops this proposal. The review result applies to A, leaving an evidence gap for B. Preserve the prior report for investigation. A failure from another version may still warrant attention even though this simple rule only classifies current observations.</p>
-<h2>16–22 min · Inspect the supporting record</h2>
-<p>A test report says pass but includes no case where a visitor challenges a wrong route. What does the report actually establish? Specify a missing case and an expected transition. Record the evidence owner, the independent reviewer and what would justify reconsideration.</p>
-<h2>22–28 min · Test the decision order</h2>
-<p>Write a small function mapping failed and missing sets to the three outcomes. Test all four combinations of empty and nonempty sets. Add a guard rejecting an empty mandatory checklist. Explain why a system with no required tests must not reach review by accident.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write a two-sentence recommendation to the director that names the blocking finding, the additional evidence gap and the next responsible role. State who decides whether a later trial proceeds.</p>
-<p>Save your answer as <code>lesson_141_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_141_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first line prints <code>['export'] ['review']</code>, and the second prints <code>stop</code>. <code>records.items()</code> gives each key with its <code>(version, result)</code> pair, and the comprehension keeps only mandatory records for B. The export failure stops this proposal. The review record is <strong>mismatched</strong>: its result applies to A, so it drops out of <code>current</code> and leaves an <strong>evidence gap</strong> for B.</p>
+  <p>Both findings go in the report. The failure decides today's outcome, but the gap still needs an owner and a B test. Keep the prior report for A too: it may help the investigation. A failure on another version may still deserve attention, even though this simple rule classifies only current observations.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Change the records so <code>review</code> is <code>("B", "pass")</code> and <code>export</code> is <code>("A", "fail")</code>. What does the last line print?</p>
+      <span class="opt"><code>stop</code></span>
+      <span class="opt" data-correct="1"><code>hold</code></span>
+      <span class="opt"><code>review</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>One current control fails and another record is missing. What should the report show?</p>
+      <span class="opt">Only the failure, since it decides the outcome</span>
+      <span class="opt">Only the gap, since it needs the most work</span>
+      <span class="opt" data-correct="1">Stop, with both findings listed</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Inspect the supporting record</h2>
+  <p>A test report for the review control says <strong>pass</strong>. Read what it actually tested: every case is a visitor accepting the suggested page. No case has a visitor <strong>challenging</strong> a wrong route. So the report establishes that accepted routes are recorded, and nothing about challenges.</p>
+  <p>Specify the missing case and its expected transition: a visitor challenges the route, the case enters the review queue as pending, and the desk confirms or corrects it. Then record three roles: the <strong>evidence owner</strong> who runs the test, an <strong>independent reviewer</strong> who did not write it, and what new information would justify reconsidering the result, such as a change to the review rule.</p>
+  <p>In a scratch copy of Section 2, add a record <code>"speed": ("B", "fail")</code> and set every mandatory record to <code>("B", "pass")</code>. Predict the outcome, then delete <code>and key in required</code> and predict again.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With the <code>key in required</code> filter in place, what does the extra <code>speed</code> failure change?</p>
+      <span class="opt" data-correct="1">Nothing: the outcome is <code>review</code>, because <code>speed</code> is not mandatory</span>
+      <span class="opt">The outcome becomes <code>stop</code></span>
+      <span class="opt">The outcome becomes <code>hold</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: the decision order</h2>
+  <p>This helper turns the two findings into an outcome. It also refuses an empty checklist, because a policy with no mandatory checks would otherwise have no failures and no gaps, and would reach review by accident. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: four combinations and an empty checklist
+def decide(required, failed, missing):
+    if not required:
+        raise ValueError("no mandatory checks")
+    return "stop" if failed else "hold" if missing else "review"
+
+required = {"scope", "review", "export"}
+for failed in [set(), {"export"}]:
+    for missing in [set(), {"review"}]:
+        print(sorted(failed), sorted(missing), decide(required, failed, missing))
+try:
+    decide(set(), set(), set())
+except ValueError as error:
+    print("rejected:", error)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Failure takes priority over a gap, and a gap blocks review. The empty-checklist guard matters for the same reason as the empty set in Lesson 140: with nothing to check, "no failures and no gaps" is true by default. Notice also that <code>review</code> is the best outcome this function can return. There is no <code>approve</code>: authorization belongs to a person.</p>
+  <p>Now remove the <code>if not required</code> guard, and predict what <code>decide(set(), set(), set())</code> returns.</p>
+  <h2>5 · The evidence gate on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>All mandatory checks pass on B. Who can authorize the trial?</p>
+      <span class="opt">The policy owner who wrote the checks</span>
+      <span class="opt">The gate function, by returning <code>review</code></span>
+      <span class="opt" data-correct="1">The designated director</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Finding</th><th>Meaning</th><th>Outcome</th></tr>
+    <tr><td>Failed</td><td>a valid current record shows a fail</td><td>stop</td></tr>
+    <tr><td>Missing or mismatched</td><td>no usable record for the proposed version</td><td>hold, unless something failed</td></tr>
+    <tr><td>All pass</td><td>every mandatory check has current, passing evidence</td><td>human review</td></tr>
+    <tr><td>Empty checklist</td><td>the policy defines no mandatory checks</td><td>reject the policy</td></tr>
+  </table>
+  <p>The rule for the day: <strong>evidence counts only for the version that was tested. Failure beats a gap, a gap blocks review, every finding stays in the report, and a person, not the gate, authorizes a trial.</strong></p>
+  <p><strong>Independent practice</strong> Write your own <code>decide</code> without looking back, then test all four combinations of empty and nonempty sets, plus the empty checklist. Next, extend the Section 2 records with a role for each check, and count a record as missing when its role differs from the policy's role. Explain in a comment why a passing result from the wrong role should not support the decision.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two sentences: <strong>Write a recommendation to the director that names the blocking finding, the additional evidence gap and the next responsible role. State who decides whether a later trial proceeds.</strong> Save your answer to <code>submissions/lesson_141_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items"><code>dict.items()</code></a> in the Python 3.12 library reference, then the section on dictionary view objects just below it. Find which view operations behave like sets. Pairs with Section 2.</p>
+  <p><strong>Coming up:</strong> HW-050, risk coverage, is due <strong>Mon Jul 12, 11:59 p.m. CT</strong>. The Pack 47 lab, a Meridian evidence gate, and the Pack 47 quiz are on <strong>Sat Nov 20</strong>. Pack 48 starts on Mon Jul 12 with <a href="../week_48/class_142.html">Lesson 142: compare costs over one horizon</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "141";
+  const traces = ["[] [] review\n[] ['review'] hold\n['export'] [] stop\n['export'] ['review'] stop\nrejected: no mandatory checks\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 141, "total": 147, "pack": 47, "guide": "lessons/week_47/README.md", "prev": {"short": "L140", "title": "L140 · Connect risks to controls", "path": "lessons/week_47/class_140.html"}, "next": {"short": "L142", "title": "L142 · Compare costs over one horizon", "path": "lessons/week_48/class_142.html"}, "task": {"short": "Week 28 lab", "path": "lessons/week_28/lab_week_28.py"}} replaced by that lesson's place in the course. */

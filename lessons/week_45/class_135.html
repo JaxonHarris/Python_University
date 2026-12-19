@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L135 · Investigate a change over time</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L135 · Investigate a change over time</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 45</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L135 · Investigate a change over time</h1>
-<p>Wednesday, Jun 30, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · An alert with two explanations</h2>
-<p>Desk offers increased this week. Did the router change or did a larger share of requests arrive through the kiosk? Recall how pooled coverage weights the groups. Today you will compare adjacent windows and write an investigation plan for a change in referral rate.</p>
-<h2>3–9 min · Define the signal</h2>
-<p>Fix the population, interval length and decision rule before looking at results. Meridian compares completed weeks in the same channel. Flag a referral increase of at least ten percentage points when both windows contain at least twenty eligible requests. Flag missing or sparse evidence separately. These are operational triggers for review.</p>
-<p>A shift in inputs or outputs over time is sometimes called drift. A rising referral rate can reflect different questions, a new menu or a bug in event collection. To assess whether correctness changed, obtain independently labeled outcomes. Predicted labels by themselves cannot supply those answers.</p>
-<h2>9–16 min · Keep the last two windows</h2>
-<p>The following fictional weeks for one interface are consecutive and complete. Each pair contains offers and total requests. Predict which comparison reaches the threshold exactly.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 45 · Lesson 135 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 135: Investigate a change over time</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_135_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jun 30, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 134 (stress-testing a small sample), Lesson 133 (comparing outcomes by channel) and Lesson 131 (checking the denominators). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Fix the population, the window length and the decision rule before looking at results.</li>
+    <li>Compare adjacent windows with a bounded <code>deque</code> and exact <code>Fraction</code> arithmetic.</li>
+    <li>Explain how a change in channel mix can move a pooled rate while every channel's rate stays the same.</li>
+    <li>Write a response rule with distinct outcomes for review, stable, sparse and missing evidence.</li>
+    <li>Separate a monitoring signal from a claim about why it happened.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;\\b5\\b|five&quot;, &quot;not|\\bno\\b|isn|enough|meet|reach|pass|ok|fine&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 134, a group of 20 requests gains one referral while its total stays fixed. How many percentage points does its referral rate move, and does the desk lead's rule flag it as sparse?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> One changed decision moves a group of 20 by <code>100/20</code> = <strong>5 percentage points</strong>. The group is <strong>not</strong> flagged as sparse, because the local rule flags fewer than twenty and 20 is not fewer than twenty.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: an alert with two explanations</h2>
+  <p>Desk offers at Meridian increased this week. Did the router change, or did a larger share of requests arrive through the kiosk? Lesson 133 showed that a pooled rate weights each channel by its number of requests, and Lesson 134 showed how far small groups can swing.</p>
+  <p>Today you'll compare adjacent windows, see how traffic mix alone can move a pooled rate, and write an investigation plan for a change in referral rate. A signal tells you <strong>where to look</strong>. It doesn't tell you why.</p>
+  <h2>1 · Define the signal</h2>
+  <p>Fix the population, the interval length and the decision rule <strong>before</strong> looking at results. Meridian's example rule:</p>
+  <ul>
+    <li>compare completed weeks in the <strong>same channel</strong>,</li>
+    <li>flag a referral increase of <strong>at least ten percentage points</strong> when both windows contain at least twenty eligible requests,</li>
+    <li>flag missing or sparse evidence <strong>separately</strong>.</li>
+  </ul>
+  <p>These are operational triggers for review, not verdicts about the router.</p>
+  <p>A shift in inputs or outputs over time is sometimes called <strong>drift</strong>. A rising referral rate can reflect different questions, a new menu or a bug in event collection. To assess whether <strong>correctness</strong> changed, obtain independently labeled outcomes. Predicted labels by themselves cannot supply those answers.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A channel rises from one offer in twenty to three in twenty. Does the example rule trigger review?</p>
+      <span class="opt">No: the rise is only two offers</span>
+      <span class="opt">No: twenty requests is sparse</span>
+      <span class="opt" data-correct="1">Yes: both windows have twenty requests and the rise is exactly ten points</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>DESK offers rose this week. What would show whether routing accuracy fell?</p>
+      <span class="opt">The DESK count itself</span>
+      <span class="opt" data-correct="1">Independently labeled outcomes for matched cases</span>
+      <span class="opt">A second week of predicted labels</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Keep the last two windows</h2>
+  <p>The following fictional weeks for one interface are consecutive and complete. Each pair holds offers and total requests. Predict which comparison reaches the threshold exactly.</p>
 <pre>from collections import deque
 from fractions import Fraction
 
@@ -35,41 +120,211 @@ for offers, total in [(2, 20), (4, 20), (9, 40)]:
     if len(recent) == 2:
         delta = recent[1] - recent[0]
         print(100 * delta, delta &gt;= Fraction(1, 10))</pre>
-<p>The first increase is ten percentage points and triggers review. The second is two and a half points. The bounded deque discards the oldest entry after the third append. It cannot detect a missing week by itself. Check period labels and collection completeness before constructing adjacent pairs.</p>
-<h2>16–22 min · Test a traffic change</h2>
-<p>Suppose kiosk referral rates stay at 40 percent and web rates at 10 percent. Start with 20 kiosk and 80 web requests. Reverse those volumes for the next period. Calculate the pooled rate for each window. Explain the change using counts even though neither channel’s rate moved.</p>
-<h2>22–28 min · Write a response rule</h2>
-<p>Build a function that compares two complete windows for one channel and returns review, stable or sparse. Use exact arithmetic at the boundary. Add a distinct outcome for no observations. Test a decrease as large as the increase threshold. Would a one-sided alert notice a sudden disappearance of all offers? Suggest an independent check for that risk.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State one follow-up for the data collection owner and one for the service owner. Include the evidence each should inspect before changing the router.</p>
-<p>Save your answer as <code>lesson_135_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.deque">Python 3.12 · deque objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_135_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>A <code>deque</code> with <code>maxlen=2</code> holds at most two entries. After the first append it holds one rate, so nothing prints. The second append fills it, and the first increase, from <code>1/10</code> to <code>1/5</code>, is exactly <code>10</code> points, so the comparison prints <code>True</code>. The third append discards the oldest entry. The second increase is <code>5/2</code>, two and a half points, so it prints <code>False</code>.</p>
+  <p><code>Fraction</code> matters at the boundary: <code>Fraction(1, 5) - Fraction(1, 10)</code> equals <code>Fraction(1, 10)</code> exactly, so <code>&gt;=</code> gives a clean answer.</p>
+  <p>The bounded deque can't detect a <strong>missing week</strong> by itself. It holds whatever was appended last. Check period labels and collection completeness before constructing adjacent pairs.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>After the third append, what does <code>recent</code> hold?</p>
+      <span class="opt">All three rates</span>
+      <span class="opt" data-correct="1">The rates for the second and third weeks</span>
+      <span class="opt">Only the third week's rate</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Suppose a week's records were lost and the next week was appended instead. What does the deque do?</p>
+      <span class="opt">It raises an error</span>
+      <span class="opt">It leaves a gap</span>
+      <span class="opt" data-correct="1">Nothing special: it compares whichever two weeks were appended last</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Test a traffic change</h2>
+  <p>Suppose kiosk referral rates stay at <strong>40 percent</strong> and web rates at <strong>10 percent</strong>. Start with 20 kiosk requests and 80 web requests. Reverse those volumes for the next period. Calculate the pooled rate for each window, using counts:</p>
+  <ul>
+    <li>in each window, multiply each channel's volume by its rate,</li>
+    <li>add the referrals and divide by all 100 requests.</li>
+  </ul>
+  <p>Explain the change using counts, even though neither channel's rate moved. This is the second explanation from Section 0: the pooled rate can rise because more requests come from the channel with the higher referral rate, with no change in the router at all.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With both channel rates unchanged, kiosk at 40 percent and web at 10 percent, the volumes become 50 and 50. What is the pooled referral rate?</p>
+      <span class="opt">50 percent</span>
+      <span class="opt" data-correct="1">25 percent</span>
+      <span class="opt">40 percent</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: adjacent windows with labels</h2>
+  <p>Each record now carries its <strong>week number</strong>, so the loop can check that a pair is really adjacent before comparing it. Week 12 is missing from the list. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: adjacent windows with period labels
+from collections import deque
+from fractions import Fraction
+
+weeks = [(10, 2, 20), (11, 4, 20), (13, 9, 40), (14, 3, 20), (15, 4, 12)]
+recent = deque(maxlen=2)
+for week, offers, total in weeks:
+    recent.append((week, Fraction(offers, total), total))
+    if len(recent) &lt; 2:
+        continue
+    (w0, r0, n0), (w1, r1, n1) = recent
+    if w1 != w0 + 1:
+        print(w0, w1, "gap: check collection")
+    elif min(n0, n1) &lt; 20:
+        print(w0, w1, "sparse")
+    else:
+        delta = r1 - r0
+        print(w0, w1, 100 * delta, "review" if delta &gt;= Fraction(1, 10) else "stable")</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The checks run in a fixed order: adjacency first, then volume, then the threshold. Weeks 11 and 13 aren't compared at all, because the missing week means they aren't adjacent. Weeks 13 and 14 show a <strong>drop</strong> of seven and a half points, and this one-sided rule calls it <code>stable</code>. Week 15 has only 12 requests, so the last pair is flagged as sparse instead of being judged.</p>
+  <p>Now change week 14 to <code>(14, 0, 20)</code>, so every offer disappears. Predict the third line. Would this rule ever ask anyone to look?</p>
+  <h2>5 · Monitoring on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>Why check period labels before comparing the two entries in a full deque?</p>
+      <span class="opt" data-correct="1">The entries might come from weeks that aren't consecutive</span>
+      <span class="opt">A full deque might hold three entries</span>
+      <span class="opt"><code>Fraction</code> can't compare rates from different weeks</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Outcome</th><th>When it applies</th><th>Next step</th></tr>
+    <tr><td>missing</td><td>a window has no observations</td><td>check event collection</td></tr>
+    <tr><td>sparse</td><td>either window has fewer than 20 requests</td><td>keep counts, gather more</td></tr>
+    <tr><td>review</td><td>rise of at least 10 points with enough data</td><td>investigate inputs and labels</td></tr>
+    <tr><td>stable</td><td>change below the threshold</td><td>keep monitoring</td></tr>
+  </table>
+  <p>The rule for the day: <strong>fix the rule before the data, compare only true neighbors, and treat a signal as a reason to investigate, never as proof of a cause.</strong></p>
+  <p><strong>Independent practice</strong> Build a function that compares two complete windows for one channel and returns review, stable or sparse. Use exact arithmetic at the boundary, and add a distinct outcome for no observations. Test a decrease as large as the increase threshold. Would a one-sided alert notice a sudden disappearance of all offers? Suggest an independent check for that risk.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State one follow-up for the data collection owner and one for the service owner. Include the evidence each should inspect before changing the router.</strong> Save your answer to <code>submissions/lesson_135_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.deque">deque objects</a> in the <code>collections</code> module. Read what happens when a bounded deque is full and a new item is appended. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-048, channel outcomes, is due <strong>Thu Jul 1, 11:59 p.m. CT</strong>. The Pack 45 lab, a Meridian monitoring review, and the Pack 45 quiz are on <strong>Sat Nov 6</strong>. Before then, be ready to explain how channel mix can change the combined referral rate. Pack 46 starts on Thu Jul 1 with <a href="../week_46/class_136.html">Lesson 136: give reviewers authority to intervene</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.deque">Python 3.12 · deque objects</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "135";
+  const traces = ["10 11 10 review\n11 13 gap: check collection\n13 14 -15/2 stable\n14 15 sparse\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 135, "total": 147, "pack": 45, "guide": "lessons/week_45/README.md", "prev": {"short": "L134", "title": "L134 · Stress-test a small sample", "path": "lessons/week_45/class_134.html"}, "next": {"short": "L136", "title": "L136 · Give reviewers authority to intervene", "path": "lessons/week_46/class_136.html"}, "task": {"short": "Homework HW-048", "path": "lessons/week_45/hw_048.py"}} replaced by that lesson's place in the course. */

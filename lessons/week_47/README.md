@@ -6,6 +6,10 @@ Meridian Library is deciding whether to consider a trial of a proposed FAQ class
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Wed Jul 7 | [L139 · Define the governed system](class_139.html) | [Print](lesson_139_printable.html) | [Data classes](https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass) |
@@ -22,6 +26,6 @@ Keep the proposed use, excluded actions, release version, risk, control, account
 |---|---|---|
 | Mon Jul 12 by 11:59 p.m. CT | [HW-050 · Risk coverage](hw_050.py) | 30 minutes, open-book |
 | Sat Nov 20 | [Lab · Meridian evidence gate](lab_week_47.py) | Flexible 60–90 minutes, open-book |
-| Sat Nov 20 after the lab | [Quiz · 10 questions](quiz_week_47.md) | 30 minutes, timed, closed-book |
+| Sat Nov 20 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_47.html) ([paper copy](quiz_week_47.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, recall which reviewer can change a case and who can approve a change to a rule. Use the [12-card deck](flashcards_week_47.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

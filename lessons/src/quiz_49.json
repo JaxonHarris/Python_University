@@ -1,0 +1,242 @@
+{
+ "pack": 49,
+ "title": "Rehearse the governance decision",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Tracing claims to evidence": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Versions and recovery": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Defending a decision": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Tracing claims to evidence",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A claim wider than its test",
+     "prompt": "A claim covers all branches, but its only report covers Bay. What needs revising, and why?",
+     "parts": [
+      {
+       "label": "What to revise",
+       "check": "patterns",
+       "patterns": [
+        "claim|scope|wording|statement|narrow|bay|evidence|branch|more test|other branch|remaining"
+       ],
+       "sample": "Narrow the claim to Bay"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Narrow the claim to Bay, or collect evidence for the remaining branches. The stated scope exceeds what the test covers."
+    },
+    {
+     "id": "Q2",
+     "title": "Version beside the result",
+     "prompt": "Why keep the configuration version beside a test result? First answer Yes or No: could a later version give a different result on the same test? Then give the reason.",
+     "parts": [
+      {
+       "label": "Could a later version differ? (Yes/No)",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(yes\\b|y\\b|(it )?could\\b(?!\\W*n)|possibly\\b|maybe\\b)"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "Why keep the version",
+       "explain": true
+      }
+     ],
+     "model": "Yes. The result applies to one particular combination of components, and a later version may behave differently, so the version says what the result covers."
+    },
+    {
+     "id": "Q3",
+     "title": "A missing reference",
+     "prompt": "A claim requires E1 and E2. Only E1 and E3 are indexed. Which reference is missing, and why can't E3 stand in for it?",
+     "code": "required = {\"E1\", \"E2\"}\nindex = {\"E1\": \"Bay test\", \"E3\": \"staffing estimate\"}",
+     "parts": [
+      {
+       "label": "Missing reference",
+       "check": "patterns",
+       "patterns": [
+        "\\be2\\b"
+       ],
+       "sample": "E2"
+      },
+      {
+       "label": "Why E3 doesn't help",
+       "explain": true
+      }
+     ],
+     "model": "E2. E3 is an unrelated attachment, and it cannot substitute for the required record."
+    },
+    {
+     "id": "Q4",
+     "title": "Listed is not relevant",
+     "prompt": "A test is listed in the index, but its cases do not exercise the claimed behavior. What has the index check established?",
+     "parts": [
+      {
+       "label": "What the check established",
+       "check": "patterns",
+       "patterns": [
+        "exist|listed|present|located|found|in the index|indexed|there"
+       ],
+       "sample": "Only that the reference exists"
+      },
+      {
+       "label": "What still needs checking",
+       "explain": true
+      }
+     ],
+     "model": "Only that a reference exists. Its contents still need a relevance check against the claimed behavior."
+    }
+   ]
+  },
+  {
+   "title": "Versions and recovery",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "An unstarted proposal",
+     "prompt": "An unstarted proposal lacks the only required check and has no known failure. Which response fits this rehearsal?",
+     "parts": [
+      {
+       "label": "Response",
+       "check": "patterns",
+       "patterns": [
+        "hold|request|wait|defer|keep the (current|existing) menu|more evidence|run the check|collect"
+       ],
+       "sample": "Hold and request evidence"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Hold and request the evidence. There is no active candidate, so there is nothing to restore or roll back."
+    },
+    {
+     "id": "Q6",
+     "title": "Old reader, new receipts",
+     "prompt": "Why check old-reader compatibility with new receipts before recommending restoration? Name the risk, then explain it.",
+     "parts": [
+      {
+       "label": "The risk",
+       "check": "patterns",
+       "patterns": [
+        "misinterpret|misread|repeat|duplicat|corrupt|wrong|can.?t read|cannot read|not read|unread|break|fail|incompatib|mishandl|lose|lost"
+       ],
+       "sample": "The old reader may misinterpret new receipts"
+      },
+      {
+       "label": "Why it matters",
+       "explain": true
+      }
+     ],
+     "model": "A previous reader may misinterpret recently written data and repeat completed work."
+    },
+    {
+     "id": "Q7",
+     "title": "Stale fallback evidence",
+     "prompt": "An active proposal has a confirmed scope failure and stale fallback evidence. Why escalate?",
+     "parts": [
+      {
+       "label": "Main reason",
+       "check": "patterns",
+       "patterns": [
+        "contain|unverified|not verified|stale|unchecked|exposed|exposure|active|lead|human|alternative|untested"
+       ],
+       "sample": "Contain exposure: restoration is unverified"
+      },
+      {
+       "label": "Who decides, and what they choose",
+       "explain": true
+      }
+     ],
+     "model": "The current path needs containment and restoration is unverified. The lead must choose a checked alternative."
+    }
+   ]
+  },
+  {
+   "title": "Defending a decision",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "A completed checklist",
+     "prompt": "Does a completed briefing checklist prove a recommendation is defensible?",
+     "parts": [
+      {
+       "label": "Yes or No",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|not|nope|it does not|it doesn.?t|doesn.?t)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. Nonempty text can be inaccurate or vague. Inspect the underlying evidence and reasoning."
+    },
+    {
+     "id": "Q9",
+     "title": "Keep the earlier decision",
+     "prompt": "Why keep the earlier decision when a later report changes the recommendation?",
+     "parts": [
+      {
+       "label": "Main reason",
+       "check": "patterns",
+       "patterns": [
+        "record|history|histor|known|audit|trace|reason|explain|why|revision|changed|stage|review"
+       ],
+       "sample": "It records what was known at each stage"
+      },
+      {
+       "label": "What it lets a reviewer see",
+       "explain": true
+      }
+     ],
+     "model": "It records what was known at each stage and explains the reason for the revision."
+    },
+    {
+     "id": "Q10",
+     "title": "Fresh cases after a fix",
+     "prompt": "Two corrected examples pass after a rule change. Why seek fresh cases?",
+     "parts": [
+      {
+       "label": "Main reason",
+       "check": "patterns",
+       "patterns": [
+        "generali|only (the )?(two|2|known)|known (example|case)|overfit|new case|unseen|independent|fresh|other case|beyond|tailored|those (two|2|example|case)"
+       ],
+       "sample": "The fix may address only the known examples"
+      },
+      {
+       "label": "What fresh cases test",
+       "explain": true
+      }
+     ],
+     "model": "The change may address only the known examples. Independent cases test whether it generalizes."
+    }
+   ]
+  }
+ ]
+}

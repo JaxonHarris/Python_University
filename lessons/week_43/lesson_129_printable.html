@@ -19,18 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L129 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L129 · Keep claims tied to evidence</h1>
-<p>Tuesday, Jun 22, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · The extra sentence</h2>
-<p>A public notice says Bay closes at six. The assistant adds that the return desk closes then too. Which part has evidence? Today you will tie a claim to its source IDs, check for disagreement and withhold unsupported additions.</p>
-<h2>3–9 min · Keep each claim checkable</h2>
-<p>A grounded reply makes claims supported by the supplied evidence. A source ID lets a reviewer find the record. Merely placing an ID beside a sentence does not establish support. Compare the claim’s subject, date and meaning with the source.</p>
-<p>For this exercise one request asks for one fact. All eligible records use standardized values such as 18:00. If all agree, return that value and the supporting IDs. With no records or multiple distinct values, offer the desk. A majority vote could repeat the same outdated information across duplicate copies.</p>
-<h2>9–16 min · Group sources by value</h2>
-<p>The mapping below has already passed the scope and date checks. Predict the result when a third source disagrees.</p>
+<div>
+  <p>Python University · Pack 43 · Lesson 129 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 129: Keep claims tied to evidence</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_129_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jun 22, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 128 (check scope and effective dates), Lesson 127 (retrieve candidate sources) and Lesson 126 (abstain and offer the desk). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what makes a claim grounded, and why an ID beside a sentence isn't enough.</li>
+    <li>Group eligible sources by value with <code>setdefault</code> and <code>dict.items()</code>.</li>
+    <li>Return an agreed value with its supporting IDs in a stable order.</li>
+    <li>Abstain on missing or conflicting evidence, and keep the two reasons apart.</li>
+    <li>Audit a draft reply and remove every claim the evidence doesn't support.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 128, <code>old</code> ends on June 10, <code>next</code> starts on June 10, and <code>draft</code> covers June 10 but isn't approved. Which ID is eligible on June 10, and why?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: the extra sentence</h2>
+  <p>A public notice says Bay closes at six. An assistant drafting the reply adds that the return desk closes then too. Which part of the reply has evidence?</p>
+  <p>Only the first part. The notice says nothing about the return desk, so the second claim is unsupported, however plausible it sounds. Today you'll tie each claim to its source IDs, check eligible sources for disagreement and withhold additions that no source supports.</p>
+  <h2>1 · Keep each claim checkable</h2>
+  <p>A <strong>grounded</strong> reply makes only claims that the supplied evidence supports. A <strong>source ID</strong>, a citation, lets a reviewer find the record behind a claim. Placing an ID beside a sentence doesn't establish support on its own. A reviewer compares the claim's <strong>subject</strong>, <strong>date</strong> and <strong>meaning</strong> with the source.</p>
+  <p>For this exercise, keep the problem small:</p>
+  <ul>
+    <li>One request asks for one fact, such as Bay's closing time on one date.</li>
+    <li>Every eligible record has already passed the scope and date checks from Lessons 127 and 128.</li>
+    <li>Every value is standardized, such as <code>18:00</code>, so equal values compare equal.</li>
+  </ul>
+  <p>If all eligible records agree, return that value and the supporting IDs. With <strong>no</strong> records, or with <strong>several distinct</strong> values, offer the desk. Don't take a majority vote: duplicate copies of one outdated notice could outvote a single correct one, and counting copies can't tell you which source has authority.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A reply says "Bay closes at 18:00 [B1]". What must a reviewer check?</p>
+      <span class="opt">Only that B1 exists in the catalog</span>
+      <span class="opt">That B1's subject, date and meaning match the claim</span>
+      <span class="opt">That the reply cites at least two sources</span>
+      
+    </div>
+    <div class="q">
+      <p>Three eligible records say 18:00 and one says 17:00. What does today's rule do?</p>
+      <span class="opt">Returns 18:00, the majority value</span>
+      <span class="opt">Returns 17:00, the most cautious value</span>
+      <span class="opt">Offers the desk, because the eligible records disagree</span>
+      
+    </div>
+  <h2>2 · Group sources by value</h2>
+  <p>The mapping below has already passed the scope and date checks. Predict the result when a third source disagrees.</p>
 <pre>def reply(evidence):
     support = {}
     for key, value in evidence.items():
@@ -43,16 +84,99 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 print(reply({"B2": "18:00", "B1": "18:00"}))
 print(reply({"B2": "18:00", "B1": "18:00", "B3": "17:00"}))
 print(reply({}))</pre>
-<p>The first pair agrees and both IDs are returned in a stable order. The second input has two distinct times, so the router abstains. The empty input also produces DESK. A reviewer needs a separate reason to distinguish missing evidence from a conflict.</p>
-<h2>16–22 min · Audit a proposed reply</h2>
-<p>A synthetic notice applies to Bay on June 21 and says the main building closes at 18:00. Review the sentence “Bay and Hill close at 18:00 every Monday.” Circle each expansion beyond the evidence. Rewrite the sentence for just the supported branch, date and facility. Attach the notice ID B1.</p>
-<h2>22–28 min · Separate two questions</h2>
-<p>Write a function that accepts two independently filtered evidence mappings, one for building hours and one for returns. Call reply separately for each. Test agreement on the building and missing evidence on returns. Draft a response that makes the partial answer and the remaining question clear.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Name one reason to abstain despite several matching records. Describe one review you would add if a model later paraphrased the verified fact.</p>
-<p>Save your answer as <code>lesson_129_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p><code>support.setdefault(value, [])</code> returns the list for that value, creating an empty one the first time, and <code>append</code> adds the source ID. After the loop, <code>support</code> maps each distinct value to the IDs that state it, so <code>len(support)</code> counts <strong>distinct values</strong>, not sources.</p>
+  <p>The first pair agrees, so it prints <code>('18:00', ['B1', 'B2'])</code>: both IDs, in a stable order, even though <code>B2</code> came first in the input. The second input has two distinct times, so the router abstains with <code>DESK</code>. The empty input also produces <code>DESK</code>, because <code>len(support)</code> is 0. A reviewer needs a separate reason to tell missing evidence from a conflict, and this version doesn't give one yet.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>reply({"B1": "18:00", "B4": "18:00", "B5": "18:00"})</code> return?</p>
+      <span class="opt"><code>DESK</code>, because there are three sources</span>
+      <span class="opt"><code>('18:00', ['B1'])</code></span>
+      <span class="opt"><code>('18:00', ['B1', 'B4', 'B5'])</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Why does the function call <code>sorted(keys)</code> instead of returning <code>keys</code> as collected?</p>
+      <span class="opt">So the same evidence always gives the same output, whatever order the mapping arrived in</span>
+      <span class="opt">Because lists can't be returned from a function</span>
+      <span class="opt">Because sorting removes duplicate IDs</span>
+      
+    </div>
+  <h2>3 · Audit a proposed reply</h2>
+  <p>A synthetic notice, B1, applies to Bay on June 21 and says the <strong>main building</strong> closes at 18:00. Review this draft sentence:</p>
+  <p>"Bay and Hill close at 18:00 every Monday."</p>
+  <p>Circle each expansion beyond the evidence. <strong>Hill</strong> is a second branch that B1 doesn't mention. <strong>Every Monday</strong> turns one date into a recurring rule. The sentence also drops the facility, so a reader could assume the return desk follows the same hours. Rewrite it for just the supported branch, date and facility, and attach the ID:</p>
+  <p>"On June 21, the Bay main building closes at 18:00. [B1]"</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which part of "Bay and Hill close at 18:00 every Monday" does B1 support?</p>
+      <span class="opt">Hill's closing time</span>
+      <span class="opt">The Monday schedule</span>
+      <span class="opt">Bay's main building closing at 18:00 on June 21</span>
+      
+    </div>
+    <div class="q">
+      <p>After the rewrite, what should the reply say about return desk hours?</p>
+      <span class="opt">That they match the main building</span>
+      <span class="opt">Nothing from B1: it has no evidence about the return desk</span>
+      <span class="opt">That the return desk closes at 17:00</span>
+      
+    </div>
+  <h2>4 · Worked example: two questions, two checks</h2>
+  <p>A visitor asks when the Bay building closes <strong>and</strong> when returns close. Filter evidence for each question separately, then check each mapping on its own. This version also returns a reason with <code>DESK</code>. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: two questions, two separate checks
+def check(evidence):
+    support = {}
+    for key, value in evidence.items():
+        support.setdefault(value, []).append(key)
+    if not support:
+        return &quot;DESK&quot;, &quot;missing&quot;
+    if len(support) &gt; 1:
+        return &quot;DESK&quot;, &quot;conflict&quot;
+    value, keys = next(iter(support.items()))
+    return value, sorted(keys)
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+building = {&quot;B2&quot;: &quot;18:00&quot;, &quot;B1&quot;: &quot;18:00&quot;}
+returns = {}
+print(&quot;building:&quot;, check(building))
+print(&quot;returns:&quot;, check(returns))
+building[&quot;B3&quot;] = &quot;17:00&quot;
+print(&quot;building:&quot;, check(building))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The building question has agreeing evidence, so it gets a value and both IDs. The returns question has no eligible evidence at all, so it gets <code>DESK</code> with the reason <code>missing</code>. Adding B3 with a different time turns the building answer into <code>DESK</code> with the reason <code>conflict</code>. Both cases offer the desk publicly, but staff need different follow-ups: <strong>missing</strong> means someone should publish a suitable source, and <strong>conflict</strong> means someone should resolve the disagreement between eligible records.</p>
+  <p>A combined reply makes the partial answer and the open question clear: "On June 21, the Bay main building closes at 18:00. We don't have a published time for the return desk, so please check with the library desk." It doesn't promise that staff have been contacted.</p>
+  <p>Now set <code>returns = {"R1": "17:30"}</code> before the first print, and predict the second line.</p>
+  <h2>5 · Grounded replies on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why keep <code>missing</code> and <code>conflict</code> as separate internal reasons?</p>
+      <span class="opt">Visitors see a different message for each</span>
+      <span class="opt">So the function can return a majority value for conflicts</span>
+      <span class="opt">Each one needs a different fix: a new source, or a resolved disagreement</span>
+      
+    </div>
+  <table>
+    <tr><th>Situation</th><th>Result</th><th>Internal reason</th></tr>
+    <tr><td>eligible records agree</td><td>the value and its sorted IDs</td><td>none needed</td></tr>
+    <tr><td>no eligible records</td><td><code>DESK</code></td><td><code>missing</code>: a source is needed</td></tr>
+    <tr><td>eligible records disagree</td><td><code>DESK</code></td><td><code>conflict</code>: the disagreement needs resolving</td></tr>
+    <tr><td>a claim goes beyond its source</td><td>remove it</td><td>the citation doesn't cover it</td></tr>
+  </table>
+  <p>The rule for the day: <strong>say only what an eligible source supports, cite every supporting ID in a stable order, and offer the desk when evidence is missing or in conflict.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that accepts two independently filtered evidence mappings, one for building hours and one for returns, and calls your checker separately for each. Test agreement on the building and missing evidence on returns. Draft a response that makes the partial answer and the remaining question clear, without suggesting that staff have already been contacted.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Name one reason to abstain despite several matching records. Describe one review you would add if a model later paraphrased the verified fact.</strong> Save your answer to <code>submissions/lesson_129_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items"><code>dict.items</code></a> in the mapping types section. Read what a view object is, then look up <code>setdefault</code> a few entries below. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-046, effective source dates, is due <strong>Wed Jun 23, 11:59 p.m. CT</strong>. The Pack 43 lab, the Meridian evidence desk, and the Pack 43 quiz are on <strong>Sat Oct 23</strong>. Pack 44 starts on Wed Jun 23 with <a href="../week_44/class_130.html">Lesson 130: build a confusion matrix</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
+</div>
+
+
+</body></html>

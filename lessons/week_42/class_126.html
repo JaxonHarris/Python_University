@@ -1,31 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L126 · Abstain and offer a next step</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L126 · Abstain and offer a next step</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 42</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L126 · Abstain and offer a next step</h1>
-<p>Wednesday, Jun 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Two plausible answers</h2>
-<p>A visitor selects both opening times and directions. Which page should win? Recall why overwriting one table entry can hide a conflict. Today you will implement abstention, measure the resulting referral workload and describe the next step accurately.</p>
-<h2>3–9 min · Make uncertainty visible</h2>
-<p>Abstention means declining to choose an automatic destination. Offer the desk when there are no supported topics, the input includes an unsupported choice or multiple distinct destinations remain. Repeating one choice does not create a second destination. Counting matching words cannot tell you the probability that a route is correct.</p>
-<p>This example uses selected menu tags. A free-text question would need a separate interpretation step. Keep an explicit desk option even after a successful match so a visitor can correct a mistaken route.</p>
-<h2>9–16 min · Compare distinct destinations</h2>
-<p>Predict the result for two different tags pointing to the same page. Trace an empty input through the length check.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 42 · Lesson 126 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 126: Abstain and offer a next step</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_126_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jun 16, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 125 (normalizing phrases and conflict checks), Lesson 124 (defining the routing boundary) and Lesson 015 (sets). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define abstention and list the three situations in which the router offers the desk.</li>
+    <li>Use set difference to find unsupported tags before any partial match is trusted.</li>
+    <li>Use a set of destinations to tell repeated or agreeing choices from conflicting ones.</li>
+    <li>Write a fallback message that offers the desk without claiming anyone was contacted.</li>
+    <li>Explain why zero automatic errors is an incomplete measure of a router.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;one|single|1|\\bL\\b|replac|overwr|last|later&quot;, &quot;conflict|hid|silent|valueerror|disagree|lost|two (different )?pages&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 125, two approved phrases, <code>"Opening Hours"</code> for <code>H</code> and <code>"opening  hours"</code> for <code>L</code>, were stored with plain assignment after normalization. What did the table end up holding, and why is that a problem?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Both phrases normalize to the same key, so the table ends with <strong>one</strong> entry, <code>"opening hours": "L"</code>. The second assignment silently <strong>replaced</strong> <code>H</code>, which hides the conflict between the two approved phrases. The builder should raise <code>ValueError</code> instead so an owner resolves it.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: two plausible answers</h2>
+  <p>A visitor selects both <strong>opening times</strong> and <strong>directions</strong>. Which page should win? Any choice the router makes would be a guess, and Lesson 124 showed what guessing does to visitors.</p>
+  <p>Lesson 125 refused to let one table entry quietly overwrite another. Today you'll apply the same honesty to a single request: implement <strong>abstention</strong>, measure the referral workload it creates and describe the next step to the visitor accurately.</p>
+  <h2>1 · Make uncertainty visible</h2>
+  <p><strong>Abstention</strong> means declining to choose an automatic destination. The router offers the desk when:</p>
+  <ul>
+    <li>there are no supported topics at all, such as an empty selection;</li>
+    <li>the input includes an unsupported choice, even alongside a known one;</li>
+    <li>more than one distinct destination remains.</li>
+  </ul>
+  <p>Repeating one choice does not create a second destination, and two aliases for the same page agree. That is exactly what a <strong>set</strong> captures: it keeps each destination once. Counting how many words matched cannot tell you the probability that a route is correct, so the rule doesn't pretend to.</p>
+  <p>This example uses selected menu tags. A free-text question would need a separate interpretation step, with its own tests. And even after a successful match, keep an explicit desk option on the page, so a visitor can correct a mistaken route.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>How many distinct destinations does <code>{routes[t] for t in ["open", "hours"]}</code> hold when both tags map to <code>"H"</code>?</p>
+      <span class="opt">Two, one for each tag</span>
+      <span class="opt" data-correct="1">One: the set keeps <code>"H"</code> once</span>
+      <span class="opt">Zero, because the tags conflict</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which selection should be routed automatically?</p>
+      <span class="opt"><code>["map", "hours"]</code></span>
+      <span class="opt"><code>["open", "renew"]</code></span>
+      <span class="opt" data-correct="1"><code>["map", "map"]</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Compare distinct destinations</h2>
+  <p>Predict the result for two different tags pointing to the same page. Trace an empty input through the length check.</p>
 <pre>routes = {"open": "H", "hours": "H", "map": "L"}
 
 def decide(tags):
@@ -38,41 +123,207 @@ def decide(tags):
 
 for tags in [[], ["open", "hours"], ["map", "hours"], ["open", "renew"]]:
     print(decide(tags))</pre>
-<p>An empty selection goes to the desk option. Open and hours agree on H. A location and hours together need clarification. The unsupported renewal forces a referral even though open is recognized. Checking for unknown tags first prevents partial matches from hiding unsupported work.</p>
-<h2>16–22 min · Make the handoff honest</h2>
-<p>Write a fallback message that tells a visitor how to choose the desk option. Avoid suggesting that a staff member has already been contacted. If an interface offers 40 referrals in an hour and half are accepted, how many requests arrive at the desk? Compare with a capacity of 15 per hour. State what you assumed about other demand.</p>
-<h2>22–28 min · Measure the tradeoff</h2>
-<p>Write a function that counts automatic choices, incorrect automatic choices and desk offers from expected and actual route pairs. Use an example where the expected destination is DESK but a page is chosen. Then test a router that always abstains. Explain why zero automatic errors is an incomplete success metric.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one ambiguous selection and one unsupported selection. Write a message for either case that offers a way forward without promising a response.</p>
-<p>Save your answer as <code>lesson_126_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_126_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>An empty selection goes to the desk option: the difference is empty, but so is <code>choices</code>, and its length is 0, not 1. <code>open</code> and <code>hours</code> agree on <code>H</code>. A location and hours together need clarification, so the result is <code>DESK</code>. The unsupported renewal forces a referral even though <code>open</code> is recognized.</p>
+  <p>The order of the checks matters. <code>set(tags) - routes.keys()</code> collects every tag the table doesn't know, and a non-empty set is truthy. Checking for unknown tags <strong>first</strong> prevents a partial match from hiding unsupported work: without it, <code>["open", "renew"]</code> could look like a clean hours request.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What is <code>set(["open", "renew"]) - routes.keys()</code>?</p>
+      <span class="opt" data-correct="1"><code>{"renew"}</code></span>
+      <span class="opt"><code>{"open"}</code></span>
+      <span class="opt">An empty set, because <code>open</code> is known</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>decide([])</code> return, and why?</p>
+      <span class="opt"><code>"H"</code>, the first page in the table</span>
+      <span class="opt">It raises <code>StopIteration</code> from <code>next</code></span>
+      <span class="opt" data-correct="1"><code>"DESK"</code>, because the set of choices has length 0</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a dishonest handoff</h2>
+  <p><code>DESK</code> is still only a label. A fallback message such as "A librarian has been notified and will contact you" would be false: no one was notified, and the visitor might wait for a call that never comes. The message must tell the visitor <strong>how to choose</strong> the desk option, and promise nothing more.</p>
+  <p>Now think about the people at the desk. If an interface offers 40 referrals in an hour and half are accepted, 20 requests arrive at the desk. Against a capacity of 15 per hour, that is 5 more than the desk can handle, and this assumes no other demand: visitors walking up, phone calls and existing queues all add to it. <strong>Offers</strong> are not the same as <strong>workload</strong>: acceptance rate and time per contact decide the real load.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Which fallback message is honest?</p>
+      <span class="opt">A staff member has your question and will reply shortly.</span>
+      <span class="opt" data-correct="1">Please choose the library desk option for help with this question.</span>
+      <span class="opt">Your request has been forwarded to the right department.</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: explain each abstention</h2>
+  <p>This version returns a reason alongside each result, so a reviewer can see <strong>why</strong> the router abstained. It then works out the desk arithmetic from Section 3. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a result and a reason for each selection
+routes = {"open": "H", "hours": "H", "map": "L"}
+
+def explain(tags):
+    unknown = set(tags) - routes.keys()
+    if unknown:
+        return "DESK", "unsupported " + ",".join(sorted(unknown))
+    choices = {routes[tag] for tag in tags}
+    if len(choices) != 1:
+        return "DESK", f"{len(choices)} destinations"
+    return choices.pop(), "one destination"
+
+for tags in [["map", "map"], ["hours", "open", "map"], ["renew", "pay"], [], ["open"]]:
+    print(tags, *explain(tags))
+
+offers = 40
+arrivals = offers // 2
+print("desk arrivals", arrivals, "capacity", 15, "over by", arrivals - 15)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The repeated <code>map</code> routes automatically, and the empty list reports <strong>0</strong> destinations rather than crashing. <code>sorted</code> makes the unsupported reason the same on every run, which keeps the rule deterministic and its tests stable. The reasons name tags, never visitor text, so they are safe to count in a summary. The last line is the warning: a careful router can still overload the desk.</p>
+  <p>Now add <code>["open", "renew"]</code> to the list and predict its line before you run it.</p>
+  <h2>5 · Abstention on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>A router abstains on every case and makes zero automatic errors. What else must be reported?</p>
+      <span class="opt">Nothing: zero errors means the router is safe and useful</span>
+      <span class="opt">Only the number of tags in the table</span>
+      <span class="opt" data-correct="1">Its coverage and the number of desk referrals it creates</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Situation</th><th>Example tags</th><th>Result</th></tr>
+    <tr><td>nothing supported</td><td><code>[]</code></td><td><code>DESK</code></td></tr>
+    <tr><td>an unsupported tag</td><td><code>["open", "renew"]</code></td><td><code>DESK</code></td></tr>
+    <tr><td>two destinations</td><td><code>["map", "hours"]</code></td><td><code>DESK</code></td></tr>
+    <tr><td>aliases that agree</td><td><code>["open", "hours"]</code></td><td><code>H</code></td></tr>
+    <tr><td>a repeated choice</td><td><code>["map", "map"]</code></td><td><code>L</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>route only when every tag is known and exactly one destination remains; otherwise offer the desk honestly, and report coverage and referrals next to errors.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes <code>(expected, actual)</code> route pairs and counts automatic choices, incorrect automatic choices and desk offers. Include an example where the expected destination is <code>DESK</code> but a page is chosen. Then test a router that always abstains, and explain why its zero automatic errors are an incomplete success metric.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one ambiguous selection and one unsupported selection. Write a message for either case that offers a way forward without promising a response.</strong> Save your answer to <code>submissions/lesson_126_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Set types, set and frozenset</a> in the built-in types. Find the operator form of <code>difference</code>, and the note on why the method forms accept any iterable while the operators need sets. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-045, normalize a menu choice, is due <strong>Thu Jun 17, 11:59 p.m. CT</strong>. The Pack 42 lab, a Meridian FAQ routing baseline with an evaluation of the rule against always offering the desk, and the Pack 42 quiz are on <strong>Sat Oct 16</strong>. Before the lab, be ready to explain the cost of a confident wrong route and the cost of too many referrals. Pack 43 starts on Thu Jun 17 with <a href="../week_43/class_127.html">Lesson 127: retrieve candidate sources</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "126";
+  const traces = ["['map', 'map'] L one destination\n['hours', 'open', 'map'] DESK 2 destinations\n['renew', 'pay'] DESK unsupported pay,renew\n[] DESK 0 destinations\n['open'] H one destination\ndesk arrivals 20 capacity 15 over by 5\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 126, "total": 147, "pack": 42, "guide": "lessons/week_42/README.md", "prev": {"short": "L125", "title": "L125 · Build a repeatable baseline", "path": "lessons/week_42/class_125.html"}, "next": {"short": "L127", "title": "L127 · Retrieve candidate sources", "path": "lessons/week_43/class_127.html"}, "task": {"short": "Homework HW-045", "path": "lessons/week_42/hw_045.py"}} replaced by that lesson's place in the course. */

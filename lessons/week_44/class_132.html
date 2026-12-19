@@ -1,31 +1,110 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L132 · Compare costs and coverage</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L132 · Compare costs and coverage</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 44</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L132 · Compare costs and coverage</h1>
-<p>Friday, Jun 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Fewer referrals at what cost?</h2>
-<p>A candidate routes more questions automatically but sometimes sends a visitor to the wrong page. Recall which cases an automatic-only matrix leaves out. Today you will measure coverage, compare two policies on identical inputs and test whether a cost assumption changes the recommendation.</p>
-<h2>3–9 min · Set the assumptions first</h2>
-<p>Coverage is automatic decisions divided by all eligible cases. For this exercise, eligible questions have true labels H or L. Predictions may also be DESK. Count a desk offer separately even if nobody accepts it. These fixtures represent invented outputs of a proposed system. We have no evidence about a deployed model.</p>
-<p>Assign one classroom cost unit per desk offer and a variable cost per wrong page. Correct routes add zero. These weights express priorities for comparison. Actual staffing costs would depend on uptake and handling time. Keep counts visible so the director can challenge the weights.</p>
-<h2>9–16 min · Compare two fixed policies</h2>
-<p>All columns below use the same case order. Predict which policy has higher coverage and which is cheaper when a wrong page costs four units.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 44 · Lesson 132 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 132: Compare costs and coverage</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_132_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Jun 25, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 131 (precision, recall and their denominators), Lesson 130 (the confusion matrix) and Lesson 126 (abstaining with a desk offer). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Compute automatic coverage, and count desk offers separately from wrong pages.</li>
+    <li>Compare two policies on identical, aligned inputs.</li>
+    <li>Turn stated cost weights into a total, and keep the counts beside it.</li>
+    <li>Find the weight at which the cheaper policy changes.</li>
+    <li>Explain why invented fixtures cannot justify adopting a real classifier.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;2/3|2 of 3|two of three|two out of three|2 out of 3|0?\\.6|two.thirds&quot;, &quot;2/4|2 of 4|two of four|two out of four|2 out of 4|1/2|half|0?\\.5&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 131, four true H cases gave two H, one L and one DESK. What was recall over the automatic decisions only, and what was it over all four hours questions?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Over the three <strong>automatic</strong> decisions, recall is <strong>2/3</strong>: two of the three hours questions the router decided were routed H. Over <strong>all four</strong> true H cases, including the desk offer, it is <strong>2/4</strong>, one half. The two fractions describe different populations, so a report must say which one it uses.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: fewer referrals at what cost?</h2>
+  <p>A candidate router handles more questions automatically, so fewer visitors are sent to the desk. It also sometimes sends a visitor to the wrong page. Recall from Lesson 131 which cases an automatic-only matrix leaves out: the desk offers.</p>
+  <p>The director must choose between the baseline and the candidate. Today you'll measure <strong>coverage</strong>, compare the two policies on identical inputs, and test whether a cost assumption changes the recommendation. Remember that the candidate's outputs are invented for the classroom: we have no evidence about any deployed model.</p>
+  <h2>1 · Set the assumptions first</h2>
+  <p><strong>Coverage</strong> is automatic decisions divided by all eligible cases. For this exercise, eligible questions have true labels H or L, and predictions may also be DESK. Count a desk offer <strong>separately</strong>, even if nobody accepts it.</p>
+  <p>Assign one classroom cost unit per desk offer and a variable cost per wrong page. Correct routes add zero. These weights express <strong>priorities</strong> for comparison, not measured money. Real staffing costs would depend on how many visitors accept the offer and how long each takes to handle. Keep the counts visible so the director can challenge the weights.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A router makes six automatic choices in eight eligible cases. What is its coverage?</p>
+      <span class="opt">6/6, because coverage counts only automatic choices</span>
+      <span class="opt" data-correct="1">6/8, three quarters</span>
+      <span class="opt">2/8, the share sent to the desk</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Why keep desk offers separate from wrong automatic routes?</p>
+      <span class="opt">Because a desk offer is always free</span>
+      <span class="opt">Because desk offers can't be counted</span>
+      <span class="opt" data-correct="1">The service declined to choose, and referral work and wrong answers can carry different costs</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Compare two fixed policies</h2>
+  <p>All three lists below use the same case order. Predict which policy has higher coverage and which is cheaper when a wrong page costs four units.</p>
 <pre>truth = ["H", "L", "H", "L"]
 base = ["H", "DESK", "DESK", "L"]
 trial = ["H", "H", "H", "L"]
@@ -34,41 +113,221 @@ for routes in (base, trial):
     offers = routes.count("DESK")
     wrong = sum(p != "DESK" and p != t for t, p in zip(truth, routes))
     print(1 - offers / len(truth), wrong, 4 * wrong + offers)</pre>
-<p>The baseline covers half the questions with two offers and no wrong pages. The candidate covers all four with one wrong page. The scores are two and four. At one unit per wrong page, the candidate would cost one and the baseline two. This reversal makes the cost choice part of the recommendation.</p>
-<h2>16–22 min · Check alignment</h2>
-<p>Ordinary zip stops at the shorter input. The assertion documents an assumption in this fixed example. For unfamiliar inputs, reject mismatched lengths explicitly before scoring. Equal lengths still allow reordered records. Explain how matching by case ID would help, and why you must reject duplicate IDs before indexing.</p>
-<h2>22–28 min · Find a decision boundary</h2>
-<p>Write a loop over integer wrong-page costs from zero through five. Print the cheaper policy or a tie for each weight. Then try a policy that refers every case. Report automatic coverage and whether automatic accuracy can be measured. List one measurement you would need to turn a desk offer into an estimate of staff time.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe one priority that favors each policy. State why these four fictional predictions cannot justify adopting a real classifier.</p>
-<p>Save your answer as <code>lesson_132_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#zip">Python 3.12 · zip</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_132_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>Each printed line shows coverage, wrong pages and total cost. <code>wrong</code> adds up Booleans: <code>True</code> counts as 1, and a case counts only when the route is automatic <strong>and</strong> differs from the truth.</p>
+  <p>The baseline prints <code>0.5 0 2</code>: it covers half the questions, with two offers and no wrong pages, for a cost of two. The candidate prints <code>1.0 1 4</code>: it covers all four, but sends one location question to the hours page, for a cost of four. At <strong>one</strong> unit per wrong page, the candidate would cost one and the baseline two. The ranking reverses, so the cost choice is part of the recommendation, not a detail.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>At a wrong-page cost of four, which policy is cheaper?</p>
+      <span class="opt" data-correct="1">The baseline: 2 units against 4</span>
+      <span class="opt">The candidate: it covers every case</span>
+      <span class="opt">They tie</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>At a wrong-page cost of one, what are the two totals?</p>
+      <span class="opt">Baseline 1, candidate 2</span>
+      <span class="opt">Both 2</span>
+      <span class="opt" data-correct="1">Baseline 2, candidate 1</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose: check the alignment</h2>
+  <p>Ordinary <code>zip</code> stops at the <strong>shorter</strong> input, with no error. If <code>routes</code> lost its last case, the comparison would silently score three cases while the coverage line still divided by four. The <code>assert</code> documents an assumption in this fixed example. For unfamiliar inputs, reject mismatched lengths explicitly before scoring; <code>zip(..., strict=True)</code> raises <code>ValueError</code> when the lengths differ.</p>
+  <p>Equal lengths are not enough, though. Two lists of the same length can still hold records in different orders, so case 3 of the truth might be scored against case 3 of some other ordering. Matching by <strong>case ID</strong> fixes that: store each policy as a mapping from ID to route, and look each truth ID up. Before you build such a mapping, reject <strong>duplicate IDs</strong>, because a dictionary keeps only the last value for a repeated key and would silently drop a case.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p><code>truth</code> has four labels and <code>routes</code> has three. What does ordinary <code>zip(truth, routes)</code> do?</p>
+      <span class="opt">Raises <code>ValueError</code></span>
+      <span class="opt">Pads the shorter list with <code>None</code></span>
+      <span class="opt" data-correct="1">Stops after three pairs, without any error</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why must duplicate case IDs be rejected before records go into a dictionary?</p>
+      <span class="opt">Dictionaries can't store string keys twice in a row</span>
+      <span class="opt" data-correct="1">A repeated key keeps only its last value, so one case silently disappears</span>
+      <span class="opt">Duplicates make <code>zip</code> raise an error</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: find the decision boundary</h2>
+  <p>This version counts offers and wrong pages in one loop, checks alignment with <code>strict=True</code>, and tries every integer wrong-page cost from zero through five. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: where does the cheaper policy change?
+truth = ["H", "L", "H", "L"]
+base = ["H", "DESK", "DESK", "L"]
+trial = ["H", "H", "H", "L"]
+
+def cost(routes, weight):
+    offers = 0
+    wrong = 0
+    for t, p in zip(truth, routes, strict=True):
+        if p == "DESK":
+            offers += 1
+        elif p != t:
+            wrong += 1
+    return weight * wrong + offers
+
+for weight in range(6):
+    b, t = cost(base, weight), cost(trial, weight)
+    cheaper = "base" if b &lt; t else "trial" if t &lt; b else "tie"
+    print(weight, b, t, cheaper)
+
+print(list(zip(truth, ["H", "H"])))
+try:
+    cost(["H", "H"], 4)
+except ValueError as error:
+    print("rejected:", error)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The baseline always costs two, because its two offers don't depend on the weight. The candidate costs exactly the weight, because it has one wrong page. Below a weight of two the candidate is cheaper, at two they tie, and above two the baseline wins. That boundary is what the director should see: the recommendation depends on how much a wrong page is assumed to cost. The last two lines show ordinary <code>zip</code> quietly dropping cases, and <code>strict=True</code> refusing the short list.</p>
+  <p>Now change the desk cost from one unit to two (<code>2 * offers</code>). Predict the new boundary before you run it.</p>
+  <h2>5 · Coverage and cost on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>The cheaper policy changes when the wrong-page weight doubles. What should the director see?</p>
+      <span class="opt">Only the ranking under the larger weight, since it is more cautious</span>
+      <span class="opt">Only the cheaper total, to keep the briefing short</span>
+      <span class="opt" data-correct="1">Both rankings, the counts and the weight assumptions behind them</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Quantity</th><th>How to compute it</th><th>What to remember</th></tr>
+    <tr><td>coverage</td><td>automatic decisions / all eligible cases</td><td>DESK lowers it</td></tr>
+    <tr><td>desk offers</td><td>count of DESK routes</td><td>kept apart from wrong pages</td></tr>
+    <tr><td>wrong pages</td><td>automatic routes that differ from the truth</td><td>DESK is never "wrong"</td></tr>
+    <tr><td>total cost</td><td>weight × wrong + desk cost × offers</td><td>weights are priorities, not measurements</td></tr>
+    <tr><td>alignment</td><td>equal lengths, or better, matched case IDs</td><td>reject duplicates first</td></tr>
+  </table>
+  <p>The rule for the day: <strong>compare policies on the same aligned cases, keep offers and wrong pages as separate counts, and show how the ranking moves when the weights move.</strong></p>
+  <p><strong>Independent practice</strong> Extend the worked example with a third policy that refers every case to the desk. Report its automatic coverage, and say whether its automatic accuracy can be measured. Rerun the weight loop with all three policies and record the cheaper one at each weight. Finally, list one measurement you would need to turn a desk offer into an estimate of staff time.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe one priority that favors the baseline and one that favors the candidate. State why these four fictional predictions cannot justify adopting a real classifier.</strong> Save your answer to <code>submissions/lesson_132_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/functions.html#zip"><code>zip</code></a> in the built-in functions. Read the three ways it can treat inputs of different lengths, and find the example where <code>strict=True</code> raises <code>ValueError</code>. Pairs with Sections 3 and 4.</p>
+  <p><strong>Coming up:</strong> HW-047, precision and recall, is due <strong>Mon Jun 28, 11:59 p.m. CT</strong>. The Pack 44 lab, a Meridian classifier comparison matched by case ID under two cost assumptions, and the Pack 44 quiz are on <strong>Sat Oct 30</strong>. Before the lab, be ready to explain why referrals are counted separately from wrong automatic answers. Pack 45 starts on Mon Jun 28 with <a href="../week_45/class_133.html">Lesson 133: compare outcomes by channel</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/functions.html#zip">Python 3.12 · zip</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "132";
+  const traces = ["0 2 0 trial\n1 2 1 trial\n2 2 2 tie\n3 2 3 base\n4 2 4 base\n5 2 5 base\n[('H', 'H'), ('L', 'H')]\nrejected: zip() argument 2 is shorter than argument 1\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 132, "total": 147, "pack": 44, "guide": "lessons/week_44/README.md", "prev": {"short": "L131", "title": "L131 · Check the denominators", "path": "lessons/week_44/class_131.html"}, "next": {"short": "L133", "title": "L133 · Compare outcomes by channel", "path": "lessons/week_45/class_133.html"}, "task": {"short": "Week 26 lab", "path": "lessons/week_26/lab_week_26.py"}} replaced by that lesson's place in the course. */

@@ -19,18 +19,61 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L128 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L128 · Check scope and effective dates</h1>
-<p>Monday, Jun 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Which schedule applies?</h2>
-<p>Two notices match Bay’s closing time. One is still a draft and the other takes effect next week. Recall why tag coverage was only a candidate check. Today you will evaluate public approval and the exact date on which a record applies.</p>
-<h2>3–9 min · Specify a validity interval</h2>
-<p>Meridian gives each public fact a stable source ID, branch, topic, approval flag, first active date and first inactive date. The start is inclusive. The end is exclusive. A record beginning June 1 and ending June 10 covers June 1 through June 9. The next version can begin June 10 without a gap or an overlap.</p>
-<p>Use the requested local date. A notice published today can describe next month. Choosing the newest publication would ignore that distinction. Reject or flag an interval whose end is no later than its start.</p>
-<h2>9–16 min · Trace a transition</h2>
-<p>Assume all three records match the correct branch and topic. Predict which ID is eligible on June 10.</p>
+<div>
+  <p>Python University · Pack 43 · Lesson 128 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 128: Check scope and effective dates</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_128_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jun 21, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 127 (retrieve candidate sources), Lesson 122 (calculating dates with <code>datetime</code>) and Lesson 126 (abstain and offer the desk). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Describe a validity interval with an inclusive start and an exclusive end.</li>
+    <li>Decide whether a record applies on a requested date with <code>start &lt;= day &lt; end</code>.</li>
+    <li>Explain why a newer publication date can't replace an effective-date check.</li>
+    <li>Exclude drafts even when their dates and tags match.</li>
+    <li>Test the four boundary dates that catch an off-by-one end.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 127, S3 covered both <code>branch=Bay</code> and <code>topic=closing</code>. Why was it still only a candidate, and what had to be checked before it could support a public answer?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: which schedule applies?</h2>
+  <p>Two notices match Bay's closing time. One is still a <strong>draft</strong>. The other is approved, but it takes effect <strong>next week</strong>. Both cover the tags from Lesson 127, which is exactly why tag coverage was only a candidate check: it says nothing about whether a record is public or whether it applies today.</p>
+  <p>Today you'll check public approval and the exact date on which a record applies, so the desk shows the schedule that is in force on the visitor's day.</p>
+  <h2>1 · Specify a validity interval</h2>
+  <p>Meridian gives each public fact a stable source ID, a branch, a topic, an approval flag, a <strong>first active date</strong> and a <strong>first inactive date</strong>.</p>
+  <ul>
+    <li>The start is <strong>inclusive</strong>: the record applies on its start date.</li>
+    <li>The end is <strong>exclusive</strong>: the end date is the first day the record no longer applies.</li>
+    <li>A record that starts June 1 and ends June 10 covers June 1 through June 9.</li>
+    <li>The next version can start on June 10, with no gap and no overlap.</li>
+  </ul>
+  <p>In Python, <code>start &lt;= day &lt; end</code> says all of that in one chained comparison. <code>date</code> objects compare by calendar order, so June 9 is less than June 10.</p>
+  <p>Use the <strong>requested local date</strong>, the day the visitor is asking about. A notice published today can describe next month, so choosing the newest publication would ignore the difference between when a notice was <strong>issued</strong> and when its rule <strong>applies</strong>. Reject or flag an interval whose end is no later than its start: it covers no days at all, and it usually means a typo.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A record starts June 1 and ends June 10. What is the last day it applies?</p>
+      <span class="opt">June 10</span>
+      <span class="opt">June 1</span>
+      <span class="opt">June 9</span>
+      <span class="opt">June 11</span>
+      
+    </div>
+    <div class="q">
+      <p>A notice was published yesterday and starts next month. Does it apply today?</p>
+      <span class="opt">Yes, because it is the newest notice</span>
+      <span class="opt">No, today is before its start date</span>
+      <span class="opt">Yes, if it is approved</span>
+      
+    </div>
+  <h2>2 · Trace a transition</h2>
+  <p>Assume all three records match the correct branch and topic. Predict which ID is eligible on June 10.</p>
 <pre>from datetime import date
 
 day = date(2027, 6, 10)
@@ -41,16 +84,106 @@ records = [
 ]
 for key, approved, start, end in records:
     print(key, approved and start &lt;= day &lt; end)</pre>
-<p>The old record is inactive at the boundary. The next record becomes active immediately. The draft is within the date range but lacks approval. A search result can be recent and still be unsuitable for public use.</p>
-<h2>16–22 min · Investigate an overlap</h2>
-<p>Move the old end to June 11. On which day do both approved records apply? Suppose their closing times differ. Identify the person responsible for resolving the schedule and what the desk should show in the meantime. Keep an internal conflict reason separate from the public message.</p>
-<h2>22–28 min · Write a boundary test</h2>
-<p>Create a function returning all eligible IDs for a date. Test the day before the first record, the first day, the transition and the final end date. Use an extra draft with an attractive but incorrect value. Verify that its position in the input cannot affect the eligible set.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why a publication year cannot substitute for a validity interval. Give one test that catches an accidentally inclusive end date.</p>
-<p>Save your answer as <code>lesson_128_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The loop prints <code>old False</code>, <code>next True</code> and <code>draft False</code>. The old record is <strong>inactive at the boundary</strong>: its end is June 10, and <code>day &lt; end</code> fails when the two are equal. The next record becomes active immediately, because its start is June 10 and <code>start &lt;= day</code> holds when they are equal. The draft is inside the date range, but <code>approved</code> is <code>False</code>, so <code>and</code> stops there.</p>
+  <p>A search result can be recent and still be unsuitable for public use. Approval is a separate condition from dates and tags, and a record has to pass every one of them.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In the trace, which single change would make <code>old</code> print <code>True</code> on June 10?</p>
+      <span class="opt">Set <code>approved</code> to <code>True</code></span>
+      <span class="opt">Move its end to June 11</span>
+      <span class="opt">Move its start to June 10</span>
+      
+    </div>
+    <div class="q">
+      <p>Why does <code>draft</code> print <code>False</code> even though June 10 is inside its dates?</p>
+      <span class="opt">Its end is before its start</span>
+      <span class="opt">Its start is exclusive</span>
+      <span class="opt">It is not approved for public use</span>
+      
+    </div>
+  <h2>3 · Investigate an overlap</h2>
+  <p>In a scratch copy, move the old end to <code>date(2027, 6, 11)</code>. Trace the loop again: on June 10 both <code>old</code> and <code>next</code> print <code>True</code>. Both approved records apply on June 10, and only on that day.</p>
+  <p>Suppose their closing times differ, say 18:00 and 17:00. The code can't tell which schedule is right, and it shouldn't pick one. The branch's schedule owner, such as the branch manager who approves notices, is responsible for resolving it. In the meantime the desk should <strong>offer the library desk for confirmation</strong> instead of showing either time.</p>
+  <p>Keep the <strong>internal</strong> reason, such as <code>overlap: old and next both active on 2027-06-10</code>, separate from the <strong>public</strong> message, such as "Please check with the library desk for today's closing time." The visitor doesn't need source IDs, and staff do.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The old end moves to June 11, and the two closing times differ. What should the public message do?</p>
+      <span class="opt">Show the newer notice's time</span>
+      <span class="opt">Show both times and let the visitor choose</span>
+      <span class="opt">Offer the library desk for confirmation, without naming internal IDs</span>
+      
+    </div>
+    <div class="q">
+      <p>What does the overlap look like with the end moved to June 11?</p>
+      <span class="opt">June 10 is covered by both approved records</span>
+      <span class="opt">June 10 is covered by neither record</span>
+      <span class="opt">Every day from June 1 to June 30 is covered twice</span>
+      
+    </div>
+  <h2>4 · Worked example: four boundary dates</h2>
+  <p>This function returns every eligible ID for a date, sorted, and rejects a reversed interval. It runs each test date twice, once on the list and once on the reversed list, so you can see whether the draft's position matters. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: eligible IDs on four test dates
+from datetime import date
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/datetime.html#date-objects">Python 3.12 · Date objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def eligible(records, day):
+    keys = []
+    for key, approved, start, end in records:
+        if end &lt;= start:
+            raise ValueError(f&quot;{key}: end must be after start&quot;)
+        if approved and start &lt;= day &lt; end:
+            keys.append(key)
+    return sorted(keys)
+
+first = date(2027, 6, 1)
+switch = date(2027, 6, 10)
+last = date(2027, 7, 1)
+records = [
+    (&quot;draft&quot;, False, first, last),
+    (&quot;old&quot;, True, first, switch),
+    (&quot;next&quot;, True, switch, last),
+]
+for day in [date(2027, 5, 31), first, switch, last]:
+    print(day, eligible(records, day), eligible(records[::-1], day))
+try:
+    eligible([(&quot;typo&quot;, True, switch, first)], switch)
+except ValueError as error:
+    print(&quot;rejected:&quot;, error)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The day before the first record gives no IDs. June 1 is the first day of <code>old</code>. On the transition day only <code>next</code> applies, and on <code>last</code>, the shared end date, nothing applies, because that end is exclusive. The draft covers the whole month, but it never appears, and the reversed list gives the same answers, so its position can't affect the result. The <code>typo</code> record ends before it starts, and <code>eligible</code> raises <code>ValueError</code> instead of quietly treating it as inactive.</p>
+  <p>Now change the comparison to <code>start &lt;= day &lt;= end</code>, and predict which of the four test dates catch the mistake.</p>
+  <h2>5 · Dates on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which test date catches an end that was accidentally made inclusive?</p>
+      <span class="opt">The day before the first record</span>
+      <span class="opt">The first record's start date</span>
+      <span class="opt">The shared end date, July 1, which should give no IDs</span>
+      
+    </div>
+  <table>
+    <tr><th>Check</th><th>What it means</th></tr>
+    <tr><td><code>approved</code></td><td>the record may be shown to the public</td></tr>
+    <tr><td><code>start &lt;= day</code></td><td>the record has begun: the start is inclusive</td></tr>
+    <tr><td><code>day &lt; end</code></td><td>the record hasn't ended: the end is exclusive</td></tr>
+    <tr><td><code>end &lt;= start</code></td><td>an empty or reversed interval: reject it</td></tr>
+    <tr><td>publication date</td><td>when a notice was issued, not when it applies</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a record is eligible only when it is approved and <code>start &lt;= day &lt; end</code> holds for the requested date. Test the day before, the first day, the transition and the end.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that returns all eligible IDs for a date from records of the form <code>(key, approved, start, end)</code>. Test the day before the first record, the first day, the transition and the final end date. Add an extra draft with an attractive but incorrect value, place it first and then last, and verify that its position can't affect the eligible set.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why a publication year can't substitute for a validity interval. Give one test that catches an accidentally inclusive end date.</strong> Save your answer to <code>submissions/lesson_128_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/datetime.html#date-objects">date objects</a> in the <code>datetime</code> module. Read how <code>date</code> objects are built and the supported operations table, especially how two dates compare. Pairs with Sections 1 and 4.</p>
+  <p><strong>Coming up:</strong> HW-046, effective source dates, is due <strong>Wed Jun 23, 11:59 p.m. CT</strong>; its <code>active</code> function builds on today's practice. On Tue Jun 22, continue with <a href="class_129.html">Lesson 129: keep claims tied to evidence</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/datetime.html#date-objects">Python 3.12 · Date objects</a></p>
+</div>
+
+
+</body></html>

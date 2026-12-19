@@ -1,0 +1,246 @@
+{
+ "pack": 43,
+ "title": "Check the evidence behind an answer",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Retrieval and coverage": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Approval and effective dates": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Grounded replies": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Retrieve candidate sources",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Right topic, wrong branch",
+     "prompt": "A notice shares the closing topic but names another branch. Can it support the requested closing time?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. Topic overlap alone leaves the branch unmatched."
+    },
+    {
+     "id": "Q2",
+     "title": "An empty request",
+     "prompt": "Why reject an empty set of requested tags before a subset check?",
+     "code": "wanted = set()\nprint(wanted <= {\"branch=Hill\", \"topic=location\"})",
+     "parts": [
+      {
+       "label": "What `set() <= tags` gives for any record",
+       "check": "patterns",
+       "patterns": [
+        "\\btrue\\b|every|all|always|any"
+       ],
+       "sample": "True for every record"
+      },
+      {
+       "label": "Why that is a problem",
+       "explain": true
+      }
+     ],
+     "model": "The empty set is a subset of every set. It would match unrelated sources."
+    },
+    {
+     "id": "Q3",
+     "title": "What retrieval establishes",
+     "prompt": "What can retrieval establish before eligibility checks?",
+     "parts": [
+      {
+       "label": "Retrieval establishes",
+       "check": "patterns",
+       "patterns": [
+        "candidate|plausib|possib|worth|might|may|relevan"
+       ],
+       "sample": "Plausible candidates"
+      },
+      {
+       "label": "What still needs verifying",
+       "explain": true
+      }
+     ],
+     "model": "It identifies plausible candidates. Approval and applicability still require verification."
+    }
+   ]
+  },
+  {
+   "title": "Check scope and effective dates",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "An exclusive end",
+     "prompt": "A notice first becomes inactive on July 1. Does it apply that day?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. The end is exclusive, so July 1 is outside the interval."
+    },
+    {
+     "id": "Q5",
+     "title": "Adjacent notices",
+     "prompt": "Two adjacent notices meet at June 10: the earlier one ends on June 10 and the later one starts on June 10. Which one applies on that date under the lesson convention?",
+     "parts": [
+      {
+       "label": "Notice that applies",
+       "check": "patterns",
+       "patterns": [
+        "later|second|new|next|start|begin"
+       ],
+       "sample": "The later one, starting June 10"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "The one starting June 10. Its start is inclusive and the previous end is exclusive."
+    },
+    {
+     "id": "Q6",
+     "title": "A matching draft",
+     "prompt": "Why exclude a matching draft even when its effective dates cover the request?",
+     "parts": [
+      {
+       "label": "Condition it fails",
+       "check": "patterns",
+       "patterns": [
+        "approv|public|draft|publish"
+       ],
+       "sample": "It is not approved for public use"
+      },
+      {
+       "label": "Why dates and topic can't make up for it",
+       "explain": true
+      }
+     ],
+     "model": "The public approval condition is independent of date and topic."
+    }
+   ]
+  },
+  {
+   "title": "Keep claims tied to evidence",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Agreeing records",
+     "prompt": "Two eligible records, B2 and B1, agree on a value. Which IDs should accompany it, and in what order?",
+     "parts": [
+      {
+       "label": "IDs to return",
+       "check": "set",
+       "accept": [
+        "B1",
+        "B2"
+       ]
+      },
+      {
+       "label": "Why that order",
+       "explain": true
+      }
+     ],
+     "model": "Both supporting IDs in sorted order, B1 then B2. This preserves the evidence and makes output repeatable."
+    },
+    {
+     "id": "Q8",
+     "title": "Outnumbered disagreement",
+     "prompt": "Three eligible records say six and a fourth says five. Should the router answer six or abstain? Why?",
+     "parts": [
+      {
+       "label": "Answer or abstain",
+       "check": "patterns",
+       "patterns": [
+        "abstain|desk|neither|no answer|conflict"
+       ],
+       "sample": "Abstain"
+      },
+      {
+       "label": "Why not take the majority",
+       "explain": true
+      }
+     ],
+     "model": "Abstain. The evidence conflicts. Several records could repeat one source and a vote cannot resolve authority."
+    },
+    {
+     "id": "Q9",
+     "title": "An extra claim",
+     "prompt": "A notice covers only the main building. Does citing it support an extra claim about return desk hours?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. The original subject is narrower than the added claim."
+    },
+    {
+     "id": "Q10",
+     "title": "Two reasons for DESK",
+     "prompt": "Why distinguish missing and conflicting evidence in the internal result?",
+     "parts": [
+      {
+       "label": "What missing evidence needs",
+       "check": "patterns",
+       "patterns": [
+        "source|record|notice|evidence|publish"
+       ],
+       "sample": "A suitable source"
+      },
+      {
+       "label": "What a conflict needs",
+       "check": "patterns",
+       "patterns": [
+        "resol|disagree|conflict|decide|reconcil|fix|which"
+       ],
+       "sample": "Resolving the disagreement"
+      }
+     ],
+     "model": "Missing evidence needs a suitable source. Conflict requires resolving disagreement among eligible records."
+    }
+   ]
+  }
+ ]
+}

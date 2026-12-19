@@ -1,31 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L138 · Learn from reviewed cases</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L138 · Learn from reviewed cases</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 46</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L138 · Learn from reviewed cases</h1>
-<p>Tuesday, Jul 06, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Three corrections in four reviews</h2>
-<p>A manager claims the router is wrong three quarters of the time because reviewers changed three of four challenged decisions. Recall which visitors enter the review queue. Today you will calculate a correction fraction, identify its population and design a follow-up test.</p>
-<h2>3–9 min · Count the cases that reached a decision</h2>
-<p>Count each case once using its latest status. A corrected case changed destination. A confirmed case kept its destination. Pending and escalated cases remain unresolved in this report. Dividing corrections by completed decisions describes the reviewed cases with outcomes. It does not describe all lookups.</p>
-<p>A visitor who notices a wrong route might challenge it. Someone else may abandon the page or find the review option difficult to use. Those differences affect who appears in the review data. Even a large review queue can miss systematic problems.</p>
-<h2>9–16 min · Inspect the denominator</h2>
-<p>Predict both the count of unresolved cases and the correction fraction. What would change if the escalated case later became a confirmation?</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 46 · Lesson 138 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 138: Learn from reviewed cases</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_138_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jul 6, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 137 (trace a contested decision), Lesson 131 (check the denominators) and Lesson 130 (build a confusion matrix). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Count each case once, by its latest status, with <code>Counter</code>.</li>
+    <li>Compute a correction fraction and state its denominator: the cases with a decision.</li>
+    <li>Keep pending and escalated cases visible as unresolved work instead of dropping them.</li>
+    <li>Explain why challenged cases are a self-selected sample, not all lookups.</li>
+    <li>Plan a test for a proposed rule on examples held aside from the ones that inspired it.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;invalid&quot;, &quot;queued&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 137, what did <code>follow(["request", "explain"])</code> return, and which steps were missing?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> It returns <strong><code>('invalid', 'queued')</code></strong>. The case is still queued, so <code>("queued", "explain")</code> is not in the table: the <strong>assignment and the decision are missing</strong>, and <code>follow</code> reports the last valid state, <code>queued</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: three corrections in four reviews</h2>
+  <p>A manager claims the router is wrong three quarters of the time, because reviewers changed three of the four challenged decisions. Recall from Lessons 136 and 137 which visitors enter the review queue: only those who saw the review option and chose to request it.</p>
+  <p>Today you'll calculate a correction fraction, identify the population it describes and design a follow-up test that could support, or undercut, the manager's claim.</p>
+  <h2>1 · Count the cases that reached a decision</h2>
+  <p>Count each case <strong>once</strong>, using its latest status:</p>
+  <ul>
+    <li>A <strong>corrected</strong> case changed destination.</li>
+    <li>A <strong>confirmed</strong> case kept its destination.</li>
+    <li><strong>Pending</strong> and <strong>escalated</strong> cases remain unresolved in this report.</li>
+  </ul>
+  <p>Dividing corrections by completed decisions describes the reviewed cases with outcomes. It does <strong>not</strong> describe all lookups. A visitor who notices a wrong route might challenge it. Someone else may abandon the page, or find the review option difficult to use. Those differences affect who appears in the review data, so even a large review queue can miss systematic problems.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Two corrections, three confirmations and five unresolved cases are reported. What fraction of decisions changed?</p>
+      <span class="opt">Two tenths: two out of all ten cases</span>
+      <span class="opt" data-correct="1">Two fifths: only five cases have a decision</span>
+      <span class="opt">Two thirds: two corrections for three confirmations</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Why might reviewed cases differ from the general request population?</p>
+      <span class="opt">They are chosen at random by the router</span>
+      <span class="opt" data-correct="1">Visitors choose whether to challenge, and some never reach the review option</span>
+      <span class="opt">Reviewers only look at correct routes</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Inspect the denominator</h2>
+  <p>Predict all three printed values: the decided count, the unresolved count and the correction fraction. What would change if the escalated case later became a confirmation?</p>
 <pre>from collections import Counter
 
 latest = ["corrected", "confirmed", "pending",
@@ -34,41 +118,214 @@ counts = Counter(latest)
 decided = counts["confirmed"] + counts["corrected"]
 fraction = counts["corrected"] / decided if decided else None
 print(decided, len(latest) - decided, fraction)</pre>
-<p>Four cases have decisions. Two remain unresolved. The fraction is 0.75 among the four with decisions. A later confirmation would make it three fifths. With no decisions the fraction would be undefined. A queue full of pending cases still needs attention.</p>
-<h2>16–22 min · Translate a correction into a test</h2>
-<p>Several fictional corrections involve the phrase branch directions being routed to hours. Write a synthetic example that reproduces the mismatch. Ask the content owner to verify the expected page. Test a proposed rule on the example, on nearby phrases with different meanings and on independent cases held aside for evaluation.</p>
-<h2>22–28 min · Design a review report</h2>
-<p>Write a helper that returns decided, corrected and unresolved counts for the latest status of each token. Test an empty mapping and an all-pending mapping. Add a plan for evaluating a sample of unchallenged synthetic questions. Explain why using the corrected examples both to design and to evaluate a change would overstate the evidence.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write an update for the lead that reports the observed fraction with its denominator, names the unresolved work and identifies who should test a proposed change.</p>
-<p>Save your answer as <code>lesson_138_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_138_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>It prints <code>4 2 0.75</code>. Four cases have decisions and two remain unresolved. The fraction is 0.75 <strong>among the four with decisions</strong>, not among six cases and not among all lookups. A later confirmation of the escalated case would make it three fifths.</p>
+  <p>The conditional expression guards the division. With no decisions, the fraction would be undefined, so the code returns <code>None</code> instead of raising <code>ZeroDivisionError</code>. A queue full of pending cases still needs attention: <code>None</code> is not good news.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>If the escalated case later becomes a confirmation, what does the line print?</p>
+      <span class="opt"><code>4 2 0.75</code></span>
+      <span class="opt"><code>5 1 0.75</code></span>
+      <span class="opt" data-correct="1"><code>5 1 0.6</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>Counter(latest)["withdrawn"]</code> return for this list?</p>
+      <span class="opt" data-correct="1"><code>0</code></span>
+      <span class="opt"><code>None</code></span>
+      <span class="opt">A <code>KeyError</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Translate a correction into a test</h2>
+  <p>Several fictional corrections involve the phrase "branch directions" being routed to hours, H, instead of location, L. Write a <strong>synthetic</strong> example that reproduces the mismatch, so that you test the rule without copying any visitor's words. Ask the content owner to verify the expected page.</p>
+  <p>Then test a proposed rule in three places: on the example, on nearby phrases with different meanings, such as "branch hours", and on independent cases <strong>held aside</strong> for evaluation. Cases used to design a change tend to favor it. Only examples the rule has never seen can check whether the improvement extends further.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Why test an adjusted rule on examples kept aside?</p>
+      <span class="opt">Because the corrected examples might be deleted</span>
+      <span class="opt">To make the test run faster</span>
+      <span class="opt" data-correct="1">Cases used to design the change may favor it; independent examples check whether it extends further</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Who should confirm that "branch directions" belongs on L?</p>
+      <span class="opt">The router, by re-running itself</span>
+      <span class="opt" data-correct="1">The content owner of those pages</span>
+      <span class="opt">The visitor who challenged the route</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: the same corrections, different denominators</h2>
+  <p><code>correction_rate</code> returns the decided count, the unresolved count and an exact <code>Fraction</code>. It runs on today's statuses, on the same cases after the escalation is confirmed, and on a queue with no decisions. Predict all three lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: the same corrections, different denominators
+from collections import Counter
+from fractions import Fraction
+
+def correction_rate(latest):
+    counts = Counter(latest)
+    decided = counts["confirmed"] + counts["corrected"]
+    fraction = Fraction(counts["corrected"], decided) if decided else None
+    return decided, len(latest) - decided, fraction
+
+today = ["corrected", "confirmed", "pending",
+         "corrected", "escalated", "corrected"]
+later = ["corrected", "confirmed", "pending",
+         "corrected", "confirmed", "corrected"]
+queue = ["pending", "pending", "escalated"]
+for name, latest in [("today", today), ("later", later), ("queue", queue)]:
+    decided, open_cases, fraction = correction_rate(latest)
+    print(name, decided, open_cases, fraction)</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The number of corrections never changes: three in both <code>today</code> and <code>later</code>. Only the denominator grows, so the fraction falls from 3/4 to 3/5. The queue with no decisions reports <code>None</code> and three open cases, which is the work the lead needs to see. None of these numbers says how often the router is wrong across all lookups, because unchallenged requests never appear in the list.</p>
+  <p>Now add <code>"corrected"</code> to <code>queue</code> and predict its line before you run it.</p>
+  <h2>5 · Learning from reviews on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>What is the honest way to report "three of four"?</p>
+      <span class="opt">The router is wrong 75 percent of the time</span>
+      <span class="opt" data-correct="1">Reviewers corrected 3 of the 4 challenged cases with a decision; 2 more are unresolved</span>
+      <span class="opt">The router is right 25 percent of the time</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Quantity</th><th>Today's example</th><th>What it describes</th></tr>
+    <tr><td>decided</td><td>4</td><td>confirmed plus corrected</td></tr>
+    <tr><td>unresolved</td><td>2</td><td>pending plus escalated, still owned by someone</td></tr>
+    <tr><td>correction fraction</td><td>3/4</td><td>corrections among decided challenged cases only</td></tr>
+    <tr><td>all lookups</td><td>unknown</td><td>needs a sample of unchallenged cases</td></tr>
+    <tr><td>held-aside cases</td><td>separate set</td><td>checks a proposed rule fairly</td></tr>
+  </table>
+  <p>The rule for the day: <strong>report a correction fraction with its denominator and its unresolved cases, and never read challenged cases as all requests.</strong></p>
+  <p><strong>Independent practice</strong> Write a helper that accepts a mapping from case token to latest status and returns the decided, corrected and unresolved counts. Test an empty mapping and an all-pending mapping. Add a comment with a plan for evaluating a sample of unchallenged synthetic questions, and explain why using the corrected examples both to design and to evaluate a change would overstate the evidence.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write an update for the lead that reports the observed fraction with its denominator, names the unresolved work and identifies who should test a proposed change.</strong> Save your answer to <code>submissions/lesson_138_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Counter objects</a> in the <code>collections</code> documentation. Check what a <code>Counter</code> returns for a missing key. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-049, a review disposition function, is due <strong>Wed Jul 7, 11:59 p.m. CT</strong>. The Pack 46 lab, a Meridian review history with transitions and counts, and the Pack 46 quiz are on <strong>Sat Nov 13</strong>. Pack 47 starts on Wed Jul 7 with <a href="../week_47/class_139.html">Lesson 139: define the governed system</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "138";
+  const traces = ["today 4 2 3/4\nlater 5 1 3/5\nqueue 0 3 None\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"at": 138, "total": 147, "pack": 46, "guide": "lessons/week_46/README.md", "prev": {"short": "L137", "title": "L137 · Trace a contested decision", "path": "lessons/week_46/class_137.html"}, "next": {"short": "L139", "title": "L139 · Define the governed system", "path": "lessons/week_47/class_139.html"}, "task": {"short": "Homework HW-049", "path": "lessons/week_46/hw_049.py"}} replaced by that lesson's place in the course. */

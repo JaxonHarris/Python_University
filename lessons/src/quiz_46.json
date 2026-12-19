@@ -1,0 +1,129 @@
+{
+ "pack": 46,
+ "title": "Give visitors a way to challenge a route",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Reviewer authority": ["Q1", "Q2", "Q3", "Q4"],
+  "Valid review histories": ["Q5", "Q6", "Q7"],
+  "Interpreting review outcomes": ["Q8", "Q9", "Q10"]
+ },
+ "sections": [
+  {
+   "title": "Reviewer authority",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A five-second wait",
+     "prompt": "Meridian shows an automatic page five seconds after routing it. Does waiting five seconds establish that someone reviewed the route? Answer Yes or No.",
+     "parts": [
+      {"label": "Yes or No", "check": "patterns", "patterns": ["^\\W*no\\b"], "sample": "No"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "No. Elapsed time supplies no evidence that a reviewer examined or changed the decision."
+    },
+    {
+     "id": "Q2",
+     "title": "Keep the initial page",
+     "prompt": "A reviewer changes a case from H to L. Why preserve the initial page H on the record?",
+     "parts": [
+      {"label": "Main purpose", "check": "patterns", "patterns": ["compar|reproduc|audit|learn|evaluat|trace|mistake|error"], "sample": "To compare it with the reviewed outcome"},
+      {"label": "Explain", "explain": true}
+     ],
+     "model": "It allows comparison with the reviewed outcome and helps reproduce the original mistake."
+    },
+    {
+     "id": "Q3",
+     "title": "Conflicting notices",
+     "prompt": "A desk reviewer finds two current public notices that disagree. What should the reviewer do? Name the action.",
+     "parts": [
+      {"label": "Action", "check": "patterns", "patterns": ["escalat|lead|refer|hand"], "sample": "Escalate to the service lead"},
+      {"label": "Why", "explain": true}
+     ],
+     "model": "Escalate to the designated lead. The evidence cannot support a single confident answer."
+    },
+    {
+     "id": "Q4",
+     "title": "A review option beside automatic pages",
+     "prompt": "Why offer a review option beside an automatic page, even when the router chose it confidently?",
+     "parts": [
+      {"label": "Main reason", "check": "patterns", "patterns": ["wrong|mistak|error|incorrect|challeng|contest|appeal"], "sample": "The page may still be wrong, so the visitor needs a way to challenge it"},
+      {"label": "Explain", "explain": true}
+     ],
+     "model": "An apparently valid choice may still be wrong. The visitor needs a way to challenge it."
+    }
+   ]
+  },
+  {
+   "title": "Valid review histories",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Explaining a queued case",
+     "prompt": "Use the lesson table. A case is queued. Can the next event be an explanation? Answer Yes or No.",
+     "code": "moves = {\n    (\"offered\", \"request\"): \"queued\",\n    (\"queued\", \"assign\"): \"assigned\",\n    (\"assigned\", \"decide\"): \"decided\",\n    (\"decided\", \"explain\"): \"closed\",\n}",
+     "parts": [
+      {"label": "Yes or No", "check": "patterns", "patterns": ["^\\W*no\\b"], "sample": "No"},
+      {"label": "Which steps are missing", "explain": true}
+     ],
+     "model": "No. Assignment and a decision are missing."
+    },
+    {
+     "id": "Q6",
+     "title": "Unfinished versus invalid",
+     "prompt": "How does a valid unfinished history differ from an invalid one?",
+     "parts": [
+      {"label": "Difference", "check": "patterns", "patterns": ["forbid|not allowed|disallow|invalid|missing|skip|not permitted|illegal", "await|wait|pending|unfinish|not finish|incomplete|still|owner|more"], "sample": "An unfinished history is still awaiting an action; an invalid one contains a forbidden transition"},
+      {"label": "Explain", "explain": true}
+     ],
+     "model": "It follows permitted transitions but still awaits an action. An invalid history contains a forbidden transition."
+    },
+    {
+     "id": "Q7",
+     "title": "What the order cannot show",
+     "prompt": "What does a valid sequence of event names fail to establish about the actor?",
+     "parts": [
+      {"label": "What it fails to establish", "check": "patterns", "patterns": ["author|permi|allowed|entitled|right|who|identity|qualif"], "sample": "That the actor had authority"},
+      {"label": "Explain", "explain": true}
+     ],
+     "model": "It does not prove the actor had authority. That requires a separate check."
+    }
+   ]
+  },
+  {
+   "title": "Interpreting review outcomes",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Fraction of decisions changed",
+     "prompt": "Two corrections, three confirmations and five unresolved cases are reported. What fraction of decisions changed?",
+     "parts": [
+      {"label": "Fraction", "check": "patterns", "patterns": ["^\\W*(2\\s*/\\s*5|two[\\s-]*fifths?|0?\\.4|40\\s*(%|percent)|2 (out )?of 5)\\W*$"], "sample": "2/5"},
+      {"label": "Denominator and why", "explain": true}
+     ],
+     "model": "Two fifths. Only five cases have a decision."
+    },
+    {
+     "id": "Q9",
+     "title": "Who reaches review",
+     "prompt": "Why might reviewed cases differ from the general request population?",
+     "parts": [
+      {"label": "Main reason", "check": "patterns", "patterns": ["choose|chose|choice|select|decid|opt|never reach|not reach|abandon|notice|volunt"], "sample": "Visitors choose whether to challenge, so the cases are self-selected"},
+      {"label": "Explain", "explain": true}
+     ],
+     "model": "Visitors choose whether to challenge, and some may never reach the review option. That selects which cases are observed."
+    },
+    {
+     "id": "Q10",
+     "title": "Examples kept aside",
+     "prompt": "Why test an adjusted rule on examples kept aside?",
+     "parts": [
+      {"label": "Main reason", "check": "patterns", "patterns": ["design|favou?r|bias|overfit|tuned|built|overstat|independ|unseen|generali|extend"], "sample": "The cases used to design the change may favor it"},
+      {"label": "Explain", "explain": true}
+     ],
+     "model": "Cases used to design the change may favor it. Independent examples check whether the improvement extends further."
+    }
+   ]
+  }
+ ]
+}

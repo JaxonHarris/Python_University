@@ -19,18 +19,64 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L133 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L133 · Compare outcomes by channel</h1>
-<p>Monday, Jun 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · One number for two desks</h2>
-<p>The FAQ router makes nine automatic choices in ten cases. Recall why this figure alone cannot establish that visitors reached the right page. Today you will break coverage down by channel and check whether a combined result hides a service gap.</p>
-<h2>3–9 min · Define a useful comparison</h2>
-<p>A subgroup is a subset selected by a stated characteristic. Meridian compares two interfaces, web and kiosk. Both offer the hours page H, the location page L and the DESK option. The channel describes how a request arrived. It supplies no evidence about a visitor’s identity.</p>
-<p>For each channel count all eligible requests, automatic routes and wrong automatic routes. Divide automatic by eligible to find coverage. Divide wrong automatic by automatic to get the error fraction among automatic choices. Keep the counts beside the rates. No automatic choices means the latter fraction is undefined.</p>
-<h2>9–16 min · Reconstruct the headline</h2>
-<p>Predict the coverage of each channel. Which channel received the only desk offer? Each row represents one eligible request.</p>
+<div>
+  <p>Python University · Pack 45 · Lesson 133 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 133: Compare outcomes by channel</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_133_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Jun 28, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 132 (comparing costs and coverage), Lesson 131 (checking the denominators) and Lesson 130 (building a confusion matrix). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Define a subgroup by a stated characteristic, and say what that characteristic does and does not tell you.</li>
+    <li>Group eligible requests by channel with <code>defaultdict</code>, and compute coverage per channel.</li>
+    <li>Explain why a pooled rate and an equal average of channel rates can disagree.</li>
+    <li>Keep counts beside every rate, and mark an error fraction with no automatic choices as undefined.</li>
+    <li>Propose a test that separates an interface difference from a difference in the questions asked.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 132, the candidate policy covered all four fictional questions. Why doesn't that coverage alone show that every visitor reached the right page?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: one number for two channels</h2>
+  <p>The FAQ router at Meridian Library makes an automatic choice in nine cases out of ten. That headline sounds healthy, but Lesson 132 showed that coverage says nothing about whether a route was correct. There's a second question hiding inside the same number: did every channel get that level of service, or did one channel carry the referrals?</p>
+  <p>Requests reach the router through two fictional interfaces, the <strong>web</strong> form and the library <strong>kiosk</strong>. Today you'll break the headline down by channel and check whether a combined result hides a service gap.</p>
+  <h2>1 · Define a useful comparison</h2>
+  <p>A <strong>subgroup</strong> is a subset of requests selected by a stated characteristic. Meridian compares two interfaces, web and kiosk. Both offer the same three results:</p>
+  <ul>
+    <li><code>H</code>, a route to the hours page,</li>
+    <li><code>L</code>, a route to the location page,</li>
+    <li><code>DESK</code>, an offer of staff assistance, which is not an automatic route.</li>
+  </ul>
+  <p>The channel describes <strong>how a request arrived</strong>. It supplies no evidence about a visitor's identity, and these synthetic observations contain no visitors or personal attributes at all.</p>
+  <p>For each channel, count three things: all <strong>eligible</strong> requests, <strong>automatic</strong> routes and <strong>wrong</strong> automatic routes. Then:</p>
+  <ul>
+    <li><strong>coverage</strong> is automatic divided by eligible,</li>
+    <li>the <strong>error fraction</strong> among automatic choices is wrong automatic divided by automatic.</li>
+  </ul>
+  <p>Keep the counts beside the rates. A channel with no automatic choices has no denominator for the error fraction, so that fraction is <strong>undefined</strong>, not zero.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A channel has two eligible requests and one of them is offered DESK. What is its coverage?</p>
+      <span class="opt">Two out of two</span>
+      <span class="opt">One out of two</span>
+      <span class="opt">Zero, because DESK is a failure</span>
+      
+    </div>
+    <div class="q">
+      <p>What does the channel label tell you about the person who asked?</p>
+      <span class="opt">Which visitors need more help</span>
+      <span class="opt">Whether the visitor was a regular user</span>
+      <span class="opt">Nothing: it only records which interface the request came through</span>
+      
+    </div>
+  <h2>2 · Reconstruct the headline</h2>
+  <p>Predict the coverage of each channel. Which channel received the only desk offer? Each row represents one eligible request.</p>
 <pre>from collections import defaultdict
 
 rows = [("web", "H")] * 8 + [("kiosk", "L"), ("kiosk", "DESK")]
@@ -40,16 +86,95 @@ for channel, result in rows:
 for channel, results in sorted(groups.items()):
     automatic = sum(r != "DESK" for r in results)
     print(channel, automatic, len(results), automatic / len(results))</pre>
-<p>The kiosk gets one automatic choice in two cases. The web gets eight in eight. Pool the counts to recover nine in ten. Averaging the two coverage fractions equally gives 75 percent. That gives both interfaces the same weight even though their traffic differs. Neither calculation reveals whether the automatic choices were correct.</p>
-<h2>16–22 min · Look for a competing explanation</h2>
-<p>Imagine the kiosk presents a shorter menu than the web. Another possibility is that kiosk users ask more unsupported questions. Propose a paired test using the same fictional phrases on both interfaces. Compare that test with a sample reflecting each channel’s usual mix. Which question does each answer?</p>
-<h2>22–28 min · Add the reference labels</h2>
-<p>Write a function counting wrong page decisions by channel using triples of channel, reference and prediction. Exclude desk offers from wrong-page counts. Include a channel that receives only referrals. Decide how to display an expected channel with no rows.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe one conclusion supported by the observed channel counts and one claim about visitors that would go beyond the evidence.</p>
-<p>Save your answer as <code>lesson_133_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p><code>defaultdict(list)</code> starts an empty list the first time a channel appears, so the loop never needs to check whether a key exists. <code>sorted</code> puts <code>kiosk</code> before <code>web</code>. The sum counts <code>True</code> as one for each result that isn't <code>DESK</code>.</p>
+  <p>The kiosk gets one automatic choice in two cases, <code>0.5</code>. The web gets eight in eight, <code>1.0</code>. Pool the counts and you recover nine in ten. Averaging the two coverage fractions <strong>equally</strong> gives 75 percent instead: that gives both interfaces the same weight even though the web carried four times as much traffic. Neither calculation reveals whether the automatic choices were correct, because these rows carry no reference labels.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What is the equal average of the two channel coverages, 1/2 and 8/8?</p>
+      <span class="opt">90 percent</span>
+      <span class="opt">75 percent</span>
+      <span class="opt">50 percent</span>
+      
+    </div>
+    <div class="q">
+      <p>Why is the pooled coverage, 9/10, closer to the web's rate than the kiosk's?</p>
+      <span class="opt">The web supplies eight of the ten requests, so it carries more weight in the pooled count</span>
+      <span class="opt">The kiosk's rate is rounded down</span>
+      <span class="opt">Pooling always favors the higher rate</span>
+      
+    </div>
+  <h2>3 · Look for a competing explanation</h2>
+  <p>The kiosk's lower coverage has more than one possible cause. Perhaps the kiosk presents a <strong>shorter menu</strong> than the web, so the router has less to work with. Or perhaps kiosk users ask more <strong>unsupported questions</strong>, ones that no page answers.</p>
+  <p>Two kinds of test separate those stories:</p>
+  <ul>
+    <li>A <strong>paired test</strong> sends the same fictional phrases through both interfaces. If coverage still differs, the interface itself is the difference.</li>
+    <li>A <strong>usual-mix sample</strong> reflects the questions each channel actually receives. It tells you what each channel's users experience, but it can't say why.</li>
+  </ul>
+  <p>Decide which question each test answers before you run either one. And remember that two kiosk requests are very little evidence: Lesson 134 measures exactly how little.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The same twenty fictional phrases are sent through both interfaces, and the kiosk still offers DESK more often. What does that suggest?</p>
+      <span class="opt">Kiosk users ask harder questions</span>
+      <span class="opt">The interface itself changes how the router responds</span>
+      <span class="opt">Nothing, because the phrases were invented</span>
+      
+    </div>
+  <h2>4 · Worked example: one headline, three stories</h2>
+  <p>The function below reports coverage for both expected channels, then the pooled count. Scenario B uses different rows but the same headline. Scenario C has no kiosk rows at all. Predict all nine lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one headline, three channel stories
+from collections import defaultdict
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.defaultdict">Python 3.12 · Grouping with defaultdict</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def report(label, rows):
+    groups = defaultdict(list)
+    for channel, result in rows:
+        groups[channel].append(result)
+    pooled = 0
+    for channel in (&quot;kiosk&quot;, &quot;web&quot;):
+        results = groups[channel]
+        automatic = sum(r != &quot;DESK&quot; for r in results)
+        pooled += automatic
+        shown = f&quot;{automatic}/{len(results)}&quot; if results else &quot;no requests&quot;
+        print(label, channel, shown)
+    print(label, &quot;pooled&quot;, f&quot;{pooled}/{len(rows)}&quot;)
+
+report(&quot;A&quot;, [(&quot;web&quot;, &quot;H&quot;)] * 8 + [(&quot;kiosk&quot;, &quot;L&quot;), (&quot;kiosk&quot;, &quot;DESK&quot;)])
+report(&quot;B&quot;, [(&quot;web&quot;, &quot;H&quot;)] * 5 + [(&quot;web&quot;, &quot;DESK&quot;)] + [(&quot;kiosk&quot;, &quot;L&quot;)] * 4)
+report(&quot;C&quot;, [(&quot;web&quot;, &quot;H&quot;)] * 3)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Scenarios A and B share the headline <code>9/10</code>, yet the gap sits in the kiosk in A and in the web in B. The pooled number alone could never tell them apart. The loop walks a <strong>fixed list</strong> of expected channels instead of <code>groups</code>, so a channel with no rows still appears in the report. Looking up a missing key in a <code>defaultdict</code> creates an empty list, and the function prints <code>no requests</code> rather than a misleading <code>0/0</code> or a crash from dividing by zero.</p>
+  <p>Now move the single <code>DESK</code> in scenario B from the web to the kiosk. Predict the three B lines before you run it.</p>
+  <h2>5 · Channel comparisons on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A channel has zero automatic choices and zero recorded wrong pages. What is its error fraction among automatic choices?</p>
+      <span class="opt">Zero</span>
+      <span class="opt">One</span>
+      <span class="opt">Undefined: there are no automatic choices to divide by</span>
+      
+    </div>
+  <table>
+    <tr><th>Measure</th><th>Numerator</th><th>Denominator</th></tr>
+    <tr><td>coverage</td><td>automatic routes</td><td>eligible requests</td></tr>
+    <tr><td>error fraction</td><td>wrong automatic routes</td><td>automatic routes</td></tr>
+    <tr><td>pooled coverage</td><td>all automatic routes</td><td>all eligible requests</td></tr>
+    <tr><td>equal average</td><td>sum of channel rates</td><td>number of channels</td></tr>
+  </table>
+  <p>The rule for the day: <strong>report each channel's counts beside its rates, list every expected channel even when it is empty, and never read a channel label as a fact about a visitor.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes triples of channel, reference and prediction, and counts wrong page decisions by channel. Exclude desk offers from wrong-page counts. Include a test where one channel receives only referrals, and decide how to display an expected channel with no rows. Then explain in one sentence why the error fraction for the referral-only channel can't be zero.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe one conclusion supported by the observed channel counts, and one claim about visitors that would go beyond the evidence.</strong> Save your answer to <code>submissions/lesson_133_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/collections.html#collections.defaultdict">defaultdict</a> in the <code>collections</code> module. Read how <code>default_factory</code> supplies a value for a missing key, and work through the grouping example that uses <code>list</code>. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-048, channel outcomes, is due <strong>Thu Jul 1, 11:59 p.m. CT</strong>; its <code>outcomes</code> function builds on today's practice. On Tue Jun 29, continue with <a href="class_134.html">Lesson 134: stress-test a small sample</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.defaultdict">Python 3.12 · Grouping with defaultdict</a></p>
+</div>
+
+
+</body></html>
