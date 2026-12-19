@@ -12,8 +12,8 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'releases'
-PUBLIC={'index.html','read.html','lessons/week_12/review.md','lessons/week_08/trace.html','lessons/week_07/search.html','START_HERE.md','SYLLABUS.md','POLICIES.md','calendar/course.ics','calendar/CALENDAR.csv'}
-PUBLIC.update('dashboard/'+name for name in 'index.html README.md study.svg desk.css course.js record.js desk.js docs.js home.css home.js reader.js'.split())
+PUBLIC={'index.html','read.html','code.html','lessons/week_12/review.md','lessons/week_08/trace.html','lessons/week_07/search.html','START_HERE.md','SYLLABUS.md','POLICIES.md','calendar/course.ics','calendar/CALENDAR.csv'}
+PUBLIC.update('dashboard/'+name for name in 'index.html README.md study.svg desk.css course.js record.js desk.js docs.js home.css home.js reader.js code-files.js code.js progress.js'.split())
 PUBLIC.update('lessons/lesson_000/'+name for name in 'index.html hello.py practice.py lesson_000_printable.html'.split())
 PUBLIC.update(['lessons/lesson_001/index.html','lessons/lesson_001/lesson_001_printable.html'])
 PUBLIC.update('lessons/stage_01/'+name for name in 'README.md project.md practice.md workload.py'.split())
@@ -100,6 +100,9 @@ def student_view(name,content):
         # The reader bundle is rebuilt from the student views of public pages only.
         from tools.build_course_home import student_bundle
         content=student_bundle(PUBLIC).encode('utf-8')
+    if name=='dashboard/code-files.js':
+        from tools.build_course_home import student_code_bundle
+        content=student_code_bundle(PUBLIC).encode('utf-8')
     text=content.decode('utf-8')
     if name.endswith('/README.md'):
         text=text.split('## Instructor materials')[0].rstrip()+'\n'
@@ -147,7 +150,7 @@ def links(files):
             text=re.sub(r'(?<!`)(`+)(?!`)[^`\n]+\1(?!`)', 'CODE', text)
         pattern=r'(?:href|src)="([^"]+)"' if name.endswith('.html') else r'\]\(([^)]+)\)'
         for target in re.findall(pattern,text):
-            target=target.split('#')[0]
+            target=target.split('#')[0].split('?')[0]
             if not target or target.startswith(('https://','http://','data:','mailto:')):continue
             from posixpath import normpath
             normalized=normpath(str(PurePosixPath(name).parent/target))

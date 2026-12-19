@@ -325,13 +325,13 @@ print(len(Counter(rows)), "label combinations seen")</textarea>
 <!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
-   {"at": 112, "total": 147, "pack": 38, "guide": "lessons/week_38/README.md", "prev": {"short": "L111", "title": "L111 · Recover after a lost reply", "path": "lessons/week_37/class_111.html"}, "next": {"short": "L113", "title": "L113 · Build a timeline from events", "path": "lessons/week_38/class_113.html"}, "task": {"short": "Homework HW-040", "path": "lessons/week_37/hw_040.py"}} replaced by that lesson's place in the course. */
+   {"id": "class-L112", "at": 112, "total": 147, "pack": 38, "guide": "lessons/week_38/README.md", "prev": {"short": "L111", "title": "L111 · Recover after a lost reply", "path": "lessons/week_37/class_111.html"}, "next": {"short": "L113", "title": "L113 · Build a timeline from events", "path": "lessons/week_38/class_113.html"}, "task": {"short": "Homework HW-040", "path": "lessons/week_37/hw_040.py"}} replaced by that lesson's place in the course. */
 (()=>{
-const D={"at": 112, "total": 147, "pack": 38, "guide": "lessons/week_38/README.md", "prev": {"short": "L111", "title": "L111 · Recover after a lost reply", "path": "lessons/week_37/class_111.html"}, "next": {"short": "L113", "title": "L113 · Build a timeline from events", "path": "lessons/week_38/class_113.html"}, "task": {"short": "Homework HW-040", "path": "lessons/week_37/hw_040.py"}};
+const D={"id": "class-L112", "at": 112, "total": 147, "pack": 38, "guide": "lessons/week_38/README.md", "prev": {"short": "L111", "title": "L111 · Recover after a lost reply", "path": "lessons/week_37/class_111.html"}, "next": {"short": "L113", "title": "L113 · Build a timeline from events", "path": "lessons/week_38/class_113.html"}, "task": {"short": "Homework HW-040", "path": "lessons/week_37/hw_040.py"}};
 const root='../../';
 function start(){
   const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text)n.textContent=text;for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
-  const link=p=>root+(p.endsWith('.md')?'read.html#':'')+p;
+  const link=p=>root+(p.endsWith('.md')?'read.html?doc=':/\.py$/.test(p)?'code.html?file=':'')+p;
   const style=el('style');
   style.textContent=`
 .pu-bar{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#153e38;color:#e9f1ec;display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding:9px 18px}
@@ -346,7 +346,11 @@ function start(){
 .pu-next span{flex:1;min-width:220px}
 .pu-next a{background:#183733;color:#fff;text-decoration:none;font-weight:650;padding:11px 16px;border-radius:10px}
 .pu-next a.pu-ghost{background:none;color:#183733;border:1px solid #9fb3ab}
-.pu-bar a:focus-visible,.pu-next a:focus-visible{outline:3px solid #db713d;outline-offset:3px}
+.pu-mark{font:650 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer;border:1.5px solid #2f6b5c;background:#fff;color:#1d5345;border-radius:10px;padding:10px 14px;order:-1}
+.pu-mark[aria-pressed=true]{background:#2f6b5c;color:#fff}
+.pu-mark.pu-mini{order:0;font-size:13px;padding:4px 10px;border-radius:7px;border-color:#7fa597;background:transparent;color:#fff}
+.pu-mark.pu-mini[aria-pressed=true]{background:#2f6b5c;border-color:#2f6b5c}
+.pu-bar a:focus-visible,.pu-next a:focus-visible,.pu-mark:focus-visible{outline:3px solid #db713d;outline-offset:3px}
 @media print{.pu-bar,.pu-next{display:none}}`;
   document.head.append(style);
 
@@ -362,11 +366,11 @@ function start(){
   document.body.prepend(bar);
 
   // Open Markdown guides in the course reader instead of as raw text.
-  document.querySelectorAll('a[href$=".md"],a[href*=".md#"]').forEach(a=>{
+  document.querySelectorAll('a[href$=".md"],a[href*=".md#"],a[href$=".py"]').forEach(a=>{
     const raw=a.getAttribute('href');
     if(/^[a-z]+:/i.test(raw))return;
     const base=new URL(root,location.href).href, full=new URL(raw,location.href).href;
-    if(full.startsWith(base))a.href=root+'read.html#'+full.slice(base.length);
+    if(full.startsWith(base))a.href=link(full.slice(base.length).replace(/#.*$/,''));
   });
 
   // "Up next" card: the next lesson, plus homework or a lab due before it.
@@ -381,6 +385,20 @@ function start(){
   }else{
     text.append(el('b','You reached the last lesson. Well done!'));
     box.append(text,el('a','Back to course home',{href:root+'index.html'}));
+  }
+  // "Mark done" is shared with the course home (same browser storage key).
+  const KEY='pythonUniversity.done.v1';
+  const read=()=>{try{return new Set(JSON.parse(localStorage.getItem(KEY)||'[]'));}catch(e){return null;}};
+  if(read()){
+    const mark=el('button','',{type:'button',class:'pu-mark'});
+    const paint=()=>{const on=read().has(D.id);mark.textContent=on?'Lesson done ✓':'Mark lesson done';mark.setAttribute('aria-pressed',String(on));};
+    mark.onclick=()=>{const s=read();s.has(D.id)?s.delete(D.id):s.add(D.id);try{localStorage.setItem(KEY,JSON.stringify([...s]));}catch(e){}paint();};
+    paint();box.prepend(mark);
+    const top=el('button','',{type:'button',class:'pu-mark pu-mini'});
+    const paintTop=()=>{const on=read().has(D.id);top.textContent=on?'Done ✓':'Mark done';top.setAttribute('aria-pressed',String(on));};
+    top.onclick=()=>{mark.click();paintTop();};
+    mark.addEventListener('click',paintTop);paintTop();
+    bar.insertBefore(top,bar.children[2]);
   }
   card.append(box);
   document.body.append(card);
