@@ -62,7 +62,13 @@
     <li>Explain the limit of a <strong>shallow</strong> copy: inner lists are still shared.</li>
     <li>Write a function that returns a new list and leaves the caller's list alone.</li>
   </ul>
-  <p><strong>Recall · 2 minutes</strong> In Lesson 012, what does a function hand back when it has no <code>return</code> line?</p>
+  <div class="card" id="recallCard" data-keys="[&quot;none&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 012, what does a function hand back when it has no <code>return</code> line?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>None</code>. A function with no <code>return</code> line still hands back a value, and that value is <code>None</code>, so <code>x = f()</code> stores <code>None</code>.</p>
+  </div>
   <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
   <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
   <div class="card" id="timerCard">
@@ -320,6 +326,28 @@ print(first is combined)</textarea>
     };
     editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
   });
 })();
 </script>

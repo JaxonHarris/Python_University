@@ -1,5 +1,7 @@
 ---
 format: deep
+recall-answer: A change made **inside an inner list**, such as `received[0].append("R5")`. `.copy()` is shallow, so the snapshot shares the inner lists. Appending to `received` or replacing one of its slots would not show up.
+recall-check: ["inner|nested|\\[\\d\\]\\.append|shared|shallow|inside"]
 prereq: Lesson 013 (aliases, rebinding vs mutating, `.copy()`), Lesson 010 (`.strip()`, `.split(", ")`) and Lesson 012 (functions that return a value).
 ---
 **What you'll be able to do after this lesson**

@@ -111,6 +111,9 @@ class CoursePacks(TestCase):
                 source=(ROOT/f'lessons/src/class_{n:03}.md').read_text() if n>=13 else ''
                 if n<13 or source.startswith('---\nformat: deep\n'):
                     self.assertIn('Recall · 2 minutes',page)
+                    self.assertIn('id="recallCard"',page)
+                    self.assertIn('id="checkRecall"',page)
+                    self.assertNotIn('recallKey',sheet)
                     self.assertIn('independent practice',page.lower())
                     self.assertIn('id="saveExit"',page)
                     self.assertNotIn('Run box',page)

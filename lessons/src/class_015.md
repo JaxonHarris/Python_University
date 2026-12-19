@@ -1,5 +1,7 @@
 ---
 format: deep
+recall-answer: A list keeps **every** item in arrival order, repeats included. Each `records.append(...)` adds a new record, and nothing checks whether an equal one is already there.
+recall-check: ["repeat|duplicat|\\bevery\\b|\\bboth\\b|twice|order|\\bkeeps?\\b|append"]
 prereq: Lesson 014 (tuples, unpacking, lists of `(book, branch)` records), Lesson 013 (copies and aliases) and Pack 3 (lists, loops and dictionaries).
 ---
 **What you'll be able to do after this lesson**

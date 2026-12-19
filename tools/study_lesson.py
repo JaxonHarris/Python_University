@@ -300,9 +300,13 @@ def render_deep(source,row):
         elif block.startswith('|'):
             html.append(deep_table(block))
         else:
-            html.append('  <p>'+rich(' '.join(block.split('\n')))+'</p>')
+            text=' '.join(block.split('\n'))
+            if text.startswith('**Recall · 2 minutes** '):
+                html.append('  '+recall_card(rich(text[23:]),rich(meta['recall-answer']),json.loads(meta['recall-check'])))
+            else:html.append('  <p>'+rich(text)+'</p>')
         i+=1
     if exit_open:html.append(EXIT_CARD);exits+=1
+    if not any('id="recallCard"' in h for h in html):raise ValueError('Expected a recall card')
     if not traces or exits!=1 or quizzes<6:
         raise ValueError('Expected a runbox, at least six predictions and one exit ticket')
     script=DEEP_SCRIPT.replace('NUMBER',number).replace('TRACES',json.dumps(traces).replace('</','<\\/'))
@@ -325,7 +329,7 @@ def render_deep(source,row):
 </div>
 
 <script>
-{script}</script>
+{script}{RECALL_SCRIPT}</script>
 </body></html>
 '''
 
@@ -384,3 +388,41 @@ if __name__=='__main__':
         with temp.open('x') as out:out.write(content)
         assert temp.read_text()==content
         temp.replace(target)
+
+
+RECALL_SCRIPT = """
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+"""
+
+
+def recall_card(question, answer, checks):
+    """A typed recall answer with a self-check: every pattern in checks must match."""
+    for pattern in checks:re.compile(pattern)
+    keys=escape(json.dumps(checks),quote=True)
+    return f'''<div class="card" id="recallCard" data-keys="{keys}">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> {question}</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> {answer}</p>
+  </div>'''

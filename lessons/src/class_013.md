@@ -1,5 +1,7 @@
 ---
 format: deep
+recall-answer: `None`. A function with no `return` line still hands back a value, and that value is `None`, so `x = f()` stores `None`.
+recall-check: ["none"]
 prereq: Lesson 012 (`def`, parameters, `return` vs `print`, functions feeding functions) and Lesson 003 (assignment binds a name to a value).
 ---
 **What you'll be able to do after this lesson**

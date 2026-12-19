@@ -56,6 +56,21 @@ def exercise(page,n,runboxes=None):
         with page.expect_download() as dl:
             box.locator('.saveCode').click()
         assert dl.value.path().read_text()=='# synthetic edit'
+    card=get('#recallCard')
+    assert card.count()==1,n
+    feedback=get('#recallFeedback')
+    expect(get('#recallKey')).to_be_hidden()
+    get('#checkRecall').click()
+    expect(feedback).to_contain_text('Type your answer')
+    expect(get('#recallKey')).to_be_hidden()
+    get('#recallAnswer').fill('qqq')
+    get('#checkRecall').click()
+    expect(feedback).to_contain_text('Not quite')
+    expect(get('#recallKey')).to_be_visible()
+    model=get('#recallKey').inner_text().replace('Model answer:','',1)
+    get('#recallAnswer').fill(model)
+    get('#checkRecall').click()
+    expect(feedback).to_contain_text('Correct')
     get('#exit').fill('Synthetic trace')
     with page.expect_download() as dl:
         get('#saveExit').click()
