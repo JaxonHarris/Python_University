@@ -1,5 +1,5 @@
 """Pack 34 lab · Meridian queue limits
-Saturday Aug 14, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Aug 21, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_34.py with tests, results and a decision note in comments.
 
 Use synthetic lists of strings. Each character is a unique request ID.

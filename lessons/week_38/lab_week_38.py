@@ -1,5 +1,5 @@
 """Pack 38 lab · Meridian incident timeline
-Saturday Sep 11, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Sep 18, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_38.py with tests, results and a decision note in comments.
 
 Use invented events (minute, sequence, token, event) with unique

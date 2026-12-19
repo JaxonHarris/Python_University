@@ -1,5 +1,5 @@
 """Pack 21 lab · Meridian release review
-Saturday May 8, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday May 15, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_21.py as the Pack 21 lab with test evidence and your
 decision record in comments. Work offline. No Git or live AI action.
 

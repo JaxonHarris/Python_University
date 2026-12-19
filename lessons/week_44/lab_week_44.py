@@ -1,5 +1,5 @@
 """Pack 44 lab · Meridian classifier comparison
-Saturday Oct 23, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Oct 30, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_44.py with tests, results and a decision note in comments.
 
 Use fictional case IDs only. Truth values are H or L. Predictions are H,

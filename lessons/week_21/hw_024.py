@@ -1,5 +1,5 @@
 """HW-024 · Backport review · 30 minutes, open-book
-Due Thu Mar 18, 2027 by 11:59 p.m. CT.
+Due Fri Mar 19, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_024/hw_024.py with review notes and test results.
 Use synthetic data and a paper graph only. Do not operate on a repository.
 

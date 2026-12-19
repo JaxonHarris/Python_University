@@ -1,6 +1,6 @@
 # Pack 49 quiz · Capstone rehearsal
 
-Saturday Nov 27, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 49 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Dec 4, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 49 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. A claim covers all branches but its only report covers Bay. What needs revising?
 

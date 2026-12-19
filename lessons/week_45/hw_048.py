@@ -1,5 +1,5 @@
 """HW-048 · Channel outcomes · 30 minutes, open-book
-Due Wed Jun 30, 2027 by 11:59 p.m. CT.
+Due Thu Jul 1, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_048/hw_048.py with tests and notes in comments.
 
 Each synthetic tuple is (channel, truth, prediction). Channel is "web"

@@ -1,5 +1,5 @@
 """Pack 26 lab · Meridian formatter factory
-Saturday Jun 12, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Jun 26, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_26.py with tests, results and design notes in comments.
 
 Only use local synthetic classes. No dynamic imports, file operations

@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Thu Apr 8 | [L079 · Send values through a generator](class_079.html) | [Print](lesson_079_printable.html) | [Generator methods](https://docs.python.org/3.12/reference/expressions.html#generator.send) |
-| Fri Apr 9 | [L080 · Group consecutive deliveries](class_080.html) | [Print](lesson_080_printable.html) | [itertools.groupby](https://docs.python.org/3.12/library/itertools.html#itertools.groupby) |
-| Mon Apr 12 | [L081 · Measure reuse and eviction](class_081.html) | [Print](lesson_081_printable.html) | [functools.lru_cache](https://docs.python.org/3.12/library/functools.html#functools.lru_cache) |
+| Fri Apr 9 | [L079 · Send values through a generator](class_079.html) | [Print](lesson_079_printable.html) | [Generator methods](https://docs.python.org/3.12/reference/expressions.html#generator.send) |
+| Mon Apr 12 | [L080 · Group consecutive deliveries](class_080.html) | [Print](lesson_080_printable.html) | [itertools.groupby](https://docs.python.org/3.12/library/itertools.html#itertools.groupby) |
+| Tue Apr 13 | [L081 · Measure reuse and eviction](class_081.html) | [Print](lesson_081_printable.html) | [functools.lru_cache](https://docs.python.org/3.12/library/functools.html#functools.lru_cache) |
 
 ## Practice before the lab
 
@@ -26,8 +26,8 @@ June 18 and 19 are clear for Juneteenth. The next available Saturday after Pack 
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue Apr 13 by 11:59 p.m. CT | [HW-030 · Batch checkpoint generator](hw_030.py) | 30 minutes, open-book |
-| Sat Jun 26 | [Lab · Meridian delivery runs](lab_week_27.py) | Flexible 60–90 minutes, open-book |
-| Sat Jun 26 after the lab | [Quiz · 10 questions](quiz_week_27.md) | 30 minutes, timed, closed-book |
+| Wed Apr 14 by 11:59 p.m. CT | [HW-030 · Batch checkpoint generator](hw_030.py) | 30 minutes, open-book |
+| Sat Jul 3 | [Lab · Meridian delivery runs](lab_week_27.py) | Flexible 60–90 minutes, open-book |
+| Sat Jul 3 after the lab | [Quiz · 10 questions](quiz_week_27.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, compare an exhausted iterator with a reusable immutable result. Use the [12-card deck](flashcards_week_27.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

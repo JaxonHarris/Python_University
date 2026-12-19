@@ -1,6 +1,6 @@
 # Pack 38 quiz · Incident response
 
-Saturday Sep 11, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 38 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Sep 18, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 38 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Two reader versions each have three possible outcomes. How many distinct version-outcome pairs can occur?
 

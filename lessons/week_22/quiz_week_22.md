@@ -1,6 +1,6 @@
 # Pack 22 quiz · Repeatable environments
 
-Saturday May 15, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 22 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday May 22, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 22 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Two launchers show the same Python version. What evidence could reveal different virtual environments?
 

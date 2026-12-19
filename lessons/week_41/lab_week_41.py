@@ -1,5 +1,5 @@
 """Pack 41 lab · Meridian retention review
-Saturday Oct 2, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Oct 9, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_41.py with tests, results and a decision note in comments.
 
 Dry run only. Use date objects and synthetic string IDs in memory.

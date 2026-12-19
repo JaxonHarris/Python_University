@@ -1,6 +1,6 @@
 # Pack 39 quiz · Release decisions
 
-Saturday Sep 18, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 39 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Sep 25, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 39 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Why inject a timeout into the reader instead of replacing the public display function?
 

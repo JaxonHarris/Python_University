@@ -1,5 +1,5 @@
 """Pack 46 lab · Meridian review history
-Saturday Nov 6, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Nov 13, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_46.py with tests, results and a decision note in comments.
 
 All events are simulated and already in order. Each list describes one

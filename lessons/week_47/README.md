@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Tue Jul 6 | [L139 · Define the governed system](class_139.html) | [Print](lesson_139_printable.html) | [Data classes](https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass) |
-| Wed Jul 7 | [L140 · Connect risks to controls](class_140.html) | [Print](lesson_140_printable.html) | [Set differences](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
-| Thu Jul 8 | [L141 · Check evidence before a decision](class_141.html) | [Print](lesson_141_printable.html) | [Dictionary items](https://docs.python.org/3.12/library/stdtypes.html#dict.items) |
+| Wed Jul 7 | [L139 · Define the governed system](class_139.html) | [Print](lesson_139_printable.html) | [Data classes](https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass) |
+| Thu Jul 8 | [L140 · Connect risks to controls](class_140.html) | [Print](lesson_140_printable.html) | [Set differences](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
+| Fri Jul 9 | [L141 · Check evidence before a decision](class_141.html) | [Print](lesson_141_printable.html) | [Dictionary items](https://docs.python.org/3.12/library/stdtypes.html#dict.items) |
 
 ## Decision record
 
@@ -20,8 +20,8 @@ Keep the proposed use, excluded actions, release version, risk, control, account
 
 | When | Task | Conditions |
 |---|---|---|
-| Fri Jul 9 by 11:59 p.m. CT | [HW-050 · Risk coverage](hw_050.py) | 30 minutes, open-book |
-| Sat Nov 13 | [Lab · Meridian evidence gate](lab_week_47.py) | Flexible 60–90 minutes, open-book |
-| Sat Nov 13 after the lab | [Quiz · 10 questions](quiz_week_47.md) | 30 minutes, timed, closed-book |
+| Mon Jul 12 by 11:59 p.m. CT | [HW-050 · Risk coverage](hw_050.py) | 30 minutes, open-book |
+| Sat Nov 20 | [Lab · Meridian evidence gate](lab_week_47.py) | Flexible 60–90 minutes, open-book |
+| Sat Nov 20 after the lab | [Quiz · 10 questions](quiz_week_47.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, recall which reviewer can change a case and who can approve a change to a rule. Use the [12-card deck](flashcards_week_47.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

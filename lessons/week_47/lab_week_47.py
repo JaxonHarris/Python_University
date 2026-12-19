@@ -1,5 +1,5 @@
 """Pack 47 lab · Meridian evidence gate
-Saturday Nov 13, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Nov 20, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_47.py with tests, results and a decision note in comments.
 
 Use fictional IDs only. required maps control IDs to responsible roles.

@@ -1,5 +1,5 @@
 """Pack 40 lab · Meridian field review
-Saturday Sep 25, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Oct 2, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_40.py with tests, results and a decision note in comments.
 
 Use synthetic sets of field names and (branch, shift) tuples only.

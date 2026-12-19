@@ -1,6 +1,6 @@
 # Pack 28 quiz · Defensive programming
 
-Saturday Jul 3, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 28 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Jul 10, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 28 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Why is checking the resulting dictionary after unpickling an unknown file too late?
 

@@ -1,5 +1,5 @@
 """Pack 28 lab · Meridian release evidence review
-Saturday Jul 3, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Jul 10, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_28.py with tests, results and a short decision record.
 All data below are fictional. No actual tools, credentials, network,
 package operations or scans. Assume valid input shapes.

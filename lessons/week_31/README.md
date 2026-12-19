@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Mon Apr 26 | [L091 · Separate decisions from delivery](class_091.html) | [Print](lesson_091_printable.html) | [Defining functions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions) |
-| Tue Apr 27 | [L092 · Inject a branch reader](class_092.html) | [Print](lesson_092_printable.html) | [Mock and side_effect](https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock) |
-| Wed Apr 28 | [L093 · Limit the public response](class_093.html) | [Print](lesson_093_printable.html) | [Dictionary operations](https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict) |
+| Tue Apr 27 | [L091 · Separate decisions from delivery](class_091.html) | [Print](lesson_091_printable.html) | [Defining functions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions) |
+| Wed Apr 28 | [L092 · Inject a branch reader](class_092.html) | [Print](lesson_092_printable.html) | [Mock and side_effect](https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock) |
+| Thu Apr 29 | [L093 · Limit the public response](class_093.html) | [Print](lesson_093_printable.html) | [Dictionary operations](https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict) |
 
 ## Design notebook
 
@@ -20,8 +20,8 @@ Sketch three boxes for the reader, the availability rule and the display. Label 
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu Apr 29 by 11:59 p.m. CT | [HW-034 · Room display policy](hw_034.py) | 30 minutes, open-book |
-| Sat Jul 24 | [Lab · Branch availability service](lab_week_31.py) | Flexible 60–90 minutes, open-book |
-| Sat Jul 24 after the lab | [Quiz · 10 questions](quiz_week_31.md) | 30 minutes, timed, closed-book |
+| Fri Apr 30 by 11:59 p.m. CT | [HW-034 · Room display policy](hw_034.py) | 30 minutes, open-book |
+| Sat Jul 31 | [Lab · Branch availability service](lab_week_31.py) | Flexible 60–90 minutes, open-book |
+| Sat Jul 31 after the lab | [Quiz · 10 questions](quiz_week_31.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, redraw the boxes and list a failure at each boundary. Use the [12-card deck](flashcards_week_31.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

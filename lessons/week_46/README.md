@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Jun 30 | [L136 · Give reviewers authority to intervene](class_136.html) | [Print](lesson_136_printable.html) | [Named tuples](https://docs.python.org/3.12/library/collections.html#collections.namedtuple) |
-| Thu Jul 1 | [L137 · Trace a contested decision](class_137.html) | [Print](lesson_137_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
-| Fri Jul 2 | [L138 · Learn from reviewed cases](class_138.html) | [Print](lesson_138_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
+| Thu Jul 1 | [L136 · Give reviewers authority to intervene](class_136.html) | [Print](lesson_136_printable.html) | [Named tuples](https://docs.python.org/3.12/library/collections.html#collections.namedtuple) |
+| Fri Jul 2 | [L137 · Trace a contested decision](class_137.html) | [Print](lesson_137_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
+| Tue Jul 6 | [L138 · Learn from reviewed cases](class_138.html) | [Print](lesson_138_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
 
 ## Oversight record
 
@@ -20,8 +20,8 @@ Keep July 5 clear for the observed holiday. Separate the offered option, accepte
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue Jul 6 by 11:59 p.m. CT | [HW-049 · Review disposition](hw_049.py) | 30 minutes, open-book |
-| Sat Nov 6 | [Lab · Meridian review history](lab_week_46.py) | Flexible 60–90 minutes, open-book |
-| Sat Nov 6 after the lab | [Quiz · 10 questions](quiz_week_46.md) | 30 minutes, timed, closed-book |
+| Wed Jul 7 by 11:59 p.m. CT | [HW-049 · Review disposition](hw_049.py) | 30 minutes, open-book |
+| Sat Nov 13 | [Lab · Meridian review history](lab_week_46.py) | Flexible 60–90 minutes, open-book |
+| Sat Nov 13 after the lab | [Quiz · 10 questions](quiz_week_46.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, distinguish a desk offer from an accepted review request. Use the [12-card deck](flashcards_week_46.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

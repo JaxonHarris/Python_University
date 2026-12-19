@@ -1,5 +1,5 @@
 """Pack 23 lab · Meridian release evidence
-Saturday May 22, 2027 before the quiz · Flexible 60–90 minutes, open-book
+Saturday May 29, 2027 before the quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_23.py with tests, observed results and a decision in comments.
 
 Use only these synthetic records. Do not access real packages, credentials
