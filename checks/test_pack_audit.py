@@ -14,6 +14,7 @@ from tools.packs import PACKS
 from tools.release import ROOT, payload
 from tools.print_lessons import printable
 from tools.render_lesson import render
+from tools.add_lesson_nav import BLOCK as COURSE_BAR
 from checks.test_packs import EXAMPLES
 
 
@@ -68,10 +69,10 @@ def classroom(n):
 
 class CoursePacks(TestCase):
     def test_early_traces(self):
-        self.assertEqual(render(ROOT/'lessons/src/class_007.md'),classroom(7).read_text())
+        self.assertEqual(render(ROOT/'lessons/src/class_007.md'),COURSE_BAR.sub('',classroom(7).read_text()))
         for n,pins in enumerate(PINS):
             page = classroom(n).read_text()
-            examples = re.findall(r'<textarea(?! id="exit")[^>]*>(.*?)</textarea>',page,re.S)
+            examples = re.findall(r'<textarea(?! id="(?:exit|recallAnswer)")[^>]*>(.*?)</textarea>',page,re.S)
             traces = json.loads(re.search(r'const traces = (.*);',page)[1])
             self.assertEqual(len(examples),len(pins))
             self.assertEqual(len(traces),len(pins))

@@ -9,6 +9,7 @@ from unittest import TestCase
 from tools.course_calendar import ROOT, read_schedule
 from tools.packs import PACKS
 from tools.study_lesson import render
+from tools.add_lesson_nav import BLOCK as COURSE_BAR
 
 EXAMPLES={
     145: ('7f052924bcfde28991dca923e4203535ca800cbf6ceba7c0c7878efde6ba4e80',["C1 ['E2']\nC2 []"]),
@@ -188,7 +189,7 @@ class PackTests(TestCase):
             row=next(r for r in rows if r['id']=='class-L%03d'%n)
             src=ROOT/f'lessons/src/class_{n:03}.md'
             output=ROOT/f'lessons/week_{(n-1)//3+1:02}/class_{n:03}.html'
-            self.assertEqual(render(src.read_text(),row),output.read_text())
+            self.assertEqual(render(src.read_text(),row),COURSE_BAR.sub('',output.read_text()))
 
     def test_code_in_lessons_and_handouts(self):
         from html import unescape

@@ -1,5 +1,11 @@
 # Study desk | Local guide
 
+The friendliest way in is the course home: open **index.html** in the course's
+top folder. It shows what's up next, a searchable map of every stage and pack,
+and opens Markdown guides in a readable offline reader (read.html). After
+editing any .md file or the calendar, run `python3 tools/build_course_home.py`
+and `python3 tools/add_lesson_nav.py` so the home page and lesson bars stay current.
+
 Open **index.html** directly in a current browser with JavaScript enabled.
 Keep this folder beside lessons and calendar. There is no server, sign-in,
 telemetry or automatic reading of personal files. External textbook references

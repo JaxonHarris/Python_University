@@ -7,6 +7,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "lesson_template.html"
 SRC_DIR = ROOT / "lessons" / "src"
+sys.path.insert(0, str(ROOT))
+from tools.study_lesson import recall_card, RECALL_SCRIPT
+
+# L007's typed recall answer and self-check patterns (see recall_card).
+RECALL = ("<strong>Before every pass</strong>, including the very first one. "
+          "If the condition is false at the start, the body runs zero times.",
+          [r"before|start|each|every|top|begin"])
 
 
 def md_inline(text):
@@ -202,7 +209,12 @@ def render(md_path):
 
     if lesson!="007" or week!="03" or "{{" in page:
         raise ValueError("Only the reviewed L007 source is supported")
-    return page
+    recall = re.search(r"<p><strong>Recall · 2 minutes</strong> (.*?)</p>", page)
+    if not recall:
+        raise ValueError("Missing recall question")
+    page = page[:recall.start()] + recall_card(recall.group(1), *RECALL) + page[recall.end():]
+    end = page.rindex("</body>")
+    return page[:end] + "<script>" + RECALL_SCRIPT + "</script>\n" + page[end:]
 
 
 if __name__=="__main__":
