@@ -1,5 +1,5 @@
 # Week 1 | Meridian greenhouse temperature converter
-# Sat Dec 19, 2026 before the quiz | 60–90 minutes, flexible, open-book
+# Sat Dec 26, 2026 before the quiz | 60–90 minutes, flexible, open-book
 #
 # A fictional greenhouse team records Celsius readings. Build a tool
 # that displays a reading in the requested unit. Use a working copy.

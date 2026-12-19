@@ -1,5 +1,5 @@
 # HW-003 | Decisions and validation | 30 minutes, open-book
-# Due Thu Dec 24, 2026 by 11:59 p.m. CT after L006.
+# Due Mon Dec 28, 2026 by 11:59 p.m. CT after L006.
 # Work in a copy. Each task earns one point for correct runnable work,
 # half for a minor slip. Use ordinary keyboard digits for numeric inputs.
 

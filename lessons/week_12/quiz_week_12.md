@@ -1,6 +1,6 @@
 # Pack 12 quiz · Typed reports and tests
 
-Sat Mar 6, 2027 after lab · 30 minutes, closed-book. Work independently on paper or in a blank file. Set a timer. No notes, interpreter, internet or AI. Each question earns one point for the answer and one for reasoning. Submit all ten responses together as the Pack 12 quiz.
+Sat Mar 13, 2027 after lab · 30 minutes, closed-book. Work independently on paper or in a blank file. Set a timer. No notes, interpreter, internet or AI. Each question earns one point for the answer and one for reasoning. Submit all ten responses together as the Pack 12 quiz.
 
 ### Q1. Annotate a function named visits that takes a list of strings and returns a dictionary of string keys and integer counts. Explain the return hint.
 

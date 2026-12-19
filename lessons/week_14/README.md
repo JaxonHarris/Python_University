@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Thu Feb 11 | [L040 · Abstract base classes](class_040.html) | [Print](lesson_040_printable.html) | [abc.abstractmethod](https://docs.python.org/3/library/abc.html#abc.abstractmethod) |
-| Fri Feb 12 | [L041 · Shared validation and template methods](class_041.html) | [Print](lesson_041_printable.html) | [typing.final](https://docs.python.org/3/library/typing.html#typing.final) |
-| Tue Feb 16 | [L042 · Structural interfaces](class_042.html) | [Print](lesson_042_printable.html) | [typing.Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol) |
+| Fri Feb 12 | [L040 · Abstract base classes](class_040.html) | [Print](lesson_040_printable.html) | [abc.abstractmethod](https://docs.python.org/3/library/abc.html#abc.abstractmethod) |
+| Tue Feb 16 | [L041 · Shared validation and template methods](class_041.html) | [Print](lesson_041_printable.html) | [typing.final](https://docs.python.org/3/library/typing.html#typing.final) |
+| Wed Feb 17 | [L042 · Structural interfaces](class_042.html) | [Print](lesson_042_printable.html) | [typing.Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol) |
 
 Monday Feb 15 is a holiday. Also read [runtime_checkable](https://docs.python.org/3/library/typing.html#typing.runtime_checkable). Trace the examples first. No external type checker is needed.
 
@@ -18,8 +18,8 @@ Monday Feb 15 is a holiday. Also read [runtime_checkable](https://docs.python.or
 
 | When | Task | Conditions |
 |---|---|---|
-| Wed Feb 17 by 11:59 p.m. CT | [HW-017 · A shared label rule](hw_017.py) | 30 minutes, open-book |
-| Sat Mar 20 | [Lab · Checkout report providers](lab_week_14.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 20 after the lab | [Quiz · 10 questions](quiz_week_14.md) | 30 minutes, timed, closed-book |
+| Thu Feb 18 by 11:59 p.m. CT | [HW-017 · A shared label rule](hw_017.py) | 30 minutes, open-book |
+| Sat Mar 27 | [Lab · Checkout report providers](lab_week_14.py) | Flexible 60–90 minutes, open-book |
+| Sat Mar 27 after the lab | [Quiz · 10 questions](quiz_week_14.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, describe a provider that returns text but gets the count wrong. Use the [12-card deck](flashcards_week_14.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

@@ -1,5 +1,5 @@
 """Pack 16 lab · Meridian card registry
-Saturday Apr 3, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Apr 10, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_16.py as the Pack 16 lab with test results and a trace
 in comments. Use only synthetic data and standard-library unittest.
 """

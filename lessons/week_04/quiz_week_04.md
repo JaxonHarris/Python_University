@@ -1,6 +1,6 @@
 # Week 4 Quiz — Files and functions
 
-**Saturday, Jan 9, 2027 · After the Week 4 lab**  
+**Saturday, Jan 16, 2027 · After the Week 4 lab**  
 **10 questions · 30 minutes · Timed · Closed-book**
 
 Copy this quiz into `submissions/quiz_week_04_answers.md` and leave the original

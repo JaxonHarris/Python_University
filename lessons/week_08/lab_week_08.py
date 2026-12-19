@@ -1,5 +1,5 @@
 # Pack 8 | Meridian Library reservation desk audit
-# Sat Feb 6, 2027 before the quiz | Flexible 60–90 minutes, open-book
+# Sat Feb 13, 2027 before the quiz | Flexible 60–90 minutes, open-book
 #
 # The desk serves the longest wait first. Equal waits follow arrival
 # order. Each row is (ticket, waiting days, number of books).

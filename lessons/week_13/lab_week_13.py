@@ -1,4 +1,4 @@
-"""Label printer audit · Sat Mar 13, 2027 before quiz
+"""Label printer audit · Sat Mar 20, 2027 before quiz
 Open-book, flexible 60–90 minutes. Submit lab_week_13.py as Pack 13 lab.
 Use only these fictional, UTF-8 encodable strings. No files or devices.
 """

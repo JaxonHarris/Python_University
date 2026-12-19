@@ -46,8 +46,8 @@ Map relevant projects to **Tulane's MS in Cyber Technology** (catalog.tulane.edu
 
 ## Scheduling
 
-- Regular classes **Mon/Wed/Fri 8:30–9 p.m. America/Chicago**, starting **Dec 14, 2026**.
-- Tue/Thu homework 20–30 min each; Saturday 60–90 min flexible lab; Sunday 20–30 min review.
+- Regular classes **every weekday (Mon–Fri) 8:30–9 p.m. America/Chicago**, starting **Dec 14, 2026**. `calendar/CALENDAR.csv` holds the dates.
+- Homework 20–30 min each, due on the dates in the calendar; Saturday 60–90 min flexible lab; Sunday 20–30 min review.
 - Light holiday period **Dec 24 – Jan 1**: no required meetings or deadlines.
 - Shift missed instructional slots **forward**, never compress.
 - Publish actual Central dates/times/estimated workload. Account for daylight saving. Reassess workload before graduate study begins.

@@ -1,6 +1,6 @@
 # Pack 14 quiz · Report contracts
 
-Saturday Mar 20, 2027 after lab · 30 minutes, timed and closed-book. Work independently without notes, Python, internet or AI. Set a timer. Each question earns one point for a correct conclusion and one for reasoning. Submit all responses together as the Pack 14 quiz.
+Saturday Mar 27, 2027 after lab · 30 minutes, timed and closed-book. Work independently without notes, Python, internet or AI. Set a timer. Each question earns one point for a correct conclusion and one for reasoning. Submit all responses together as the Pack 14 quiz.
 
 Use this setup for Q1–6. Each question starts fresh.
 

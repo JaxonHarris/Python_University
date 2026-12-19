@@ -29,19 +29,19 @@ class CalendarTests(unittest.TestCase):
     def test_dates(self):
         rows = read_schedule()
         days = [date.fromisoformat(row['date']) for row in rows if row['type']=='class']
-        self.assertEqual([d.day for d in days[:12]], [14,16,17,18,21,22,23,24,28,29,30,31])
-        current = date(2026,12,16)
+        self.assertEqual([d.day for d in days[:12]], [14,16,19,21,22,23,24,28,29,30,31,4])
+        current = date(2026,12,19)
         self.assertEqual([r['id'] for r in rows if r['type']=='class'],
                          [f'class-L{n:03}' for n in range(1,len(days)+1)])
         self.assertGreaterEqual(days[-1],date(2027,2,19))
-        self.assertEqual(days[-1],date(2027,7,16))
+        self.assertEqual(days[-1],date(2027,7,19))
         while current <= days[-1]:
-            expected = current.weekday() < 5 and current.isoformat() not in {
+            expected = current == date(2026,12,19) or current.weekday() < 5 and current.isoformat() not in {
                 '2026-12-25','2027-01-01','2027-01-18','2027-02-15',
                 '2027-05-31','2027-06-18','2027-07-05'}
             self.assertEqual(current in days, expected, current)
             current += timedelta(days=1)
-        for i,day in enumerate(['2026-12-19','2026-12-26','2027-01-02','2027-01-09'],1):
+        for i,day in enumerate(['2026-12-26','2027-01-02','2027-01-09','2027-01-16'],1):
             self.assertEqual([r['type'] for r in rows if r['date']==day], ['lab','quiz'])
             self.assertGreater(date.fromisoformat(day),days[i*3-1])
 

@@ -11,6 +11,8 @@ CT = ZoneInfo("America/Chicago")
 BREAKS = {date.fromisoformat(d) for d in
           ("2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15",
            "2027-05-31", "2027-06-18", "2027-06-19", "2027-07-05")}
+# Weekend make-up classes the student asked for (missed slots shift forward).
+MAKEUPS = {date.fromisoformat("2026-12-19")}
 
 
 def read_schedule():
@@ -26,7 +28,7 @@ def read_schedule():
             raise ValueError(row)
         if kind in ("lab", "quiz") and day.weekday() != 5:
             raise ValueError(row)
-        if kind == "class" and (day.weekday() >= 5 or row["workload"] != "30 min"):
+        if kind == "class" and ((day.weekday() >= 5 and day not in MAKEUPS) or row["workload"] != "30 min"):
             raise ValueError(row)
         if kind not in ("class", "homework", "lab", "quiz"):
             raise ValueError(row)

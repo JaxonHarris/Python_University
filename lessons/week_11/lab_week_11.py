@@ -1,4 +1,4 @@
-"""Meridian branch delivery report · Sat Feb 27, 2027 before quiz
+"""Meridian branch delivery report · Sat Mar 6, 2027 before quiz
 Open-book, flexible 60–90 minutes. Submit lab_week_11.py as Pack 11 lab
 with your test table in comments. Keep input files in a practice folder.
 Create deliveries.csv as UTF-8 text using only these synthetic records.

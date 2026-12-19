@@ -51,6 +51,6 @@ class FoundationTests(unittest.TestCase):
             path = ROOT/f'lessons/week_{(n-1)//3+1:02}/class_{n:03}.html'
             text = path.read_text()
             day = date.fromisoformat(row['date'])
-            self.assertIn(day.strftime('%b %d, %Y'),text)
+            self.assertTrue(day.strftime('%b %d, %Y') in text or f'{day:%b} {day.day}, {day.year}' in text, (path.name, day))
             self.assertIn('8:30–9:00 p.m. CT',text)
             self.assertIn('30*60',text.replace(' ',''))

@@ -1,5 +1,5 @@
 """Pack 15 lab · Meridian display labels
-Saturday Mar 27, 2027 · Flexible 60–90 minutes, open-book
+Saturday Apr 3, 2027 · Flexible 60–90 minutes, open-book
 Submit submissions/lab_week_15/lab_week_15.py including your trace,
 test results and a short explanation in comments. Use fictional data.
 """

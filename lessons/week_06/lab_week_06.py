@@ -1,4 +1,4 @@
-# Pack 6 | Closing report | Sat Jan 23, 2027 before the quiz
+# Pack 6 | Closing report | Sat Jan 30, 2027 before the quiz
 # Flexible 60–90 minutes, open-book. Use a new folder and a working copy.
 # Only synthetic branch totals may appear in the manager's report.
 #

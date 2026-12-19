@@ -1,5 +1,5 @@
 # Week 2 | Meridian community cinema
-# Sat Dec 26, 2026 before the quiz | 60–90 minutes, flexible, open-book
+# Sat Jan 2, 2027 before the quiz | 60–90 minutes, flexible, open-book
 #
 # Build an advisor that prints the highest screening band allowed by
 # this fictional cinema. This is a classroom rule for synthetic ages.

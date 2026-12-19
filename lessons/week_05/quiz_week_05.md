@@ -1,6 +1,6 @@
 # Pack 5 quiz · Collections
 
-**Sat Jan 16, 2027 after the lab · 30 minutes · Closed-book**
+**Sat Jan 23, 2027 after the lab · 30 minutes · Closed-book**
 
 Use a separate sheet or `quiz_week_05_answers.md`. Close notes and browser
 tabs. No interpreter, internet or AI. Set a timer and answer all ten by hand.

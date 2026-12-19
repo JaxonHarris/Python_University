@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Feb 3 | [L034 · Type hints and validation](class_034.html) | [Print](lesson_034_printable.html) | [typing](https://docs.python.org/3/library/typing.html) |
-| Thu Feb 4 | [L035 · Repeatable tests](class_035.html) | [Print](lesson_035_printable.html) | [Basic example in unittest](https://docs.python.org/3/library/unittest.html#basic-example) |
-| Fri Feb 5 | [L036 · Cumulative report review](class_036.html) | [Print](lesson_036_printable.html) | [Sort Stability and Complex Sorts](https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts) |
+| Thu Feb 4 | [L034 · Type hints and validation](class_034.html) | [Print](lesson_034_printable.html) | [typing](https://docs.python.org/3/library/typing.html) |
+| Fri Feb 5 | [L035 · Repeatable tests](class_035.html) | [Print](lesson_035_printable.html) | [Basic example in unittest](https://docs.python.org/3/library/unittest.html#basic-example) |
+| Mon Feb 8 | [L036 · Cumulative report review](class_036.html) | [Print](lesson_036_printable.html) | [Sort Stability and Complex Sorts](https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts) |
 
 Use the [12-week review sheet](review.md) for retrieval and targeted practice. L036 reviews the first twelve content packs. Their Saturday labs continue on the separate calendar schedule.
 
@@ -18,8 +18,8 @@ Use the [12-week review sheet](review.md) for retrieval and targeted practice. L
 
 | When | Task | Conditions |
 |---|---|---|
-| Mon Feb 8 by 11:59 p.m. CT | [HW-015 · Bounded quantities](hw_015.py) | 30 minutes, open-book |
-| Sat Mar 6 | [Lab · Catalog request audit](lab_week_12.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 6 after the lab | [Quiz · 10 questions](quiz_week_12.md) | 30 minutes, timed, closed-book |
+| Tue Feb 9 by 11:59 p.m. CT | [HW-015 · Bounded quantities](hw_015.py) | 30 minutes, open-book |
+| Sat Mar 13 | [Lab · Catalog request audit](lab_week_12.py) | Flexible 60–90 minutes, open-book |
+| Sat Mar 13 after the lab | [Quiz · 10 questions](quiz_week_12.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, trace a tie between two titles and sketch an exception test. Use the [12-card deck](flashcards_week_12.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

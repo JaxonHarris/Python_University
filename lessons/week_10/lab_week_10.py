@@ -1,4 +1,4 @@
-"""Meridian archive · Sat Feb 20, 2027 before quiz · open-book, 60–90 min
+"""Meridian archive · Sat Feb 27, 2027 before quiz · open-book, 60–90 min
 Submit lab_week_10.py as Pack 10 lab with observations in comments.
 Use a fresh practice folder. Read only synthetic files you create there.
 Do not include raw entries or file paths in summaries or error messages.

@@ -1,5 +1,5 @@
 # HW-004 | Meridian Utilities shift desk | 30 minutes, open-book
-# Due Wednesday, Dec 30, 2026 at 11:59 p.m. CT
+# Due Thursday, Dec 31, 2026 at 11:59 p.m. CT
 #
 # A dispatcher needs one response per shift request, in arrival order.
 # All names and shifts are fictional. Work in a copy of this file.
