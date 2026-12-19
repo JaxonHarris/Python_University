@@ -21,7 +21,7 @@ Tonight's return bin has scans for `B2`, `B2` and `B7`. Two questions sound alik
 - **How many scans were recorded?** Three. Every event counts, and that's what the desk's workload report needs.
 - **How many different books came back?** Two. That's what the shelving team needs, since `B2` goes back on the shelf once.
 
-All week you have kept every event in a **list**, because lists keep order and repeats. Tonight you add the tool for the second question: a **set**, which keeps each value **once**. By the end of class you'll reconcile the bin against the list of books the branch expected back, which is the heart of this Saturday's lab.
+All week you have kept every event in a **list**, because lists keep order and repeats. Tonight you add the tool for the second question: a **set**, which keeps each value **once**. By the end of class you'll reconcile the bin against the list of books the branch expected back, which is the heart of the Pack 5 lab.
 
 ## 1 · A set keeps each value once
 
@@ -201,6 +201,6 @@ In two or three sentences: **Give a pair of sets for which reversing the differe
 
 **Reading** (free, official, about 10 minutes): from the Python tutorial, **5.4 Sets** at [docs.python.org/3/tutorial/datastructures.html](https://docs.python.org/3/tutorial/datastructures.html#sets). Note the empty-set warning and the four operators `-`, `|`, `&` and `^`. Pairs with Sections 1 and 2.
 
-**Coming up:** HW-008 is due **tomorrow, Thu Jan 7, 11:59 p.m. CT**; task 3 is tonight's distinct count. The Pack 5 lab, a full inventory reconciliation like Section 4, and the Pack 5 quiz are on **Sat Jan 16**. Pack 6 starts Thu Jan 7 with [Lesson 016: totals by key](../week_06/class_016.html).
+**Coming up:** HW-008 is due **{date:homework-HW-008}, 11:59 p.m. CT**; task 3 is tonight's distinct count. The Pack 5 lab, a full inventory reconciliation like Section 4, and the Pack 5 quiz are on **{date:lab-Week-5}**. Pack 6 starts {date:class-L016} with [Lesson 016: totals by key](../week_06/class_016.html).
 
 Python Tutorial · Sets | https://docs.python.org/3/tutorial/datastructures.html#sets

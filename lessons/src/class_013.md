@@ -216,6 +216,6 @@ In two or three sentences: **What is the difference between `working = ["B5"]` a
 
 **Reading** (free, official, about 10 minutes): from the Python tutorial, **5.1 More on Lists** at [docs.python.org/3/tutorial/datastructures.html](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists). Read the method list and note which methods return `None`. Pairs with Sections 2 and 3.
 
-**Coming up:** HW-008 (copies, tuples and a distinct count) is due **Thu Jan 7, 11:59 p.m. CT**. The Pack 5 lab and quiz are on **Sat Jan 16**. On Tue Jan 5, continue with [Lesson 014: tuples and unpacking](class_014.html).
+**Coming up:** HW-008 (copies, tuples and a distinct count) is due **{date:homework-HW-008}, 11:59 p.m. CT**. The Pack 5 lab and quiz are on **{date:lab-Week-5}**. On {date:class-L014}, continue with [Lesson 014: tuples and unpacking](class_014.html).
 
 Python Tutorial · More on Lists | https://docs.python.org/3/tutorial/datastructures.html#more-on-lists

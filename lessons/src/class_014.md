@@ -202,6 +202,6 @@ In two or three sentences: **Show one two-field scan record and unpack it into m
 
 **Reading** (free, official, about 10 minutes): from the Python tutorial, **5.3 Tuples and Sequences** at [docs.python.org/3/tutorial/datastructures.html](https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences). Note the one-item tuple and "sequence unpacking". Pairs with Sections 1 to 3.
 
-**Coming up:** HW-008 is due **Thu Jan 7, 11:59 p.m. CT**. Tasks 1 and 2 use tonight's records and Lesson 013's copy. On Wed Jan 6, finish the pack with [Lesson 015: sets and membership](class_015.html).
+**Coming up:** HW-008 is due **{date:homework-HW-008}, 11:59 p.m. CT**. Tasks 1 and 2 use tonight's records and Lesson 013's copy. On {date:class-L015}, finish the pack with [Lesson 015: sets and membership](class_015.html).
 
 Python Tutorial · Tuples and Sequences | https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences

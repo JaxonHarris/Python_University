@@ -151,11 +151,11 @@ EXAMPLES={
          ['2\n2\n0\nFalse','North 0 5\nWest 0 3\nNorth 5 7','West 2\nNorth 1']),
     17: ('4c264b3c5653cb421b797276d0b07dc3df957a5a927bd503d191b1252336eafc',
          ["['Bay', 'Bay']", "['Bay', 'Bay']\n[12, 8, 16]", "{'Bay': 8, 'Pine': 4}\n{'Bay': 14}"]),
-    13: ('c82b0d1a9c6541141efe1177b4a535b550323bf6b8486c753f97fcd31b5e9f05',
+    13: ('989681165aeabc98898c39c85da5673cb23cc10b75e2c754aca59d129534a719',
          ["['B7', 'B2', 'B5']\n['B7', 'B2', 'B5']", "['B7', 'B2']\n['B5']", "['R8', 'R3']\n['R9', 'R3', 'R4']", "['A1', 'A3']"]),
-    14: ('1833b7efb90d9d19a5bc8006b8a154e468454fce017fd0715b29b6ff6e45c672',
+    14: ('d3035551963c2d6c9a47109b8a0a80e2a71037e41b1f9dacaab4b5e09badc61b',
          ['West T4\nT4', "('T4', 'West') ('T4', 'East')", '1 4\nT4 West', 'West T4\nEast D9\nWest T4']),
-    15: ('c2f887532f9525cb36ec13891bc014a5b6c14c6e8fb041ea0de82a25381c4d70',
+    15: ('486b17ad8b6a247e10ca522d44bf6b585504e7bb3a0d521a6d34cb18914ef6ca',
          ['3 2\nFalse\n3', "2\n{'B5'}\n{'Z1'}", "['K8', 'J1', 'C3']"]),
 }
 

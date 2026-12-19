@@ -267,6 +267,8 @@ def render_deep(source,row):
     day=date.fromisoformat(row['date'])
     day=day.strftime('%a %b ')+str(day.day)+day.strftime(', %Y')
     front,body=source.split('\n---\n',1)
+    dates={r['id']:date.fromisoformat(r['date']) for r in read_schedule()}
+    body=re.sub(r'\{date:([\w-]+)\}',lambda m:dates[m.group(1)].strftime('%a %b ')+str(dates[m.group(1)].day),body)
     meta=dict(line.split(': ',1) for line in front.strip().split('\n')[1:])
     blocks=deep_blocks(body)
     title,url=blocks.pop().split(' | ')
