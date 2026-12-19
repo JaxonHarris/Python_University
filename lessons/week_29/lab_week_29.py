@@ -1,5 +1,5 @@
 """Pack 29 lab · Meridian branch status desk
-Saturday Jul 10, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Jul 17, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_29.py with tests, results and design notes in comments.
 
 Use synthetic calls only. Do not contact real services. The caller gives

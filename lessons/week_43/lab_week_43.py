@@ -1,5 +1,5 @@
 """Pack 43 lab · Meridian evidence desk
-Saturday Oct 16, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Oct 23, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_43.py with tests, results and a decision note in comments.
 
 Use only synthetic public notices. Each tuple contains a unique source

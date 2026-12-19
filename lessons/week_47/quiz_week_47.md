@@ -1,6 +1,6 @@
 # Pack 47 quiz · Governance controls
 
-Saturday Nov 13, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 47 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Nov 20, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 47 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Why include the fallback menu in a system inventory?
 

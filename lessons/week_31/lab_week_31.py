@@ -1,5 +1,5 @@
 """Pack 31 lab · Branch availability service
-Saturday Jul 24, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Jul 31, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_31.py with tests, results and a decision note in comments.
 
 Use in-memory fixtures only. A trusted directory supplies a branch code.

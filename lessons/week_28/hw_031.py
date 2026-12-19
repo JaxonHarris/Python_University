@@ -1,5 +1,5 @@
 """HW-031 · Branch count validation · 30 minutes, open-book
-Due Fri Apr 16, 2027 by 11:59 p.m. CT.
+Due Mon Apr 19, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_031/hw_031.py with tests and reasoning in comments.
 Use only the small synthetic strings described below. No files or database.
 

@@ -1,5 +1,5 @@
 """Pack 17 lab · Meridian shelf notes
-Saturday Apr 10, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Apr 17, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_17.py as the Pack 17 lab with test evidence in comments.
 Use synthetic strings only. Do not read or write files.
 

@@ -1,6 +1,6 @@
 # Pack 37 quiz · Idempotent commands
 
-Saturday Sep 4, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 37 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Sep 11, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 37 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Two deliberate bookings have identical book and branch details. Should they share a key?
 

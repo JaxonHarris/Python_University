@@ -1,5 +1,5 @@
 """Pack 37 lab · Meridian reservation ledger
-Saturday Sep 4, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Sep 11, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_37.py with tests, results and a decision note in comments.
 
 Use the supplied single in-memory SQLite connection per test. No disk,

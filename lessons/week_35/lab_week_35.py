@@ -1,5 +1,5 @@
 """Pack 35 lab · Meridian readiness review
-Saturday Aug 21, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Aug 28, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_35.py with tests, results and a decision note in comments.
 
 Use only synthetic data. expected is a set of eligible integer IDs.

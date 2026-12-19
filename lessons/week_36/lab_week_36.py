@@ -1,5 +1,5 @@
 """Pack 36 lab · Meridian recovery probe
-Saturday Aug 28, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Sep 4, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_36.py with tests, results and a decision note in comments.
 
 Model one reader with ordered, sequential events. Times are nondecreasing

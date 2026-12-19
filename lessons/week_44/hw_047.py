@@ -1,5 +1,5 @@
 """HW-047 · Precision and recall · 30 minutes, open-book
-Due Fri Jun 25, 2027 by 11:59 p.m. CT.
+Due Mon Jun 28, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_047/hw_047.py with tests and notes in comments.
 
 The positive class is hours (H). Use counts from automatic decisions

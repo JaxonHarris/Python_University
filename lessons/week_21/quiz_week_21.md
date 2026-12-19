@@ -1,6 +1,6 @@
 # Pack 21 quiz · Collaborative engineering
 
-Saturday May 8, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Give a conclusion and a reason for each question, one point each. Submit all answers together as the Pack 21 quiz.
+Saturday May 15, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Give a conclusion and a reason for each question, one point each. Submit all answers together as the Pack 21 quiz.
 
 ### Q1. Main advances from A to B while a private feature advances from A to C. Compare a merge commit with replaying C on B. Which identities change?
 

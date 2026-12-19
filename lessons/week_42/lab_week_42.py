@@ -1,5 +1,5 @@
 """Pack 42 lab · Meridian FAQ routing baseline
-Saturday Oct 9, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Oct 16, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_42.py with tests, results and a decision note in comments.
 
 Use only synthetic requests split into a list of menu phrases. No free

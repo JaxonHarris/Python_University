@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed May 12 | [L103 · Count the right requests](class_103.html) | [Print](lesson_103_printable.html) | [Enumerating items](https://docs.python.org/3.12/library/functions.html#enumerate) |
-| Thu May 13 | [L104 · Compute an error budget](class_104.html) | [Print](lesson_104_printable.html) | [Floor division](https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations) |
-| Fri May 14 | [L105 · Decide with incomplete evidence](class_105.html) | [Print](lesson_105_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
+| Thu May 13 | [L103 · Count the right requests](class_103.html) | [Print](lesson_103_printable.html) | [Enumerating items](https://docs.python.org/3.12/library/functions.html#enumerate) |
+| Fri May 14 | [L104 · Compute an error budget](class_104.html) | [Print](lesson_104_printable.html) | [Floor division](https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations) |
+| Mon May 17 | [L105 · Decide with incomplete evidence](class_105.html) | [Print](lesson_105_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
 
 ## Evidence rules
 
@@ -20,8 +20,8 @@ Treat the objective and decision policy as fictional internal choices. Use uniqu
 
 | When | Task | Conditions |
 |---|---|---|
-| Mon May 17 by 11:59 p.m. CT | [HW-038 · Budget arithmetic](hw_038.py) | 30 minutes, open-book |
-| Sat Aug 21 | [Lab · Meridian readiness review](lab_week_35.py) | Flexible 60–90 minutes, open-book |
-| Sat Aug 21 after the lab | [Quiz · 10 questions](quiz_week_35.md) | 30 minutes, timed, closed-book |
+| Tue May 18 by 11:59 p.m. CT | [HW-038 · Budget arithmetic](hw_038.py) | 30 minutes, open-book |
+| Sat Aug 28 | [Lab · Meridian readiness review](lab_week_35.py) | Flexible 60–90 minutes, open-book |
+| Sat Aug 28 after the lab | [Quiz · 10 questions](quiz_week_35.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, compare one failure in 199 attempts with one in 200. Use the [12-card deck](flashcards_week_35.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

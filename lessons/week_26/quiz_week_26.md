@@ -1,6 +1,6 @@
 # Pack 26 quiz · Interfaces and factories
 
-Saturday Jun 12, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 26 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Jun 26, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 26 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. Two unrelated readers already implement the same method with the required signature. Which interface approach can describe both without changing their bases?
 

@@ -1,5 +1,5 @@
 """Pack 39 lab · Meridian release review
-Saturday Sep 18, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Sep 25, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_39.py with tests, results and a decision note in comments.
 
 Simulate a release review entirely in memory. expected maps unique

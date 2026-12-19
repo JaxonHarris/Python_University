@@ -1,5 +1,5 @@
 """Pack 19 lab · Shelf helper review
-Saturday Apr 24, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday May 1, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_19.py as the Pack 19 lab with review notes, coverage
 table and test evidence in comments. Use only small fixed samples.
 Never execute or import the source strings below.

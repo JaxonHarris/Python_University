@@ -1,5 +1,5 @@
 """HW-029 · Receipt chain · 30 minutes, open-book
-Due Thu Apr 8, 2027 by 11:59 p.m. CT.
+Due Fri Apr 9, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_029/hw_029.py with tests and a trace in comments.
 Use synthetic nonempty string codes. Keep the base classes unchanged.
 """

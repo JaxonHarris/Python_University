@@ -1,5 +1,5 @@
 """Pack 22 lab · Two-branch rebuild audit
-Saturday May 15, 2027 before the quiz · Flexible 60–90 minutes, open-book
+Saturday May 22, 2027 before the quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_22.py with tests, results and a short decision record in
 comments. Use invented data only. Do not inspect your machine or install
 packages. These records model one approved platform after resolution.

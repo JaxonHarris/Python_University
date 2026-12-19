@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Thu Apr 29 | [L094 · Recognize a feed version](class_094.html) | [Print](lesson_094_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
-| Fri Apr 30 | [L095 · Normalize equivalent records](class_095.html) | [Print](lesson_095_printable.html) | [Data classes](https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass) |
-| Mon May 3 | [L096 · Compare before switching](class_096.html) | [Print](lesson_096_printable.html) | [zip and strict mode](https://docs.python.org/3.12/library/functions.html#zip) |
+| Fri Apr 30 | [L094 · Recognize a feed version](class_094.html) | [Print](lesson_094_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
+| Mon May 3 | [L095 · Normalize equivalent records](class_095.html) | [Print](lesson_095_printable.html) | [Data classes](https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass) |
+| Tue May 4 | [L096 · Compare before switching](class_096.html) | [Print](lesson_096_printable.html) | [zip and strict mode](https://docs.python.org/3.12/library/functions.html#zip) |
 
 ## Evidence to keep
 
@@ -20,8 +20,8 @@ Draw a table with snapshot ID, expected count, old count, new count and disposit
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue May 4 by 11:59 p.m. CT | [HW-035 · Versioned shelf counts](hw_035.py) | 30 minutes, open-book |
-| Sat Jul 31 | [Lab · Desk feed migration](lab_week_32.py) | Flexible 60–90 minutes, open-book |
-| Sat Jul 31 after the lab | [Quiz · 10 questions](quiz_week_32.md) | 30 minutes, timed, closed-book |
+| Wed May 5 by 11:59 p.m. CT | [HW-035 · Versioned shelf counts](hw_035.py) | 30 minutes, open-book |
+| Sat Aug 7 | [Lab · Desk feed migration](lab_week_32.py) | Flexible 60–90 minutes, open-book |
+| Sat Aug 7 after the lab | [Quiz · 10 questions](quiz_week_32.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, explain how two feeds can agree and still be wrong. Use the [12-card deck](flashcards_week_32.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

@@ -1,6 +1,6 @@
 # Pack 42 quiz · Routing baseline
 
-Saturday Oct 9, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 42 quiz. Each question earns one point for the conclusion and one for the reason.
+Saturday Oct 16, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 42 quiz. Each question earns one point for the conclusion and one for the reason.
 
 ### Q1. What decision does the menu make when it returns H?
 

@@ -1,5 +1,5 @@
 """HW-022 · Routing slip review · 30 minutes, open-book
-Due Wed Mar 10, 2027 by 11:59 p.m. CT.
+Due Thu Mar 11, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_022/hw_022.py with review notes and test results
 in comments. Use only fictional branch strings and integer counts.
 

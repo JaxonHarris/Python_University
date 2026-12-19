@@ -8,9 +8,9 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, 
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Jun 16 | [L127 · Retrieve candidate sources](class_127.html) | [Print](lesson_127_printable.html) | [Set intersection](https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection) |
-| Thu Jun 17 | [L128 · Check scope and effective dates](class_128.html) | [Print](lesson_128_printable.html) | [Date objects](https://docs.python.org/3.12/library/datetime.html#date-objects) |
-| Mon Jun 21 | [L129 · Keep claims tied to evidence](class_129.html) | [Print](lesson_129_printable.html) | [Dictionary items](https://docs.python.org/3.12/library/stdtypes.html#dict.items) |
+| Thu Jun 17 | [L127 · Retrieve candidate sources](class_127.html) | [Print](lesson_127_printable.html) | [Set intersection](https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection) |
+| Mon Jun 21 | [L128 · Check scope and effective dates](class_128.html) | [Print](lesson_128_printable.html) | [Date objects](https://docs.python.org/3.12/library/datetime.html#date-objects) |
+| Tue Jun 22 | [L129 · Keep claims tied to evidence](class_129.html) | [Print](lesson_129_printable.html) | [Dictionary items](https://docs.python.org/3.12/library/stdtypes.html#dict.items) |
 
 ## Evidence record
 
@@ -20,8 +20,8 @@ Keep June 18 and 19 clear for the holiday. Record the requested branch, topic, e
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue Jun 22 by 11:59 p.m. CT | [HW-046 · Effective source dates](hw_046.py) | 30 minutes, open-book |
-| Sat Oct 16 | [Lab · Meridian evidence desk](lab_week_43.py) | Flexible 60–90 minutes, open-book |
-| Sat Oct 16 after the lab | [Quiz · 10 questions](quiz_week_43.md) | 30 minutes, timed, closed-book |
+| Wed Jun 23 by 11:59 p.m. CT | [HW-046 · Effective source dates](hw_046.py) | 30 minutes, open-book |
+| Sat Oct 23 | [Lab · Meridian evidence desk](lab_week_43.py) | Flexible 60–90 minutes, open-book |
+| Sat Oct 23 after the lab | [Quiz · 10 questions](quiz_week_43.md) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before Saturday, describe how a dated source can be relevant yet insufficient. Use the [12-card deck](flashcards_week_43.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

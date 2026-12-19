@@ -1,6 +1,6 @@
 # Pack 20 quiz · Services and logging
 
-Saturday May 1, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Give a conclusion and a reason for each question, one point each. Submit all answers together as the Pack 20 quiz.
+Saturday May 8, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Give a conclusion and a reason for each question, one point each. Submit all answers together as the Pack 20 quiz.
 
 ### Q1. A client knows the path and wants to replace the complete resource state. Which method fits, and what does repeating the same request mean for the intended state?
 

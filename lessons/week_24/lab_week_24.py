@@ -1,5 +1,5 @@
 """Pack 24 lab · Meridian summary diagnosis
-Saturday May 29, 2027 before the quiz · Flexible 60–90 minutes, open-book
+Saturday Jun 5, 2027 before the quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_24.py with tests, observed results and a decision record
 in comments. Work offline with fictional data. No real timing is required.
 

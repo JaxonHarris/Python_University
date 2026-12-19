@@ -1,5 +1,5 @@
 """HW-039 · A second read · 30 minutes, open-book
-Due Thu May 20, 2027 by 11:59 p.m. CT.
+Due Fri May 21, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_039/hw_039.py with tests and notes in comments.
 
 Plan a read-only lookup using a deterministic fixture. read(limit_ms)

@@ -1,5 +1,5 @@
 """Pack 30 lab · Meridian request context
-Saturday Jul 17, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Jul 24, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_30.py with tests, results and a decision note in comments.
 Only use synthetic events in memory. No external services or servers.
 

@@ -1,5 +1,5 @@
 """HW-042 · Timeout rehearsal · 30 minutes, open-book
-Due Thu Jun 3, 2027 by 11:59 p.m. CT.
+Due Fri Jun 4, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_042/hw_042.py with tests and notes in comments.
 
 Test the following fictional service without changing it. Use only

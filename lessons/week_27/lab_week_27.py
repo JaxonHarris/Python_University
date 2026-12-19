@@ -1,5 +1,5 @@
 """Pack 27 lab · Meridian delivery runs
-Saturday Jun 26, 2027 before quiz · Flexible 60–90 minutes, open-book
+Saturday Jul 3, 2027 before quiz · Flexible 60–90 minutes, open-book
 Submit lab_week_27.py with tests, observed results and decision notes.
 
 Use only fictional rows (branch, count) with uppercase branch strings
