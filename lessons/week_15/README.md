@@ -20,6 +20,6 @@ Review [unpacking argument lists](https://docs.python.org/3/tutorial/controlflow
 |---|---|---|
 | Mon Feb 22 by 11:59 p.m. CT | [HW-018 · Independent ticket rolls](hw_018.py) | 30 minutes, open-book |
 | Sat Mar 27 | [Lab · Meridian display labels](lab_week_15.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 27 after the lab | [Quiz · 10 questions](quiz_week_15.md) | 30 minutes, timed, closed-book |
+| Sat Mar 27 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_15.html) ([paper copy](quiz_week_15.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, sketch the order in which two wrappers receive a result. Use the [12-card deck](flashcards_week_15.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

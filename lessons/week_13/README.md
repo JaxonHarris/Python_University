@@ -20,6 +20,6 @@ Also read [User-defined Exceptions](https://docs.python.org/3/tutorial/errors.ht
 |---|---|---|
 | Thu Feb 11 by 11:59 p.m. CT | [HW-016 · Shelf numbers](hw_016.py) | 30 minutes, open-book |
 | Sat Mar 13 | [Lab · Label printer audit](lab_week_13.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 13 after the lab | [Quiz · 10 questions](quiz_week_13.md) | 30 minutes, timed, closed-book |
+| Sat Mar 13 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_13.html) ([paper copy](quiz_week_13.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, draw the inheritance diamond and predict the byte count after trimming. Use the [12-card deck](flashcards_week_13.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

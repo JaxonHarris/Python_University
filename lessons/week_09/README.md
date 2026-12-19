@@ -18,6 +18,6 @@ Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict the output on pape
 |---|---|---|
 | Tue Jan 26 by 11:59 p.m. CT | [HW-012 · Room reservations](hw_012.py) | 30 minutes, open-book |
 | Sat Feb 13 | [Lab · Device desk](lab_week_09.py) | Flexible 60–90 minutes, open-book |
-| Sat Feb 13 after the lab | [Quiz · 10 questions](quiz_week_09.md) | 30 minutes, timed, closed-book |
+| Sat Feb 13 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_09.html) ([paper copy](quiz_week_09.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, trace one denied request from memory. Review with the [12-card deck](flashcards_week_09.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

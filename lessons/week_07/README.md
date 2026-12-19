@@ -31,7 +31,7 @@ Our practice functions return an index or -1. No imports are needed.
 |---|---|---|
 | Fri Jan 15 by 11:59 p.m. CT | [HW-010 · First and last scans](hw_010.py) | Open-book, 30 minutes |
 | Sat Jan 30 | [Lab · Catalog lookup study](lab_week_07.py) | Open-book, flexible 60–90 minutes |
-| Sat Jan 30 after the lab | [Quiz · 10 questions](quiz_week_07.md) | Closed-book, timed, 30 minutes |
+| Sat Jan 30 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_07.html) ([paper copy](quiz_week_07.md)) | Closed-book, timed, 30 minutes |
 
 Jan 16 and 23 are reserved for earlier packs. Sundays and Jan 18 are clear.
 Use the [12-card deck](flashcards_week_07.tsv) or [study desk](../../dashboard/index.html#review).

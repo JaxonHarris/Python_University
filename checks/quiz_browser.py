@@ -33,8 +33,9 @@ def exercise(page, spec):
     assert page.locator('#clock').inner_text().startswith(f'{spec.get("minutes", 30) - 1:02}')
     page.locator('#finish').click()
     page.locator('#lockNow').click()
+    bad = [m.evaluate('e => e.closest(".question").id + " part " + e.dataset.mark') for m in page.locator('.mark.bad').all()]
+    assert not bad, (spec['pack'], bad)
     expect(page.locator('#scoreLine')).to_contain_text(f'Results (checked automatically): {auto} / {auto}')
-    assert page.locator('.mark.bad').count() == 0
     for button in page.locator('.selfmark button[data-points="1"]').all():
         button.click()
     expect(page.locator('#scoreLine')).to_contain_text('(100%)')

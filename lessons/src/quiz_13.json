@@ -1,0 +1,276 @@
+{
+ "pack": 13,
+ "title": "Unicode, exceptions and method lookup",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Text": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Exceptions": [
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Method lookup": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Text",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Characters and bytes",
+     "prompt": "What are the string length and UTF-8 byte length of `\"Aé\"`? The é is the single code point U+00E9.",
+     "parts": [
+      {
+       "label": "len(\"Aé\")",
+       "check": "exact",
+       "accept": [
+        "2"
+       ]
+      },
+      {
+       "label": "UTF-8 bytes",
+       "check": "exact",
+       "accept": [
+        "3"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Length 2, and 3 bytes in UTF-8: `A` takes one byte and `é` takes two."
+    },
+    {
+     "id": "Q2",
+     "title": "A combining mark",
+     "prompt": "A label contains `\"e\\u0301\"`. How many code points are there? Why might visual inspection be misleading?",
+     "parts": [
+      {
+       "label": "Code points",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(2|two)\\s*$"
+       ],
+       "sample": "2"
+      },
+      {
+       "label": "Why looks mislead",
+       "explain": true
+      }
+     ],
+     "model": "Two code points. The combining accent attaches to the `e`, so it looks like one character."
+    },
+    {
+     "id": "Q3",
+     "title": "find results",
+     "prompt": "Predict `\"Bay\".find(\"B\")` and `\"Bay\".find(\"z\")`. Why is a truth check on the result risky?",
+     "parts": [
+      {
+       "label": ".find(\"B\")",
+       "check": "exact",
+       "accept": [
+        "0"
+       ]
+      },
+      {
+       "label": ".find(\"z\")",
+       "check": "exact",
+       "accept": [
+        "-1"
+       ]
+      },
+      {
+       "label": "Why a truth check is risky",
+       "explain": true
+      }
+     ],
+     "model": "`0` and `-1`. A hit at position 0 is falsy and a miss (`-1`) is truthy, the opposite of what a truth check suggests."
+    },
+    {
+     "id": "Q4",
+     "title": "Strings don't change",
+     "prompt": "A teammate runs `tag.strip()` on its own line and then prints `tag`. Why are the original outer spaces still present? Write a repair.",
+     "parts": [
+      {
+       "label": "Repair",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*tag\\s*=\\s*tag\\.strip\\(\\s*\\)\\s*$"
+       ],
+       "sample": "tag = tag.strip()"
+      },
+      {
+       "label": "Why the spaces remain",
+       "explain": true
+      }
+     ],
+     "model": "Strings are immutable; `.strip()` returns a new string, which was thrown away. Write `tag = tag.strip()`."
+    }
+   ]
+  },
+  {
+   "title": "Exceptions",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Handler order",
+     "prompt": "Use this setup for Q5–7. Predict the output of `check(5)`. What change would let the specialized handler run?",
+     "code": "class LimitError(ValueError):\n    pass\n\ndef check(n):\n    try:\n        if n > 4:\n            raise LimitError(\"wide\")\n    except ValueError:\n        print(\"value\")\n    except LimitError:\n        print(\"limit\")\n    else:\n        print(\"ok\")\n    finally:\n        print(\"done\")",
+     "parts": [
+      {
+       "label": "Output, one line per print",
+       "check": "tokens",
+       "accept": [
+        "value done"
+       ]
+      },
+      {
+       "label": "Change",
+       "explain": true
+      }
+     ],
+     "model": "`value` then `done`. `LimitError` is a `ValueError`, so the first handler catches it. Put `except LimitError` before `except ValueError`."
+    },
+    {
+     "id": "Q6",
+     "title": "No exception",
+     "prompt": "Same setup as Q5. Predict `check(4)`. Which clauses produce its output?",
+     "parts": [
+      {
+       "label": "Output, one line per print",
+       "check": "tokens",
+       "accept": [
+        "ok done"
+       ]
+      },
+      {
+       "label": "Which clauses",
+       "explain": true
+      }
+     ],
+     "model": "`ok` from `else` (no exception) and `done` from `finally`."
+    },
+    {
+     "id": "Q7",
+     "title": "An unhandled error",
+     "prompt": "Same setup as Q5. Comparing `None` with 4 using `>` raises `TypeError`. What does `check(None)` print before control leaves the function, and what reaches the caller?",
+     "parts": [
+      {
+       "label": "Printed",
+       "check": "tokens",
+       "accept": [
+        "done"
+       ]
+      },
+      {
+       "label": "Reaches the caller",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Only `done` prints, from `finally`; the `TypeError` matches neither handler and propagates to the caller."
+    }
+   ]
+  },
+  {
+   "title": "Method lookup",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Method resolution order",
+     "prompt": "Use this setup for Q8–10. List the classes in `Pair`'s MRO, including `object`. How many times does `End` occur?",
+     "code": "class End:\n    def make(self, text):\n        return text\n\nclass Left(End):\n    def make(self, text):\n        return super().make(text + \"L\")\n\nclass Right(End):\n    def make(self, text):\n        return super().make(text + \"R\")\n\nclass Pair(Left, Right):\n    pass\n\np = Pair()",
+     "parts": [
+      {
+       "label": "MRO",
+       "check": "tokens",
+       "accept": [
+        "Pair Left Right End object"
+       ]
+      },
+      {
+       "label": "Times End occurs",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(1|once|one)\\s*$"
+       ],
+       "sample": "1"
+      }
+     ],
+     "model": "`Pair, Left, Right, End, object`. The shared base `End` appears once."
+    },
+    {
+     "id": "Q9",
+     "title": "Cooperative calls",
+     "prompt": "Same setup as Q8. Predict `p.make(\"X\")`. What changes if `Left` directly calls `End.make(self, text + \"L\")`?",
+     "parts": [
+      {
+       "label": "p.make(\"X\")",
+       "check": "exact",
+       "accept": [
+        "\"XLR\""
+       ]
+      },
+      {
+       "label": "With the direct call",
+       "check": "exact",
+       "accept": [
+        "\"XL\""
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`\"XLR\"`. `super()` in `Left` follows the MRO to `Right`. Calling `End.make` directly skips `Right`, giving `\"XL\"`."
+    },
+    {
+     "id": "Q10",
+     "title": "Instance or exact type",
+     "prompt": "Same setup as Q8. Predict `isinstance(p, Right)` and `type(p) is Right`. Explain the difference.",
+     "parts": [
+      {
+       "label": "isinstance(p, Right)",
+       "check": "exact",
+       "accept": [
+        "True"
+       ]
+      },
+      {
+       "label": "type(p) is Right",
+       "check": "exact",
+       "accept": [
+        "False"
+       ]
+      },
+      {
+       "label": "The difference",
+       "explain": true
+      }
+     ],
+     "model": "`True` then `False`. `Pair` inherits from `Right`, so `p` is an instance of it, but its exact type is `Pair`."
+    }
+   ]
+  }
+ ]
+}

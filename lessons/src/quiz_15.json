@@ -1,0 +1,247 @@
+{
+ "pack": 15,
+ "title": "Closures and decorators",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Closures": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Decorators": [
+   "Q5",
+   "Q6",
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Closures",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Shared state",
+     "prompt": "Use this setup for Q1–4; reset it for each question. What does `print(a(), b(3), c())` display?",
+     "code": "def stepper():\n    n = 2\n    def step(delta=1):\n        nonlocal n\n        n += delta\n        return n\n    return step\n\na = stepper()\nb = a\nc = stepper()",
+     "parts": [
+      {
+       "label": "Output",
+       "check": "exact",
+       "accept": [
+        "3 6 3"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`3 6 3`. `a` and `b` are the same closure and share `n`; `c` has its own `n` starting at 2."
+    },
+    {
+     "id": "Q2",
+     "title": "Returning a function",
+     "prompt": "Same setup. Which object does `stepper` return, and what makes `stepper` higher-order?",
+     "parts": [
+      {
+       "label": "Returned object",
+       "check": "patterns",
+       "patterns": [
+        "step"
+       ],
+       "sample": "the nested function step"
+      },
+      {
+       "label": "What makes it higher-order",
+       "explain": true
+      }
+     ],
+     "model": "It returns the nested function `step`. A function that returns a function is higher-order."
+    },
+    {
+     "id": "Q3",
+     "title": "Without nonlocal",
+     "prompt": "Same setup. Remove the `nonlocal` line. What fails on the first `a()` call, and why?",
+     "parts": [
+      {
+       "label": "Error",
+       "check": "patterns",
+       "patterns": [
+        "unboundlocalerror"
+       ],
+       "sample": "UnboundLocalError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`UnboundLocalError`. `n += delta` assigns to `n`, which makes `n` local to `step`, so reading it first fails."
+    },
+    {
+     "id": "Q4",
+     "title": "Independent state",
+     "prompt": "Same setup. How would you change the assignment to `b` to give it independent state?",
+     "parts": [
+      {
+       "label": "New assignment",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*b\\s*=\\s*stepper\\(\\s*\\)\\s*$"
+       ],
+       "sample": "b = stepper()"
+      },
+      {
+       "label": "Why it works",
+       "explain": true
+      }
+     ],
+     "model": "`b = stepper()`, which creates a fresh enclosing scope with its own `n`."
+    }
+   ]
+  },
+  {
+   "title": "Decorators",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Stacked decorators",
+     "prompt": "Use this setup for Q5–10; each question starts fresh. In what order are the two `edge` expressions evaluated and their decorators applied?",
+     "code": "from functools import wraps\n\ndef edge(mark):\n    def apply(fn):\n        @wraps(fn)\n        def call(*args, **kwargs):\n            return mark + fn(*args, **kwargs)\n        return call\n    return apply\n\n@edge(\"A\")\n@edge(\"B\")\ndef shelf(code, *, end=\".\"):\n    return code + end",
+     "parts": [
+      {
+       "label": "Evaluated first",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(edge\\(\\W*)?a\\W*$"
+       ],
+       "sample": "A"
+      },
+      {
+       "label": "Applied first",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(edge\\(\\W*)?b\\W*$"
+       ],
+       "sample": "B"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`edge(\"A\")` is evaluated, then `edge(\"B\")`, in source order. The decorators apply bottom-up: B wraps `shelf` first, then A wraps the result."
+    },
+    {
+     "id": "Q6",
+     "title": "Trace the layers",
+     "prompt": "Same setup. What does `shelf(\"C\", end=\"!\")` return? Trace the inner result first.",
+     "parts": [
+      {
+       "label": "Return value",
+       "check": "exact",
+       "accept": [
+        "\"ABC!\""
+       ]
+      },
+      {
+       "label": "Trace",
+       "explain": true
+      }
+     ],
+     "model": "`\"ABC!\"`. The original returns `\"C!\"`, B prefixes it to `\"BC!\"`, and A gives `\"ABC!\"`."
+    },
+    {
+     "id": "Q7",
+     "title": "Collected arguments",
+     "prompt": "Same setup. For Q6, what are `args` and `kwargs` in the outer call?",
+     "parts": [
+      {
+       "label": "args",
+       "check": "exact",
+       "accept": [
+        "('C',)"
+       ]
+      },
+      {
+       "label": "kwargs",
+       "check": "exact",
+       "accept": [
+        "{'end': '!'}"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`args` is `('C',)` and `kwargs` is `{'end': '!'}`. The stars collect positional and keyword arguments separately."
+    },
+    {
+     "id": "Q8",
+     "title": "Keyword-only",
+     "prompt": "Same setup. What happens on `shelf(\"C\", \"!\")`? Identify the parameter rule.",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "The rule",
+       "explain": true
+      }
+     ],
+     "model": "`TypeError`. `end` comes after `*`, so it can only be passed by keyword."
+    },
+    {
+     "id": "Q9",
+     "title": "Keeping the name",
+     "prompt": "Same setup. What is `shelf.__name__`, and which line accounts for it?",
+     "parts": [
+      {
+       "label": "shelf.__name__",
+       "check": "exact",
+       "accept": [
+        "shelf"
+       ]
+      },
+      {
+       "label": "Which line",
+       "explain": true
+      }
+     ],
+     "model": "`\"shelf\"`. Each `@wraps(fn)` copies the wrapped function's name onto the wrapper."
+    },
+    {
+     "id": "Q10",
+     "title": "One layer down",
+     "prompt": "Same setup. What does `shelf.__wrapped__(\"C\")` return? Explain how many layers run.",
+     "parts": [
+      {
+       "label": "Return value",
+       "check": "exact",
+       "accept": [
+        "\"BC.\""
+       ]
+      },
+      {
+       "label": "How many layers run",
+       "explain": true
+      }
+     ],
+     "model": "`\"BC.\"`. One `__wrapped__` step removes only the A layer, so B and the original still run, with the default end."
+    }
+   ]
+  }
+ ]
+}

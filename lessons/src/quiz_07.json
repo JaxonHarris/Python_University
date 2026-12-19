@@ -1,0 +1,295 @@
+{
+ "pack": 7,
+ "title": "Search and growth",
+ "notes": [
+  "Use zero-based indexes and count one probe for each list position inspected. Linear search scans forward to the first hit. Binary search uses inclusive bounds and the lower middle. Both return `(index, probes)`, with `-1` as the index for a miss."
+ ],
+ "setup": "",
+ "groups": {
+  "Linear search": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Binary search": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7",
+   "Q8"
+  ],
+  "Growth": [
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Linear search",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A repeated scan",
+     "prompt": "Give the pair returned by linear search for 5 in `[8, 5, 3, 5]`. Why does the second 5 make no difference?",
+     "parts": [
+      {
+       "label": "Returned pair",
+       "check": "exact",
+       "accept": [
+        "(1, 2)"
+       ]
+      },
+      {
+       "label": "Why the second 5 doesn't matter",
+       "explain": true
+      }
+     ],
+     "model": "`(1, 2)`. Linear search stops at the first match, so the second 5 is never reached."
+    },
+    {
+     "id": "Q2",
+     "title": "Empty input",
+     "prompt": "What pair does each method return on an empty list? Explain the initial bounds or loop behavior that prevents an invalid read.",
+     "parts": [
+      {
+       "label": "Linear search",
+       "check": "exact",
+       "accept": [
+        "(-1, 0)"
+       ]
+      },
+      {
+       "label": "Binary search",
+       "check": "exact",
+       "accept": [
+        "(-1, 0)"
+       ]
+      },
+      {
+       "label": "What prevents an invalid read",
+       "explain": true
+      }
+     ],
+     "model": "Both return `(-1, 0)`. The forward loop has nothing to visit, and binary search starts with `high = -1`, below `low = 0`, so it never probes."
+    },
+    {
+     "id": "Q3",
+     "title": "A misleading condition",
+     "prompt": "After `position, probes = first_scan(ids, target)`, a program uses `if position:` to announce success. Which two return values make that condition misleading? Write a corrected condition.",
+     "parts": [
+      {
+       "label": "The two misleading positions",
+       "check": "set",
+       "accept": [
+        "0",
+        "-1"
+       ]
+      },
+      {
+       "label": "Corrected condition",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*if\\s+(position\\s*(!=\\s*-\\s*1|>=\\s*0|>\\s*-\\s*1)|not\\s+position\\s*==\\s*-\\s*1)\\s*:?\\s*$"
+       ],
+       "sample": "if position != -1:"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`0` (a hit at the first position) is false, and `-1` (a miss) is true. Use `if position != -1:`."
+    }
+   ]
+  },
+  {
+   "title": "Binary search",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "A hit",
+     "prompt": "For `[3, 7, 11, 15, 19, 23, 27]`, list the indexes binary search probes when seeking 7. Give the returned pair.",
+     "parts": [
+      {
+       "label": "Indexes probed, in order",
+       "check": "tokens",
+       "accept": [
+        "3 1"
+       ]
+      },
+      {
+       "label": "Returned pair",
+       "check": "exact",
+       "accept": [
+        "(1, 2)"
+       ]
+      }
+     ],
+     "model": "Indexes 3 then 1, returning `(1, 2)`. 15 is too big, so the upper half is dropped; index 1 holds 7."
+    },
+    {
+     "id": "Q5",
+     "title": "A miss",
+     "prompt": "Search the same catalog, `[3, 7, 11, 15, 19, 23, 27]`, for 21 using binary search. Record `low`, `high` and `mid` before each probe, then give the final pair.",
+     "parts": [
+      {
+       "label": "low, high, mid before each probe",
+       "check": "tokens",
+       "accept": [
+        "0 6 3 4 6 5 4 4 4"
+       ]
+      },
+      {
+       "label": "Returned pair",
+       "check": "exact",
+       "accept": [
+        "(-1, 3)"
+       ]
+      },
+      {
+       "label": "Why the loop ends",
+       "explain": true
+      }
+     ],
+     "model": "`(0, 6, 3)`, `(4, 6, 5)`, `(4, 4, 4)`; then the bounds cross at low 5, high 4. The result is `(-1, 3)`."
+    },
+    {
+     "id": "Q6",
+     "title": "No progress",
+     "prompt": "In `[6, 9]`, a search for 9 updates low to mid when the middle value is too small. Why might the loop run forever? Give a corrected update.",
+     "parts": [
+      {
+       "label": "Corrected update",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*low\\s*=\\s*mid\\s*\\+\\s*1\\s*$"
+       ],
+       "sample": "low = mid + 1"
+      },
+      {
+       "label": "Why it could loop forever",
+       "explain": true
+      }
+     ],
+     "model": "With `[6, 9]`, `mid` is 0; setting `low = mid` leaves the bounds unchanged forever. Use `low = mid + 1`."
+    },
+    {
+     "id": "Q7",
+     "title": "One remaining candidate",
+     "prompt": "What goes wrong with a loop guarded by `low < high` if the inclusive algorithm returns a miss immediately after the loop? Give a concrete input.",
+     "parts": [
+      {
+       "label": "Corrected loop condition",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(while\\s+)?low\\s*<=\\s*high\\s*:?\\s*$"
+       ],
+       "sample": "while low <= high:"
+      },
+      {
+       "label": "What goes wrong, with an input",
+       "explain": true
+      }
+     ],
+     "model": "With `low < high`, a single remaining candidate is never checked. For `[4]` seeking 4 the loop never runs and reports a miss. Use `low <= high` with inclusive bounds."
+    },
+    {
+     "id": "Q8",
+     "title": "Unordered data",
+     "prompt": "Trace a binary search for 2 in `[4, 10, 2]`. Explain what breaks and choose a reliable method for this input without changing its order.",
+     "parts": [
+      {
+       "label": "Values probed, in order",
+       "check": "tokens",
+       "accept": [
+        "10 4"
+       ]
+      },
+      {
+       "label": "Returned pair",
+       "check": "exact",
+       "accept": [
+        "(-1, 2)"
+       ]
+      },
+      {
+       "label": "Reliable method",
+       "check": "patterns",
+       "patterns": [
+        "linear"
+       ],
+       "sample": "linear search"
+      },
+      {
+       "label": "What breaks",
+       "explain": true
+      }
+     ],
+     "model": "It probes 10, then 4, and returns `(-1, 2)`, a miss, though 2 is at index 2. Binary search assumes sorted data: seeing 10 > 2 it throws away the right half, which is where 2 is. Linear search works without changing the order."
+    }
+   ]
+  },
+  {
+   "title": "Growth and measurement",
+   "questions": [
+    {
+     "id": "Q9",
+     "title": "Growth",
+     "prompt": "For a missing target above the largest ID, give the probe counts for lists of size 15 and 31 using both methods. State a close worst-case Big O bound for each.",
+     "parts": [
+      {
+       "label": "Linear probes (15, 31)",
+       "check": "tokens",
+       "accept": [
+        "15 31"
+       ]
+      },
+      {
+       "label": "Binary probes (15, 31)",
+       "check": "tokens",
+       "accept": [
+        "4 5"
+       ]
+      },
+      {
+       "label": "Big O for linear",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*o\\(\\s*n\\s*\\)\\s*$"
+       ],
+       "sample": "O(n)"
+      },
+      {
+       "label": "Big O for binary",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*o\\(\\s*log\\s*\\(?\\s*n\\s*\\)?\\s*\\)\\s*$"
+       ],
+       "sample": "O(log n)"
+      },
+      {
+       "label": "Why they grow differently",
+       "explain": true
+      }
+     ],
+     "model": "Linear: 15 and 31 probes, O(n). Binary: 4 and 5 probes, O(log n), because each probe halves the range."
+    },
+    {
+     "id": "Q10",
+     "title": "Interpreting measurements",
+     "prompt": "A supervisor sees one case where linear search took fewer probes and concludes that it always runs faster. Give an example where the probe ranking reverses. Name one factor outside the count that affects runtime.",
+     "parts": [
+      {
+       "label": "Your example and factor",
+       "explain": true
+      }
+     ],
+     "model": "In seven sorted IDs, the middle one takes four linear probes but one binary probe. Probe counts also ignore other costs, such as the work done per loop pass or validating input."
+    }
+   ]
+  }
+ ]
+}

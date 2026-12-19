@@ -20,6 +20,6 @@ Review the [Python FAQ on functions defined in loops](https://docs.python.org/3/
 |---|---|---|
 | Thu Feb 25 by 11:59 p.m. CT | [HW-019 · Branch label factory](hw_019.py) | 30 minutes, open-book |
 | Sat Apr 3 | [Lab · Meridian card registry](lab_week_16.py) | Flexible 60–90 minutes, open-book |
-| Sat Apr 3 after the lab | [Quiz · 10 questions](quiz_week_16.md) | 30 minutes, timed, closed-book |
+| Sat Apr 3 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_16.html) ([paper copy](quiz_week_16.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, trace the options passed to each hook. Use the [12-card deck](flashcards_week_16.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

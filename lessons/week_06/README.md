@@ -25,7 +25,7 @@ interpreter for file exercises.
 |---|---|---|
 | Tue Jan 12 by 11:59 p.m. CT | [HW-009 · Busy branches](hw_009.py) | 30 minutes, open-book |
 | Sat Jan 23 | [Lab · Closing report](lab_week_06.py) | Flexible 60–90 minutes, open-book |
-| Sat Jan 23 after the lab | [Quiz · 10 questions](quiz_week_06.md) | 30 minutes, timed, closed-book |
+| Sat Jan 23 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_06.html) ([paper copy](quiz_week_06.md)) | 30 minutes, timed, closed-book |
 
 Jan 9 and 16 are reserved for earlier packs. Mon Jan 18 and Sundays are
 clear. Review with [12 flashcards](flashcards_week_06.tsv) or the

@@ -29,7 +29,7 @@ Compare length two with length three. Which entry is added on the final return?
 |---|---|---|
 | Thu Jan 21 by 11:59 p.m. CT | [HW-011 · Two views of one queue](hw_011.py) | 30 minutes, open-book |
 | Sat Feb 6 | [Lab · Reservation desk audit](lab_week_08.py) | Flexible 60–90 minutes, open-book |
-| Sat Feb 6 after the lab | [Quiz · 10 questions](quiz_week_08.md) | 30 minutes, timed, closed-book |
+| Sat Feb 6 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_08.html) ([paper copy](quiz_week_08.md)) | 30 minutes, timed, closed-book |
 
 Earlier packs have the January lab slots. Sundays remain clear. Review with
 the [12-card deck](flashcards_week_08.tsv) or [study desk](../../dashboard/index.html#review).

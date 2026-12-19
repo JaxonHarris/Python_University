@@ -20,6 +20,6 @@ Also read [object.__str__](https://docs.python.org/3/reference/datamodel.html#ob
 |---|---|---|
 | Fri Jan 29 by 11:59 p.m. CT | [HW-013 · Tagged bins](hw_013.py) | 30 minutes, open-book |
 | Sat Feb 20 | [Lab · Meridian archive](lab_week_10.py) | Flexible 60–90 minutes, open-book |
-| Sat Feb 20 after the lab | [Quiz · 10 questions](quiz_week_10.md) | 30 minutes, timed, closed-book |
+| Sat Feb 20 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_10.html) ([paper copy](quiz_week_10.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, explain why a zero count cannot tell you whether a file arrived. Use the [12-card deck](flashcards_week_10.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

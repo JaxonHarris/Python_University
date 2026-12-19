@@ -1,0 +1,261 @@
+{
+ "pack": 8,
+ "title": "Sorting and recursion",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Sorting": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Recursion": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Sorting",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Preserve a list",
+     "prompt": "Predict both lines. Explain which operation created a new list.",
+     "code": "original = [5, 2, 5]\nordered = sorted(original)\nordered.append(9)\nprint(original)\nprint(ordered)",
+     "parts": [
+      {
+       "label": "First line",
+       "check": "exact",
+       "accept": [
+        "[5, 2, 5]"
+       ]
+      },
+      {
+       "label": "Second line",
+       "check": "exact",
+       "accept": [
+        "[2, 5, 5, 9]"
+       ]
+      },
+      {
+       "label": "Which operation made a new list",
+       "explain": true
+      }
+     ],
+     "model": "`[5, 2, 5]` then `[2, 5, 5, 9]`. `sorted` builds a new list, so appending to it leaves `original` alone."
+    },
+    {
+     "id": "Q2",
+     "title": "Two names",
+     "prompt": "Predict both lines and explain why alias shows that order.",
+     "code": "a = [9, 2, 6]\nalias = a\nresult = a.sort()\nprint(result)\nprint(alias)",
+     "parts": [
+      {
+       "label": "First line",
+       "check": "exact",
+       "accept": [
+        "None"
+       ]
+      },
+      {
+       "label": "Second line",
+       "check": "exact",
+       "accept": [
+        "[2, 6, 9]"
+       ]
+      },
+      {
+       "label": "Why alias shows that order",
+       "explain": true
+      }
+     ],
+     "model": "`None` then `[2, 6, 9]`. `.sort()` sorts in place and returns `None`; `alias` names the same list that was sorted."
+    },
+    {
+     "id": "Q3",
+     "title": "Numeric labels",
+     "prompt": "What order does `sorted([\"9\", \"12\", \"2\"])` produce? Write an expression that orders the original strings by numeric value, keeping the strings.",
+     "parts": [
+      {
+       "label": "Order produced",
+       "check": "exact",
+       "accept": [
+        "['12', '2', '9']"
+       ]
+      },
+      {
+       "label": "Your expression",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*sorted\\(\\s*\\[\\s*[\"']9[\"']\\s*,\\s*[\"']12[\"']\\s*,\\s*[\"']2[\"']\\s*\\]\\s*,\\s*key\\s*=\\s*int\\s*\\)\\s*$"
+       ],
+       "sample": "sorted([\"9\", \"12\", \"2\"], key=int)"
+      }
+     ],
+     "model": "`['12', '2', '9']`, because strings compare character by character. `sorted([\"9\", \"12\", \"2\"], key=int)` compares as numbers but keeps the strings."
+    },
+    {
+     "id": "Q4",
+     "title": "Keys",
+     "prompt": "A function `days(row)` returns the wait in days. Explain the error in `sorted(queue, key=days())` and rewrite the call.",
+     "parts": [
+      {
+       "label": "Rewritten call",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*sorted\\(\\s*queue\\s*,\\s*key\\s*=\\s*days\\s*\\)\\s*$"
+       ],
+       "sample": "sorted(queue, key=days)"
+      },
+      {
+       "label": "The error",
+       "explain": true
+      }
+     ],
+     "model": "`days()` calls the function with no argument, raising `TypeError` before sorting starts. Pass the function itself: `sorted(queue, key=days)`."
+    },
+    {
+     "id": "Q5",
+     "title": "Stability",
+     "prompt": "List the ticket IDs in result order. What keeps equal waits in that order?",
+     "code": "def wait(row):\n    return row[1]\nrows = [(\"X\", 4), (\"D\", 1), (\"A\", 4), (\"C\", 5)]\nresult = sorted(rows, key=wait, reverse=True)",
+     "parts": [
+      {
+       "label": "Ticket IDs in result order",
+       "check": "tokens",
+       "accept": [
+        "C X A D"
+       ]
+      },
+      {
+       "label": "What keeps equal waits in order",
+       "explain": true
+      }
+     ],
+     "model": "C, X, A, D. Sorting is stable, so X stays ahead of A even with `reverse=True`."
+    },
+    {
+     "id": "Q6",
+     "title": "A second field",
+     "prompt": "A report must sort first by branch name ascending, then by ticket ID ascending. For rows shaped (ticket, branch), write a named key function and explain which field breaks a branch tie.",
+     "parts": [
+      {
+       "label": "Your key function",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "def\\s+\\w+\\s*\\(\\s*(\\w+)\\s*\\)\\s*:",
+        "return\\s*\\(?\\s*\\w+\\[\\s*1\\s*\\]\\s*,\\s*\\w+\\[\\s*0\\s*\\]\\s*\\)?"
+       ],
+       "sample": "def order(row):\n    return row[1], row[0]"
+      },
+      {
+       "label": "Which field breaks a tie",
+       "explain": true
+      }
+     ],
+     "model": "`def order(row): return row[1], row[0]`. The branch is compared first; the ticket ID breaks ties within a branch."
+    }
+   ]
+  },
+  {
+   "title": "Recursion",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Trace the subtotal",
+     "prompt": "Give the `n` values in call order and the returned totals in return order, then the printed value.",
+     "code": "def total(values, n):\n    if n == 0:\n        return 0\n    return total(values, n - 1) + values[n - 1]\nprint(total([2, 6, 11], 2))",
+     "parts": [
+      {
+       "label": "n values in call order",
+       "check": "tokens",
+       "accept": [
+        "2 1 0"
+       ]
+      },
+      {
+       "label": "Totals in return order",
+       "check": "tokens",
+       "accept": [
+        "0 2 8"
+       ]
+      },
+      {
+       "label": "Printed value",
+       "check": "exact",
+       "accept": [
+        "8"
+       ]
+      },
+      {
+       "label": "Why 11 is not included",
+       "explain": true
+      }
+     ],
+     "model": "Calls with `n` = 2, 1, 0. Returns 0, 2, 8, and it prints `8`. Only the first two values are in the prefix, so 11 is never added."
+    },
+    {
+     "id": "Q8",
+     "title": "Missing progress",
+     "prompt": "In Q7 the recursive call changes to `total(values, n)`. Explain what happens for n equal to 2. Do not run it.",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "recursionerror|recursion error|recursion limit|never (stops|ends)|forever|infinite"
+       ],
+       "sample": "RecursionError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The same `n` (2) repeats with no progress toward 0, so it never reaches the base case and ends in `RecursionError`."
+    },
+    {
+     "id": "Q9",
+     "title": "Index boundary",
+     "prompt": "In Q7 suppose only `values[n - 1]` changes to `values[n]`. What goes wrong when n starts at the length of a nonempty list? Give a one-item case.",
+     "parts": [
+      {
+       "label": "Error",
+       "check": "patterns",
+       "patterns": [
+        "indexerror|index error|out of range"
+       ],
+       "sample": "IndexError"
+      },
+      {
+       "label": "Your one-item case",
+       "explain": true
+      }
+     ],
+     "model": "`values[n]` is one past the end on the first call. With `[7]` and `n = 1` it reads index 1 and raises `IndexError`; the only valid index is 0."
+    },
+    {
+     "id": "Q10",
+     "title": "Operational choice",
+     "prompt": "A loop and a recursive function both add one quantity per record. Compare their work and extra storage as the list grows. Which would you choose for a very long queue, and why?",
+     "parts": [
+      {
+       "label": "Your comparison and choice",
+       "explain": true
+      }
+     ],
+     "model": "Both do linear work. Recursion keeps one call frame per record, so O(n) extra storage and a recursion limit; a loop needs constant extra space. Choose the loop for a very long queue."
+    }
+   ]
+  }
+ ]
+}

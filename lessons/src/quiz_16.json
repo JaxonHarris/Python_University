@@ -1,0 +1,241 @@
+{
+ "pack": 16,
+ "title": "Class creation and metaclasses",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "type() and classes": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Metaclasses and hooks": [
+   "Q5",
+   "Q6",
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Building classes with type()",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A namespace copy",
+     "prompt": "Use this setup for Q1–4; reset it for each question. What does `obj.read()` return? Account for the dictionary change.",
+     "code": "class Base:\n    def __init__(self, code):\n        self.code = code\n\ndef line(self):\n    return self.prefix + self.code\n\nattrs = {\"prefix\": \"T\", \"read\": line}\nTag = type(\"Tag\", (Base,), attrs)\nattrs[\"prefix\"] = \"X\"\nobj = Tag(\"8\")",
+     "parts": [
+      {
+       "label": "obj.read()",
+       "check": "exact",
+       "accept": [
+        "\"T8\""
+       ]
+      },
+      {
+       "label": "Why the change doesn't show",
+       "explain": true
+      }
+     ],
+     "model": "`\"T8\"`. `type()` copied the namespace into the class when `Tag` was created, so changing `attrs` afterwards has no effect."
+    },
+    {
+     "id": "Q2",
+     "title": "Inherited initializer",
+     "prompt": "Same setup. Which initializer supplies `code`, and why is it available?",
+     "parts": [
+      {
+       "label": "Initializer",
+       "check": "patterns",
+       "patterns": [
+        "base"
+       ],
+       "sample": "Base.__init__"
+      },
+      {
+       "label": "Why it's available",
+       "explain": true
+      }
+     ],
+     "model": "`Base.__init__`, inherited because `Base` is in `Tag`'s bases tuple."
+    },
+    {
+     "id": "Q3",
+     "title": "Class and metaclass",
+     "prompt": "Same setup. What do `type(obj)` and `type(Tag)` return?",
+     "parts": [
+      {
+       "label": "type(obj)",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(class\\W+(__main__\\.)?)?tag\\W*$"
+       ],
+       "sample": "Tag"
+      },
+      {
+       "label": "type(Tag)",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(class\\W+)?type\\W*$"
+       ],
+       "sample": "type"
+      }
+     ],
+     "model": "`Tag` and `type`: the instance's class, and that class's metaclass."
+    },
+    {
+     "id": "Q4",
+     "title": "Bases must be a tuple",
+     "prompt": "Same setup. What happens if the bases argument is changed to `(Base)`?",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`TypeError`. `(Base)` is just the class in parentheses; `type()` needs a tuple, `(Base,)`."
+    }
+   ]
+  },
+  {
+   "title": "Metaclasses and subclass hooks",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Creation order",
+     "prompt": "Use this setup for Q5–10; each question starts fresh. List the printed lines in order. Where does the hook run?",
+     "code": "class Meta(type):\n    def __new__(mcls, name, bases, ns, *, level, **kw):\n        print(\"start\")\n        ns[\"rank\"] = level\n        result = super().__new__(mcls, name, bases, ns, **kw)\n        print(\"finish\")\n        return result\n\nclass Shelf:\n    def __init_subclass__(cls, *, row, **kw):\n        super().__init_subclass__(**kw)\n        print(cls.rank, row)\n\nclass Map(Shelf, metaclass=Meta, level=4, row=\"K\"):\n    print(\"body\")",
+     "parts": [
+      {
+       "label": "Printed lines, in order",
+       "check": "tokens",
+       "accept": [
+        "body start 4 K finish"
+       ]
+      },
+      {
+       "label": "Where the hook runs",
+       "explain": true
+      }
+     ],
+     "model": "`body`, `start`, `4 K`, `finish`. The class body runs first; the hook runs inside `type.__new__`, between start and finish."
+    },
+    {
+     "id": "Q6",
+     "title": "Calling the class",
+     "prompt": "Same setup. What additional output comes from calling `Map()` twice?",
+     "parts": [
+      {
+       "label": "Additional output",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(nothing|none|no output|no extra output|no additional output)\\W*$"
+       ],
+       "sample": "Nothing"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Nothing. The hook and the metaclass act when the subclass is created, not when it is called."
+    },
+    {
+     "id": "Q7",
+     "title": "The hook's class",
+     "prompt": "Same setup. Which class does `cls` refer to in the hook? What is its metaclass?",
+     "parts": [
+      {
+       "label": "cls",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*map\\W*$"
+       ],
+       "sample": "Map"
+      },
+      {
+       "label": "Its metaclass",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*meta\\W*$"
+       ],
+       "sample": "Meta"
+      }
+     ],
+     "model": "`Map`, the new subclass, whose metaclass is `Meta`."
+    },
+    {
+     "id": "Q8",
+     "title": "A dropped keyword",
+     "prompt": "Same setup. Remove `**kw` only from the call to `super().__new__`. What fails?",
+     "parts": [
+      {
+       "label": "Error",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "What fails and why",
+       "explain": true
+      }
+     ],
+     "model": "`TypeError`: `row` never reaches `__init_subclass__`, which requires it."
+    },
+    {
+     "id": "Q9",
+     "title": "An unused keyword",
+     "prompt": "Same setup. Add `colour=\"red\"` to the `Map` header. Which method rejects it, and how?",
+     "parts": [
+      {
+       "label": "Method that rejects it",
+       "check": "patterns",
+       "patterns": [
+        "object\\.__init_subclass__|object"
+       ],
+       "sample": "object.__init_subclass__"
+      },
+      {
+       "label": "How",
+       "explain": true
+      }
+     ],
+     "model": "`object.__init_subclass__` raises `TypeError`: `Meta` and `Shelf` both forward the unused `colour` keyword up to it, and it takes no keywords."
+    },
+    {
+     "id": "Q10",
+     "title": "Who sets rank",
+     "prompt": "Same setup. Add `rank = 9` inside the `Map` body. What will `Map.rank` be, and why?",
+     "parts": [
+      {
+       "label": "Map.rank",
+       "check": "exact",
+       "accept": [
+        "4"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`4`. The body sets `rank = 9`, but `Meta.__new__` overwrites the namespace entry with `level` before creating the class."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "pack": 14,
+ "title": "Abstract classes and protocols",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Abstract classes": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Protocols": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Abstract classes",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "An abstract hook",
+     "prompt": "Use this setup for Q1–6; each question starts fresh. What happens when constructing `Empty()`? At which step does the problem appear?",
+     "code": "from abc import ABC, abstractmethod\n\nclass Badge(ABC):\n    def show(self, n):\n        if n < 0:\n            raise ValueError(\"negative\")\n        return \"B\" + self._text(n)\n\n    @abstractmethod\n    def _text(self, n):\n        pass\n\nclass Empty(Badge):\n    pass\n\nclass Good(Badge):\n    def _text(self, n):\n        return str(n)",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "When it appears",
+       "explain": true
+      }
+     ],
+     "model": "`TypeError` at instantiation: `Empty` still has the abstract `_text`, so the class can be defined but not constructed."
+    },
+    {
+     "id": "Q2",
+     "title": "Template method",
+     "prompt": "Same setup. Trace `Good().show(0)`. Which class supplies each method?",
+     "parts": [
+      {
+       "label": "Result",
+       "check": "exact",
+       "accept": [
+        "\"B0\""
+       ]
+      },
+      {
+       "label": "Which class supplies each method",
+       "explain": true
+      }
+     ],
+     "model": "`\"B0\"`. `Badge.show` accepts 0 and calls the hook, which `Good._text` supplies."
+    },
+    {
+     "id": "Q3",
+     "title": "Guard first",
+     "prompt": "Same setup. When `Good().show(-2)` runs, does `_text` execute? Explain the control flow.",
+     "parts": [
+      {
+       "label": "Does _text run?",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Exception raised",
+       "check": "patterns",
+       "patterns": [
+        "valueerror"
+       ],
+       "sample": "ValueError"
+      },
+      {
+       "label": "Control flow",
+       "explain": true
+      }
+     ],
+     "model": "No. The guard raises `ValueError` before `_text` is reached."
+    },
+    {
+     "id": "Q4",
+     "title": "Wrong signature",
+     "prompt": "Same setup. Replace `Good`'s `_text` with `def _text(self): return \"x\"`. Does construction succeed? What happens on `show(1)`?",
+     "parts": [
+      {
+       "label": "Does construction succeed?",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*yes\\b"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "show(1) raises",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Construction works because `_text` now has a concrete definition. `show(1)` calls `self._text(n)`, passing an extra argument, so it raises `TypeError`."
+    },
+    {
+     "id": "Q5",
+     "title": "Bypassing the template",
+     "prompt": "Same setup. A subclass overrides `show` and calls `_text` directly on the argument. Which guarantee could be lost? Give a revealing input.",
+     "parts": [
+      {
+       "label": "Your answer",
+       "explain": true
+      }
+     ],
+     "model": "The negative-number check in `show` can be bypassed. Try `-1`: a text conversion that accepts it would produce a badge the template should have refused."
+    },
+    {
+     "id": "Q6",
+     "title": "Plain integers only",
+     "prompt": "Same setup. Change the requirement to accept plain integers only. Write a guard that rejects `True` before comparing `n` with zero. Why is an ordinary `isinstance` check insufficient?",
+     "parts": [
+      {
+       "label": "Your guard",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "(type\\(\\s*n\\s*\\)\\s+is\\s+not\\s+int|not\\s+type\\(\\s*n\\s*\\)\\s+is\\s+int|type\\(\\s*n\\s*\\)\\s*!=\\s*int|isinstance\\(\\s*n\\s*,\\s*bool\\s*\\))",
+        "raise"
+       ],
+       "sample": "if type(n) is not int:\n    raise TypeError(\"integer required\")"
+      },
+      {
+       "label": "Why isinstance is not enough",
+       "explain": true
+      }
+     ],
+     "model": "`if type(n) is not int: raise TypeError(\"integer required\")`. `True` is a `bool`, and `bool` is a subclass of `int`, so `isinstance(True, int)` is `True`."
+    }
+   ]
+  },
+  {
+   "title": "Protocols",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Structural typing",
+     "prompt": "Use this setup for Q7–10. Can an independent class with a compatible `show` method satisfy `Display` without inheriting from it? Name the principle.",
+     "code": "from typing import Protocol\n\nclass Display(Protocol):\n    def show(self, n: int) -> str:\n        ...\n\ndef stamp(device: Display, n: int) -> str:\n    return device.show(n) + \"!\"",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*yes\\b"
+       ],
+       "sample": "Yes"
+      },
+      {
+       "label": "Principle",
+       "check": "patterns",
+       "patterns": [
+        "structural|duck"
+       ],
+       "sample": "structural subtyping"
+      }
+     ],
+     "model": "Yes. Protocols use structural subtyping: a compatible method is enough, no inheritance needed."
+    },
+    {
+     "id": "Q8",
+     "title": "Annotations don't convert",
+     "prompt": "Same setup. If `device.show` returns the integer 7, which operation in `stamp` fails? Does the return annotation itself perform conversion?",
+     "parts": [
+      {
+       "label": "Error raised",
+       "check": "patterns",
+       "patterns": [
+        "typeerror"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "Does the annotation convert?",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Which operation fails",
+       "explain": true
+      }
+     ],
+     "model": "`7 + \"!\"` raises `TypeError`. Annotations are hints; they don't convert values."
+    },
+    {
+     "id": "Q9",
+     "title": "Catch a constant",
+     "prompt": "Same setup. A device always returns `\"B1\"` regardless of `n`. Give two test inputs and expected `stamp` results that distinguish a working B-prefixed device from this one.",
+     "parts": [
+      {
+       "label": "Your two inputs and expected results",
+       "explain": true
+      }
+     ],
+     "model": "`stamp(device, 1)` should give `\"B1!\"` and `stamp(device, 2)` should give `\"B2!\"`. The constant device passes the first test and fails the second."
+    },
+    {
+     "id": "Q10",
+     "title": "What isinstance proves",
+     "prompt": "Same setup. A teammate proposes using `runtime_checkable` and `isinstance` as proof of correct output. What can that check establish, and what evidence is still needed?",
+     "parts": [
+      {
+       "label": "Your answer",
+       "explain": true
+      }
+     ],
+     "model": "A runtime protocol check only confirms that the required members exist. You still need real calls with boundary cases and exact expected outputs to check signatures and behavior."
+    }
+   ]
+  }
+ ]
+}

@@ -20,6 +20,6 @@ Monday Feb 15 is a holiday. Also read [runtime_checkable](https://docs.python.or
 |---|---|---|
 | Wed Feb 17 by 11:59 p.m. CT | [HW-017 · A shared label rule](hw_017.py) | 30 minutes, open-book |
 | Sat Mar 20 | [Lab · Checkout report providers](lab_week_14.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 20 after the lab | [Quiz · 10 questions](quiz_week_14.md) | 30 minutes, timed, closed-book |
+| Sat Mar 20 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_14.html) ([paper copy](quiz_week_14.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, describe a provider that returns text but gets the count wrong. Use the [12-card deck](flashcards_week_14.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

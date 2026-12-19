@@ -48,7 +48,7 @@ algorithm returns a miss immediately after the loop? Give a concrete input.
 
 ### Q8. Unordered data
 
-Trace a binary search for 4 in `[4, 10, 2]`. Explain what breaks and
+Trace a binary search for 2 in `[4, 10, 2]`. Explain what breaks and
 choose a reliable method for this input without changing its order.
 
 ### Q9. Growth

@@ -466,7 +466,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 6 lab. Timed and closed-book.",
    "id": "quiz-Week-6",
-   "path": "lessons/week_06/quiz_week_06.md"
+   "path": "lessons/week_06/quiz_week_06.html"
   },
   {
    "date": "2027-01-25",
@@ -558,7 +558,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 7 lab. Timed and closed-book.",
    "id": "quiz-Week-7",
-   "path": "lessons/week_07/quiz_week_07.md"
+   "path": "lessons/week_07/quiz_week_07.html"
   },
   {
    "date": "2027-02-01",
@@ -639,7 +639,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 8 lab. Timed and closed-book.",
    "id": "quiz-Week-8",
-   "path": "lessons/week_08/quiz_week_08.md"
+   "path": "lessons/week_08/quiz_week_08.html"
   },
   {
    "date": "2027-02-08",
@@ -731,7 +731,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 9 lab. Timed and closed-book.",
    "id": "quiz-Week-9",
-   "path": "lessons/week_09/quiz_week_09.md"
+   "path": "lessons/week_09/quiz_week_09.html"
   },
   {
    "date": "2027-02-16",
@@ -802,7 +802,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 10 lab. Timed and closed-book.",
    "id": "quiz-Week-10",
-   "path": "lessons/week_10/quiz_week_10.md"
+   "path": "lessons/week_10/quiz_week_10.html"
   },
   {
    "date": "2027-02-22",
@@ -894,7 +894,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 11 lab. Timed and closed-book.",
    "id": "quiz-Week-11",
-   "path": "lessons/week_11/quiz_week_11.md"
+   "path": "lessons/week_11/quiz_week_11.html"
   },
   {
    "date": "2027-03-01",
@@ -986,7 +986,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 12 lab. Timed and closed-book.",
    "id": "quiz-Week-12",
-   "path": "lessons/week_12/quiz_week_12.md"
+   "path": "lessons/week_12/quiz_week_12.html"
   },
   {
    "date": "2027-03-08",
@@ -1067,7 +1067,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 13 lab. Timed and closed-book.",
    "id": "quiz-Week-13",
-   "path": "lessons/week_13/quiz_week_13.md"
+   "path": "lessons/week_13/quiz_week_13.html"
   },
   {
    "date": "2027-03-15",
@@ -1159,7 +1159,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 14 lab. Timed and closed-book.",
    "id": "quiz-Week-14",
-   "path": "lessons/week_14/quiz_week_14.md"
+   "path": "lessons/week_14/quiz_week_14.html"
   },
   {
    "date": "2027-03-22",
@@ -1251,7 +1251,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 15 lab. Timed and closed-book.",
    "id": "quiz-Week-15",
-   "path": "lessons/week_15/quiz_week_15.md"
+   "path": "lessons/week_15/quiz_week_15.html"
   },
   {
    "date": "2027-03-29",
@@ -1332,7 +1332,7 @@ const COURSE = {
    "workload": "30 min",
    "notes": "After Week 16 lab. Timed and closed-book.",
    "id": "quiz-Week-16",
-   "path": "lessons/week_16/quiz_week_16.md"
+   "path": "lessons/week_16/quiz_week_16.html"
   },
   {
    "date": "2027-04-05",

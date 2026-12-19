@@ -45,7 +45,7 @@ QUIZ_SCRIPT = r"""
   const selfMarks = {};
 
   const norm = s => s.toLowerCase().replace(/["\u201c\u201d\u2018\u2019]/g, "'").replace(/\s+/g, "");
-  const tokens = s => new Set((s.match(/[A-Za-z0-9_]+/g) || []).map(t => t.toLowerCase()));
+  const tokens = s => new Set((s.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || []).map(t => t.toLowerCase()));
   function passes(part, value) {
     if (!value.trim()) return false;
     if (part.check === "exact") return part.accept.some(a => norm(a) === norm(value) || norm(a) === norm(value).replace(/^'(.*)'$/, "$1"));
@@ -54,7 +54,7 @@ QUIZ_SCRIPT = r"""
       return got.size === want.size && [...want].every(t => got.has(t));
     }
     if (part.check === "tokens") {
-      const got = value.match(/-?[A-Za-z0-9_.]+/g) || [], want = part.accept[0].match(/-?[A-Za-z0-9_.]+/g);
+      const got = value.match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g) || [], want = part.accept[0].match(/-?[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*/g);
       return got.length === want.length && want.every((t, i) => t.toLowerCase() === got[i].toLowerCase());
     }
     return part.patterns.every(p => new RegExp(p, "im").test(value));
@@ -258,7 +258,7 @@ def render(spec):
     <li>Result fields are checked automatically when you finish. Explanations earn a point you mark yourself against the model answer. Be honest; the point is to find what to review.</li>
     <li>Keep this page open. Reloading or closing it loses your answers. Nothing is sent anywhere. After you finish, save your answer file and submit it as <code>submissions/quiz_week_{pack:02}_answers.md</code>.</li>
   </ul>
-  <noscript><div class="nojs">JavaScript is off, so this page can't time or check the quiz. Use the <a href="quiz_week_{pack:02}.md">paper copy</a> with a separate timer.</div></noscript>
+{''.join('  <p>'+rich(n)+'</p>'+chr(10) for n in spec.get('notes', []))}{'  <pre>'+escape(spec['setup'], quote=False)+'</pre>'+chr(10) if spec.get('setup') else ''}  <noscript><div class="nojs">JavaScript is off, so this page can't time or check the quiz. Use the <a href="quiz_week_{pack:02}.md">paper copy</a> with a separate timer.</div></noscript>
   <div id="bar">
     <span class="timer" id="clock">{minutes:02}:00</span>
     <button class="btn" id="startQuiz">Start {minutes}-minute quiz</button>

@@ -20,6 +20,6 @@ Use the [12-week review sheet](review.md) for retrieval and targeted practice. L
 |---|---|---|
 | Mon Feb 8 by 11:59 p.m. CT | [HW-015 · Bounded quantities](hw_015.py) | 30 minutes, open-book |
 | Sat Mar 6 | [Lab · Catalog request audit](lab_week_12.py) | Flexible 60–90 minutes, open-book |
-| Sat Mar 6 after the lab | [Quiz · 10 questions](quiz_week_12.md) | 30 minutes, timed, closed-book |
+| Sat Mar 6 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_12.html) ([paper copy](quiz_week_12.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, trace a tie between two titles and sketch an exception test. Use the [12-card deck](flashcards_week_12.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

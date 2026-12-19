@@ -1,0 +1,292 @@
+{
+ "pack": 9,
+ "title": "Classes and instances",
+ "notes": [
+  "Use a fresh copy of this setup for each question unless the question says otherwise."
+ ],
+ "setup": "class Pass:\n    site = \"Bay\"\n    def __init__(self, code):\n        self.code = code\n        self.used = False\n        self.notes = []\n    def scan(self):\n        if self.used:\n            return False\n        self.used = True\n        self.notes.append(\"entry\")\n        return True\n\na = Pass(\"A\")\nb = Pass(\"B\")",
+ "groups": {
+  "Classes and initializers": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Methods and state": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q10"
+  ],
+  "Identity and class attributes": [
+   "Q7",
+   "Q8",
+   "Q9"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Classes and initializers",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Class and instances",
+     "prompt": "Identify the class and count the instances constructed by the last two lines.",
+     "parts": [
+      {
+       "label": "Class",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*pass\\W*$"
+       ],
+       "sample": "Pass"
+      },
+      {
+       "label": "Instances",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(2|two)\\s*$"
+       ],
+       "sample": "2"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The class is `Pass`, and two instances are built, one per class call."
+    },
+    {
+     "id": "Q2",
+     "title": "Initializer arguments",
+     "prompt": "Which arguments reach the initializer for `b`? Who supplies each?",
+     "parts": [
+      {
+       "label": "Arguments",
+       "check": "patterns",
+       "patterns": [
+        "self|instance|object",
+        "[\"']b[\"']|\\bb\\b"
+       ],
+       "sample": "self (the new instance) and \"B\""
+      },
+      {
+       "label": "Who supplies each",
+       "explain": true
+      }
+     ],
+     "model": "Python supplies the new instance as `self`; the caller supplies `\"B\"` as `code`."
+    },
+    {
+     "id": "Q3",
+     "title": "A local name",
+     "prompt": "If the first initializer assignment were `code = code`, could you read `a.code` afterward? Explain.",
+     "parts": [
+      {
+       "label": "Could you read a.code?",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. `code = code` only rebinds a local name, so no `code` attribute is set on the instance, and the class defines none either."
+    }
+   ]
+  },
+  {
+   "title": "Methods and state",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Two scans",
+     "prompt": "Give both results and the final `notes` for two successive calls to `a.scan()`.",
+     "parts": [
+      {
+       "label": "First result",
+       "check": "exact",
+       "accept": [
+        "True"
+       ]
+      },
+      {
+       "label": "Second result",
+       "check": "exact",
+       "accept": [
+        "False"
+       ]
+      },
+      {
+       "label": "Final notes",
+       "check": "exact",
+       "accept": [
+        "['entry']"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`True`, then `False`; `notes` is `['entry']`. The second call returns before reaching `append`."
+    },
+    {
+     "id": "Q5",
+     "title": "An alias",
+     "prompt": "After `c = a` and `c.scan()`, give `a.used` and `b.used`.",
+     "parts": [
+      {
+       "label": "a.used",
+       "check": "exact",
+       "accept": [
+        "True"
+       ]
+      },
+      {
+       "label": "b.used",
+       "check": "exact",
+       "accept": [
+        "False"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`a.used` is `True` and `b.used` is `False`. `c` and `a` name the same instance."
+    },
+    {
+     "id": "Q6",
+     "title": "A bound method",
+     "prompt": "After only `f = b.scan`, what is `b.used`? Write the next line to perform the scan using `f`.",
+     "parts": [
+      {
+       "label": "b.used",
+       "check": "exact",
+       "accept": [
+        "False"
+       ]
+      },
+      {
+       "label": "Next line",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(\\w+\\s*=\\s*)?(print\\()?\\s*f\\(\\s*\\)\\s*\\)?\\s*$"
+       ],
+       "sample": "f()"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`False`: getting the bound method runs nothing. Call `f()` to scan `b`."
+    },
+    {
+     "id": "Q10",
+     "title": "Demonstrate a denied scan",
+     "prompt": "Write two or three lines that demonstrate that a denied scan preserves `notes`. Include what you expect to observe.",
+     "parts": [
+      {
+       "label": "Your lines",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "\\.scan\\(\\)",
+        "copy\\(\\)|list\\(|\\[:\\]|len\\("
+       ],
+       "sample": "a.scan()\nbefore = a.notes.copy()\nprint(a.scan(), a.notes == before)"
+      },
+      {
+       "label": "What you expect to see",
+       "explain": true
+      }
+     ],
+     "model": "```\na.scan()\nbefore = a.notes.copy()\nprint(a.scan(), a.notes == before)\n```\nExpect `False True`. The copy keeps the comparison honest; without it, `before` would be an alias."
+    }
+   ]
+  },
+  {
+   "title": "Identity and class attributes",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "Equal or identical",
+     "prompt": "Predict `a.notes == b.notes` and `a.notes is b.notes` before any scan.",
+     "parts": [
+      {
+       "label": "a.notes == b.notes",
+       "check": "exact",
+       "accept": [
+        "True"
+       ]
+      },
+      {
+       "label": "a.notes is b.notes",
+       "check": "exact",
+       "accept": [
+        "False"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`True` then `False`: two distinct lists with equal (empty) contents."
+    },
+    {
+     "id": "Q8",
+     "title": "A shared class list",
+     "prompt": "Move the empty list to the class body as `notes = []` and remove the initializer's list assignment. What will `b.notes` show after only `a.scan()`?",
+     "parts": [
+      {
+       "label": "b.notes",
+       "check": "exact",
+       "accept": [
+        "['entry']"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`['entry']`. Both instances find the one list on the class, so `a`'s append is visible through `b`."
+    },
+    {
+     "id": "Q9",
+     "title": "Instance or class attribute",
+     "prompt": "Set `a.site = \"Hill\"` and then `Pass.site = \"Lake\"`. Give both instances' `site` values.",
+     "parts": [
+      {
+       "label": "a.site",
+       "check": "exact",
+       "accept": [
+        "Hill"
+       ]
+      },
+      {
+       "label": "b.site",
+       "check": "exact",
+       "accept": [
+        "Lake"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`a.site` is `Hill` (its own attribute wins) and `b.site` is `Lake` (it reads the class)."
+    }
+   ]
+  }
+ ]
+}

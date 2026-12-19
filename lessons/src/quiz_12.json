@@ -1,0 +1,238 @@
+{
+ "pack": 12,
+ "title": "Type hints, tests and cumulative review",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Type hints": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Testing": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Cumulative review": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Type hints",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Annotate a function",
+     "prompt": "Write the header of a function named `visits` that takes a list of strings and returns a dictionary of string keys and integer counts. Explain the return hint.",
+     "parts": [
+      {
+       "label": "Your header",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*def\\s+visits\\s*\\(\\s*\\w+\\s*:\\s*list\\[\\s*str\\s*\\]\\s*\\)\\s*->\\s*dict\\[\\s*str\\s*,\\s*int\\s*\\]\\s*:\\s*$"
+       ],
+       "sample": "def visits(names: list[str]) -> dict[str, int]:"
+      },
+      {
+       "label": "The return hint",
+       "explain": true
+      }
+     ],
+     "model": "`def visits(names: list[str]) -> dict[str, int]:`. The return hint says the result maps string keys to integer counts."
+    },
+    {
+     "id": "Q2",
+     "title": "Hints don't convert",
+     "prompt": "Predict `repeat(\"3\")` for the function below. Explain how the hint affects execution.",
+     "code": "def repeat(n: int) -> int:\n    return n * 2",
+     "parts": [
+      {
+       "label": "Result",
+       "check": "exact",
+       "accept": [
+        "\"33\""
+       ]
+      },
+      {
+       "label": "How the hint affects execution",
+       "explain": true
+      }
+     ],
+     "model": "`\"33\"`. Hints aren't enforced at run time, and multiplying a string repeats it."
+    },
+    {
+     "id": "Q3",
+     "title": "Hints and shape",
+     "prompt": "Give an example of a `list[list[str]]` that fails when a loop unpacks each row into two variables. Why does the hint permit it?",
+     "parts": [
+      {
+       "label": "Example",
+       "explain": true
+      }
+     ],
+     "model": "`[[\"A\"]]` is a list of lists of strings, so it fits the hint, but each row has one field, not two. The hint describes element types, not row length."
+    }
+   ]
+  },
+  {
+   "title": "Testing",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Boundary inputs",
+     "prompt": "A parser must accept integer strings 1 through 5 inclusive. Give the four inputs immediately around its two boundaries and their expected outcomes.",
+     "parts": [
+      {
+       "label": "Accepted inputs",
+       "check": "set",
+       "accept": [
+        "1",
+        "5"
+       ]
+      },
+      {
+       "label": "Rejected inputs",
+       "check": "set",
+       "accept": [
+        "0",
+        "6"
+       ]
+      }
+     ],
+     "model": "`\"0\"` rejected, `\"1\"` accepted, `\"5\"` accepted, `\"6\"` rejected. Both endpoints are included."
+    },
+    {
+     "id": "Q5",
+     "title": "Assert a value",
+     "prompt": "In a `TestCase` method, write an assertion that checks `parse(\"5\")` returns a value equal to 5. Why would a truth check be weaker?",
+     "parts": [
+      {
+       "label": "Assertion",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "^\\s*self\\.assertEqual\\(\\s*(parse\\(\\s*[\"']5[\"']\\s*\\)\\s*,\\s*5|5\\s*,\\s*parse\\(\\s*[\"']5[\"']\\s*\\))\\s*\\)\\s*$"
+       ],
+       "sample": "self.assertEqual(parse(\"5\"), 5)"
+      },
+      {
+       "label": "Why a truth check is weaker",
+       "explain": true
+      }
+     ],
+     "model": "`self.assertEqual(parse(\"5\"), 5)`. A truth check would also pass for a wrong value like 4."
+    },
+    {
+     "id": "Q6",
+     "title": "Assert an exception",
+     "prompt": "Write a context-manager assertion for `parse(\"6\")` raising `ValueError`. What happens if the function returns `None` instead?",
+     "parts": [
+      {
+       "label": "Assertion",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "with\\s+self\\.assertRaises\\(\\s*ValueError\\s*\\)\\s*:",
+        "\\n\\s+parse\\(\\s*[\"']6[\"']\\s*\\)"
+       ],
+       "sample": "with self.assertRaises(ValueError):\n    parse(\"6\")"
+      },
+      {
+       "label": "If it returns None",
+       "explain": true
+      }
+     ],
+     "model": "```\nwith self.assertRaises(ValueError):\n    parse(\"6\")\n```\nIf `parse` returns `None`, no exception is raised and the test fails."
+    },
+    {
+     "id": "Q7",
+     "title": "Test discovery",
+     "prompt": "The default `unittest` runner finds zero tests in a `TestCase` with methods `check_zero` and `check_one`. What change should you make, and how will you verify discovery?",
+     "parts": [
+      {
+       "label": "New method names",
+       "check": "set",
+       "accept": [
+        "test_zero",
+        "test_one"
+       ]
+      },
+      {
+       "label": "How you'll verify",
+       "explain": true
+      }
+     ],
+     "model": "Rename them `test_zero` and `test_one`; the runner only collects methods starting with `test`. Check with a verbose run (`-v`) that both names appear and the count is 2."
+    }
+   ]
+  },
+  {
+   "title": "Cumulative review",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Quoted commas",
+     "prompt": "A CSV reader sees `\"Lake, West\",2`. Give the fields and explain why splitting on every comma would change the record.",
+     "parts": [
+      {
+       "label": "Fields",
+       "check": "exact",
+       "accept": [
+        "['Lake, West', '2']"
+       ]
+      },
+      {
+       "label": "Why not split on commas",
+       "explain": true
+      }
+     ],
+     "model": "`['Lake, West', '2']`. A plain split would treat the quoted comma as another delimiter and produce three fields."
+    },
+    {
+     "id": "Q9",
+     "title": "Totals and ties",
+     "prompt": "Sum valid rows by ID, skipping invalid quantities. Rank by decreasing total, keeping first valid appearance on ties. Give the ordered pairs and rejection count for `Z,bad`, `A,2`, `Z,1`, `Z,1`.",
+     "parts": [
+      {
+       "label": "Ordered pairs",
+       "check": "exact",
+       "accept": [
+        "[('A', 2), ('Z', 2)]"
+       ]
+      },
+      {
+       "label": "Rejections",
+       "check": "exact",
+       "accept": [
+        "1"
+       ]
+      },
+      {
+       "label": "Why that order",
+       "explain": true
+      }
+     ],
+     "model": "`[('A', 2), ('Z', 2)]` with one rejection. `Z,bad` is rejected, so A is the first valid ID and wins the tie."
+    },
+    {
+     "id": "Q10",
+     "title": "Search the wrong order",
+     "prompt": "A teammate uses binary search by ID on a list sorted by descending request count. Give an example where this can miss an existing ID, and suggest a reliable alternative.",
+     "parts": [
+      {
+       "label": "Your example and alternative",
+       "explain": true
+      }
+     ],
+     "model": "IDs Z, B, A with counts 3, 2, 1: an ID search for Z compares B, decides Z is to the right, and misses. Scan linearly, or sort by ID before using binary search."
+    }
+   ]
+  }
+ ]
+}

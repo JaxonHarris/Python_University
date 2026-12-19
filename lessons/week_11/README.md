@@ -20,6 +20,6 @@ For L032 also read [Path.open](https://docs.python.org/3/library/pathlib.html#pa
 |---|---|---|
 | Wed Feb 3 by 11:59 p.m. CT | [HW-014 · Crate counter](hw_014.py) | 30 minutes, open-book |
 | Sat Feb 27 | [Lab · Branch delivery report](lab_week_11.py) | Flexible 60–90 minutes, open-book |
-| Sat Feb 27 after the lab | [Quiz · 10 questions](quiz_week_11.md) | 30 minutes, timed, closed-book |
+| Sat Feb 27 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_11.html) ([paper copy](quiz_week_11.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, explain the difference between an invalid record and a valid delivery to another branch. Use the [12-card deck](flashcards_week_11.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).
