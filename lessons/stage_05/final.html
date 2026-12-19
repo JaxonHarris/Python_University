@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python University · Cumulative final · Python University</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#193734;font:17px/1.55 system-ui,sans-serif}
+main,.bar{max-width:850px;margin:auto;padding:1rem}header{background:#163e39;color:white;position:sticky;top:0;z-index:1}
+.bar,.actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.bar strong{margin-right:auto;font-size:1.3rem;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:650;border:1px solid #16564c;background:#175c52;color:white;border-radius:.4rem;padding:.55rem .85rem;cursor:pointer}
+.bar button,.alt{background:#fff;color:#163e39}button:hover{box-shadow:inset 0 0 0 2px #71bdb1}
+:focus-visible{outline:3px solid #d66523;outline-offset:3px}
+h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2rem,5vw,3.25rem);margin:.6rem 0}h2{font-size:1.5rem}
+h2 span,.kicker,label{display:block;font:600 .9rem/1.5 ui-monospace,monospace;color:#356159;letter-spacing:.04em;margin-bottom:.5rem}
+article{border-top:2px solid #c2d7ce;margin-top:2rem;scroll-margin-top:10rem}
+article p{white-space:pre-wrap}li{overflow-wrap:anywhere;margin:.4rem 0}li::marker{font-weight:bold;color:#16564c}ol~.paper{height:2rem}pre,textarea{font:1rem/1.45 ui-monospace,monospace;padding:.9rem;border-radius:.4rem;tab-size:4}
+pre{background:#143e38;color:white;overflow-x:auto}textarea{background:white;width:100%;resize:vertical;border:1px solid #547e73;scroll-margin-top:10rem}
+textarea[readonly]{background:#efefea}a{color:#155f58}dialog{max-width:min(28rem,92vw);border:2px solid #16564c;border-radius:.5rem;color:inherit}
+dialog::backdrop{background:#092d2bb3}#status{font-weight:650}footer{margin:2rem 0}body:not(.active) #questions{display:none}
+@media(max-width:520px){.bar{gap:.4rem;padding:.55rem .7rem;font-size:.88rem}.bar button{padding:.4rem}.bar strong{font-size:1.1rem}}
+@media print{body{background:white;color:black;font-size:11pt}header,button,textarea,dialog,footer,.screen,#status{display:none!important}#questions{display:block!important}article{break-inside:avoid;margin-top:1rem}pre{white-space:pre-wrap;background:white;color:black;overflow:visible;padding:0}.paper{height:7rem;border-bottom:1px solid #999}}
+</style></head>
+<body><header><div class="bar"><span>S5-F1</span><strong id="clock" role="timer">90:00</strong>
+<span id="count">0 / 16 filled</span><button id="finish" hidden>Finish</button><button id="save" hidden>Save answers</button></div></header>
+<main><div class="kicker">PYTHON UNIVERSITY / S5-F1</div><h1>Python University · Cumulative final</h1>
+<p><b>90 minutes · 16 questions · Closed-book</b></p>
+<p>Take after the Stage 5 capstone and all preceding assessments. This internal final covers Packs 1–49. The fictional civic museum is considering an FAQ assistant. Items are independent. Show your calculations. Short answers suffice except where a function, test or briefing is requested. Assume CPython 3.12 and a fresh program for each item. Each question earns five points. Write code and explanations as text without running them.</p>
+<p>Work alone without notes, internet, AI or a Python interpreter. Use only fictional data. Submit the whole answer sheet together, including any blanks. Stop at the time limit. Use extra paper for long answers.</p>
+<div class="screen"><p>The timer runs continuously, including when you switch tabs. Finish locks your responses after confirmation. Time expiry locks them automatically. Save your answer file afterward and submit it separately for review.</p>
+<p>Keep this page open. Reloading or closing it loses your work. Nothing is sent or saved automatically. For paper, print before starting and use a separate timer. Printing always gives a blank paper.</p>
+<div class="actions"><button id="start">Start 90 minutes</button><button class="alt" id="print">Print blank paper</button></div></div>
+<noscript>Enable JavaScript for timing, or print and use your own timer.</noscript>
+<p id="status" tabindex="-1" role="status"></p>
+<section id="questions" aria-label="Questions"><article id="S5-F1-01">
+<h2><span>S5-F1-01</span> Offsets at the museum</h2>
+<p>Write utc_event(text) for ISO timestamps. Parse with datetime.fromisoformat, reject a missing offset with ValueError and return an aware UTC datetime. Give the UTC date and time corresponding to 2027-07-16T23:30:00-05:00. Explain why assigning a UTC label without converting the time would be wrong.</p>
+<label for="a-S5-F1-01">Response · S5-F1-01</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-01" name="S5-F1-01" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-02">
+<h2><span>S5-F1-02</span> The late filter</h2>
+<p>Give both output lines. Explain when the threshold is read and when the iterator is exhausted. Replace the generator assignment with one line that materializes the qualifying values at the original threshold and allows two full passes.</p><pre>limit = 4
+waits = [3, 4, 7, 8]
+chosen = (w for w in waits if w &gt;= limit)
+limit = 7
+print(list(chosen))
+print(sum(chosen))</pre>
+<label for="a-S5-F1-02">Response · S5-F1-02</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-02" name="S5-F1-02" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-03">
+<h2><span>S5-F1-03</span> An interrupted batch</h2>
+<p>Give the output. Explain the effect of the exception leaving the transaction context. What changes if the database exception is caught and suppressed inside the with block around executemany instead? Why would returning success in that case be misleading?</p><pre>import sqlite3
+db = sqlite3.connect(&quot;:memory:&quot;, isolation_level=None)
+db.execute(&quot;CREATE TABLE entry(k TEXT PRIMARY KEY)&quot;)
+try:
+    with db:
+        db.execute(&quot;BEGIN&quot;)
+        db.executemany(&quot;INSERT INTO entry VALUES (?)&quot;, [(&quot;A&quot;,), (&quot;A&quot;,)])
+except sqlite3.IntegrityError:
+    pass
+print(db.execute(&quot;SELECT count(*) FROM entry&quot;).fetchone())
+db.close()</pre>
+<label for="a-S5-F1-03">Response · S5-F1-03</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-03" name="S5-F1-03" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-04">
+<h2><span>S5-F1-04</span> Verify an adapter</h2>
+<p>Write a unittest test method using Mock with side_effect to check that show(reader) returns unknown after one TimeoutError and calls the reader once with East. Add a second test proving that a ValueError still escapes. Explain why mocking show itself would undermine these checks. Assume unittest and Mock are imported.</p><pre>def show(reader):
+    try:
+        return reader(&quot;East&quot;)
+    except TimeoutError:
+        return &quot;unknown&quot;</pre>
+<label for="a-S5-F1-04">Response · S5-F1-04</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-04" name="S5-F1-04" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-05">
+<h2><span>S5-F1-05</span> A cached notice</h2>
+<p>Give the output and the cache hit and miss counts after the print. A new notice version is available. Describe one way to keep an earlier answer from being silently reused and one cost of that approach.</p><pre>from functools import lru_cache
+calls = []
+
+@lru_cache(maxsize=2)
+def notice(key):
+    calls.append(key)
+    return key.lower()
+
+for key in &quot;ABACB&quot;:
+    notice(key)
+print(calls)</pre>
+<label for="a-S5-F1-05">Response · S5-F1-05</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-05" name="S5-F1-05" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-06">
+<h2><span>S5-F1-06</span> A crowded entrance</h2>
+<p>At each tick serve one oldest waiting request if possible, then admit the new batch from left to right up to two waiting places. Reject the excess. Start empty. Batches at ticks 0 through 3 are AB, CD, E and the empty string. Give completed tokens with waits, rejected and pending tokens, and reconcile all arrivals. What would a mean over only completed waits omit?</p>
+<label for="a-S5-F1-06">Response · S5-F1-06</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-06" name="S5-F1-06" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-07">
+<h2><span>S5-F1-07</span> A budget under pressure</h2>
+<p>The museum requires at least 99.5 percent of 800 requests to be correct within 200 ms. Of 800 outcomes, three are incorrect and two are late. One late result is also incorrect. Calculate bad events, whole allowance and balance. A trial expansion needs one spare failure. Give a recommendation and state how it changes if the overlap was a reporting mistake and no failures overlap.</p>
+<label for="a-S5-F1-07">Response · S5-F1-07</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-07" name="S5-F1-07" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-08">
+<h2><span>S5-F1-08</span> One retry or two layers</h2>
+<p>Two layers each allow one retry on timeout. What is the maximum reader calls per visitor? For a single shared 200 ms deadline, the first call consumes 155 ms and a pause takes 25. Give the remaining allowance. Explain why a lost reply after a write needs more than a timer. Specify a mechanism to keep a repeated write from consuming inventory twice.</p>
+<label for="a-S5-F1-08">Response · S5-F1-08</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-08" name="S5-F1-08" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-09">
+<h2><span>S5-F1-09</span> A narrow export</h2>
+<p>Write export(row) returning a fresh dictionary with exactly room and visits. The room must be East or West. Visits must be an exact nonnegative integer. Raise ValueError for missing or invalid fields. Explain why an unexpected staff_note field should not reach the output and give a boundary input that a truthiness test mishandles.</p>
+<label for="a-S5-F1-09">Response · S5-F1-09</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-09" name="S5-F1-09" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-10">
+<h2><span>S5-F1-10</span> What survives a restore?</h2>
+<p>A record created February 27, 2028 is due for review after two calendar days, creation day zero. A copy was made February 28. Give the due date under the original-date rule. After separate approval for removal, primary and cache show no match but the snapshot report is absent. State what can be claimed, specify two controls before restoring that snapshot and name one claim these checks cannot establish.</p>
+<label for="a-S5-F1-10">Response · S5-F1-10</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-10" name="S5-F1-10" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-11">
+<h2><span>S5-F1-11</span> A disputed closing time</h2>
+<p>A visitor asks about East on July 10. All notices start July 1 and use an exclusive end. A is approved East 18:00 ending July 10. B is approved East 17:00 ending July 12. C is approved West 18:00 ending July 12. D is draft East 18:00 ending July 12. Give the supported closing time and citation, explaining each exclusion. What if another approved East record covering July 10 says 16:00?</p>
+<label for="a-S5-F1-11">Response · S5-F1-11</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-11" name="S5-F1-11" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-12">
+<h2><span>S5-F1-12</span> Selective performance</h2>
+<p>H means hours, L means location and D is a desk offer. For the supplied pairs, give the automatic-only counts TP, FP, FN and TN with H positive. Calculate automatic precision, automatic recall, coverage over all cases and the fraction of all true H requests automatically routed correctly. State which H metric is undefined if every prediction is L and there are true H cases.</p><pre># (reference, prediction)
+pairs = [(&quot;H&quot;,&quot;H&quot;), (&quot;H&quot;,&quot;D&quot;), (&quot;H&quot;,&quot;L&quot;), (&quot;L&quot;,&quot;H&quot;),
+         (&quot;L&quot;,&quot;L&quot;), (&quot;L&quot;,&quot;D&quot;), (&quot;H&quot;,&quot;H&quot;), (&quot;L&quot;,&quot;L&quot;)]</pre>
+<label for="a-S5-F1-12">Response · S5-F1-12</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-12" name="S5-F1-12" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-13">
+<h2><span>S5-F1-13</span> A group-level alert</h2>
+<p>In week one, web records 9 desk offers in 90 cases and kiosk records 5 in 10. Week two has 3 in 30 and 35 in 70 respectively. Calculate both pooled rates and both channel rates. Explain the pooled change. For a channel increase of at least ten percentage points and at least twenty cases per week, state the finding for each channel. What independent check would help assess route correctness?</p>
+<label for="a-S5-F1-13">Response · S5-F1-13</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-13" name="S5-F1-13" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-14">
+<h2><span>S5-F1-14</span> A blocked challenge</h2>
+<p>A visitor contests an automatic location page. A history records request, assign, escalate, correct. Only a lead may decide after escalation, using lead_correct or lead_confirm. Identify the invalid step and give a valid corrected sequence followed by an explanation. Specify one piece of independent evidence for the reviewer, one minimal audit field and why the correction rate among appeals cannot establish overall accuracy.</p>
+<label for="a-S5-F1-14">Response · S5-F1-14</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-14" name="S5-F1-14" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-15">
+<h2><span>S5-F1-15</span> A failed rehearsal</h2>
+<p>Mandatory tests for version R cover scope, privacy and fallback. Scope failed on R, privacy passed on Q only and fallback passed on R. Identify failures and gaps, give the proposed-trial decision and name the next owner action. In a separate active incident, the fallback pass turns out to cover Q. What immediate recommendation changes and what must be checked before relying on the earlier reader?</p>
+<label for="a-S5-F1-15">Response · S5-F1-15</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-15" name="S5-F1-15" rows="6" readonly></textarea>
+<div class="paper"></div></article>
+<article id="S5-F1-16">
+<h2><span>S5-F1-16</span> The director’s decision</h2>
+<p>Write at most 100 words advising the museum director. Over three weeks at 100 requests per week, the menu costs four units per request. The trial has setup of 210 units and costs three per request. Each week the desk has 120 minutes including 20 minutes of fixed review. Expect 16 accepted cases at five minutes each, or 24 in a busy week. Assume mandatory checks pass. Compare totals and both staff margins. Recommend a bounded action, give a trigger and owner, and name a visitor outcome to monitor.</p>
+<label for="a-S5-F1-16">Response · S5-F1-16</label>
+<textarea spellcheck="false" autocomplete="off" id="a-S5-F1-16" name="S5-F1-16" rows="6" readonly></textarea>
+<div class="paper"></div></article></section>
+<footer><a href="../../dashboard/index.html">Study desk</a></footer></main>
+<dialog id="confirm"><h2>Finish this attempt?</h2><p id="left"></p><p>All answers will lock. You can then save the complete sheet.</p>
+<div class="actions"><button id="cancel" class="alt" autofocus>Keep working</button><button id="lock">Lock answers</button></div></dialog>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const fields = Array.from(document.querySelectorAll('textarea'));
+const limit = 90 * 60000;
+let phase = 'ready', deadline = 0, interval, elapsed = 0, reason = '';
+const answers = fields.map(()=>'');
+const filled = () => answers.filter(a=>a.trim()).length;
+const updateCount = () => byId('count').textContent = filled()+' / '+fields.length+' filled';
+function display(ms) {
+  const total = Math.ceil(ms/1000);
+  byId('clock').textContent = String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');
+}
+function end() {
+  if (phase !== 'running') return;
+  const remaining = Math.max(deadline-Date.now(),0);
+  elapsed = Math.min(limit, Math.max(0, limit-remaining));
+  phase = 'locked';
+  reason = remaining ? 'Finished' : 'Time expired';
+  display(remaining);
+  clearInterval(interval);
+  if (byId('confirm').open) byId('confirm').close();
+  fields.forEach((field,i)=>{field.readOnly=true;field.value=answers[i];});
+  byId('finish').hidden=true;
+  byId('save').hidden=false;
+  byId('status').textContent=reason+'. Responses locked. Save your answers before leaving.';
+  byId('status').focus();
+  byId('save').focus();
+}
+function tick(){
+  if(phase!=='running') return;
+  const remaining=deadline-Date.now();
+  if(remaining<=0) end(); else display(remaining);
+}
+fields.forEach((field,i)=>{
+  field.value='';
+  field.addEventListener('input',()=>{
+    tick();
+    if(phase!=='running'){field.value=answers[i];return;}
+    answers[i]=field.value;
+    updateCount();
+  });
+});
+byId('start').onclick=()=>{
+  if(phase!=='ready')return;
+  phase='running';
+  deadline=Date.now()+limit;
+  document.body.classList.add('active');
+  fields.forEach(f=>{f.readOnly=false;});
+  byId('start').hidden=true;
+  byId('print').hidden=true;
+  byId('finish').hidden=false;
+  fields[0].focus({preventScroll:true});
+  fields[0].closest('article').scrollIntoView();
+  interval=setInterval(tick,250);
+};
+byId('print').onclick=()=>window.print();
+byId('finish').onclick=()=>{
+  tick();
+  if(phase!=='running')return;
+  byId('left').textContent=(fields.length-filled())+' unanswered. The timer is still running.';
+  byId('confirm').showModal();
+};
+byId('cancel').onclick=()=>byId('confirm').close();
+byId('lock').onclick=end;
+document.addEventListener('visibilitychange',tick);
+window.addEventListener('pageshow',tick);
+window.addEventListener('beforeunload',e=>{
+  if(phase==='running'){e.preventDefault();e.returnValue='';}
+});
+byId('save').onclick=()=>{
+  if(phase!=='locked')return;
+  const lines=['S5-F1 · Python University · Cumulative final',reason+' · '+Math.ceil(elapsed/1000)+' seconds',byId('count').textContent];
+  fields.forEach((f,i)=>lines.push('',f.name,answers[i].trim()?answers[i]:'[blank]'));
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+  link.download='S5-F1-answers.txt';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+</script></body></html>
