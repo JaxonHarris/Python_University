@@ -10,6 +10,10 @@ position and the value stored there.
 Classes run 8:30–9:00 p.m. Central for 30 minutes. Monday, Jan 18 is clear.
 Use the timer in each lesson, then download your exit ticket.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Fri Jan 15 | [L022 · Sorting without losing the log](class_022.html) | [Print](lesson_022_printable.html) | [Sorting Basics](https://docs.python.org/3/howto/sorting.html#sorting-basics) |

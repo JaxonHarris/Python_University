@@ -19,48 +19,154 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L023 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L023 · Key functions and stable ties</h1>
-<p>Tuesday, Jan 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Set a tie rule</h2>
-<p>Meridian Library holds arrive as pairs of reservation ID and waiting days. The desk serves longer waits first. For equal waits it keeps arrival order. Imagine Z9 arrived before A1 and both waited six days. Which one should appear first?</p>
-<p>Today you will use a named function to select a sorting key, predict the order of tied records and explain when an extra key changes the service rule.</p>
-<h2>3–9 min · Choose the comparison value</h2>
+<div>
+  <p>Python University · Pack 8 · Lesson 023 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 023: Key functions and stable ties</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_023_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Jan 19, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 022 (<code>sorted()</code> versus <code>.sort()</code>, and <code>reverse=True</code>), Lesson 014 (tuples and unpacking) and Lesson 012 (functions that return a value). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Pass a named <strong>key function</strong> to <code>sorted()</code> and predict the order it produces.</li>
+    <li>Tell <strong>passing</strong> a function, <code>key=waiting_days</code>, apart from <strong>calling</strong> it, <code>waiting_days(row)</code>.</li>
+    <li>Explain <strong>stability</strong>: records with equal keys keep their input order, even with <code>reverse=True</code>.</li>
+    <li>Use a <strong>tuple key</strong> to break ties with a second field, and say when that changes the service rule.</li>
+    <li>Build a test whose ties would expose a wrong tie rule.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 022, what does <code>ids.sort()</code> return, and why is <code>ids = ids.sort()</code> a bug?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: set a tie rule</h2>
+  <p>Meridian Library holds arrive as pairs: a reservation ID and its waiting days. The desk serves longer waits first. For equal waits, it keeps arrival order. Imagine Z9 arrived before A1 and both waited six days. Which one should appear first?</p>
+  <p>Z9 should, because it arrived first. But sorting the pairs directly compares the IDs first, and <code>sorted([("Z9", 6), ("A1", 6)])</code> puts A1 ahead. Today you'll choose exactly which value a sort compares, predict how tied records come out, and decide when a second field should break a tie.</p>
+  <h2>1 · Choose the comparison value</h2>
 <pre>def waiting_days(record):
     ticket, days = record
     return days
 holds = [("Z9", 6), ("M4", 2), ("A1", 6)]
 print(waiting_days(holds[0]))
 print(sorted(holds, key=waiting_days))</pre>
-<p>The first print calls the function on a single pair and displays 6. The second passes the function itself as the key. Python calls it once per record to obtain the comparison values. It returns an ordered list of complete records, so the ticket labels travel with their waiting times.</p>
-<p>Notice the absence of parentheses after waiting_days in the key argument. Writing <code>key=waiting_days()</code> would call it immediately with no record. A built-in function can also be a key. Try <code>sorted(["20", "3"], key=int)</code> to compare numeric values while retaining the original text labels. A key function must return the comparison value. Printing the value alone leaves Python without a useful key.</p>
-<h2>9–15 min · Respect arrival order</h2>
+  <p>The first print calls the function on one pair and displays 6. The second passes the <strong>function itself</strong> as the key. <code>sorted</code> calls it once per record to get each comparison value, then returns the <strong>complete records</strong> in that order, so the ticket labels travel with their waiting times: <code>[('M4', 2), ('Z9', 6), ('A1', 6)]</code>.</p>
+  <p>Notice there are no parentheses after <code>waiting_days</code> in <code>key=waiting_days</code>. Writing <code>key=waiting_days()</code> would call the function immediately, with no record, and raise <code>TypeError</code> before any sorting starts. A built-in function can be a key too: <code>sorted(["20", "3"], key=int)</code> compares the numbers but keeps the original text, returning <code>['3', '20']</code>. A key function must <strong>return</strong> its comparison value. One that only prints it returns <code>None</code> for every record, and <code>sorted</code> can't compare <code>None</code> with <code>None</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>waiting_days(("B2", 4))</code> return?</p>
+      <span class="opt"><code>4</code></span>
+      <span class="opt"><code>("B2", 4)</code></span>
+      <span class="opt"><code>"B2"</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What happens with <code>sorted(holds, key=waiting_days())</code>?</p>
+      <span class="opt"><code>TypeError</code>: the function is called right away, with no record</span>
+      <span class="opt">The same result as <code>key=waiting_days</code></span>
+      <span class="opt">The list comes back unsorted</span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>sorted(["20", "3", "100"], key=int)</code> return?</p>
+      <span class="opt"><code>['3', '20', '100']</code></span>
+      <span class="opt"><code>[3, 20, 100]</code></span>
+      <span class="opt"><code>['100', '20', '3']</code></span>
+      
+    </div>
+  <h2>2 · Respect arrival order</h2>
 <pre>def age(row):
     return row[1]
 queue = [("Z9", 6), ("M4", 2), ("A1", 6)]
 ranked = sorted(queue, key=age, reverse=True)
 print(ranked)
 print(queue)</pre>
-<p>The two six-day requests now lead the list. Z9 remains ahead of A1. Python's sorting is stable, which means records with equal keys keep their relative input order. Descending order also preserves ties. The original arrival list remains available for the supervisor.</p>
-<p>Swap just the positions of Z9 and A1 in the input. Write the predicted output before running. Would this rule recover the true arrival order if a previous step had already sorted the input by ticket label?</p>
-<h2>15–21 min · When a second field matters</h2>
+  <p>The two six-day requests now lead the list, and Z9 is still ahead of A1. Python's sorting is <strong>stable</strong>: records with equal keys keep their relative input order. Descending order, with <code>reverse=True</code>, preserves ties as well. And because this is <code>sorted</code>, the original <code>queue</code> is still in arrival order for the supervisor.</p>
+  <p>Stability keeps only the order the input already has. If an earlier step had sorted the queue by ticket label, A1 would come before Z9 in the input, and a stable sort would faithfully keep that wrong order. A list that has lost its arrival order can't get it back from a sort.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Swap Z9 and A1 in the input: <code>queue = [("A1", 6), ("M4", 2), ("Z9", 6)]</code>. What is <code>ranked</code> now?</p>
+      <span class="opt"><code>[('A1', 6), ('Z9', 6), ('M4', 2)]</code></span>
+      <span class="opt"><code>[('Z9', 6), ('A1', 6), ('M4', 2)]</code></span>
+      <span class="opt"><code>[('M4', 2), ('A1', 6), ('Z9', 6)]</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does it mean that Python's sort is stable?</p>
+      <span class="opt">Records with equal keys keep their relative input order</span>
+      <span class="opt">The original list is never changed</span>
+      <span class="opt">The same input always takes the same time to sort</span>
+      
+    </div>
+  <h2>3 · When a second field matters</h2>
 <pre>def by_branch_then_id(row):
     ticket, branch = row
     return branch, ticket
 items = [("Z9", "Bay"), ("M4", "Hill"), ("A1", "Bay")]
 print(sorted(items, key=by_branch_then_id))</pre>
-<p>Python compares tuple keys from left to right. It compares branch names first and looks at ticket labels only for equal branches. Both Bay records precede Hill. Within Bay, A1 precedes Z9 because the complete keys now differ. This is useful for a shelf list. It would be the wrong rule for resolving equal waits by arrival order.</p>
-<p>Try returning only the branch. Compare the result with the two-field key. Explain the difference without using the phrase “Python just knows.”</p>
-<h2>21–28 min · Make the rule observable</h2>
-<p>Write a function that returns requests in descending order of boxes requested. Each record contains a ticket, a branch and a box count. Use a separate named key function. Keep tied requests in arrival order and leave the input unchanged.</p>
-<p>Create a case where three records tie and their ticket labels arrive in reverse alphabetical order. Add a fourth record with a higher count. Predict the ticket sequence and check it. Explain why testing only distinct box counts would miss an incorrect tie rule.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the difference between passing a function and calling it. Give a pair of tied records for which adding a ticket label to the comparison key changes the outcome.</p>
-<p>Save your answer as <code>lesson_023_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The key returns a <strong>tuple</strong>, and Python compares tuples from left to right: branch names first, ticket labels only when the branches are equal. Both Bay records come before Hill. Within Bay, A1 comes before Z9, because the complete keys now differ: <code>("Bay", "A1")</code> is less than <code>("Bay", "Z9")</code>.</p>
+  <p>That's the right rule for a shelf list. It would be the <strong>wrong</strong> rule for the service desk, where equal waits must stay in arrival order: putting the ticket into the key would reorder them by label. Try returning only the branch. Then the two Bay records tie, and stability keeps Z9 first, as in the input.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>If <code>by_branch_then_id</code> returned only <code>branch</code>, what would the sort give?</p>
+      <span class="opt"><code>[('Z9', 'Bay'), ('A1', 'Bay'), ('M4', 'Hill')]</code></span>
+      <span class="opt"><code>[('A1', 'Bay'), ('Z9', 'Bay'), ('M4', 'Hill')]</code></span>
+      <span class="opt"><code>[('M4', 'Hill'), ('Z9', 'Bay'), ('A1', 'Bay')]</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Which is smaller, <code>("Bay", "Z9")</code> or <code>("Hill", "A1")</code>?</p>
+      <span class="opt"><code>("Bay", "Z9")</code>: the first fields already differ, so the second is never compared</span>
+      <span class="opt"><code>("Hill", "A1")</code>, because <code>"A1"</code> comes first</span>
+      <span class="opt">Neither; they tie</span>
+      
+    </div>
+  <h2>4 · Worked example: only ties expose a tie rule</h2>
+  <p>Two key functions sort the same two tests, longest wait first. One keeps the desk's rule; the other adds the ticket to the key. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a test without ties can&#x27;t catch a wrong tie rule
+def days_only(row):
+    ticket, days = row
+    return days
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">Python Sorting HOWTO · Sort Stability and Complex Sorts</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def days_then_ticket(row):
+    ticket, days = row
+    return days, ticket
+
+distinct = [(&quot;K3&quot;, 1), (&quot;B7&quot;, 4), (&quot;R2&quot;, 2)]
+tied = [(&quot;Z9&quot;, 6), (&quot;M4&quot;, 2), (&quot;A1&quot;, 6), (&quot;C5&quot;, 6)]
+for rows in [distinct, tied]:
+    print(&quot;by days     &quot;, sorted(rows, key=days_only, reverse=True))
+    print(&quot;days, ticket&quot;, sorted(rows, key=days_then_ticket, reverse=True))</pre>
+      <div> </div>
+      
+    </div>
+  <p>On the distinct test both keys agree, so a test like that can't tell a right tie rule from a wrong one. The tied test separates them. With the ticket in the key, the six-day requests come out Z9, C5, A1: reverse label order, because <code>reverse=True</code> reverses the whole key. The arrival order was Z9, A1, C5, and only the days-only key keeps it.</p>
+  <p>Now predict what changes if you remove <code>reverse=True</code> from both lines, then run it to check.</p>
+  <h2>5 · Key functions on one card</h2>
+  <table>
+    <tr><th>You want</th><th>Write</th><th>Ties come out</th></tr>
+    <tr><td>longest wait first, ties in arrival order</td><td><code>sorted(rows, key=waiting_days, reverse=True)</code></td><td>in input order, because the sort is stable</td></tr>
+    <tr><td>numeric order, original text kept</td><td><code>sorted(labels, key=int)</code></td><td>in input order</td></tr>
+    <tr><td>a shelf list: branch, then ticket</td><td>a key that returns <code>branch, ticket</code></td><td>by ticket within each branch</td></tr>
+    <tr><td>the bug</td><td><code>key=waiting_days()</code></td><td><code>TypeError</code> before any sorting</td></tr>
+  </table>
+  <p>The rule for the day: <strong>pass the function, don't call it. The key decides what's compared; stability decides the ties.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that returns requests in descending order of boxes requested. Each record holds a ticket, a branch and a box count. Use a separate named key function, keep tied requests in arrival order, and leave the input unchanged. Build a test where three records tie and their ticket labels arrive in reverse alphabetical order, then add a fourth record with a higher count. Predict the ticket sequence and check it. Why would a test with only distinct box counts miss a wrong tie rule?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain the difference between passing a function and calling it. Give a pair of tied records for which adding the ticket label to the key changes the outcome.</strong> Save your answer to <code>submissions/lesson_023_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Sort Stability and Complex Sorts</strong> in the Python Sorting HOWTO at <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">docs.python.org/3/howto/sorting.html</a>. Its first example shows equal keys keeping their original order. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-011 is due <strong>Thu Jan 21, 11:59 p.m. CT</strong>; tasks 1 and 2 use today's key function and stable order. On Wed Jan 20, finish the pack with <a href="class_024.html">Lesson 024: recursion and prefix totals</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">Python Sorting HOWTO · Sort Stability and Complex Sorts</a></p>
+</div>
+
+
+</body></html>
