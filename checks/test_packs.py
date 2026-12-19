@@ -9,7 +9,7 @@ from unittest import TestCase
 from tools.course_calendar import ROOT, read_schedule
 from tools.packs import PACKS
 from tools.study_lesson import render
-from tools.add_lesson_nav import BLOCK as COURSE_BAR
+from tools.add_lesson_nav import BLOCK as COURSE_BAR, QUIZ_BLOCK
 from checks.private_material import needs_private_material
 
 EXAMPLES={
@@ -228,7 +228,7 @@ class PackTests(TestCase):
         for path in specs:
             spec=json.loads(path.read_text())
             page=ROOT/f'lessons/week_{spec["pack"]:02}/quiz_week_{spec["pack"]:02}.html'
-            self.assertEqual(quiz_page(spec),page.read_text(),path)
+            self.assertEqual(quiz_page(spec),QUIZ_BLOCK.sub('',page.read_text()),path)
             self.assertIn(f'quiz_week_{spec["pack"]:02}.html',(page.parent/'README.md').read_text())
 
     def test_deep_runboxes(self):

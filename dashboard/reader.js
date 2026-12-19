@@ -1,5 +1,5 @@
 'use strict';
-/* Offline Markdown reader: read.html#lessons/week_01/README.md
+/* Offline Markdown reader: read.html?doc=lessons/week_01/README.md (old #path links still work)
    Text comes from docs.js (built by tools/build_course_home.py) because browsers
    block reading local files from file:// pages. All text is escaped before display. */
 (()=>{
@@ -19,11 +19,12 @@ let current='';
 function linkHref(target){
   if(/^(https?:|mailto:)/i.test(target))return {href:target,external:true};
   if(/^[a-z]+:/i.test(target))return null; // no javascript:, file: and the like
-  if(target.startsWith('#'))return {href:'#'+current+target};
+  if(target.startsWith('#'))return {href:target};
   const [path,frag]=target.split('#');
   const full=resolve(current,decodeURI(path));
   const missing=!files.has(full)&&!/\/$/.test(path);
-  if(full.endsWith('.md'))return {href:'read.html#'+full+(frag?'#'+frag:''),missing};
+  if(full.endsWith('.md'))return {href:'read.html?doc='+encodeURI(full)+(frag?'#'+frag:''),missing};
+  if(/^lessons\/.+\.py$/.test(full))return {href:'code.html?file='+encodeURI(full),missing};
   return {href:full+(frag?'#'+frag:''),missing};
 }
 function inline(text){
@@ -111,8 +112,11 @@ function render(md){
 const order=['START_HERE.md','SYLLABUS.md',...[...files].filter(f=>/^lessons\/week_\d+\/README\.md$/.test(f)).sort()];
 
 function show(){
+  // ?doc=path#heading, or the older #path#heading form.
+  const query=new URLSearchParams(location.search).get('doc');
   const hash=decodeURIComponent(location.hash.slice(1));
-  const [path,frag]=hash.split('#');
+  const legacy=!query&&/\.md(#|$)/.test(hash);
+  const [path,frag]=query?[query,hash]:legacy?hash.split('#'):['',hash];
   current=path&&docs[path]!==undefined?path:'START_HERE.md';
   const known=docs[current]!==undefined;
   const {html,heads}=known?render(docs[current]):{html:'<h1>Page not found</h1><p>This page is not in this copy of the course.</p>',heads:[]};
@@ -134,11 +138,11 @@ function show(){
   if(stage){add('Stage '+stage[1],'index.html#map');}
   add(current.split('/').pop());
   // Table of contents
-  $('toc').replaceChildren(...heads.map(h=>{const a=document.createElement('a');a.href='#'+current+'#'+h.id;a.textContent=h.text;if(h.level===3)a.style.paddingLeft='24px';a.dataset.id=h.id;return a;}));
+  $('toc').replaceChildren(...heads.map(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.text;if(h.level===3)a.style.paddingLeft='24px';a.dataset.id=h.id;return a;}));
   $('toc').parentElement.hidden=heads.length<2;
   // Pager
   const at=order.indexOf(current);$('pager').replaceChildren();
-  const pageLink=(p,text)=>{const a=document.createElement('a');a.className='button ghost';a.href='read.html#'+p;a.textContent=text;return a;};
+  const pageLink=(p,text)=>{const a=document.createElement('a');a.className='button ghost';a.href='read.html?doc='+encodeURI(p);a.textContent=text;return a;};
   if(at>0)$('pager').append(pageLink(order[at-1],'← '+nameOf(order[at-1])));else $('pager').append(document.createElement('span'));
   if(at>=0&&at<order.length-1)$('pager').append(pageLink(order[at+1],nameOf(order[at+1])+' →'));
   $('raw').href=current;
@@ -155,6 +159,6 @@ addEventListener('scroll',()=>{
   $('doc').querySelectorAll('h2,h3').forEach(h=>{if(h.getBoundingClientRect().top<120)active=h.id;});
   $('toc').querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.dataset.id===active));
 },{passive:true});
-addEventListener('hashchange',show);
+addEventListener('hashchange',()=>{if(/\.md(#|$)/.test(location.hash))show();});
 show();
 })();
