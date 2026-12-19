@@ -48,7 +48,7 @@ Map relevant projects to **Tulane's MS in Cyber Technology** (catalog.tulane.edu
 
 - Regular classes **every weekday (Mon–Fri) 8:30–9 p.m. America/Chicago**, starting **Dec 14, 2026**. `calendar/CALENDAR.csv` holds the dates.
 - Homework 20–30 min each, due on the dates in the calendar; Saturday 60–90 min flexible lab; Sunday 20–30 min review.
-- Light holiday period **Dec 24 – Jan 1**: no required meetings or deadlines.
+- No light holiday period: the same schedule runs all year. Only US federal holidays are off days (for example Dec 25, Jan 1, MLK Day, Presidents Day, Memorial Day, Juneteenth, Independence Day); `tools/course_calendar.py` lists them in `BREAKS`.
 - Shift missed instructional slots **forward**, never compress.
 - Publish actual Central dates/times/estimated workload. Account for daylight saving. Reassess workload before graduate study begins.
 
