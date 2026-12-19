@@ -19,17 +19,52 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L030 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L030 · Raising and catching exceptions</h1>
-<p>Thursday, Jan 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a bad row</h2>
-<p>What happens when <code>int</code> receives the text <code>"two"</code>? Should a valid row after it be ignored? Today you will reject an invalid value, recover at the right level and distinguish an empty input from a missing file.</p>
-<h2>3–8 min · Separate detection from recovery</h2>
-<p>An exception interrupts the usual sequence of statements. A function can use <code>raise</code> to report a problem to its caller. Python looks for a matching handler. With no match, the exception travels outward and may end the program with a traceback.</p>
-<p>Put the operation you expect might fail inside <code>try</code>. Use <code>except</code> to name the failure you know how to handle. A conversion can fail even before your own rule runs. Both failures below mean the current quantity is unsuitable.</p>
-<h2>8–14 min · Reject one row at a time</h2>
+<div>
+  <p>Python University · Pack 10 · Lesson 030 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 030: Raising and catching exceptions</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_030_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Jan 28, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 029 (methods that must return an answer), Lesson 018 (checking text before <code>int()</code>) and Lessons 010–011 (opening files with <code>with open(...)</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what happens when an <strong>exception</strong> is raised and nothing handles it.</li>
+    <li>Use <code>raise</code> to reject a value that breaks your own rule.</li>
+    <li>Wrap a risky step in <code>try</code> and <code>except</code>, and use <code>else</code> for the success path.</li>
+    <li>Place a handler so that one bad row doesn't stop the rows after it.</li>
+    <li>Tell an empty file apart from a missing one, and keep other errors visible.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 029, why must <code>__len__</code> return <code>len(self.tags)</code> rather than <code>len(self)</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: one bad row</h2>
+  <p>A batch of quantities arrives as text: <code>"2"</code>, <code>"-1"</code>, <code>"two"</code> and <code>"0"</code>. Recall Lesson 018: what happens when <code>int</code> receives the text <code>"two"</code>? Should the valid row after it be ignored?</p>
+  <p><code>int("two")</code> raises <code>ValueError</code>, and without a handler the program stops right there, so the valid <code>"0"</code> is never counted. Lesson 018 avoided that by checking the text before converting it. Today you'll use Python's own error mechanism: reject an invalid value, recover at the right level, and tell an empty input apart from a missing file.</p>
+  <h2>1 · Separate detection from recovery</h2>
+  <p>An <strong>exception</strong> interrupts the usual sequence of statements. A function can use <code>raise</code> to report a problem to whoever called it. Python then looks for a matching <strong>handler</strong>: first in the current function, then in its caller, and so on outward. With no match, the exception travels all the way out and ends the program with a <strong>traceback</strong>.</p>
+  <p>Put the operation that might fail inside <code>try</code>. Use <code>except</code> to name the failure you know how to handle. In the code below, two different things can go wrong: <code>int()</code> fails on <code>"two"</code> before your own rule even runs, and your rule raises on <code>-1</code>. For this row both mean the same thing, an unsuitable quantity, so one <code>except ValueError</code> handles both.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>raise ValueError("negative quantity")</code> do inside a function?</p>
+      <span class="opt">Stops the function and reports the problem to the caller</span>
+      <span class="opt">Prints the message and carries on</span>
+      <span class="opt">Returns the message as a string</span>
+      
+    </div>
+    <div class="q">
+      <p>An exception is raised, and no <code>except</code> anywhere matches it. What happens?</p>
+      <span class="opt">The program stops with a traceback</span>
+      <span class="opt">Python skips that line and continues</span>
+      <span class="opt">The function returns <code>None</code></span>
+      
+    </div>
+  <h2>2 · Reject one row at a time</h2>
 <pre>def quantity(text):
     n = int(text)
     if n &lt; 0:
@@ -42,8 +77,24 @@ for raw in ["2", "-1", "two", "0"]:
         print("rejected")
     else:
         print("accepted", count)</pre>
-<p>Expect accepted 2, two rejections, then accepted 0. The <code>else</code> suite runs only when the try suite completes normally. A failed conversion never reuses an earlier count here. Move the try outside the loop on paper. Which rows would you lose?</p>
-<h2>14–20 min · Handle a missing file</h2>
+  <p>Expect <code>accepted 2</code>, two <code>rejected</code> lines, then <code>accepted 0</code>. The <code>else</code> part runs only when the <code>try</code> part finished <strong>without</strong> an exception, so a failed row never reuses an earlier count. Zero is accepted, because the rule rejects only negatives.</p>
+  <p>Now, on paper, move the <code>try</code> outside the loop, so the whole loop sits inside it. The first rejection jumps straight to the handler, <strong>after</strong> the loop, so <code>"two"</code> and <code>"0"</code> are never processed.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>quantity(" 7 ")</code> return?</p>
+      <span class="opt"><code>7</code>, because <code>int</code> ignores spaces around the digits</span>
+      <span class="opt">It raises <code>ValueError</code></span>
+      <span class="opt"><code>" 7 "</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With the <code>try</code> moved outside the loop, how many <code>accepted</code> lines print?</p>
+      <span class="opt">1: the first rejection ends the whole loop</span>
+      <span class="opt">2</span>
+      <span class="opt">0</span>
+      
+    </div>
+  <h2>3 · Handle a missing file</h2>
 <pre>def read_batch(path):
     try:
         with open(path, encoding="utf-8") as source:
@@ -55,14 +106,87 @@ if rows is None:
     print("No batch received")
 else:
     print("Rows", len(rows))</pre>
-<p>Use a fresh practice folder. With the file absent you see <code>No batch received</code>. Create an empty file with that exact name and repeat. You should see <code>Rows 0</code>. The with block closes the opened file even on return. Other failures, such as denied access, remain visible.</p>
-<h2>20–28 min · Combine the decisions</h2>
-<p>In a fresh practice file put 4, bad, -3 and 2 on separate lines. Pass its filename to read_batch. When present, process the lines with quantity and count rejected rows separately. Predict a total and a rejection count first. Check missing, empty and all-invalid cases. Never print a raw row or path in the summary.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why a broad handler that turns every error into an empty list could mislead a manager. Where should the quantity handler go if the next row must still be processed?</p>
-<p>Save your answer as <code>lesson_030_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Run it in a fresh practice folder. With the file absent, <code>open</code> raises <code>FileNotFoundError</code>, the handler returns <code>None</code>, and you see <code>No batch received</code>. Now create an <strong>empty</strong> file with that exact name and run it again: you see <code>Rows 0</code>. Zero rows and no file are different facts, and <code>None</code> keeps them apart. A manager should hear "the batch never arrived", not "the batch was empty".</p>
+  <p>The <code>with</code> block closes the file even when <code>return</code> leaves it early. Other failures, such as denied access, aren't caught here, so they stay visible instead of being disguised as a missing file.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The file exists but is empty. What does <code>read_batch</code> return?</p>
+      <span class="opt"><code>[]</code>, an empty list, so the program prints <code>Rows 0</code></span>
+      <span class="opt"><code>None</code></span>
+      <span class="opt">It raises <code>FileNotFoundError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Why test <code>rows is None</code> rather than <code>if not rows</code>?</p>
+      <span class="opt"><code>not rows</code> is also true for an empty list, so an empty file would look missing</span>
+      <span class="opt"><code>is None</code> runs faster</span>
+      <span class="opt"><code>not rows</code> raises an error when <code>rows</code> is <code>None</code></span>
+      
+    </div>
+  <h2>4 · Worked example: where the handler sits</h2>
+  <p>The same rows go through <code>quantity</code> twice: once with the handler inside the loop, once with the whole loop inside <code>try</code>. Predict both lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the handler&#x27;s position decides which rows survive
+def quantity(text):
+    n = int(text)
+    if n &lt; 0:
+        raise ValueError(&quot;negative quantity&quot;)
+    return n
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions">Python Tutorial · Handling Exceptions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+rows = [&quot;3&quot;, &quot;x&quot;, &quot;-1&quot;, &quot;6&quot;, &quot; 2 &quot;]
+
+total = 0
+rejected = 0
+for raw in rows:
+    try:
+        count = quantity(raw)
+    except ValueError:
+        rejected += 1
+    else:
+        total += count
+print(&quot;inside the loop:&quot;, total, &quot;units,&quot;, rejected, &quot;rows rejected&quot;)
+
+total = 0
+try:
+    for raw in rows:
+        total += quantity(raw)
+except ValueError:
+    print(&quot;around the loop: stopped with&quot;, total, &quot;units&quot;)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The first version handles each row inside the loop, so a bad row costs only itself: 11 units accepted, and 2 rows rejected. The second wraps the whole loop, so the first bad row, <code>"x"</code>, ends the loop with only 3 units counted. Same function, same rows: only the handler's position changed.</p>
+  <p>Now edit <code>rows</code> so that the only bad row is the last one, and predict both lines before you run it.</p>
+  <h2>5 · Exceptions on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What happens when the loop in Section 2 meets the row <code>"3.5"</code>?</p>
+      <span class="opt"><code>int</code> raises <code>ValueError</code>, so the row is rejected</span>
+      <span class="opt"><code>quantity</code> returns <code>3</code></span>
+      <span class="opt"><code>quantity</code> returns <code>3.5</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Example</th><th>What it does</th></tr>
+    <tr><td><code>raise</code></td><td><code>raise ValueError("negative quantity")</code></td><td>stops the function and reports a problem to its caller</td></tr>
+    <tr><td><code>try</code></td><td><code>count = quantity(raw)</code> inside <code>try:</code></td><td>runs a step that might fail</td></tr>
+    <tr><td><code>except</code></td><td><code>except ValueError:</code></td><td>handles only the failure it names</td></tr>
+    <tr><td><code>else</code></td><td><code>print("accepted", count)</code> inside <code>else:</code></td><td>runs only when the <code>try</code> part finished without an exception</td></tr>
+    <tr><td><code>None</code> for absent</td><td><code>return None</code> on <code>FileNotFoundError</code></td><td>keeps "no file" apart from "empty file"</td></tr>
+  </table>
+  <p>The rule for the day: <strong>raise where you detect a problem; handle it where you know what to do next. Name the exception you expect, and let the others stay visible.</strong></p>
+  <p><strong>Independent practice</strong> In a fresh practice folder, make a file with 4, bad, -3 and 2 on separate lines. Pass its filename to <code>read_batch</code>. When the file is present, process its lines with <code>quantity</code>, keeping a total and a separate count of rejected rows; predict both numbers first. Then check the missing, empty and all-invalid cases. Never print a raw row or the path in the summary.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why a broad handler that turns every error into an empty list could mislead a manager. Where should the quantity handler go if the next row must still be processed?</strong> Save your answer to <code>submissions/lesson_030_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Handling Exceptions</strong> and <strong>Raising Exceptions</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions">docs.python.org/3/tutorial/errors.html</a>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-013 is due <strong>Fri Jan 29, 11:59 p.m. CT</strong>; its <code>add</code> method raises <code>ValueError</code> for a blank tag, as <code>quantity</code> does for a negative. The Pack 10 lab, a Meridian archive that may be missing, empty or damaged, and the Pack 10 quiz are on <strong>Sat Feb 20</strong>. Pack 11 starts on Fri Jan 29 with <a href="../week_11/class_031.html">Lesson 031: importing a module</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions">Python Tutorial · Handling Exceptions</a></p>
+</div>
+
+
+</body></html>

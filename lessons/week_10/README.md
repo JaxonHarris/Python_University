@@ -6,6 +6,10 @@ Meridian Library needs to distinguish an archive with no entries from one that n
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 16, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Tue Jan 26 | [L028 · Inheritance and overriding](class_028.html) | [Print](lesson_028_printable.html) | [Inheritance](https://docs.python.org/3/tutorial/classes.html#inheritance) |

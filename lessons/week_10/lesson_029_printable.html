@@ -19,17 +19,56 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L029 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L029 · Readable objects and length</h1>
-<p>Wednesday, Jan 27, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a method result</h2>
-<p>What does a label method return? How is that different from printing the label inside the method? Today you will make a custom object work with <code>str</code> and <code>len</code> and predict its truth value when empty.</p>
-<h2>3–8 min · Speak the caller's language</h2>
-<p>Python gives certain method names a special role. The double underscores on both ends explain the nickname “dunder”. Define these methods on the class. Use the familiar built-in functions at the call site.</p>
-<p>When asked for a readable description, <code>__str__</code> must return a string. When asked for a size, <code>__len__</code> must return a nonnegative integer. Decide what one unit means before you write the code. A cart containing three tags could hold many more than three individual book pages.</p>
-<h2>8–15 min · Predict three columns</h2>
+<div>
+  <p>Python University · Pack 10 · Lesson 029 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 029: Readable objects and length</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_029_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Jan 27, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 028 (subclasses, overriding and <code>super()</code>), Lesson 026 (methods that return a result) and Lesson 024 (<code>RecursionError</code> from a call that never stops). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a <strong>dunder</strong> method is, and how Python calls it for you.</li>
+    <li>Write <code>__str__</code> so <code>print</code> and <code>str()</code> show a readable description.</li>
+    <li>Write <code>__len__</code> so <code>len()</code> works, after deciding what one unit means.</li>
+    <li>Predict an object's <strong>truth value</strong> from its length, and tell empty apart from absent with <code>is None</code>.</li>
+    <li>Trace the chain of calls behind printing an object.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 028, <code>ticket</code> is defined only on <code>Item</code>. Why does <code>Kit("K2", 3).ticket()</code> still show the kit's piece count?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a cart that explains itself</h2>
+  <p>A desk volunteer prints a cart object and sees something like <code>&lt;__main__.Cart object at 0x7f3a...&gt;</code>. That's no help to anyone. Recall Lesson 028: what does a <code>label</code> method return, and how is that different from printing the label inside the method?</p>
+  <p><code>label</code> <strong>returns</strong> a string for the caller to use; printing inside it would show text and hand back <code>None</code>. Today you'll make a custom object work with the built-in functions <code>str</code> and <code>len</code>, and predict its truth value when it's empty.</p>
+  <h2>1 · Speak the caller's language</h2>
+  <p>Python gives certain method names a special role. The double underscores at both ends explain the nickname <strong>dunder</strong>, short for "double underscore". You define these methods on the class, but you don't call them by name. You use the familiar built-in functions, and Python calls the method for you.</p>
+  <ul>
+    <li><code>print(cart)</code> and <code>str(cart)</code> ask for a readable description, so Python calls <code>cart.__str__()</code>, which must <strong>return</strong> a string.</li>
+    <li><code>len(cart)</code> asks for a size, so Python calls <code>cart.__len__()</code>, which must return a whole number, zero or more.</li>
+  </ul>
+  <p>Decide what one unit means before you write the code. A cart holding three tags could hold far more than three individual pages.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which call makes Python run <code>cart.__len__()</code>?</p>
+      <span class="opt"><code>len(cart)</code></span>
+      <span class="opt"><code>cart.len()</code></span>
+      <span class="opt"><code>print(cart)</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What must <code>__str__</code> do with its description?</p>
+      <span class="opt">Return it, as a string</span>
+      <span class="opt">Print it</span>
+      <span class="opt">Store it in <code>self.text</code></span>
+      
+    </div>
+  <h2>2 · Predict three columns</h2>
 <pre>class Cart:
     def __init__(self):
         self.tags = []
@@ -41,16 +80,97 @@ cart = Cart()
 print(cart, len(cart), bool(cart))
 cart.tags.append("K4")
 print(cart, len(cart), bool(cart))</pre>
-<p>Expect <code>Cart count 0 0 False</code> followed by <code>Cart count 1 1 True</code>. Printing asks for text. The text calculation asks for the cart's length. That method asks for the length of a different object, the list. Trace this last step carefully. Calling <code>len(self)</code> inside this length method would start the same question over again.</p>
-<h2>15–20 min · Empty or absent?</h2>
-<p>Without a custom <code>__bool__</code>, Python can use length for a truth check. A cart with zero tags still exists even though <code>if cart</code> skips its body. Use <code>cart is None</code> when you need to distinguish absence from emptiness. A length method alone supplies no instructions for looping through tags. Loop over <code>cart.tags</code> here.</p>
-<h2>20–28 min · Count the work</h2>
-<p>Write a <code>Tray</code> with a list of synthetic request IDs. Its length counts all requests including repeats. Its string displays only the count and a short caption. Try an empty tray, then add the same request twice. Save <code>str(tray)</code> in a variable, add another request and print both the saved string and the tray. Explain why the counts differ.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe the chain of calls behind printing an empty tray. Why would printing a caption inside its string method and returning nothing break the caller's expectation?</p>
-<p>Save your answer as <code>lesson_029_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Expect <code>Cart count 0 0 False</code>, then <code>Cart count 1 1 True</code>. Printing asks for text, so Python calls <code>__str__</code>. The text needs the cart's length, so <code>len(self)</code> calls <code>__len__</code>. That method asks for the length of a <strong>different</strong> object, the list <code>self.tags</code>. Trace that last step carefully: writing <code>len(self)</code> inside <code>__len__</code> would ask the same question again and again, and Python would stop it with <code>RecursionError</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After two more tags are appended, what does <code>print(cart)</code> show?</p>
+      <span class="opt"><code>Cart count 3</code></span>
+      <span class="opt"><code>Cart count 1</code></span>
+      <span class="opt"><code>['K4', ...]</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Inside <code>__len__</code>, what would <code>return len(self)</code> do?</p>
+      <span class="opt">Call <code>__len__</code> again and again, until Python raises <code>RecursionError</code></span>
+      <span class="opt">Return the number of tags</span>
+      <span class="opt">Return 0</span>
+      
+    </div>
+  <h2>3 · Empty or absent?</h2>
+  <p>Without a custom <code>__bool__</code> method, Python uses the length for a truth check: a length of 0 is false, and anything else is true. So <code>if cart:</code> skips its body for an empty cart, but an empty cart still <strong>exists</strong>. When a variable might hold <code>None</code> instead of a cart, test <code>cart is None</code> to tell absence from emptiness.</p>
+  <p>A length method doesn't let you loop over a cart: <code>for tag in cart:</code> raises <code>TypeError</code>, because <code>Cart</code> gives Python no instructions for looping. Loop over <code>cart.tags</code> instead.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>For an empty cart, what does <code>if cart: print("busy")</code> do?</p>
+      <span class="opt">Prints nothing: an empty cart counts as false</span>
+      <span class="opt">Prints <code>busy</code>, because the cart exists</span>
+      <span class="opt">Raises <code>TypeError</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>cart</code> holds an empty <code>Cart</code>. What is <code>cart is None</code>?</p>
+      <span class="opt"><code>False</code>: an empty cart isn't the same as no cart</span>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>TypeError</code></span>
+      
+    </div>
+  <h2>4 · Worked example: the calls behind the built-ins</h2>
+  <p>This copy of <code>Cart</code> prints a line whenever a dunder method starts. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: watch Python call the dunder methods for you
+class Cart:
+    def __init__(self):
+        self.tags = []
+    def __len__(self):
+        print(&quot;  __len__ runs&quot;)
+        return len(self.tags)
+    def __str__(self):
+        print(&quot;  __str__ runs&quot;)
+        return &quot;Cart count &quot; + str(len(self))
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#object.__len__">Python Data Model · object.__len__</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+cart = Cart()
+print(cart)
+if cart:
+    print(&quot;busy&quot;)
+else:
+    print(&quot;empty&quot;)
+cart.tags.append(&quot;K4&quot;)
+cart.tags.append(&quot;K4&quot;)
+print(len(cart), bool(cart))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Every built-in on the outside became a dunder call on the inside. <code>print</code> asked <code>__str__</code> for text, and <code>__str__</code> asked <code>__len__</code> for the count. <code>if cart:</code> and <code>bool(cart)</code> both asked <code>__len__</code>, because the class has no <code>__bool__</code>. The same tag appended twice counts twice: this length counts entries, repeats included.</p>
+  <p>Now add a <code>__bool__</code> method that prints <code>"  __bool__ runs"</code> and returns <code>True</code>, and predict which lines change before you run it.</p>
+  <h2>5 · Dunder methods on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which method should a <code>Tray</code> class define so that <code>len(tray)</code> works?</p>
+      <span class="opt"><code>__len__</code></span>
+      <span class="opt"><code>len</code></span>
+      <span class="opt"><code>__length__</code></span>
+      
+    </div>
+  <table>
+    <tr><th>You write</th><th>Python calls</th><th>Must return</th></tr>
+    <tr><td><code>print(cart)</code> or <code>str(cart)</code></td><td><code>cart.__str__()</code></td><td>a string</td></tr>
+    <tr><td><code>len(cart)</code></td><td><code>cart.__len__()</code></td><td>a whole number, 0 or more</td></tr>
+    <tr><td><code>if cart:</code> or <code>bool(cart)</code></td><td><code>cart.__bool__()</code> if the class has one, otherwise <code>cart.__len__()</code></td><td><code>True</code> or <code>False</code>, or a length</td></tr>
+    <tr><td><code>cart is None</code></td><td>no method: it checks identity</td><td><code>True</code> only when there is no cart at all</td></tr>
+  </table>
+  <p>The rule for the day: <strong>use the built-ins on the outside and define the dunders on the inside. <code>__str__</code> and <code>__len__</code> must return their answers, and empty isn't the same as <code>None</code>.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>Tray</code> that holds a list of synthetic request IDs. Its length counts every request, repeats included; its string shows only the count and a short caption. Try an empty tray, then add the same request twice. Save <code>str(tray)</code> in a variable, add another request, and print both the saved string and the tray. Why do the counts differ?</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe the chain of calls behind printing an empty tray. Why would printing a caption inside its string method, and returning nothing, break the caller's expectation?</strong> Save your answer to <code>submissions/lesson_029_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entries for <a href="https://docs.python.org/3/reference/datamodel.html#object.__len__"><code>object.__len__</code></a> and <a href="https://docs.python.org/3/reference/datamodel.html#object.__str__"><code>object.__str__</code></a> in the Python data model reference. They're short but formal: read them for what each method must return. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-013 is due <strong>Fri Jan 29, 11:59 p.m. CT</strong>; its <code>__len__</code> and <code>__str__</code> tasks match today's. On Thu Jan 28, finish the pack with <a href="class_030.html">Lesson 030: raising and catching exceptions</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/reference/datamodel.html#object.__len__">Python Data Model · object.__len__</a></p>
+</div>
+
+
+</body></html>
