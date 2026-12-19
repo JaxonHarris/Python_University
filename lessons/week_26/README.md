@@ -6,6 +6,10 @@ Meridian Library has several receipt providers. The public call must stay predic
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Tue Apr 6 | [L076 · Check an interface contract](class_076.html) | [Print](lesson_076_printable.html) | [Runtime-checkable protocols](https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable) |
@@ -26,6 +30,6 @@ Read [ABC registration](https://docs.python.org/3.12/library/abc.html#abc.ABCMet
 |---|---|---|
 | Fri Apr 9 by 11:59 p.m. CT | [HW-029 · Receipt chain](hw_029.py) | 30 minutes, open-book |
 | Sat Jun 26 | [Lab · Meridian formatter factory](lab_week_26.py) | Flexible 60–90 minutes, open-book |
-| Sat Jun 26 after the lab | [Quiz · 10 questions](quiz_week_26.md) | 30 minutes, timed, closed-book |
+| Sat Jun 26 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_26.html) ([paper copy](quiz_week_26.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, draw the path from a class definition to a later factory call. Use the [12-card deck](flashcards_week_26.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

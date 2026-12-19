@@ -19,18 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L075 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L075 · Design a lazy module interface</h1>
-<p>Monday, Apr 05, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A small public surface</h2>
-<p>Meridian’s package exposes a status and a catalog summary. The summary costs work to compute. Recall the difference between a bare name and a qualified attribute. Today you will design a discoverable public interface that builds one value on demand and signals unknown names correctly.</p>
-<h2>3–9 min · Three different questions</h2>
-<p>A package’s __init__.py can import selected names and declare <code>__all__</code> to specify exports for wildcard imports. Each listed name must be available when requested. Ordinary clients should prefer explicit imports. A name omitted from the list can still be accessible directly. Export declarations cannot enforce confidentiality.</p>
-<p>When ordinary lookup of a module attribute fails, Python can call a module-level <code>__getattr__</code> with the missing name. A separate zero-argument <code>__dir__</code> can suggest names for discovery. A bare global lookup inside the module bypasses that attribute fallback. Listing a name does not produce its value.</p>
-<h2>9–16 min · Trace a lazy attribute</h2>
-<p>This module exists only in memory. ModuleType gives us a module object without creating files. Predict the first result and how many builds happen across the two reads. Both hooks are ordinary functions assigned to the module.</p>
+<div>
+  <p>Python University · Pack 25 · Lesson 075 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 075: Design a lazy module interface</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_075_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Apr 5, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 031 (importing a module), Lesson 074 (scopes and deferred imports) and Lesson 073 (slots and conversion hooks). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell apart three module features: the export list <code>__all__</code>, a module <code>__dir__</code> and a module <code>__getattr__</code>.</li>
+    <li>Build a module attribute on first access and store it, so the second read does no work.</li>
+    <li>Choose an observation, such as <code>vars(module)</code>, that does not trigger the build you're trying to watch.</li>
+    <li>Explain why a wildcard import or <code>hasattr</code> can build an expensive value.</li>
+    <li>Decide when a cached value is stale, and refresh it by deleting it.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 074, a function reads <code>zone</code> on the line before <code>zone = "desk"</code>. What exception is raised, and why? Which declaration lets an inner function advance a counter that belongs to its enclosing function?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: a small public surface</h2>
+  <p>Each Meridian branch gets a small Python module that callers use like this: <code>desk.status</code> says whether the branch is open, and <code>desk.summary</code> describes its catalog. The status is cheap. The summary costs real work, because it has to look through every book code at the branch, and most callers never ask for it.</p>
+  <p>Lesson 074 showed that a bare name such as <code>zone</code> is looked up through scopes. Today's names are <strong>qualified</strong>: <code>desk.summary</code> is an attribute read on a module object, and a module can take part in that read. You'll design an interface that lists its public names, builds the summary only when someone asks for it, and still reports a misspelled name as an error.</p>
+  <h2>1 · Three different questions</h2>
+  <p>A module answers three separate questions, and each one has its own tool:</p>
+  <ul>
+    <li><strong>What does <code>from desk import *</code> copy?</strong> The list <code>__all__</code>. If a module defines it, a wildcard import copies exactly the names listed, and every listed name must be available when the import asks for it. A name <strong>left out</strong> of <code>__all__</code> is still an ordinary attribute: <code>desk.helper</code> works as usual. <code>__all__</code> is a promise about wildcard imports, not a lock, so it can't keep anything confidential.</li>
+    <li><strong>What does <code>dir(desk)</code> show?</strong> A module-level <code>__dir__</code> function, taking <strong>no</strong> arguments, can return the list of names to show for discovery. Listing a name does not produce its value.</li>
+    <li><strong>What happens when <code>desk.summary</code> isn't there?</strong> When ordinary lookup of a module attribute fails, Python calls a module-level <code>__getattr__</code> with the missing name, a string. It either returns a value or raises <code>AttributeError</code>.</li>
+  </ul>
+  <p>Both hooks are plain functions stored <strong>in the module</strong>. Neither receives a <code>self</code> argument: <code>__getattr__</code> gets only the name, and <code>__dir__</code> gets nothing.</p>
+  <p>The fallback applies to <strong>attribute</strong> reads from outside, such as <code>desk.summary</code> or <code>getattr(desk, "summary")</code>. Code inside the module that uses the bare global name <code>summary</code> doesn't go through attribute access, so it gets a <code>NameError</code>, not the hook. Ordinary clients should prefer explicit imports, such as <code>from desk import status</code>, over wildcards.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A module defines <code>helper</code> normally but leaves it out of <code>__all__</code>. What does <code>desk.helper</code> give?</p>
+      <span class="opt"><code>AttributeError</code>, because <code>helper</code> isn't exported</span>
+      <span class="opt"><code>None</code></span>
+      <span class="opt">The <code>helper</code> function: <code>__all__</code> only controls wildcard imports</span>
+      
+    </div>
+    <div class="q">
+      <p><code>desk.__dir__</code> returns <code>["status", "summary"]</code>, and <code>summary</code> hasn't been built. Does <code>dir(desk)</code> build it?</p>
+      <span class="opt">Yes: <code>dir</code> reads every name it lists</span>
+      <span class="opt">No: listing a name and producing its value are separate hooks</span>
+      <span class="opt">No, but it raises <code>AttributeError</code> for <code>summary</code></span>
+      
+    </div>
+  <h2>2 · Trace a lazy attribute</h2>
+  <p>This module exists only in memory. ModuleType gives us a module object without creating files. Predict the first result and how many builds happen across the two reads. Both hooks are ordinary functions assigned to the module.</p>
 <pre>from types import ModuleType
 desk = ModuleType("desk")
 desk.status = "open"
@@ -46,18 +87,148 @@ desk.__getattr__ = missing
 desk.__dir__ = lambda: list(desk.__all__)
 print(dir(desk), events)
 print(desk.summary, desk.summary, events)</pre>
-<p>The directory includes both names without computing the summary. The first read assigns the result to an ordinary attribute. The second read finds that value and bypasses missing. The module hook accepts only the name. It does not receive an automatic self argument.</p>
-<h2>16–22 min · Choose an observation</h2>
-<p>Before the first read, compare <code>hasattr(desk, "summary")</code> with testing whether the string summary occurs in <code>vars(desk)</code>. The former attempts an attribute read and can cause work. The latter inspects the existing namespace. Which observation preserves a cold cache? Explain why a spelling error should raise AttributeError rather than returning a generic result.</p>
-<p>A wildcard import can request every name listed in __all__, including an expensive one. A custom directory listing alone cannot prevent this. Describe how an explicit import of status changes the work needed at startup.</p>
-<h2>22–28 min · Decide when to refresh</h2>
-<p>Adapt the example so a synthetic count changes after the first read. Observe the cached value. On paper or in a scratch copy, delete the stored summary attribute, then read it again. Count the builds and describe when a production system should invalidate its cached result.</p>
-<p>Add a second module with an independent event list. Predict what could go wrong if both missing-name functions write to the first module. Design a test using two different counts.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the separate roles of the export list, directory hook and missing-attribute hook. Which observation could verify that merely listing names leaves a catalog unbuilt?</p>
-<p>Save your answer as <code>lesson_075_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The first line prints <code>['status', 'summary'] []</code>. <code>dir(desk)</code> called the module's <code>__dir__</code>, which returned a copy of <code>__all__</code>, and nothing was built. <code>list(...)</code> makes a fresh list each time, so a caller who changes the result can't change <code>__all__</code>.</p>
+  <p>The second line prints <code>3 titles 3 titles ['built']</code>: <strong>one</strong> build for two reads. The first <code>desk.summary</code> finds no such attribute, so Python calls <code>missing("summary")</code>. That function records the build, stores the result as an <strong>ordinary</strong> attribute and returns it. The second read finds that stored attribute and never reaches <code>missing</code>. The hook only runs when normal lookup fails.</p>
+  <p>Any other name, such as <code>desk.sumary</code>, reaches the first <code>if</code> and raises <code>AttributeError</code>. That matters: <code>hasattr</code>, <code>getattr(desk, name, default)</code> and the import system all rely on <code>AttributeError</code> meaning "no such attribute". A hook that returned a generic value for every unknown name would hide spelling mistakes, and would make every <code>hasattr</code> check say <code>True</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After the two reads, how many times has <code>missing</code> run?</p>
+      <span class="opt">Twice, once per read</span>
+      <span class="opt">Once: the second read finds the stored attribute</span>
+      <span class="opt">Never: <code>__dir__</code> already built it</span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>desk.sumary</code>, with the typo, do?</p>
+      <span class="opt">Returns <code>"3 titles"</code>, because the hook handles missing names</span>
+      <span class="opt">Raises <code>AttributeError</code></span>
+      <span class="opt">Returns <code>None</code></span>
+      
+    </div>
+  <h2>3 · Choose an observation</h2>
+  <p>You want to test that nothing has been built yet. How you <strong>look</strong> matters:</p>
+  <ul>
+    <li><code>hasattr(desk, "summary")</code> really reads the attribute, and turns an <code>AttributeError</code> into <code>False</code>. On a cold module the read reaches <code>missing</code>, so checking for the summary <strong>builds</strong> it.</li>
+    <li><code>"summary" in vars(desk)</code> looks in the module's namespace dictionary and never calls the hook. It's the observation that keeps a cold cache cold.</li>
+  </ul>
+  <p>Imports are attribute reads too. <code>from desk import status</code> reads only <code>status</code>. <code>from desk import *</code> reads <strong>every</strong> name in <code>__all__</code>, including the expensive one, and a custom <code>__dir__</code> can't prevent that. The runbox registers the in-memory module in <code>sys.modules</code> so that the import statements can find it. Predict all four lines.</p>
+    <div>
+      <pre># Which observations and imports build the summary?
+import sys
+from types import ModuleType
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access">Python 3.12 · Customizing module attribute access</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+desk = ModuleType(&quot;desk&quot;)
+desk.status = &quot;open&quot;
+desk.__all__ = [&quot;status&quot;, &quot;summary&quot;]
+events = []
+def missing(name):
+    if name != &quot;summary&quot;:
+        raise AttributeError(name)
+    events.append(&quot;built&quot;)
+    desk.summary = &quot;3 titles&quot;
+    return desk.summary
+desk.__getattr__ = missing
+
+print(&quot;summary&quot; in vars(desk), events)
+sys.modules[&quot;desk&quot;] = desk
+from desk import status
+print(status, events)
+names = {}
+exec(&quot;from desk import *&quot;, names)
+print(sorted(k for k in names if k != &quot;__builtins__&quot;), events)
+del desk.summary
+print(hasattr(desk, &quot;summary&quot;), events)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Looking in <code>vars</code> and the explicit import of <code>status</code> build nothing. The wildcard import copies both listed names, so it builds the summary. After <code>del desk.summary</code> the cache is empty again, and <code>hasattr</code> answers <code>True</code>, but only by building a second time.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which check tells you whether <code>summary</code> is cached, without building it?</p>
+      <span class="opt"><code>"summary" in vars(desk)</code></span>
+      <span class="opt"><code>hasattr(desk, "summary")</code></span>
+      <span class="opt"><code>"summary" in dir(desk)</code></span>
+      
+    </div>
+  <h2>4 · Worked example: when the cache goes stale</h2>
+  <p>In the lab, each branch module is made by a function, and the summary counts the <strong>distinct</strong> book codes in a list that grows when deliveries arrive. Read <code>make_branch</code> and predict the five lines, paying attention to the third.</p>
+    <div>
+      <pre># Worked example: a lazy summary, a stale read and a refresh
+from types import ModuleType
+
+def make_branch(name, codes, events):
+    branch = ModuleType(name)
+    branch.status = &quot;open&quot;
+    branch.__all__ = [&quot;status&quot;, &quot;summary&quot;]
+    def missing(attr):
+        if attr != &quot;summary&quot;:
+            raise AttributeError(f&quot;module {name!r} has no attribute {attr!r}&quot;)
+        events.append(&quot;built&quot;)
+        branch.summary = f&quot;{name}/{len(set(codes))}&quot;
+        return branch.summary
+    branch.__getattr__ = missing
+    branch.__dir__ = lambda: list(branch.__all__)
+    return branch
+
+codes = [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;]
+events = []
+bay = make_branch(&quot;Bay&quot;, codes, events)
+print(dir(bay), &quot;summary&quot; in vars(bay), events)
+print(bay.summary, bay.summary, events)
+codes.append(&quot;C&quot;)
+print(bay.summary, events)
+del bay.summary
+print(bay.summary, events)
+try:
+    bay.sumary
+except AttributeError as error:
+    print(&quot;AttributeError:&quot;, error)</pre>
+      <div> </div>
+      
+    </div>
+  <p>The codes hold two distinct values, so the first build gives <code>Bay/2</code>. When a delivery adds <code>C</code>, the summary is <strong>stale</strong>: ordinary lookup finds the stored <code>Bay/2</code> and the hook never runs, so nothing notices the new code. Deleting the stored attribute <strong>invalidates</strong> the cache, and the next read rebuilds <code>Bay/3</code>. The typo still raises <code>AttributeError</code>, now with a message in the same style as Python's own.</p>
+  <p>Notice that <code>missing</code> reaches <code>name</code>, <code>codes</code>, <code>events</code> and <code>branch</code> through the enclosing scope of <code>make_branch</code>: that's Lesson 074's closure at work. Each call to <code>make_branch</code> gives a new module with its <strong>own</strong> hook. If a second module's hook wrote to the first module instead, the second branch would rebuild on every read, and the first could show the wrong branch's summary.</p>
+  <p>Who should invalidate? The code that <strong>accepts</strong> a delivery knows the data changed, so it should delete the summary right after the change, or follow a stated refresh policy, such as rebuilding at most once a minute. Now remove <code>del bay.summary</code>, and predict the fourth line before you run it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In <code>make_branch</code>, why does <code>bay.summary</code> grow from <code>Bay/2</code> to <code>Bay/3</code> only after <code>del bay.summary</code>?</p>
+      <span class="opt"><code>len(set(codes))</code> was computed when <code>make_branch</code> ran</span>
+      <span class="opt">The hook reads <code>codes</code> again, but only runs once the stored attribute is gone</span>
+      <span class="opt"><code>codes.append</code> makes a new list that the hook can't see until it is deleted</span>
+      
+    </div>
+  <h2>5 · Module hooks on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A new record arrives after <code>summary</code> was built. Why does the next <code>desk.summary</code> still give the old value?</p>
+      <span class="opt"><code>__getattr__</code> caches its last return value automatically</span>
+      <span class="opt"><code>__dir__</code> keeps a copy of every listed value</span>
+      <span class="opt">Ordinary lookup finds the stored attribute, so the hook never runs again</span>
+      
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it does</th></tr>
+    <tr><td><code>__all__ = ["status", "summary"]</code></td><td>the names a wildcard import copies; it hides nothing</td></tr>
+    <tr><td><code>def __dir__():</code></td><td>the names <code>dir(module)</code> shows; builds nothing</td></tr>
+    <tr><td><code>def __getattr__(name):</code></td><td>runs only when ordinary lookup fails; returns a value or raises <code>AttributeError</code></td></tr>
+    <tr><td><code>module.summary = value</code> inside the hook</td><td>stores the result, so later reads skip the hook</td></tr>
+    <tr><td><code>"summary" in vars(module)</code></td><td>checks the cache without building</td></tr>
+    <tr><td><code>hasattr(module, "summary")</code></td><td>reads the attribute, so it can build</td></tr>
+    <tr><td><code>del module.summary</code></td><td>invalidates; the next read rebuilds</td></tr>
+  </table>
+  <p>The rule for the day: <strong><code>__all__</code> says what a wildcard copies, <code>__dir__</code> says what to show, and <code>__getattr__</code> supplies what's missing. Store an expensive value once, observe it with <code>vars</code>, and delete it when its data changes.</strong></p>
+  <p><strong>Independent practice</strong> Make two branch modules with <code>make_branch</code>, each with its own codes and its own events list, for example <code>["A", "B"]</code> and <code>["K"]</code>. Read each summary twice and check both events lists. Then write <code>invalidate(module)</code> that removes only a cached summary, does nothing when no summary is cached, and never triggers a build. Test it before any read, after a read, and twice in a row.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain the separate roles of the export list, the directory hook and the missing-attribute hook. Which observation could verify that merely listing names leaves a catalog unbuilt?</strong> Save your answer to <code>submissions/lesson_075_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access">Customizing module attribute access</a> in the Python data model. Find what a module <code>__getattr__</code> must raise, and the sentence that says when it is called. Pairs with Sections 1, 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-028, the shelf label protocol, is due <strong>Tue Apr 6, 11:59 p.m. CT</strong>. The Pack 25 lab, Meridian branch modules, and the Pack 25 quiz are on <strong>Sat Jun 12</strong>. Pack 26 starts on Tue Apr 6 with <a href="../week_26/class_076.html">Lesson 076: check an interface contract</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access">Python 3.12 · Customizing module attribute access</a></p>
+</div>
+
+
+</body></html>

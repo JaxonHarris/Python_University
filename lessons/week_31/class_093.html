@@ -1,31 +1,118 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L093 · Limit the public response</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L093 · Limit the public response</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 31</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L093 · Limit the public response</h1>
-<p>Thursday, Apr 29, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · A new field appears</h2>
-<p>A supplier adds a staff note to each branch record. No one edits the public display. Could the note appear in tomorrow’s feed? Today you will design a response whose field set stays fixed when the source grows.</p>
-<h2>3–9 min · Work back from the decision</h2>
-<p>A visitor deciding where to go needs a branch label and an availability signal. Internal counts and staff remarks serve other purposes. A public contract states the exact fields, their types, allowed values and failure behavior. Use a trusted branch directory for labels. Choose status from a fixed vocabulary. A field with a safe name can still contain an inappropriate value.</p>
-<p>Asking the reader for fewer fields reduces how much data enters the service. Building a narrow reply reduces how much leaves it. Check the logs and error path separately.</p>
-<h2>9–16 min · Predict the projection</h2>
-<p>Here the source supplies a validated Boolean. Predict the public keys after the supplier adds a field. Then decide what happens to the original record when the reply changes.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 31 · Lesson 093 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 093: Limit the public response</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_093_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Apr 29, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 092 (injecting a branch reader), Lesson 091 (separating decisions from delivery) and Lesson 035 (repeatable tests). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Work back from a visitor's decision to the smallest public reply that supports it.</li>
+    <li>Write a public contract: exact fields, their types, allowed values and failure behaviour.</li>
+    <li>Build a reply from approved fields, instead of copying a row and deleting what you don't want.</li>
+    <li>Write a test that catches an extra key <strong>and</strong> a bad value, not just a missing key.</li>
+    <li>Keep logs and error paths as narrow as the public reply.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;unknown&quot;, &quot;yes|record|still|included|count|three|3|call_args&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 092, a mock with <code>side_effect=[0, TimeoutError(), 2]</code> served the requests Bay, Hill and Bay. What did the Hill request show, and was that call recorded in <code>call_args_list</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The second request showed <strong><code>unknown</code></strong>: the mock <strong>raised</strong> <code>TimeoutError</code> on its second call, and <code>status</code> caught it. That call was still <strong>recorded</strong>, so <code>call_args_list</code> held all three calls, <code>call("Bay"), call("Hill"), call("Bay")</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a new field appears</h2>
+  <p>A supplier adds a staff note to each branch record, such as <code>"inventory"</code> or <code>"staff at lunch"</code>. Nobody edits the public display. Could that note appear on tomorrow's public feed? Write <em>yes</em>, <em>no</em> or <em>it depends</em>, and say what it depends on.</p>
+  <p>It depends on <strong>how the reply is built</strong>. If the presenter copies the record and passes it on, the note goes out the moment it arrives. If the presenter builds a new reply from a fixed list of fields, the note can't get out, however much the source grows. Today you'll design that second kind of reply.</p>
+  <h2>1 · Work back from the decision</h2>
+  <p>A visitor deciding where to go needs two things: a <strong>branch label</strong> and an <strong>availability signal</strong>. Internal counts and staff remarks serve other people for other purposes, so they stay inside.</p>
+  <p>Write the <strong>public contract</strong> down:</p>
+  <ul>
+    <li><code>branch</code>: a string, taken from a trusted branch directory, never from free text in the record.</li>
+    <li><code>state</code>: one value from a fixed vocabulary. In today's example that's <code>"open"</code> or <code>"closed"</code>.</li>
+    <li>Exactly these two keys, nothing more.</li>
+    <li>Failure behaviour: if the source value is invalid, raise an error so the caller can show a safe fallback.</li>
+  </ul>
+  <p>A field with a safe <strong>name</strong> can still carry an inappropriate <strong>value</strong>: a <code>state</code> of <code>"open, staff at lunch"</code> has the right key and the wrong content. So a contract constrains values as well as names.</p>
+  <p>Two separate controls limit exposure. Asking the reader for fewer fields reduces how much data <strong>enters</strong> the service. Building a narrow reply reduces how much <strong>leaves</strong> it. Neither one covers the logs or the error path, so check those separately.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>The presenter copies the whole row and then removes <code>note</code>. Tomorrow the supplier adds <code>audit_tag</code>. What happens?</p>
+      <span class="opt">Nothing: <code>audit_tag</code> isn't a note, so the display ignores it</span>
+      <span class="opt">The presenter raises <code>KeyError</code> on the unknown field</span>
+      <span class="opt" data-correct="1"><code>audit_tag</code> is copied into the public reply too</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which reply breaks the contract even though its keys are exactly <code>branch</code> and <code>state</code>?</p>
+      <span class="opt"><code>{"branch": "Bay", "state": "closed"}</code></span>
+      <span class="opt" data-correct="1"><code>{"branch": "Bay", "state": "open, staff at lunch"}</code></span>
+      <span class="opt"><code>{"branch": "Hill", "state": "open"}</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Predict the projection</h2>
+  <p>Here the source supplies a validated Boolean. Predict the public keys after the supplier adds a field. Then decide what happens to the original record when the reply changes.</p>
 <pre>def sign(label, row):
     flag = row["open"]
     if type(flag) is not bool:
@@ -38,41 +125,240 @@ reply = sign("Bay", raw)
 print(sorted(reply), reply["state"])
 reply["state"] = "pending"
 print(raw["open"])</pre>
-<p>The keys are branch and state. The display first says open. Editing the new dictionary leaves the source flag True. All selected values here are immutable. A new outer dictionary can still share a nested mutable object if you include one.</p>
-<h2>16–22 min · Break a weak test</h2>
-<p>A test checks that the reply contains branch and state. Add a third key in a paper copy and see why that test still passes. Compare the entire dictionary to the expected response instead. Now put a staff remark inside state. Which check would catch this second mistake if you checked only the exact set of keys?</p>
-<h2>22–28 min · Review the whole path</h2>
-<p>Draw two paths from a snapshot to a visitor. One succeeds. One times out. For each, specify fields sent to the display, retained for diagnosis and discarded. A manager asks for the full record on every error. Offer a smaller diagnostic signal and identify one investigation it cannot support.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write one test for an unexpected source field and one for a value of the wrong type. Say which risk remains even if both tests pass.</p>
-<p>Save your answer as <code>lesson_093_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python 3.12 · Dictionary operations</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_093_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>It prints <code>['branch', 'state'] open</code> and then <code>True</code>. The <code>internal</code> field never reaches the reply, because <code>sign</code> builds a <strong>new</strong> dictionary from two chosen values: a trusted label and a word picked by the flag. Whatever else the row holds is ignored. This is a <strong>projection</strong>: select the fields you need, rather than delete the ones you don't.</p>
+  <p>Changing <code>reply["state"]</code> changes only the new dictionary, so <code>raw["open"]</code> is still <code>True</code>. All the selected values here are immutable strings. Be careful if you ever include a mutable value: a new outer dictionary can still <strong>share</strong> a nested list. If <code>reply = {"hours": row["hours"]}</code>, then <code>reply["hours"].append(20)</code> changes <code>row["hours"]</code> as well, because both dictionaries refer to the same list.</p>
+  <p>The exact check <code>type(flag) is not bool</code> matters too: a source that sends <code>1</code> or <code>"yes"</code> is rejected, rather than turned into <code>"open"</code> by truthiness.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>sign("Bay", {"open": 1})</code> do?</p>
+      <span class="opt">Returns <code>{"branch": "Bay", "state": "open"}</code>, because <code>1</code> is truthy</span>
+      <span class="opt" data-correct="1">Raises <code>ValueError("invalid flag")</code>: <code>type(1)</code> is <code>int</code>, not <code>bool</code></span>
+      <span class="opt">Returns <code>{"branch": "Bay", "state": "closed"}</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p><code>row = {"open": True, "hours": [9, 17]}</code> and <code>reply = {"hours": row["hours"]}</code>. After <code>reply["hours"].append(20)</code>, what is <code>row["hours"]</code>?</p>
+      <span class="opt"><code>[9, 17]</code>: the reply is a new dictionary</span>
+      <span class="opt"><code>[9, 17, 20, 20]</code></span>
+      <span class="opt" data-correct="1"><code>[9, 17, 20]</code>: both dictionaries hold the same list</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Break a weak test</h2>
+  <p>A colleague's test checks that the reply <strong>contains</strong> <code>branch</code> and <code>state</code>. In a paper copy of <code>sign</code>, add a third key, <code>"note": row["note"]</code>. The test still passes, because "contains" says nothing about <strong>extra</strong> keys. Comparing the entire dictionary to the expected reply catches it: <code>{"branch": "Bay", "state": "open", "note": "inventory"}</code> is not equal to <code>{"branch": "Bay", "state": "open"}</code>.</p>
+  <p>Now make a different mistake: put a staff remark <strong>inside</strong> <code>state</code>. A test that checks only the exact set of keys passes, because the keys are still exactly <code>branch</code> and <code>state</code>. To catch it, check the value too: either compare the whole reply with the expected one, or require <code>reply["state"] in {"open", "closed"}</code>.</p>
+  <p>Then review the whole path from a snapshot to a visitor, for success and for a timeout:</p>
+  <table>
+    <tr><th>Path</th><th>Sent to the display</th><th>Kept for diagnosis</th><th>Discarded</th></tr>
+    <tr><td>success</td><td><code>branch</code>, <code>state</code></td><td>nothing extra needed</td><td>note, internal fields</td></tr>
+    <tr><td>timeout</td><td><code>branch</code>, <code>state: "unknown"</code></td><td>branch code, error category, time</td><td>the raw row</td></tr>
+  </table>
+  <p>A manager asks for the <strong>full record</strong> on every error. Offer a smaller diagnostic signal instead: the branch code, the error type and the short reason. Be honest about the cost. That signal can't support an investigation that needs the raw value, such as finding out exactly what malformed text the supplier sent. That case needs a separate, approved process, not a habit of logging every row.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A reply has exactly the keys <code>branch</code> and <code>state</code>, with a staff note in <code>state</code>. Which additional check catches it?</p>
+      <span class="opt"><code>set(reply) == {"branch", "state"}</code></span>
+      <span class="opt"><code>"state" in reply</code></span>
+      <span class="opt" data-correct="1"><code>reply["state"] in {"open", "closed"}</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>The public reply is minimal, but every error logs the raw row. What exposure remains?</p>
+      <span class="opt" data-correct="1">The logs keep staff notes and internal fields that the reply leaves out</span>
+      <span class="opt">None: visitors never see the logs, so nothing is exposed</span>
+      <span class="opt">Only the branch label, which is public anyway</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: copy-and-remove versus build-from-approved</h2>
+  <p>The first two lines compare a presenter that copies the row and removes <code>note</code> with today's <code>sign</code>, after the supplier adds <code>audit_tag</code>. The next four run four checks against a reply with a remark inside <code>state</code>. The last line shows a small diagnostic for a bad flag. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: copy-and-remove versus build-from-approved
+STATES = {"open", "closed"}
+
+def copy_minus_note(label, row):
+    reply = dict(row)
+    reply.pop("note", None)
+    reply["branch"] = label
+    return reply
+
+def sign(label, row):
+    flag = row["open"]
+    if type(flag) is not bool:
+        raise ValueError("invalid flag")
+    return {"branch": label, "state": "open" if flag else "closed"}
+
+raw = {"open": True, "note": "inventory", "audit_tag": "K-17"}
+print(sorted(copy_minus_note("Bay", raw)))
+print(sorted(sign("Bay", raw)))
+
+bad = {"branch": "Bay", "state": "open, staff at lunch"}
+print("branch" in bad and "state" in bad)           # required keys present
+print(set(bad) == {"branch", "state"})              # exact key set
+print(bad["state"] in STATES)                       # approved vocabulary
+print(bad == {"branch": "Bay", "state": "open"})    # whole expected reply
+
+def diagnose(code, error):
+    # A small internal signal: no raw row, no staff note
+    return {"branch": code, "error": type(error).__name__, "reason": str(error)}
+
+try:
+    sign("Hill", {"open": "yes", "note": "staff only"})
+except ValueError as error:
+    print(diagnose("Hill", error))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The copy-and-remove presenter leaks <code>audit_tag</code> and even the internal <code>open</code> flag: removing known fields can't protect you from fields that don't exist yet. <code>sign</code> sends exactly <code>branch</code> and <code>state</code>, whatever arrives.</p>
+  <p>Against the bad reply, the "required keys present" test and the exact-key-set test both print <code>True</code>, so they would pass. Only the vocabulary check and the whole-reply comparison print <code>False</code> and catch the staff remark.</p>
+  <p>The diagnostic carries the branch code, the error type and the reason, and nothing from the row: the staff note <code>"staff only"</code> is not in it.</p>
+  <p>Now add <code>"note": row["note"]</code> to the dictionary that <code>sign</code> returns, and predict which of the first two lines changes.</p>
+  <h2>5 · Public replies on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>Which test catches both an extra key and a bad value in the reply?</p>
+      <span class="opt"><code>assertIn("state", reply)</code></span>
+      <span class="opt"><code>assertEqual(set(reply), {"branch", "state"})</code></span>
+      <span class="opt" data-correct="1"><code>assertEqual(reply, {"branch": "Bay", "state": "open"})</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Code or idea</th><th>What it does</th></tr>
+    <tr><td><code>{"branch": label, "state": word}</code></td><td>builds a reply from approved fields only</td></tr>
+    <tr><td><code>dict(row)</code> then <code>pop("note")</code></td><td>copies everything else, including future fields</td></tr>
+    <tr><td><code>set(reply) == {...}</code></td><td>checks key names, not values</td></tr>
+    <tr><td><code>reply["state"] in STATES</code></td><td>checks the value against a fixed vocabulary</td></tr>
+    <tr><td><code>reply == expected</code></td><td>checks keys and values together</td></tr>
+    <tr><td>a small diagnostic</td><td>branch code and error category, not the raw row</td></tr>
+  </table>
+  <p>The rule for the day: <strong>build the public reply from an approved list of fields and values, test it whole, and keep the logs as narrow as the reply.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>unittest</code> test class for <code>sign</code> with three tests: a source row with an unexpected field (the reply must equal the expected dictionary exactly), a flag of the wrong type such as <code>"yes"</code> (use <code>assertRaises(ValueError)</code>), and a closed branch. Then add a function <code>diagnose(code, error)</code> like the worked example's, and a test that its result contains no value from the source row.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write one test for an unexpected source field and one for a value of the wrong type. Say which risk remains even if both tests pass.</strong> Save your answer to <code>submissions/lesson_093_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Dictionary operations</a> in the standard types reference. Find <code>dict(other)</code>, <code>pop(key, default)</code>, <code>key in d</code> and the sentence on when two dictionaries compare equal. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-034, the room display policy, is due <strong>Fri Apr 30, 11:59 p.m. CT</strong>. The Pack 31 lab, a branch availability service, is on <strong>Sat Jul 31</strong>, followed by the Pack 31 quiz on <strong>Sat Jul 31</strong>. Pack 32 starts on Fri Apr 30 with <a href="../week_32/class_094.html">Lesson 094: recognize a feed version</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python 3.12 · Dictionary operations</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "093";
+  const traces = ["['audit_tag', 'branch', 'open']\n['branch', 'state']\nTrue\nTrue\nFalse\nFalse\n{'branch': 'Hill', 'error': 'ValueError', 'reason': 'invalid flag'}\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L093", "at": 93, "total": 147, "pack": 31, "guide": "lessons/week_31/README.md", "prev": {"short": "L092", "title": "L092 · Inject a branch reader", "path": "lessons/week_31/class_092.html"}, "next": {"short": "L094", "title": "L094 · Recognize a feed version", "path": "lessons/week_32/class_094.html"}, "task": {"short": "Homework HW-034", "path": "lessons/week_31/hw_034.py"}} replaced by that lesson's place in the course. */

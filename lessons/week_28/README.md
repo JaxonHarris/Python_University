@@ -6,6 +6,10 @@ Meridian Library receives copy counts and reviews a proposed release. Bring JSON
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Wed Apr 14 | [L082 · Validate a record before storage](class_082.html) | [Print](lesson_082_printable.html) | [Bind values with placeholders](https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries) |
@@ -39,6 +43,6 @@ Checked Dec 17, 2026. Use these sections for further reading.
 |---|---|---|
 | Mon Apr 19 by 11:59 p.m. CT | [HW-031 · Branch count validation](hw_031.py) | 30 minutes, open-book |
 | Sat Jul 10 | [Lab · Meridian release evidence review](lab_week_28.py) | Flexible 60–90 minutes, open-book |
-| Sat Jul 10 after the lab | [Quiz · 10 questions](quiz_week_28.md) | 30 minutes, timed, closed-book |
+| Sat Jul 10 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_28.html) ([paper copy](quiz_week_28.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, explain the difference between a clean result and an incomplete check. Use the [12-card deck](flashcards_week_28.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

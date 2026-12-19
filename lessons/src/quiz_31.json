@@ -1,0 +1,249 @@
+{
+ "pack": 31,
+ "title": "Design a branch availability service",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Policy boundaries": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Injected readers": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Public responses": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Separating the decision",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Which part changes",
+     "prompt": "A display switches from a file to a memory table with the same data contract. Which component changes first: the reader, the policy or the presenter?",
+     "parts": [
+      {
+       "label": "Component",
+       "check": "patterns",
+       "patterns": [
+        "reader"
+       ],
+       "sample": "The reader"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "The reader. The policy still receives the same values, so only the part that obtains the snapshot changes."
+    },
+    {
+     "id": "Q2",
+     "title": "A hidden clock",
+     "prompt": "A rule reads today's date from a global clock. What input could make yesterday's decision reproducible?",
+     "parts": [
+      {
+       "label": "Input",
+       "check": "patterns",
+       "patterns": [
+        "date|day|clock|time"
+       ],
+       "sample": "the effective date, passed as an argument"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "Supply the effective date explicitly, as an argument. A global clock changes between runs, so the same call gives different answers on different days."
+    },
+    {
+     "id": "Q3",
+     "title": "False as a count",
+     "prompt": "Why can a comparison against zero accept `False` as a count? Which check keeps it out?",
+     "parts": [
+      {
+       "label": "Why",
+       "check": "patterns",
+       "patterns": [
+        "bool|subclass|int|equal|== ?0|zero"
+       ],
+       "sample": "bool is a subclass of int, so False == 0"
+      },
+      {
+       "label": "Check that keeps it out",
+       "check": "patterns",
+       "patterns": [
+        "type|exact"
+       ],
+       "sample": "type(n) is not int"
+      },
+      {
+       "label": "Explain",
+       "explain": true
+      }
+     ],
+     "model": "`bool` is a subclass of `int` and `False` compares equal to zero, so `0 <= False` is true. Check the exact type, `type(n) is int`, for this contract."
+    }
+   ]
+  },
+  {
+   "title": "Injecting a reader",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Calling too early",
+     "prompt": "What changes when you pass `reader()` in place of `reader` to the service?",
+     "parts": [
+      {
+       "label": "What changes",
+       "check": "patterns",
+       "patterns": [
+        "call|run|result|immediate|now|value"
+       ],
+       "sample": "reader is called immediately and its result is passed"
+      },
+      {
+       "label": "Why that breaks the service",
+       "explain": true
+      }
+     ],
+     "model": "The call happens immediately, before the service starts, and the service receives its result. That result, such as a number, lacks the callable interface the service expects, and a timeout would be raised outside the service's `try`."
+    },
+    {
+     "id": "Q5",
+     "title": "A side effect list",
+     "prompt": "A mock has side effects `[1, TimeoutError()]`. What does its second call do?",
+     "code": "from unittest.mock import Mock\n\nsource = Mock(side_effect=[1, TimeoutError()])\nsource(\"Bay\")\nsource(\"Hill\")",
+     "parts": [
+      {
+       "label": "Second call",
+       "check": "patterns",
+       "patterns": [
+        "timeouterror|timeout"
+       ],
+       "sample": "It raises TimeoutError"
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "It raises `TimeoutError`. Each call consumes the next entry, and an exception instance in the sequence is raised instead of returned."
+    },
+    {
+     "id": "Q6",
+     "title": "A fake that ignores its argument",
+     "prompt": "A fake always returns 2. Could a test of the returned label detect a wrong branch argument?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "exact",
+       "accept": [
+        "No"
+       ]
+      },
+      {
+       "label": "Reason, and what to check instead",
+       "explain": true
+      }
+     ],
+     "model": "No. The fake ignores the argument, so every branch gives the same label. Check the recorded calls (`call_args_list`) or make the fake's result vary by branch."
+    },
+    {
+     "id": "Q7",
+     "title": "Translating a KeyError",
+     "prompt": "Should an unexpected `KeyError` be translated into a timeout by a timeout handler?",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "exact",
+       "accept": [
+        "No"
+       ]
+      },
+      {
+       "label": "Reason",
+       "explain": true
+      }
+     ],
+     "model": "No. A missing key has a different cause and could signal a programming defect. Catch only `TimeoutError` and let other errors propagate."
+    }
+   ]
+  },
+  {
+   "title": "Limiting the public response",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Copy then remove",
+     "prompt": "The presenter copies the whole row and removes `note`. What happens when `audit_tag` arrives?",
+     "code": "def present(row):\n    reply = dict(row)\n    reply.pop(\"note\", None)\n    return reply",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "cop|includ|leak|appear|sent|public|reply|pass|through"
+       ],
+       "sample": "audit_tag is copied into the public reply"
+      },
+      {
+       "label": "What to do instead",
+       "explain": true
+      }
+     ],
+     "model": "The tag is copied too, into the public reply. Select just the approved fields instead of removing the known unwanted ones."
+    },
+    {
+     "id": "Q9",
+     "title": "A note inside state",
+     "prompt": "A reply has the required keys but a staff note in `state`. Which additional constraint would catch this?",
+     "parts": [
+      {
+       "label": "Constraint",
+       "check": "patterns",
+       "patterns": [
+        "vocab|allowed|approved|fixed|in \\{|one of|set of (allowed |approved )?values|valid values|whole|equal|=="
+       ],
+       "sample": "state must belong to the approved vocabulary"
+      },
+      {
+       "label": "Why key checks miss it",
+       "explain": true
+      }
+     ],
+     "model": "Require `state` to belong to the approved vocabulary (for example `reply[\"state\"] in {\"open\", \"closed\"}`), or compare the whole reply. Key checks alone ignore values."
+    },
+    {
+     "id": "Q10",
+     "title": "Raw rows in the log",
+     "prompt": "The public reply is minimal but every error logs a raw row. What exposure remains?",
+     "parts": [
+      {
+       "label": "Exposure",
+       "check": "patterns",
+       "patterns": [
+        "log"
+       ],
+       "sample": "The logs keep internal data from the raw row"
+      },
+      {
+       "label": "What to do instead",
+       "explain": true
+      }
+     ],
+     "model": "The log retains internal data, such as staff notes, that the reply leaves out. Restrict diagnostics to approved signals too, such as the branch code and error category."
+    }
+   ]
+  }
+ ]
+}

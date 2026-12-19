@@ -19,18 +19,63 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L083 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L083 · Choose a verification mechanism</h1>
-<p>Thursday, Apr 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Choose the security goal</h2>
-<p>A library service needs to verify a password later. A separate archive must recover the original report for an authorized reader. Recall what a digest told you about a tested wheel. Today you will choose a suitable mechanism for each goal and explain what a comparison routine actually establishes.</p>
-<h2>3–9 min · Separate verification from recovery</h2>
-<p>For password storage use a maintained password-hashing library with a reviewed adaptive algorithm such as Argon2id. A random salt separates records even when inputs coincide. The work and memory costs make repeated guesses more expensive. A fast general-purpose file digest alone is unsuitable for password storage.</p>
-<p>For a report that authorized staff need to recover, consider authenticated encryption. A high-level symmetric tool such as Fernet uses a secret key for protection and recovery. Anyone holding the key can also create valid tokens. Review key storage, rotation, metadata exposure and the applicable policy. Choosing a library alone cannot establish compliance.</p>
-<h2>9–16 min · Compare a pair of public test values</h2>
-<p>For verification of an expected message authentication code, a library may need to compare two computed or supplied tags. Python supplies compare_digest to avoid the usual content-dependent early exit. These small public examples illustrate equality only. They are neither passwords nor authentication codes.</p>
+<div>
+  <p>Python University · Pack 28 · Lesson 083 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 083: Choose a verification mechanism</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_083_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Apr 15, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 082 (validation and bound parameters), plus earlier work with bytes, the wheel digest from Pack 23, and exception handling. <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Match a security goal to a mechanism: verify a password later, or recover a report later.</li>
+    <li>Explain why a service that only verifies passwords should store an adaptive password hash with a random salt, not encrypted passwords and not a fast digest.</li>
+    <li>Describe what authenticated encryption such as Fernet gives an archive, and who must protect its key.</li>
+    <li>Use <code>hmac.compare_digest</code> and state exactly what a <code>True</code> result does and does not establish.</li>
+    <li>Trace a sign-in decision: mismatch, damaged record and a successful match with outdated parameters.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 082, why did the Bay record with <code>"copies": true</code> fail <code>valid</code>? What does a <code>?</code> placeholder protect against, and what does it leave to the application?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: verify or recover?</h2>
+  <p>Meridian has two separate security needs:</p>
+  <ul>
+    <li>A library service needs to <strong>verify</strong> a staff password later: "Is this the same password as at enrollment?" It never needs to read the password back.</li>
+    <li>An archive must <strong>recover</strong> the original text of a report for an authorized reader.</li>
+  </ul>
+  <p>In Pack 23 a digest told you whether a downloaded wheel matched the published file. Today you'll choose a suitable mechanism for each of these goals, and explain what a comparison routine actually establishes. Everything about real passwords stays on paper: you won't enter, store or hash any password in this lesson.</p>
+  <h2>1 · Separate verification from recovery</h2>
+  <p><strong>Verification only.</strong> For password storage, use a maintained password-hashing library with a reviewed <strong>adaptive</strong> algorithm such as <strong>Argon2id</strong> (for example, argon2-cffi's <code>PasswordHasher</code>). Three properties matter:</p>
+  <ul>
+    <li>It is one-way: the stored <strong>verifier</strong> lets you check a candidate, but nobody, including staff, can turn it back into the password.</li>
+    <li>A <strong>random salt</strong> per record means two staff members with identical passwords still get different records, and a precomputed table of guesses can't be reused across records.</li>
+    <li>Its <strong>work and memory costs</strong> are adjustable, which makes each guess expensive for an attacker who steals the records.</li>
+  </ul>
+  <p>A fast general-purpose digest such as SHA-256 alone is unsuitable: it was designed to be fast, so guessing is fast too.</p>
+  <p><strong>Recovery.</strong> For a report that authorized staff must read again, consider <strong>authenticated encryption</strong>. A high-level symmetric tool such as <strong>Fernet</strong> (from the <code>cryptography</code> package) uses one secret key both to protect and to recover the data, and it detects tampering. Anyone holding the key can decrypt, and can also create valid tokens, so the <strong>service owner</strong> must control key access, storage and rotation. Review metadata exposure and the applicable policy too: choosing a library alone cannot establish compliance.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why should a service that only verifies passwords prefer an adaptive password hash to reversible encryption?</p>
+      <span class="opt">Encryption is slower than hashing</span>
+      <span class="opt">Verification never needs the original back, so a one-way, deliberately costly verifier avoids storing anything that a key could reveal</span>
+      <span class="opt">Encrypted passwords cannot be compared at all</span>
+      
+    </div>
+    <div class="q">
+      <p>Two staff members enroll with identical passwords. What does a separate random salt for each record achieve?</p>
+      <span class="opt">It lets the service recover each password</span>
+      <span class="opt">It makes the two records identical, so they can be deduplicated</span>
+      <span class="opt">It makes the two records differ, so one precomputed guess table can't be reused across records</span>
+      
+    </div>
+  <h2>2 · Compare a pair of public test values</h2>
+  <p>When a library verifies an expected message authentication code (a tag computed with a secret key), it must compare two tags. An ordinary <code>==</code> on bytes may stop at the first differing byte, so its timing can leak how much of a guess was right. Python supplies <code>hmac.compare_digest</code> to avoid that <strong>content-dependent early exit</strong>. The small public values below illustrate equality only. They are neither passwords nor authentication codes.</p>
 <pre>from hmac import compare_digest
 expected = b"sample-A"
 for candidate in (b"sample-A", b"sample-B", b"other"):
@@ -38,18 +83,105 @@ for candidate in (b"sample-A", b"sample-B", b"other"):
         print("wrong size")
         continue
     print(compare_digest(expected, candidate))</pre>
-<p>The equal byte strings produce True, the second pair gives False and the final value fails the public length rule. Compare like types in the agreed representation. Length and type can be observable. The comparison does not generate a tag, establish its origin or make the whole request run in constant time.</p>
-<h2>16–22 min · Trace a library decision</h2>
-<p>Read the paper workflow in the pack guide. At enrollment, the password library produces an encoded verifier with salt and parameters. Verification checks a candidate against that record. A mismatch must deny access. A damaged verifier or a library failure also must not authorize the request. Internally distinguish operational errors from ordinary mismatches without returning private details.</p>
-<p>After successful verification, check whether the stored parameters need updating. Explain why a failed attempt cannot supply a replacement verifier. Do not enter any password or install software during this exercise.</p>
-<h2>22–28 min · Evaluate two proposals</h2>
-<p>A reviewer suggests encrypting all passwords so staff can read them back during support calls. A second reviewer proposes reducing password hashing cost until tests finish instantly. Write a response identifying the risk in each proposal. Recommend a recovery process and a way to benchmark the approved policy under expected load.</p>
-<p>Contrast the high-level archive API with implementing low-level encryption, authentication and nonce handling yourself. Name the evidence an accountable reviewer should demand before accepting any custom composition.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why a password verifier, an encrypted report and a byte comparison serve different purposes. Which operation belongs after a successful login when the hash policy has changed?</p>
-<p>Save your answer as <code>lesson_083_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The equal byte strings print <code>True</code>, the second pair prints <code>False</code>, and the final value fails the public length rule, so it prints <code>wrong size</code>. Compare like types in the agreed representation: both <code>bytes</code>, or both ASCII <code>str</code>. Length and type can still be observable.</p>
+  <p>Be precise about what a <code>True</code> result means: the two inputs are equal. The comparison does <strong>not</strong> generate a tag, does not establish <strong>who created</strong> either input, and does not make the whole request run in constant time.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does the loop above print for <code>b"other"</code>?</p>
+      <span class="opt"><code>False</code></span>
+      <span class="opt"><code>True</code></span>
+      <span class="opt"><code>wrong size</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>compare_digest(tag_a, tag_b)</code> returns <code>True</code>. What has that proved?</p>
+      <span class="opt">Only that the two values are equal; not where either one came from</span>
+      <span class="opt">That Meridian created both tags</span>
+      <span class="opt">That the whole request ran in constant time</span>
+      
+    </div>
+  <h2>3 · Trace a library decision</h2>
+  <p>Read the paper walkthrough in the pack guide. It assumes an approved service has configured an argon2-cffi <code>PasswordHasher</code> called <code>hasher</code>.</p>
+  <ul>
+    <li><strong>Enrollment.</strong> <code>hasher.hash(candidate)</code> produces an encoded verifier that includes the salt and the parameters. Let the library generate the salt. Store the verifier in protected storage, and keep the input out of logs.</li>
+    <li><strong>Sign-in.</strong> <code>hasher.verify(record, candidate)</code> returns <code>True</code> on success and raises <code>VerifyMismatchError</code> on a mismatch. A mismatch must <strong>deny</strong> access. A damaged verifier or a library failure must <strong>also</strong> deny; internally record that an operational error happened, distinct from a mismatch, but keep the external message generic.</li>
+    <li><strong>After success only.</strong> <code>hasher.check_needs_rehash(record)</code> reports whether the stored parameters are outdated. If so, hash the <strong>verified</strong> candidate again and replace the old record through an authorized update, without overwriting a newer password change.</li>
+  </ul>
+  <p>A failed attempt can never supply a replacement verifier: until verification succeeds, the candidate is just an unproven guess.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Verification succeeds, and the library reports that the stored parameters are outdated. What's next?</p>
+      <span class="opt">Deny access until an administrator resets the password</span>
+      <span class="opt">Keep the old record; parameters only matter at enrollment</span>
+      <span class="opt">Hash the verified candidate with the current settings and replace the record through the authorized update path</span>
+      
+    </div>
+    <div class="q">
+      <p>Verification raises an error because the stored record is damaged. What should the service do?</p>
+      <span class="opt">Allow access, because the user may well be genuine</span>
+      <span class="opt">Deny access with a generic message, and record an internal operational category</span>
+      <span class="opt">Replace the damaged record with a hash of the candidate</span>
+      
+    </div>
+  <h2>4 · Worked example: what a comparison shows, and a sign-in decision table</h2>
+  <p>The first lines probe <code>compare_digest</code> with public sample values, including two type mistakes. The rest models the paper walkthrough as a decision table: the <code>outcome</code> strings stand in for what an approved library would report, so no hashing happens here. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: what a comparison shows, and a sign-in decision table
+from hmac import compare_digest
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/hmac.html#hmac.compare_digest">Python 3.12 · hmac.compare_digest</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+print(compare_digest(b&quot;sample-A&quot;, b&quot;sample-A&quot;), compare_digest(b&quot;sample-A&quot;, b&quot;sample-B&quot;))
+for left, right in [(&quot;sample&quot;, b&quot;sample&quot;), (&quot;caf\u00e9&quot;, &quot;caf\u00e9&quot;)]:
+    try:
+        compare_digest(left, right)
+    except TypeError as err:
+        print(&quot;TypeError:&quot;, err)
+
+def sign_in(outcome, outdated):
+    &quot;&quot;&quot;outcome is what a simulated approved library reported.&quot;&quot;&quot;
+    if outcome == &quot;match&quot;:
+        action = &quot;rehash and replace&quot; if outdated else &quot;keep record&quot;
+        return &quot;allow&quot;, action
+    if outcome == &quot;mismatch&quot;:
+        return &quot;deny&quot;, &quot;keep record&quot;
+    return &quot;deny&quot;, &quot;keep record, log internal category&quot;
+
+cases = [(&quot;match&quot;, False), (&quot;match&quot;, True), (&quot;mismatch&quot;, True), (&quot;damaged&quot;, False)]
+for outcome, outdated in cases:
+    print(f&quot;{outcome:8} outdated={outdated!s:5} -&gt;&quot;, *sign_in(outcome, outdated))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Equal bytes give <code>True</code> and different bytes of the same length give <code>False</code>. Mixing <code>str</code> and <code>bytes</code> raises <code>TypeError</code>, and so does a <code>str</code> with a non-ASCII character such as <code>é</code>: encode both sides to bytes in the agreed way first. In the table, only a match allows access, and only a match with outdated parameters triggers a rehash. The mismatch row is outdated too, but a failed attempt never replaces a record. The damaged record is denied exactly like a mismatch from the outside; only the internal log category differs.</p>
+  <p>Now add the case <code>("error", True)</code>, for a library failure, and predict its line before you run it.</p>
+  <h2>5 · Mechanisms on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The archive owner must recover a report later. Which mechanism fits, and who must protect the key?</p>
+      <span class="opt">An adaptive password hash; nobody needs a key</span>
+      <span class="opt">Authenticated encryption such as Fernet; the service owner controls key access, storage and rotation</span>
+      <span class="opt"><code>compare_digest</code>; the reader keeps the key</span>
+      
+    </div>
+  <table>
+    <tr><th>Goal</th><th>Mechanism</th><th>Key point</th></tr>
+    <tr><td>verify a password later</td><td>adaptive password hash (Argon2id) with a random salt</td><td>one-way; rehash only after a successful verify</td></tr>
+    <tr><td>recover a report later</td><td>authenticated encryption (Fernet)</td><td>whoever holds the key can decrypt and create tokens</td></tr>
+    <tr><td>compare two tags</td><td><code>hmac.compare_digest</code></td><td>equality without an early exit; proves no origin</td></tr>
+    <tr><td>check a downloaded file</td><td>a digest such as SHA-256</td><td>fast by design, so wrong for passwords</td></tr>
+  </table>
+  <p>The rule for the day: <strong>name the goal first. Verify with an adaptive one-way hash, recover with authenticated encryption under a protected key, and treat <code>compare_digest</code> as an equality check, nothing more.</strong></p>
+  <p><strong>Independent practice</strong> Two reviewers send proposals. The first wants to encrypt all passwords so staff can read them back during support calls. The second wants to reduce the password hashing cost until the tests finish instantly. Write a response that identifies the risk in each proposal, recommends a recovery process (a reset, not a read-back), and suggests a way to benchmark the approved policy under expected load. Then contrast the high-level archive API with implementing low-level encryption, authentication and nonce handling yourself, and name the evidence an accountable reviewer should demand before accepting any custom composition. Keep this on paper: no passwords, no installs.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why a password verifier, an encrypted report and a byte comparison serve different purposes. Which operation belongs after a successful login when the hash policy has changed?</strong> Save your answer to <code>submissions/lesson_083_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/hmac.html#hmac.compare_digest"><code>hmac.compare_digest</code></a> in the standard library documentation. Read which argument types it accepts and the note on what it does and does not hide. For background, the pack guide links the OWASP password storage guidance and the PasswordHasher API. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-031, branch count validation, is due <strong>Mon Apr 19, 11:59 p.m. CT</strong>. On Fri Apr 16, finish the pack with <a href="class_084.html">Lesson 084: review source and dependency evidence</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/hmac.html#hmac.compare_digest">Python 3.12 · hmac.compare_digest</a></p>
+</div>
+
+
+</body></html>

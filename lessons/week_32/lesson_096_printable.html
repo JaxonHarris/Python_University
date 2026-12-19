@@ -19,18 +19,54 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L096 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L096 · Compare before switching</h1>
-<p>Tuesday, May 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Two green signs</h2>
-<p>The old feed reports one free desk. The candidate reports nine. Both signs say space. Retrieve the comparison that finds the disagreement. Today you will pair observations, detect incomplete evidence and decide whether to proceed.</p>
-<h2>3–9 min · Compare like with like</h2>
-<p>During a shadow comparison, the current path still supplies the public result. The candidate computes a result for comparison without updating the sign. Replay synthetic inputs here. A live shadow path would need its own review for cost, data access and unintended writes.</p>
-<p>Each snapshot ID here uniquely identifies a branch at one observation time. Compare normalized counts with matching IDs. A second visit to the same branch can produce a different count, so the branch name by itself is too weak. Agree on what stops the change before looking at results.</p>
-<h2>9–16 min · Inspect an ordered replay</h2>
-<p>Both lists below are ordered by snapshot ID. Predict which pairs the loop examines and what evidence survives if the candidate stops early.</p>
+<div>
+  <p>Python University · Pack 32 · Lesson 096 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 096: Compare before switching</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_096_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue May 4, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 095 (normalizing equivalent records), Lesson 094 (recognizing a feed version) and Lesson 093 (limiting the public response). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Describe a shadow comparison: the current path serves the public, the candidate is only compared.</li>
+    <li>Pair observations by a unique snapshot ID, not by branch name or by position.</li>
+    <li>Use <code>zip(..., strict=True)</code> to detect a feed that ends early, and say what it still can't check.</li>
+    <li>Index observations in a dictionary with a duplicate check, and compare key sets before values.</li>
+    <li>Decide whether to switch, using an independent expected result and a named recovery path.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 095, <code>a = direct(2)</code> and <code>b = from_holds(6, 4)</code>. What did <code>print(a == b, a is b)</code> show, and why?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two green signs</h2>
+  <p>For the same Bay snapshot, the old feed reports <strong>one</strong> free desk and the candidate reports <strong>nine</strong>. Both signs say <em>space</em>. Which comparison from Lesson 095 finds the disagreement? Comparing the normalized counts: <code>Snapshot(1) == Snapshot(9)</code> is <code>False</code>, even though the labels match.</p>
+  <p>Today you'll pair up observations from the two feeds, detect incomplete evidence, and decide whether Meridian should switch.</p>
+  <h2>1 · Compare like with like</h2>
+  <p>In a <strong>shadow comparison</strong>, the current path still supplies the public result. The candidate computes its result only for comparison, and never updates the sign. In this lesson you <strong>replay</strong> synthetic inputs, so nothing live is involved. A live shadow path would need its own review: it costs computing time, it reads real data, and it might write somewhere by accident.</p>
+  <p>Each <strong>snapshot ID</strong> here uniquely identifies one branch at one observation time. Compare normalized counts only when the IDs match. The branch name by itself is too weak: a second visit to Bay an hour later can legitimately show a different count, and pairing it with the first visit would report a false disagreement.</p>
+  <p>Agree on what <strong>stops</strong> the change before you look at any results: for example, "any missing snapshot or any changed count blocks the switch". Deciding afterwards invites explaining away the evidence you don't like.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why pair observations by snapshot ID rather than by branch name?</p>
+      <span class="opt">Branch names might be misspelled</span>
+      <span class="opt">Two visits to the same branch can have different counts, so the name doesn't identify one observation</span>
+      <span class="opt">IDs sort faster than names</span>
+      
+    </div>
+    <div class="q">
+      <p>During a shadow comparison, which path updates the public sign?</p>
+      <span class="opt">The current path; the candidate's result is only compared</span>
+      <span class="opt">The candidate, so its errors are visible</span>
+      <span class="opt">Both, alternately</span>
+      
+    </div>
+  <h2>2 · Inspect an ordered replay</h2>
+  <p>Both lists below are ordered by snapshot ID. Predict which pairs the loop examines and what evidence survives if the candidate stops early.</p>
 <pre>old = [("A", 2), ("B", 0), ("C", 4)]
 candidate = [("A", 2), ("B", 1)]
 differences = []
@@ -43,16 +79,111 @@ try:
 except ValueError:
     print("incomplete comparison")
 print(differences)</pre>
-<p>B differs. When the loop asks for another pair, the candidate ends first. Strict iteration raises an error. A partial list of differences cannot establish readiness. Ordinary zip would silently omit C. Equal lengths alone would still allow swapped IDs.</p>
-<h2>16–22 min · Design an order-independent check</h2>
-<p>Imagine receiving the same three snapshots in reverse order. Draw two dictionaries keyed by ID. Check the sets of keys before comparing values. For a list with two occurrences of A, identify what gets lost when building a dictionary by repeated assignment. Specify a duplicate check before inserting each item.</p>
-<h2>22–28 min · Decide whether to switch</h2>
-<p>Write a function accepting two dictionaries of validated counts. Return True only for equal, nonempty mappings. Try a missing ID, a changed count and two empty inputs. Now invent a case where both sides agree on the wrong count. Add an independently calculated expectation. Write one sentence naming the previous reader as the recovery path and a condition for switching back.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain how one missing snapshot and one mismatched count affect your recommendation. Name one question even a perfect comparison leaves unanswered.</p>
-<p>Save your answer as <code>lesson_096_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>It prints <code>incomplete comparison</code> and then <code>['B']</code>. The loop examines A (equal) and B (old 0, candidate 1), so B goes into <code>differences</code>. When the loop asks for a third pair, the candidate list has run out. With <code>strict=True</code>, <code>zip</code> raises <code>ValueError</code> (its message is <code>zip() argument 2 is shorter than argument 1</code>), and the <code>except</code> reports the comparison as incomplete. The partial list <code>['B']</code> survives, but a partial list can't establish readiness: nobody compared C.</p>
+  <p>Ordinary <code>zip</code> would silently stop after B, and C would be omitted without any sign. <code>strict</code> needs Python 3.10 or later.</p>
+  <p>Even <code>strict=True</code> checks only <strong>lengths</strong>. It pairs items by <strong>position</strong>, so two equal-length lists in different orders would pair A with C. That's why the loop also compares <code>left[0]</code> with <code>right[0]</code> and raises <code>different snapshots</code> when the IDs don't match.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Without <code>strict=True</code>, what would the code above print?</p>
+      <span class="opt"><code>incomplete comparison</code> and then <code>['B']</code></span>
+      <span class="opt">Only <code>['B']</code>: plain <code>zip</code> stops quietly at the shorter list</span>
+      <span class="opt"><code>['B', 'C']</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Two feeds have equal lengths but reversed order. Does <code>strict=True</code> match observations by ID?</p>
+      <span class="opt">Yes: <code>strict</code> sorts both inputs first</span>
+      <span class="opt">Yes: <code>strict</code> raises if the IDs differ</span>
+      <span class="opt">No: it pairs by position and checks only length, so check IDs or index by ID</span>
+      
+    </div>
+  <h2>3 · Design an order-independent check</h2>
+  <p>Now imagine receiving the same three snapshots in <strong>reverse</strong> order. Instead of pairing by position, build two dictionaries keyed by ID. Two dictionaries are equal when they have the same keys with the same values, whatever the insertion order. Before comparing values, compare the <strong>sets of keys</strong>: a key in only one dictionary means a missing snapshot, which is a different problem from a changed count.</p>
+  <p>Watch for <strong>duplicates</strong>. Building a dictionary by repeated assignment keeps only the <strong>last</strong> value for a key: <code>dict([("A", 2), ("A", 5)])</code> is <code>{'A': 5}</code>. Two observations labelled A become one, and the first one disappears without a trace. So check <code>if snap_id in table</code> before each insert, and raise if it's already there.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>How could two observations for ID A become one during indexing?</p>
+      <span class="opt"><code>dict</code> raises <code>KeyError</code> on the second A</span>
+      <span class="opt">Assigning to the same key replaces the previous value</span>
+      <span class="opt">The two values are added together</span>
+      
+    </div>
+  <h2>4 · Worked example: index, compare, then check against expectation</h2>
+  <p><code>index</code> builds a dictionary from <code>(id, free)</code> pairs and rejects duplicates. <code>ready</code> returns <code>True</code> only for equal, nonempty mappings. <code>report</code> lists missing IDs and changed counts. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: index by ID, compare by key, check against expectation
+def index(pairs):
+    table = {}
+    for snap_id, free in pairs:
+        if snap_id in table:
+            raise ValueError(f&quot;duplicate snapshot {snap_id}&quot;)
+        table[snap_id] = free
+    return table
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#zip">Python 3.12 · zip and strict mode</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def ready(old, new):
+    return bool(old) and old == new
+
+def report(old, new):
+    missing = sorted(old.keys() ^ new.keys())
+    changed = sorted(k for k in old.keys() &amp; new.keys() if old[k] != new[k])
+    return missing, changed
+
+old = index([(&quot;A&quot;, 2), (&quot;B&quot;, 0), (&quot;C&quot;, 4)])
+new = index([(&quot;C&quot;, 4), (&quot;B&quot;, 0), (&quot;A&quot;, 2)])        # same snapshots, reversed
+print(ready(old, new), list(old) == list(new))
+
+print(dict([(&quot;A&quot;, 2), (&quot;A&quot;, 5)]))
+try:
+    index([(&quot;A&quot;, 2), (&quot;A&quot;, 5)])
+except ValueError as error:
+    print(error)
+
+for candidate in [{&quot;A&quot;: 2, &quot;B&quot;: 0}, {&quot;A&quot;: 2, &quot;B&quot;: 1, &quot;C&quot;: 4}, {}]:
+    print(ready(old, candidate), report(old, candidate))
+print(ready({}, {}))
+
+# Worked out by hand from capacity and held, independently of both converters
+expected = {&quot;A&quot;: 2, &quot;B&quot;: 0, &quot;C&quot;: 3}
+print(ready(old, new), report(expected, new))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The reversed feed matches: <code>ready</code> is <code>True</code>, even though the insertion orders differ. Plain <code>dict</code> keeps only <code>A: 5</code>, while <code>index</code> refuses the duplicate.</p>
+  <p>The three candidates fail for three different reasons, and <code>report</code> says which: C is <strong>missing</strong>, B has a <strong>changed</strong> count, and an empty candidate is missing everything. Two empty feeds are equal, but <code>ready</code> still says <code>False</code>, because no evidence is not good evidence.</p>
+  <p>The last line is the important one. The two feeds agree completely, so <code>ready</code> is <code>True</code>. But for C, the hand-calculated expectation says 3, and both feeds say 4. Perhaps both converters counted a desk under repair. Agreement between two feeds shows they're consistent with each other, not that either is right. An <strong>independently calculated</strong> expected result checks the underlying meaning.</p>
+  <p>If you do switch, write down the recovery path: <em>the previous reader stays deployable, and the sign switches back to it if, for example, a daily replay shows any missing snapshot or changed count.</em></p>
+  <p>Now change the candidate's C count to 3 in <code>new</code> and predict the first and last lines.</p>
+  <h2>5 · Comparing feeds on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>All replay counts agree between the two feeds. Why keep an independent expected result?</p>
+      <span class="opt">To make the replay run faster</span>
+      <span class="opt">Because equal dictionaries might still have different orders</span>
+      <span class="opt">Both converters could share a mistaken assumption, so agreement doesn't prove correctness</span>
+      
+    </div>
+  <table>
+    <tr><th>Code or idea</th><th>What it checks</th></tr>
+    <tr><td><code>zip(old, new, strict=True)</code></td><td>equal lengths; pairs by position only</td></tr>
+    <tr><td><code>left[0] != right[0]</code></td><td>the pair refers to the same snapshot</td></tr>
+    <tr><td><code>if snap_id in table: raise</code></td><td>no duplicate IDs are lost</td></tr>
+    <tr><td><code>old.keys() ^ new.keys()</code></td><td>IDs present on only one side</td></tr>
+    <tr><td><code>bool(old) and old == new</code></td><td>equal and nonempty</td></tr>
+    <tr><td><code>expected</code></td><td>the meaning, independently of both feeds</td></tr>
+  </table>
+  <p>The rule for the day: <strong>pair observations by unique ID, treat missing or duplicate evidence as a stop, and check agreement against an independent expectation before you switch, with a way back.</strong></p>
+  <p><strong>Independent practice</strong> Write <code>decide(old_pairs, new_pairs, expected)</code> that indexes both feeds, returns <code>"switch"</code> only when both mappings are nonempty and equal to each other and to <code>expected</code>, and otherwise returns <code>"hold"</code> together with the <code>report</code>. Test a missing ID, a changed count, two empty inputs, a duplicate and a case where both feeds agree on the wrong count. Finish with one comment naming the previous reader as the recovery path and a condition for switching back.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain how one missing snapshot and one mismatched count affect your recommendation. Name one question even a perfect comparison leaves unanswered.</strong> Save your answer to <code>submissions/lesson_096_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/functions.html#zip">zip and strict mode</a> in the built-in functions. Find what happens to leftover items without <code>strict</code>, and what <code>strict=True</code> raises. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-035, versioned shelf counts, is due <strong>Wed May 5, 11:59 p.m. CT</strong>. The Pack 32 lab, a desk feed migration, is on <strong>Sat Aug 7</strong>, followed by the Pack 32 quiz on <strong>Sat Aug 7</strong>. Pack 33 starts on Wed May 5 with <a href="../week_33/class_097.html">Lesson 097: define the timed operation</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#zip">Python 3.12 · zip and strict mode</a></p>
+</div>
+
+
+</body></html>

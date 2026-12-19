@@ -375,21 +375,6 @@ def render(source,row):
 '''
 
 
-if __name__=='__main__':
-    from packs import PACKS
-    for value in (sys.argv[1:] or range(13,3*len(PACKS)+1)):
-        number=f'{int(value):03}'
-        row=next(r for r in read_schedule() if r['id']=='class-L'+number)
-        src=ROOT/'lessons/src'/f'class_{number}.md'
-        target=ROOT/'lessons'/f'week_{(int(number)-1)//3+1:02}'/f'class_{number}.html'
-        content=render(src.read_text(),row)
-        if target.exists() and target.read_text()==content:continue
-        temp=target.with_suffix('.rendering')
-        with temp.open('x') as out:out.write(content)
-        assert temp.read_text()==content
-        temp.replace(target)
-
-
 RECALL_SCRIPT = """
 (() => {
   const card = document.getElementById("recallCard");
@@ -426,3 +411,18 @@ def recall_card(question, answer, checks):
     <div class="feedback" id="recallFeedback" role="status"></div>
     <p id="recallKey" hidden><strong>Model answer:</strong> {answer}</p>
   </div>'''
+
+
+if __name__=='__main__':
+    from packs import PACKS
+    for value in (sys.argv[1:] or range(13,3*len(PACKS)+1)):
+        number=f'{int(value):03}'
+        row=next(r for r in read_schedule() if r['id']=='class-L'+number)
+        src=ROOT/'lessons/src'/f'class_{number}.md'
+        target=ROOT/'lessons'/f'week_{(int(number)-1)//3+1:02}'/f'class_{number}.html'
+        content=render(src.read_text(),row)
+        if target.exists() and target.read_text()==content:continue
+        temp=target.with_suffix('.rendering')
+        with temp.open('x') as out:out.write(content)
+        assert temp.read_text()==content
+        temp.replace(target)

@@ -19,18 +19,83 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L087 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
+<div>
+  <p>Python University · Pack 29 · Lesson 087 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 087: Limit concurrent tasks</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_087_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Apr 21, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 086 (processes and pipes), Lesson 085 (threads, locks and queues) and Lesson 071 (reading the failure path). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a coroutine object, a task and the event loop apart.</li>
+    <li>Say where a task can give way to another, and what a long synchronous loop does to everyone else.</li>
+    <li>Cap the number of active operations with <code>asyncio.Semaphore</code>.</li>
+    <li>Predict the order of <code>gather</code> results, with and without <code>return_exceptions=True</code>.</li>
+    <li>Separate a concurrency cap, a rate limit and a deadline, and say what a timeout does <strong>not</strong> prove.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 086, four batches were expected and four messages arrived, but <code>B3</code> came twice. Was the run complete, and why does counting messages miss the problem?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: three branches, mostly waiting</h2>
+  <p>The status desk asks three simulated branches for their status. Almost all the time would be spent <strong>waiting</strong> for replies, not computing. Lesson 085 said threads can overlap waits; Lesson 086 said processes are for CPU-heavy work. Today's third tool is an <strong>event loop</strong>: one thread that runs many waiting tasks, switching between them only at points you mark.</p>
+  <p>You'll schedule coroutines, limit how many are active at once, keep results in request order, and separate three different kinds of limit.</p>
+  <h2>1 · Yield control deliberately</h2>
+  <p>Calling an <code>async def</code> function does <strong>not</strong> run its body. It produces a <strong>coroutine object</strong>, a paused computation. Something must drive it:</p>
+  <ul>
+    <li><code>await coro</code> runs it inside the current task, and the caller resumes when it finishes.</li>
+    <li><code>asyncio.create_task(coro)</code> wraps it in a <strong>task</strong> and schedules it on the event loop. It starts the next time the current task gives way.</li>
+    <li>The <strong>event loop</strong> runs one task at a time. At an <code>await</code> that suspends, such as <code>await asyncio.sleep(0)</code>, the loop can switch to another task that is ready.</li>
+  </ul>
+  <p>Awaiting something that is already finished need not suspend at all. And a long <strong>synchronous</strong> loop, with no <code>await</code> inside, keeps the loop busy: every other task waits until it ends. <code>async def</code> does not make blocking code cooperative.</p>
+  <p>In a standalone script, <code>asyncio.run(main())</code> creates a loop, runs <code>main</code> to completion and closes the loop. In a notebook that already runs a loop, write <code>await main()</code> instead; <code>asyncio.run</code> there raises <code>RuntimeError</code>. Our examples use no network: <code>asyncio.sleep(0)</code> stands in for a reply, giving other tasks one chance to run.</p>
+    <div>
+      <pre># Calling an async function makes a coroutine; tasks take turns at each await
+import asyncio
 
-<main>
-<h1>L087 · Limit concurrent tasks</h1>
-<p>Wednesday, Apr 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Coordinate waiting work</h2>
-<p>A desk requests status from three simulated branches. Most of the time would be spent waiting for replies. Recall the difference between overlapping waits and parallel computation. Today you will schedule coroutines, limit active operations and preserve the order of results.</p>
-<h2>3–9 min · Yield control deliberately</h2>
-<p>Calling an async def function produces a coroutine object. An event loop can run it. A task schedules a coroutine for execution. At an await that suspends, the loop can let another task proceed. Awaiting something that is already ready need not suspend. A long synchronous loop can still delay every other task on that event loop.</p>
-<p>In a standalone script, asyncio.run manages a loop for the main coroutine. In a notebook with an existing loop, await the main coroutine directly instead. Our script uses no network. A zero-duration asynchronous sleep provides an opportunity for another runnable task to proceed.</p>
-<h2>9–16 min · Bound the active work</h2>
-<p>Predict the returned order before running the example. The semaphore has two permits. The input includes a repeated branch because the caller needs one answer per request.</p>
+async def lookup(code):
+    print(&quot;start&quot;, code)
+    await asyncio.sleep(0)
+    print(&quot;end  &quot;, code)
+    return code.lower()
+
+async def main():
+    pending = lookup(&quot;WEST&quot;)
+    print(type(pending).__name__)
+    pending.close()                      # never run; close it to tidy up
+    east = asyncio.create_task(lookup(&quot;EAST&quot;))
+    bay = asyncio.create_task(lookup(&quot;BAY&quot;))
+    print(&quot;two tasks scheduled&quot;)
+    print(await east, await bay)
+
+asyncio.run(main())</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>lookup("WEST")</code> printed nothing: the body never ran, so the example closes the coroutine. The two tasks did not start at <code>create_task</code>; they started when <code>main</code> reached <code>await east</code> and gave way. Each task then paused at its <code>sleep(0)</code>, which is why both <code>start</code> lines come before either <code>end</code> line.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>lookup("WEST")</code> do on its own, without <code>await</code> or <code>create_task</code>?</p>
+      <span class="opt">Runs the body at once and returns <code>"west"</code></span>
+      <span class="opt">Returns a coroutine object; the body has not started</span>
+      <span class="opt">Schedules the body to run on the next pass of the loop</span>
+      
+    </div>
+    <div class="q">
+      <p>One task runs a pure Python loop for two seconds with no <code>await</code> inside. What happens to the other tasks on the same loop?</p>
+      <span class="opt">They wait: the loop can switch only when the running task gives way</span>
+      <span class="opt">They run in parallel on other cores</span>
+      <span class="opt">The loop pauses the long task every few milliseconds to share time</span>
+      
+    </div>
+  <h2>2 · Bound the active work</h2>
+  <p>Predict the returned list before you read on. The semaphore has <strong>two</strong> permits. The input repeats <code>WEST</code> on purpose: the caller sent three requests and needs three answers.</p>
 <pre>import asyncio
 async def lookup(code, gate):
     async with gate:
@@ -43,18 +108,148 @@ async def main():
     results = await asyncio.wait_for(asyncio.gather(*tasks), timeout=2)
     print(results)
 asyncio.run(main())</pre>
-<p>Gather returns results in input order even if completion order differs. The repeated west entry is preserved. At most two tasks can hold a permit simultaneously. All three tasks were scheduled, so the semaphore does not bound the number of waiting tasks.</p>
-<h2>16–22 min · Separate three limits</h2>
-<p>A concurrency cap restricts active operations. A rate rule restricts starts over time. A deadline limits how long a caller is prepared to wait. Two permits can still allow many short requests in one second. A rule allowing five starts per second needs time-based control as well.</p>
-<p>Here wait_for wraps the entire gather operation. A timeout requests cancellation and waits for it to settle, so elapsed time can exceed the nominal limit. Use finally or an async context manager to release resources. A timeout does not prove that an external service reversed any work it had already accepted.</p>
-<h2>22–28 min · Test a failure path</h2>
-<p>Add a synthetic branch that raises LookupError. First predict the effect of ordinary gather on the caller. Then compare gathering with <code>return_exceptions=True</code>, where an exception can occupy its request’s result position. Decide which errors the desk should report per branch and which should stop the whole operation.</p>
-<p>Sketch a test that increments an active counter after acquiring the semaphore and decrements it in finally. Track the maximum across five calls. Explain why measuring completion order is a poor substitute for this check.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Choose threads, processes or an event loop for a waiting-heavy service with asynchronous clients. Defend the choice and distinguish a two-request concurrency limit from a two-per-second rate limit.</p>
-<p>Save your answer as <code>lesson_087_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>It prints <code>['west', 'east', 'west']</code>. <code>gather</code> returns results in the order of its <strong>arguments</strong>, whatever order the tasks finish in, and it keeps the repeated <code>west</code>: it is not a set. <code>async with gate:</code> takes a permit on entry and returns it on exit, even if the body raises, so at most <strong>two</strong> tasks are inside the block at once. The third waits at <code>async with</code> until a permit comes back.</p>
+  <p>Notice what the semaphore does <strong>not</strong> limit. All three tasks were created at once, so a semaphore bounds the work <strong>in progress</strong>, not the number of tasks waiting for a permit. With 10,000 requests you would still hold 10,000 waiting tasks in memory.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Three tasks are passed to <code>gather</code> and finish in reverse order. How are the results arranged?</p>
+      <span class="opt">In finishing order: the last argument's result first</span>
+      <span class="opt">In argument order, whatever order the tasks finished in</span>
+      <span class="opt">In an arbitrary order, so sort them before use</span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>Semaphore(2)</code> and the three tasks above, how many tasks can be inside <code>async with gate:</code> at the same moment?</p>
+      <span class="opt">Three: the semaphore only limits how many tasks are created</span>
+      <span class="opt">One: a semaphore is a lock</span>
+      <span class="opt">Two; the third waits at <code>async with</code> for a permit</span>
+      
+    </div>
+  <h2>3 · Separate three limits</h2>
+  <p>Three different rules are easy to mix up:</p>
+  <table>
+    <tr><th>Limit</th><th>What it restricts</th><th>Tool</th></tr>
+    <tr><td>concurrency cap</td><td>how many operations are <strong>active</strong> at once</td><td><code>asyncio.Semaphore(2)</code></td></tr>
+    <tr><td>rate limit</td><td>how many operations <strong>start</strong> per unit of time</td><td>a clock-based rule, such as a token bucket</td></tr>
+    <tr><td>deadline</td><td>how long the <strong>caller</strong> is willing to wait</td><td><code>asyncio.wait_for(..., timeout=2)</code> or <code>asyncio.timeout(2)</code></td></tr>
+  </table>
+  <p>Two permits can still allow <strong>many</strong> short requests in one second: if each lookup takes 50 milliseconds, two lanes start about 40 lookups per second. A rule like "at most five starts per second" needs a clock, not a permit count.</p>
+  <p>In the example, <code>wait_for</code> wraps the <strong>whole</strong> <code>gather</code>. On timeout it cancels the awaited work, <strong>waits for the cancellation to finish</strong>, then raises <code>TimeoutError</code>. Cleanup code in <code>finally</code> blocks runs during that cancellation, so the elapsed time can exceed the nominal limit. Release resources in <code>finally</code> or with <code>async with</code>, so a cancelled task still gives its permit back.</p>
+  <p>A timeout ends the caller's <strong>waiting</strong>. It does not undo work the other side has already accepted:</p>
+    <div>
+      <pre># A deadline around remote work: the caller stops waiting, the work may be done
+import asyncio
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather">Python 3.12 · Running tasks concurrently</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+ledger = []
+
+async def remote_renewal(code):
+    ledger.append(code)                  # the far side accepts the request
+    await asyncio.sleep(0.05)            # ...and is slow to reply
+    return &quot;renewed &quot; + code
+
+async def main():
+    try:
+        print(await asyncio.wait_for(remote_renewal(&quot;K7&quot;), timeout=0.01))
+    except TimeoutError:
+        print(&quot;caller gave up waiting&quot;)
+    print(&quot;ledger:&quot;, ledger)
+
+asyncio.run(main())</pre>
+      <div> </div>
+      
+    </div>
+  <p>The renewal was recorded before the caller gave up. Retrying blindly could renew <code>K7</code> twice. Before a retry, check the operation's state, or use a documented <strong>idempotency</strong> mechanism, such as a request ID the far side recognises, so a repeat has no second effect.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A semaphore admits two tasks at once, and each lookup takes 10 milliseconds. Can the application still start 20 lookups within one second?</p>
+      <span class="opt">No: two permits mean at most two starts per second</span>
+      <span class="opt">Yes: permits are returned quickly and reused, so a rate rule needs a clock</span>
+      <span class="opt">Only if the semaphore is replaced by a lock</span>
+      
+    </div>
+    <div class="q">
+      <p>A caller's <code>wait_for</code> times out while a remote renewal is in progress. Before retrying, what may it assume?</p>
+      <span class="opt">The renewal never happened, because the timeout cancelled it</span>
+      <span class="opt">The renewal certainly happened, because the request was sent</span>
+      <span class="opt">Nothing yet: it should check the renewal's state, or rely on an idempotency mechanism, before retrying</span>
+      
+    </div>
+  <h2>4 · Worked example: a failing branch and a peak counter</h2>
+  <p>The lab asks two questions: what does the desk report when one branch fails, and how do you <strong>prove</strong> that at most two lookups were active? This version gives each branch a number of turns to wait, makes <code>MOON</code> raise <code>LookupError</code>, and counts active lookups inside the semaphore, decrementing in <code>finally</code>. Predict the four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a peak counter, finish order and a failing branch
+import asyncio
+
+stats = {&quot;active&quot;: 0, &quot;peak&quot;: 0}
+finished = []
+
+async def lookup(code, turns, gate):
+    async with gate:
+        stats[&quot;active&quot;] += 1
+        stats[&quot;peak&quot;] = max(stats[&quot;peak&quot;], stats[&quot;active&quot;])
+        try:
+            for _ in range(turns):       # each turn lets other tasks run
+                await asyncio.sleep(0)
+            if code == &quot;MOON&quot;:
+                raise LookupError(&quot;no branch &quot; + code)
+            finished.append(code)
+            return code.lower()
+        finally:
+            stats[&quot;active&quot;] -= 1
+
+async def main():
+    gate = asyncio.Semaphore(2)
+    plan = [(&quot;WEST&quot;, 3), (&quot;EAST&quot;, 1), (&quot;MOON&quot;, 0), (&quot;BAY&quot;, 2), (&quot;HILL&quot;, 0)]
+    results = await asyncio.gather(
+        *(lookup(code, turns, gate) for code, turns in plan),
+        return_exceptions=True)
+    print(&quot;finish order:&quot;, finished)
+    print(&quot;results:     &quot;, results)
+    print(&quot;peak active: &quot;, stats[&quot;peak&quot;], &quot;of&quot;, len(plan))
+    try:
+        await asyncio.gather(*(lookup(code, 0, gate) for code, _ in plan))
+    except LookupError as error:
+        print(&quot;plain gather raised&quot;, repr(error))
+
+asyncio.run(main())</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>EAST</code> needs one turn, so it finishes first and hands its permit to the next waiting task, <code>MOON</code>, which fails at once. Waiting tasks get permits in the order they asked, so <code>BAY</code> and then <code>HILL</code> follow. The <strong>finish order</strong> is jumbled, but <code>results</code> still follows the input order, and with <code>return_exceptions=True</code> the exception simply occupies <code>MOON</code>'s position. The desk can then report "no branch MOON" for one branch and real answers for the rest.</p>
+  <p>Plain <code>gather</code>, without that flag, raises the <strong>first</strong> exception straight to the caller, so the desk gets no list at all. The other tasks are not cancelled by that; they keep running unless you cancel them. Choose per error: a missing branch is a per-branch result, while a broken configuration should stop the whole operation.</p>
+  <p>The peak counter is the real test of the limit. Completion order cannot show it: two tasks finishing one after the other says nothing about how many were active together. The counter goes up after a permit is taken and down in <code>finally</code>, so even the failing <code>MOON</code> releases its count.</p>
+  <p>Now change the semaphore to <code>Semaphore(3)</code> and predict the peak line before you run it.</p>
+  <h2>5 · Waiting work on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With <code>return_exceptions=True</code>, one of five branches raises <code>LookupError</code>. What does <code>gather</code> return?</p>
+      <span class="opt">A list of the four successful results</span>
+      <span class="opt">Nothing: it raises the <code>LookupError</code></span>
+      <span class="opt">A list of five items, with the exception object in the failing branch's position</span>
+      
+    </div>
+  <table>
+    <tr><th>Tool</th><th>What it does</th></tr>
+    <tr><td><code>async def</code> call</td><td>makes a coroutine object; nothing runs yet</td></tr>
+    <tr><td><code>asyncio.create_task(...)</code></td><td>schedules a coroutine to run on the loop</td></tr>
+    <tr><td><code>await</code></td><td>gives way, if the awaited thing is not ready yet</td></tr>
+    <tr><td><code>asyncio.Semaphore(2)</code></td><td>at most two tasks inside <code>async with gate:</code></td></tr>
+    <tr><td><code>asyncio.gather(...)</code></td><td>results in argument order; <code>return_exceptions=True</code> keeps failures in place</td></tr>
+    <tr><td><code>asyncio.wait_for(..., timeout=...)</code></td><td>stops the caller's wait and cancels; does not undo remote work</td></tr>
+  </table>
+  <p>The rule for the day: <strong>an event loop overlaps waits, not computation. Cap active work with a semaphore, limit starts with a clock, bound waiting with a deadline, and read <code>gather</code> results by position.</strong></p>
+  <p><strong>Independent practice</strong> Wrap the worked example's <code>gather</code> in <code>asyncio.wait_for(..., timeout=2)</code> and add a branch that needs 10 turns. Check that the timeout does not fire. Then replace <code>asyncio.sleep(0)</code> in that one branch with <code>time.sleep(0.05)</code>, a blocking call, and describe what happens to the other tasks during it. Finally, sketch a rule that allows at most five lookup starts per second, and say why the semaphore alone cannot enforce it.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Choose threads, processes or an event loop for a waiting-heavy service with asynchronous clients, and defend the choice. Then distinguish a two-request concurrency limit from a two-per-second rate limit.</strong> Save your answer to <code>submissions/lesson_087_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather">Running tasks concurrently</a> in the <code>asyncio</code> documentation. Read how <code>gather</code> orders its results, what <code>return_exceptions</code> changes, and what happens to the other awaitables when one raises. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-032, batch result reconciliation, is due <strong>Thu Apr 22, 11:59 p.m. CT</strong>. The Pack 29 lab, a Meridian branch status desk with a limit and a deadline, and the Pack 29 quiz are on <strong>Sat Jul 17</strong>. Pack 30 starts on Thu Apr 22 with <a href="../week_30/class_088.html">Lesson 088: trace two gateway contracts</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather">Python 3.12 · Running tasks concurrently</a></p>
+</div>
+
+
+</body></html>

@@ -1,0 +1,254 @@
+{
+ "pack": 25,
+ "title": "Slotted records and public modules",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Slots and conversion hooks": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Scopes and imports": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Module interfaces": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Slotted records",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "A slot and a stranger",
+     "prompt": "A slotted class inherits directly from `object` and declares only `code`. On a new instance, compare assigning `code` with assigning `colour`. Assume normal attribute handling.",
+     "code": "class Tag:\n    __slots__ = (\"code\",)\n\nt = Tag()\nt.code = \"K2\"\nt.colour = \"red\"",
+     "parts": [
+      {
+       "label": "Result of `t.colour = \"red\"`",
+       "check": "patterns",
+       "patterns": [
+        "attributeerror|attribute error"
+       ],
+       "sample": "AttributeError"
+      },
+      {
+       "label": "Why `code` works and `colour` fails",
+       "explain": true
+      }
+     ],
+     "model": "`t.code = \"K2\"` works: `code` has a slot. `t.colour = \"red\"` raises `AttributeError`, because there is no `colour` slot and the instance has no `__dict__`."
+    },
+    {
+     "id": "Q2",
+     "title": "A subclass without slots",
+     "prompt": "Same `Tag`. A subclass of it omits a `__slots__` declaration. What storage can its instances gain, and how could a subclass with no new fields avoid it?",
+     "parts": [
+      {
+       "label": "Storage gained",
+       "check": "patterns",
+       "patterns": [
+        "dict|dictionary"
+       ],
+       "sample": "an instance __dict__"
+      },
+      {
+       "label": "Declaration that avoids it",
+       "check": "patterns",
+       "patterns": [
+        "__slots__\\s*=\\s*\\(\\s*\\)|__slots__\\s*=\\s*\\[\\s*\\]|empty\\s+(__)?slots|slots.*empty"
+       ],
+       "sample": "__slots__ = ()"
+      }
+     ],
+     "model": "An instance dictionary, `__dict__`, so any name can be attached. Declaring `__slots__ = ()` adds no storage and keeps the slotted layout."
+    },
+    {
+     "id": "Q3",
+     "title": "Two conversion hooks",
+     "prompt": "A custom label implements both `__format__` and `__bytes__`. Which hook does each call use, and what type must each return?",
+     "parts": [
+      {
+       "label": "`format(item, \"tag\")`: hook and return type",
+       "check": "patterns",
+       "patterns": [
+        "__format__|format",
+        "\\bstr\\b|string|text"
+       ],
+       "sample": "__format__, returns str"
+      },
+      {
+       "label": "`bytes(item)`: hook and return type",
+       "check": "patterns",
+       "patterns": [
+        "__bytes__",
+        "\\bbytes\\b"
+       ],
+       "sample": "__bytes__, returns bytes"
+      }
+     ],
+     "model": "`format(item, \"tag\")` calls `__format__` with the specifier `\"tag\"` and must return `str`. `bytes(item)` calls `__bytes__`, which must return `bytes`."
+    }
+   ]
+  },
+  {
+   "title": "Names, scopes and imports",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Read before assign",
+     "prompt": "A module binding `zone` exists. The function reads `zone` before assigning to it later in the same body, with no special declarations. Predict the exception when `report()` is called.",
+     "code": "zone = \"main\"\n\ndef report():\n    print(zone)\n    zone = \"desk\"",
+     "parts": [
+      {
+       "label": "Exception",
+       "check": "patterns",
+       "patterns": [
+        "unboundlocalerror|unbound"
+       ],
+       "sample": "UnboundLocalError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`UnboundLocalError`. The assignment makes `zone` local throughout `report`, so the earlier read finds a local with no value, and the module binding is never consulted."
+    },
+    {
+     "id": "Q5",
+     "title": "Advance an enclosing counter",
+     "prompt": "An inner function must advance a counter that belongs to its enclosing function. Which declaration changes the assignment target, and why is it needed?",
+     "code": "def make_counter():\n    count = 0\n    def advance():\n        # which declaration goes here?\n        count += 1\n        return count\n    return advance",
+     "parts": [
+      {
+       "label": "Declaration",
+       "check": "patterns",
+       "patterns": [
+        "nonlocal|non-local|non local"
+       ],
+       "sample": "nonlocal count"
+      },
+      {
+       "label": "Why it's needed",
+       "explain": true
+      }
+     ],
+     "model": "`nonlocal count`. Without it, `count += 1` would create a new local in the inner function (and fail with `UnboundLocalError`); `nonlocal` rebinds the existing enclosing variable instead."
+    },
+    {
+     "id": "Q6",
+     "title": "A deferred import",
+     "prompt": "An optional dependency is imported inside a rarely called function. Give one startup benefit and one failure that testing should cover.",
+     "parts": [
+      {
+       "label": "Startup benefit",
+       "check": "patterns",
+       "patterns": [
+        "start|load|faster|quick|avoid|skip|defer|lazy|until|only when|cost|work|time"
+       ],
+       "sample": "startup avoids loading the module until it is needed"
+      },
+      {
+       "label": "A failure testing should cover, and how",
+       "explain": true
+      }
+     ],
+     "model": "Startup avoids loading the module when the feature is unused. But a missing or incompatible dependency only fails when the function first runs, so a test must call that path before deployment."
+    },
+    {
+     "id": "Q7",
+     "title": "Two wildcard imports",
+     "prompt": "Modules `labels` and `receipts` both export `render`. A program does `from labels import *` and then `from receipts import *`. Which `render` can survive? Propose a clearer alternative.",
+     "parts": [
+      {
+       "label": "Surviving `render`",
+       "check": "patterns",
+       "patterns": [
+        "receipts|later|second|last"
+       ],
+       "sample": "receipts.render, the later import"
+      },
+      {
+       "label": "A clearer alternative",
+       "explain": true
+      }
+     ],
+     "model": "The later import, `receipts.render`, overwrites the first binding. Import the modules under distinct names, such as `import labels as lab` and `import receipts as rec`, and call `lab.render` and `rec.render`."
+    }
+   ]
+  },
+  {
+   "title": "Lazy module interfaces",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Left out of `__all__`",
+     "prompt": "A module omits `helper` from `__all__` but defines it normally. What do you expect from `module.helper`? Explain the purpose of the export list.",
+     "parts": [
+      {
+       "label": "`module.helper`",
+       "check": "patterns",
+       "patterns": [
+        "^(?!.*(error|not|n't|fail|hidden|private|cannot|refus|raise)).*(work|access|return|get|function|reach|avail|fine|normal|helper)"
+       ],
+       "sample": "it works and returns the function"
+      },
+      {
+       "label": "Purpose of `__all__`",
+       "explain": true
+      }
+     ],
+     "model": "`module.helper` still works: the function is an ordinary attribute. `__all__` only controls which names a wildcard import copies; it cannot hide or protect anything."
+    },
+    {
+     "id": "Q9",
+     "title": "Listed but not built",
+     "prompt": "A custom module `__dir__` lists `summary`. Must that value already be computed? Distinguish the two hooks involved.",
+     "parts": [
+      {
+       "label": "Yes or no",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*no\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "The two hooks",
+       "explain": true
+      }
+     ],
+     "model": "No. `__dir__` only advertises names for discovery. A module `__getattr__` supplies the value later, when ordinary lookup of `summary` fails."
+    },
+    {
+     "id": "Q10",
+     "title": "A stale summary",
+     "prompt": "A module builds `summary` on first access and stores it as an ordinary attribute. After a new record arrives, why might a second access give the old result? Propose a repair.",
+     "parts": [
+      {
+       "label": "Why it's old",
+       "check": "patterns",
+       "patterns": [
+        "stor|cach|saved|ordinary|found|normal|already|attribute|never|doesn|not.*(run|call)"
+       ],
+       "sample": "ordinary lookup finds the stored attribute, so the hook never runs again"
+      },
+      {
+       "label": "Repair",
+       "explain": true
+      }
+     ],
+     "model": "Ordinary lookup finds the stored value, so `__getattr__` never runs again. Invalidate it with `del module.summary` when a record is accepted, or adopt an explicit refresh policy."
+    }
+   ]
+  }
+ ]
+}

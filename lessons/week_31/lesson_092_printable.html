@@ -19,18 +19,54 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L092 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L092 · Inject a branch reader</h1>
-<p>Wednesday, Apr 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Replace a reader</h2>
-<p>Yesterday the policy worked with counts. Today the desk needs a snapshot for a branch code. Sketch how to test a timeout without disconnecting a computer. Your goal is to supply a replacement reader and verify how it was called.</p>
-<h2>3–9 min · Agree on a callable</h2>
-<p>A reader takes a branch code and returns the number of free desks, already validated upstream. Zero means full. A timeout means no current observation. Give the service the reader as an argument. This is dependency injection. Pass the function itself. Calling it first would pass a result and take away the service’s control over when and how to read.</p>
-<p>Choose the reader once when assembling the application. A dictionary lookup can stand in for a local store. A test double can also record arguments or raise a specific error on demand.</p>
-<h2>9–16 min · Watch the calls</h2>
-<p>Predict the output and the recorded arguments. The mock consumes one element from its side effect sequence per call. An exception instance in that sequence gets raised.</p>
+<div>
+  <p>Python University · Pack 31 · Lesson 092 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 092: Inject a branch reader</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_092_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Apr 28, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 091 (separating decisions from delivery), Lesson 043 (higher-order functions and closures) and Lesson 035 (repeatable tests). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Write a service that receives its reader as an argument (dependency injection).</li>
+    <li>Explain the difference between passing <code>read</code> and passing <code>read()</code>.</li>
+    <li>Drive a <code>Mock</code> with <code>side_effect</code> to return values and raise errors in sequence.</li>
+    <li>Use <code>call_args_list</code> to check what the service asked for, not only what it answered.</li>
+    <li>Keep a <code>try</code> block narrow, and catch only the failure the service knows how to represent.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 091, what does <code>walk_in(True, 0)</code> do, and which line of the function decides it?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: replace a reader</h2>
+  <p>Yesterday the policy worked with counts that someone handed it. Today the desk service has to <strong>fetch</strong> a snapshot for a branch code, and the real source sometimes times out. How would you test the timeout path without unplugging a computer? Sketch an idea before you read on.</p>
+  <p>The answer is to let the service receive its reader from outside. Then a test can hand it a stand-in that returns whatever the test needs, raises a timeout on demand and records every call.</p>
+  <h2>1 · Agree on a callable</h2>
+  <p>The contract: a reader is a <strong>callable</strong> that takes a branch code and returns the number of free desks, already validated upstream. Zero means full. A <code>TimeoutError</code> means there is no current observation.</p>
+  <p>Give the service the reader as a parameter. This is <strong>dependency injection</strong>: the service depends on a reader, and the caller supplies it. Pass the function <strong>itself</strong>, <code>read</code>, not the result of calling it, <code>read()</code>. A call runs immediately, before the service starts, and hands over whatever it returned: a number, which has no callable interface, so the service's own <code>read(code)</code> fails with <code>TypeError: 'int' object is not callable</code>. And if that early call times out, the error is raised outside the service's <code>try</code>, so the service never gets the chance to show "unknown".</p>
+  <p>Choose the real reader <strong>once</strong>, where the application is assembled. In tests, a dictionary's lookup method can stand in for a local store, and a test double can record its arguments or raise a chosen error.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>status("Bay", source())</code> is written by mistake, where <code>source()</code> returns 0. What happens?</p>
+      <span class="opt">The service works normally and shows "full"</span>
+      <span class="opt">The service shows "unknown"</span>
+      <span class="opt"><code>status</code> calls <code>0("Bay")</code> and raises <code>TypeError</code>: an <code>int</code> is not callable</span>
+      
+    </div>
+    <div class="q">
+      <p>Where should the real reader be chosen?</p>
+      <span class="opt">Once, where the application is assembled, and then passed in</span>
+      <span class="opt">Inside <code>status</code>, with an <code>if</code> for tests</span>
+      <span class="opt">In a global variable that each test edits</span>
+      
+    </div>
+  <h2>2 · Watch the calls</h2>
+  <p>Predict the output and the recorded arguments. The mock consumes one element from its <code>side_effect</code> sequence per call. An exception <strong>instance</strong> in that sequence gets raised instead of returned.</p>
 <pre>from unittest.mock import Mock, call
 
 def status(code, read):
@@ -46,16 +82,115 @@ for code in ("Bay", "Hill", "Bay"):
 print(source.call_args_list == [
     call("Bay"), call("Hill"), call("Bay")
 ])</pre>
-<p>The replies are full, unknown and space. The final check prints True. The second call is recorded even though it raises. A fourth call would exhaust the sequence and raise StopIteration. This is a limit of the fixture.</p>
-<h2>16–22 min · Decide what to catch</h2>
-<p>A programmer misspells a dictionary key in the reader. Should that defect become a routine timeout? Catching every exception can make broken code resemble temporary unavailability. Keep the try block small and catch the specific failure the service knows how to represent. Decide separately how an outer layer should handle unexpected failures.</p>
-<h2>22–28 min · Challenge the double</h2>
-<p>Replace the mock on paper with a dictionary’s bound lookup method. Give Bay zero free desks and Hill two. Predict what happens for an absent key using bracket lookup and then using get with its default. Which choice could silently violate the reader contract? Specify an integration test that compares the real reader with the agreement.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why checking only the reply could miss a call to the wrong branch. Give the expected call list for one request that times out.</p>
-<p>Save your answer as <code>lesson_092_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The replies are <code>full</code>, <code>unknown</code> and <code>space</code>, and the final check prints <code>True</code>. The first call returns <code>0</code>, which is falsy, so "full". The second call <strong>raises</strong> <code>TimeoutError</code>, and the service turns that into "unknown". The mock still records the second call, even though it raised. A fourth call would find the sequence exhausted and raise <code>StopIteration</code>. That's a limit of the test fixture, not a behaviour of the real reader, so give a mock exactly as many effects as the test needs.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A mock has <code>side_effect=[1, TimeoutError()]</code>. What does its second call do?</p>
+      <span class="opt">Returns <code>None</code></span>
+      <span class="opt">Raises <code>TimeoutError</code></span>
+      <span class="opt">Returns <code>1</code> again</span>
+      
+    </div>
+    <div class="q">
+      <p>After the loop above, what is <code>source.call_count</code>?</p>
+      <span class="opt">2, because the raising call doesn't count</span>
+      <span class="opt">4, counting the comparison at the end</span>
+      <span class="opt">3: every call is recorded, including the one that raised</span>
+      
+    </div>
+  <h2>3 · Decide what to catch</h2>
+  <p>A programmer misspells a dictionary key inside the reader, so it raises <code>KeyError</code>. Should the service report that as "unknown", the same as a timeout?</p>
+  <p>No. A timeout is a known, temporary condition that the contract already represents. A <code>KeyError</code> from a misspelled key is a <strong>defect</strong>: catching it as "unknown" makes broken code look like a slow network, and nobody fixes it. So:</p>
+  <ul>
+    <li>keep the <code>try</code> block small: only the <code>read(code)</code> call is inside it,</li>
+    <li>catch the specific failure the service knows how to represent, <code>TimeoutError</code>,</li>
+    <li>let unexpected errors propagate, and decide separately how an outer layer should report them.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Should a timeout handler also turn an unexpected <code>KeyError</code> into "unknown"?</p>
+      <span class="opt">Yes: the visitor sees a safe answer either way</span>
+      <span class="opt">No: a missing key has a different cause and may be a programming defect</span>
+      <span class="opt">Only if the key is a branch code</span>
+      
+    </div>
+    <div class="q">
+      <p>Why is <code>return "space" if free else "full"</code> outside the <code>try</code> block?</p>
+      <span class="opt">It must run before the read</span>
+      <span class="opt">So an error in it can't be mistaken for a timeout</span>
+      <span class="opt"><code>return</code> is not allowed inside <code>try</code></span>
+      
+    </div>
+  <h2>4 · Worked example: what a fake can and cannot reveal</h2>
+  <p>The first part checks a buggy service that always reads <code>"Bay"</code>, using a fake that always returns 2. The second part uses a dictionary's lookup methods as readers, and the third shows what a catch-everything handler hides. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: what a fake can and cannot reveal
+from unittest.mock import Mock, call
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock">Python 3.12 · Mock and side_effect</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def status(code, read):
+    try:
+        free = read(code)
+    except TimeoutError:
+        return &quot;unknown&quot;
+    return &quot;space&quot; if free else &quot;full&quot;
+
+def buggy(code, read):
+    return status(&quot;Bay&quot;, read)          # ignores the code it was given
+
+fake = Mock(return_value=2)
+print(buggy(&quot;Hill&quot;, fake), fake.call_args_list == [call(&quot;Hill&quot;)])
+print(fake.call_args_list)
+
+desks = {&quot;Bay&quot;: 0, &quot;Hill&quot;: 2}
+print(status(&quot;Hill&quot;, desks.get), status(&quot;Pier&quot;, desks.get))
+try:
+    status(&quot;Pier&quot;, desks.__getitem__)
+except KeyError as error:
+    print(&quot;KeyError&quot;, error)
+
+def careless(code, read):
+    try:
+        return &quot;space&quot; if read(code) else &quot;full&quot;
+    except Exception:
+        return &quot;unknown&quot;
+
+print(careless(&quot;Pier&quot;, desks.__getitem__))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The buggy service answers <code>space</code> for Hill, which looks right, because the fake returns 2 <strong>whatever</strong> it's asked. Only the call list shows the wrong branch: <code>[call('Bay')]</code>. So a test that checks only the reply can't detect a wrong argument; check the recorded calls, or make the fake answer differently per branch.</p>
+  <p><code>desks.get</code> is a bound method, so it works as a reader. For the unknown branch <code>"Pier"</code> it returns <code>None</code>, which is falsy, so the sign says <code>full</code>: a missing observation silently became a fact, breaking the contract. Bracket lookup through <code>desks.__getitem__</code> raises <code>KeyError</code> instead, which is loud and honest. Finally, <code>careless</code> catches every exception, and the same <code>KeyError</code> turns into <code>unknown</code>, so the defect disappears from view.</p>
+  <p>Now change the fake to <code>Mock(side_effect=lambda code: {"Bay": 0, "Hill": 2}[code])</code> and predict the first line again.</p>
+  <h2>5 · Injection on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>One request for Hill times out. What is the expected call list?</p>
+      <span class="opt"><code>[]</code>, because the call failed</span>
+      <span class="opt"><code>[call("Hill")]</code></span>
+      <span class="opt"><code>[call("Hill"), call("Hill")]</code>, because the service retries</span>
+      
+    </div>
+  <table>
+    <tr><th>Code</th><th>What it means</th></tr>
+    <tr><td><code>status(code, read)</code></td><td>the caller supplies the reader</td></tr>
+    <tr><td><code>read</code> vs <code>read()</code></td><td>the function itself vs its result, computed now</td></tr>
+    <tr><td><code>Mock(side_effect=[0, TimeoutError(), 2])</code></td><td>return 0, then raise, then return 2; a fourth call raises <code>StopIteration</code></td></tr>
+    <tr><td><code>source.call_args_list</code></td><td>every call, in order, including ones that raised</td></tr>
+    <tr><td><code>except TimeoutError:</code></td><td>catch only what the contract represents</td></tr>
+  </table>
+  <p>The rule for the day: <strong>inject the reader, test both what the service answers and what it asked for, and catch only the failure you can represent honestly.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>unittest</code> test for <code>status</code> with <code>Mock(side_effect=[TimeoutError()])</code> that checks the reply is "unknown" and that the call list is exactly <code>[call("Hill")]</code>. Then write an integration test description, in a comment: which real reader you'd run, for which branch, and how you'd compare its result with the contract (an exact nonnegative <code>int</code>, or <code>TimeoutError</code>).</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why checking only the reply could miss a call to the wrong branch. Give the expected call list for one request that times out.</strong> Save your answer to <code>submissions/lesson_092_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock">Mock and side_effect</a> in the <code>unittest.mock</code> documentation. Find the three kinds of value <code>side_effect</code> can hold (a function, an exception, an iterable) and what each does. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-034, the room display policy, is due <strong>Fri Apr 30, 11:59 p.m. CT</strong>. On Thu Apr 29, finish the pack with <a href="class_093.html">Lesson 093: limit the public response</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock">Python 3.12 · Mock and side_effect</a></p>
+</div>
+
+
+</body></html>

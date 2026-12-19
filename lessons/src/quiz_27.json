@@ -1,0 +1,293 @@
+{
+ "pack": 27,
+ "title": "Generators, transformations and caching",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Generator methods": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4"
+  ],
+  "Iterator pipelines": [
+   "Q5",
+   "Q6",
+   "Q7",
+   "Q8"
+  ],
+  "Caching": [
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Sending values into generators",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Sending too early",
+     "prompt": "A fresh generator begins with `value = yield 0`. Why does sending 4 immediately fail, and how can the caller prepare it?",
+     "code": "def gen():\n    value = yield 0\n    yield value\n\ng = gen()\ng.send(4)",
+     "parts": [
+      {
+       "label": "Error raised",
+       "check": "patterns",
+       "patterns": [
+        "typeerror|type error"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "How to prepare it",
+       "check": "patterns",
+       "patterns": [
+        "next|send\\s*\\(\\s*none|prime"
+       ],
+       "sample": "Call next(g) first"
+      },
+      {
+       "label": "Why it fails",
+       "explain": true
+      }
+     ],
+     "model": "`TypeError`: the generator hasn't started, so no `yield` is paused to receive the 4. Prime it with `next(g)` or `g.send(None)`, which runs to the first `yield`."
+    },
+    {
+     "id": "Q2",
+     "title": "A returned value",
+     "prompt": "A subgenerator yields 2 and then returns 7. Its delegator assigns `result = yield from child()` and then yields `result`. What values does the caller see?",
+     "code": "def child():\n    yield 2\n    return 7\n\ndef outer():\n    result = yield from child()\n    yield result\n\nprint(list(outer()))",
+     "parts": [
+      {
+       "label": "Values, in order",
+       "check": "tokens",
+       "accept": [
+        "2 7"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`2` then `7`. The `2` is passed through from the child; the child's `return 7` becomes the value of `yield from`, and the delegator yields it explicitly."
+    },
+    {
+     "id": "Q3",
+     "title": "A thrown exception",
+     "prompt": "During active delegation, a caller throws `ValueError`. The child catches it and yields zero. What does the `throw` call return? What if neither generator handled it?",
+     "parts": [
+      {
+       "label": "throw returns",
+       "check": "exact",
+       "accept": [
+        "0",
+        "zero"
+       ]
+      },
+      {
+       "label": "If unhandled",
+       "check": "patterns",
+       "patterns": [
+        "(propagat|raise|reach|escape|back to|out to|comes out).*(caller|throw|out)|caller.*(gets|receives|sees).*valueerror|valueerror.*(caller|propagat|raise|escape)"
+       ],
+       "sample": "The ValueError propagates to the caller"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`0`: `throw` returns the next value yielded after the exception is handled. Without a handler, the `ValueError` would propagate out of both generators to the caller of `throw`."
+    },
+    {
+     "id": "Q4",
+     "title": "Closing a paused generator",
+     "prompt": "A started generator has a `finally` block. What should happen when it is closed while paused, and why should cleanup avoid yielding?",
+     "parts": [
+      {
+       "label": "Exception injected by close",
+       "check": "patterns",
+       "patterns": [
+        "generatorexit"
+       ],
+       "sample": "GeneratorExit"
+      },
+      {
+       "label": "If cleanup yields",
+       "check": "patterns",
+       "patterns": [
+        "runtimeerror"
+       ],
+       "sample": "RuntimeError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`close()` raises `GeneratorExit` at the paused `yield`, so `finally` runs and can release resources, then the generator ends. Yielding during that close makes `close()` raise `RuntimeError` (generator ignored GeneratorExit)."
+    }
+   ]
+  },
+  {
+   "title": "Grouping and pipelines",
+   "questions": [
+    {
+     "id": "Q5",
+     "title": "Consecutive keys",
+     "prompt": "List the group keys for consecutive records E, E, W, E using `groupby` without sorting. Why could sorting be a mistake?",
+     "parts": [
+      {
+       "label": "Group keys, in order",
+       "check": "tokens",
+       "accept": [
+        "E W E"
+       ]
+      },
+      {
+       "label": "Why sorting could be a mistake",
+       "explain": true
+      }
+     ],
+     "model": "`E, W, E`. `groupby` only groups adjacent keys. Sorting would merge the two separated E runs and lose the chronological boundaries."
+    },
+    {
+     "id": "Q6",
+     "title": "A saved group",
+     "prompt": "Why might a group iterator saved for later produce no rows after the outer `groupby` has advanced? Give a repair.",
+     "parts": [
+      {
+       "label": "Repair",
+       "check": "patterns",
+       "patterns": [
+        "list|materiali|consum|tuple|copy|store the rows|before (advanc|moving|the next)"
+       ],
+       "sample": "Call list(group) before advancing"
+      },
+      {
+       "label": "Why it is empty",
+       "explain": true
+      }
+     ],
+     "model": "Each group shares the underlying iterator with the outer `groupby`; advancing to the next key skips past the old group's rows. Consume or materialize each group, for example `list(group)`, before advancing."
+    },
+    {
+     "id": "Q7",
+     "title": "starmap and partial",
+     "prompt": "How does `starmap` call a two-argument function on a pair? What changes if one leading argument of a three-argument function was fixed using `partial`?",
+     "code": "from itertools import starmap\nfrom functools import partial\n\ndef pair(branch, count): ...\ndef adjust(offset, branch, count): ...\n\nstarmap(pair, [(\"A\", 2)])\nstarmap(partial(adjust, 0), [(\"A\", 2)])",
+     "parts": [
+      {
+       "label": "Call made for the pair",
+       "check": "exact",
+       "accept": [
+        "pair(\"A\", 2)",
+        "pair('A', 2)",
+        "pair(\"A\",2)",
+        "pair('A',2)"
+       ]
+      },
+      {
+       "label": "Call made with partial",
+       "check": "exact",
+       "accept": [
+        "adjust(0, \"A\", 2)",
+        "adjust(0, 'A', 2)",
+        "adjust(0,\"A\",2)",
+        "adjust(0,'A',2)"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`starmap` unpacks the pair into two positional arguments: `pair(\"A\", 2)`. With `partial(adjust, 0)` the bound `0` comes first and the pair supplies the remaining two: `adjust(0, \"A\", 2)`."
+    },
+    {
+     "id": "Q8",
+     "title": "accumulate and reduce",
+     "prompt": "For the numbers 3, 1, 4, compare addition using `accumulate` without an initial value and `reduce` with initial value 0.",
+     "code": "from itertools import accumulate\nfrom functools import reduce\nfrom operator import add\n\nnums = [3, 1, 4]\nprint(list(accumulate(nums)))\nprint(reduce(add, nums, 0))",
+     "parts": [
+      {
+       "label": "list(accumulate(nums))",
+       "check": "tokens",
+       "accept": [
+        "3 4 8",
+        "[3, 4, 8]"
+       ]
+      },
+      {
+       "label": "reduce(add, nums, 0)",
+       "check": "exact",
+       "accept": [
+        "8"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`accumulate` yields the running totals `3, 4, 8`. `reduce` returns only the final `8`, starting from 0 (and would return 0 for empty input)."
+    }
+   ]
+  },
+  {
+   "title": "Caching",
+   "questions": [
+    {
+     "id": "Q9",
+     "title": "A two-entry LRU cache",
+     "prompt": "A two-entry LRU cache starts empty and receives X, Y, X, Z. Which entry leaves, and how many hits occurred?",
+     "parts": [
+      {
+       "label": "Entry that leaves",
+       "check": "exact",
+       "accept": [
+        "Y"
+       ]
+      },
+      {
+       "label": "Hits",
+       "check": "exact",
+       "accept": [
+        "1",
+        "one"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`Y` leaves and there is one hit. Reading X again refreshed its position, so Y became the least recently used when Z arrived."
+    },
+    {
+     "id": "Q10",
+     "title": "A stale label",
+     "prompt": "A library branch keeps its ID when a new catalog revision changes its display label. Explain why a label cache keyed only by branch ID can be wrong and how to prevent it.",
+     "parts": [
+      {
+       "label": "Prevention",
+       "check": "patterns",
+       "patterns": [
+        "revision|version|invalidat|clear|cache_clear|key"
+       ],
+       "sample": "Add the revision to the key"
+      },
+      {
+       "label": "Why it can be wrong",
+       "explain": true
+      }
+     ],
+     "model": "The ID is unchanged, so the lookup is a hit that returns the old label: a stale result. Include the catalog revision in the key, or explicitly invalidate (for example `cache_clear()`) when a change is accepted."
+    }
+   ]
+  }
+ ]
+}
