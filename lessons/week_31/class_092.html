@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L092 · Inject a branch reader</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 31</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L092 · Inject a branch reader</h1>
+<p>Tuesday, Apr 27, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Replace a reader</h2>
+<p>Yesterday the policy worked with counts. Today the desk needs a snapshot for a branch code. Sketch how to test a timeout without disconnecting a computer. Your goal is to supply a replacement reader and verify how it was called.</p>
+<h2>3–9 min · Agree on a callable</h2>
+<p>A reader takes a branch code and returns the number of free desks, already validated upstream. Zero means full. A timeout means no current observation. Give the service the reader as an argument. This is dependency injection. Pass the function itself. Calling it first would pass a result and take away the service’s control over when and how to read.</p>
+<p>Choose the reader once when assembling the application. A dictionary lookup can stand in for a local store. A test double can also record arguments or raise a specific error on demand.</p>
+<h2>9–16 min · Watch the calls</h2>
+<p>Predict the output and the recorded arguments. The mock consumes one element from its side effect sequence per call. An exception instance in that sequence gets raised.</p>
+<pre>from unittest.mock import Mock, call
+
+def status(code, read):
+    try:
+        free = read(code)
+    except TimeoutError:
+        return "unknown"
+    return "space" if free else "full"
+
+source = Mock(side_effect=[0, TimeoutError(), 2])
+for code in ("Bay", "Hill", "Bay"):
+    print(status(code, source))
+print(source.call_args_list == [
+    call("Bay"), call("Hill"), call("Bay")
+])</pre>
+<p>The replies are full, unknown and space. The final check prints True. The second call is recorded even though it raises. A fourth call would exhaust the sequence and raise StopIteration. This is a limit of the fixture.</p>
+<h2>16–22 min · Decide what to catch</h2>
+<p>A programmer misspells a dictionary key in the reader. Should that defect become a routine timeout? Catching every exception can make broken code resemble temporary unavailability. Keep the try block small and catch the specific failure the service knows how to represent. Decide separately how an outer layer should handle unexpected failures.</p>
+<h2>22–28 min · Challenge the double</h2>
+<p>Replace the mock on paper with a dictionary’s bound lookup method. Give Bay zero free desks and Hill two. Predict what happens for an absent key using bracket lookup and then using get with its default. Which choice could silently violate the reader contract? Specify an integration test that compares the real reader with the agreement.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why checking only the reply could miss a call to the wrong branch. Give the expected call list for one request that times out.</p>
+<p>Save your answer as <code>lesson_092_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock">Python 3.12 · Mock and side_effect</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_092_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

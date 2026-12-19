@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L049 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L049 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L049 · Search, match and fullmatch</h1>
+<p>Thursday, Feb 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Choose the question</h2>
+<p>Meridian Library receives the note <code>return BK-072 today</code>. A clerk needs to locate a code inside that note. A scanner needs to accept only a complete code. Would the same yes or no answer help both? Today you will distinguish searching, prefix matching and validation.</p>
+<h2>3–8 min · Build a pattern</h2>
+<p>A regular expression describes text to match. In <code>r"BK-[0-9]{3}"</code> the letters and hyphen are literal. A character class selects one character from a set. The braces repeat that class exactly three times. A raw string leaves backslashes for the regex parser. For example, <code>r"\."</code> matches a literal dot. An unescaped dot normally matches any character except a newline.</p>
+<h2>8–16 min · Compare three methods</h2>
+<p>Compile the pattern once for reuse. Each method returns a match object on success and None on failure. Predict one row of three booleans for each input.</p>
+<pre>import re
+code = re.compile(r"BK-[0-9]{3}")
+for text in ["BK-072", "see BK-072", "BK-072!", "BK-072\n"]:
+    print(bool(code.search(text)), bool(code.match(text)), bool(code.fullmatch(text)))
+print(bool(re.match(r"^BK-[0-9]{3}$", "BK-072\n")))
+print(bool(re.fullmatch(r"\d", "７")), bool(re.fullmatch(r"[0-9]", "７")))</pre>
+<p>Search finds the first occurrence anywhere. Match requires a start at position zero here. Fullmatch requires the whole input. Only the first sample passes all three. A dollar anchor can also match just before a final newline, so the separate anchored check succeeds. The final line compares Unicode decimal digits with an ASCII range. The fullwidth seven passes only the first check.</p>
+<h2>16–21 min · Adjust the length</h2>
+<p>Replace the braces with <code>{2,4}</code> and test one through five digits. The bounds include both endpoints. Compare with <code>?</code> for zero or one, <code>*</code> for zero or more and <code>+</code> for one or more. Explain why a star would allow an empty numeric part.</p>
+<h2>21–28 min · Write a shelf rule</h2>
+<p>Accept one uppercase ASCII letter, a literal dot and two to four ASCII digits. Predict results for A.07, A-07, a.07, A.7 and A.12345. Add a case with a trailing newline and another with a fullwidth digit. Write assertions using fullmatch. Keep the original text unchanged.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give a string that passes match and fails fullmatch. Explain why silently stripping input would change this validation contract.</p>
+<p>Save your answer as <code>lesson_049_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.fullmatch">Python Standard Library · re.fullmatch</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

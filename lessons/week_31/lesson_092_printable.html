@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L092 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L092 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L092 · Inject a branch reader</h1>
+<p>Tuesday, Apr 27, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Replace a reader</h2>
+<p>Yesterday the policy worked with counts. Today the desk needs a snapshot for a branch code. Sketch how to test a timeout without disconnecting a computer. Your goal is to supply a replacement reader and verify how it was called.</p>
+<h2>3–9 min · Agree on a callable</h2>
+<p>A reader takes a branch code and returns the number of free desks, already validated upstream. Zero means full. A timeout means no current observation. Give the service the reader as an argument. This is dependency injection. Pass the function itself. Calling it first would pass a result and take away the service’s control over when and how to read.</p>
+<p>Choose the reader once when assembling the application. A dictionary lookup can stand in for a local store. A test double can also record arguments or raise a specific error on demand.</p>
+<h2>9–16 min · Watch the calls</h2>
+<p>Predict the output and the recorded arguments. The mock consumes one element from its side effect sequence per call. An exception instance in that sequence gets raised.</p>
+<pre>from unittest.mock import Mock, call
+
+def status(code, read):
+    try:
+        free = read(code)
+    except TimeoutError:
+        return "unknown"
+    return "space" if free else "full"
+
+source = Mock(side_effect=[0, TimeoutError(), 2])
+for code in ("Bay", "Hill", "Bay"):
+    print(status(code, source))
+print(source.call_args_list == [
+    call("Bay"), call("Hill"), call("Bay")
+])</pre>
+<p>The replies are full, unknown and space. The final check prints True. The second call is recorded even though it raises. A fourth call would exhaust the sequence and raise StopIteration. This is a limit of the fixture.</p>
+<h2>16–22 min · Decide what to catch</h2>
+<p>A programmer misspells a dictionary key in the reader. Should that defect become a routine timeout? Catching every exception can make broken code resemble temporary unavailability. Keep the try block small and catch the specific failure the service knows how to represent. Decide separately how an outer layer should handle unexpected failures.</p>
+<h2>22–28 min · Challenge the double</h2>
+<p>Replace the mock on paper with a dictionary’s bound lookup method. Give Bay zero free desks and Hill two. Predict what happens for an absent key using bracket lookup and then using get with its default. Which choice could silently violate the reader contract? Specify an integration test that compares the real reader with the agreement.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why checking only the reply could miss a call to the wrong branch. Give the expected call list for one request that times out.</p>
+<p>Save your answer as <code>lesson_092_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock">Python 3.12 · Mock and side_effect</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

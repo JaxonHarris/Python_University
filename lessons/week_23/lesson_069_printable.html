@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L069 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L069 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L069 · Evidence for a release</h1>
+<p>Thursday, Mar 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Two files with the same name</h2>
+<p>A branch tested a wheel on Wednesday. On Thursday a colleague rebuilt it from the same tag and proposed uploading the new file. Would the old test report cover it? Today you will compare artifact bytes, trace a release claim to its source and defend a hold or a recommendation for review.</p>
+<h2>3–9 min · Identify the object under review</h2>
+<p>An artifact is the actual file produced by the build. A SHA-256 digest is a fixed-length fingerprint of its bytes. Anyone with the file can compute a digest. To check a received copy, compare the entire result with an independently trusted record for that exact artifact.</p>
+<p>Provenance describes where the artifact came from. For Meridian it includes the source revision, build workflow and output digest. A signed attestation can link a statement about that output to a verified identity. Reviewers must check the signature and whether the identity, workflow and source satisfy policy. A valid signature on an unrelated file cannot establish approval for this one.</p>
+<h2>9–16 min · Find the untested rebuild</h2>
+<p>Use two tiny byte strings in place of files. The trusted test log in this exercise belongs to the first byte string. Predict the effect of adding one newline. Here both candidate labels refer to the same fictional release number.</p>
+<pre>from hashlib import sha256
+tested = b"notice 1.2"
+recorded = sha256(tested).hexdigest()
+for label, blob in [("copy", tested), ("rebuild", tested + b"\n")]:
+    observed = sha256(blob).hexdigest()
+    print(label, observed == recorded, len(observed))</pre>
+<p>The copy matches and the rebuild differs. Both hexadecimal outputs have 64 characters. The digest alone cannot tell you who made a change, why it happened or whether the software is correct. The operation above compares bytes using hashes. It performs no signature verification.</p>
+<h2>16–22 min · Trace the release decision</h2>
+<p>On paper follow a frontend calling Hatchling, a test job inspecting the produced wheel and a trusted workflow signing a statement for that file. A release lead checks the expected identity, source revision, digest, manifest, tests and destination. An uploader such as Twine would transfer approved distributions to a selected index. Treat every upload as a paper step.</p>
+<p>Meridian authorizes an internal index only. If a configuration selects a public destination, stop even if the artifact matches. A public release would need separate rights review, approval and destination checks. Never insert credentials into a report.</p>
+<h2>22–28 min · Separate evidence from authority</h2>
+<p>Draft a function that takes three Boolean inputs for matching bytes, verified provenance and passing tests. Return the names of every failed check. Test an unverified rebuild and a copy with a failed test. Add a fourth flag for the approved destination and keep the previous tests meaningful. Assume the flags come from separate reviewers.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Write a two-sentence update to the release lead about Thursday’s rebuild. Include what can be concluded from the comparison, the next piece of evidence needed and who may authorize distribution.</p>
+<p>Save your answer as <code>lesson_069_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/hashlib.html#usage">Python Standard Library · hashlib usage</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

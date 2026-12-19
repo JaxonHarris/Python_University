@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L091 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L091 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L091 · Separate decisions from delivery</h1>
+<p>Monday, Apr 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The wasted trip</h2>
+<p>Meridian’s Bay branch advertises a desk when all its desks are reserved. A visitor makes a wasted trip. Identify two plausible causes. Which can you diagnose without seeing the visitor’s name? Today you will isolate one business rule and test it independently of the display.</p>
+<h2>3–9 min · Draw the boundary</h2>
+<p>A reader obtains a snapshot. A policy determines whether an unreserved desk remains. A presenter turns the result into words. These parts change for different reasons. Switching from a file to memory changes the reader. A new reservation rule changes the policy. Translating the sign changes the presenter.</p>
+<p>Write the policy contract first. Inputs are nonnegative whole counts for total desks and active holds. Each hold reserves one desk. Holds cannot exceed desks. The result is a Boolean. Inconsistent counts must raise an error so a caller can mark the snapshot unusable. A valid zero and a missing count have different meanings.</p>
+<h2>9–16 min · Trace a pure function</h2>
+<p>Predict both lines. Circle each operation that interacts with the outside world.</p>
+<pre>def walk_in(total, held):
+    if any(type(n) is not int for n in (total, held)):
+        raise ValueError("invalid count")
+    if not 0 &lt;= held &lt;= total:
+        raise ValueError("inconsistent counts")
+    return total &gt; held
+
+for pair in [(3, 2), (3, 3)]:
+    print(pair, walk_in(*pair))</pre>
+<p>One free desk gives True. Equality gives False. The loop prints, while the function depends only on the supplied counts and leaves its environment unchanged. An exact type check intentionally excludes Boolean values, which otherwise participate in integer comparisons.</p>
+<h2>16–22 min · Find the missing test</h2>
+<p>A colleague changes the last comparison to greater than or equal. Write the smallest valid counterexample. Now replace the consistency check with a check for negative numbers alone. Find an input that would slip through. Explain why counting such an input as a full branch would conceal a data problem.</p>
+<h2>22–28 min · Prepare a change request</h2>
+<p>The director wants to reserve one additional desk for maintenance whenever a branch has at least five desks. Sketch a revised rule and work through totals of four and five with one free desk. Would the reader need to change? What if the rule depended on a maintenance flag available only in the source?</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Name the owner of each change for a new data store, a revised eligibility rule and a translated sign. State one limitation of a passing policy test.</p>
+<p>Save your answer as <code>lesson_091_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions">Python 3.12 · Defining functions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

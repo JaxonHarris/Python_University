@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L105 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L105 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L105 · Decide with incomplete evidence</h1>
+<p>Friday, May 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The missing outcome</h2>
+<p>A counter at entry shows 200 requests. The result ledger contains 199 verified successes. Did the last visitor see a timeout, a correct sign or something else? Today you will separate missing evidence from a known bad result and make a release decision under an explicit policy.</p>
+<h2>3–9 min · Reconcile before calculating</h2>
+<p>Two records serve different purposes. The entry ledger tells us which synthetic IDs were eligible. The result ledger tells us what happened. A recorded timeout is evidence of a bad outcome. An absent record gives no outcome. An explicit unknown response on the sign is itself an observed service failure.</p>
+<p>Compare the ID sets. Check for missing and unexpected IDs in both directions. If a source arrives as a list, detect duplicates before collapsing it to a set or dictionary. Otherwise a repeated ID can hide a conflict. Equal counts alone do not prove agreement.</p>
+<h2>9–16 min · Bound the uncertainty</h2>
+<p>Here the entry ledger is trusted and there are no unexpected IDs. A missing result could be good or bad. Predict the smallest and largest possible number of failures.</p>
+<pre>expected = set(range(1, 201))
+observed = {n: "ok" for n in range(1, 200)}
+observed[7] = "timeout"
+missing = expected - observed.keys()
+known_bad = sum(s != "ok" for s in observed.values())
+print(sorted(missing))
+print(known_bad, known_bad + len(missing), len(expected) // 200)</pre>
+<p>ID 200 is missing. With one confirmed timeout the best case uses the whole allowance of one. The worst case has two failures and misses the objective. Recording the missing outcome as good would claim evidence we lack.</p>
+<h2>16–22 min · Decide what to report</h2>
+<p>Meridian’s change policy requires a complete nonempty window and at least one unused failure before an elective release. Hold the change if either condition fails. A window can meet its objective yet fail the release policy. If records are incomplete, state the evidence gap and investigate the collection path before approving a change.</p>
+<p>Try the example with no confirmed timeout. Even the worst case now meets the target. Does this establish completeness? Which decision still depends on the missing outcome?</p>
+<h2>22–28 min · Write a preflight check</h2>
+<p>Write a function that returns sorted lists of missing and unexpected IDs. Test equal-sized sets with different members and two empty sets. Add a separate check for no eligible requests. Name the minimum evidence to retain for a follow-up without saving a visitor’s search.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give an example of an observed failure and a missing observation. Explain why the director might pause a release even with a passing service indicator.</p>
+<p>Save your answer as <code>lesson_105_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

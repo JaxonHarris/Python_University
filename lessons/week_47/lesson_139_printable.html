@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L139 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L139 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L139 · Define the governed system</h1>
+<p>Tuesday, Jul 06, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Which system did we test?</h2>
+<p>Meridian’s proposed FAQ classifier has the same name as last month’s candidate. Its source collection and desk referral rule have both changed. Recall why an updated receipt format could break an older reader. Today you will identify which parts of an AI service belong in a review and decide when prior evidence needs another look.</p>
+<h2>3–9 min · Start with the use</h2>
+<p>Governance assigns responsibility for decisions about a system throughout its life. Begin the inventory with a concrete purpose, affected people, permitted actions and exclusions. Meridian proposes helping visitors choose public information pages. The service cannot change reservations or decide borrowing eligibility. The director owns the trial decision. The desk lead owns individual corrections.</p>
+<p>Trace the route from menu input through classification, source lookup, display and review. Include diagnostic copies and the fallback menu. Record a version and owner for each component. A model identifier alone cannot tell the reviewer which source notices were available or which requests went to staff.</p>
+<h2>9–16 min · Compare two inventories</h2>
+<p>Predict which entries will be flagged. The version strings are invented labels. The small example keeps the component names fixed.</p>
+<pre>from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Component:
+    version: str
+    owner: str
+
+tested = {"router": Component("A", "engineering"),
+          "notices": Component("7", "content"),
+          "review": Component("2", "desk")}
+proposed = dict(tested)
+proposed["notices"] = Component("8", "content")
+proposed["review"] = Component("3", "desk")
+print(sorted(k for k in tested if tested[k] != proposed[k]))</pre>
+<p>The notice and review entries differ. Evidence about routing logic may still inform the decision. Claims about source validity and staff workloads need checks on the new combination. A frozen component describes an inventory entry. It does not enforce what the service can access.</p>
+<h2>16–22 min · Look for an omitted dependency</h2>
+<p>Add a proposed diagnostic export to the second mapping only. Would the current loop find it? Trace a removed component too. Compare the union of keys to find additions and removals. For the export, name the data owner and identify a field that should never be copied.</p>
+<h2>22–28 min · Write the inventory card</h2>
+<p>Write a helper returning sorted names of added, removed and changed components. Test one ownership transfer without a version change. Draft a four-line inventory card naming the intended use, prohibited use, responsible decision maker and trigger for reassessment.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why a classifier with unchanged weights can still be part of a materially changed service. Give a specific check that should be repeated.</p>
+<p>Save your answer as <code>lesson_139_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass">Python 3.12 · Data classes</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

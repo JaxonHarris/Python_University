@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L137 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L137 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L137 · Trace a contested decision</h1>
+<p>Thursday, Jul 01, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The case that closed itself</h2>
+<p>An event history shows a review offer immediately followed by a closed case. What evidence is missing? Today you will turn a review procedure into explicit transitions and reject a history that skips a required step.</p>
+<h2>3–9 min · Distinguish events from states</h2>
+<p>A state describes where the case stands. An event records something that happened. For this exercise a visitor can request review after an offer. A queued case can be assigned to a reviewer. Only an assigned reviewer may record a decision. Once a decision exists, a separate event can mark that the explanation was shown.</p>
+<p>A transition table maps the pair of current state and incoming event to a next state. Missing pairs are errors. Do not silently ignore them. The table tests order. A real service would also have to check the actor’s authority and handle repeated deliveries.</p>
+<h2>9–16 min · Trace two histories</h2>
+<p>Predict the last valid state in each history. The simulation sends nothing and includes no real visitor details.</p>
+<pre>moves = {
+    ("offered", "request"): "queued",
+    ("queued", "assign"): "assigned",
+    ("assigned", "decide"): "decided",
+    ("decided", "explain"): "closed",
+}
+
+def follow(events):
+    state = "offered"
+    for event in events:
+        next_state = moves.get((state, event))
+        if next_state is None:
+            return "invalid", state
+        state = next_state
+    return "valid", state
+
+print(follow(["request", "assign", "decide"]))
+print(follow(["request", "explain"]))</pre>
+<p>The first history stops at decided. The second attempts to explain a decision while the case is still queued. Returning the prior state helps diagnose the invalid transition. A valid unfinished history is different from a broken one.</p>
+<h2>16–22 min · Add a path for uncertainty</h2>
+<p>Suppose the reviewer finds two active public notices with conflicting times. Add a transition from assigned to escalated. A service lead may resolve that conflict and record a decision. Draw the permitted path back to decided. Identify what would be lost if the system silently treated escalation as a confirmation.</p>
+<h2>22–28 min · Test repeated events</h2>
+<p>Write tests for an empty history, a request followed by another request and a complete history followed by another explanation. This strict model rejects repeated events. Recall the earlier receipt ledger. Describe how stable event IDs could distinguish a repeated delivery from a genuinely new appeal.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why recording a decision and showing an explanation are separate events. Give a valid unfinished state that still needs an owner.</p>
+<p>Save your answer as <code>lesson_137_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.get">Python 3.12 · Dictionary get</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

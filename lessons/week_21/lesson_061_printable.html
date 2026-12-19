@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L061 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L061 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L061 · Branches and release history</h1>
+<p>Monday, Mar 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a shared change</h2>
+<p>Meridian Library has a stable catalog and an unfinished search feature. Both teams edit the display label. How could you find out which change introduced a bad label? Today you will draw commit histories on paper and choose an integration strategy. Leave your real repository untouched.</p>
+<h2>3–9 min · Select a branch strategy</h2>
+<p>A commit identifies a snapshot and records its parent or parents. A branch points to a tip. Draw A followed by B on main. From A draw C followed by D on feature. A merge that joins these diverged histories records a new commit M with parents B and D. If main had stayed at A, a fast-forward could simply advance its pointer to D.</p>
+<p>Trunk-based teams integrate small changes frequently and need fast checks. Short feature branches offer review space. A long-lived branch can protect an older release but accumulates differences that complicate later integration. A feature flag can keep integrated code dormant until launch. Test both flag settings and assign someone to remove the flag.</p>
+<h2>9–16 min · Locate review hotspots</h2>
+<p>The example tracks changed paths on each side since A. Predict which paths deserve joint review and which changed only on the feature.</p>
+<pre>main = {"labels.py", "hours.py"}
+feature = {"labels.py", "search.py"}
+print(sorted(main &amp; feature))
+print(sorted(feature.difference(main)))
+parents = {"A": (), "B": ("A",), "C": ("A",), "D": ("C",)}
+parents["M"] = ("B", "D")
+print(parents["M"])</pre>
+<p>The intersection flags labels.py. Different lines in that file might merge cleanly. Separate files can also interact badly. Compare both intended behaviors, resolve incompatible edits and run tests for both before accepting the result.</p>
+<h2>16–22 min · Redraw the history</h2>
+<p>On a second sheet replay private C and D on B. Label the results C2 and D2. This rebase gives the replayed commits new identities. Coordinate before rewriting history others use. Cherry-picking instead applies a selected change to a target branch. Verify its dependencies before taking a single fix to a maintenance release.</p>
+<h2>22–28 min · Plan a release</h2>
+<p>A fix in D depends on C's helper. The stable release needs the fix but cannot ship the new search screen. Propose a backport and a regression test. Mark the reviewed release commit with a version tag on paper. Record the earlier tag, artifact and data compatibility checks needed for rollback.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>When would you prefer a merge over replaying shared commits? Explain why a clean merge still needs behavior tests.</p>
+<p>Save your answer as <code>lesson_061_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python Standard Library · Set operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

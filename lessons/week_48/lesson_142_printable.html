@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L142 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L142 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L142 · Compare costs over one horizon</h1>
+<p>Friday, Jul 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Cheaper for how long?</h2>
+<p>The candidate costs fewer units per lookup but needs a setup review. Recall why a passing control check leaves a decision for the director. Today you will compare two options at the same volume over the same period and find when the cheaper option changes.</p>
+<h2>3–9 min · State what the numbers mean</h2>
+<p>Meridian uses invented resource units to compare two FAQ designs. Count a one-time setup cost once at the start. A recurring cost applies each week. A per-request cost scales with volume. These are synthetic assumptions. Keep staff time and visitor impact in their own columns unless the director supplies a defensible conversion.</p>
+<p>Use the same workload for both options. Include the existing service as a baseline. List what would change under the candidate and what stays the same. A cost that both options incur equally affects the total but cancels from their difference.</p>
+<h2>9–16 min · Compare two horizons</h2>
+<p>At 100 lookups a week the baseline costs three units per lookup. The candidate costs two per lookup plus a one-time setup of 300. Both need 20 units per week for monitoring. Predict the first week when cumulative candidate cost is strictly lower.</p>
+<pre>for weeks in (1, 3, 4):
+    volume = 100 * weeks
+    baseline = sum([3 * volume, 20 * weeks])
+    candidate = sum([300, 2 * volume, 20 * weeks])
+    print(weeks, baseline, candidate, baseline - candidate)</pre>
+<p>The baseline leads by 200 units after one week. The options tie at three weeks. By four weeks the candidate saves 100 units under these assumptions. Equal monitoring costs appear on both sides. Counting setup every week would change the recommendation.</p>
+<h2>16–22 min · Test the horizon</h2>
+<p>Keep four weeks but halve weekly volume. Recompute the totals. Then keep the original volume and add 30 units of weekly monitoring only to the candidate. Which result is more sensitive to a new requirement? Record the exact assumption behind each comparison.</p>
+<h2>22–28 min · Write a reusable comparison</h2>
+<p>Write a function accepting a list of weekly request counts, a setup charge, a recurring weekly charge and a per-request rate. Return a total for a nonempty planning period. Test a week with zero requests and uneven demand across weeks. Explain why a zero-volume week might still incur monitoring work.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State the comparison period, workload and point where the two options tie. Name one consequence that this cost model leaves out.</p>
+<p>Save your answer as <code>lesson_142_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#sum">Python 3.12 · sum</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

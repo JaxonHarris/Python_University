@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L130 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L130 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L130 · Build a confusion matrix</h1>
+<p>Tuesday, Jun 22, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A good score for the wrong reason</h2>
+<p>Imagine 95 location questions and five hours questions. A router sends everyone to the location page. How many routes are correct? How many hours questions reach their page? Today you will separate the two kinds of routing error and build a confusion matrix by hand.</p>
+<h2>3–9 min · Fix the meaning of positive</h2>
+<p>Use only questions that an independent reviewer has labeled H for hours or L for location. For this exercise every prediction is also H or L. The next lessons add desk offers. Call H positive. This is a counting convention, with no judgment about which question is more important.</p>
+<p>Draw a grid with true labels down the side and predicted labels across the top. An actual H predicted H is a true positive. An actual L predicted H is a false positive. An actual H predicted L is a false negative. An actual L predicted L is a true negative. In each name the word positive or negative describes the prediction.</p>
+<h2>9–16 min · Count the four cells</h2>
+<p>Before tracing the code, place a tally in your grid for every pair. The first item is always the reference label. The second is the prediction.</p>
+<pre>from collections import Counter
+
+pairs = [("H", "H"), ("L", "H"), ("H", "L"),
+         ("L", "L"), ("L", "H"), ("H", "H")]
+counts = Counter(pairs)
+for actual in ("H", "L"):
+    print(actual, counts[actual, "H"], counts[actual, "L"])
+print(sum(counts.values()))</pre>
+<p>The H row has two hits and one miss. The L row contains two mistaken hours routes and one correct location route. The diagonal contains three correct decisions in six cases. The off-diagonal cells describe the direction of each error. Swapping the axes would leave the diagonal unchanged but reverse the error counts.</p>
+<h2>16–22 min · Check the reference labels</h2>
+<p>Suppose an evaluator sees a candidate prediction before labeling a vague request and copies it. Explain how that could inflate the reported score. Label cases independently, document ambiguous ones and keep a separate set for final evaluation after choosing the rules.</p>
+<h2>22–28 min · Implement a matrix check</h2>
+<p>Write a function returning four counts in the order true positives, false positives, false negatives and true negatives. Test an empty list and a list containing only one kind of error. Verify that the cells sum to the number of valid input pairs. Decide how to reject an unexpected label.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Return to the 100-question opening example. Write its four counts and one sentence explaining why overall accuracy alone is inadequate.</p>
+<p>Save your answer as <code>lesson_130_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L117 · Rehearse a reader rollback</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 39</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L117 · Rehearse a reader rollback</h1>
+<p>Wednesday, Jun 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Restoring the previous reader</h2>
+<p>A candidate stores new receipts while it is active. The lead restores the previous reader. Recall how a repeated key protects a reservation. What happens if that reader cannot recognize a new receipt? Today you will check rollback compatibility without deleting completed work.</p>
+<h2>3–9 min · Preserve the meaning of old and new records</h2>
+<p>A software rollback changes which code handles future work. Data already committed can remain. The previous reader needs to recover the original command identity and result from any receipt it might encounter. Treat an unreadable receipt as uncertainty. Treating it as an absent key risks repeating a write.</p>
+<p>One strategy is to introduce readers that understand both formats before changing writers. Keep writing a compatible shape while the previous reader remains a fallback. Retire older fields only after the required recovery path has been reviewed.</p>
+<h2>9–16 min · Replay two candidate receipts</h2>
+<p>This simplified previous reader expects a JSON object with a key and result. Which change can it tolerate? Assume valid JSON objects for this example.</p>
+<pre>import json
+
+def previous(text):
+    receipt = json.loads(text)
+    return receipt["key"], receipt["result"]
+
+samples = ['{"key":"R1","result":"reserved","version":2}',
+           '{"key":"R2","outcome":"unavailable"}']
+for sample in samples:
+    try:
+        print(previous(sample))
+    except KeyError as error:
+        print("missing", error.args[0])</pre>
+<p>The extra version field is ignored by this reader. A renamed result field breaks the lookup. A stricter reader could reject extra fields too. Test the actual fallback contract. A successful parse by itself cannot show that a result still means the same thing.</p>
+<h2>16–22 min · Check both directions</h2>
+<p>Draw a grid with old and new writers down the side and old and new readers across the top. Mark the cell for fallback after a new write. Mark the cell for a new reader opening an older receipt. Supply one example for each, including an unavailable outcome that should remain unavailable after restocking.</p>
+<h2>22–28 min · Rehearse a stop decision</h2>
+<p>Write a function comparing the previous reader’s returned pair to an independently expected pair. Test the added field, renamed result and a valid but changed result. Return False for a missing field or malformed JSON. Explain to the release lead why deleting the incompatible rows would destroy evidence.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State what must remain true for a receipt after rollback. Give one safe next step when the rehearsal fails before the trial begins.</p>
+<p>Save your answer as <code>lesson_117_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/json.html#json.loads">Python 3.12 · JSON decoding</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_117_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

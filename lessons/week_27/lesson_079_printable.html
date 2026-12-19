@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L079 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L079 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L079 · Send values through a generator</h1>
+<p>Thursday, Apr 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Suspend a count</h2>
+<p>Meridian Library counts incoming returns. A branch wants the current total after each delivery, a way to reset it and a way to close the counter early. Recall why a generator can resume after yielding a value. Today you will trace data moving in both directions and identify which generator receives an exception.</p>
+<h2>3–9 min · Read both sides of yield</h2>
+<p>Calling a generator function creates an iterator. Its body begins when you advance it. In <code>count = yield total</code>, total travels out first. The generator pauses before assigning count. On resumption, the incoming value becomes the result of the yield expression.</p>
+<p>Use next or send(None) to reach the first yield. Sending a non-None value to a new generator raises TypeError because no yield is waiting for it. Once suspended, send resumes the generator and normally returns its next yielded value. Calling throw injects an exception at the pause. A handler there may recover and yield again.</p>
+<h2>9–16 min · Trace a delegated counter</h2>
+<p>The outer generator delegates to a counter. In this contract an integer adds to the total and None finishes the count. Predict the result of each operation, including the cleanup message.</p>
+<pre>def counter():
+    total = 0
+    try:
+        while True:
+            try:
+                amount = yield total
+            except ValueError:
+                total = 0
+                continue
+            if amount is None:
+                return total
+            total += amount
+    finally:
+        print("counter closed")
+def desk():
+    final = yield from counter()
+    yield ("final", final)
+g = desk()
+print(next(g))
+print(g.send(3))
+print(g.throw(ValueError("reset")))
+print(g.send(2))
+print(g.send(None))
+g.close()</pre>
+<p>The first pause reports zero. The delivery raises the total to three. The reset is handled inside counter and yields zero again. After the next delivery the total is two. Finishing runs the inner finally before the outer generator yields its final pair. The final close ends the suspended outer generator.</p>
+<h2>16–22 min · Follow a different ending</h2>
+<p>When the subgenerator returns, yield from receives its return value. The return is separate from the ordinary values the subgenerator yields. After the final pair, another next would exhaust desk and raise StopIteration.</p>
+<p>Trace a fresh run that stops just after the first delivery using close. While delegation is active, closing the outer generator closes the inner generator too. GeneratorExit triggers cleanup. A generator that tries to yield during this shutdown can cause RuntimeError. Which message remains, and which final pair disappears?</p>
+<h2>22–28 min · Try an unhandled failure</h2>
+<p>Create a fresh desk and prime it. Throw a synthetic LookupError instead of ValueError. Catch it at the caller and record the order of cleanup and handling. Repeat with a normal finish. Explain why next after priming is a finish signal for this particular contract.</p>
+<p>Compare this incremental counter with retaining every delivery in a list. Give a reason to choose each approach. Think about replaying earlier records and the memory needed during a long shift.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Draw the path of one sent integer through desk and counter. Distinguish the next yielded total from the value returned by the subgenerator at completion.</p>
+<p>Save your answer as <code>lesson_079_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/expressions.html#generator.send">Python 3.12 · Generator methods</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

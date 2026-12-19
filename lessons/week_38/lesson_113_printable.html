@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L113 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L113 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L113 · Build a timeline from events</h1>
+<p>Wednesday, May 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A tempting explanation</h2>
+<p>The new reader went live at minute 4. A timeout appeared at minute 5. Is that enough to blame the change? Today you will order records, follow one lookup across components and identify an alternative explanation.</p>
+<h2>3–9 min · Record the minimum evidence</h2>
+<p>An event is a single observation. Use a shared integer tick for this exercise, a sequence number from the recorder, a synthetic request token and an event name. Two components can handle the same request. The token connects their records. A deployment marker belongs to the timeline as a whole.</p>
+<p>A recorder may receive events out of order. Sort by recorded event time, then use the sequence number to make ties reproducible. Real clocks may disagree. Even a consistent display order for tied events cannot establish which caused the other.</p>
+<h2>9–16 min · Reconstruct one path</h2>
+<p>Predict the events that belong to A. Which event would be misattributed if you selected everything between A’s start and finish?</p>
+<pre>events = [(7, 4, "A", "timeout"), (5, 2, "B", "start"),
+          (5, 1, "A", "start"), (6, 3, "B", "ok")]
+ordered = sorted(events, key=lambda e: (e[0], e[1]))
+print([e[2] for e in ordered])
+print([(e[0], e[3]) for e in ordered if e[2] == "A"])</pre>
+<p>The order is A, B, B, A. Only the start at 5 and timeout at 7 belong to A. B’s success in the middle shows that another request completed. It cannot establish that A succeeded. Keep the original records untouched so another person can repeat the reconstruction.</p>
+<h2>16–22 min · Separate facts from hypotheses</h2>
+<p>Add a change marker at tick 4 and an increase in queue depth at 5. Draw two possible explanations for A’s timeout. A new parser could be slow, or an unrelated burst could delay both versions. For each explanation choose a measurement that would help distinguish it from the other.</p>
+<h2>22–28 min · Write a timeline helper</h2>
+<p>Accept a list of tuples and a target token. Return the matching rows in time and sequence order. Test a missing token, two equal timestamps and an unrelated event. Then remove A’s timeout. Explain why a start without a finish leaves the outcome uncertain.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Write a two-sentence handoff. Give one confirmed observation with its tick and one hypothesis with the next check it needs.</p>
+<p>Save your answer as <code>lesson_113_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/howto/sorting.html#key-functions">Python 3.12 · Key functions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L100 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L100 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L100 · Compare demand with capacity</h1>
+<p>Friday, May 07, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · When the line forms</h2>
+<p>Meridian expects six reader requests in six seconds. One worker can handle one request per second. Recall how a monthly mean can hide a slow group. Does this average guarantee a short wait? Today you will calculate offered demand, completed work and peak backlog for two different arrival patterns.</p>
+<h2>3–9 min · Define the counting rule</h2>
+<p>Divide time into ticks of one second. Start empty. At the beginning of a tick a worker completes up to one waiting request. Then the new requests join the line. A request joining at tick 0 can first complete at tick 1. We choose this order so a trace can be replayed exactly. Another model might admit arrivals first and give different answers.</p>
+<p>Capacity is the most work the worker can complete per tick. Throughput is actual completions divided by elapsed ticks. The backlog is the number still waiting. Unused capacity at an empty tick cannot be saved to serve extra requests later.</p>
+<h2>9–16 min · Replay equal demand</h2>
+<p>Predict the largest backlog for each six-tick trace. For this first model there is room for every arrival.</p>
+<pre>for arrivals in ([1] * 6, [0, 0, 0, 6, 0, 0]):
+    waiting = done = 0
+    depths = []
+    for count in arrivals:
+        served = min(1, waiting)
+        done += served
+        waiting = waiting - served + count
+        depths.append(waiting)
+    print(sum(arrivals), done, depths)</pre>
+<p>The steady stream completes five and leaves one. The burst completes two and leaves four. Both offer one request per second on average. The first peak is one and the second is six. Counting six completions in either case would spend capacity before the work arrived.</p>
+<h2>16–22 min · Reconcile the ledger</h2>
+<p>For each row of the burst trace, add cumulative completions to the current depth. Compare that sum with cumulative arrivals. This equality holds because the queue started empty, admitted everyone and lost nobody. Extend the trace with four zero-arrival ticks. What happens to throughput when you include the extra time?</p>
+<h2>22–28 min · Change one assumption</h2>
+<p>Write a function that takes arrivals and a positive service limit and returns peak depth and final depth. Use zero for both on an empty trace. Test a limit of two on the same burst. Explain which depth may stay unchanged even though more work gets done.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give an arrival pattern where average demand is below capacity but the line still grows during one tick. Distinguish peak backlog from final backlog.</p>
+<p>Save your answer as <code>lesson_100_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#sum">Python 3.12 · sum</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

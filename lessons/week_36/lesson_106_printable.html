@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L106 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L106 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L106 · Choose when to retry</h1>
+<p>Monday, May 17, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · One visitor, two attempts</h2>
+<p>A branch lookup times out, then succeeds on a second try. Recall the denominator for the visitor indicator. How many calls did the reader receive? Today you will choose which failures deserve another attempt and verify a hard limit on calls.</p>
+<h2>3–9 min · Identify a repeatable operation</h2>
+<p>Looking up a free count changes no reservation. Repeating this read after a transient timeout may help. The count could still change between attempts. By contrast, repeating a request to reserve a room could create a second booking if the first reply was lost. Save that case for the next pack.</p>
+<p>An invalid branch code will remain invalid when sent again unchanged. Retry only the failure you know how to handle. One retry means up to two attempts including the first. If two layers each allow two attempts, a single visitor request can reach the underlying reader four times.</p>
+<h2>9–16 min · Inspect the call count</h2>
+<p>Predict the two outputs. Notice where the exception handler ends.</p>
+<pre>from unittest.mock import Mock
+
+def lookup(read):
+    try:
+        return read()
+    except TimeoutError:
+        return read()
+
+source = Mock(side_effect=[TimeoutError(), 0, 4])
+print(lookup(source), source.call_count)
+print(lookup(source), source.call_count)</pre>
+<p>The first lookup calls twice and returns zero, a valid full branch. The next lookup succeeds immediately with four. A second timeout inside the handler would propagate to the caller. There is no unbounded loop. This example isolates the attempt limit. It does not constrain elapsed time.</p>
+<h2>16–22 min · Estimate the load</h2>
+<p>For 100 visitor requests, suppose 15 first attempts time out. All 15 retry once and 12 recover. Count calls to the reader and requests with no successful answer. What happens to reader demand if the first 100 all time out? Explain how retrying at the busiest moment can make an overloaded queue worse.</p>
+<h2>22–28 min · Write the failure tests</h2>
+<p>Use a mock that raises ValueError followed by a spare success. Check that the error escapes and that only one call was made. Then supply two timeouts followed by success. Write the expected exception and call count. Explain why a test checking only a successful retry misses both defects.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State a reason to retry, a reason to stop immediately and the maximum number of calls for one retry. Name one operation that needs further safeguards before repeating.</p>
+<p>Save your answer as <code>lesson_106_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions">Python 3.12 · Handling exceptions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

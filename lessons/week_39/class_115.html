@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L115 · Inject a controlled failure</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 39</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L115 · Inject a controlled failure</h1>
+<p>Friday, May 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Reproduce the symptom</h2>
+<p>Last time Meridian saw a timeout shortly after changing its reader. Recall why that sequence did not establish the cause. Today you will deliberately trigger a timeout in an offline test and verify the public response, number of attempts and restoration of ordinary behavior.</p>
+<h2>3–9 min · Define a failure experiment</h2>
+<p>Fault injection introduces a controlled failure to learn how a system behaves. State a prediction before introducing it. Here the service should return unknown on one timeout, call the reader once and keep normal operation available after the test. A timeout provides no evidence that a branch is full.</p>
+<p>Replace only the dependency that supplies the fault. If you replace the entire service, you bypass its error handler. Keep the original reader available outside the test. Use a synthetic in-memory object throughout.</p>
+<h2>9–16 min · Scope the replacement</h2>
+<p>Predict the sign before, during and after the replacement. Identify the line that actually invokes the failing operation.</p>
+<pre>from unittest.mock import patch
+
+class Reader:
+    def free(self):
+        return 3
+
+def sign(reader):
+    try:
+        count = reader.free()
+    except TimeoutError:
+        return "unknown"
+    return "space" if count else "full"
+
+source = Reader()
+print(sign(source))
+with patch.object(source, "free", side_effect=TimeoutError()) as injected:
+    print(sign(source), injected.call_count)
+print(sign(source))</pre>
+<p>The first and last calls report space. The middle call reports unknown with one attempt. Entering the context replaces the method on this instance. Calling it raises the chosen exception. Leaving the context restores the previous behavior. The last observation checks that later tests will see the original source again.</p>
+<h2>16–22 min · Check the wrong exception</h2>
+<p>Repeat the trace with ValueError on paper. Locate where it escapes. Catching every exception inside sign might make a programming defect look like a known outage. A test should distinguish the expected timeout from an unexpected exception. Test cleanup should happen in either case.</p>
+<h2>22–28 min · Write a small fault matrix</h2>
+<p>Write three tests using a successful zero count, a timeout and an unexpected exception. For each record the expected reply or exception and the required reader call count. Test the normal path after the exception. Explain what this simulation leaves untested about a real slow call.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State the exact prediction the timeout experiment checks. Give one additional observation needed to investigate the incident’s actual cause.</p>
+<p>Save your answer as <code>lesson_115_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#patch-object">Python 3.12 · patch.object</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_115_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L068 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L068 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L068 · Inspecting a wheel</h1>
+<p>Wednesday, Mar 24, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Decide what arrives</h2>
+<p>Yesterday the backend prepared a release. One branch received a .tar.gz file and the other a .whl file. Which branch may need to build before installation? Today you will read a wheel’s three compatibility fields, compare them with a target and distinguish compatibility from installation layout.</p>
+<h2>3–9 min · Compare two distributions</h2>
+<p>A source distribution, or sdist, carries source and packaging information for building. A wheel is a built distribution that an installer can unpack without running the project’s source build at installation time. A wheel may contain Python code alone or compiled extensions. Either kind still depends on compatible requirements.</p>
+<p>Read <code>meridian_notice-1.2-cp312-cp312-win_amd64.whl</code> from the right. The platform is 64-bit Windows on x86-64. The middle tag states the CPython 3.12 application binary interface, or ABI. This is the compiled interface code depends on. The left tag selects CPython 3.12. Compare <code>py3-none-any</code> for a generic Python 3 build without a specific ABI or platform requirement. Metadata such as Requires-Python can narrow eligibility further.</p>
+<h2>9–16 min · Check the tags as a unit</h2>
+<p>The receiving branch supplies a tiny list of accepted tag triples. We assume well-formed filenames with one value per field. Predict whether each file qualifies using this list alone.</p>
+<pre>accepted = {("py3", "none", "any"), ("cp312", "cp312", "win_amd64")}
+files = ["notice-1.2-py3-none-any.whl",
+         "notice-1.2-cp312-cp312-win_amd64.whl",
+         "notice-1.2-cp312-none-win_amd64.whl"]
+for filename in files:
+    stem = filename.removesuffix(".whl")
+    label, python, abi, platform = stem.rsplit("-", 3)
+    print(python, abi, platform, (python, abi, platform) in accepted)</pre>
+<p>The first two triples are listed. Every individual word in the third occurs somewhere in the accepted set, yet that combination is absent. The result describes this toy policy only. Real tags can encode several choices and a target may accept many triples.</p>
+<h2>16–22 min · Check the contents separately</h2>
+<p>A wheel’s .dist-info directory includes METADATA for the project, WHEEL for the distribution format and RECORD for installed file information. The Root-Is-Purelib field in WHEEL controls which installation scheme receives the archive root. True selects purelib and false selects platlib. These are installation destinations. The filename’s platform tag is a separate compatibility claim.</p>
+<p>Compare an expected manifest containing the formatter, its metadata, documentation and a required license file with a build missing that file. The target may accept the tags while the release review still fails. Record the missing evidence and ask the assigned reviewer to check redistribution terms.</p>
+<h2>22–28 min · Build a counterexample</h2>
+<p>Add a correctly tagged file whose project metadata requires Python 3.13 or newer. The receiver runs 3.12. Write a second condition using integer version pairs to reject it. Then change only the minimum version to 3.12. Explain why a passing result does not prove a compiled extension works.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Write the three tag fields in filename order. Give one reason to distribute a wheel and one reason to retain a source distribution. Name the record you would inspect for the root installation destination.</p>
+<p>Save your answer as <code>lesson_068_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#str.rsplit">Python Standard Library · str.rsplit</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

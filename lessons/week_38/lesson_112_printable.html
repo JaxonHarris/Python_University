@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L112 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L112 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L112 · Detect a change in outcomes</h1>
+<p>Tuesday, May 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The quieter alert</h2>
+<p>Bay reports six failed lookups this hour and Hill reports four. Which branch has the larger failure rate? Recall what belongs in the visitor indicator. Today you will compare two groups fairly and identify when the evidence warrants investigation.</p>
+<h2>3–9 min · Choose the labels</h2>
+<p>A metric summarizes many observations. Group by a small set of known labels such as reader version and outcome. Cardinality is the number of distinct label combinations. Two versions and three possible outcomes produce at most six combinations. Adding a unique request ID to every combination could create a separate time series for every request.</p>
+<p>Use one final outcome per eligible lookup. Include rejections and timeouts. Save a synthetic correlation ID for a separate diagnostic trace when needed. Never put visitor searches into metric labels. An alert directs attention to a symptom. Its presence alone cannot tell you the cause.</p>
+<h2>9–16 min · Compare counts with rates</h2>
+<p>The following complete sample covers the same ten minutes for both versions. Predict which has the larger number of failures and which has the larger failure fraction.</p>
+<pre>from collections import Counter
+
+rows = [("old", "ok")] * 94 + [("old", "timeout")] * 6
+rows += [("new", "ok")] * 16 + [("new", "rejected")] * 4
+counts = Counter(rows)
+for version in ("old", "new"):
+    bad = counts[version, "timeout"] + counts[version, "rejected"]
+    total = bad + counts[version, "ok"]
+    print(version, bad, total, bad / total)</pre>
+<p>The old reader has more failures but a smaller fraction, six percent against twenty percent. The new sample has only twenty requests, so a single additional failure in place of a success would move the rate by five percentage points. Check the traffic mix before drawing conclusions.</p>
+<h2>16–22 min · Define an alert</h2>
+<p>Suppose the desk investigates a group with at least twenty requests and at least ten percent failures. Write the comparison using integers. Try two failures in twenty and two in nineteen. What should the operator see when a group has no observations? Distinguish sparse evidence from a measured zero failure rate.</p>
+<h2>22–28 min · Change the grouping</h2>
+<p>Write a function returning the failed and total counts for one version. Add a group containing only rejected requests and a version with no rows. Test both. Describe one way that routing different kinds of traffic to the two readers could distort the comparison.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State which version crosses the example threshold and give one question to investigate before assigning a cause.</p>
+<p>Save your answer as <code>lesson_112_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>
