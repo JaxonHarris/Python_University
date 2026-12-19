@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L075 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L075 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L075 · Design a lazy module interface</h1>
+<p>Friday, Apr 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A small public surface</h2>
+<p>Meridian’s package exposes a status and a catalog summary. The summary costs work to compute. Recall the difference between a bare name and a qualified attribute. Today you will design a discoverable public interface that builds one value on demand and signals unknown names correctly.</p>
+<h2>3–9 min · Three different questions</h2>
+<p>A package’s __init__.py can import selected names and declare <code>__all__</code> to specify exports for wildcard imports. Each listed name must be available when requested. Ordinary clients should prefer explicit imports. A name omitted from the list can still be accessible directly. Export declarations cannot enforce confidentiality.</p>
+<p>When ordinary lookup of a module attribute fails, Python can call a module-level <code>__getattr__</code> with the missing name. A separate zero-argument <code>__dir__</code> can suggest names for discovery. A bare global lookup inside the module bypasses that attribute fallback. Listing a name does not produce its value.</p>
+<h2>9–16 min · Trace a lazy attribute</h2>
+<p>This module exists only in memory. ModuleType gives us a module object without creating files. Predict the first result and how many builds happen across the two reads. Both hooks are ordinary functions assigned to the module.</p>
+<pre>from types import ModuleType
+desk = ModuleType("desk")
+desk.status = "open"
+desk.__all__ = ["status", "summary"]
+events = []
+def missing(name):
+    if name != "summary":
+        raise AttributeError(name)
+    events.append("built")
+    desk.summary = "3 titles"
+    return desk.summary
+desk.__getattr__ = missing
+desk.__dir__ = lambda: list(desk.__all__)
+print(dir(desk), events)
+print(desk.summary, desk.summary, events)</pre>
+<p>The directory includes both names without computing the summary. The first read assigns the result to an ordinary attribute. The second read finds that value and bypasses missing. The module hook accepts only the name. It does not receive an automatic self argument.</p>
+<h2>16–22 min · Choose an observation</h2>
+<p>Before the first read, compare <code>hasattr(desk, "summary")</code> with testing whether the string summary occurs in <code>vars(desk)</code>. The former attempts an attribute read and can cause work. The latter inspects the existing namespace. Which observation preserves a cold cache? Explain why a spelling error should raise AttributeError rather than returning a generic result.</p>
+<p>A wildcard import can request every name listed in __all__, including an expensive one. A custom directory listing alone cannot prevent this. Describe how an explicit import of status changes the work needed at startup.</p>
+<h2>22–28 min · Decide when to refresh</h2>
+<p>Adapt the example so a synthetic count changes after the first read. Observe the cached value. On paper or in a scratch copy, delete the stored summary attribute, then read it again. Count the builds and describe when a production system should invalidate its cached result.</p>
+<p>Add a second module with an independent event list. Predict what could go wrong if both missing-name functions write to the first module. Design a test using two different counts.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain the separate roles of the export list, directory hook and missing-attribute hook. Which observation could verify that merely listing names leaves a catalog unbuilt?</p>
+<p>Save your answer as <code>lesson_075_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access">Python 3.12 · Customizing module attribute access</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

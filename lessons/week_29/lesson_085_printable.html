@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L085 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L085 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L085 · Protect shared work</h1>
+<p>Friday, Apr 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Coordinate two desks</h2>
+<p>Meridian Library receives three deliveries. Two desk workers must count each delivery exactly once. Recall why reading a value and then writing a new value can require several steps. Today you will assign work safely and explain which shared operation needs protection.</p>
+<h2>3–9 min · Decide when threads help</h2>
+<p>Concurrency lets several tasks make progress over overlapping periods. Parallelism means work actually happens at the same time. Threads share process memory. In ordinary CPython 3.12 the global interpreter lock, or GIL, generally permits only one thread at a time to run Python bytecode in the interpreter. Threads can still overlap waits for input and output. Some native routines also release the GIL.</p>
+<p>A read, calculation and write form a logical operation. Imagine two workers both reading 10. One adds 2 while the other adds 3. If each writes using its original reading, the last write can leave 12 or 13 instead of 15. A shared lock can protect the complete update.</p>
+<h2>9–16 min · Run a finite queue</h2>
+<p>All deliveries are queued before either worker starts. Predict the final summary. Do not try to predict which worker gets the first item.</p>
+<pre>from queue import Queue, Empty
+from threading import Lock, Thread
+jobs = Queue()
+for amount in (2, 3, 5):
+    jobs.put(amount)
+guard = Lock()
+record = {"count": 0, "copies": 0}
+def work():
+    while True:
+        try:
+            amount = jobs.get_nowait()
+        except Empty:
+            return
+        try:
+            with guard:
+                record["count"] += 1
+                record["copies"] += amount
+        finally:
+            jobs.task_done()
+workers = [Thread(target=work) for _ in range(2)]
+for worker in workers:
+    worker.start()
+for worker in workers:
+    worker.join(timeout=2)
+    if worker.is_alive():
+        raise RuntimeError("unfinished worker")
+print(record["count"], record["copies"])</pre>
+<p>Queue coordinates retrieval. The lock protects both fields of the separate record. After successful completion the result is three deliveries and ten copies. One worker might do all the work. The total should still be correct.</p>
+<h2>16–22 min · Explain the stopping rule</h2>
+<p>Checking <code>jobs.empty()</code> before a separate get is unreliable because another worker can take the last job in between. Here get_nowait either retrieves a job or raises Empty immediately. Returning on Empty works because no more jobs will arrive. For a live producer, agree on a termination signal such as one stop marker per worker after all jobs.</p>
+<p>One task_done balances each successful retrieval. A thread join waits for termination. A queue join waits for its outstanding work count to reach zero. Neither alone proves every calculation succeeded. For real work, collect failures explicitly.</p>
+<h2>22–28 min · Check the design</h2>
+<p>Change the deliveries to zero, two and two. Test with one worker and then three. Record the two totals each time. Move the work into a function that creates fresh state per call. What mistake would be hidden if the test checked only the sum?</p>
+<p>Draw a deadlock where one worker holds lock A and waits for B while another holds B and waits for A. Choose a consistent acquisition order and keep slow operations outside the protected update.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why the queue and the lock protect different things. Which assumption lets the workers exit on Empty, and how would that assumption change with a live producer?</p>
+<p>Save your answer as <code>lesson_085_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/queue.html#queue.Queue.get_nowait">Python 3.12 · Queue operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L127 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L127 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L127 · Retrieve candidate sources</h1>
+<p>Wednesday, Jun 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Right topic, wrong branch</h2>
+<p>A visitor asks when Bay closes. The menu from the last pack selects hours. An article titled Hill hours is the first result. What has the router established, and what still needs checking? Today you will retrieve plausible sources and separate partial overlap from full coverage.</p>
+<h2>3–9 min · Separate retrieval from answering</h2>
+<p>Retrieval finds records worth inspecting. A later decision checks whether a record supports the requested fact. In a retrieval-augmented generation system, a model may compose a response using retrieved material. Its output would still need checking. Our baseline instead returns an existing fact directly so we can inspect every decision.</p>
+<p>Represent a request with a branch and a precise topic. A record may be useful for one branch only. Use labeled tags such as branch=Bay and topic=closing so two different kinds of information cannot accidentally match the same bare word.</p>
+<h2>9–16 min · Compare two selection rules</h2>
+<p>Predict the number of shared tags for each source. Then decide which source contains every required tag. Assume the request contains both required fields.</p>
+<pre>wanted = {"branch=Bay", "topic=closing"}
+catalog = {
+    "S1": {"branch=Hill", "topic=closing"},
+    "S2": {"branch=Bay", "topic=location"},
+    "S3": {"branch=Bay", "topic=closing", "public"},
+}
+for source, tags in catalog.items():
+    overlap = wanted.intersection(tags)
+    print(source, len(overlap), wanted &lt;= tags)</pre>
+<p>S1 shares the topic, S2 shares the branch and S3 shares both. Every record passes a rule requiring any overlap. Only S3 covers the full request. That makes it a candidate. It still needs approval and date checks.</p>
+<h2>16–22 min · Test a missing requirement</h2>
+<p>Remove the branch from wanted and trace the flags again. Now use an empty set. The empty set is a subset of every set. A valid query must specify its required fields before running the subset test. Decide what clarification to offer when the visitor has supplied only a topic.</p>
+<h2>22–28 min · Build a candidate list</h2>
+<p>Write a function taking a branch, a topic and the catalog. Return a sorted list of IDs covering both tags. Reject blank inputs. Try an unknown branch and a second matching source. Explain why choosing the first match might produce different answers after a catalog reorder.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give a concrete partial match and explain the difference between retrieving that record and using it as evidence for a public answer.</p>
+<p>Save your answer as <code>lesson_127_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection">Python 3.12 · Set intersection</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

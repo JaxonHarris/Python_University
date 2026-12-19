@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L091 · Separate decisions from delivery</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 31</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L091 · Separate decisions from delivery</h1>
+<p>Monday, Apr 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The wasted trip</h2>
+<p>Meridian’s Bay branch advertises a desk when all its desks are reserved. A visitor makes a wasted trip. Identify two plausible causes. Which can you diagnose without seeing the visitor’s name? Today you will isolate one business rule and test it independently of the display.</p>
+<h2>3–9 min · Draw the boundary</h2>
+<p>A reader obtains a snapshot. A policy determines whether an unreserved desk remains. A presenter turns the result into words. These parts change for different reasons. Switching from a file to memory changes the reader. A new reservation rule changes the policy. Translating the sign changes the presenter.</p>
+<p>Write the policy contract first. Inputs are nonnegative whole counts for total desks and active holds. Each hold reserves one desk. Holds cannot exceed desks. The result is a Boolean. Inconsistent counts must raise an error so a caller can mark the snapshot unusable. A valid zero and a missing count have different meanings.</p>
+<h2>9–16 min · Trace a pure function</h2>
+<p>Predict both lines. Circle each operation that interacts with the outside world.</p>
+<pre>def walk_in(total, held):
+    if any(type(n) is not int for n in (total, held)):
+        raise ValueError("invalid count")
+    if not 0 &lt;= held &lt;= total:
+        raise ValueError("inconsistent counts")
+    return total &gt; held
+
+for pair in [(3, 2), (3, 3)]:
+    print(pair, walk_in(*pair))</pre>
+<p>One free desk gives True. Equality gives False. The loop prints, while the function depends only on the supplied counts and leaves its environment unchanged. An exact type check intentionally excludes Boolean values, which otherwise participate in integer comparisons.</p>
+<h2>16–22 min · Find the missing test</h2>
+<p>A colleague changes the last comparison to greater than or equal. Write the smallest valid counterexample. Now replace the consistency check with a check for negative numbers alone. Find an input that would slip through. Explain why counting such an input as a full branch would conceal a data problem.</p>
+<h2>22–28 min · Prepare a change request</h2>
+<p>The director wants to reserve one additional desk for maintenance whenever a branch has at least five desks. Sketch a revised rule and work through totals of four and five with one free desk. Would the reader need to change? What if the rule depended on a maintenance flag available only in the source?</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Name the owner of each change for a new data store, a revised eligibility rule and a translated sign. State one limitation of a passing policy test.</p>
+<p>Save your answer as <code>lesson_091_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions">Python 3.12 · Defining functions</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_091_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

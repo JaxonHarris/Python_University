@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L057 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L057 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L057 · Statement and branch coverage</h1>
+<p>Tuesday, Mar 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall an unchecked claim</h2>
+<p>A library offers one extra loan slot when a branch has at least ten copies. A test checks a branch with twelve. What could still go wrong for ten? Today you will distinguish three kinds of evidence. Track which statements ran, which decisions went each way and which results were verified.</p>
+<h2>3–8 min · Draw the paths</h2>
+<p>Statement coverage counts executed statements against the statements in scope. Branch coverage asks which possible transfers of control occurred. For this lesson count only the four executable lines inside slots and the two possible outcomes of its single if. Draw arrows from that decision to the increment and directly to the return. These hand counts exclude the function header and test code.</p>
+<h2>8–16 min · Find a surviving mistake</h2>
+<p>Cover the last five lines beginning with the second print. Trace only the first call. Then uncover the rest. Predict the two booleans in each row before you run the example.</p>
+<pre>def slots(copies):
+    total = 2
+    if copies &gt;= 10:
+        total += 1
+    return total
+print(slots(12))
+print(slots(5))
+def changed(copies):
+    return 2 + int(copies &gt; 10)
+for count, expected in [(12, 3), (5, 2), (10, 3)]:
+    print(count, slots(count) == expected, changed(count) == expected)</pre>
+<p>The first call visits four of four lines but just one decision outcome. Five exercises the other outcome. Both cases agree with the altered comparison. Only ten exposes it. The expected result comes from the written rule. Comparing the function to itself would provide no independent check.</p>
+<h2>16–21 min · Measure and interpret</h2>
+<p>Save the worked example as <code>slots.py</code> in a scratch folder. Run <code>python3 -m trace --count --summary -C . slots.py</code> there or annotate the listing by hand. The standard library trace command executes that example and writes annotated counts. Inspect slots in the cover file. Its increment runs fewer times than its return. The whole-file percentage uses a different scope from our four lines. Counts alone do not show every branch transition.</p>
+<h2>21–28 min · Strengthen a test suite</h2>
+<p>Write unittest assertions for nine, ten and eleven copies. Run them on slots. In a separate scratch version change the comparison to strict greater-than and predict the failure. Restore the original. Write down which assertion detected the change and which two passed. Would testing only zero and a hundred detect it?</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State the difference between reaching a line and checking an outcome. Give a test set that visits both branches yet misses the threshold mistake.</p>
+<p>Save your answer as <code>lesson_057_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/trace.html">Python Standard Library · trace</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

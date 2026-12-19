@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L125 · Build a repeatable baseline</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 42</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L125 · Build a repeatable baseline</h1>
+<p>Monday, Jun 14, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · How many ways to ask?</h2>
+<p>Recall why an exact menu returns DESK for an unsupported selection. Would you expect opening hours and OPENING   HOURS to have different destinations? Today you will normalize a phrase, compare it with a small approved vocabulary and test what remains unmatched.</p>
+<h2>3–9 min · Specify every transformation</h2>
+<p>A deterministic rule gives the same result for the same input and configuration. Casefolding prepares text for case-insensitive matching. Splitting with no argument separates runs of whitespace and omits empty pieces. Joining with one space gives a consistent separator. These steps do not translate the request or determine its meaning.</p>
+<p>Use the same normalization for the approved phrases and incoming examples. If two phrases collapse to the same key with different destinations, resolve the conflict before using the table. An ordinary dictionary assignment could silently replace the earlier value.</p>
+<h2>9–16 min · Try the edge cases</h2>
+<p>Predict which inputs produce exactly the same normalized string. Inspect punctuation and the extra word carefully.</p>
+<pre>def normalize(text):
+    return " ".join(text.casefold().split())
+
+routes = {"opening hours": "H", "find us": "L"}
+for text in [" Opening   HOURS ", "opening hours?", "find us", "find users"]:
+    print(routes.get(normalize(text), "DESK"))</pre>
+<p>The first phrase matches H. The question mark remains attached to hours, so the next phrase falls back. The third matches L. The last phrase begins with the same characters as find us but refers to a different task. Exact matching avoids this misleading prefix.</p>
+<h2>16–22 min · Compare two policies</h2>
+<p>Try stripping a single trailing question mark after normalization. Test a lone question mark, two question marks and a space before the mark. Write the intended treatment of each before changing any code. More matches can help visitors, but every new transformation can merge previously distinct inputs.</p>
+<h2>22–28 min · Check for collisions</h2>
+<p>Write a function that takes a list of phrase and destination pairs and builds a normalized lookup table. Reject an empty key and raise ValueError if a normalized key already points elsewhere. Test two spellings of the same phrase with the same destination, then with different destinations. Keep the original list unchanged.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Name a useful normalization and a case it still misses. Explain why a higher match count alone does not establish better routing.</p>
+<p>Save your answer as <code>lesson_125_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#str.casefold">Python 3.12 · String casefolding</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_125_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

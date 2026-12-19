@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L096 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L096 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L096 · Compare before switching</h1>
+<p>Monday, May 03, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Two green signs</h2>
+<p>The old feed reports one free desk. The candidate reports nine. Both signs say space. Retrieve the comparison that finds the disagreement. Today you will pair observations, detect incomplete evidence and decide whether to proceed.</p>
+<h2>3–9 min · Compare like with like</h2>
+<p>During a shadow comparison, the current path still supplies the public result. The candidate computes a result for comparison without updating the sign. Replay synthetic inputs here. A live shadow path would need its own review for cost, data access and unintended writes.</p>
+<p>Each snapshot ID here uniquely identifies a branch at one observation time. Compare normalized counts with matching IDs. A second visit to the same branch can produce a different count, so the branch name by itself is too weak. Agree on what stops the change before looking at results.</p>
+<h2>9–16 min · Inspect an ordered replay</h2>
+<p>Both lists below are ordered by snapshot ID. Predict which pairs the loop examines and what evidence survives if the candidate stops early.</p>
+<pre>old = [("A", 2), ("B", 0), ("C", 4)]
+candidate = [("A", 2), ("B", 1)]
+differences = []
+try:
+    for left, right in zip(old, candidate, strict=True):
+        if left[0] != right[0]:
+            raise ValueError("different snapshots")
+        if left[1] != right[1]:
+            differences.append(left[0])
+except ValueError:
+    print("incomplete comparison")
+print(differences)</pre>
+<p>B differs. When the loop asks for another pair, the candidate ends first. Strict iteration raises an error. A partial list of differences cannot establish readiness. Ordinary zip would silently omit C. Equal lengths alone would still allow swapped IDs.</p>
+<h2>16–22 min · Design an order-independent check</h2>
+<p>Imagine receiving the same three snapshots in reverse order. Draw two dictionaries keyed by ID. Check the sets of keys before comparing values. For a list with two occurrences of A, identify what gets lost when building a dictionary by repeated assignment. Specify a duplicate check before inserting each item.</p>
+<h2>22–28 min · Decide whether to switch</h2>
+<p>Write a function accepting two dictionaries of validated counts. Return True only for equal, nonempty mappings. Try a missing ID, a changed count and two empty inputs. Now invent a case where both sides agree on the wrong count. Add an independently calculated expectation. Write one sentence naming the previous reader as the recovery path and a condition for switching back.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain how one missing snapshot and one mismatched count affect your recommendation. Name one question even a perfect comparison leaves unanswered.</p>
+<p>Save your answer as <code>lesson_096_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/functions.html#zip">Python 3.12 · zip and strict mode</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

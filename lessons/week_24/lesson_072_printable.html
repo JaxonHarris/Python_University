@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L072 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L072 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L072 · Measure work and allocation</h1>
+<p>Tuesday, Mar 30, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Measure a complaint</h2>
+<p>Meridian’s daily summary gets slower as the number of branches grows. The team suspects the display code. What measurement would distinguish frequent cheap calls from a single costly call? Today you will compare call counts, execution time and live allocation evidence before recommending one change.</p>
+<h2>3–9 min · Read a function profile</h2>
+<p>cProfile records call and return events during a run. pstats helps group and sort the measurements. In its report, ncalls counts calls. Internal time, labeled tottime, excludes time spent in called functions. Cumulative time, labeled cumtime, includes them. A caller can have a high cumulative time while doing little work itself. Adding every cumulative row can count the same time twice.</p>
+<p>Imagine a report with 18 milliseconds cumulative time, including 15 in a helper. If the helper is its only child, how much time remains in the report itself? Treat these as illustrative elapsed times. Default timing can include waiting. For a CPU-focused experiment, specify a process CPU timer such as time.process_time and describe what it excludes.</p>
+<h2>9–16 min · Count a repeated operation</h2>
+<p>This profile prints only stable observations. A lookup scans the same list once for every requested branch. Some requests repeat. Predict both the results and how often the Python helper is called.</p>
+<pre>from cProfile import Profile
+from pstats import Stats
+def count_branch(rows, branch):
+    return rows.count(branch)
+def report(rows, requests):
+    return [count_branch(rows, name) for name in requests]
+profile = Profile()
+values = profile.runcall(report, ["A", "B", "A"], ["A", "B", "A", "C"])
+stats = Stats(profile)
+print(values)
+for key, record in stats.stats.items():
+    if key[2] == "count_branch":
+        print(record[1])</pre>
+<p>The counts are 2, 1, 2 and 0. There are four helper calls, including two for A. In this example the third part of the pstats function key is the function name. The second item of its statistics tuple counts total calls. For a human-readable report try <code>stats.sort_stats("cumtime")</code> followed by <code>stats.print_stats(5)</code> separately. Timings and row order can vary.</p>
+<h2>16–22 min · Compare allocation evidence</h2>
+<p>tracemalloc tracks traced Python memory allocations. Start tracing before the work of interest, take one snapshot, perform the work and take another. Comparing later to earlier by line gives signed differences in live traced bytes and block counts. A positive difference shows growth at that observation point. It could be a useful cache.</p>
+<p>A cache holds 40, 80 and 80 KiB after equal batches. A second holds 40, 80 and 120 KiB. Which deserves a closer look? Repeat with the same keys, examine references that keep data alive and measure again after cleanup. Temporary allocation churn can be large even if little survives at snapshot time.</p>
+<h2>22–28 min · Trade memory for work</h2>
+<p>Build a dictionary of counts in one pass, then answer each request with a lookup. Keep repeated requests in order and use zero for missing branches. Compare the outputs with the original for empty rows and multiple copies of one branch. State how many distinct keys the new structure retains.</p>
+<p>Design a fair comparison using equal inputs, repeated trials and separate memory observations. Profiling itself adds overhead. Verify results before measuring speed and avoid promising a fixed improvement from a tiny sample.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A helper has many calls, low internal time and high cumulative time. What would you inspect next? Give one reason that reducing repeated scans might increase memory use.</p>
+<p>Save your answer as <code>lesson_072_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers">Python 3.12 · Introduction to the profilers</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

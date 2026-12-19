@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L115 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L115 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L115 · Inject a controlled failure</h1>
+<p>Friday, May 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Reproduce the symptom</h2>
+<p>Last time Meridian saw a timeout shortly after changing its reader. Recall why that sequence did not establish the cause. Today you will deliberately trigger a timeout in an offline test and verify the public response, number of attempts and restoration of ordinary behavior.</p>
+<h2>3–9 min · Define a failure experiment</h2>
+<p>Fault injection introduces a controlled failure to learn how a system behaves. State a prediction before introducing it. Here the service should return unknown on one timeout, call the reader once and keep normal operation available after the test. A timeout provides no evidence that a branch is full.</p>
+<p>Replace only the dependency that supplies the fault. If you replace the entire service, you bypass its error handler. Keep the original reader available outside the test. Use a synthetic in-memory object throughout.</p>
+<h2>9–16 min · Scope the replacement</h2>
+<p>Predict the sign before, during and after the replacement. Identify the line that actually invokes the failing operation.</p>
+<pre>from unittest.mock import patch
+
+class Reader:
+    def free(self):
+        return 3
+
+def sign(reader):
+    try:
+        count = reader.free()
+    except TimeoutError:
+        return "unknown"
+    return "space" if count else "full"
+
+source = Reader()
+print(sign(source))
+with patch.object(source, "free", side_effect=TimeoutError()) as injected:
+    print(sign(source), injected.call_count)
+print(sign(source))</pre>
+<p>The first and last calls report space. The middle call reports unknown with one attempt. Entering the context replaces the method on this instance. Calling it raises the chosen exception. Leaving the context restores the previous behavior. The last observation checks that later tests will see the original source again.</p>
+<h2>16–22 min · Check the wrong exception</h2>
+<p>Repeat the trace with ValueError on paper. Locate where it escapes. Catching every exception inside sign might make a programming defect look like a known outage. A test should distinguish the expected timeout from an unexpected exception. Test cleanup should happen in either case.</p>
+<h2>22–28 min · Write a small fault matrix</h2>
+<p>Write three tests using a successful zero count, a timeout and an unexpected exception. For each record the expected reply or exception and the required reader call count. Test the normal path after the exception. Explain what this simulation leaves untested about a real slow call.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State the exact prediction the timeout experiment checks. Give one additional observation needed to investigate the incident’s actual cause.</p>
+<p>Save your answer as <code>lesson_115_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/unittest.mock.html#patch-object">Python 3.12 · patch.object</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

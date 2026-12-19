@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L089 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L089 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L089 · Keep request context separate</h1>
+<p>Thursday, Apr 22, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Untangle two requests</h2>
+<p>Two branches request status at the same time. A shared variable holding the latest request ID causes one branch’s log entry to carry the other branch’s ID. Recall when an event loop can switch tasks. Today you will preserve a request ID through an await and restore the caller’s previous context on exit.</p>
+<h2>3–9 min · Locate the boundary</h2>
+<p>Middleware wraps an application. It can establish context before calling the app, intercept response events and clean up afterward. A request identifier should be opaque and free of personal information. Our examples use fixed synthetic IDs from a trusted test harness.</p>
+<p>Thread-local state separates threads. Several async tasks can run on the same thread. A ContextVar provides a value in the active context. An asyncio task normally receives a copy of the current context when created. Setting a value returns a token for restoring the previous binding. Prefer immutable values because copying a context does not deep-copy every referenced object.</p>
+<h2>9–16 min · Restore an earlier value</h2>
+<p>Predict both results and the final value seen by main. The wrapper deliberately yields control before reading the ID.</p>
+<pre>import asyncio
+from contextvars import ContextVar
+request_id = ContextVar("request_id", default="outside")
+async def handle(code):
+    token = request_id.set(code)
+    try:
+        await asyncio.sleep(0)
+        return request_id.get()
+    finally:
+        request_id.reset(token)
+async def main():
+    answers = await asyncio.gather(handle("R1"), handle("R2"))
+    print(answers, request_id.get())
+    print(await handle("R3"), request_id.get())
+asyncio.run(main())</pre>
+<p>Gather returns the two results in input order. The main task sees outside. The final direct await also finishes with outside restored. That direct call matters because it runs inside the caller’s task. Testing only child tasks could hide a missing reset.</p>
+<h2>16–22 min · Put work in the right place</h2>
+<p>A synchronous database driver can occupy the event loop even inside async def. Prefer a suitable asynchronous driver or move appropriate blocking I/O to a bounded worker arrangement. asyncio.to_thread can carry current context into a worker. Check driver thread ownership and connection limits before moving any operation.</p>
+<p>Suppose each request waits for one 40-millisecond synchronous query on a single loop. Estimate how much loop time five such queries would occupy if called directly. Which unrelated request could be delayed? Explain why simply declaring the handler async would leave the wait in place.</p>
+<h2>22–28 min · Wrap the application</h2>
+<p>Sketch a wrapper that receives an HTTP scope and an application. Establish a trusted ID, then wrap send so that only the response start gets a new request header. Copy the event and its headers before changing them. Restore the token in finally even if the application raises.</p>
+<p>On paper distinguish three decisions in FastAPI. A Pydantic request model describes accepted fields. A dependency provider supplies a service to a handler. The handler applies the business rule. Explain why a correctly shaped request still needs an authorization decision.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why thread-local storage alone cannot distinguish both tasks in this example. Give one failure-path test that would expose an ID left in the caller’s context.</p>
+<p>Save your answer as <code>lesson_089_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/contextvars.html#contextvars.ContextVar.reset">Python 3.12 · ContextVar.reset</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

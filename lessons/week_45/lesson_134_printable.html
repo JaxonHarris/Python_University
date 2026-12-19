@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L134 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L134 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L134 · Stress-test a small sample</h1>
+<p>Monday, Jun 28, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · How much can one case matter?</h2>
+<p>The kiosk recorded two referrals in four requests. The web recorded fifty in a hundred. Recall how to compare those fractions. Today you will quantify the effect of changing just one decision and distinguish that calculation from a prediction about future requests.</p>
+<h2>3–9 min · Hold the denominator fixed</h2>
+<p>In a group of n requests, changing one automatic route to a referral increases the referral fraction by one divided by n. This assumes an automatic case exists to change. Changing a referral back moves the same distance in the opposite direction when a referral exists. Adding a new observation instead would change the denominator too.</p>
+<p>A movement from 50 percent to 75 percent is 25 percentage points. Relative to the original 50 percent, it is a 50 percent increase. Label your units. A small denominator lets one case shift the rate substantially.</p>
+<h2>9–16 min · Keep the arithmetic exact</h2>
+<p>Fraction represents a ratio of integers exactly. Predict both new rates and the differences in percentage points.</p>
+<pre>from fractions import Fraction
+
+for offers, total in [(2, 4), (50, 100)]:
+    before = Fraction(offers, total)
+    after = Fraction(offers + 1, total)
+    print(before, after, 100 * (after - before))</pre>
+<p>The kiosk moves from one half to three quarters, a change of 25 points. The web moves from one half to 51 hundredths, one point. The calculation measures sensitivity to a single changed decision. It does not estimate a confidence interval or the chance of the next visitor asking for assistance.</p>
+<h2>16–22 min · Keep sparse evidence visible</h2>
+<p>The desk lead wants a flag when a comparison contains fewer than twenty observations on either side. This is a local review policy. Crossing twenty does not guarantee a representative sample. Keep the count, note sparse evidence and request more observations. If all rows came from the same test script, repetition may contribute little new information.</p>
+<h2>22–28 min · Test the extremes</h2>
+<p>Write a helper returning the smallest and largest possible referral counts after changing at most one outcome. Keep the total fixed. Try zero of five, five of five and two of five. Handle zero volume separately before computing rates. Explain why a group with no evidence should remain visible in the report.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>One channel has no wrong routes among two automatic choices. Write a sentence reporting that observation without promising the next choice will be correct.</p>
+<p>Save your answer as <code>lesson_134_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/fractions.html#fractions.Fraction">Python 3.12 · Fraction objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

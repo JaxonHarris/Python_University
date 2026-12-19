@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L111 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L111 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L111 · Recover after a lost reply</h1>
+<p>Monday, May 24, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Did the commit happen?</h2>
+<p>A desk reports a timeout after sending R7. The worker may have stopped before commit or lost a reply afterward. Recall which changes survive rollback. Today you will use a receipt to choose a recovery path and test the difference between those two failures.</p>
+<h2>3–9 min · Look for evidence</h2>
+<p>Consider a single worker with a healthy connection and no unfinished transaction. If an interruption rolled back all changes, there is no receipt and the command can be processed again. If the transaction committed and only the reply was lost, the receipt supplies the original outcome. Compare the payload before returning it.</p>
+<p>If the ledger itself is unavailable, absence of evidence cannot establish that the key is new. Pause and reconcile. An in-memory exercise can demonstrate a lost reply while the connection stays open. It cannot demonstrate durability through a process crash.</p>
+<h2>9–16 min · Recover a committed result</h2>
+<p>Here the earlier transaction has finished. We model the reply loss by ignoring the original result and reading the receipt again. Predict both lookups.</p>
+<pre>import sqlite3
+
+db = sqlite3.connect(":memory:", isolation_level=None)
+db.execute("CREATE TABLE receipt(k TEXT PRIMARY KEY, item TEXT, result TEXT)")
+db.execute("INSERT INTO receipt VALUES (?, ?, ?)", ("R7", "Elm", "reserved"))
+query = "SELECT item, result FROM receipt WHERE k = ?"
+for key in ["R7", "R8"]:
+    row = db.execute(query, (key,)).fetchone()
+    print(row)
+db.close()</pre>
+<p>The first lookup yields the stored pair. The second returns None. The comma in (key,) makes a one-element tuple for the placeholder. Binding keeps the SQL structure separate from the supplied value. A missing row here indicates a new key only under the healthy-ledger assumptions.</p>
+<h2>16–22 min · Locate the interruption</h2>
+<p>Sketch a timeline with BEGIN, decrement, receipt insert, COMMIT and send. Place a failure marker between decrement and insert. Then move it between COMMIT and send. For each placement, list stock, receipt count and the first step on retry. Assume explicit rollback for the earlier failure.</p>
+<h2>22–28 min · Write a replay test</h2>
+<p>Use an in-memory receipt table. Write a helper that retrieves an outcome for the same item and raises ValueError for a mismatch. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone cannot detect a repeated stock decrement.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain what can be promised about stock and receipts in one transaction. Why would sending a notification after commit require separate recovery reasoning?</p>
+<p>Save your answer as <code>lesson_111_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries">Python 3.12 · SQLite parameter binding</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L126 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L126 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L126 · Abstain and offer a next step</h1>
+<p>Tuesday, Jun 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Two plausible answers</h2>
+<p>A visitor selects both opening times and directions. Which page should win? Recall why overwriting one table entry can hide a conflict. Today you will implement abstention, measure the resulting referral workload and describe the next step accurately.</p>
+<h2>3–9 min · Make uncertainty visible</h2>
+<p>Abstention means declining to choose an automatic destination. Offer the desk when there are no supported topics, the input includes an unsupported choice or multiple distinct destinations remain. Repeating one choice does not create a second destination. Counting matching words cannot tell you the probability that a route is correct.</p>
+<p>This example uses selected menu tags. A free-text question would need a separate interpretation step. Keep an explicit desk option even after a successful match so a visitor can correct a mistaken route.</p>
+<h2>9–16 min · Compare distinct destinations</h2>
+<p>Predict the result for two different tags pointing to the same page. Trace an empty input through the length check.</p>
+<pre>routes = {"open": "H", "hours": "H", "map": "L"}
+
+def decide(tags):
+    if set(tags) - routes.keys():
+        return "DESK"
+    choices = {routes[tag] for tag in tags}
+    if len(choices) == 1:
+        return next(iter(choices))
+    return "DESK"
+
+for tags in [[], ["open", "hours"], ["map", "hours"], ["open", "renew"]]:
+    print(decide(tags))</pre>
+<p>An empty selection goes to the desk option. Open and hours agree on H. A location and hours together need clarification. The unsupported renewal forces a referral even though open is recognized. Checking for unknown tags first prevents partial matches from hiding unsupported work.</p>
+<h2>16–22 min · Make the handoff honest</h2>
+<p>Write a fallback message that tells a visitor how to choose the desk option. Avoid suggesting that a staff member has already been contacted. If an interface offers 40 referrals in an hour and half are accepted, how many requests arrive at the desk? Compare with a capacity of 15 per hour. State what you assumed about other demand.</p>
+<h2>22–28 min · Measure the tradeoff</h2>
+<p>Write a function that counts automatic choices, incorrect automatic choices and desk offers from expected and actual route pairs. Use an example where the expected destination is DESK but a page is chosen. Then test a router that always abstains. Explain why zero automatic errors is an incomplete success metric.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one ambiguous selection and one unsupported selection. Write a message for either case that offers a way forward without promising a response.</p>
+<p>Save your answer as <code>lesson_126_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

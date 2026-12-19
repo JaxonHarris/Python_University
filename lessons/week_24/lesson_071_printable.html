@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L071 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L071 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L071 · Read the failure path</h1>
+<p>Monday, Mar 29, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Decide where to look</h2>
+<p>A branch sends a blank count. A conversion helper fails, but the caller was responsible for rejecting blank fields. Recall the difference between a bad result and a raised exception. Today you will reconstruct the path to a failure and identify which function owns the repair.</p>
+<h2>3–9 min · Read a stack in context</h2>
+<p>Each Python function call receives a frame. The caller waits while the callee runs. The active chain is the call stack. If an exception travels back through calls, its traceback records the locations along that path. A traceback can still be inspected after the failing call has ended.</p>
+<p>At a debugger stop, <code>where</code> or <code>bt</code> shows the stack. Move up to an older caller or down toward a newer call. The name count in one frame can have a different value in another. Changing the frame you inspect does not rerun the program.</p>
+<h2>9–16 min · Extract the path</h2>
+<p>The contract says parse_row must reject a blank field with a clear row error before calling to_count. The current program passes it down. Predict the sequence of function names. The outer handler reports just the exception type and frame names.</p>
+<pre>from traceback import extract_tb
+def to_count(text):
+    return int(text)
+def parse_row(row):
+    return to_count(row["copies"].strip())
+def import_one(row):
+    try:
+        return parse_row(row)
+    except ValueError as error:
+        frames = extract_tb(error.__traceback__)
+        print(type(error).__name__, [frame.name for frame in frames])
+        return None
+print(import_one({"copies": "  "}))
+print(import_one({"copies": " 4 "}))</pre>
+<p>The failure path starts at import_one and continues through parse_row to to_count. The built-in int conversion adds no Python function frame here. The first call returns None after reporting the error. The second returns 4. No module frame appears in the captured traceback because import_one handles the failure itself.</p>
+<h2>16–22 min · Trace the handoff</h2>
+<p>On paper pause at the conversion. Identify the value of text there and the original row one frame up. A local inspection can explain the transformation without copying a full record into logs. Suppose another caller invokes to_count directly. Which function should enforce the row-specific rule?</p>
+<p>In Python 3.12, assign <code>tb = error.__traceback__</code> inside the handler. Then <code>pdb.post_mortem(tb)</code> can inspect the failure. The shortcut <code>pdb.pm()</code> relies on the last traceback available to the interpreter. A caught error alone need not supply that interactive history. Work with the supplied trace instead of entering a live session.</p>
+<h2>22–28 min · Move the check</h2>
+<p>Add a guard in parse_row after stripping. Raise ValueError for blank text before conversion. Predict the new frame list and contrast it with the list for nonblank text containing letters. Check that zero remains a valid count. A test that expects only None cannot tell which validation ran. Record a second observation that can.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why the last frame identifies where execution failed while the repair may belong in an earlier frame. Give one diagnostic field to retain and one field to exclude from a shared incident report.</p>
+<p>Save your answer as <code>lesson_071_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/traceback.html#traceback.extract_tb">Python 3.12 · traceback.extract_tb</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

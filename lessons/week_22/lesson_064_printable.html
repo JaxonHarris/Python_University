@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L064 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L064 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L064 · Which interpreter runs the report?</h1>
+<p>Thursday, Mar 18, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recover the missing package</h2>
+<p>Meridian’s branch report works in a terminal but the editor cannot import its chart library. Both say Python 3.12. Recall what Python searches when importing a module. By the exit ticket you will identify the interpreter attached to a program and explain one way to fix a mismatch without changing a shared installation.</p>
+<h2>3–9 min · Separate the interpreter from the project</h2>
+<p>An interpreter runs Python code. A project folder holds source. Two interpreters can run the same source with different installed libraries. A virtual environment created with venv has a Python executable and, by default, its own location for third-party packages. It uses a base Python installation. It does not create a separate operating system or protect private files from a running program.</p>
+<p>On paper, trace <code>python -m venv .venv</code>. The selected Python creates the environment. A shell activation script adjusts the search path for commands in that shell. Invoking the environment’s interpreter directly also works. A separate editor can still point to a different interpreter. No setup is required today.</p>
+<h2>9–16 min · Trace two launch records</h2>
+<p>In a normally started venv, sys.prefix identifies the environment while sys.base_prefix identifies its base. sys.executable usually gives the running interpreter path. Use these invented records rather than printing paths from a personal machine. Predict both lines before tracing.</p>
+<pre>base = "/runtime"
+runs = [
+    ("shell", "/catalog/.venv", base, {"chart": "2.1"}),
+    ("editor", base, base, {}),
+]
+for source, prefix, original, packages in runs:
+    print(source, prefix != original, packages.get("chart", "missing"))</pre>
+<p>The shell record points to an environment with chart 2.1. The editor points to the base and its recorded package list lacks chart. This fixture assumes ordinary startup and complete inventories. Prefix inequality alone cannot tell you which package versions are installed.</p>
+<h2>16–22 min · Check the proposed repair</h2>
+<p>A colleague suggests running a bare pip command in the terminal. Which interpreter would it target? You need evidence about command selection. A command of the form <code>python -m pip</code> uses the chosen Python’s pip module if installed. It cannot redirect an editor configured for another interpreter.</p>
+<p>Draw the project, shell and editor. Point each launcher at its recorded runtime. Move the editor arrow to the approved project environment. Specify one import check and one report result that would show whether the change worked.</p>
+<h2>22–28 min · Diagnose a different mismatch</h2>
+<p>Add a scheduler record with prefix /batch/.venv, the same base and chart 1.8. The report requires 2.1. Write a loop that names every launcher whose inventory lacks the exact required version. Distinguish absent from different. Test a second environment that has 2.1 and predict whether its different prefix alone should block the report.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give two observations that distinguish a missing dependency from an editor pointing at the wrong interpreter. Explain why activating a shell would leave a previously started editor unchanged.</p>
+<p>Save your answer as <code>lesson_064_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/venv.html#how-venvs-work">Python Standard Library · How venvs work</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

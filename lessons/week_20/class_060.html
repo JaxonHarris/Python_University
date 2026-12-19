@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L060 · Log records and handlers</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 20</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L060 · Log records and handlers</h1>
+<p>Friday, Mar 12, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall a rejected update</h2>
+<p>A clerk sees a 422 response. A maintainer wants to know how often validation failed. Which details could you record without keeping the request body? Today you will route events into memory and test their severity, message and formatting.</p>
+<h2>3–8 min · Follow an event</h2>
+<p>A logger names the source and uses an effective level to decide which events to consider. DEBUG offers diagnostic detail, INFO describes normal operations, WARNING flags a concern, ERROR indicates a failed operation and CRITICAL signals a serious failure. A handler chooses a destination and can impose a second level threshold. A formatter turns a LogRecord into text using fields such as levelname, name and message.</p>
+<h2>8–17 min · Predict the captured lines</h2>
+<p>Meridian records an operation name and status only. Run this listing as a fresh script. Which events reach the stream? What does the test capture separately?</p>
+<pre>import io
+import logging
+import unittest
+log = logging.getLogger("meridian.books")
+log.setLevel(logging.INFO)
+log.propagate = False
+stream = io.StringIO()
+sink = logging.StreamHandler(stream)
+sink.setLevel(logging.WARNING)
+sink.setFormatter(logging.Formatter("%(levelname)s %(name)s %(message)s"))
+log.addHandler(sink)
+try:
+    log.debug("start")
+    log.info("update %d", 204)
+    log.warning("update %d", 422)
+    print(stream.getvalue().strip())
+    with unittest.TestCase().assertLogs(log, level="INFO") as captured:
+        log.info("update %d", 204)
+    print(captured.records[0].getMessage())
+finally:
+    log.removeHandler(sink)
+    sink.close()</pre>
+<p>The logger filters DEBUG. The stream's threshold leaves only WARNING in its output. Inside assertLogs the test captures INFO using a temporary handler. Inspect the captured record to test the event. Inspect the stream separately to verify the configured formatting.</p>
+<h2>17–22 min · Trace propagation</h2>
+<p>Logger names form a hierarchy. With propagation enabled, accepted events can reach handlers on meridian and the root logger. Ancestor logger levels are not reapplied during propagation. Handler levels still matter. Attaching handlers at several levels can duplicate lines. Our example disables propagation to isolate the stream.</p>
+<h2>22–28 min · Test a reporting rule</h2>
+<p>Write a helper that receives a logger and a status. Emit INFO for 204 and WARNING for 422. Capture both calls together at INFO and assert the ordered level names and messages. Replace the warning with info in a scratch copy. Explain why counting records alone misses this error.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Why can an INFO event pass the logger and still be absent from a stream? Name one field to include in a routine log and one to leave out.</p>
+<p>Save your answer as <code>lesson_060_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/logging.html#logging.Logger.propagate">Python Standard Library · Logging facility</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_060_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

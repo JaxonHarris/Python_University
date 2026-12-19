@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L065 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L065 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L065 · Version ranges and compatible builds</h1>
+<p>Friday, Mar 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Recall the two launchers</h2>
+<p>Two launchers now share a Python interpreter. The report still cannot run because two components need different releases of the same package. Today you will separate a version conflict from a missing platform build and show evidence for each conclusion.</p>
+<h2>3–9 min · Read the dependency graph</h2>
+<p>A dependency is something another component needs. Meridian depends directly on catalog and receipts. Each needs the same renderer, so renderer is a transitive dependency of Meridian. Draw these four nodes and point each arrow toward a requirement. In our single environment one renderer must meet both constraints.</p>
+<p>Catalog accepts renderer 2.8 up to but excluding 3.0. Receipts accepts 2.10 up to but excluding 2.12. An inclusive lower bound permits equality. An exclusive upper bound rejects it. Compare integer pairs left to right. Text sorts "2.10" before "2.8" because the character 1 comes before 8. Our pairs model exactly two nonnegative components. Real packaging rules also handle pre-releases and other forms.</p>
+<h2>9–16 min · Find the viable builds</h2>
+<p>Each row represents a version and the target labels that have an approved prebuilt file. Our policy forbids building from source. Predict which versions satisfy both ranges, then predict which remain for arm.</p>
+<pre>builds = [((2, 8), {"arm"}), ((2, 10), {"x86"}),
+          ((2, 11), {"arm"}), ((2, 12), {"arm"})]
+for version, targets in builds:
+    catalog = (2, 8) &lt;= version &lt; (3, 0)
+    receipts = (2, 10) &lt;= version &lt; (2, 12)
+    if catalog and receipts:
+        print(version, "arm" in targets)</pre>
+<p>Both 2.10 and 2.11 meet the numeric requirements. Only 2.11 offers an approved arm build here. The labels are simplified. A real compiled extension also needs a compatible interpreter, binary interface and operating system.</p>
+<h2>16–22 min · Explain a failed search</h2>
+<p>Remove arm from 2.11. There is still a version overlap, but no approved file for that target. Now restore the original builds and change receipts to require at least 3.0 but below 4.0. Can another build of 2.11 help? Identify the earlier decision that now fails.</p>
+<p>A resolver can reconsider a previous choice when a later dependency rules it out. This is backtracking. Suppose an older receipts release still supported renderer 2.11. Explain when choosing it could be allowed and which application tests you would repeat.</p>
+<h2>22–28 min · Choose without guessing</h2>
+<p>Write a function returning all eligible version pairs for one target. Keep the original constraints, reverse the input and return sorted results. Test a target with no releases. Then add an otherwise compatible file at exactly 2.12. State why adding a file cannot override a declared upper bound.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Explain why a list of individually installable packages can still fail as one environment. Give a different remedy for a contradictory range and a missing platform build.</p>
+<p>Save your answer as <code>lesson_065_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#common-sequence-operations">Python Standard Library · Common sequence operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

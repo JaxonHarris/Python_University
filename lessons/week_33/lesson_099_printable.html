@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L099 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L099 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L099 · Compare the same workload</h1>
+<p>Thursday, May 06, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A faster average</h2>
+<p>The new reader looks faster in the monthly report. During the same month, repeat visits to popular branches increased. Recall why a warmed cache can affect latency. Today you will separate the effect of a different request mix from changes in the reader itself.</p>
+<h2>3–9 min · Choose the question</h2>
+<p>A cache hit reuses a stored result. A miss must do the underlying work. An overall mean weights each observation equally. A group with many observations therefore influences the result more than a smaller group. For describing a month, that weighting can be useful. To compare readers, replay the same workload and check correctness and failure counts.</p>
+<p>The following toy samples assume every call succeeds. Group membership is fixed by the replay for this exercise. In a real design, a new cache can change which calls hit. Compare the same requests end to end as well as investigating group effects.</p>
+<h2>9–16 min · Rebuild a fair comparison</h2>
+<p>Predict the faster reader within each group. Then look at the combined numbers. All durations are in milliseconds.</p>
+<pre>from statistics import mean
+
+old = [10] * 5 + [90] * 5
+new = [12] * 9 + [92]
+replay_new = [12] * 5 + [92] * 5
+print(mean(old), mean(new), mean(replay_new))</pre>
+<p>The old average is 50. The new month averages 20 because nine of ten calls are cheap. Replaying the candidate with five hits and five misses gives 52. Both kinds of operation actually take two milliseconds longer in the candidate. The original monthly figures answer a different question from the controlled comparison.</p>
+<h2>16–22 min · Check the denominator</h2>
+<p>Make a table of count, total duration and mean for the two groups in the new month. Reconstruct the combined mean by dividing the sum of durations by the number of calls. Compare it with the unweighted mean of the two group means. For a combined p95, pool the observations and rank them again. Group percentiles alone discard much of the ordering information.</p>
+<h2>22–28 min · Design a follow-up run</h2>
+<p>Write a function that takes hit and miss lists and returns the mean across all calls. Handle two empty lists explicitly. Test one hit with nine misses, then reverse the proportions. Draft two sentences distinguishing observed service quality from evidence about the reader. Name a condition under which you would withhold a recommendation.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>State what to hold fixed in the next replay. Explain why excluding failed requests could reverse your decision even with an identical input list.</p>
+<p>Save your answer as <code>lesson_099_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/statistics.html#statistics.mean">Python 3.12 · Arithmetic mean</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

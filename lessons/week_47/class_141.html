@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L141 · Check evidence before a decision</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 47</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L141 · Check evidence before a decision</h1>
+<p>Thursday, Jul 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · The green report from last week</h2>
+<p>The desk referral test passed on release A. The director is considering release B. Recall what changed in the inventory. Today you will classify evidence as missing, mismatched, failed or supporting review and decide who must act next.</p>
+<h2>3–9 min · Require evidence for the proposed version</h2>
+<p>A release gate is a checkpoint before the scope of a trial can expand. The policy owner defines mandatory checks in advance. A reviewer needs the control ID, version tested, responsible role, result and a way to inspect the underlying evidence. A version label here identifies the complete configuration.</p>
+<p>Meridian stops the proposal on a confirmed failure for the proposed version. If a mandatory check lacks usable evidence, hold for follow-up. If all checks pass, send the file for human review. Even then the director can decline because of unresolved impact, staffing constraints or uncertainty outside the tests.</p>
+<h2>9–16 min · Reconcile the evidence</h2>
+<p>Assume one observation per control and only pass or fail results. Predict which concern takes priority. Keep all findings even when one decides the outcome.</p>
+<pre>required = {"scope", "review", "export"}
+records = {"scope": ("B", "pass"), "review": ("A", "pass"),
+           "export": ("B", "fail")}
+current = {key: result for key, (version, result) in records.items()
+           if version == "B" and key in required}
+failed = sorted(k for k, result in current.items() if result == "fail")
+missing = sorted(required - current.keys())
+print(failed, missing)
+print("stop" if failed else "hold" if missing else "review")</pre>
+<p>The export failure stops this proposal. The review result applies to A, leaving an evidence gap for B. Preserve the prior report for investigation. A failure from another version may still warrant attention even though this simple rule only classifies current observations.</p>
+<h2>16–22 min · Inspect the supporting record</h2>
+<p>A test report says pass but includes no case where a visitor challenges a wrong route. What does the report actually establish? Specify a missing case and an expected transition. Record the evidence owner, the independent reviewer and what would justify reconsideration.</p>
+<h2>22–28 min · Test the decision order</h2>
+<p>Write a small function mapping failed and missing sets to the three outcomes. Test all four combinations of empty and nonempty sets. Add a guard rejecting an empty mandatory checklist. Explain why a system with no required tests must not reach review by accident.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Write a two-sentence recommendation to the director that names the blocking finding, the additional evidence gap and the next responsible role. State who decides whether a later trial proceeds.</p>
+<p>Save your answer as <code>lesson_141_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#dict.items">Python 3.12 · Dictionary items</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_141_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

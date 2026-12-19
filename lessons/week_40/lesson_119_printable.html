@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L119 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L119 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L119 · Match fields to purposes</h1>
+<p>Friday, Jun 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A new use for old data</h2>
+<p>A manager proposes sending the incident trace to a staffing analyst. Recall which fields the trace contains. What does the analyst actually need to estimate demand by branch? Today you will compare the observed field set with a purpose-specific rule and report two different kinds of mismatch.</p>
+<h2>3–9 min · Separate necessity from permission</h2>
+<p>A purpose should describe a decision someone will make. For staffing, a branch and daily visit count may be essential. A broad shift label might be useful for a particular approved analysis. A request token contributes nothing to a daily total.</p>
+<p>List required fields and permitted fields independently. Every required field must also be permitted. An optional permitted field can still deserve removal when a particular report does not need it. If no rule exists, pause the transfer for owner review. Do not treat a missing rule as unrestricted permission.</p>
+<h2>9–16 min · Read the direction of subtraction</h2>
+<p>Predict both lists. Check whether omitting an optional field would change either one.</p>
+<pre>required = {"branch", "visits"}
+permitted = required | {"shift"}
+observed = {"branch", "shift", "token"}
+print(sorted(required - observed))
+print(sorted(observed - permitted))</pre>
+<p>Visits is missing. Token is extra. The first difference tests whether the analyst can do the task. The second checks whether the actual copy crosses the approved boundary. Removing shift changes neither result. Replacing token with visits solves both set differences for this example.</p>
+<h2>16–22 min · Challenge a clean result</h2>
+<p>A branch field contains a full free-text staff note. Its name still passes the field comparison. Write down a value rule that could catch the problem, such as checking membership in an approved branch directory. Consider the consequences of silently dropping every unrecognized branch from the counts.</p>
+<h2>22–28 min · Review two purposes</h2>
+<p>Build a dictionary of rules for staffing and incident diagnosis. Give the second purpose permission to use a token. Write a function to reject inconsistent rules where required fields are outside the permitted set. Try a missing purpose and a defined purpose that permits no fields. Explain why the two findings need different responses.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>A transfer is missing one required field and includes two unnecessary ones. Give the owner one action for each defect. Name something the set comparison cannot verify.</p>
+<p>Save your answer as <code>lesson_119_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

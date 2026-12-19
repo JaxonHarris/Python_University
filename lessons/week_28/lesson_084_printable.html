@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L084 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L084 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L084 · Review source and dependency evidence</h1>
+<p>Thursday, Apr 15, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Decide what a report covers</h2>
+<p>Meridian’s release reviewer receives a clean source report and an incomplete dependency report. Recall why a direct requirement can introduce another package. Today you will classify two kinds of evidence, detect missing coverage and write a decision a release lead can verify.</p>
+<h2>3–9 min · Ask the right question</h2>
+<p>A static analysis tool such as Bandit inspects Python source structure for selected risky patterns. Examples include embedded credentials and use of dynamic evaluation. A finding is a reason for review. Determine what the code does and replace unsafe behavior where appropriate. Never copy a suspected secret into a ticket.</p>
+<p>A dependency audit such as pip-audit compares identified packages and versions against known advisory information. Include indirect dependencies. Record the lockfile or inventory identity, target, tool version, advisory date, exclusions and failures. A report cannot establish the absence of undisclosed issues.</p>
+<h2>9–16 min · Check the denominator</h2>
+<p>These names are fictional. Each pair identifies a package and selected version on the same target. The checked set represents completed checks. A finding is a separate status. Predict the missing entries, then compare the release decisions for two runs.</p>
+<pre>expected = {("desk", "2"), ("sheet", "4"), ("ink", "1")}
+first = {("desk", "2"), ("sheet", "3")}
+second = expected.copy()
+for checked, findings in [(first, set()), (second, {"CASE-7"})]:
+    missing = expected - checked
+    print(sorted(missing))
+    print("hold" if missing or findings else "review")</pre>
+<p>The first run checked a different sheet version and omitted ink. An empty findings list cannot repair that gap. In the second run every expected pair is present but an issue remains open. Both runs stay on hold. The example checks only two conditions. A complete policy would also check scan success, scope, unexpected entries and whether the expected inventory itself is complete.</p>
+<h2>16–22 min · Trace the dependency</h2>
+<p>Draw a graph with desk depending on sheet and sheet depending on ink. If a report flags ink, identify the direct requirement that introduced it. Check whether an approved compatible update exists, regenerate the affected resolution through the normal review process and verify service behavior. Repeat the audit against the revised selection. Keep all commands and remediation here on paper.</p>
+<p>In a continuous integration workflow, a failed tool invocation should be recorded separately from a completed report with no findings. Preserve evidence for the reviewed revision and prevent a failed check from silently becoming approval.</p>
+<h2>22–28 min · Write a release decision</h2>
+<p>Propose a small decision function that accepts a completion flag and the three sets above. Also reject unexpected package versions. Include a test for a failed scan returning no findings and one for a complete report with an open issue. Use the exact Boolean True for the completion flag.</p>
+<p>Write two sentences for a manager. Name the blocked release, impact, owner and next decision point. For a maintainer add a reproducible description of what evidence was missing and how to verify the repair. Leave identifying data out of both versions.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one question static source review answers and one that dependency review answers. Explain why zero reported issues cannot establish complete coverage.</p>
+<p>Save your answer as <code>lesson_084_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset">Python 3.12 · Set operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

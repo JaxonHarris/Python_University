@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L122 · Calculate the review date</title><style>
+*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
+main,header{max-width:840px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
+button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
+h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
+p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
+code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
+@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
+@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
+</style></head>
+<body>
+<header id="timerCard"><b>PYTHON UNIVERSITY / 41</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
+<main>
+<h1>L122 · Calculate the review date</h1>
+<p>Wednesday, Jun 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Exactly seven days</h2>
+<p>A diagnostic record was created on June 1. A fictional rule schedules review seven calendar days after creation. Which day first qualifies? Today you will implement an inclusive date boundary and test it across a change of month.</p>
+<h2>3–9 min · Specify the start and end</h2>
+<p>A retention rule needs a purpose, a starting event, a period, an action and an owner. For this exercise the desk lead reviews diagnostic entries on or after their due date. The creation date is day zero. A copied entry keeps its original creation date. Copying it later does not restart this clock.</p>
+<p>Use civil dates on the library’s calendar. These inputs already represent local dates. We are counting calendar days. A rule about exactly 168 elapsed hours would require a different representation and careful handling of clock changes.</p>
+<h2>9–16 min · Cross a calendar boundary</h2>
+<p>Predict the due date before running the code. The year 2028 includes February 29. Check which comparison first returns True.</p>
+<pre>from datetime import date, timedelta
+
+created = date(2028, 2, 27)
+due = created + timedelta(days=2)
+print(due)
+for today in [date(2028, 2, 28), due, date(2028, 3, 1)]:
+    print(today &gt;= due)</pre>
+<p>Day one is February 28 and day two is February 29. The comparison is false before the due date and true on and after it. A strict greater-than check would silently defer the first review by a day.</p>
+<h2>16–22 min · Find the policy gaps</h2>
+<p>Compare two records created on the same date. One supports incident diagnosis, the other prevents duplicate reservations. Their useful lifetimes can differ. Removing a receipt too soon can allow an old command to be processed twice. Ask each owner which event starts the clock and what evidence is needed before changing the period.</p>
+<h2>22–28 min · Build a dry run</h2>
+<p>Write a function taking an original creation date, a nonnegative integer period and an evaluation date. Return a Boolean indicating whether review is due. Refuse future creation dates and negative periods. Try zero days, a month boundary and a copy created a week later than its source. Leave every record unchanged.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give a date pair that distinguishes inclusive from exclusive review. Explain why reaching a review date alone does not demonstrate that any action was completed.</p>
+<p>Save your answer as <code>lesson_122_exit.txt</code>. Keep a copy before leaving this page.</p>
+<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
+<button id="save">Download exit ticket</button>
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/datetime.html#timedelta-objects">Python 3.12 · timedelta objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main><script>
+const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
+let left=30*60*1000,deadline=null;
+function show(){
+  const seconds=Math.ceil(left/1000);
+  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
+  start.disabled=!left;
+  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+}
+function tick(){
+  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
+}
+start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
+reset.onclick=()=>{deadline=null;left=1800000;show();};
+setInterval(tick,250);
+document.getElementById('save').onclick=()=>{
+  const answer=document.getElementById('exit').value;
+  if(!answer.trim()){document.getElementById('exit').focus();return;}
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
+  a.download='lesson_122_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></body></html>

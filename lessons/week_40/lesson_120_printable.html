@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L120 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L120 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L120 · Test for distinctive combinations</h1>
+<p>Monday, Jun 07, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · A distinctive combination</h2>
+<p>A report omits names and tokens. It still includes branch and shift. If another copy contains those same fields, how many records might match a particular combination? Today you will measure how distinct the combinations are and explain the limits of that evidence.</p>
+<h2>3–9 min · Think in groups</h2>
+<p>Linkage uses shared information to associate records across copies. A field that appears ordinary alone can be distinctive in combination. If a separate source reveals that an event happened at a particular branch during one shift, a report containing both fields may narrow the possible matches.</p>
+<p>A singleton is a group containing one row in the sample. It need not represent one unique person. A single visitor could contribute many events. A repeated combination can still reveal information when all rows in the group share a sensitive value. Use group counts to prompt review.</p>
+<h2>9–16 min · Measure the difference</h2>
+<p>Predict the smallest group size when grouping first by branch and then by the pair. Each tuple below is an invented event, with no identity attached.</p>
+<pre>from collections import Counter
+
+rows = [("Bay", "AM"), ("Bay", "PM"), ("Hill", "AM"), ("Hill", "AM")]
+branches = Counter(branch for branch, shift in rows)
+pairs = Counter(rows)
+print(sorted(branches.values()))
+print(sorted(pairs.values()))
+print(sum(size == 1 for size in pairs.values()))</pre>
+<p>Each branch has two events. Splitting by shift creates two singleton groups at Bay and one pair at Hill. The output reports sizes only. Adding a field changed the potential for a distinctive match even though the four underlying observations stayed the same.</p>
+<h2>16–22 min · Test a proposed change</h2>
+<p>Remove shift from the report and repeat the counts. Which staffing question becomes harder? Would this change also reduce the detail in a snapshot created yesterday? Record a separate action for the older copy. Avoid describing a small sample as proof of anonymity.</p>
+<h2>22–28 min · Count affected rows</h2>
+<p>Write a function counting rows in groups smaller than three. Try group sizes one, two and four. Count the groups first, then the rows in those groups. Explain why these totals differ. Return counts only, without the combinations themselves. Try an empty sample and describe what you can infer.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Give one operational cost of coarser reporting and one reason for reviewing other copies even when no singleton appears in this sample.</p>
+<p>Save your answer as <code>lesson_120_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/collections.html#collections.Counter">Python 3.12 · Counter objects</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

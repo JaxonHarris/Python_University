@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L067 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L067 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L067 · Build roles and metadata</h1>
+<p>Tuesday, Mar 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Choose the right record</h2>
+<p>Meridian Library has a working environment and wants to reuse its overdue notice formatter at another branch. Recall what a lockfile tells you. Does it name the tool that will turn your own project into a wheel? By the exit ticket, identify the build roles, separate build needs from runtime needs and check two required identity fields.</p>
+<h2>3–9 min · Follow the handoff</h2>
+<p>Imagine handing a source folder to a build service. A frontend such as build reads instructions and coordinates the work. A backend such as Hatchling implements hooks that produce distributions. PEP 517 defines the handoff, including the build_wheel hook. The frontend can prepare an isolated build environment containing the backend and its requirements.</p>
+<p>In pyproject.toml, <code>[build-system]</code> gives the build requirements and backend. Under <code>[project]</code>, the metadata standardized by PEP 621 includes the distribution name, version and runtime dependencies. A runtime dependency is something the installed program needs. Requiring Hatchling to build does not by itself make it a runtime dependency.</p>
+<h2>9–16 min · Trace a missing version</h2>
+<p>Assume a project table exists. The name must be supplied directly. A version can be declared directly or marked dynamic for the backend to supply. Here dynamic means the value will come from the build process. Trace these fictional parsed dictionaries. The check detects missing declarations only.</p>
+<pre>projects = [
+    {"name": "meridian_notice", "version": "1.2"},
+    {"name": "meridian_notice", "dynamic": ["version"]},
+    {"dynamic": ["version"]},
+]
+for project in projects:
+    missing = {"name", "version"} - project.keys()
+    if "version" in project.get("dynamic", []):
+        missing.discard("version")
+    print(sorted(missing))</pre>
+<p>The first two records declare both fields by different routes. The last lacks a name. An empty result here says nothing about whether the backend can actually find the version or whether a supplied value is valid.</p>
+<h2>16–22 min · Review a build request</h2>
+<p>Read the sample TOML in the pack guide. Mark the line that chooses a backend and the one that describes what the consumer installs. If the release lead wants to derive the version from a source tag, remove the static version and declare it dynamic. The backend also needs a working source for that value. Compare the built metadata to the reviewed release tag.</p>
+<p>A legacy project may still use setup.py for configuration. Read its role before migrating it. Use a build frontend instead of asking students to execute a project’s setup script.</p>
+<h2>22–28 min · Test a stricter rule</h2>
+<p>Write a function that checks whether exactly one of the two version routes is declared. Test both routes separately, then neither and both. Add a case with no name. Predict which defect the original example missed and explain why you still need to examine the finished wheel.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Draw the path from frontend to backend to distribution. Give a runtime dependency and a build dependency for a fictional project, and explain why each belongs there.</p>
+<p>Save your answer as <code>lesson_067_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python Standard Library · Set operations</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

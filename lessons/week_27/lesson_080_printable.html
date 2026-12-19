@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L080 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L080 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L080 · Group consecutive deliveries</h1>
+<p>Friday, Apr 09, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Decide whether order matters</h2>
+<p>A branch sends two batches of return records. The shift supervisor wants consecutive runs of work. Finance wants one total per branch. Recall why reading an iterator twice can give two different results. Today you will build a transformation pipeline and predict when sorting would destroy useful information.</p>
+<h2>3–9 min · Connect small operations</h2>
+<p>A higher-order function takes a function or produces one. For example, groupby accepts a key function that selects a grouping value from each record. chain walks one iterable after another. starmap unpacks each row into separate arguments for a callable. accumulate yields successive running results, using addition by default.</p>
+<p>A closure can retain a setting from an enclosing scope. A partial object can instead bind an argument now and leave the remaining arguments for later. Binding one argument of a two-argument function gives us a convenient single-argument operation. Currying goes further by expressing a multi-argument operation as a sequence of single-argument calls.</p>
+<h2>9–16 min · Read the run report</h2>
+<p>Predict the order of the keys and the running totals. The two batches meet in the middle of a run.</p>
+<pre>from itertools import chain, groupby, starmap, accumulate
+from functools import partial, reduce
+from operator import add, itemgetter
+def adjust(offset, branch, count):
+    return branch, count + offset
+first = [("A", 2), ("B", 1)]
+second = [("B", 3), ("A", 4)]
+rows = starmap(partial(adjust, 0), chain(first, second))
+totals = []
+for branch, group in groupby(rows, key=itemgetter(0)):
+    amount = sum(n for _, n in group)
+    totals.append(amount)
+    print(branch, amount)
+print(list(accumulate(totals)))
+print(reduce(add, totals, 0))
+print(list(rows))</pre>
+<p>Both B deliveries are adjacent. A occurs in two separate runs. The three run totals are 2, 4 and 4. Accumulation yields 2, 6 and 10. Reduction with add and initial value zero gives the single total 10, or zero on empty input. The final read of rows produces an empty list.</p>
+<h2>16–22 min · Avoid losing a group</h2>
+<p>Each group shares the source iterator with the outer groupby. Advancing the outer iterator can discard the unconsumed part of the previous group. Consume a group before advancing. If you need its rows later, materialize that group while it is current.</p>
+<p>Trace the original rows after sorting by branch. To produce one result per branch with groupby, bring equal keys together using the same key function. Sorting materializes the data. A dictionary can instead aggregate unsorted input in one pass when retaining a total per distinct key is affordable.</p>
+<h2>22–28 min · Compare two implementations</h2>
+<p>Rebuild the pipeline with offset 1. Determine whether the adjustment applies once per delivery or once per run. Write a plain loop that computes the same run totals. Compare the two versions on an empty batch and a branch that returns after an interruption. Explain which version makes the business rule easier to review.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>For the keys A, B, A give the number of chronological groups and the number of distinct branches. Explain why caching three unconsumed group iterators in a list is unreliable.</p>
+<p>Save your answer as <code>lesson_080_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/itertools.html#itertools.groupby">Python 3.12 · itertools.groupby</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>

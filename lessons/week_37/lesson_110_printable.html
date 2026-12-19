@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L110 handout</title>
+<style>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L110 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
+
+
+<main>
+<h1>L110 · Commit related writes together</h1>
+<p>Friday, May 21, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
+<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
+<h2>0–3 min · Two changes, one promise</h2>
+<p>A worker reduces stock and then fails before recording the receipt. What will the next worker think when it sees the same key? Today you will make two SQLite writes succeed or fail together and verify the state after an interruption.</p>
+<h2>3–9 min · Draw a transaction boundary</h2>
+<p>A transaction groups changes into a unit. In this exercise commit makes all its changes visible as a completed operation. Rollback undoes the changes since the transaction began. Put the receipt and the stock change in the same database and transaction. Keep unrelated work outside.</p>
+<p>Use one connection to a private in-memory database. In Python 3.12’s default legacy transaction mode, isolation_level=None disables implicit transaction opening. We explicitly issue BEGIN, COMMIT and ROLLBACK as SQL. No database file is created. Closing the connection discards this database.</p>
+<h2>9–16 min · Interrupt the second write</h2>
+<p>Predict the quantity after a duplicate primary key interrupts the transaction. Notice which statement created the original row.</p>
+<pre>import sqlite3
+
+db = sqlite3.connect(":memory:", isolation_level=None)
+db.execute("CREATE TABLE bins(code TEXT PRIMARY KEY, qty INTEGER)")
+db.execute("INSERT INTO bins VALUES ('A', 2)")
+db.execute("BEGIN")
+try:
+    db.execute("UPDATE bins SET qty = qty - 1 WHERE code = 'A'")
+    db.execute("INSERT INTO bins VALUES ('A', 9)")
+    db.execute("COMMIT")
+except sqlite3.IntegrityError:
+    db.execute("ROLLBACK")
+print(db.execute("SELECT qty FROM bins WHERE code = 'A'").fetchone())
+db.close()</pre>
+<p>The original row predates BEGIN. The duplicate insert violates the primary key constraint. The handler rolls back the preceding decrement, leaving a single row with quantity two. The exception was deliberately induced. An arbitrary integrity error does not prove a successful replay.</p>
+<h2>16–22 min · Trace a clean commit</h2>
+<p>Change the second insert to a different code on paper and follow the successful path. Draw the rows before BEGIN and after COMMIT. Now move the decrement before BEGIN and restore the duplicate. Explain why rolling back would leave incorrect stock.</p>
+<h2>22–28 min · Check a business condition</h2>
+<p>Write an update with a bound book code that decrements only when quantity is positive. Use the returned cursor’s rowcount to distinguish one updated row from zero. Test an empty bin. Assume known codes here. Explain how an unknown code could otherwise resemble an empty one.</p>
+<h2>28–30 min · Exit ticket</h2>
+<p>Name the two changes that belong in a reservation transaction. Name one external effect that a database rollback cannot undo.</p>
+<p>Save your answer as <code>lesson_110_exit.txt</code>. Keep a copy before leaving this page.</p>
+<div class="write"></div>
+
+<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/sqlite3.html#transaction-control">Python 3.12 · SQLite transaction control</a></p>
+<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
+</main></body></html>
