@@ -1,30 +1,110 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L044 · Decorators and argument forwarding</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L044 · Decorators and argument forwarding</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 15</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L044 · Decorators and argument forwarding</h1>
-<p>Thursday, Feb 18, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the two calls</h2>
-<p>A factory returns a ticket function. What happens if the factory returns <code>ticket()</code> instead? Sketch the difference between passing a function around and asking for a result. Today you will add a trace to a library lookup while preserving its calling behavior.</p>
-<h2>3–7 min · Read the decoration</h2>
-<p>A function decorator receives a function and returns a replacement. In this example <code>@trace</code> above lookup acts like defining lookup and then assigning <code>lookup = trace(lookup)</code>. Decoration happens when Python executes the definition. The wrapper runs later, once per call. Its closure keeps a reference to the original function.</p>
-<h2>7–15 min · Follow the arguments</h2>
-<p>Write down what args and kwargs contain for the first call. Then predict which lines print on the failing path.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 15 · Lesson 044 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 044: Decorators and argument forwarding</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_044_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Feb 18, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 043 (closures and factories), Lesson 030 (exceptions that reach the caller) and Lesson 014 (tuples and unpacking). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a <strong>decorator</strong> is: a function that takes a function and returns a replacement.</li>
+    <li>Read <code>@trace</code> above a definition as <code>lookup = trace(lookup)</code>, and say when each part runs.</li>
+    <li>Forward any arguments with <code>*args</code> and <code>**kwargs</code>, and return the original result.</li>
+    <li>Use <code>functools.wraps</code> to keep the original name and docstring.</li>
+    <li>Predict which trace lines print when the wrapped function raises.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;local|assign|rebind|enclos|outer|unbound|kept|closure&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 043, why does <code>ticket</code> need the line <code>nonlocal issued</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <code>ticket</code> <strong>assigns</strong> to <code>issued</code>, so without <code>nonlocal</code> Python treats <code>issued</code> as a new local name, and <code>issued += 1</code> fails with <code>UnboundLocalError</code>. <code>nonlocal</code> tells Python to rebind the enclosing factory's <code>issued</code>, the counter the closure keeps.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: trace a lookup without changing it</h2>
+  <p>Recall Lesson 043's factory: what would happen if <code>make_ticket</code> ended with <code>return ticket()</code> instead of <code>return ticket</code>? Now the desk wants every catalog lookup to log a line when it starts and another when it finds something, without changing how callers use the lookup.</p>
+  <p><code>return ticket()</code> would call the inner function at once, without an item, and fail: a factory must return the function itself. Today you'll write a function that takes a lookup function and returns a <strong>traced</strong> replacement that callers can't tell apart from the original, apart from the log lines.</p>
+  <h2>1 · Read the decoration</h2>
+  <p>A function <strong>decorator</strong> receives a function and returns a replacement. Writing <code>@trace</code> directly above <code>def lookup</code> acts like defining <code>lookup</code> and then assigning <code>lookup = trace(lookup)</code>. The decoration happens <strong>once</strong>, when Python runs the definition. The replacement, called <code>wrapper</code> here, runs <strong>later</strong>, once per call, and its closure keeps a reference to the original function as <code>fn</code>.</p>
+  <p>The lookup uses two more new pieces of syntax. A string in triple quotes on a function's first line is its <strong>docstring</strong>, a description that tools can read as <code>__doc__</code>. A bare <code>*</code> in the parameter list makes every parameter after it <strong>keyword-only</strong>, so <code>branch</code> must be passed as <code>branch="Hill"</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p><code>@trace</code> sits above <code>def lookup</code>. When does <code>trace</code> itself run?</p>
+      <span class="opt" data-correct="1">Once, when Python runs the definition</span>
+      <span class="opt">Every time <code>lookup</code> is called</span>
+      <span class="opt">Never; <code>@trace</code> is only a label</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>With <code>def lookup(code, *, branch):</code>, how must <code>branch</code> be passed?</p>
+      <span class="opt" data-correct="1">By keyword, as <code>branch="Hill"</code></span>
+      <span class="opt">By position, as the second argument</span>
+      <span class="opt">Either way</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Follow the arguments</h2>
+  <p>Write down what <code>args</code> and <code>kwargs</code> contain for the first call. Then predict which lines print on the failing path.</p>
 <pre>from functools import wraps
 def trace(fn):
     @wraps(fn)
@@ -46,38 +126,216 @@ try:
 except ValueError as error:
     print(error)
 print(lookup.__name__, lookup.__doc__)</pre>
-<p>In a definition, the stars collect positional arguments into a tuple and keywords into a dictionary. At the call site they expand those collections. The original function still checks its keyword-only parameter. The first result reaches print unchanged. The second call leaves the wrapper before found can print. The caller handles the error.</p>
-<h2>15–20 min · Check the label</h2>
-<p>Remove <code>@wraps(fn)</code> from the scratch example and compare the final line. Restore it and inspect <code>lookup.__wrapped__.__name__</code>. wraps copies selected metadata and provides access to the wrapped callable. Forwarding arguments and returning the value remain your responsibility. Try removing just <code>return value</code> and predict what the caller receives.</p>
-<h2>20–28 min · Record attempts</h2>
-<p>Create a decorator that appends the function name to a scratch list before each attempt. Apply it to a function with a default keyword and an explicit failure case. Check one default call, one override and one error. Verify the list length, both results, the propagated exception and the name visible to help tools.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Why does <code>fn(args, kwargs)</code> change the lookup call? Identify the two return statements in trace and explain when each executes.</p>
-<p>Save your answer as <code>lesson_044_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/functools.html#functools.wraps">Python Standard Library · functools.wraps</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_044_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script></body></html>
+  <p>In a definition, <code>*args</code> collects the positional arguments into a <strong>tuple</strong>, and <code>**kwargs</code> collects the keyword arguments into a <strong>dictionary</strong>. For the first call, <code>args</code> is <code>('M7',)</code> and <code>kwargs</code> is <code>{'branch': 'Hill'}</code>. At the call site, <code>fn(*args, **kwargs)</code> <strong>expands</strong> them again, so the original function receives exactly what the caller sent, and it still checks its keyword-only parameter.</p>
+  <p>The first result reaches <code>print</code> unchanged, because <code>wrapper</code> returns <code>value</code>. The second call raises inside <code>fn</code>, so it leaves the wrapper before <code>found</code> can print, and the caller's handler prints <code>missing code</code>. The last line shows the original name and docstring, thanks to <code>@wraps(fn)</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>For <code>lookup("A1", branch="Bay")</code>, what is <code>kwargs</code> inside <code>wrapper</code>?</p>
+      <span class="opt" data-correct="1"><code>{'branch': 'Bay'}</code></span>
+      <span class="opt"><code>('A1',)</code></span>
+      <span class="opt"><code>['branch', 'Bay']</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>On the failing call, which trace lines print?</p>
+      <span class="opt" data-correct="1">Only <code>start lookup</code></span>
+      <span class="opt"><code>start lookup</code>, then <code>found</code></span>
+      <span class="opt">Neither of them</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Check the label</h2>
+  <p>Remove <code>@wraps(fn)</code> from a scratch copy and compare the final line: it becomes <code>wrapper None</code>, the inner function's own name and its missing docstring. Restore it, and inspect <code>lookup.__wrapped__.__name__</code>. <code>wraps</code> copies selected details, such as the name and docstring, and keeps a reference to the original function.</p>
+  <p>Forwarding the arguments and returning the value remain <strong>your</strong> job. Remove just <code>return value</code> and predict what the caller receives: <code>None</code>, because a function that ends without <code>return</code> returns <code>None</code>, as you saw in Lesson 012.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Without <code>@wraps(fn)</code>, what does <code>print(lookup.__name__)</code> show?</p>
+      <span class="opt" data-correct="1"><code>wrapper</code></span>
+      <span class="opt"><code>lookup</code></span>
+      <span class="opt"><code>trace</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>With <code>return value</code> removed from <code>wrapper</code>, what does <code>print(lookup("M7", branch="Hill"))</code> show last?</p>
+      <span class="opt" data-correct="1"><code>None</code></span>
+      <span class="opt"><code>('Hill', 'M7')</code></span>
+      <span class="opt"><code>found</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: what the wrapper receives</h2>
+  <p>One decorator, <code>show</code>, wraps two functions and prints exactly what each call hands over. In <code>shelf_label</code>, <code>prefix="Shelf"</code> gives the parameter a <strong>default</strong>, used when the caller leaves it out. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: see exactly what the wrapper receives
+from functools import wraps
+
+def show(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        print(fn.__name__, "got", args, kwargs)
+        return fn(*args, **kwargs)
+    return wrapper
+
+@show
+def lookup(code, *, branch):
+    return (branch, code)
+
+@show
+def shelf_label(code, prefix="Shelf"):
+    return prefix + " " + code
+
+print(lookup("M7", branch="Hill"))
+print(shelf_label("A1"))
+print(shelf_label("A1", prefix="Bin"))
+print(shelf_label("B2", "Case"))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The wrapper sees exactly what each <strong>caller</strong> wrote, not what the function ends up using. The default <code>prefix</code> never appears in <code>kwargs</code>, because no caller passed it; the original function fills it in. <code>"Case"</code> arrives in <code>args</code> because it was passed by position. Either way, <code>fn(*args, **kwargs)</code> hands everything on unchanged.</p>
+  <p>Now add <code>print(lookup("M7", "Hill"))</code> at the end, and predict both what prints and what happens next.</p>
+  <h2>5 · Decorators on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A decorated function raises an exception that the wrapper doesn't catch. Where can it be handled?</p>
+      <span class="opt" data-correct="1">In the caller: it propagates out through the wrapper</span>
+      <span class="opt">Inside the decorator, automatically</span>
+      <span class="opt">Nowhere; decorated functions can't raise</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>Meaning</th></tr>
+    <tr><td>decorator</td><td><code>def trace(fn): ... return wrapper</code></td><td>takes a function and returns a replacement</td></tr>
+    <tr><td>decoration</td><td><code>@trace</code> above <code>def lookup</code></td><td>same as <code>lookup = trace(lookup)</code>, once, at definition</td></tr>
+    <tr><td>collect</td><td><code>def wrapper(*args, **kwargs):</code></td><td>positional arguments in a tuple, keywords in a dictionary</td></tr>
+    <tr><td>expand</td><td><code>fn(*args, **kwargs)</code></td><td>hands every argument on unchanged</td></tr>
+    <tr><td>keep the result</td><td><code>return value</code></td><td>the caller gets what the original returned</td></tr>
+    <tr><td>keep the label</td><td><code>@wraps(fn)</code></td><td>copies the name and docstring, and sets <code>__wrapped__</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>a decorator must forward every argument, return the original's result, and keep its label with <code>@wraps</code>.</strong></p>
+  <p><strong>Independent practice</strong> Create a decorator that appends the function's name to a scratch list before each attempt. Apply it to a function with a default keyword and an explicit failure case. Check one default call, one override and one error. Verify the list's length, both results, the exception that reaches the caller, and the name that help tools see.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Why does <code>fn(args, kwargs)</code> change the lookup call? Identify the two <code>return</code> statements in <code>trace</code>, and explain when each one runs.</strong> Save your answer to <code>submissions/lesson_044_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/functools.html#functools.wraps"><code>functools.wraps</code></a>, then <strong>Unpacking Argument Lists</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/controlflow.html#unpacking-argument-lists">docs.python.org/3/tutorial/controlflow.html</a>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-018 is due <strong>Mon Feb 22, 11:59 p.m. CT</strong>. On Fri Feb 19, finish the pack with <a href="class_045.html">Lesson 045: decorator factories and stacking</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/functools.html#functools.wraps">Python Standard Library · functools.wraps</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "044";
+  const traces = ["lookup got ('M7',) {'branch': 'Hill'}\n('Hill', 'M7')\nshelf_label got ('A1',) {}\nShelf A1\nshelf_label got ('A1',) {'prefix': 'Bin'}\nBin A1\nshelf_label got ('B2', 'Case') {}\nCase B2\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+</body></html>

@@ -19,17 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L045 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L045 · Decorator factories and stacking</h1>
-<p>Friday, Feb 19, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall two return values</h2>
-<p>In a trace decorator, which return sends a function back to Python? Which sends a lookup result to the caller? Today you will configure two wrappers for a library display and predict the exact order of events.</p>
-<h2>3–7 min · Add configuration</h2>
-<p>A decorator factory accepts settings and returns a decorator. The decorator receives a function and returns a wrapper. The wrapper accepts the eventual call. Read <code>@frame("desk")</code> as an expression that produces a decorator. Its mark stays available to the two nested functions. Moving the factory call inside the wrapper would build configuration repeatedly.</p>
-<h2>7–16 min · Predict the trace</h2>
-<p>Draw three columns headed make, apply and enter. Start with the expressions as written, then trace the layers around the original title function.</p>
+<div>
+  <p>Python University · Pack 15 · Lesson 045 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 045: Decorator factories and stacking</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_045_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Feb 19, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 044 (decorators, <code>*args</code> and <code>**kwargs</code>), Lesson 043 (closures and f-strings) and Lesson 030 (raising and handling exceptions). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Write a <strong>decorator factory</strong>: a function that takes settings and returns a decorator.</li>
+    <li>Read <code>@frame("desk")</code> as an expression that produces a decorator.</li>
+    <li>Predict the order of <strong>make</strong>, <strong>apply</strong> and <strong>enter</strong> events when decorators are stacked.</li>
+    <li>Explain which stacked layer is outermost, and what that means for the result.</li>
+    <li>Choose the stacking order that produces the result you want.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 044's <code>trace</code>, which <code>return</code> sends a function back to Python, and which sends a lookup result to the caller?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two frames for one title</h2>
+  <p>A display card for the title <code>map</code> should show it in capitals, inside a <code>book(...)</code> frame, inside a <code>desk(...)</code> frame: <code>desk(book(MAP))</code>. Each frame is the same decorator with a different mark. How can one decorator take a setting?</p>
+  <p>With one more layer: a function that takes the setting and <strong>returns</strong> a decorator. Today you'll configure two wrappers for a library display and predict the exact order of events.</p>
+  <h2>1 · Add configuration</h2>
+  <p>A <strong>decorator factory</strong> accepts settings and returns a decorator. That decorator receives a function and returns a wrapper, and the wrapper accepts the eventual call. Three layers, three jobs:</p>
+  <ul>
+    <li><code>frame(mark)</code> runs first, and keeps <code>mark</code> in its closure.</li>
+    <li><code>decorate(fn)</code> runs once for each function it decorates.</li>
+    <li><code>wrapper(*args, **kwargs)</code> runs on every call.</li>
+  </ul>
+  <p>So read <code>@frame("desk")</code> as an <strong>expression</strong>: Python calls <code>frame("desk")</code>, and the decorator it returns is what gets applied. <code>mark</code> stays available to both nested functions. Moving the factory call inside the wrapper would rebuild the configuration on every call.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>frame("desk")</code> return?</p>
+      <span class="opt">A decorator: the function <code>decorate</code></span>
+      <span class="opt">A wrapped title</span>
+      <span class="opt">The string <code>"desk"</code></span>
+      
+    </div>
+    <div class="q">
+      <p>A function with a single <code>@frame("desk")</code> line is called three times. How many times does <code>apply desk</code> print?</p>
+      <span class="opt">Once, when the function is decorated</span>
+      <span class="opt">Three times, once per call</span>
+      <span class="opt">Never</span>
+      
+    </div>
+  <h2>2 · Predict the trace</h2>
+  <p>Draw three columns headed make, apply and enter. Start with the expressions as written, then trace the layers around the original <code>title</code> function.</p>
 <pre>from functools import wraps
 def frame(mark):
     print("make", mark)
@@ -48,16 +89,116 @@ def title(name):
     return name.upper()
 print("ready")
 print(title(name="map"))</pre>
-<p>Python evaluates the expressions from the top down. It applies the book decorator first, then the desk decorator to that result. Only then does ready print. The caller enters desk first. The original produces MAP, book adds its frame and desk finishes <code>desk(book(MAP))</code>.</p>
-<h2>16–21 min · Move one layer</h2>
-<p>Swap the decorator lines. Write the revised make and apply columns before running again. Add a second call below ready. Only the enter messages and results repeat. Ask what would happen if the outer wrapper returned a fixed string before calling fn. An inner wrapper runs only when the outer layer calls it.</p>
-<h2>21–28 min · Test the boundary</h2>
-<p>Write a decorator that strips whitespace from a returned string. Combine it with one frame around a function returning <code>" Map "</code>. Use repr to inspect both orders. In one order the spaces are protected inside parentheses. In the other the text is stripped before framing. Write one exact assertion per order. Pick the order that keeps the card compact.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give the nested call equivalent using two already configured decorators. If title raises, which enter lines have printed and which frames return a string? Explain your prediction.</p>
-<p>Save your answer as <code>lesson_045_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Python <strong>evaluates</strong> the decorator expressions from the top down, so <code>make desk</code> prints before <code>make book</code>. Then it <strong>applies</strong> them from the bottom up: the book decorator wraps <code>title</code> first, and the desk decorator wraps that result. Only then does <code>ready</code> print.</p>
+  <p>At the call, the caller enters the <strong>outermost</strong> wrapper first: <code>enter desk</code>, then <code>enter book</code>. The original returns <code>MAP</code>, the book wrapper adds its frame, and the desk wrapper finishes the job: <code>desk(book(MAP))</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>If <code>print(title(name="atlas"))</code> ran next, which lines would it print?</p>
+      <span class="opt"><code>enter desk</code>, <code>enter book</code>, then <code>desk(book(ATLAS))</code></span>
+      <span class="opt">Every line again, starting from <code>make desk</code></span>
+      <span class="opt">Only <code>desk(book(ATLAS))</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Which line prints first: <code>apply book</code> or <code>ready</code>?</p>
+      <span class="opt"><code>apply book</code>: decoration finishes before the program goes on</span>
+      <span class="opt"><code>ready</code></span>
+      <span class="opt">They print on the same line</span>
+      
+    </div>
+  <h2>3 · Move one layer</h2>
+  <p>Swap the two decorator lines, and write the revised make and apply columns before you run it again. Now <code>make book</code> comes first, <code>apply desk</code> runs before <code>apply book</code>, and the result is <code>book(desk(MAP))</code>. Add a second call below <code>ready</code>: only the enter lines and the result repeat.</p>
+  <p>An inner wrapper runs only when the outer layer <strong>calls</strong> it. If the outer wrapper returned a fixed string before calling <code>fn</code>, the inner frame, and the original function, would never run at all.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With the two decorator lines swapped, what are the first four lines?</p>
+      <span class="opt"><code>make book</code>, <code>make desk</code>, <code>apply desk</code>, <code>apply book</code></span>
+      <span class="opt"><code>make desk</code>, <code>make book</code>, <code>apply book</code>, <code>apply desk</code></span>
+      <span class="opt"><code>make book</code>, <code>apply book</code>, <code>make desk</code>, <code>apply desk</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With the lines swapped, what does <code>print(title(name="map"))</code> show last?</p>
+      <span class="opt"><code>book(desk(MAP))</code></span>
+      <span class="opt"><code>desk(book(MAP))</code></span>
+      <span class="opt"><code>book(MAP)</code></span>
+      
+    </div>
+  <h2>4 · Worked example: a check layer and a frame layer</h2>
+  <p><code>limit(width)</code> is a second decorator factory: its wrapper rejects a result longer than <code>width</code> characters. Two cards stack the same two layers in opposite orders. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the same two layers, stacked in both orders
+from functools import wraps
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/reference/compound_stmts.html#function-definitions">Python Language Reference · Function definitions</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def frame(mark):
+    def decorate(fn):
+        @wraps(fn)
+        def wrapper(*args, **kwargs):
+            return f&quot;{mark}({fn(*args, **kwargs)})&quot;
+        return wrapper
+    return decorate
+
+def limit(width):
+    def decorate(fn):
+        @wraps(fn)
+        def wrapper(*args, **kwargs):
+            text = fn(*args, **kwargs)
+            if len(text) &gt; width:
+                raise ValueError(f&quot;over {width} characters&quot;)
+            return text
+        return wrapper
+    return decorate
+
+@limit(10)
+@frame(&quot;desk&quot;)
+def checked_after(name):
+    return name.upper()
+
+@frame(&quot;desk&quot;)
+@limit(10)
+def checked_before(name):
+    return name.upper()
+
+for card in [checked_after, checked_before]:
+    for name in [&quot;map&quot;, &quot;atlas&quot;]:
+        try:
+            print(card.__name__, card(name))
+        except ValueError as error:
+            print(card.__name__, error)</pre>
+      <div> </div>
+      
+    </div>
+  <p>Both cards use the same two layers. In <code>checked_after</code>, the limit is the outer layer, so it measures the <strong>framed</strong> text: <code>desk(ATLAS)</code> has 11 characters and is rejected. In <code>checked_before</code>, the limit sits inside the frame and measures only <code>ATLAS</code>. Neither order is wrong in itself; the order decides which rule you've written. <code>card.__name__</code> still shows the original names, thanks to <code>@wraps</code>.</p>
+  <p>Now change both lines to <code>@limit(4)</code>, and predict all four lines before you run it.</p>
+  <h2>5 · Decorator factories on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In the Section 2 stack, whose result reaches the caller?</p>
+      <span class="opt">The desk wrapper's, because it's the outermost layer</span>
+      <span class="opt">The book wrapper's</span>
+      <span class="opt">The original <code>title</code>'s</span>
+      
+    </div>
+  <table>
+    <tr><th>Layer</th><th>Code</th><th>When it runs</th></tr>
+    <tr><td>factory</td><td><code>frame("desk")</code></td><td>once per decorator line, from the top down</td></tr>
+    <tr><td>decorator</td><td><code>decorate(fn)</code></td><td>once per decorated function, from the bottom up</td></tr>
+    <tr><td>wrapper</td><td><code>wrapper(*args, **kwargs)</code></td><td>on every call, outermost first</td></tr>
+    <tr><td>stacked lines</td><td><code>@frame("desk")</code> above <code>@frame("book")</code></td><td>the line nearest <code>def</code> is the innermost layer</td></tr>
+  </table>
+  <p>The rule for the day: <strong>factories run top to bottom, decorators apply bottom to top, and every call enters from the outside in.</strong></p>
+  <p><strong>Independent practice</strong> Write a decorator that strips whitespace from a returned string. Combine it with one frame around a function that returns <code>" Map "</code>, and use <code>repr</code> to inspect both orders: in one, the spaces are protected inside the parentheses; in the other, the text is stripped before framing. Write one exact assertion per order, and pick the order that keeps the card compact.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give the nested-call equivalent of the Section 2 stack, using two already configured decorators. If <code>title</code> raises, which enter lines have printed, and which frames return a string? Explain your prediction.</strong> Save your answer to <code>submissions/lesson_045_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>Function definitions</strong> in the Python language reference at <a href="https://docs.python.org/3/reference/compound_stmts.html#function-definitions">docs.python.org/3/reference/compound_stmts.html</a>. Find the paragraph on decorators and its example of several decorators applied in nested fashion. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-018 is due <strong>Mon Feb 22, 11:59 p.m. CT</strong>. The Pack 15 lab, Meridian display labels built with closures and stacked decorators, and the Pack 15 quiz are on <strong>Sat Mar 27</strong>. Pack 16 starts on Mon Feb 22 with <a href="../week_16/class_046.html">Lesson 046: building classes with type</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/reference/compound_stmts.html#function-definitions">Python Language Reference · Function definitions</a></p>
+</div>
+
+
+</body></html>

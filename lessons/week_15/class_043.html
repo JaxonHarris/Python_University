@@ -1,30 +1,110 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L043 · Higher-order functions and closures</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L043 · Higher-order functions and closures</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 15</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L043 · Higher-order functions and closures</h1>
-<p>Wednesday, Feb 17, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a callable</h2>
-<p>Meridian Library needs independent ticket numbers at two desks. On paper, distinguish passing <code>print</code> to a helper from passing <code>print("East")</code>. Which value could the helper call later? Today you will pass a function into another function and return one that remembers a desk's state.</p>
-<h2>3–7 min · Choose where state lives</h2>
-<p>A higher-order function accepts a callable or returns one. Here a factory creates a small function for each desk. The inner function refers to names in the enclosing function. Those bindings stay available after the factory returns. This combination of function and retained bindings is a closure. Each factory call gets a fresh set. Two references to the same returned function share its bindings.</p>
-<h2>7–15 min · Trace three tickets</h2>
-<p>Draw columns for East and West. Predict which column changes on each call. The helper receives a callable and uses it once per item.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 15 · Lesson 043 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 043: Higher-order functions and closures</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_043_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Feb 17, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 042 (protocols and tests with known results), Lesson 023 (passing a function as a value) and Lesson 013 (two names for one object). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Pass a function into another function, to be called later.</li>
+    <li>Write a <strong>factory</strong> that returns a new function.</li>
+    <li>Explain a <strong>closure</strong>: a function plus the names it keeps from the function that made it.</li>
+    <li>Use <code>nonlocal</code> to update a kept name, and diagnose the error you get without it.</li>
+    <li>Tell a fresh closure apart from a second name for the same one.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;shape|member|has a render|exist|method|name&quot;, &quot;known|result|example|test|0|5|wrong&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 042, <code>Stuck</code> passed the <code>isinstance</code> check against the <code>Renderer</code> protocol, yet its tickets were wrong. What did the check confirm, and what caught the problem?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The check confirmed only the <strong>shape</strong>: <code>Stuck</code> has a <code>render</code> member. It never looks at results, so only examples with <strong>known results</strong>, such as counts 0 and 5, showed that <code>Stuck</code> always says 1.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: two desks, two ticket rolls</h2>
+  <p>Meridian Library needs independent ticket numbers at two desks: East's numbers mustn't move when West issues a ticket. Recall Lesson 023's <code>key=waiting_days</code>. What's the difference between passing <code>print</code> to a helper and passing <code>print("East")</code>? Which one could the helper call later?</p>
+  <p>Passing <code>print</code> hands over the <strong>function</strong>, which the helper can call whenever it likes. Passing <code>print("East")</code> calls it immediately and hands over its result, <code>None</code>. Today you'll pass a function into another function, and return one that remembers its own desk's state.</p>
+  <h2>1 · Choose where state lives</h2>
+  <p>A <strong>higher-order function</strong> accepts a function or returns one. Here a <strong>factory</strong>, <code>make_ticket</code>, creates a small function for each desk. That inner function refers to names in the enclosing function, <code>desk</code> and <code>issued</code>, and those bindings stay available after the factory returns. A function together with the bindings it keeps is called a <strong>closure</strong>.</p>
+  <p>Each call to the factory makes a <strong>fresh</strong> set of bindings, so each desk gets its own counter. But two names for the <strong>same</strong> returned function share its bindings, just as two names for one list did in Lesson 013.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p><code>make_ticket</code> is called twice, once for East and once for West. How many separate <code>issued</code> counters exist?</p>
+      <span class="opt" data-correct="1">Two, one per call to the factory</span>
+      <span class="opt">One, shared by both desks</span>
+      <span class="opt">None, until a ticket is issued</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>After <code>alias = east</code>, does <code>alias</code> have its own counter?</p>
+      <span class="opt" data-correct="1">No: it's a second name for the East function, so they share one counter</span>
+      <span class="opt">Yes: assignment makes a fresh closure</span>
+      <span class="opt">Yes, starting from East's current number</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace three tickets</h2>
+  <p>Draw columns for East and West, and predict which column changes on each call. The helper <code>print_batch</code> receives a function and calls it once per item.</p>
 <pre>def make_ticket(desk):
     issued = 0
     def ticket(item):
@@ -41,38 +121,213 @@ alias = east
 print_batch(east, ["Map"])
 print_batch(west, ["Atlas"])
 print_batch(alias, ["Guide"])</pre>
-<p>East issues 1 and 2 around West's first ticket. The alias assignment creates no new counter. The inner function reads desk directly. Rebinding issued requires <code>nonlocal</code> to select the nearest enclosing function binding. The closure sees its current value on each call.</p>
-<h2>15–20 min · Diagnose a missing declaration</h2>
-<p>Remove <code>nonlocal issued</code> in your scratch copy. Predict where the first error occurs. Assignment makes issued local to ticket, so the increment tries to read a local before it has a value. Restore the declaration after observing UnboundLocalError. Explain why initializing issued inside ticket would restart numbering on every call.</p>
-<h2>20–28 min · Design a second desk</h2>
-<p>Build make_stamp with a prefix and a starting integer. Its returned function accepts one item and uses the starting number on the first stamp. Pass it to print_batch twice, first with an empty list and then with two items. Demonstrate that another stamp with the same prefix starts independently. Record predictions alongside actual output.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why a shared global counter would change the West result. Show which line creates a fresh closure and which line gives one closure two names.</p>
-<p>Save your answer as <code>lesson_043_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/reference/simple_stmts.html#the-nonlocal-statement">Python Language Reference · The nonlocal statement</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_043_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script></body></html>
+  <p>East issues 1 and then 2, around West's first ticket: <code>East-1 Map</code>, <code>West-1 Atlas</code>, <code>East-2 Guide</code>. The alias assignment created no new counter, so the <code>Guide</code> ticket comes from East's roll.</p>
+  <p>The returned text is an <strong>f-string</strong>: the <code>f</code> before the quotes makes Python fill in each <code>{name}</code> with that name's current value, so <code>f"{desk}-{issued} {item}"</code> builds <code>East-1 Map</code>. The inner function can <strong>read</strong> <code>desk</code> directly. To <strong>rebind</strong> <code>issued</code>, it needs <code>nonlocal issued</code>, which tells Python to use the nearest enclosing function's binding. The closure sees the current value of <code>issued</code> on every call.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What would <code>print_batch(west, ["Card", "Map"])</code> print next?</p>
+      <span class="opt" data-correct="1"><code>West-2 Card</code>, then <code>West-3 Map</code></span>
+      <span class="opt"><code>West-1 Card</code>, then <code>West-2 Map</code></span>
+      <span class="opt"><code>East-3 Card</code>, then <code>East-4 Map</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>f"{desk}-{issued}"</code> give when <code>desk</code> is <code>"Hill"</code> and <code>issued</code> is 4?</p>
+      <span class="opt" data-correct="1"><code>'Hill-4'</code></span>
+      <span class="opt"><code>'{desk}-{issued}'</code></span>
+      <span class="opt"><code>'Hill - 4'</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a missing declaration</h2>
+  <p>In a scratch copy, remove <code>nonlocal issued</code> and predict where the first error occurs. Because <code>ticket</code> <strong>assigns</strong> to <code>issued</code>, Python treats <code>issued</code> as a local name of <code>ticket</code>, so <code>issued += 1</code> tries to read that local before it has a value: <code>UnboundLocalError</code>, on the first call. Restore the declaration.</p>
+  <p>What if you moved <code>issued = 0</code> inside <code>ticket</code> instead? The error goes away, but the numbering restarts on every call, because each call makes a new local: every ticket would be number 1.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Without <code>nonlocal issued</code>, when does the error appear?</p>
+      <span class="opt" data-correct="1">At the first call to <code>ticket</code>, as <code>UnboundLocalError</code></span>
+      <span class="opt">When <code>make_ticket</code> is defined</span>
+      <span class="opt">When <code>make_ticket("East")</code> returns</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>With <code>issued = 0</code> moved inside <code>ticket</code>, what do East's first two tickets start with?</p>
+      <span class="opt" data-correct="1"><code>East-1</code> both times</span>
+      <span class="opt"><code>East-1</code>, then <code>East-2</code></span>
+      <span class="opt"><code>East-0</code>, then <code>East-1</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: one helper, many functions</h2>
+  <p><code>print_batch</code> gets four different functions here: two built-ins and two ticket rolls with the same desk name. Predict all seven lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: one helper, many kinds of function
+def make_ticket(desk):
+    issued = 0
+    def ticket(item):
+        nonlocal issued
+        issued += 1
+        return f"{desk}-{issued} {item}"
+    return ticket
+
+def print_batch(issue, items):
+    for item in items:
+        print(issue(item))
+
+print_batch(len, ["Map", "Atlas"])
+print_batch(str.upper, ["guide"])
+east = make_ticket("East")
+print_batch(east, ["Map", "Atlas"])
+print_batch(make_ticket("East"), ["Guide"])
+print_batch(east, ["Card"])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>print_batch</code> doesn't care what kind of function it gets: the built-in <code>len</code>, the string method <code>str.upper</code>, reached through its class so that <code>str.upper("guide")</code> means <code>"guide".upper()</code>, or a closure. The second East roll is a <strong>fresh</strong> closure: same desk name, separate counter, so it starts at 1, while the first roll carries on to 3.</p>
+  <p>Now add <code>alias = east</code> and <code>print_batch(alias, ["Pass"])</code> at the end, and predict the new line before you run it.</p>
+  <h2>5 · Closures on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p><code>print_batch(east(), ["Map"])</code> is a typo for <code>print_batch(east, ["Map"])</code>. What happens?</p>
+      <span class="opt" data-correct="1"><code>TypeError</code>: <code>east()</code> is called at once, without an item</span>
+      <span class="opt">It prints <code>East-1 Map</code></span>
+      <span class="opt">It prints <code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>Meaning</th></tr>
+    <tr><td>pass a function</td><td><code>print_batch(east, ["Map"])</code></td><td>the helper calls it later, once per item</td></tr>
+    <tr><td>factory</td><td><code>def make_ticket(desk): ... return ticket</code></td><td>returns a new function on every call</td></tr>
+    <tr><td>closure</td><td><code>ticket</code>, with <code>desk</code> and <code>issued</code></td><td>a function plus the bindings it keeps</td></tr>
+    <tr><td><code>nonlocal</code></td><td><code>nonlocal issued</code></td><td>rebinds the enclosing function's name instead of making a local</td></tr>
+    <tr><td>fresh closure</td><td><code>make_ticket("East")</code> again</td><td>a separate counter, even with the same desk name</td></tr>
+    <tr><td>alias</td><td><code>alias = east</code></td><td>a second name; the counter is shared</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a factory call makes fresh state, a name assignment shares it, and <code>nonlocal</code> lets a closure update a kept name.</strong></p>
+  <p><strong>Independent practice</strong> Build <code>make_stamp</code> with a prefix and a starting integer. Its returned function accepts one item and uses the starting number on the first stamp. Pass it to <code>print_batch</code> twice, first with an empty list and then with two items. Show that another stamp with the same prefix starts independently, and record your predictions alongside the actual output.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why a shared global counter would change the West result. Show which line creates a fresh closure, and which line gives one closure two names.</strong> Save your answer to <code>submissions/lesson_043_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <strong>The nonlocal statement</strong> in the Python language reference at <a href="https://docs.python.org/3/reference/simple_stmts.html#the-nonlocal-statement">docs.python.org/3/reference/simple_stmts.html</a>. It's short and formal. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-018 (independent ticket rolls) is due <strong>Mon Feb 22, 11:59 p.m. CT</strong>; its <code>make_roll</code> is a closure factory like today's. On Thu Feb 18, continue with <a href="class_044.html">Lesson 044: decorators and argument forwarding</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/reference/simple_stmts.html#the-nonlocal-statement">Python Language Reference · The nonlocal statement</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "043";
+  const traces = ["3\n5\nGUIDE\nEast-1 Map\nEast-2 Atlas\nEast-1 Guide\nEast-3 Card\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+</body></html>

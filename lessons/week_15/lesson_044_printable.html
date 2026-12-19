@@ -19,17 +19,53 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L044 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L044 · Decorators and argument forwarding</h1>
-<p>Thursday, Feb 18, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the two calls</h2>
-<p>A factory returns a ticket function. What happens if the factory returns <code>ticket()</code> instead? Sketch the difference between passing a function around and asking for a result. Today you will add a trace to a library lookup while preserving its calling behavior.</p>
-<h2>3–7 min · Read the decoration</h2>
-<p>A function decorator receives a function and returns a replacement. In this example <code>@trace</code> above lookup acts like defining lookup and then assigning <code>lookup = trace(lookup)</code>. Decoration happens when Python executes the definition. The wrapper runs later, once per call. Its closure keeps a reference to the original function.</p>
-<h2>7–15 min · Follow the arguments</h2>
-<p>Write down what args and kwargs contain for the first call. Then predict which lines print on the failing path.</p>
+<div>
+  <p>Python University · Pack 15 · Lesson 044 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 044: Decorators and argument forwarding</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_044_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Feb 18, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 043 (closures and factories), Lesson 030 (exceptions that reach the caller) and Lesson 014 (tuples and unpacking). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain what a <strong>decorator</strong> is: a function that takes a function and returns a replacement.</li>
+    <li>Read <code>@trace</code> above a definition as <code>lookup = trace(lookup)</code>, and say when each part runs.</li>
+    <li>Forward any arguments with <code>*args</code> and <code>**kwargs</code>, and return the original result.</li>
+    <li>Use <code>functools.wraps</code> to keep the original name and docstring.</li>
+    <li>Predict which trace lines print when the wrapped function raises.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 043, why does <code>ticket</code> need the line <code>nonlocal issued</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: trace a lookup without changing it</h2>
+  <p>Recall Lesson 043's factory: what would happen if <code>make_ticket</code> ended with <code>return ticket()</code> instead of <code>return ticket</code>? Now the desk wants every catalog lookup to log a line when it starts and another when it finds something, without changing how callers use the lookup.</p>
+  <p><code>return ticket()</code> would call the inner function at once, without an item, and fail: a factory must return the function itself. Today you'll write a function that takes a lookup function and returns a <strong>traced</strong> replacement that callers can't tell apart from the original, apart from the log lines.</p>
+  <h2>1 · Read the decoration</h2>
+  <p>A function <strong>decorator</strong> receives a function and returns a replacement. Writing <code>@trace</code> directly above <code>def lookup</code> acts like defining <code>lookup</code> and then assigning <code>lookup = trace(lookup)</code>. The decoration happens <strong>once</strong>, when Python runs the definition. The replacement, called <code>wrapper</code> here, runs <strong>later</strong>, once per call, and its closure keeps a reference to the original function as <code>fn</code>.</p>
+  <p>The lookup uses two more new pieces of syntax. A string in triple quotes on a function's first line is its <strong>docstring</strong>, a description that tools can read as <code>__doc__</code>. A bare <code>*</code> in the parameter list makes every parameter after it <strong>keyword-only</strong>, so <code>branch</code> must be passed as <code>branch="Hill"</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>@trace</code> sits above <code>def lookup</code>. When does <code>trace</code> itself run?</p>
+      <span class="opt">Once, when Python runs the definition</span>
+      <span class="opt">Every time <code>lookup</code> is called</span>
+      <span class="opt">Never; <code>@trace</code> is only a label</span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>def lookup(code, *, branch):</code>, how must <code>branch</code> be passed?</p>
+      <span class="opt">By keyword, as <code>branch="Hill"</code></span>
+      <span class="opt">By position, as the second argument</span>
+      <span class="opt">Either way</span>
+      
+    </div>
+  <h2>2 · Follow the arguments</h2>
+  <p>Write down what <code>args</code> and <code>kwargs</code> contain for the first call. Then predict which lines print on the failing path.</p>
 <pre>from functools import wraps
 def trace(fn):
     @wraps(fn)
@@ -51,16 +87,102 @@ try:
 except ValueError as error:
     print(error)
 print(lookup.__name__, lookup.__doc__)</pre>
-<p>In a definition, the stars collect positional arguments into a tuple and keywords into a dictionary. At the call site they expand those collections. The original function still checks its keyword-only parameter. The first result reaches print unchanged. The second call leaves the wrapper before found can print. The caller handles the error.</p>
-<h2>15–20 min · Check the label</h2>
-<p>Remove <code>@wraps(fn)</code> from the scratch example and compare the final line. Restore it and inspect <code>lookup.__wrapped__.__name__</code>. wraps copies selected metadata and provides access to the wrapped callable. Forwarding arguments and returning the value remain your responsibility. Try removing just <code>return value</code> and predict what the caller receives.</p>
-<h2>20–28 min · Record attempts</h2>
-<p>Create a decorator that appends the function name to a scratch list before each attempt. Apply it to a function with a default keyword and an explicit failure case. Check one default call, one override and one error. Verify the list length, both results, the propagated exception and the name visible to help tools.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Why does <code>fn(args, kwargs)</code> change the lookup call? Identify the two return statements in trace and explain when each executes.</p>
-<p>Save your answer as <code>lesson_044_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>In a definition, <code>*args</code> collects the positional arguments into a <strong>tuple</strong>, and <code>**kwargs</code> collects the keyword arguments into a <strong>dictionary</strong>. For the first call, <code>args</code> is <code>('M7',)</code> and <code>kwargs</code> is <code>{'branch': 'Hill'}</code>. At the call site, <code>fn(*args, **kwargs)</code> <strong>expands</strong> them again, so the original function receives exactly what the caller sent, and it still checks its keyword-only parameter.</p>
+  <p>The first result reaches <code>print</code> unchanged, because <code>wrapper</code> returns <code>value</code>. The second call raises inside <code>fn</code>, so it leaves the wrapper before <code>found</code> can print, and the caller's handler prints <code>missing code</code>. The last line shows the original name and docstring, thanks to <code>@wraps(fn)</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>For <code>lookup("A1", branch="Bay")</code>, what is <code>kwargs</code> inside <code>wrapper</code>?</p>
+      <span class="opt"><code>{'branch': 'Bay'}</code></span>
+      <span class="opt"><code>('A1',)</code></span>
+      <span class="opt"><code>['branch', 'Bay']</code></span>
+      
+    </div>
+    <div class="q">
+      <p>On the failing call, which trace lines print?</p>
+      <span class="opt">Only <code>start lookup</code></span>
+      <span class="opt"><code>start lookup</code>, then <code>found</code></span>
+      <span class="opt">Neither of them</span>
+      
+    </div>
+  <h2>3 · Check the label</h2>
+  <p>Remove <code>@wraps(fn)</code> from a scratch copy and compare the final line: it becomes <code>wrapper None</code>, the inner function's own name and its missing docstring. Restore it, and inspect <code>lookup.__wrapped__.__name__</code>. <code>wraps</code> copies selected details, such as the name and docstring, and keeps a reference to the original function.</p>
+  <p>Forwarding the arguments and returning the value remain <strong>your</strong> job. Remove just <code>return value</code> and predict what the caller receives: <code>None</code>, because a function that ends without <code>return</code> returns <code>None</code>, as you saw in Lesson 012.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Without <code>@wraps(fn)</code>, what does <code>print(lookup.__name__)</code> show?</p>
+      <span class="opt"><code>wrapper</code></span>
+      <span class="opt"><code>lookup</code></span>
+      <span class="opt"><code>trace</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>return value</code> removed from <code>wrapper</code>, what does <code>print(lookup("M7", branch="Hill"))</code> show last?</p>
+      <span class="opt"><code>None</code></span>
+      <span class="opt"><code>('Hill', 'M7')</code></span>
+      <span class="opt"><code>found</code></span>
+      
+    </div>
+  <h2>4 · Worked example: what the wrapper receives</h2>
+  <p>One decorator, <code>show</code>, wraps two functions and prints exactly what each call hands over. In <code>shelf_label</code>, <code>prefix="Shelf"</code> gives the parameter a <strong>default</strong>, used when the caller leaves it out. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: see exactly what the wrapper receives
+from functools import wraps
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/functools.html#functools.wraps">Python Standard Library · functools.wraps</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def show(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        print(fn.__name__, &quot;got&quot;, args, kwargs)
+        return fn(*args, **kwargs)
+    return wrapper
+
+@show
+def lookup(code, *, branch):
+    return (branch, code)
+
+@show
+def shelf_label(code, prefix=&quot;Shelf&quot;):
+    return prefix + &quot; &quot; + code
+
+print(lookup(&quot;M7&quot;, branch=&quot;Hill&quot;))
+print(shelf_label(&quot;A1&quot;))
+print(shelf_label(&quot;A1&quot;, prefix=&quot;Bin&quot;))
+print(shelf_label(&quot;B2&quot;, &quot;Case&quot;))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The wrapper sees exactly what each <strong>caller</strong> wrote, not what the function ends up using. The default <code>prefix</code> never appears in <code>kwargs</code>, because no caller passed it; the original function fills it in. <code>"Case"</code> arrives in <code>args</code> because it was passed by position. Either way, <code>fn(*args, **kwargs)</code> hands everything on unchanged.</p>
+  <p>Now add <code>print(lookup("M7", "Hill"))</code> at the end, and predict both what prints and what happens next.</p>
+  <h2>5 · Decorators on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A decorated function raises an exception that the wrapper doesn't catch. Where can it be handled?</p>
+      <span class="opt">In the caller: it propagates out through the wrapper</span>
+      <span class="opt">Inside the decorator, automatically</span>
+      <span class="opt">Nowhere; decorated functions can't raise</span>
+      
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Code</th><th>Meaning</th></tr>
+    <tr><td>decorator</td><td><code>def trace(fn): ... return wrapper</code></td><td>takes a function and returns a replacement</td></tr>
+    <tr><td>decoration</td><td><code>@trace</code> above <code>def lookup</code></td><td>same as <code>lookup = trace(lookup)</code>, once, at definition</td></tr>
+    <tr><td>collect</td><td><code>def wrapper(*args, **kwargs):</code></td><td>positional arguments in a tuple, keywords in a dictionary</td></tr>
+    <tr><td>expand</td><td><code>fn(*args, **kwargs)</code></td><td>hands every argument on unchanged</td></tr>
+    <tr><td>keep the result</td><td><code>return value</code></td><td>the caller gets what the original returned</td></tr>
+    <tr><td>keep the label</td><td><code>@wraps(fn)</code></td><td>copies the name and docstring, and sets <code>__wrapped__</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>a decorator must forward every argument, return the original's result, and keep its label with <code>@wraps</code>.</strong></p>
+  <p><strong>Independent practice</strong> Create a decorator that appends the function's name to a scratch list before each attempt. Apply it to a function with a default keyword and an explicit failure case. Check one default call, one override and one error. Verify the list's length, both results, the exception that reaches the caller, and the name that help tools see.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Why does <code>fn(args, kwargs)</code> change the lookup call? Identify the two <code>return</code> statements in <code>trace</code>, and explain when each one runs.</strong> Save your answer to <code>submissions/lesson_044_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/functools.html#functools.wraps"><code>functools.wraps</code></a>, then <strong>Unpacking Argument Lists</strong> in the Python tutorial at <a href="https://docs.python.org/3/tutorial/controlflow.html#unpacking-argument-lists">docs.python.org/3/tutorial/controlflow.html</a>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-018 is due <strong>Mon Feb 22, 11:59 p.m. CT</strong>. On Fri Feb 19, finish the pack with <a href="class_045.html">Lesson 045: decorator factories and stacking</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/functools.html#functools.wraps">Python Standard Library · functools.wraps</a></p>
+</div>
+
+
+</body></html>
