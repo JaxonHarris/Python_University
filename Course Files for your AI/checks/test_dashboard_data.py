@@ -54,11 +54,12 @@ class Hints(TestCase):
         self.hints = build_dashboard.read_hints()
 
     def test_three_hints_for_every_exercise(self):
+        self.assertEqual(set(self.hints), {uid for uid in answer_keys() if uid.startswith(('HW-', 'LAB-'))})
         for uid, exercises in self.hints.items():
             with self.subTest(item=uid):
-                self.assertRegex(uid, r'^(HW-0\d\d|LAB-\d\d)$')
                 self.assertGreaterEqual(len(exercises), 2)
-                self.assertTrue(starter(uid))
+                parts = re.findall(r'(?:PARTS?|AND|TODO.*, Part) (\d)\b', starter(uid))
+                self.assertEqual(re.findall(r'Part (\d) ·', '\n'.join(exercises)), sorted(set(parts)))
                 for label, hints in exercises.items():
                     self.assertEqual(len(hints), 3, label)
                     for hint in hints:
