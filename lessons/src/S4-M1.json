@@ -1,0 +1,86 @@
+{
+  "id": "S4-M1",
+  "title": "Stage 4 cumulative midterm",
+  "minutes": 45,
+  "scope": "Take after the Pack 26 lab and quiz and Stage 4 Workshops 1–6. Covers Packs 1–26 with emphasis on Packs 22–26. Assume CPython 3.12 and a fresh program for each item. Each question earns five points. Give exact output when requested. Write explanations and code as text without running it.",
+  "questions": [
+    {
+      "id": "S4-M1-01",
+      "title": "Two passes",
+      "prompt": "Give both output lines. Explain why a second pass through the object behaves differently from a second pass through cursor.",
+      "code": "class Shelf:\n    def __iter__(self):\n        return iter((\"A\", \"B\", \"C\"))\n\nshelf = Shelf()\ncursor = iter(shelf)\nprint(next(cursor), list(cursor))\nprint(list(cursor), list(shelf))"
+    },
+    {
+      "id": "S4-M1-02",
+      "title": "A report that changes",
+      "prompt": "Give the output. Identify which two names share an object and replace one assignment so the snapshot keeps the first entry only.",
+      "code": "def take(items):\n    return (word.upper() for word in items)\n\nstream = take([\"map\", \"pen\"])\nseen = [next(stream)]\nsnapshot = seen\nseen.extend(stream)\nprint(snapshot, list(stream))"
+    },
+    {
+      "id": "S4-M1-03",
+      "title": "A partial move",
+      "prompt": "The database uses SQLite legacy transaction control. What is printed? Explain what happens to the open transaction. What would be printed if the ValueError were caught and suppressed inside the with block instead?",
+      "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE stock(n INTEGER)\")\ndb.execute(\"INSERT INTO stock VALUES (8)\")\ndb.commit()\ntry:\n    with db:\n        db.execute(\"BEGIN\")\n        db.execute(\"UPDATE stock SET n = n - 2\")\n        raise ValueError(\"missing destination\")\nexcept ValueError:\n    pass\nprint(db.execute(\"SELECT n FROM stock\").fetchone()[0])\ndb.close()"
+    },
+    {
+      "id": "S4-M1-04",
+      "title": "Which build fits?",
+      "prompt": "Both branches require the same release. Pick the newest usable one. Explain each rejection and describe one observation that would confirm which interpreter a scheduled job actually used.",
+      "code": "Constraint: layout >= 2, < 4\nEast: CPython 3.12, Linux x86-64\nWest: CPython 3.12, Linux ARM64\nRelease 4: both compatible wheels\nRelease 3: x86-64 wheel only\nRelease 2: both compatible wheels\nNo source builds. No other artifacts."
+    },
+    {
+      "id": "S4-M1-05",
+      "title": "Build inputs",
+      "prompt": "Select exactly two true statements. Explain each and name one input missing from a source distribution that could make its wheel build fail even when a checkout build succeeds.",
+      "code": "[build-system]\nrequires = [\"hatchling>=1.27\"]\nbuild-backend = \"hatchling.build\"\n\n[project]\nname = \"desk\"\nversion = \"1.4\"\nreadme = \"README.md\"\ndependencies = [\"layout>=2\"]",
+      "options": [
+        "The frontend can ask hatchling.build to build the wheel.",
+        "Every application using desk must import Hatchling to load desk.",
+        "The declaration selects a single exact release of layout.",
+        "The distribution declares layout as a runtime dependency."
+      ]
+    },
+    {
+      "id": "S4-M1-06",
+      "title": "A changed artifact",
+      "prompt": "The preview requires both artifacts. Which individual file qualifies, and can the pair be released? Give one concrete next step for the other file and one limit of a valid signature. All identifiers are fictional digest labels. Both signers are authorized.",
+      "code": "           actual   tested   signed   destination\nsdist        S1       S1       S1       preview\nwheel        W2       W1       W2       preview"
+    },
+    {
+      "id": "S4-M1-07",
+      "title": "Find the first wrong update",
+      "prompt": "At the second call, just before line 3, give the value of target and the result of the identity check below. Write a conditional pdb breakpoint for this stop and replace line 5 to give each desk its own list.",
+      "code": "def put(rows, desk, item):               # 1\n    target = rows[desk]                  # 2\n    target.append(item)                  # 3\n\nrows = dict.fromkeys((\"A\", \"B\"), [])     # 5\nput(rows, \"A\", 8)\nput(rows, \"B\", 3)\nprint(rows[\"A\"] is rows[\"B\"])"
+    },
+    {
+      "id": "S4-M1-08",
+      "title": "The expensive call",
+      "prompt": "Assume one nonrecursive call chain and no other children. Compute the self time of report and parse. Explain why adding all three cumulative times misstates the cost. If normalize runs twice per identical input, name a condition for safely reusing its first result and one way to check the benefit.",
+      "code": "CPU profile                 cumulative ms\nreport                          100\n  parse                          75\n    normalize                    60"
+    },
+    {
+      "id": "S4-M1-09",
+      "title": "Three snapshots",
+      "prompt": "The values are live bytes attributed to one allocation path. Give the net change over each interval. Does this establish a memory leak? Describe a follow-up measurement and explain why the line allocating a record might differ from the place keeping it alive.",
+      "code": "Before batch           2,000\nAfter batch           11,000\nAfter cleanup          3,000"
+    },
+    {
+      "id": "S4-M1-10",
+      "title": "Flexible extension",
+      "prompt": "Give both printed lines. Explain why the subclass behaves this way. What declaration in Extra would prevent adding note while retaining the inherited slot?",
+      "code": "class Code:\n    __slots__ = (\"n\",)\n    def __init__(self, n):\n        self.n = n\n    def __format__(self, spec):\n        return format(self.n, spec)\n\nclass Extra(Code):\n    pass\n\nx = Extra(7)\nx.note = \"desk\"\nprint(f\"{x:03d}\")\nprint(hasattr(Code(7), \"__dict__\"), hasattr(x, \"__dict__\"))"
+    },
+    {
+      "id": "S4-M1-11",
+      "title": "Discover the parser",
+      "prompt": "Give both printed lines. Which operation first requests the missing attribute? Explain why the second access avoids another call and why a public export list cannot protect private data.",
+      "code": "from types import ModuleType\nm = ModuleType(\"desk\")\nm.__all__ = [\"parse\"]\nhits = []\ndef load(name):\n    if name != \"parse\":\n        raise AttributeError(name)\n    hits.append(name)\n    m.parse = int\n    return m.parse\n\nm.__getattr__ = load\nprint(\"parse\" in vars(m), len(hits))\nprint(m.parse(\"6\"), m.parse(\"7\"), len(hits))"
+    },
+    {
+      "id": "S4-M1-12",
+      "title": "A registered printer",
+      "prompt": "Give the two booleans. Explain the effect of registration on method lookup. Which pattern would let the desk keep calling send while adding a duplicate check in front of the real printer? State one limit of keeping the duplicate history only in memory.",
+      "code": "from abc import ABC\n\nclass Printer(ABC):\n    def label(self):\n        return \"desk\"\n\nclass Old:\n    def send(self, text):\n        return len(text)\n\nPrinter.register(Old)\ndevice = Old()\nprint(isinstance(device, Printer), hasattr(device, \"label\"))"
+    }
+  ]
+}

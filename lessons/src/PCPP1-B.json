@@ -1,0 +1,548 @@
+{
+  "id": "PCPP1-B",
+  "title": "PCPP1 practice · Form B",
+  "minutes": 65,
+  "scope": "Original course practice for PCPP1-32-102. Use Python 3.12 behavior unless a version is specified and a fresh environment for each question. Choose one letter A–D unless asked to select TWO. For two, enter both letters together. Each exact response earns one course point. No partial credit. Allow about 86 seconds per item. This simulation uses text responses and course scoring.",
+  "questions": [
+    {
+      "id": "PCPP1-B-01",
+      "title": "Classifying a ticket",
+      "prompt": "What is printed?",
+      "code": "class Kind(type):\n    def __instancecheck__(cls, item):\n        return getattr(item, \"row\", 0) > 0\n\nclass Ticket(metaclass=Kind):\n    pass\n\nclass Stub:\n    row = 3\n\nprint(isinstance(Stub(), Ticket), issubclass(Stub, Ticket))",
+      "options": [
+        "False True",
+        "True False",
+        "True True",
+        "False False"
+      ]
+    },
+    {
+      "id": "PCPP1-B-02",
+      "title": "Setting up the marquee",
+      "prompt": "Which list is printed?",
+      "code": "events = []\ndef caption(mark):\n    events.append(\"setup\")\n    def apply(fn):\n        events.append(\"bind\")\n        def call():\n            events.append(mark)\n            return fn()\n        return call\n    return apply\n\n@caption(\"show\")\ndef play():\n    return 1\n\nplay()\nplay()\nprint(events)",
+      "options": [
+        "['setup', 'show', 'show']",
+        "['bind', 'setup', 'show', 'show']",
+        "['setup', 'bind', 'show', 'setup', 'bind', 'show']",
+        "['setup', 'bind', 'show', 'show']"
+      ]
+    },
+    {
+      "id": "PCPP1-B-03",
+      "title": "Registering exhibits",
+      "prompt": "Select TWO true statements after these definitions.",
+      "code": "registry = []\ndef register(cls):\n    registry.append(cls)\n    return cls\n\n@register\nclass Exhibit:\n    pass\n\nclass Print(Exhibit):\n    pass",
+      "options": [
+        "registry[0] is Exhibit.",
+        "Print is appended during its definition.",
+        "Calling register(Print) now returns Print and adds a second entry.",
+        "Creating Exhibit() calls register again."
+      ]
+    },
+    {
+      "id": "PCPP1-B-04",
+      "title": "Counting performances",
+      "prompt": "What is printed?",
+      "code": "class Stage:\n    runs = 0\n    @classmethod\n    def record(cls):\n        cls.runs += 1\n\nclass Studio(Stage):\n    pass\n\nStage.record()\nStudio.record()\nStage.record()\nprint(Stage.runs, Studio.runs, \"runs\" in vars(Studio))",
+      "options": [
+        "3 3 False",
+        "2 1 True",
+        "2 2 True",
+        "2 3 False"
+      ]
+    },
+    {
+      "id": "PCPP1-B-05",
+      "title": "Installing a descriptor",
+      "prompt": "What is printed?",
+      "code": "names = []\nclass Field:\n    def __set_name__(self, owner, name):\n        names.append((owner.__name__, name))\n\nclass Hall:\n    row = Field()\n\nclass Wing(Hall):\n    pass\n\nWing.seat = Field()\nprint(names)",
+      "options": [
+        "[('Hall', 'row')]",
+        "[('Hall', 'row'), ('Wing', 'row')]",
+        "[('Hall', 'row'), ('Wing', 'seat')]",
+        "[]"
+      ]
+    },
+    {
+      "id": "PCPP1-B-06",
+      "title": "Protecting a seat count",
+      "prompt": "Select TWO true statements about the final state.",
+      "code": "class Hall:\n    @property\n    def seats(self):\n        return self._seats\n    @seats.setter\n    def seats(self, n):\n        if n < 0:\n            raise ValueError\n        self._seats = n\n\nh = Hall()\nh.seats = 4\ntry:\n    h.seats = -1\nexcept ValueError:\n    pass",
+      "options": [
+        "h.seats is now -1.",
+        "h.seats still returns 4.",
+        "The instance dictionary has a key named seats.",
+        "The instance dictionary contains _seats with value 4."
+      ]
+    },
+    {
+      "id": "PCPP1-B-07",
+      "title": "A fallback dictionary",
+      "prompt": "What is printed?",
+      "code": "class Prices(dict):\n    def __missing__(self, key):\n        return 9\n\np = Prices()\nprint(p[\"upper\"], p.get(\"upper\"), len(p))",
+      "options": [
+        "9 9 1",
+        "9 None 1",
+        "None None 0",
+        "9 None 0"
+      ]
+    },
+    {
+      "id": "PCPP1-B-08",
+      "title": "An abstract property",
+      "prompt": "What is printed?",
+      "code": "from abc import ABC, abstractmethod\nclass Venue(ABC):\n    @property\n    @abstractmethod\n    def seats(self):\n        pass\n\nclass Room(Venue):\n    seats = 40\n\nprint(Room().seats, bool(Room.__abstractmethods__))",
+      "options": [
+        "40 True",
+        "40 False",
+        "TypeError at Room()",
+        "AttributeError at Room().seats"
+      ]
+    },
+    {
+      "id": "PCPP1-B-09",
+      "title": "A generated room type",
+      "prompt": "What is printed?",
+      "code": "class Base:\n    def __init__(self, n):\n        self.n = n\n\ndef cost(self):\n    return self.n * self.rate\n\nattrs = {\"rate\": 3, \"total\": cost}\nBox = type(\"Box\", (Base,), attrs)\nattrs[\"rate\"] = 7\nprint(Box(4).total(), Box.__bases__[0].__name__)",
+      "options": [
+        "28 Base",
+        "12 object",
+        "12 Base",
+        "TypeError at Box(4)"
+      ]
+    },
+    {
+      "id": "PCPP1-B-10",
+      "title": "Raising again",
+      "prompt": "What is printed?",
+      "code": "def read():\n    try:\n        raise LookupError(\"seat\")\n    except LookupError:\n        raise\n\ntry:\n    read()\nexcept LookupError as err:\n    tb = err.__traceback__\n    names = []\n    while tb:\n        names.append(tb.tb_frame.f_code.co_name)\n        tb = tb.tb_next\n    print(names.count(\"read\"), err.__cause__ is None)",
+      "options": [
+        "1 True",
+        "2 True",
+        "1 False",
+        "0 True"
+      ]
+    },
+    {
+      "id": "PCPP1-B-11",
+      "title": "A translated failure",
+      "prompt": "What is printed?",
+      "code": "try:\n    try:\n        {}[\"seat\"]\n    except KeyError:\n        raise ValueError(\"missing\") from None\nexcept ValueError as e:\n    print(type(e.__context__).__name__, e.__cause__, e.__suppress_context__)",
+      "options": [
+        "NoneType None True",
+        "KeyError None False",
+        "NoneType None False",
+        "KeyError None True"
+      ]
+    },
+    {
+      "id": "PCPP1-B-12",
+      "title": "Nested failures",
+      "prompt": "What is printed?",
+      "code": "try:\n    raise ExceptionGroup(\"all\", [\n        ExceptionGroup(\"west\", [TypeError(), ValueError()]),\n        ValueError()])\nexcept* ValueError as values:\n    print(len(values.exceptions), values.exceptions[0].message)\nexcept* TypeError:\n    pass",
+      "options": [
+        "1 west",
+        "2 west",
+        "2 all",
+        "3 west"
+      ]
+    },
+    {
+      "id": "PCPP1-B-13",
+      "title": "Equipment lists",
+      "prompt": "What is printed?",
+      "code": "from copy import copy\nhall = {\"gear\": [\"lamp\"]}\nplan = copy(hall)\nplan[\"gear\"].append(\"stand\")\nplan[\"gear\"] = [\"mic\"]\nprint(hall[\"gear\"], plan[\"gear\"])",
+      "options": [
+        "['lamp'] ['mic']",
+        "['mic'] ['mic']",
+        "['lamp', 'stand'] ['mic']",
+        "['lamp'] ['stand', 'mic']"
+      ]
+    },
+    {
+      "id": "PCPP1-B-14",
+      "title": "Restoring a trusted fixture",
+      "prompt": "Select TWO true statements. The bytes come only from the literal fixture shown.",
+      "code": "import pickle\nrow = [\"A\"]\npacket = pickle.dumps([row, row])\nrow.append(\"B\")\nback = pickle.loads(packet)",
+      "options": [
+        "back[0] is back[1].",
+        "back[0] is row.",
+        "back[1] contains both A and B.",
+        "back[0] equals ['A']."
+      ]
+    },
+    {
+      "id": "PCPP1-B-15",
+      "title": "Incomplete rows",
+      "prompt": "What is printed?",
+      "code": "import csv\nfrom io import StringIO\nsource = StringIO(\"hall,zone,seats\\nArt,,12\\nEast,B\\n\")\na, b = csv.DictReader(source)\nprint(repr(a[\"zone\"]), b[\"seats\"], type(a[\"seats\"]).__name__)",
+      "options": [
+        "None None int",
+        "'' None str",
+        "'' '' str",
+        "None '' int"
+      ]
+    },
+    {
+      "id": "PCPP1-B-16",
+      "title": "Dictionary keys",
+      "prompt": "What is printed?",
+      "code": "import json\nrecord = {7: \"Hall\", \"seats\": [2, 3]}\ncopy = json.loads(json.dumps(record))\nprint(7 in copy, copy.get(\"7\"), copy == record)",
+      "options": [
+        "True None True",
+        "True Hall False",
+        "False Hall True",
+        "False Hall False"
+      ]
+    },
+    {
+      "id": "PCPP1-B-17",
+      "title": "An empty element",
+      "prompt": "What is printed?",
+      "code": "from xml.etree import ElementTree as ET\nroot = ET.fromstring(\"<hall><door id='E'/></hall>\")\ndoor = root.find(\"door\")\nprint(door is None, len(door), root.find(\"exit\") is None)",
+      "options": [
+        "False 0 True",
+        "True 0 True",
+        "False 1 False",
+        "False 1 True"
+      ]
+    },
+    {
+      "id": "PCPP1-B-18",
+      "title": "Checking a function contract",
+      "prompt": "Select TWO true statements about the example.",
+      "code": "def title(code: str) -> str:\n    return code.upper()\n\nvalue: int = 3",
+      "options": [
+        "The annotation converts 3 to a string before title is called.",
+        "A static checker can flag title(value) as incompatible.",
+        "title(value) raises AttributeError when its body tries to call upper.",
+        "Python rejects the definition because the return type repeats a parameter type."
+      ]
+    },
+    {
+      "id": "PCPP1-B-19",
+      "title": "Initialization only",
+      "prompt": "What is printed? An InitVar is supplied to the generated initializer and passed to post-init.",
+      "code": "from dataclasses import dataclass, field, fields, InitVar\n@dataclass\nclass Sign:\n    raw: InitVar[str]\n    text: str = field(init=False)\n    def __post_init__(self, raw):\n        self.text = raw.strip()\n\ns = Sign(\" East \")\nprint(s.text, [f.name for f in fields(s)])",
+      "options": [
+        "East ['raw']",
+        "East ['raw', 'text']",
+        "TypeError at construction",
+        "East ['text']"
+      ]
+    },
+    {
+      "id": "PCPP1-B-20",
+      "title": "Comparing tickets",
+      "prompt": "What is printed?",
+      "code": "from dataclasses import dataclass, field\n@dataclass\nclass Ticket:\n    code: str\n    scanned: bool = field(default=False, compare=False)\n\na = Ticket(\"M\")\nb = Ticket(\"M\", True)\nprint(a == b, a is b, a.scanned == b.scanned)",
+      "options": [
+        "False False False",
+        "True True False",
+        "True False False",
+        "True False True"
+      ]
+    },
+    {
+      "id": "PCPP1-B-21",
+      "title": "Generator cleanup",
+      "prompt": "What is printed?",
+      "code": "from contextlib import contextmanager\nsteps = []\n@contextmanager\ndef stage():\n    try:\n        yield\n    except LookupError:\n        steps.append(\"caught\")\n    finally:\n        steps.append(\"clean\")\n\ntry:\n    with stage():\n        raise KeyError(\"seat\")\nexcept KeyError:\n    steps.append(\"outer\")\nprint(steps)",
+      "options": [
+        "['caught', 'clean']",
+        "['clean', 'outer']",
+        "['caught', 'clean', 'outer']",
+        "['outer', 'clean']"
+      ]
+    },
+    {
+      "id": "PCPP1-B-22",
+      "title": "A read-only schedule",
+      "prompt": "Select TWO expressions that evaluate to True.",
+      "code": "from types import MappingProxyType\nraw = {\"hall\": [\"Thu\"]}\nlive = MappingProxyType(raw)\nsaved = MappingProxyType(raw.copy())\nraw[\"hall\"].append(\"Fri\")\nraw[\"extra\"] = 2",
+      "options": [
+        "'extra' in saved",
+        "live['extra'] == 2",
+        "saved['hall'] == ['Thu']",
+        "saved['hall'] is live['hall']"
+      ]
+    },
+    {
+      "id": "PCPP1-B-23",
+      "title": "Optional groups",
+      "prompt": "What is printed?",
+      "code": "import re\nm = re.fullmatch(r\"(?P<room>[A-Z])(?:-(?P<row>[0-9]+))?\", \"H\")\nprint(m.group(\"row\"), m.span(\"row\"), m.groupdict(\"?\")[\"row\"])",
+      "options": [
+        "None (1, 1) ?",
+        "? (-1, -1) ?",
+        "None (-1, -1) ?",
+        "IndexError"
+      ]
+    },
+    {
+      "id": "PCPP1-B-24",
+      "title": "Separators in a report",
+      "prompt": "What is printed?",
+      "code": "import re\nprint(re.split(r\"([,;])\\s*\", \"A, B;C,\", maxsplit=2))",
+      "options": [
+        "['A', ',', 'B', ';', 'C,']",
+        "['A', 'B', 'C,']",
+        "['A', ', ', 'B', ';', 'C,']",
+        "['A', ',', 'B', ';', 'C', ',', '']"
+      ]
+    },
+    {
+      "id": "PCPP1-B-25",
+      "title": "Display precision",
+      "prompt": "What is printed?",
+      "code": "duration = 7.125\ndigits = 2\nprint(f\"{duration=:.{digits}f}\")",
+      "options": [
+        "7.13",
+        "duration=7.13",
+        "duration=7.125",
+        "duration=7.12"
+      ]
+    },
+    {
+      "id": "PCPP1-B-26",
+      "title": "One display boundary",
+      "prompt": "What is printed?",
+      "code": "from html import escape\nfrom string import Template\ntitle = \"Art & <Light> $row\"\nline = Template(\"Show $name\").substitute(name=title)\nprint(escape(line))",
+      "options": [
+        "Show Art & <Light> $row",
+        "Show Art &amp; &lt;Light&gt; $row",
+        "Show Art &amp;amp; &lt;Light&gt; $row",
+        "KeyError for row"
+      ]
+    },
+    {
+      "id": "PCPP1-B-27",
+      "title": "Proposal types",
+      "prompt": "Which PEP category fits a proposal to change the process for submitting future Python design proposals?",
+      "code": "",
+      "options": [
+        "Informational, because it mentions documentation",
+        "Standards Track, because all PEPs change syntax",
+        "Standards Track, because it affects multiple versions",
+        "Process, because it concerns how Python development is organized"
+      ]
+    },
+    {
+      "id": "PCPP1-B-28",
+      "title": "Continuation lines",
+      "prompt": "The editor wants to wrap a long function call over several lines. Which approach follows PEP 8 and keeps the arguments easy to extend?",
+      "code": "",
+      "options": [
+        "Place a backslash after every argument even inside parentheses.",
+        "Use implicit continuation inside parentheses and a consistent hanging indent, with one argument per line and a trailing comma.",
+        "Mix tabs with spaces to align values at the current editor tab width.",
+        "Remove commas between arguments when they appear on separate lines."
+      ]
+    },
+    {
+      "id": "PCPP1-B-29",
+      "title": "Maintaining a comment",
+      "prompt": "Which inline comment best follows PEP 8 spacing and explains a business decision?",
+      "code": "",
+      "options": [
+        "limit = 20  # Reserve the last row for ushers.",
+        "limit = 20# Reserve the last row for ushers.",
+        "limit = 20  #Set limit to twenty.",
+        "limit = 20 # limit = 20"
+      ]
+    },
+    {
+      "id": "PCPP1-B-30",
+      "title": "Finding documentation",
+      "prompt": "What is printed?",
+      "code": "class Program:\n    # Main listing.\n    \"\"\"Evening program.\"\"\"\n    def show(self):\n        \"\"\"Return the heading.\"\"\"\n        return \"Jazz\"\nprint(Program.__doc__, Program.show.__doc__)",
+      "options": [
+        "None Return the heading.",
+        "Main listing. Jazz",
+        "Evening program. Return the heading.",
+        "Evening program. None"
+      ]
+    },
+    {
+      "id": "PCPP1-B-31",
+      "title": "An incompatible call",
+      "prompt": "A codebase annotates schedule(day: int) but a caller supplies a list of strings. Which check directly uses the type contract without invoking schedule?",
+      "code": "",
+      "options": [
+        "Measure statement coverage for schedule.",
+        "Sort the module imports with isort.",
+        "Apply Black's formatting rules.",
+        "Run a static type checker over the definition and caller."
+      ]
+    },
+    {
+      "id": "PCPP1-B-32",
+      "title": "A broad exception",
+      "prompt": "An entire generated directory needs one naming exception. Human-written modules must retain that check. Select TWO actions that implement and maintain this policy.",
+      "code": "",
+      "options": [
+        "Scope a rule-specific override to matching generated files.",
+        "Disable all lint checks for the entire repository.",
+        "Document the generator limitation and verify that the same naming error is still reported in handwritten code.",
+        "Add a blanket suppression to every source line before regeneration."
+      ]
+    },
+    {
+      "id": "PCPP1-B-33",
+      "title": "Investigating missing coverage",
+      "prompt": "The suite calls label only with True. Which statement distinguishes the two unvisited returns?",
+      "code": "def label(open_now):\n    if open_now:\n        return \"open\"\n    return \"closed\"\n    return \"unknown\"",
+      "options": [
+        "Both returns can be reached by passing False.",
+        "The closed return is reachable with False. The unknown return is unreachable.",
+        "Both returns are unreachable because the test passes True.",
+        "Only the unknown return is reachable with None."
+      ]
+    },
+    {
+      "id": "PCPP1-B-34",
+      "title": "Reading a URL",
+      "prompt": "For the URL shown, which pair gives the explicit destination port and resource path? Use https://hall.invalid:8443/rooms/2?view=day#map",
+      "code": "",
+      "options": [
+        "443 and /rooms/2?view=day",
+        "8443 and /rooms/2?view=day#map",
+        "8443 and /rooms/2",
+        "443 and /rooms/2"
+      ]
+    },
+    {
+      "id": "PCPP1-B-35",
+      "title": "Responding to an update",
+      "prompt": "A server replies 204 to a successful update. The client needs to display the current representation. What should it do?",
+      "code": "",
+      "options": [
+        "Parse the response body as an empty JSON object.",
+        "Replay the update until the server returns an object.",
+        "Treat the response as evidence that the resource is missing.",
+        "Accept the successful update and issue a GET if the representation is needed."
+      ]
+    },
+    {
+      "id": "PCPP1-B-36",
+      "title": "Caching a program",
+      "prompt": "A public program changes every hour. Which response information lets a compliant cache directly determine how long it may reuse the representation while fresh?",
+      "code": "",
+      "options": [
+        "An explicit Cache-Control max-age directive",
+        "A Location header alone",
+        "The server's TCP port",
+        "An Allow header listing GET and HEAD"
+      ]
+    },
+    {
+      "id": "PCPP1-B-37",
+      "title": "Advancing a cursor",
+      "prompt": "What is printed?",
+      "code": "import sqlite3\nfrom contextlib import closing\nwith closing(sqlite3.connect(\":memory:\")) as db:\n    cur = db.execute(\"SELECT 0 AS n UNION ALL SELECT 2 ORDER BY n\")\n    first = cur.fetchone()\n    rest = cur.fetchall()\n    print(first, rest, cur.fetchone())",
+      "options": [
+        "0 [2] None",
+        "(0,) [(2,)] None",
+        "None [(0,), (2,)] None",
+        "(0,) [(0,), (2,)] ()"
+      ]
+    },
+    {
+      "id": "PCPP1-B-38",
+      "title": "Connection lifetime",
+      "prompt": "Select TWO statements about db after this code finishes successfully.",
+      "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\", isolation_level=None)\ndb.execute(\"CREATE TABLE show (n INTEGER)\")\nwith db:\n    db.execute(\"BEGIN\")\n    db.execute(\"INSERT INTO show VALUES (4)\")",
+      "options": [
+        "The connection context closes db automatically.",
+        "The inserted row is still pending until an explicit commit outside the block.",
+        "A query on db can still retrieve the row.",
+        "The explicit transaction has been committed."
+      ]
+    },
+    {
+      "id": "PCPP1-B-39",
+      "title": "A duplicate notice",
+      "prompt": "A child logger propagates records to a parent. Each has a handler that emits to the same stream and accepts INFO. Both loggers are set to INFO and the parent stops further propagation. Which single change retains one copy of a child INFO event through the parent handler?",
+      "code": "",
+      "options": [
+        "Remove the child handler while keeping propagation enabled.",
+        "Remove the parent handler and stop propagation at the child.",
+        "Set the child logger's threshold to ERROR.",
+        "Set the parent logger's level to ERROR and leave both handlers unchanged."
+      ]
+    },
+    {
+      "id": "PCPP1-B-40",
+      "title": "Rendering structured events",
+      "prompt": "A structlog pipeline must add a log level and produce a JSON line. The event already has a bound job ID. Which processor order preserves the fields for serialization?",
+      "code": "",
+      "options": [
+        "JSONRenderer followed by add_log_level",
+        "JSONRenderer followed by a second JSONRenderer",
+        "add_log_level followed by JSONRenderer",
+        "TimeStamper alone"
+      ]
+    },
+    {
+      "id": "PCPP1-B-41",
+      "title": "A selective backport",
+      "prompt": "A release branch needs a single independent fix from a feature branch. It must exclude three unrelated changes and preserve shared history. Which approach fits?",
+      "code": "",
+      "options": [
+        "Merge the entire feature branch and hide its commit messages.",
+        "Rebase the published release branch on the feature tip.",
+        "Move the release tag to the feature tip.",
+        "Cherry-pick the reviewed fix and test it against the release branch."
+      ]
+    },
+    {
+      "id": "PCPP1-B-42",
+      "title": "An expiring assumption",
+      "prompt": "A team selected a simple local queue because one worker was expected. The next release adds a second worker. Select TWO useful parts of the original decision record for reviewing this change.",
+      "code": "",
+      "options": [
+        "The one-worker assumption and the condition for revisiting it",
+        "Only the final author's keyboard layout",
+        "The alternatives considered and their coordination costs",
+        "A statement that the choice may never be reopened"
+      ]
+    },
+    {
+      "id": "PCPP1-B-43",
+      "title": "Testing a dependency map",
+      "prompt": "An assistant reports that a shared function has no callers after searching one file. The application also uses a registry. What should the reviewer do next?",
+      "code": "",
+      "options": [
+        "Delete the function because no call appears in the first file.",
+        "Inspect registration paths and indirect lookups, then exercise a representative dispatch in an approved test.",
+        "Accept the result if the function has a leading underscore.",
+        "Rename the function before looking for additional callers."
+      ]
+    },
+    {
+      "id": "PCPP1-B-44",
+      "title": "Counting review effort",
+      "prompt": "A generated change took 6 minutes to draft, 14 to verify and 9 to repair. A comparable manual change would take 24 minutes including verification. With no other costs, what does this trial show?",
+      "code": "",
+      "options": [
+        "The generated route saved 18 minutes.",
+        "The generated route saved 4 minutes.",
+        "The generated route cost 5 additional minutes.",
+        "The two routes took the same time."
+      ]
+    },
+    {
+      "id": "PCPP1-B-45",
+      "title": "Sharing review context",
+      "prompt": "A developer wants an external assistant to review an error. Policy forbids sharing proprietary source or credentials. Select TWO appropriate steps.",
+      "code": "",
+      "options": [
+        "Include a private token if it expires within an hour.",
+        "Use a synthetic reproduction approved for the chosen tool.",
+        "Send the original source after removing only the company name.",
+        "Have an authorized reviewer verify the proposed correction and record the evidence before approval."
+      ]
+    }
+  ]
+}
