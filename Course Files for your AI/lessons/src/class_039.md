@@ -32,15 +32,16 @@ Python computes a **method resolution order**, or **MRO**, for `Desk`: one order
 
 ```quiz
 In `class Desk(Trim, Stamp):`, how many base classes does `Desk` name?
-* Two: `Trim`, then `Stamp`
+* Two
 - One: `Trim`
 - Three, counting `Ticket`
+? `Trim`, then `Stamp`.
 ```
 
 ```quiz
 How many times does `Ticket` appear in `Desk`'s MRO?
-* Once, near the end
 - Twice, once through each base
+* Once, near the end
 - Not at all
 ```
 
@@ -72,9 +73,9 @@ The last line prints `True`, then `False`. `isinstance(desk, Ticket)` asks wheth
 
 ```quiz
 What does `desk.label("B ")` return?
-* `'#B'`
 - `'#B '`
 - `'B'`
+* `'#B'`
 ```
 
 ```quiz
@@ -94,16 +95,16 @@ Each step calls `super().label(...)` **once** and passes its result along. If th
 
 ```quiz
 With `class Desk(Stamp, Trim):`, what is the MRO?
-* `Desk`, `Stamp`, `Trim`, `Ticket`, `object`
 - `Desk`, `Trim`, `Stamp`, `Ticket`, `object`
+* `Desk`, `Stamp`, `Trim`, `Ticket`, `object`
 - `Desk`, `Stamp`, `Ticket`, `Trim`, `object`
 ```
 
 ```quiz
 With `class Desk(Stamp, Trim):`, what does `desk.label(" B")` return?
-* `'# B'`
 - `'#B'`
 - `' B'`
+* `'# B'`
 ```
 
 ## 4 · Worked example: follow the text through the MRO

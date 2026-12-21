@@ -38,16 +38,17 @@ If all eligible records agree, return that value and the supporting IDs. With **
 
 ```quiz
 A reply says "Bay closes at 18:00 [B1]". What must a reviewer check?
-- Only that B1 exists in the catalog
 * That B1's subject, date and meaning match the claim
+- Only that B1 exists in the catalog
 - That the reply cites at least two sources
 ```
 
 ```quiz
 Three eligible records say 18:00 and one says 17:00. What does today's rule do?
 - Returns 18:00, the majority value
+* Offers the desk
 - Returns 17:00, the most cautious value
-* Offers the desk, because the eligible records disagree
+? The eligible records disagree.
 ```
 
 ## 2 · Group sources by value
@@ -104,15 +105,16 @@ Circle each expansion beyond the evidence. **Hill** is a second branch that B1 d
 ```quiz
 Which part of "Bay and Hill close at 18:00 every Monday" does B1 support?
 - Hill's closing time
-- The Monday schedule
 * Bay's main building closing at 18:00 on June 21
+- The Monday schedule
 ```
 
 ```quiz
 After the rewrite, what should the reply say about return desk hours?
 - That they match the main building
-* Nothing from B1: it has no evidence about the return desk
 - That the return desk closes at 17:00
+* Nothing from B1
+? It has no evidence about the return desk.
 ```
 
 ## 4 · Worked example: two questions, two checks
@@ -158,9 +160,10 @@ Now set `returns = {"R1": "17:30"}` before the first print, and predict the seco
 
 ```quiz
 Why keep `missing` and `conflict` as separate internal reasons?
+* Each one needs a different fix
 - Visitors see a different message for each
 - So the function can return a majority value for conflicts
-* Each one needs a different fix: a new source, or a resolved disagreement
+? A new source, or a resolved disagreement.
 ```
 
 | Situation | Result | Internal reason |

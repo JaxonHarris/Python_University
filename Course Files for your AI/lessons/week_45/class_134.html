@@ -122,15 +122,15 @@ for offers, total in [(2, 4), (50, 100)]:
     <div class="q" data-q="q=3">
       <p>What does <code>print(Fraction(50, 100))</code> show?</p>
       <span class="opt"><code>50/100</code></span>
-      <span class="opt"><code>0.5</code></span>
       <span class="opt" data-correct="1"><code>1/2</code></span>
+      <span class="opt"><code>0.5</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>Does the one-case calculation give a confidence interval for the kiosk's rate?</p>
       <span class="opt">Yes: 25 points either side is the interval</span>
-      <span class="opt" data-correct="1">No: it describes one fixed change, not sampling uncertainty</span>
       <span class="opt">Yes, once the result is written as a <code>Fraction</code></span>
+      <span class="opt" data-correct="1">No: it describes one fixed change, not sampling uncertainty</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Keep sparse evidence visible</h2>
@@ -145,8 +145,8 @@ for offers, total in [(2, 4), (50, 100)]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>A comparison has 19 kiosk requests and 120 web requests. Under the desk lead's rule, what happens?</p>
-      <span class="opt">No flag: the total is well over twenty</span>
       <span class="opt" data-correct="1">The comparison is flagged as sparse, and the counts stay in the report</span>
+      <span class="opt">No flag: the total is well over twenty</span>
       <span class="opt">The kiosk group is removed from the report</span>
       <div class="feedback"></div>
     </div>
@@ -170,10 +170,10 @@ for offers, total in [(2, 4), (1, 5), (10, 20), (50, 100)]:
   <p>Now add <code>(0, 5)</code> to the list and predict what happens. Which line fails, and why does the relative change need a guard?</p>
   <h2>5 · Sensitivity on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="No automatic case is left to change.">
       <p>A channel has 5 referrals in 5 fixed requests. What is the largest referral count after changing at most one outcome?</p>
       <span class="opt">6</span>
-      <span class="opt" data-correct="1">5: no automatic case is left to change</span>
+      <span class="opt" data-correct="1">5</span>
       <span class="opt">4</span>
       <div class="feedback"></div>
     </div>
@@ -290,6 +290,10 @@ for offers, total in [(2, 4), (1, 5), (10, 20), (50, 100)]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

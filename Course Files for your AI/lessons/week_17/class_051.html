@@ -103,8 +103,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p>In <code>re.sub(pattern, r"Bay\1", text)</code>, what does the <code>\1</code> in the replacement string mean?</p>
-      <span class="opt" data-correct="1">Insert the text of group 1 from the match</span>
       <span class="opt">A literal backslash followed by the digit 1</span>
+      <span class="opt" data-correct="1">Insert the text of group 1 from the match</span>
       <span class="opt">Replace only the first match</span>
       <div class="feedback"></div>
     </div>
@@ -126,11 +126,11 @@ print(re.split(r", *", updated))</pre>
   <p>The callback <code>change</code> receives each match and returns <code>new</code> plus the captured separator. Because the result comes from a function, the backslash and digit in <code>r"Bay\1"</code> are written <strong>as supplied</strong>. The first line prints <code>Bay\1:07, Ax2:09,Bay\1/10,</code>: each separator survives, and so does the backslash.</p>
   <p>The split pattern <code>, *</code> consumes a comma and any ordinary spaces after it. The second line prints the list <code>['Bay\\1:07', 'Ax2:09', 'Bay\\1/10', '']</code>. The doubled backslash is just how a list shows a string's <code>repr</code>; each string holds one backslash. The trailing comma leaves an <strong>empty string</strong> at the end. Keeping it lets a reviewer tell a missing field apart from a shorter record.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="The replacement string reads \1 as group 1, the colon.">
       <p>What would <code>re.sub(re.escape("A.2") + r"(?P&lt;sep&gt;[:/])", r"Bay\1", "A.2:07")</code> return, with a string instead of a callback?</p>
-      <span class="opt" data-correct="1"><code>Bay:07</code>: the replacement string reads <code>\1</code> as group 1, the colon</span>
       <span class="opt"><code>Bay\1:07</code>, the same as the callback</span>
       <span class="opt">It raises <code>re.error</code></span>
+      <span class="opt" data-correct="1"><code>Bay:07</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -149,18 +149,18 @@ print(re.split(r", *", updated))</pre>
   </ul>
   <p>Keep patterns simple, and put limits such as the length check <strong>before</strong> scanning. A short note with a plain pattern is easy to reason about; a clever pattern on unlimited input isn't.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The alias inside the longer name is replaced.">
       <p>What does <code>rename("XA.2:07", "A.2", "Bay")</code> return?</p>
-      <span class="opt" data-correct="1"><code>XBay:07</code>: the alias inside the longer name is replaced</span>
       <span class="opt"><code>XA.2:07</code>, unchanged</span>
+      <span class="opt" data-correct="1"><code>XBay:07</code></span>
       <span class="opt">It raises <code>ValueError</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="A field may be missing.">
       <p>Why is the empty last field from <code>re.split</code> worth keeping?</p>
-      <span class="opt" data-correct="1">It shows that the note ended with a delimiter, so a field may be missing</span>
       <span class="opt">It makes the list the same length as the note</span>
       <span class="opt"><code>re.split</code> can't remove it</span>
+      <span class="opt" data-correct="1">It shows that the note ended with a delimiter</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: escape, then check every field</h2>
@@ -187,9 +187,9 @@ for field in re.split(r", *", note):
   <p>Now change the note's ending from <code>A.2/10,</code> to <code>A.2/10</code>, with no trailing comma. Predict which line of the loop disappears.</p>
   <h2>5 · Literal patterns and replacements on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="A callback&#x27;s result is used literally.">
       <p>A callback returns <code>r"X\1"</code> for each match. What does <code>re.sub(r"(A)", lambda m: r"X\1", "AA")</code> return?</p>
-      <span class="opt" data-correct="1"><code>X\1X\1</code>: a callback's result is used literally</span>
+      <span class="opt" data-correct="1"><code>X\1X\1</code></span>
       <span class="opt"><code>XAXA</code></span>
       <span class="opt">It raises <code>re.error</code></span>
       <div class="feedback"></div>
@@ -309,6 +309,10 @@ for field in re.split(r", *", note):
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

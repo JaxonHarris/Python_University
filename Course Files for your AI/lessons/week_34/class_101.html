@@ -92,16 +92,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Arrivals are added with <code>line.append(item)</code>. Which call removes the oldest waiting request?</p>
-      <span class="opt" data-correct="1"><code>line.popleft()</code>, because the oldest item sits at the left</span>
       <span class="opt"><code>line.pop()</code>, because it removes the last item added</span>
+      <span class="opt" data-correct="1"><code>line.popleft()</code>, because the oldest item sits at the left</span>
       <span class="opt"><code>line.append()</code> again, which pushes the oldest out</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Why does each item in the line hold a pair such as <code>("A", 1)</code> instead of the label alone?</p>
-      <span class="opt" data-correct="1">The arrival tick is needed at completion to compute the wait</span>
       <span class="opt">A deque can only store tuples</span>
       <span class="opt">The tick keeps the labels in sorted order</span>
+      <span class="opt" data-correct="1">The arrival tick is needed at completion to compute the wait</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Follow the oldest token</h2>
@@ -128,8 +128,8 @@ print(list(line))</pre>
     </div>
     <div class="q" data-q="q=4">
       <p>Why does D have no completed wait in the output?</p>
-      <span class="opt" data-correct="1">It joins at tick 4, the last tick, and a new arrival cannot be served in its arrival tick</span>
       <span class="opt">It was rejected because the line was full</span>
+      <span class="opt" data-correct="1">It joins at tick 4, the last tick, and a new arrival cannot be served in its arrival tick</span>
       <span class="opt">Its wait is 0, so nothing is printed</span>
       <div class="feedback"></div>
     </div>
@@ -139,9 +139,9 @@ print(list(line))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>With <code>pop</code> in place of <code>popleft</code>, what list of waits does the example produce, ignoring labels?</p>
-      <span class="opt" data-correct="1"><code>[1, 1, 2]</code>, the same as the correct program</span>
       <span class="opt"><code>[1, 2, 1]</code>, which reveals the mistake</span>
       <span class="opt"><code>[1, 1]</code>, because C is never served</span>
+      <span class="opt" data-correct="1"><code>[1, 1, 2]</code>, the same as the correct program</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: waits for every completion</h2>
@@ -167,9 +167,9 @@ print("waits", waits, "still waiting", [label for label, _ in line])</textarea>
   <p>Now change the first batch from <code>"AB"</code> to <code>"ABC"</code>, and predict every line before you run it. Which request is still waiting at the end?</p>
   <h2>5 · FIFO traces on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="Both services happen before that tick&#x27;s arrivals join.">
       <p>A second worker is added, so up to two older requests are served at the start of each tick. Can that second worker serve a request in the tick it arrives?</p>
-      <span class="opt" data-correct="1">No: both services happen before that tick's arrivals join</span>
+      <span class="opt" data-correct="1">No</span>
       <span class="opt">Yes, if the first worker is busy</span>
       <span class="opt">Yes, but only when the line was empty</span>
       <div class="feedback"></div>
@@ -289,6 +289,10 @@ print("waits", waits, "still waiting", [label for label, _ in line])</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

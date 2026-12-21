@@ -91,9 +91,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Thursday's rebuild has the same name, version and tags as Wednesday's tested wheel. What would show that the test report covers it?</p>
-      <span class="opt" data-correct="1">Its full SHA-256 digest equals the digest recorded for the tested file</span>
       <span class="opt">Its filename matches the tested filename</span>
       <span class="opt">Its version number matches the release tag</span>
+      <span class="opt" data-correct="1">Its full SHA-256 digest equals the digest recorded for the tested file</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -116,16 +116,16 @@ for label, blob in [("copy", tested), ("rebuild", tested + b"\n")]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What is <code>len(sha256(b"").hexdigest())</code>?</p>
-      <span class="opt" data-correct="1"><code>64</code></span>
       <span class="opt"><code>0</code></span>
+      <span class="opt" data-correct="1"><code>64</code></span>
       <span class="opt"><code>32</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The earlier test report doesn&#x27;t cover it.">
       <p>The rebuild's digest differs from the recorded one. What can you conclude?</p>
-      <span class="opt" data-correct="1">The bytes differ from the tested file, so the earlier test report doesn't cover it</span>
       <span class="opt">The rebuild contains a bug</span>
       <span class="opt">Someone tampered with the rebuild on purpose</span>
+      <span class="opt" data-correct="1">The bytes differ from the tested file</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Diagnose: a log keyed by name</h2>
@@ -155,8 +155,8 @@ print(tested_log[name][:12], sha256(rebuild).hexdigest()[:12])</textarea>
     </div>
     <div class="q" data-q="q=6">
       <p>The artifact matches its tested digest, but the upload configuration points to a public index. What follows?</p>
-      <span class="opt" data-correct="1">Stop the upload: the destination isn't approved, and only the release lead can authorize a change of scope</span>
       <span class="opt">Upload it, because the bytes are verified</span>
+      <span class="opt" data-correct="1">Stop the upload: the destination isn't approved, and only the release lead can authorize a change of scope</span>
       <span class="opt">Remove the credentials from the configuration and upload anyway</span>
       <div class="feedback"></div>
     </div>
@@ -185,11 +185,11 @@ for label, evidence in cases.items():
   <p>Notice the wording of the success message. Even a clean result means <strong>ready for the release lead</strong>, not "approved". The checks collect evidence. Authority to distribute stays with the person who owns the decision. Now add a fifth flag, <code>license</code>, to <code>required</code>, and predict which of the five cases change.</p>
   <h2>5 · Release evidence on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="The candidate can go to the release lead for a decision.">
       <p><code>failed_checks</code> returns an empty list for a candidate. What has that established?</p>
-      <span class="opt" data-correct="1">The four recorded checks passed, so the candidate can go to the release lead for a decision</span>
       <span class="opt">The candidate is approved for public release</span>
       <span class="opt">The software inside is free of bugs</span>
+      <span class="opt" data-correct="1">The four recorded checks passed</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -306,6 +306,10 @@ for label, evidence in cases.items():
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

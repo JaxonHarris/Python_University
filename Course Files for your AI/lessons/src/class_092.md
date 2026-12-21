@@ -35,15 +35,16 @@ Choose the real reader **once**, where the application is assembled. In tests, a
 ```quiz
 `status("Bay", source())` is written by mistake, where `source()` returns 0. What happens?
 - The service works normally and shows "full"
+* `status` calls `0("Bay")` and raises `TypeError`
 - The service shows "unknown"
-* `status` calls `0("Bay")` and raises `TypeError`: an `int` is not callable
+? An `int` is not callable.
 ```
 
 ```quiz
 Where should the real reader be chosen?
-* Once, where the application is assembled, and then passed in
 - Inside `status`, with an `if` for tests
 - In a global variable that each test edits
+* Once, where the application is assembled, and then passed in
 ```
 
 ## 2 · Watch the calls
@@ -74,16 +75,16 @@ The replies are `full`, `unknown` and `space`, and the final check prints `True`
 
 ```quiz
 A mock has `side_effect=[1, TimeoutError()]`. What does its second call do?
-- Returns `None`
 * Raises `TimeoutError`
+- Returns `None`
 - Returns `1` again
 ```
 
 ```quiz
 After the loop above, what is `source.call_count`?
 - 2, because the raising call doesn't count
-- 4, counting the comparison at the end
 * 3: every call is recorded, including the one that raised
+- 4, counting the comparison at the end
 ```
 
 ## 3 · Decide what to catch
@@ -101,14 +102,14 @@ No. A timeout is a known, temporary condition that the contract already represen
 ```quiz
 Should a timeout handler also turn an unexpected `KeyError` into "unknown"?
 - Yes: the visitor sees a safe answer either way
-* No: a missing key has a different cause and may be a programming defect
 - Only if the key is a branch code
+* No: a missing key has a different cause and may be a programming defect
 ```
 
 ```quiz
 Why is `return "space" if free else "full"` outside the `try` block?
-- It must run before the read
 * So an error in it can't be mistaken for a timeout
+- It must run before the read
 - `return` is not allowed inside `try`
 ```
 

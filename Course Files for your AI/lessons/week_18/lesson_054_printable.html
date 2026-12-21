@@ -57,9 +57,9 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What is the exact text returned by <code>html.escape("A &amp; &lt;B&gt;")</code>?</p>
-      <span class="opt"><code>A &amp;amp; &amp;lt;B&amp;gt;</code></span>
       <span class="opt"><code>A &amp; &amp;lt;B&amp;gt;</code></span>
       <span class="opt"><code>A &amp;amp; &lt;B&gt;</code></span>
+      <span class="opt"><code>A &amp;amp; &amp;lt;B&amp;gt;</code></span>
       
     </div>
     <div class="q">
@@ -87,16 +87,16 @@ print(restored == record, paragraph(restored) == paragraph(record))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Does the JSON text in <code>payload</code> contain the characters <code>&amp;lt;</code>?</p>
-      <span class="opt">No: JSON keeps <code>&lt;</code> as is, and HTML escaping never ran on it</span>
       <span class="opt">Yes: <code>json.dumps</code> escapes HTML characters</span>
+      <span class="opt">No: JSON keeps <code>&lt;</code> as is, and HTML escaping never ran on it</span>
       <span class="opt">Only when <code>ensure_ascii=False</code></span>
       
     </div>
     <div class="q">
       <p>If <code>raw = {"title": "A &amp; B"}</code>, what is <code>json.loads(json.dumps(raw))["title"]</code>?</p>
-      <span class="opt"><code>A &amp; B</code></span>
       <span class="opt"><code>A &amp;amp; B</code></span>
       <span class="opt"><code>"A &amp; B"</code> with a backslash before each quote</span>
+      <span class="opt"><code>A &amp; B</code></span>
       
     </div>
   <h2>3 · Diagnose double escaping</h2>
@@ -118,8 +118,8 @@ print(restored == record, paragraph(restored) == paragraph(record))</pre>
     </div>
     <div class="q">
       <p>Why is storing the escaped title in the record a mistake?</p>
-      <span class="opt">The JSON export and plain-text reports get the references, and the page escapes them twice</span>
       <span class="opt"><code>json.dumps</code> can't encode an ampersand</span>
+      <span class="opt">The JSON export and plain-text reports get the references, and the page escapes them twice</span>
       <span class="opt"><code>html.escape</code> only works once per string</span>
       
     </div>
@@ -149,9 +149,9 @@ print(json.loads(json.dumps({&quot;shelf&quot;: (&quot;B&quot;, 4), 7: &quot;row
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What is the last point at which the page and the JSON export can share exactly the same data?</p>
-      <span class="opt">The raw record, just before <code>html.escape</code> runs for the page</span>
       <span class="opt">After <code>html.escape</code> has run on the title</span>
       <span class="opt">After <code>json.dumps</code> has run</span>
+      <span class="opt">The raw record, just before <code>html.escape</code> runs for the page</span>
       
     </div>
   <table>

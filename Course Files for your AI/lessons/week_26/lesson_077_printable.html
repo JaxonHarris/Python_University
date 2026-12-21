@@ -66,15 +66,15 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <div class="q">
       <p><code>A</code> and <code>B</code> both inherit <code>Root</code>, and <code>class C(A, B)</code>. What is the MRO of <code>C</code>?</p>
       <span class="opt"><code>C, A, Root, B, Root, object</code></span>
-      <span class="opt"><code>C, A, Root, B, object</code></span>
       <span class="opt"><code>C, A, B, Root, object</code></span>
+      <span class="opt"><code>C, A, Root, B, object</code></span>
       
     </div>
     <div class="q">
       <p>In step 2 above, why can't <code>Receipt</code> be taken yet?</p>
-      <span class="opt">It still appears after <code>Reviewed</code> in <code>Reviewed</code>'s own MRO</span>
       <span class="opt"><code>Receipt</code> has no <code>render</code> method</span>
       <span class="opt"><code>object</code> must always come before <code>Receipt</code></span>
+      <span class="opt">It still appears after <code>Reviewed</code> in <code>Reviewed</code>'s own MRO</span>
       
     </div>
   <h2>2 · Trace a diamond</h2>
@@ -99,16 +99,16 @@ print(Branch().render())</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Inside <code>Branch.render</code>, which class does <code>super().render()</code> reach when the instance is a <code>Copy</code>?</p>
-      <span class="opt"><code>Receipt</code>, the base written in <code>class Branch(Receipt)</code></span>
       <span class="opt"><code>Reviewed</code>, the class after <code>Branch</code> in <code>Copy</code>'s MRO</span>
+      <span class="opt"><code>Receipt</code>, the base written in <code>class Branch(Receipt)</code></span>
       <span class="opt"><code>Copy</code>, because the instance is a <code>Copy</code></span>
       
     </div>
     <div class="q">
       <p>What does <code>Reviewed().render()</code> return?</p>
       <span class="opt"><code>checked Bay receipt</code></span>
-      <span class="opt"><code>Bay checked receipt</code></span>
       <span class="opt"><code>checked receipt</code></span>
+      <span class="opt"><code>Bay checked receipt</code></span>
       
     </div>
   <h2>3 · Diagnose a lost step, and two failed classes</h2>
@@ -164,8 +164,8 @@ print(type(Mixed).__name__, type(Combined).__name__)</pre>
     <div class="q">
       <p><code>StampMeta</code> and <code>AuditMeta</code> both inherit directly from <code>type</code>. Can Python combine <code>Stamped</code> and <code>Audited</code> on its own?</p>
       <span class="opt">Yes: it uses <code>type</code>, their common ancestor</span>
-      <span class="opt">No: no candidate is a subclass of both metaclasses</span>
       <span class="opt">Yes, but only if the bases are written in alphabetical order</span>
+      <span class="opt">No: no candidate is a subclass of both metaclasses</span>
       
     </div>
   <h2>4 · Worked example: flip the bases, then skip a step</h2>
@@ -203,8 +203,8 @@ print(HastyCopy().render())</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Inside <code>A.render</code>, <code>super().render()</code> is called on an instance of <code>C(A, B)</code>, where <code>A</code> and <code>B</code> both inherit <code>Root</code>. Which class is searched next? What about on a plain <code>A</code> instance?</p>
-      <span class="opt"><code>Root</code> both times: <code>A</code> inherits <code>Root</code></span>
       <span class="opt"><code>B</code> for the <code>C</code> instance, <code>Root</code> for the <code>A</code> instance</span>
+      <span class="opt"><code>Root</code> both times: <code>A</code> inherits <code>Root</code></span>
       <span class="opt"><code>B</code> both times: <code>B</code> comes after <code>A</code></span>
       
     </div>

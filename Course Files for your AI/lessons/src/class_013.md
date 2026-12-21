@@ -45,8 +45,8 @@ This is the same rule you used with numbers in Pack 1. `x = 5` then `y = x` give
 ```quiz
 `a = ["P"]`, then `b = a`, then `b.append("Q")`. What does `print(a)` show?
 - `['P']`, because only `b` was changed
-* `['P', 'Q']`, because `a` and `b` are arrows to the same list
 - An error, because a list can't have two names
+* `['P', 'Q']`, because `a` and `b` are arrows to the same list
 ```
 
 ```quiz
@@ -85,15 +85,16 @@ A name followed by `=` moves an arrow. A dot method like `.append`, or an index 
 ```quiz
 `a = ["P"]`, `b = a`, `b = ["Q"]`. What does `print(a, b)` show?
 - `['Q'] ['Q']`
-* `['P'] ['Q']`, because `b = ["Q"]` moved only `b`'s arrow
+* `['P'] ['Q']`
 - `['P', 'Q'] ['Q']`
+? `b = ["Q"]` moved only `b`'s arrow.
 ```
 
 ```quiz
 `a = ["P", "R"]`, `b = a`, `b[0] = "Z"`. What does `print(a)` show?
 - `['P', 'R']`, because index assignment builds a new list
-* `['Z', 'R']`, because index assignment changes the shared box
 - An error, because you can't assign to an index
+* `['Z', 'R']`, because index assignment changes the shared box
 ```
 
 ## 3 · Preserve an earlier state with `.copy()`
@@ -119,15 +120,16 @@ A common mistake: `received = received.append("R4")`. `.append` changes the list
 
 ```quiz
 `ids = ["A1"]`, then `ids = ids.append("A2")`. What does `print(ids)` show?
+* `None`
 - `['A1', 'A2']`
-* `None`, because `.append` returns `None` and the name was rebound to it
 - `['A1']`
+? `.append` returns `None` and the name was rebound to it.
 ```
 
 ```quiz
 `log = ["T1", "T2"]`, `keep = log.copy()`, `log.append("T3")`. What is `len(keep)`?
-* `2`, because `keep` is a separate outer list
 - `3`, because the copy follows the original
+* `2`, because `keep` is a separate outer list
 - `0`, because `.copy()` makes an empty list
 ```
 
@@ -153,15 +155,16 @@ For tonight's flat list of string IDs, a shallow copy is all you need, because s
 ```quiz
 `grid = [["x"], ["y"]]`, `snap = grid.copy()`, `grid[1].append("z")`. What does `print(snap[1])` show?
 - `['y']`, because `snap` is a copy
-* `['y', 'z']`, because both outer lists share the same inner list
 - An error, because `snap[1]` doesn't exist
+* `['y', 'z']`, because both outer lists share the same inner list
 ```
 
 ```quiz
 Same start, but the third line is `grid[1] = ["z"]`. What does `print(snap[1])` show now?
-* `['y']`, because only `grid`'s outer slot was pointed at a new list
+* `['y']`
 - `['z']`
 - `['y', 'z']`
+? Only `grid`'s outer slot was pointed at a new list.
 ```
 
 ## 5 · Worked example: the shift handover

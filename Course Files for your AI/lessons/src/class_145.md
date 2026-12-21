@@ -48,15 +48,15 @@ An observation has a denominator, a version and a source. A recommendation is an
 ```quiz
 "Next month's demand will be about the same as this month's." Which label fits?
 - Observation
-- Recommendation
 * Assumption
+- Recommendation
 ```
 
 ```quiz
 Which detail turns "most kiosk cases worked" into an observation a reviewer can check?
 - A stronger adjective, such as "nearly all"
-* The count with its denominator and version, such as 18 of 20 under version B
 - The name of the person who wrote the briefing
+* The count with its denominator and version, such as 18 of 20 under version B
 ```
 
 ## 2 · Check the references
@@ -78,16 +78,17 @@ C1 lacks E2. C2's only reference is listed. Notice what that empty list does **n
 
 ```quiz
 What does the loop print for C2?
-- `C2 ['E3']`
 * `C2 []`
+- `C2 ['E3']`
 - Nothing: claims with no gaps are skipped
 ```
 
 ```quiz
 C2 printed an empty list. What has that check established about E3?
 - That E3 supports C2
+* Only that E3 is listed in the index
 - That E3 covers the right week and volume
-* Only that E3 is listed in the index; its contents still need a relevance check
+? Its contents still need a relevance check.
 ```
 
 ## 3 · Narrow an overclaim
@@ -102,16 +103,16 @@ Now suppose someone files a second copy of the same Bay report under a new ID, E
 
 ```quiz
 The only report for C1 covers 10 Bay cases. Which revision fits the evidence?
-* "Under version B, 10 of 10 synthetic Bay cases reached the expected page."
 - "The router handles every supported branch correctly."
 - "The router handles every branch, with Bay confirmed."
+* "Under version B, 10 of 10 synthetic Bay cases reached the expected page."
 ```
 
 ```quiz
 A second copy of the Bay report is filed as E4 and cited for Hill. What changes?
+* Nothing about coverage: the copy tests no Hill cases, so the gap stays open
 - Hill is now covered, because C1 cites two reports
 - Nothing can be said until E4 is opened
-* Nothing about coverage: the copy tests no Hill cases, so the gap stays open
 ```
 
 ## 4 · Worked example: found, missing and live views

@@ -103,15 +103,15 @@
     <div class="q" data-q="q=1">
       <p>A module sets <code>zone = "main"</code>. A function <code>def f(): zone = "desk"</code> is called once. What is the module's <code>zone</code> afterwards?</p>
       <span class="opt"><code>"desk"</code>: the function changed it</span>
-      <span class="opt" data-correct="1"><code>"main"</code>: the assignment created a new local inside <code>f</code></span>
       <span class="opt"><code>UnboundLocalError</code> is raised during the call</span>
+      <span class="opt" data-correct="1"><code>"main"</code>: the assignment created a new local inside <code>f</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which scope is searched right after the local scope of a nested function?</p>
+      <span class="opt" data-correct="1">The scope of the function it was written inside</span>
       <span class="opt">The global scope of the module</span>
       <span class="opt">The scope of whichever function called it</span>
-      <span class="opt" data-correct="1">The scope of the function it was written inside</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Trace three bindings</h2>
@@ -144,11 +144,11 @@ print(reader(), zone)</pre>
   <p>Now remove the <code>print</code>, add <code>nonlocal zone</code> as the first line of <code>show</code>, and replace <code>locals()["zone"]</code> with a direct <code>zone</code>. The assignment now rebinds the <strong>enclosing</strong> variable, so <code>show</code> prints <code>desk desk main</code>, and the final line prints <code>desk main</code>: <code>read</code> and the returned <code>reader</code> see the change because they share that binding.</p>
   <p>The same failure appears with globals. A function that does <code>total = total + 1</code> on a module-level <code>total</code>, without <code>global total</code>, raises <code>UnboundLocalError</code> on its first call. Prefer returning a new value, or a closure with <code>nonlocal</code>, over many functions rebinding one module global.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="zone is local throughout show.">
       <p>With <code>print(zone)</code> inserted before <code>zone = "desk"</code> in <code>show</code>, what happens when <code>show()</code> runs?</p>
       <span class="opt">It prints <code>annex</code>, then assigns <code>desk</code></span>
       <span class="opt">It prints <code>main</code>, the global value</span>
-      <span class="opt" data-correct="1">It raises <code>UnboundLocalError</code>, because <code>zone</code> is local throughout <code>show</code></span>
+      <span class="opt" data-correct="1">It raises <code>UnboundLocalError</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=5">
@@ -218,8 +218,8 @@ except ModuleNotFoundError as error:
     <div class="q" data-q="q=6">
       <p>After <code>from labels import *</code> and then <code>from receipts import *</code>, and both define <code>render</code>, which <code>render</code> is bound?</p>
       <span class="opt">The one from <code>labels</code>, because it was imported first</span>
-      <span class="opt">Python raises <code>ImportError</code> for the duplicate name</span>
       <span class="opt" data-correct="1">The one from <code>receipts</code>: the later import rebinds the name</span>
+      <span class="opt">Python raises <code>ImportError</code> for the duplicate name</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -338,6 +338,10 @@ except ModuleNotFoundError as error:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

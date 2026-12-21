@@ -89,15 +89,15 @@ asyncio.run(main())</pre>
     <div class="q">
       <p>Two requests run as tasks on one event loop, and each stores its ID in a <code>threading.local()</code> object. Why can one log the other's ID?</p>
       <span class="opt">Thread-local storage is cleared whenever a task awaits</span>
-      <span class="opt">Both tasks run on the same thread, so they share the same thread-local slot</span>
       <span class="opt"><code>threading.local()</code> only works inside <code>asyncio.to_thread</code></span>
+      <span class="opt">Both tasks run on the same thread</span>
       
     </div>
     <div class="q">
       <p>A task created by <code>asyncio.gather</code> calls <code>request_id.set("R1")</code>. What does the task that called <code>gather</code> see afterwards?</p>
+      <span class="opt">Its own earlier value: the child set the ID in its own copy of the context</span>
       <span class="opt"><code>"R1"</code>, because all tasks share one context</span>
       <span class="opt">Whichever ID was set last by any task</span>
-      <span class="opt">Its own earlier value: the child set the ID in its own copy of the context</span>
       
     </div>
   <h2>2 · Restore an earlier value</h2>
@@ -169,8 +169,8 @@ asyncio.run(main())</pre>
     </div>
     <div class="q">
       <p>A handler awaited directly calls <code>request_id.set("R3")</code> and returns without resetting. What does the caller's next <code>request_id.get()</code> return?</p>
-      <span class="opt"><code>"outside"</code>: the handler's context copy was thrown away</span>
       <span class="opt"><code>"R3"</code>: a direct await runs in the caller's own context</span>
+      <span class="opt"><code>"outside"</code>: the handler's context copy was thrown away</span>
       <span class="opt">It raises <code>LookupError</code> because the token was never used</span>
       
     </div>

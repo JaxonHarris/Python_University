@@ -41,9 +41,9 @@ The new list is an ordinary list. Appending 50 to it changes only its own length
 
 ```quiz
 After `by_id = sorted(arrivals)`, what does `print(arrivals)` show?
-* `[42, 17, 31, 17]`, unchanged
 - `[17, 17, 31, 42]`
 - `None`
+* `[42, 17, 31, 17]`, unchanged
 ```
 
 ```quiz
@@ -72,16 +72,17 @@ Here is the classic bug. Write `cart = cart.sort()` and the list does get sorted
 
 ```quiz
 What does `print([3, 1, 2].sort())` print?
-* `None`
 - `[1, 2, 3]`
+* `None`
 - `[3, 1, 2]`
 ```
 
 ```quiz
 `alias` and `cart` name the same list, and then the program runs `cart = cart.sort()`. What does `print(alias)` show?
-* The sorted list: the sort happened before `cart` was rebound to `None`
 - `None`
 - The original, unsorted order
+* The sorted list
+? The sort happened before `cart` was rebound to `None`.
 ```
 
 ## 3 · Decide what ascending means
@@ -108,16 +109,17 @@ What does `sorted(["9", "10", "100"])` return?
 
 ```quiz
 What does `sorted([4, 10, 7], reverse=True)` return?
-* `[10, 7, 4]`
 - `[4, 7, 10]`
+* `[10, 7, 4]`
 - `[7, 10, 4]`
 ```
 
 ```quiz
 Do `int("02")` and `int("2")` give the same value?
-* Yes, both are `2`, so the leading zero is lost
 - No, `int("02")` raises `ValueError`
 - No, `int("02")` keeps its zero
+* Yes, both are `2`
+? The leading zero is lost.
 ```
 
 ## 4 · Worked example: one log, three views

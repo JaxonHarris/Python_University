@@ -35,16 +35,16 @@ Let the parser handle the input rules. Keep the calculation in its own function,
 
 ```quiz
 In `python3 delivery.py Hill 3 --minimum 4`, which word is an option's flag?
-* `--minimum`
 - `Hill`
+* `--minimum`
 - `3`
 ```
 
 ```quiz
 How does a positional argument get its meaning?
-* From its place among the words after the script name
 - From a flag in front of it
 - From its type
+* From its place among the words after the script name
 ```
 
 ## 2 · Rehearse a command
@@ -82,8 +82,8 @@ What would `main(["Lake", "5", "--minimum", "6"])` print?
 
 ```quiz
 What type does `args.count` have after parsing?
-* `int`, because of `type=int`
 - `str`, as it was typed
+* `int`, because of `type=int`
 - `float`
 ```
 
@@ -97,16 +97,17 @@ Try `python3 delivery.py --help` first: `argparse` writes the usage message for 
 
 ```quiz
 What does `python3 delivery.py "Bay East" 2 --minimum 2` print?
-* `Bay East True`, because 2 meets a minimum of 2
 - `Bay East False`
 - An error, because the branch has a space in it
+* `Bay East True`, because 2 meets a minimum of 2
 ```
 
 ```quiz
 Without the quotes, `python3 delivery.py Bay East 2` gives the parser three words. What happens?
-* `East` lands in the count's place, so the conversion fails and the run stops
+* `East` lands in the count's place
 - It prints `Bay East False`
 - The parser joins `Bay` and `East` for you
+? The conversion fails and the run stops.
 ```
 
 ## 4 · Worked example: what the parser makes
@@ -143,9 +144,10 @@ Now add `["Pine", "many"]` as a fourth list, predict what happens, then run it. 
 
 ```quiz
 Which run reaches the program's own nonnegative rule: `delivery.py Hill many` or `delivery.py Hill -2`?
-* `Hill -2`: it converts to an `int`, then breaks the rule
 - `Hill many`
+* `Hill -2`
 - Both of them
+? It converts to an `int`, then breaks the rule.
 ```
 
 | Piece | Code | Meaning |

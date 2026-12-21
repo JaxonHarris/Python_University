@@ -41,8 +41,8 @@ A policy allows one retry. What is the most reader calls one visitor lookup can 
 
 ```quiz
 A lookup for branch code `ZZ9` fails because the code is invalid. Should a timeout-only policy try again?
-* No: the same request will fail the same way, so a retry only adds load
 - Yes: every failure deserves one more attempt
+* No: the same request will fail the same way, so a retry only adds load
 - Yes, but only after a pause
 ```
 
@@ -72,9 +72,10 @@ A second timeout inside the handler would **propagate** to the caller: the `try`
 
 ```quiz
 The first lookup returns `0`. What does that zero mean?
-* A successful answer: the branch has no free desks
 - A failed lookup that should be retried
 - The number of timeouts seen so far
+* A successful answer
+? The branch has no free desks.
 ```
 
 ```quiz
@@ -94,16 +95,16 @@ Explain how retrying at the busiest moment can make an overloaded queue worse. T
 
 ```quiz
 With 100 visitors, 15 first-attempt timeouts and 12 successful retries, how many calls reach the reader, and how many visitors get no answer?
-* 115 calls, and 3 visitors get no answer
 - 112 calls, and 3 visitors get no answer
+* 115 calls, and 3 visitors get no answer
 - 115 calls, and 15 visitors get no answer
 ```
 
 ```quiz
 All 100 first attempts time out. With one retry each, what does the reader face?
-* 200 calls, double the normal demand, at the moment it is already failing
 - 100 calls, because retries replace the first attempts
 - 101 calls, because only one retry runs at a time
+* 200 calls, double the normal demand, at the moment it is already failing
 ```
 
 ## 4 · Worked example: four scripted visitors

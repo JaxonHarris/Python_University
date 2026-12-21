@@ -133,11 +133,11 @@ for tags in [[], ["open", "hours"], ["map", "hours"], ["open", "renew"]]:
       <span class="opt">An empty set, because <code>open</code> is known</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The set of choices has length 0.">
       <p>What does <code>decide([])</code> return, and why?</p>
       <span class="opt"><code>"H"</code>, the first page in the table</span>
+      <span class="opt" data-correct="1"><code>"DESK"</code></span>
       <span class="opt">It raises <code>StopIteration</code> from <code>next</code></span>
-      <span class="opt" data-correct="1"><code>"DESK"</code>, because the set of choices has length 0</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Diagnose a dishonest handoff</h2>
@@ -147,8 +147,8 @@ for tags in [[], ["open", "hours"], ["map", "hours"], ["open", "renew"]]:
     <div class="q" data-q="q=5">
       <p>Which fallback message is honest?</p>
       <span class="opt">A staff member has your question and will reply shortly.</span>
-      <span class="opt" data-correct="1">Please choose the library desk option for help with this question.</span>
       <span class="opt">Your request has been forwarded to the right department.</span>
+      <span class="opt" data-correct="1">Please choose the library desk option for help with this question.</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: explain each abstention</h2>
@@ -181,9 +181,9 @@ print("desk arrivals", arrivals, "capacity", 15, "over by", arrivals - 15)</text
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=6">
       <p>A router abstains on every case and makes zero automatic errors. What else must be reported?</p>
+      <span class="opt" data-correct="1">Its coverage and the number of desk referrals it creates</span>
       <span class="opt">Nothing: zero errors means the router is safe and useful</span>
       <span class="opt">Only the number of tags in the table</span>
-      <span class="opt" data-correct="1">Its coverage and the number of desk referrals it creates</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -300,6 +300,10 @@ print("desk arrivals", arrivals, "capacity", 15, "over by", arrivals - 15)</text
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

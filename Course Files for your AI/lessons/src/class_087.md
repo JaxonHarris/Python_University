@@ -72,16 +72,18 @@ east bay
 
 ```quiz
 What does `lookup("WEST")` do on its own, without `await` or `create_task`?
+* Returns a coroutine object
 - Runs the body at once and returns `"west"`
-* Returns a coroutine object; the body has not started
 - Schedules the body to run on the next pass of the loop
+? The body has not started.
 ```
 
 ```quiz
 One task runs a pure Python loop for two seconds with no `await` inside. What happens to the other tasks on the same loop?
-* They wait: the loop can switch only when the running task gives way
 - They run in parallel on other cores
+* They wait
 - The loop pauses the long task every few milliseconds to share time
+? The loop can switch only when the running task gives way.
 ```
 
 ## 2 · Bound the active work
@@ -112,15 +114,15 @@ Notice what the semaphore does **not** limit. All three tasks were created at on
 ```quiz
 Three tasks are passed to `gather` and finish in reverse order. How are the results arranged?
 - In finishing order: the last argument's result first
-* In argument order, whatever order the tasks finished in
 - In an arbitrary order, so sort them before use
+* In argument order, whatever order the tasks finished in
 ```
 
 ```quiz
 With `Semaphore(2)` and the three tasks above, how many tasks can be inside `async with gate:` at the same moment?
+* Two; the third waits at `async with` for a permit
 - Three: the semaphore only limits how many tasks are created
 - One: a semaphore is a lock
-* Two; the third waits at `async with` for a permit
 ```
 
 ## 3 · Separate three limits
@@ -246,9 +248,9 @@ Now change the semaphore to `Semaphore(3)` and predict the peak line before you 
 
 ```quiz
 With `return_exceptions=True`, one of five branches raises `LookupError`. What does `gather` return?
+* A list of five items, with the exception object in the failing branch's position
 - A list of the four successful results
 - Nothing: it raises the `LookupError`
-* A list of five items, with the exception object in the failing branch's position
 ```
 
 | Tool | What it does |

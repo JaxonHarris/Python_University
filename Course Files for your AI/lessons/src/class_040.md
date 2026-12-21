@@ -32,9 +32,10 @@ The class definition itself succeeds. What fails is **constructing an instance**
 
 ```quiz
 `Report` has an abstract `render`. What does `Report()` do?
-* Raises `TypeError`: a class with an abstract method can't be instantiated
 - Creates a report whose `render` returns `None`
 - Raises `AttributeError`
+* Raises `TypeError`
+? A class with an abstract method can't be instantiated.
 ```
 
 ```quiz
@@ -72,16 +73,16 @@ Notice that `pass` on its own doesn't demand an override: a method whose body is
 
 ```quiz
 When does `Draft`'s mistake show up?
-* When `Draft()` is constructed
 - When `class Draft(Report):` is defined
+* When `Draft()` is constructed
 - Only when `render` is called
 ```
 
 ```quiz
 `class Slip(Receipt): pass`. What does `Slip().render(2)` return?
-* `'Loans 2'`, inherited from `Receipt`
 - `TypeError`, because `Slip` defines nothing
 - `None`
+* `'Loans 2'`, inherited from `Receipt`
 ```
 
 ## 3 · Find the limit
@@ -94,16 +95,18 @@ Construction works, because the abstract name now has a concrete replacement: th
 
 ```quiz
 With `def render(self): return "ready"`, what does `Receipt()` do?
-* Succeeds: the abstract name has a concrete replacement
+* Succeeds
 - Raises `TypeError` straight away
 - Raises `AttributeError`
+? The abstract name has a concrete replacement.
 ```
 
 ```quiz
 Then what does `.render(3)` do on that receipt?
-* Raises `TypeError`: the method accepts no count
 - Returns `'ready'`
+* Raises `TypeError`
 - Returns `'Loans 3'`
+? The method accepts no count.
 ```
 
 ## 4 · Worked example: when does each mistake surface?
@@ -158,9 +161,9 @@ Now add a class `Plain(Receipt)` that defines nothing, add it to the list, and p
 
 ```quiz
 `class Middle(Report)` supplies `render`, and `class Last(Middle): pass`. What does `Last()` do?
-* Succeeds: `Last` inherits a concrete `render` from `Middle`
 - Raises `TypeError`, because `Last` defines nothing
 - Raises `AttributeError`
+* Succeeds: `Last` inherits a concrete `render` from `Middle`
 ```
 
 | Piece | Code | Effect |

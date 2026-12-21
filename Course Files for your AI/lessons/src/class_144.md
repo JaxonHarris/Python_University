@@ -73,15 +73,15 @@ Zero is a policy question, not a math question. A director who requires spare ca
 
 ```quiz
 What does `staffing_note(300, 250)` return?
+* `50 staff minutes remain this week.`
 - `Short by 50 staff minutes this week.`
 - `-50 staff minutes remain this week.`
-* `50 staff minutes remain this week.`
 ```
 
 ```quiz
 Without the `-` in `{-gap}`, what would `staffing_note(300, 340)` return?
-* `Short by -40 staff minutes this week.`
 - `Short by 40 staff minutes this week.`
+* `Short by -40 staff minutes this week.`
 - `-40 staff minutes remain this week.`
 ```
 
@@ -104,9 +104,10 @@ A mandatory export control fails, but staffing has plenty of headroom. Which act
 
 ```quiz
 Which follow-up can someone actually check at the next review?
-* "The desk lead reruns the staffing plan at 40 accepted cases and reports by Friday's review; pause if forecast workload exceeds 240 minutes."
+* "The desk lead reruns the staffing plan at 40 accepted cases and reports by Friday's review
 - "Keep an eye on staffing."
 - "Revisit the trial when things settle down."
+? Pause if forecast workload exceeds 240 minutes.".
 ```
 
 ## 4 · Worked example: a decision rule in order
@@ -153,8 +154,8 @@ Now change the first case's headroom to `-10` and predict its status. Then move 
 ```quiz
 What makes an executive follow-up testable?
 - A confident tone and a short sentence
-- A promise that the trial will save units
 * A named owner, the evidence to collect, a threshold and a review point
+- A promise that the trial will save units
 ```
 
 | Brief element | What it contains | Today's example |

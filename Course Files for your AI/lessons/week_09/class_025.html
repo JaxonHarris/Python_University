@@ -89,17 +89,17 @@
   <p>A <strong>class</strong> defines a kind of object. Each particular device is an <strong>instance</strong> of it. Calling <code>Device("M1")</code> makes a new instance, and Python then calls its <strong>initializer</strong>, <code>__init__</code>, to set its starting values. The double underscores on each side are part of the name.</p>
   <p>The first parameter, named <code>self</code> by convention, refers to the new device being set up. Python supplies it; you supply the tag. In <code>self.tag = tag</code>, the right side reads the local parameter <code>tag</code>. The left side saves an <strong>attribute</strong> on this device, so other lines can read it after the initializer has finished.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="It&#x27;s the new device being set up.">
       <p>In <code>first = Device("M1")</code>, who supplies the value of <code>self</code>?</p>
-      <span class="opt" data-correct="1">Python: it's the new device being set up</span>
+      <span class="opt" data-correct="1">Python</span>
       <span class="opt">You do, with <code>"M1"</code></span>
       <span class="opt">The name <code>first</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Inside <code>__init__</code>, what does <code>self.tag = tag</code> do?</p>
-      <span class="opt" data-correct="1">Saves the parameter's value as an attribute on this device</span>
       <span class="opt">Compares the attribute with the parameter</span>
+      <span class="opt" data-correct="1">Saves the parameter's value as an attribute on this device</span>
       <span class="opt">Makes a second device</span>
       <div class="feedback"></div>
     </div>
@@ -117,9 +117,9 @@ print(second.tag, second.available)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>How many <code>Device</code> objects exist after the code above runs?</p>
-      <span class="opt" data-correct="1">2, one for each call to <code>Device</code></span>
       <span class="opt">1, because there's only one class</span>
       <span class="opt">3</span>
+      <span class="opt" data-correct="1">2, one for each call to <code>Device</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -135,16 +135,16 @@ print(second.tag, second.available)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>After <code>desk = second</code> and <code>desk.available = False</code>, what does <code>print(second.available)</code> show?</p>
-      <span class="opt" data-correct="1"><code>False</code>: <code>desk</code> and <code>second</code> name the same device</span>
       <span class="opt"><code>True</code>: <code>desk</code> is a copy</span>
+      <span class="opt" data-correct="1"><code>False</code>: <code>desk</code> and <code>second</code> name the same device</span>
       <span class="opt"><code>AttributeError</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>After <code>desk = Device("M2")</code> and <code>desk.available = False</code>, what does <code>print(second.available)</code> show?</p>
-      <span class="opt" data-correct="1"><code>True</code>: <code>desk</code> is a new device that happens to share a tag</span>
       <span class="opt"><code>False</code>: the tags match, so it's the same device</span>
       <span class="opt"><code>M2</code></span>
+      <span class="opt" data-correct="1"><code>True</code>: <code>desk</code> is a new device that happens to share a tag</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: a second name or a second device?</h2>
@@ -175,9 +175,9 @@ print(desk.available, spare.available)</textarea>
   <p>Now add <code>print(first.color)</code> as the last line, and predict what happens before you run it. Which line would have to exist for that attribute to be there?</p>
   <h2>5 · Classes on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="b = a draws a second arrow, not a second box.">
       <p>After <code>a = Device("M3")</code> and then <code>b = a</code>, how many <code>Device</code> objects are there?</p>
-      <span class="opt" data-correct="1">1: <code>b = a</code> draws a second arrow, not a second box</span>
+      <span class="opt" data-correct="1">1</span>
       <span class="opt">2, one for each name</span>
       <span class="opt">0, until an attribute changes</span>
       <div class="feedback"></div>
@@ -297,6 +297,10 @@ print(desk.available, spare.available)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

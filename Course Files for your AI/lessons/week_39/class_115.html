@@ -95,18 +95,18 @@
   <p>A timeout tells you nothing about how many seats a branch has free. It provides no evidence that a branch is full, so <code>"unknown"</code> is the honest public reply.</p>
   <p>Replace only the dependency that supplies the fault, which here is the reader's <code>free</code> method. If you replace the entire service, you bypass its error handler, and the handler is exactly the behavior under review. Keep the original reader available outside the test, and use a synthetic in-memory object throughout.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="sign and its handler still run.">
       <p>To test how <code>sign</code> handles a timeout, what should the test replace?</p>
-      <span class="opt" data-correct="1">Only the reader's <code>free</code> method, so <code>sign</code> and its handler still run</span>
       <span class="opt">The <code>sign</code> function itself, with one that returns <code>"unknown"</code></span>
+      <span class="opt" data-correct="1">Only the reader's <code>free</code> method</span>
       <span class="opt">The whole service, with a fake that never calls the reader</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>During the test, the reader raises <code>TimeoutError</code>. What does that say about the branch?</p>
-      <span class="opt" data-correct="1">Nothing about its capacity: the count was never read, so <code>"unknown"</code> is the honest reply</span>
       <span class="opt">The branch is full</span>
       <span class="opt">The branch has space, because the error came from the reader and not the branch</span>
+      <span class="opt" data-correct="1">Nothing about its capacity: the count was never read, so <code>"unknown"</code> is the honest reply</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Scope the replacement</h2>
@@ -141,8 +141,8 @@ print(sign(source))</pre>
     </div>
     <div class="q" data-q="q=4">
       <p>After the <code>with</code> block ends, what does <code>source.free()</code> run?</p>
-      <span class="opt" data-correct="1">The original <code>Reader.free</code>, which returns <code>3</code></span>
       <span class="opt">The mock, which still raises <code>TimeoutError</code></span>
+      <span class="opt" data-correct="1">The original <code>Reader.free</code>, which returns <code>3</code></span>
       <span class="opt">Nothing: the patch deleted the method, so it raises <code>AttributeError</code></span>
       <div class="feedback"></div>
     </div>
@@ -152,9 +152,9 @@ print(sign(source))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>With <code>side_effect=ValueError()</code>, what happens when the test calls <code>sign(source)</code>?</p>
-      <span class="opt" data-correct="1"><code>ValueError</code> escapes <code>sign</code>, and the patch is still removed when the <code>with</code> block exits</span>
       <span class="opt"><code>sign</code> returns <code>"unknown"</code></span>
       <span class="opt">The error escapes and the patch stays in place, because cleanup never ran</span>
+      <span class="opt" data-correct="1"><code>ValueError</code> escapes <code>sign</code>, and the patch is still removed when the <code>with</code> block exits</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -202,8 +202,8 @@ print("after", sign(source), "free" in vars(source))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Which argument makes the patched <code>free</code> <strong>raise</strong> a timeout when called?</p>
-      <span class="opt" data-correct="1"><code>side_effect=TimeoutError()</code></span>
       <span class="opt"><code>return_value=TimeoutError()</code></span>
+      <span class="opt" data-correct="1"><code>side_effect=TimeoutError()</code></span>
       <span class="opt"><code>TimeoutError()</code> passed as the third positional argument</span>
       <div class="feedback"></div>
     </div>
@@ -321,6 +321,10 @@ print("after", sign(source), "free" in vars(source))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

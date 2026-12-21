@@ -106,15 +106,15 @@
     <div class="q" data-q="q=1">
       <p>"Next month's demand will be about the same as this month's." Which label fits?</p>
       <span class="opt">Observation</span>
-      <span class="opt">Recommendation</span>
       <span class="opt" data-correct="1">Assumption</span>
+      <span class="opt">Recommendation</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which detail turns "most kiosk cases worked" into an observation a reviewer can check?</p>
       <span class="opt">A stronger adjective, such as "nearly all"</span>
-      <span class="opt" data-correct="1">The count with its denominator and version, such as 18 of 20 under version B</span>
       <span class="opt">The name of the person who wrote the briefing</span>
+      <span class="opt" data-correct="1">The count with its denominator and version, such as 18 of 20 under version B</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Check the references</h2>
@@ -128,16 +128,16 @@ for claim, required in needs.items():
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does the loop print for C2?</p>
-      <span class="opt"><code>C2 ['E3']</code></span>
       <span class="opt" data-correct="1"><code>C2 []</code></span>
+      <span class="opt"><code>C2 ['E3']</code></span>
       <span class="opt">Nothing: claims with no gaps are skipped</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="Its contents still need a relevance check.">
       <p>C2 printed an empty list. What has that check established about E3?</p>
       <span class="opt">That E3 supports C2</span>
+      <span class="opt" data-correct="1">Only that E3 is listed in the index</span>
       <span class="opt">That E3 covers the right week and volume</span>
-      <span class="opt" data-correct="1">Only that E3 is listed in the index; its contents still need a relevance check</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Narrow an overclaim</h2>
@@ -147,16 +147,16 @@ for claim, required in needs.items():
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>The only report for C1 covers 10 Bay cases. Which revision fits the evidence?</p>
-      <span class="opt" data-correct="1">"Under version B, 10 of 10 synthetic Bay cases reached the expected page."</span>
       <span class="opt">"The router handles every supported branch correctly."</span>
       <span class="opt">"The router handles every branch, with Bay confirmed."</span>
+      <span class="opt" data-correct="1">"Under version B, 10 of 10 synthetic Bay cases reached the expected page."</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>A second copy of the Bay report is filed as E4 and cited for Hill. What changes?</p>
+      <span class="opt" data-correct="1">Nothing about coverage: the copy tests no Hill cases, so the gap stays open</span>
       <span class="opt">Hill is now covered, because C1 cites two reports</span>
       <span class="opt">Nothing can be said until E4 is opened</span>
-      <span class="opt" data-correct="1">Nothing about coverage: the copy tests no Hill cases, so the gap stays open</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: found, missing and live views</h2>
@@ -302,6 +302,10 @@ print(len(listed), "E2" in listed)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

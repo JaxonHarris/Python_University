@@ -96,18 +96,18 @@
   </ul>
   <p>Next, trace the route a request takes: menu input, classification, source lookup, display and review. Include the parts that are easy to forget, such as <strong>diagnostic copies</strong> of requests and the <strong>fallback menu</strong> that visitors see when automation abstains. Record a version and an owner for each component. A model identifier alone can't tell a reviewer which notices were available or which requests went to staff.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="It changes the overall service.">
       <p>Why does the fallback menu belong in the inventory?</p>
       <span class="opt">It contains the classifier's weights</span>
-      <span class="opt" data-correct="1">It decides what visitors can do when automation abstains, so it changes the overall service</span>
       <span class="opt">Only components that use a model need an owner</span>
+      <span class="opt" data-correct="1">It decides what visitors can do when automation abstains</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which entry belongs on the exclusions line of Meridian's inventory?</p>
+      <span class="opt" data-correct="1">Change a reservation or decide borrowing eligibility</span>
       <span class="opt">Suggest a public information page</span>
       <span class="opt">The director owns the trial decision</span>
-      <span class="opt" data-correct="1">Change a reservation or decide borrowing eligibility</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Compare two inventories</h2>
@@ -132,15 +132,15 @@ print(sorted(k for k in tested if tested[k] != proposed[k]))</pre>
     <div class="q" data-q="q=3">
       <p>The classifier weights are unchanged, but the notices moved from version 7 to 8. Which check needs another look?</p>
       <span class="opt">None: the classifier was already tested</span>
-      <span class="opt">Only the router's speed</span>
       <span class="opt" data-correct="1">Whether replies are still supported by eligible sources</span>
+      <span class="opt">Only the router's speed</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The data class is frozen.">
       <p>What happens if code runs <code>tested["router"].owner = "desk"</code>?</p>
       <span class="opt">The owner changes in both inventories</span>
-      <span class="opt" data-correct="1">An error is raised, because the data class is frozen</span>
       <span class="opt">Nothing happens, silently</span>
+      <span class="opt" data-correct="1">An error is raised</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Diagnose an omitted dependency</h2>
@@ -150,16 +150,16 @@ print(sorted(k for k in tested if tested[k] != proposed[k]))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>After adding <code>export</code> to <code>proposed</code> only, what does the original last line print?</p>
-      <span class="opt"><code>['export', 'notices', 'review']</code></span>
       <span class="opt" data-correct="1"><code>['notices', 'review']</code>, missing the export</span>
+      <span class="opt"><code>['export', 'notices', 'review']</code></span>
       <span class="opt">A <code>KeyError</code> for <code>export</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>Which expression gives every component name from both inventories?</p>
       <span class="opt"><code>tested.keys() &amp; proposed.keys()</code></span>
-      <span class="opt"><code>tested.keys() - proposed.keys()</code></span>
       <span class="opt" data-correct="1"><code>tested.keys() | proposed.keys()</code></span>
+      <span class="opt"><code>tested.keys() - proposed.keys()</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: added, removed and changed</h2>
@@ -322,6 +322,10 @@ print(tested["review"] == proposed["review"])</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

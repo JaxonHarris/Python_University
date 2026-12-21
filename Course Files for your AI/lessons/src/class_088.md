@@ -56,8 +56,8 @@ Which pair is a valid WSGI status and header list?
 
 ```quiz
 An ASGI body event is sent as `{"type": "http.response.body", "body": b"open"}`, with no `more_body` key. What does the server conclude?
-- It must wait: a missing `more_body` means more is coming
 * This is the last body event: `more_body` defaults to `False`
+- It must wait: a missing `more_body` means more is coming
 - The event is invalid until `more_body` is added
 ```
 
@@ -129,9 +129,9 @@ What does the first line of the gateway example print?
 
 ```quiz
 A WSGI app returns `b"open"` instead of `[b"open"]`. What does the server get when it iterates the result?
-* Four integers, one per byte
 - One chunk, `b"open"`
 - Four one-letter strings
+* Four integers, one per byte
 ```
 
 ## 3 · Match the workload
@@ -181,9 +181,9 @@ With the blocking call, the unrelated status check could not run until the query
 
 ```quiz
 A blocking database query runs directly inside an async endpoint. What happens to a second request on the same event loop?
+* It is delayed until the query returns, because the loop cannot switch tasks
 - Nothing: `async def` makes the query cooperative
 - It runs on another core while the query waits
-* It is delayed until the query returns, because the loop cannot switch tasks
 ```
 
 ## 4 · Worked example: a split response
@@ -250,8 +250,8 @@ Now change the second body event to `"more_body": True` as well, and predict the
 ```quiz
 A caller receives a start event and one body event with `more_body=True`, then nothing more. Is the response complete?
 - Yes: a start and a body are always a whole response
-- Yes, as long as the status is 200
 * No: `more_body=True` promises at least one further body event
+- Yes, as long as the status is 200
 ```
 
 | | WSGI | ASGI |

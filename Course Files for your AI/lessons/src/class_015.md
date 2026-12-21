@@ -48,22 +48,23 @@ What can go in a set? Values that can't change: strings, numbers, and tuples of 
 ```quiz
 `log = ["T", "T", "S", "T"]`. What is `len(set(log))`?
 - `4`
-* `2`
 - `1`
+* `2`
 ```
 
 ```quiz
 `s = {"A1"}`, then `s.add("A1")`, then `s.add("A2")`. What is `len(s)`?
-- `3`
 * `2`
+- `3`
 - `1`
 ```
 
 ```quiz
 What does `type({})` give you?
 - An empty set
-* An empty dictionary; write `set()` for an empty set
+* An empty dictionary
 - An error
+? Write `set()` for an empty set.
 ```
 
 ## 2 · Compare two groups
@@ -92,15 +93,15 @@ Read the difference aloud as "**in the left, not in the right**". Swapping the o
 
 ```quiz
 `expected = {"A", "B", "C"}`, `seen = {"B", "D"}`. What is `expected - seen`?
-* `{'A', 'C'}` (in some order)
 - `{'D'}`
 - `{'B'}`
+* `{'A', 'C'}` (in some order)
 ```
 
 ```quiz
 Same sets. Which expression finds books that turned up but weren't on the list?
-- `expected - seen`
 * `seen - expected`
+- `expected - seen`
 - `expected & seen`
 ```
 
@@ -135,8 +136,9 @@ In the program above, how many times does `first_arrivals.append` run?
 ```quiz
 A colleague prints `list(set(scans))` to show first arrivals. What's wrong?
 - It drops a book
-* The set may put the books in any order, so arrival order is lost
 - `list()` can't take a set
+* The set may put the books in any order
+? Arrival order is lost.
 ```
 
 ## 4 · Worked example: reconcile North's bin

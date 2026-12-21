@@ -92,16 +92,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>For <code>slots(12)</code> alone, how much of the scope is covered?</p>
-      <span class="opt" data-correct="1">4 of 4 lines, and 1 of 2 outcomes</span>
       <span class="opt">4 of 4 lines, and 2 of 2 outcomes</span>
+      <span class="opt" data-correct="1">4 of 4 lines, and 1 of 2 outcomes</span>
       <span class="opt">3 of 4 lines, and 1 of 2 outcomes</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="The false arrow goes straight to return total.">
       <p>For <code>slots(5)</code> alone, which line is never reached?</p>
-      <span class="opt" data-correct="1"><code>total += 1</code>: the false arrow goes straight to <code>return total</code></span>
       <span class="opt"><code>return total</code></span>
       <span class="opt"><code>if copies &gt;= 10:</code></span>
+      <span class="opt" data-correct="1"><code>total += 1</code></span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Find a surviving mistake</h2>
@@ -128,10 +128,10 @@ for count, expected in [(12, 3), (5, 2), (10, 3)]:
       <span class="opt">10 alone</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="It can disagree with a wrong function.">
       <p>Why should the expected value for ten be <code>3</code>, and not whatever <code>slots(10)</code> returns?</p>
-      <span class="opt" data-correct="1">It comes from the written rule, so it can disagree with a wrong function</span>
       <span class="opt"><code>slots(10)</code> raises an error</span>
+      <span class="opt" data-correct="1">It comes from the written rule</span>
       <span class="opt"><code>slots(10)</code> returns 2</span>
       <div class="feedback"></div>
     </div>
@@ -144,9 +144,9 @@ for count, expected in [(12, 3), (5, 2), (10, 3)]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>In <code>slots.cover</code>, what count appears before <code>total += 1</code>?</p>
-      <span class="opt" data-correct="1"><code>3</code></span>
       <span class="opt"><code>5</code></span>
       <span class="opt"><code>1</code></span>
+      <span class="opt" data-correct="1"><code>3</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -210,8 +210,8 @@ report("9, 10, 11", [(9, 2), (10, 3), (11, 3)])</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>A suite reports 100% statement and branch coverage for <code>slots</code>. What do you know?</p>
-      <span class="opt" data-correct="1">Every line ran and the <code>if</code> went both ways, nothing about whether results were checked</span>
       <span class="opt"><code>slots</code> follows the rule for every count</span>
+      <span class="opt" data-correct="1">Every line ran and the <code>if</code> went both ways, nothing about whether results were checked</span>
       <span class="opt">The boundary at ten was tested</span>
       <div class="feedback"></div>
     </div>
@@ -328,6 +328,10 @@ report("9, 10, 11", [(9, 2), (10, 3), (11, 3)])</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

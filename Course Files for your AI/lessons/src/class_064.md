@@ -49,8 +49,8 @@ You activate `.venv` in a terminal that was opened after the editor. Which launc
 
 ```quiz
 What does a new virtual environment contain by default?
-* Its own Python executable and an empty place for third-party packages
 - A full copy of the operating system
+* Its own Python executable and an empty place for third-party packages
 - Every package installed in the base Python
 ```
 
@@ -76,9 +76,9 @@ Two cautions. This fixture assumes ordinary startup and complete inventories. An
 
 ```quiz
 What would the shell line print if its prefix were also `/runtime`?
-* `shell False 2.1`
 - `shell True 2.1`
 - `shell False missing`
+* `shell False 2.1`
 ```
 
 ```quiz
@@ -100,16 +100,16 @@ Draw the project, the shell and the editor. Point each launcher's arrow at its r
 
 ```quiz
 You run `/catalog/.venv/bin/python -m pip install chart`. Which interpreter's environment receives the package?
-* The one at `/catalog/.venv`, because you named its interpreter
 - Whichever Python the editor uses
+* The one at `/catalog/.venv`, because you named its interpreter
 - The base installation, because pip always installs there
 ```
 
 ```quiz
 The editor still points at `/runtime`. Which repair avoids changing a shared installation?
-* Point the editor's interpreter setting at `/catalog/.venv`
 - Install chart into `/runtime` for everyone
 - Activate the environment in another terminal
+* Point the editor's interpreter setting at `/catalog/.venv`
 ```
 
 ## 4 · Worked example: absent or different?
@@ -162,9 +162,10 @@ The two blocked launchers need different fixes. The editor needs to point at an 
 
 ```quiz
 A launcher's `sys.prefix` differs from its `sys.base_prefix`. What can you conclude?
-* It's probably running in a virtual environment; you still need its inventory to know the versions
+* It's probably running in a virtual environment
 - It has every package the report needs
 - It's running a different Python version from the base
+? You still need its inventory to know the versions.
 ```
 
 | Evidence | What it tells you | What it can't tell you |

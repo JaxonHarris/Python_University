@@ -93,16 +93,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Labels are reader version (<code>old</code>, <code>new</code>) and outcome (<code>ok</code>, <code>timeout</code>, <code>rejected</code>). How many distinct label combinations can occur?</p>
-      <span class="opt" data-correct="1">Six</span>
       <span class="opt">Five</span>
+      <span class="opt" data-correct="1">Six</span>
       <span class="opt">Three</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="The number of series would grow without bound.">
       <p>Why keep a unique request token out of the metric labels?</p>
-      <span class="opt" data-correct="1">Each request could create its own series, so the number of series would grow without bound</span>
       <span class="opt">Counter cannot store strings as part of a key</span>
       <span class="opt">A token would make the failure fraction larger</span>
+      <span class="opt" data-correct="1">Each request could create its own series</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Compare counts with rates</h2>
@@ -126,10 +126,10 @@ for version in ("old", "new"):
       <span class="opt">They are equal</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="A Counter returns zero for a missing key.">
       <p>In the sample above, what is <code>counts["old", "rejected"]</code>?</p>
-      <span class="opt" data-correct="1"><code>0</code>, because a Counter returns zero for a missing key</span>
       <span class="opt">A <code>KeyError</code></span>
+      <span class="opt" data-correct="1"><code>0</code></span>
       <span class="opt"><code>None</code></span>
       <div class="feedback"></div>
     </div>
@@ -179,8 +179,8 @@ print(len(Counter(rows)), "label combinations seen")</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>The new reader crosses the alert. What does that establish?</p>
-      <span class="opt" data-correct="1">A symptom worth investigating, not its cause</span>
       <span class="opt">That the new parser is defective</span>
+      <span class="opt" data-correct="1">A symptom worth investigating, not its cause</span>
       <span class="opt">That the old reader should be removed</span>
       <div class="feedback"></div>
     </div>
@@ -299,6 +299,10 @@ print(len(Counter(rows)), "label combinations seen")</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

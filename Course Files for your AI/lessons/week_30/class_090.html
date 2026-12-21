@@ -232,8 +232,8 @@ for keep_header in (True, False):
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>The catalog receives a request whose trace header was dropped on the way. What does its lookup span look like?</p>
-      <span class="opt">It joins the desk's trace, because both are part of the same request</span>
       <span class="opt" data-correct="1">It starts a new trace with no parent, so the desk trace shows a missing child</span>
+      <span class="opt">It joins the desk's trace, because both are part of the same request</span>
       <span class="opt">No span is recorded at all</span>
       <div class="feedback"></div>
     </div>
@@ -267,10 +267,10 @@ print("failure counter:", failure_count)</textarea>
   <p>The 180,000 bytes also leave costs out. Indexing and storage overhead come on top; exporting spans uses CPU and network; tail sampling needs the buffer; and, on the <strong>request path</strong>, creating spans and writing logs add latency to every request, kept or not.</p>
   <p>Now change the head rule to <code>r["n"] % 20 == 0</code>, and predict the first line before you run it.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The outcome can be judged.">
       <p>What does tail sampling need that head sampling does not?</p>
       <span class="opt">A trace ID on every span</span>
-      <span class="opt" data-correct="1">A buffer that holds each trace until it completes, so the outcome can be judged</span>
+      <span class="opt" data-correct="1">A buffer that holds each trace until it completes</span>
       <span class="opt">A collector that counts every failure</span>
       <div class="feedback"></div>
     </div>
@@ -401,6 +401,10 @@ print("failure counter:", failure_count)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

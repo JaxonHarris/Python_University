@@ -82,16 +82,17 @@ A valid unfinished history is different from a broken one. `('valid', 'decided')
 
 ```quiz
 What does `follow([])` return?
-- `('invalid', 'offered')`
 * `('valid', 'offered')`
+- `('invalid', 'offered')`
 - `None`
 ```
 
 ```quiz
 A case is queued. Can the next event be `explain` under this table?
-* No: the assignment and the decision are both missing
 - Yes, an explanation can be shown at any time
+* No
 - Only if the visitor asks twice
+? The assignment and the decision are both missing.
 ```
 
 ## 3 · Add a path for uncertainty
@@ -111,9 +112,10 @@ In the extended table, where can a case go from `escalated`?
 
 ```quiz
 Why are recording a decision and showing an explanation separate events?
-* A decision can exist before the visitor has been told; the record should show which step is still owed
+* A decision can exist before the visitor has been told
 - So the table has more entries
 - Because an explanation can replace a decision
+? The record should show which step is still owed.
 ```
 
 ## 4 · Worked example: an escalation path and three strict tests
@@ -172,8 +174,8 @@ Now add `("closed", "appeal"): "queued"` to the table, and predict the result of
 ```quiz
 How does a valid unfinished history differ from an invalid one?
 - An unfinished history is always shorter
-- They are the same: both stop before `closed`
 * It follows permitted transitions but still awaits an action; an invalid one contains a forbidden transition
+- They are the same: both stop before `closed`
 ```
 
 | Term | Meaning in today's table |

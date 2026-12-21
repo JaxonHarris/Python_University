@@ -39,15 +39,16 @@ Next, trace the route a request takes: menu input, classification, source lookup
 ```quiz
 Why does the fallback menu belong in the inventory?
 - It contains the classifier's weights
-* It decides what visitors can do when automation abstains, so it changes the overall service
 - Only components that use a model need an owner
+* It decides what visitors can do when automation abstains
+? It changes the overall service.
 ```
 
 ```quiz
 Which entry belongs on the exclusions line of Meridian's inventory?
+* Change a reservation or decide borrowing eligibility
 - Suggest a public information page
 - The director owns the trial decision
-* Change a reservation or decide borrowing eligibility
 ```
 
 ## 2 · Compare two inventories
@@ -80,15 +81,16 @@ What does that mean for the evidence? Results about the routing logic may still 
 ```quiz
 The classifier weights are unchanged, but the notices moved from version 7 to 8. Which check needs another look?
 - None: the classifier was already tested
-- Only the router's speed
 * Whether replies are still supported by eligible sources
+- Only the router's speed
 ```
 
 ```quiz
 What happens if code runs `tested["router"].owner = "desk"`?
 - The owner changes in both inventories
-* An error is raised, because the data class is frozen
 - Nothing happens, silently
+* An error is raised
+? The data class is frozen.
 ```
 
 ## 3 · Diagnose an omitted dependency
@@ -103,16 +105,16 @@ The fix is to compare the **union** of names, `tested.keys() | proposed.keys()`,
 
 ```quiz
 After adding `export` to `proposed` only, what does the original last line print?
-- `['export', 'notices', 'review']`
 * `['notices', 'review']`, missing the export
+- `['export', 'notices', 'review']`
 - A `KeyError` for `export`
 ```
 
 ```quiz
 Which expression gives every component name from both inventories?
 - `tested.keys() & proposed.keys()`
-- `tested.keys() - proposed.keys()`
 * `tested.keys() | proposed.keys()`
+- `tested.keys() - proposed.keys()`
 ```
 
 ## 4 · Worked example: added, removed and changed

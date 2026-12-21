@@ -95,16 +95,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Which question does a static source check such as Bandit answer?</p>
-      <span class="opt">Does any installed package version have a published advisory?</span>
       <span class="opt" data-correct="1">Does our source code contain selected risky patterns, such as a call to <code>eval</code>?</span>
+      <span class="opt">Does any installed package version have a published advisory?</span>
       <span class="opt">Has every indirect dependency been examined?</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>The static checker has no open warnings, but the dependency audit skipped an indirect package in the lockfile. Can the release pass a policy that requires exact coverage?</p>
       <span class="opt">Yes: no warnings anywhere means the release is clean</span>
-      <span class="opt">Yes, if the skipped package is indirect</span>
       <span class="opt" data-correct="1">No: source review can't stand in for an advisory check of the skipped package</span>
+      <span class="opt">Yes, if the skipped package is indirect</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Check the denominator</h2>
@@ -119,11 +119,11 @@ for checked, findings in [(first, set()), (second, {"CASE-7"})]:
   <p>The first run prints <code>[('ink', '1'), ('sheet', '4')]</code> and <code>hold</code>. It checked a <strong>different</strong> sheet version, <code>3</code>, and never reached ink. Because the pairs include the version, <code>("sheet", "3")</code> does not count for <code>("sheet", "4")</code>. An empty findings list can't repair that gap: zero issues out of an incomplete denominator is not a clean result.</p>
   <p>The second run prints <code>[]</code> and <code>hold</code>: every expected pair is present, but <code>CASE-7</code> remains open. Both runs stay on hold. This example checks only two conditions. A complete policy would also check scan success, scope, <strong>unexpected</strong> entries, and whether the expected inventory itself is complete.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="The expected version was never examined.">
       <p>In the first run, why is <code>("sheet", "4")</code> reported missing?</p>
       <span class="opt">Sets ignore tuples that share a first element</span>
-      <span class="opt" data-correct="1">The run checked <code>("sheet", "3")</code>, a different pair, so the expected version was never examined</span>
       <span class="opt"><code>sorted</code> drops one of the sheet entries</span>
+      <span class="opt" data-correct="1">The run checked <code>("sheet", "3")</code>, a different pair</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -145,15 +145,15 @@ for checked, findings in [(first, set()), (second, {"CASE-7"})]:
     <div class="q" data-q="q=5">
       <p>The scanner returned no findings but stopped before completion. What's the decision?</p>
       <span class="opt">Approve: there were no findings</span>
-      <span class="opt">Approve, and rerun the scan after release</span>
       <span class="opt" data-correct="1">Hold until a completed run on the intended target, with its coverage and revision recorded</span>
+      <span class="opt">Approve, and rerun the scan after release</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>A report flags <code>ink</code>, which Meridian never listed directly. Where do you start the repair?</p>
       <span class="opt">Add <code>ink</code> to the ignore list</span>
-      <span class="opt" data-correct="1">Trace <code>ink</code> back through <code>sheet</code> to <code>desk</code>, the direct requirement that introduced it</span>
       <span class="opt">Delete <code>ink</code> from the lockfile by hand</span>
+      <span class="opt" data-correct="1">Trace <code>ink</code> back through <code>sheet</code> to <code>desk</code>, the direct requirement that introduced it</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: a release decision that checks its own denominator</h2>
@@ -203,9 +203,9 @@ print(" -&gt; ".join(path_to("ink")))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Why can't zero reported issues establish complete coverage?</p>
+      <span class="opt" data-correct="1">Zero issues says nothing about which packages and versions were actually examined</span>
       <span class="opt">Tools always report at least one issue on real projects</span>
       <span class="opt">Indirect dependencies never have advisories</span>
-      <span class="opt" data-correct="1">Zero issues says nothing about which packages and versions were actually examined</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -322,6 +322,10 @@ print(" -&gt; ".join(path_to("ink")))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

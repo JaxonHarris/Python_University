@@ -36,16 +36,16 @@ At the end of the line sits `object.__init_subclass__`. It does nothing, but rai
 
 ```quiz
 Inside `Branch.__init_subclass__`, what is `cls`?
-* The new subclass being created, such as `Card`
 - `Branch` itself
+* The new subclass being created, such as `Card`
 - The first instance of the new subclass
 ```
 
 ```quiz
 A hook is written `def __init_subclass__(cls, *, branch, **options)`, and the class header passes `branch=" Hill ", width=12`. What is `options` inside the hook?
-* `{"width": 12}`
 - `{"branch": " Hill ", "width": 12}`
 - An empty dictionary
+* `{"width": 12}`
 ```
 
 ## 2 · Trace two owners
@@ -87,8 +87,8 @@ Where does `Width`'s `super().__init_subclass__(**options)` call go, and with wh
 
 ```quiz
 If `print("branch", cls.__name__)` moved above the `super()` call in `Branch`'s hook, which message would print first?
-* `branch Card`
 - `width Card`
+* `branch Card`
 - Neither: the class statement would fail
 ```
 
@@ -102,16 +102,17 @@ Remove the extra option, and try a branch made only of spaces. Which line stops 
 
 ```quiz
 With `colour="blue"` added, which hook raises the `TypeError`?
-* `object.__init_subclass__`, which accepts no leftover keywords
 - `Branch`'s hook, because it runs first
 - `Width`'s hook, because it receives `colour`
+* `object.__init_subclass__`, which accepts no leftover keywords
 ```
 
 ```quiz
 With `branch="  "`, which hook messages print?
-* None: `Branch` raises before it forwards anything
+* None
 - Only `width Card`
 - Both messages, and then the error
+? `Branch` raises before it forwards anything.
 ```
 
 ## 4 · Worked example: the same hooks, bases in both orders
@@ -167,8 +168,8 @@ Now add a third class, `class BayCard(Branch, Width, width=5, branch="Bay"):` wi
 
 ```quiz
 What happens if `Branch`'s hook calls `super().__init_subclass__()` with no arguments?
-* `Width`'s hook raises `TypeError`, because its required `width` never arrives
 - `Card` is created without a width
+* `Width`'s hook raises `TypeError`, because its required `width` never arrives
 - Nothing changes: `super()` forwards the options by itself
 ```
 

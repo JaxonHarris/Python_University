@@ -32,9 +32,9 @@ For an absent target, a linear scan has to check all n entries. Binary search on
 
 ```quiz
 A linear search looks for an ID that isn't in a list of 50 IDs. How many probes does it make?
-* 50, one for every position
 - 49
 - 6
+* 50, one for every position
 ```
 
 ```quiz
@@ -64,16 +64,16 @@ Each of these sizes is one less than a power of two, so every halving lands exac
 
 ```quiz
 If the list of sizes also held 63, what extra line would the model print?
-* `63 6`
 - `63 5`
+* `63 6`
 - `63 32`
 ```
 
 ```quiz
 What would the model print for a size of `1`?
-* `1 1`
 - `1 0`
 - Nothing; the loop doesn't run
+* `1 1`
 ```
 
 ## 3 · Name the growth
@@ -97,9 +97,10 @@ A sorted catalog grows from 1,000 to 2,000 IDs. What happens to binary search's 
 
 ```quiz
 Binary search finds an ID on its first probe in a catalog of a million IDs. What does that show?
-* Only a best case; its worst case there is still 20 probes
 - That binary search is O(1)
+* Only a best case
 - That a linear search would have needed a million probes
+? Its worst case there is still 20 probes.
 ```
 
 ## 4 · Worked example: measure the worst miss
@@ -169,9 +170,10 @@ For the volunteer, linear search wins. Sorting has to look at every entry at lea
 
 ```quiz
 A volunteer needs one lookup in a short, unsorted donation list, and the position in that list matters. Which search fits?
-* Linear search: sorting first can't beat one scan, and it moves the entries
 - Binary search, after sorting the list
 - Binary search on the unsorted list
+* Linear search
+? Sorting first can't beat one scan, and it moves the entries.
 ```
 
 ```quiz

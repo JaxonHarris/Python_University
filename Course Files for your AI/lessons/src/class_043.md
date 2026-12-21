@@ -39,8 +39,8 @@ Each call to the factory makes a **fresh** set of bindings, so each desk gets it
 
 ```quiz
 After `alias = east`, does `alias` have its own counter?
-* No: it's a second name for the East function, so they share one counter
 - Yes: assignment makes a fresh closure
+* No: it's a second name for the East function, so they share one counter
 - Yes, starting from East's current number
 ```
 
@@ -75,9 +75,9 @@ The returned text is an **f-string**: the `f` before the quotes makes Python fil
 
 ```quiz
 What would `print_batch(west, ["Card", "Map"])` print next?
-* `West-2 Card`, then `West-3 Map`
 - `West-1 Card`, then `West-2 Map`
 - `East-3 Card`, then `East-4 Map`
+* `West-2 Card`, then `West-3 Map`
 ```
 
 ```quiz
@@ -97,16 +97,16 @@ What if you moved `issued = 0` inside `ticket` instead? The error goes away, but
 
 ```quiz
 Without `nonlocal issued`, when does the error appear?
-* At the first call to `ticket`, as `UnboundLocalError`
 - When `make_ticket` is defined
+* At the first call to `ticket`, as `UnboundLocalError`
 - When `make_ticket("East")` returns
 ```
 
 ```quiz
 With `issued = 0` moved inside `ticket`, what do East's first two tickets start with?
-* `East-1` both times
 - `East-1`, then `East-2`
 - `East-0`, then `East-1`
+* `East-1` both times
 ```
 
 ## 4 · Worked example: one helper, many functions
@@ -155,9 +155,10 @@ Now add `alias = east` and `print_batch(alias, ["Pass"])` at the end, and predic
 
 ```quiz
 `print_batch(east(), ["Map"])` is a typo for `print_batch(east, ["Map"])`. What happens?
-* `TypeError`: `east()` is called at once, without an item
+* `TypeError`
 - It prints `East-1 Map`
 - It prints `None`
+? `east()` is called at once, without an item.
 ```
 
 | Piece | Code | Meaning |

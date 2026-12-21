@@ -51,8 +51,8 @@ How often you integrate is a team choice:
 
 ```quiz
 `main` is still at `A` when `feature` reaches `D`. What can a fast-forward do?
-* Move the `main` name to `D`, with no new commit
 - Create a merge commit with parents `A` and `D`
+* Move the `main` name to `D`, with no new commit
 - Copy `C` and `D` into new commits on `main`
 ```
 
@@ -78,9 +78,9 @@ The intersection flags `labels.py` as the hotspot, but it doesn't prove a confli
 
 ```quiz
 What would `sorted(main.difference(feature))` print?
-* `['hours.py']`
 - `['search.py']`
 - `['hours.py', 'search.py']`
+* `['hours.py']`
 ```
 
 ```quiz
@@ -102,16 +102,17 @@ Here is the diagnosis Meridian faces. `D` fixes a routing error, but it calls a 
 
 ```quiz
 After you rebase `C` and `D` onto `B`, what is true of `C2` and `D2`?
-* They are new commits with new identities; `C` and `D` are unchanged
 - They are `C` and `D` with their parents edited in place
+* They are new commits with new identities
 - They replace `B` on `main`
+? `C` and `D` are unchanged.
 ```
 
 ```quiz
 You cherry-pick `D` alone onto `B`, and it applies without conflicts. Why might the release still fail?
-* `D` calls a helper from `C`, which `B` doesn't have
 - Cherry-picks always drop the last line of a change
 - A cherry-pick can't be tested
+* `D` calls a helper from `C`, which `B` doesn't have
 ```
 
 ## 4 · Worked example: what does the fix bring along?

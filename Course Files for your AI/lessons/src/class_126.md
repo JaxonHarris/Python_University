@@ -85,8 +85,9 @@ What is `set(["open", "renew"]) - routes.keys()`?
 ```quiz
 What does `decide([])` return, and why?
 - `"H"`, the first page in the table
+* `"DESK"`
 - It raises `StopIteration` from `next`
-* `"DESK"`, because the set of choices has length 0
+? The set of choices has length 0.
 ```
 
 ## 3 · Diagnose a dishonest handoff
@@ -100,8 +101,8 @@ Now think about the people at the desk. If an interface offers 40 referrals in a
 ```quiz
 Which fallback message is honest?
 - A staff member has your question and will reply shortly.
-* Please choose the library desk option for help with this question.
 - Your request has been forwarded to the right department.
+* Please choose the library desk option for help with this question.
 ```
 
 ## 4 · Worked example: explain each abstention
@@ -148,9 +149,9 @@ Now add `["open", "renew"]` to the list and predict its line before you run it.
 
 ```quiz
 A router abstains on every case and makes zero automatic errors. What else must be reported?
+* Its coverage and the number of desk referrals it creates
 - Nothing: zero errors means the router is safe and useful
 - Only the number of tags in the table
-* Its coverage and the number of desk referrals it creates
 ```
 
 | Situation | Example tags | Result |

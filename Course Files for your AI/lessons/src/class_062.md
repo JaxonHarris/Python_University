@@ -37,16 +37,16 @@ For each item, record the **owner**, the **evidence**, the **likelihood** and **
 
 ```quiz
 "Every branch uses the same record layout," and nobody has checked yet. What is it?
-* An assumption: it needs evidence
 - A blocker: it stops the release now
+* An assumption: it needs evidence
 - A dependency: the release relies on it
 ```
 
 ```quiz
 The mandatory restore test ran this morning and failed. What is it now?
-* A blocker
 - A risk with a low likelihood
 - An assumption
+* A blocker
 ```
 
 ## 2 · Compare two choices
@@ -80,8 +80,8 @@ What does `all({}.values())` return?
 
 ```quiz
 `checks` is `{"backup": True}`, with the restore test never recorded. What does `bool(checks) and all(checks.values())` give?
-* `True`, even though a required check is missing
 - `False`, because the restore test is missing
+* `True`, even though a required check is missing
 - `None`
 ```
 
@@ -95,9 +95,9 @@ Before you trust a one-in-ten estimate, look for evidence: how often similar fix
 
 ```quiz
 The direct fix's chance drops to `0.10`. What is its expected total now, and which option is cheaper on average?
-* `1.8`; the direct fix is cheaper
 - `3.0`; the staged fix is still cheaper
 - `1.8`; the staged fix is still cheaper
+* `1.8`; the direct fix is cheaper
 ```
 
 ```quiz
@@ -158,8 +158,8 @@ Now add `"license": True` to `REQUIRED`, and predict which cases gain a blocker.
 
 ```quiz
 Why does `blockers` compare `REQUIRED` with `checks.keys()` instead of relying on `all(checks.values())`?
-* `all()` can't see a check that was never recorded
 - `all()` is slower on dictionaries
+* `all()` can't see a check that was never recorded
 - `checks.keys()` sorts the names
 ```
 

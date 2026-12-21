@@ -97,9 +97,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>What does <code>Template("$$ $cost").substitute(cost=7)</code> return?</p>
-      <span class="opt" data-correct="1"><code>$ 7</code></span>
       <span class="opt"><code>$$ 7</code></span>
       <span class="opt"><code>7 7</code></span>
+      <span class="opt" data-correct="1"><code>$ 7</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -136,16 +136,16 @@ print(card.substitute(record))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>After <code>layout.format_map(record)</code> prints the fallback, is <code>"shelf" in record</code> true?</p>
-      <span class="opt" data-correct="1">No: <code>__missing__</code> returns a value but doesn't store the key</span>
       <span class="opt">Yes: <code>__missing__</code> adds the key</span>
+      <span class="opt" data-correct="1">No: <code>__missing__</code> returns a value but doesn't store the key</span>
       <span class="opt">It raises <code>KeyError</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>What does <code>Template("${title}s").substitute(title="Map")</code> return?</p>
-      <span class="opt" data-correct="1"><code>Maps</code></span>
       <span class="opt"><code>${Map}s</code></span>
       <span class="opt">It raises <code>KeyError</code> for <code>titles</code></span>
+      <span class="opt" data-correct="1"><code>Maps</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Test a strict card</h2>
@@ -157,17 +157,17 @@ print(card.substitute(record))</pre>
   </ul>
   <p>For a final card, check the required keys and values <strong>explicitly</strong> before you format anything, and raise <code>ValueError</code> with the field's name.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The fallback answers the lookup.">
       <p><code>data</code> is a <code>Preview</code> with only a title. What does <code>card.substitute(data)</code> do?</p>
-      <span class="opt" data-correct="1">Returns the card with <code>[shelf pending]</code>: the fallback answers the lookup</span>
+      <span class="opt" data-correct="1">Returns the card with <code>[shelf pending]</code></span>
       <span class="opt">Raises <code>KeyError</code> for <code>shelf</code></span>
       <span class="opt">Returns <code>Map at $shelf</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>Which call raises an error when <code>shelf</code> is missing from a plain dictionary?</p>
-      <span class="opt" data-correct="1"><code>card.substitute(record)</code></span>
       <span class="opt"><code>card.safe_substitute(record)</code></span>
+      <span class="opt" data-correct="1"><code>card.substitute(record)</code></span>
       <span class="opt">Neither of them</span>
       <div class="feedback"></div>
     </div>
@@ -198,11 +198,11 @@ print(records[2], "shelf" in records[2])</textarea>
   <p>Now add a fifth record, <code>{"title": "Map", "shelf": ""}</code>. Predict both results, and decide which check would stop it.</p>
   <h2>5 · Mappings and templates on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="Keyword expansion copies only stored entries.">
       <p>With a <code>Preview</code> object that has only a title, what does <code>layout.format(**data)</code> do?</p>
-      <span class="opt" data-correct="1">Raises <code>KeyError</code>: keyword expansion copies only stored entries</span>
       <span class="opt">Uses the <code>__missing__</code> fallback</span>
       <span class="opt">Prints the layout with <code>{shelf}</code> left in place</span>
+      <span class="opt" data-correct="1">Raises <code>KeyError</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -319,6 +319,10 @@ print(records[2], "shelf" in records[2])</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

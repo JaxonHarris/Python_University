@@ -99,8 +99,8 @@ print(working)</pre>
     <div class="q" data-q="q=1">
       <p><code>a = ["P"]</code>, then <code>b = a</code>, then <code>b.append("Q")</code>. What does <code>print(a)</code> show?</p>
       <span class="opt"><code>['P']</code>, because only <code>b</code> was changed</span>
-      <span class="opt" data-correct="1"><code>['P', 'Q']</code>, because <code>a</code> and <code>b</code> are arrows to the same list</span>
       <span class="opt">An error, because a list can't have two names</span>
+      <span class="opt" data-correct="1"><code>['P', 'Q']</code>, because <code>a</code> and <code>b</code> are arrows to the same list</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -127,18 +127,18 @@ print(working)</pre>
   </table>
   <p>A name followed by <code>=</code> moves an arrow. A dot method like <code>.append</code>, or an index assignment like <code>working[0] = ...</code>, changes the box.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="b = [&quot;Q&quot;] moved only b&#x27;s arrow.">
       <p><code>a = ["P"]</code>, <code>b = a</code>, <code>b = ["Q"]</code>. What does <code>print(a, b)</code> show?</p>
       <span class="opt"><code>['Q'] ['Q']</code></span>
-      <span class="opt" data-correct="1"><code>['P'] ['Q']</code>, because <code>b = ["Q"]</code> moved only <code>b</code>'s arrow</span>
+      <span class="opt" data-correct="1"><code>['P'] ['Q']</code></span>
       <span class="opt"><code>['P', 'Q'] ['Q']</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p><code>a = ["P", "R"]</code>, <code>b = a</code>, <code>b[0] = "Z"</code>. What does <code>print(a)</code> show?</p>
       <span class="opt"><code>['P', 'R']</code>, because index assignment builds a new list</span>
-      <span class="opt" data-correct="1"><code>['Z', 'R']</code>, because index assignment changes the shared box</span>
       <span class="opt">An error, because you can't assign to an index</span>
+      <span class="opt" data-correct="1"><code>['Z', 'R']</code>, because index assignment changes the shared box</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Preserve an earlier state with <code>.copy()</code></h2>
@@ -153,17 +153,17 @@ print(received)</pre>
   <p>Two other spellings build the same kind of copy: <code>list(received)</code> and <code>received[:]</code>. Use whichever reads best. This course uses <code>.copy()</code> because the name says what it does.</p>
   <p>A common mistake: <code>received = received.append("R4")</code>. <code>.append</code> changes the list in place and <strong>returns <code>None</code></strong> (Lesson 012: no <code>return</code>, so <code>None</code>). The assignment then moves <code>received</code>'s arrow to <code>None</code>, and the list is lost. If a list variable suddenly prints <code>None</code>, look for this line first.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why=".append returns None and the name was rebound to it.">
       <p><code>ids = ["A1"]</code>, then <code>ids = ids.append("A2")</code>. What does <code>print(ids)</code> show?</p>
+      <span class="opt" data-correct="1"><code>None</code></span>
       <span class="opt"><code>['A1', 'A2']</code></span>
-      <span class="opt" data-correct="1"><code>None</code>, because <code>.append</code> returns <code>None</code> and the name was rebound to it</span>
       <span class="opt"><code>['A1']</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p><code>log = ["T1", "T2"]</code>, <code>keep = log.copy()</code>, <code>log.append("T3")</code>. What is <code>len(keep)</code>?</p>
-      <span class="opt" data-correct="1"><code>2</code>, because <code>keep</code> is a separate outer list</span>
       <span class="opt"><code>3</code>, because the copy follows the original</span>
+      <span class="opt" data-correct="1"><code>2</code>, because <code>keep</code> is a separate outer list</span>
       <span class="opt"><code>0</code>, because <code>.copy()</code> makes an empty list</span>
       <div class="feedback"></div>
     </div>
@@ -180,13 +180,13 @@ print(earlier[0])</pre>
     <div class="q" data-q="q=7">
       <p><code>grid = [["x"], ["y"]]</code>, <code>snap = grid.copy()</code>, <code>grid[1].append("z")</code>. What does <code>print(snap[1])</code> show?</p>
       <span class="opt"><code>['y']</code>, because <code>snap</code> is a copy</span>
-      <span class="opt" data-correct="1"><code>['y', 'z']</code>, because both outer lists share the same inner list</span>
       <span class="opt">An error, because <code>snap[1]</code> doesn't exist</span>
+      <span class="opt" data-correct="1"><code>['y', 'z']</code>, because both outer lists share the same inner list</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=8">
+    <div class="q" data-q="q=8" data-why="Only grid&#x27;s outer slot was pointed at a new list.">
       <p>Same start, but the third line is <code>grid[1] = ["z"]</code>. What does <code>print(snap[1])</code> show now?</p>
-      <span class="opt" data-correct="1"><code>['y']</code>, because only <code>grid</code>'s outer slot was pointed at a new list</span>
+      <span class="opt" data-correct="1"><code>['y']</code></span>
       <span class="opt"><code>['z']</code></span>
       <span class="opt"><code>['y', 'z']</code></span>
       <div class="feedback"></div>
@@ -328,6 +328,10 @@ print(first is combined)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

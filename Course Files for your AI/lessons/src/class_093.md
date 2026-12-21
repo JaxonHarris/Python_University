@@ -42,15 +42,15 @@ Two separate controls limit exposure. Asking the reader for fewer fields reduces
 ```quiz
 The presenter copies the whole row and then removes `note`. Tomorrow the supplier adds `audit_tag`. What happens?
 - Nothing: `audit_tag` isn't a note, so the display ignores it
-- The presenter raises `KeyError` on the unknown field
 * `audit_tag` is copied into the public reply too
+- The presenter raises `KeyError` on the unknown field
 ```
 
 ```quiz
 Which reply breaks the contract even though its keys are exactly `branch` and `state`?
 - `{"branch": "Bay", "state": "closed"}`
-* `{"branch": "Bay", "state": "open, staff at lunch"}`
 - `{"branch": "Hill", "state": "open"}`
+* `{"branch": "Bay", "state": "open, staff at lunch"}`
 ```
 
 ## 2 · Predict the projection
@@ -82,16 +82,16 @@ The exact check `type(flag) is not bool` matters too: a source that sends `1` or
 
 ```quiz
 What does `sign("Bay", {"open": 1})` do?
-- Returns `{"branch": "Bay", "state": "open"}`, because `1` is truthy
 * Raises `ValueError("invalid flag")`: `type(1)` is `int`, not `bool`
+- Returns `{"branch": "Bay", "state": "open"}`, because `1` is truthy
 - Returns `{"branch": "Bay", "state": "closed"}`
 ```
 
 ```quiz
 `row = {"open": True, "hours": [9, 17]}` and `reply = {"hours": row["hours"]}`. After `reply["hours"].append(20)`, what is `row["hours"]`?
 - `[9, 17]`: the reply is a new dictionary
-- `[9, 17, 20, 20]`
 * `[9, 17, 20]`: both dictionaries hold the same list
+- `[9, 17, 20, 20]`
 ```
 
 ## 3 · Break a weak test
@@ -190,8 +190,8 @@ Now add `"note": row["note"]` to the dictionary that `sign` returns, and predict
 ```quiz
 Which test catches both an extra key and a bad value in the reply?
 - `assertIn("state", reply)`
-- `assertEqual(set(reply), {"branch", "state"})`
 * `assertEqual(reply, {"branch": "Bay", "state": "open"})`
+- `assertEqual(set(reply), {"branch", "state"})`
 ```
 
 | Code or idea | What it does |

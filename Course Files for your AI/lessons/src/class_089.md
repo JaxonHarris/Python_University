@@ -76,15 +76,16 @@ Prefer **immutable** values, such as a string ID. Copying a context copies the b
 ```quiz
 Two requests run as tasks on one event loop, and each stores its ID in a `threading.local()` object. Why can one log the other's ID?
 - Thread-local storage is cleared whenever a task awaits
-* Both tasks run on the same thread, so they share the same thread-local slot
 - `threading.local()` only works inside `asyncio.to_thread`
+* Both tasks run on the same thread
+? They share the same thread-local slot.
 ```
 
 ```quiz
 A task created by `asyncio.gather` calls `request_id.set("R1")`. What does the task that called `gather` see afterwards?
+* Its own earlier value: the child set the ID in its own copy of the context
 - `"R1"`, because all tasks share one context
 - Whichever ID was set last by any task
-* Its own earlier value: the child set the ID in its own copy of the context
 ```
 
 ## 2 · Restore an earlier value
@@ -171,8 +172,8 @@ A middleware layer sets the ID, then the application raises. Why keep the token 
 
 ```quiz
 A handler awaited directly calls `request_id.set("R3")` and returns without resetting. What does the caller's next `request_id.get()` return?
-- `"outside"`: the handler's context copy was thrown away
 * `"R3"`: a direct await runs in the caller's own context
+- `"outside"`: the handler's context copy was thrown away
 - It raises `LookupError` because the token was never used
 ```
 

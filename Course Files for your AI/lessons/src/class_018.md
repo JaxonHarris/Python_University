@@ -42,9 +42,9 @@ Each `\n` ends a record, so the file holds six lines: two Bay deliveries, a padd
 
 ```quiz
 How many lines does a `for raw in source:` loop see in `practice_loans.txt`?
-* 6, including the blank line
 - 5, because blank lines are skipped automatically
 - 7
+* 6, including the blank line
 ```
 
 ```quiz
@@ -90,16 +90,16 @@ Only a row that passes every guard reaches `int(text)`, so the conversion can't 
 
 ```quiz
 A row reads `"Oak|2|1\n"`. What is `len(raw.split("|"))`, and what happens to the row?
-* 3, so it's rejected before any field is used
 - 2, so Oak gets 2
+* 3, so it's rejected before any field is used
 - 3, but Oak still gets 2
 ```
 
 ```quiz
 Which of `"007"`, `"-2"`, `""` and `"1000"` pass `text.isdecimal() and len(text) <= 3`?
-* Only `"007"`
 - `"007"` and `"-2"`
 - `"007"` and `"1000"`
+* Only `"007"`
 ```
 
 ```quiz
@@ -126,16 +126,17 @@ Run the whole file twice and open the summary. Write mode (`"w"`) **erases and r
 
 ```quiz
 You run the three blocks twice. How many `Rejected|` lines does `practice_summary.txt` contain?
-* 1, because write mode replaces the file each run
 - 2, one per run
+* 1
 - 0
+? Write mode replaces the file each run.
 ```
 
 ```quiz
 What would append mode do on the second run?
 - Replace the file, like write mode
-* Add a second full copy of the summary after the first
 - Raise an error because the file exists
+* Add a second full copy of the summary after the first
 ```
 
 ## 4 · Worked example: one function, any batch

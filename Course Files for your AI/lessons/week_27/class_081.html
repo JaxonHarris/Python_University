@@ -94,18 +94,18 @@
   <p>The arguments form the <strong>key</strong>, so they must be <strong>hashable</strong>. Calling a cached function with a list raises <code>TypeError: unhashable type: 'list'</code>. A tuple of strings is a possible replacement, but only if the content and the order of the sequence fully define the calculation.</p>
   <p>A <strong>hit</strong> skips the function body entirely. That's the point for pure calculations, and a bug for functions whose job is to <strong>do</strong> something every time, such as printing a receipt or recording a checkout: the second call would silently do nothing.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="A list is unhashable, so it can&#x27;t be part of the key.">
       <p>A function decorated with <code>@lru_cache(maxsize=2)</code> is called as <code>label(["A", "B"])</code>. What happens?</p>
       <span class="opt">The list is converted to a tuple and cached</span>
-      <span class="opt" data-correct="1"><code>TypeError</code>: a list is unhashable, so it can't be part of the key</span>
       <span class="opt">The call works but is never cached</span>
+      <span class="opt" data-correct="1"><code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p><code>record_checkout(code)</code> writes one line to the desk log and is decorated with <code>@cache</code>. It is called twice with <code>"M7"</code>. How many log lines appear?</p>
+      <span class="opt" data-correct="1">One: the second call is a hit, so the body doesn't run</span>
       <span class="opt">Two, one per call</span>
       <span class="opt">None: cached functions never run</span>
-      <span class="opt" data-correct="1">One: the second call is a hit, so the body doesn't run</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Follow two available slots</h2>
@@ -161,11 +161,11 @@ print(label.cache_info().currsize)</pre>
       <span class="opt">A fresh generator, because generators are never cached</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The new revision is a different key.">
       <p>A branch keeps ID <code>A</code> but is renamed in a new catalog revision. Which cache key prevents a stale label?</p>
       <span class="opt"><code>(code,)</code>, with the cache made larger</span>
+      <span class="opt" data-correct="1"><code>(code, revision)</code></span>
       <span class="opt"><code>(code,)</code>, with <code>@cache</code> instead of <code>@lru_cache</code></span>
-      <span class="opt" data-correct="1"><code>(code, revision)</code>, so the new revision is a different key</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: capacity, freshness and a cached iterator</h2>
@@ -334,6 +334,10 @@ except TypeError as err:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

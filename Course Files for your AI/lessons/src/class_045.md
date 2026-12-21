@@ -36,16 +36,17 @@ So read `@frame("desk")` as an **expression**: Python calls `frame("desk")`, and
 
 ```quiz
 What does `frame("desk")` return?
-* A decorator: the function `decorate`
 - A wrapped title
+* A decorator
 - The string `"desk"`
+? The function `decorate`.
 ```
 
 ```quiz
 A function with a single `@frame("desk")` line is called three times. How many times does `apply desk` print?
-* Once, when the function is decorated
 - Three times, once per call
 - Never
+* Once, when the function is decorated
 ```
 
 ## 2 · Predict the trace
@@ -88,9 +89,10 @@ If `print(title(name="atlas"))` ran next, which lines would it print?
 
 ```quiz
 Which line prints first: `apply book` or `ready`?
-* `apply book`: decoration finishes before the program goes on
 - `ready`
+* `apply book`
 - They print on the same line
+? Decoration finishes before the program goes on.
 ```
 
 ## 3 · Move one layer
@@ -103,9 +105,9 @@ An inner wrapper runs only when the outer layer **calls** it. If the outer wrapp
 
 ```quiz
 With the two decorator lines swapped, what are the first four lines?
-* `make book`, `make desk`, `apply desk`, `apply book`
 - `make desk`, `make book`, `apply book`, `apply desk`
 - `make book`, `apply book`, `make desk`, `apply desk`
+* `make book`, `make desk`, `apply desk`, `apply book`
 ```
 
 ```quiz
@@ -177,9 +179,10 @@ Now change both lines to `@limit(4)`, and predict all four lines before you run 
 
 ```quiz
 In the Section 2 stack, whose result reaches the caller?
-* The desk wrapper's, because it's the outermost layer
 - The book wrapper's
+* The desk wrapper's
 - The original `title`'s
+? It's the outermost layer.
 ```
 
 | Layer | Code | When it runs |

@@ -77,8 +77,8 @@ Why is `appeal` reported as a gap even though its record says "pass"?
 ```quiz
 A teammate reruns only the appeal check on C, and it passes. What remains?
 - Nothing: every gap is closed
-- The appeal gap, because one rerun isn't enough
 * The fallback failure: the old reader still can't be relied on
+- The appeal gap, because one rerun isn't enough
 ```
 
 ## 3 · Challenge the runbook
@@ -95,15 +95,16 @@ Then name the signal that would show visitors are receiving useful service again
 ```quiz
 The static menu opens, but its desk link points at the failed reader. What should the rehearsal conclude?
 - The static menu is ready, because it opens
-* It is not yet independent: visitors could not reach the desk, so it needs a fix and a recheck
 - Restore the old reader instead, without checking it
+* It is not yet independent
+? Visitors could not reach the desk, so it needs a fix and a recheck.
 ```
 
 ```quiz
 Which signal best shows visitors are receiving useful service again?
+* Synthetic cases reach the expected page or the desk option, with none sent to a wrong branch
 - The candidate's error log has stopped growing
 - The service lead has approved the static menu
-* Synthetic cases reach the expected page or the desk option, with none sent to a wrong branch
 ```
 
 ## 4 · Worked example: the same evidence, two versions
@@ -147,8 +148,8 @@ Now set the fallback record to `("B", "pass")`, and predict the C line before yo
 ```quiz
 An active trial has a confirmed scope failure, and the only fallback pass was observed on B. What should you recommend?
 - Restore the old reader, because its fallback test passed
-- Hold the proposal and keep collecting evidence
 * Contain exposure and escalate: restoration is unverified, so the lead must choose a checked alternative
+- Hold the proposal and keep collecting evidence
 ```
 
 | Situation | Exposure | Recommendation for the human lead |

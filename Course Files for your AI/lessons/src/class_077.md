@@ -47,15 +47,15 @@ So the MRO is `Copy, Branch, Reviewed, Receipt, object`. If at some step **no** 
 ```quiz
 `A` and `B` both inherit `Root`, and `class C(A, B)`. What is the MRO of `C`?
 - `C, A, Root, B, Root, object`
-- `C, A, Root, B, object`
 * `C, A, B, Root, object`
+- `C, A, Root, B, object`
 ```
 
 ```quiz
 In step 2 above, why can't `Receipt` be taken yet?
-* It still appears after `Reviewed` in `Reviewed`'s own MRO
 - `Receipt` has no `render` method
 - `object` must always come before `Receipt`
+* It still appears after `Reviewed` in `Reviewed`'s own MRO
 ```
 
 ## 2 · Trace a diamond
@@ -89,16 +89,16 @@ That's what **cooperative** means: each `render` adds its own part and delegates
 
 ```quiz
 Inside `Branch.render`, which class does `super().render()` reach when the instance is a `Copy`?
-- `Receipt`, the base written in `class Branch(Receipt)`
 * `Reviewed`, the class after `Branch` in `Copy`'s MRO
+- `Receipt`, the base written in `class Branch(Receipt)`
 - `Copy`, because the instance is a `Copy`
 ```
 
 ```quiz
 What does `Reviewed().render()` return?
 - `checked Bay receipt`
-- `Bay checked receipt`
 * `checked receipt`
+- `Bay checked receipt`
 ```
 
 ## 3 · Diagnose a lost step, and two failed classes
@@ -167,8 +167,8 @@ Both failures are `TypeError`, so read the message: one is about the **order of 
 ```quiz
 `StampMeta` and `AuditMeta` both inherit directly from `type`. Can Python combine `Stamped` and `Audited` on its own?
 - Yes: it uses `type`, their common ancestor
-* No: no candidate is a subclass of both metaclasses
 - Yes, but only if the bases are written in alphabetical order
+* No: no candidate is a subclass of both metaclasses
 ```
 
 ## 4 · Worked example: flip the bases, then skip a step
@@ -218,8 +218,8 @@ Now change `Hasty` to use `super().render()`, and predict the last line.
 
 ```quiz
 Inside `A.render`, `super().render()` is called on an instance of `C(A, B)`, where `A` and `B` both inherit `Root`. Which class is searched next? What about on a plain `A` instance?
-- `Root` both times: `A` inherits `Root`
 * `B` for the `C` instance, `Root` for the `A` instance
+- `Root` both times: `A` inherits `Root`
 - `B` both times: `B` comes after `A`
 ```
 

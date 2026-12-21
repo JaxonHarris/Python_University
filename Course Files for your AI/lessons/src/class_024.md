@@ -39,8 +39,8 @@ A prefix of length 3 of `[3, 5, 9]` ends at which index?
 
 ```quiz
 What is the total of a prefix of length 0?
-* 0, the base case
 - 3, the first value
+* 0, the base case
 - It can't be computed
 ```
 
@@ -65,9 +65,9 @@ Each call has its **own** local `n`; the calls don't share one. Returning a valu
 
 ```quiz
 In `prefix_total(books, 3)`, which call returns first?
-* The call with `n` equal to 0
 - The call with `n` equal to 3
 - The call with `n` equal to 1
+* The call with `n` equal to 0
 ```
 
 ```quiz
@@ -98,16 +98,17 @@ On paper only, imagine passing `n` unchanged: `trace(n)` instead of `trace(n - 1
 
 ```quiz
 What would `print(trace(0))` show?
-* `enter 0`, then `0`
 - Nothing at all
+* `enter 0`, then `0`
 - `enter 0`, `leave 0`, then `0`
 ```
 
 ```quiz
 What happens if the recursive line calls `trace(n)` instead of `trace(n - 1)`?
-* No call reaches the base case, so Python raises `RecursionError`
 - It prints `enter 2` once and stops
 - It returns 0 at once
+* No call reaches the base case
+? Python raises `RecursionError`.
 ```
 
 ## 4 · Worked example: watch the chain grow and shrink

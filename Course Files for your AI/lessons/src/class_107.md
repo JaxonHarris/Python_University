@@ -37,16 +37,16 @@ The rule has four steps:
 
 ```quiz
 What does an overall deadline limit that a per-attempt timeout does not?
-* The total time across every attempt, pause and bit of local work
 - Only the length of the first call
+* The total time across every attempt, pause and bit of local work
 - The number of retries
 ```
 
 ```quiz
 Why measure elapsed time with `time.monotonic_ns()` instead of the wall-clock time?
-* Its readings never run backward when the system clock is changed
 - It always reports the correct time of day
 - It returns milliseconds, which match the budget
+* Its readings never run backward when the system clock is changed
 ```
 
 ## 2 · Check both edges
@@ -78,9 +78,10 @@ What does the second pair, `(1150, 1201)`, print?
 
 ```quiz
 The third pair finishes at 1200, which is not after the deadline. Why does it print `skip`?
-* The start leaves zero milliseconds, so no new attempt begins
 - 1200 is later than the deadline
+* The start leaves zero milliseconds
 - The loop stops after two usable replies
+? No new attempt begins.
 ```
 
 ## 3 · Budget the pause
@@ -93,9 +94,9 @@ Trace pauses of 0, 20 and 70 after a 130-millisecond first attempt on a 200-mill
 
 ```quiz
 On the 200 ms budget, the first read used 130 ms and the pause used 20 ms. What allowance goes to the second read?
-* 50 ms
 - 70 ms
 - 200 ms
+* 50 ms
 ```
 
 ```quiz
@@ -147,8 +148,8 @@ Now change the cap from `130` to `100` in all three calls and predict all three 
 
 ```quiz
 A 200 ms budget has spent 120 ms on a read and 25 ms on a pause. What remains?
-* 55 ms
 - 80 ms
+* 55 ms
 - 175 ms
 ```
 

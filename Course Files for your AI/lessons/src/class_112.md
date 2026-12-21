@@ -36,16 +36,17 @@ An **alert** directs attention to a symptom. Its presence alone cannot tell you 
 
 ```quiz
 Labels are reader version (`old`, `new`) and outcome (`ok`, `timeout`, `rejected`). How many distinct label combinations can occur?
-* Six
 - Five
+* Six
 - Three
 ```
 
 ```quiz
 Why keep a unique request token out of the metric labels?
-* Each request could create its own series, so the number of series would grow without bound
 - Counter cannot store strings as part of a key
 - A token would make the failure fraction larger
+* Each request could create its own series
+? The number of series would grow without bound.
 ```
 
 ## 2 · Compare counts with rates
@@ -79,9 +80,10 @@ Which has the higher bad fraction, six of 120 or three of 30?
 
 ```quiz
 In the sample above, what is `counts["old", "rejected"]`?
-* `0`, because a Counter returns zero for a missing key
 - A `KeyError`
+* `0`
 - `None`
+? A Counter returns zero for a missing key.
 ```
 
 ## 3 · Define an alert
@@ -147,8 +149,8 @@ Now remove one `("new", "ok")` row, so the new reader has 15 successes. Predict 
 
 ```quiz
 The new reader crosses the alert. What does that establish?
-* A symptom worth investigating, not its cause
 - That the new parser is defective
+* A symptom worth investigating, not its cause
 - That the old reader should be removed
 ```
 

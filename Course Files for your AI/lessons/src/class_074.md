@@ -43,15 +43,15 @@ Python decides at compile time which names are local. An **assignment** to a nam
 ```quiz
 A module sets `zone = "main"`. A function `def f(): zone = "desk"` is called once. What is the module's `zone` afterwards?
 - `"desk"`: the function changed it
-* `"main"`: the assignment created a new local inside `f`
 - `UnboundLocalError` is raised during the call
+* `"main"`: the assignment created a new local inside `f`
 ```
 
 ```quiz
 Which scope is searched right after the local scope of a nested function?
+* The scope of the function it was written inside
 - The global scope of the module
 - The scope of whichever function called it
-* The scope of the function it was written inside
 ```
 
 ## 2 · Trace three bindings
@@ -102,7 +102,8 @@ The same failure appears with globals. A function that does `total = total + 1` 
 With `print(zone)` inserted before `zone = "desk"` in `show`, what happens when `show()` runs?
 - It prints `annex`, then assigns `desk`
 - It prints `main`, the global value
-* It raises `UnboundLocalError`, because `zone` is local throughout `show`
+* It raises `UnboundLocalError`
+? `zone` is local throughout `show`.
 ```
 
 ```quiz
@@ -190,8 +191,8 @@ Imports can also collide. If two modules each provide `render`, then `from label
 ```quiz
 After `from labels import *` and then `from receipts import *`, and both define `render`, which `render` is bound?
 - The one from `labels`, because it was imported first
-- Python raises `ImportError` for the duplicate name
 * The one from `receipts`: the later import rebinds the name
+- Python raises `ImportError` for the duplicate name
 ```
 
 | Code | What it does |

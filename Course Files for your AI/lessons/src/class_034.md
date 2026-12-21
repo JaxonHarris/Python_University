@@ -36,9 +36,9 @@ Annotations communicate expectations to readers, and to optional checking tools 
 
 ```quiz
 How do you read `dict[str, int]`?
-* A dictionary with string keys and integer values
 - A list holding a string and an integer
 - A string that contains a dictionary
+* A dictionary with string keys and integer values
 ```
 
 ```quiz
@@ -71,16 +71,17 @@ Notice what the hint `list[list[str]]` allows: any number of strings in each row
 
 ```quiz
 What does `branch_totals([["Bay", "4"], ["Hill", "1"], ["Bay", "0"]])` return?
-* `{'Bay': 4, 'Hill': 1}`
 - `{'Bay': 0, 'Hill': 1}`
+* `{'Bay': 4, 'Hill': 1}`
 - `{'Bay': '40', 'Hill': '1'}`
 ```
 
 ```quiz
 What happens with the row `["Hill", "2", "extra"]`?
-* `ValueError`, because the row can't unpack into two names
 - The hint rejects it before the function runs
 - `"extra"` is ignored
+* `ValueError`
+? The row can't unpack into two names.
 ```
 
 ## 3 · Challenge a promise
@@ -105,9 +106,10 @@ What does `twice("ab")` return?
 
 ```quiz
 `count: int` is a hint on a parameter. What does it do while the program runs?
-* Nothing: it documents the expectation, and Python doesn't check it
 - Converts the argument to an `int`
+* Nothing
 - Raises `TypeError` for a string
+? It documents the expectation, and Python doesn't check it.
 ```
 
 ## 4 · Worked example: a hint, a conversion and a check
@@ -148,9 +150,10 @@ Now add the call `add_count(totals, "Lake", 2)`, passing a number instead of tex
 
 ```quiz
 A function is hinted `-> int`, but one path through it ends without a `return`. What does that path give back?
-* `None`: the hint doesn't change what the code does
 - `0`
 - A `TypeError` raised by the hint
+* `None`
+? The hint doesn't change what the code does.
 ```
 
 | Job | Done by | Example |

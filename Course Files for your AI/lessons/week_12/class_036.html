@@ -97,16 +97,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>A row's quantity is <code>"0"</code>. Under these rules, what happens to it?</p>
-      <span class="opt" data-correct="1">It's valid: it adds 0, and its title appears in the ranking</span>
       <span class="opt">It's rejected, because zero isn't positive</span>
+      <span class="opt" data-correct="1">It's valid: it adds 0, and its title appears in the ranking</span>
       <span class="opt">It's skipped without being counted anywhere</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Titles Z and A both total 3, and Z's first valid row came first. Which is ranked first?</p>
-      <span class="opt" data-correct="1">Z</span>
       <span class="opt">A, because it comes first alphabetically</span>
       <span class="opt">Either one; the rules don't say</span>
+      <span class="opt" data-correct="1">Z</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Work through one batch</h2>
@@ -140,8 +140,8 @@ print(ranking(batch))</pre>
     </div>
     <div class="q" data-q="q=4">
       <p>In <code>ranking</code>, what does <code>continue</code> do after a rejection?</p>
-      <span class="opt" data-correct="1">Skips the rest of this pass and moves on to the next row</span>
       <span class="opt">Ends the loop</span>
+      <span class="opt" data-correct="1">Skips the rest of this pass and moves on to the next row</span>
       <span class="opt">Tries the same row again</span>
       <div class="feedback"></div>
     </div>
@@ -151,14 +151,14 @@ print(ranking(batch))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>With the first Z count changed to <code>"-2"</code>, what does <code>ranking</code> return?</p>
-      <span class="opt" data-correct="1"><code>([('A', 3), ('Z', 1)], 2)</code></span>
       <span class="opt"><code>([('Z', 1), ('A', 3)], 2)</code></span>
       <span class="opt"><code>([('Z', 3), ('A', 3)], 1)</code></span>
+      <span class="opt" data-correct="1"><code>([('A', 3), ('Z', 1)], 2)</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The right rule puts Z first, the wrong one A.">
       <p>Which batch would catch a report that breaks ties alphabetically?</p>
-      <span class="opt" data-correct="1"><code>[["Z", "2"], ["A", "2"]]</code>: the right rule puts Z first, the wrong one A</span>
+      <span class="opt" data-correct="1"><code>[["Z", "2"], ["A", "2"]]</code></span>
       <span class="opt"><code>[["A", "2"], ["Z", "2"]]</code></span>
       <span class="opt"><code>[["A", "1"], ["Z", "2"]]</code></span>
       <div class="feedback"></div>
@@ -198,8 +198,8 @@ print(ranking([["K", "0"], ["M", "?"], ["M", "-4"]]))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Which earlier skills keep Z ahead of A when both total 3?</p>
-      <span class="opt" data-correct="1">A stable sort, from Lesson 023, plus the dictionary's insertion order</span>
       <span class="opt">Binary search, from Lesson 020</span>
+      <span class="opt" data-correct="1">A stable sort, from Lesson 023, plus the dictionary's insertion order</span>
       <span class="opt">Type hints, from Lesson 034</span>
       <div class="feedback"></div>
     </div>
@@ -319,6 +319,10 @@ print(ranking([["K", "0"], ["M", "?"], ["M", "-4"]]))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

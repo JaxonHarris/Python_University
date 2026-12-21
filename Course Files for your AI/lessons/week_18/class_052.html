@@ -103,8 +103,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p>What does the <code>!r</code> in <code>{title!r}</code> do?</p>
-      <span class="opt" data-correct="1">Inserts <code>repr(title)</code>, which shows quotes and hidden characters</span>
       <span class="opt">Right-aligns the title</span>
+      <span class="opt" data-correct="1">Inserts <code>repr(title)</code>, which shows quotes and hidden characters</span>
       <span class="opt">Rounds the title to a precision</span>
       <div class="feedback"></div>
     </div>
@@ -125,16 +125,16 @@ print(items[1][0], items[1][2])</pre>
   </ul>
   <p>The final line prints <code>River Atlas 12.375</code>. Clipping the title and rounding the length changed only the text of the row; the tuple still holds the original values.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="The width is a minimum, so four digits appear.">
       <p>What does <code>print(f"{1082:03d}")</code> display?</p>
-      <span class="opt" data-correct="1"><code>1082</code>: the width is a minimum, so four digits appear</span>
       <span class="opt"><code>082</code></span>
       <span class="opt"><code>108</code></span>
+      <span class="opt" data-correct="1"><code>1082</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="Formatting builds a new string.">
       <p>After <code>print(f"{3.5:.2f}")</code> shows <code>3.50</code>, what is the stored value?</p>
-      <span class="opt" data-correct="1">Still the float <code>3.5</code>: formatting builds a new string</span>
+      <span class="opt" data-correct="1">Still the float <code>3.5</code></span>
       <span class="opt">The string <code>"3.50"</code></span>
       <span class="opt">The float <code>3.50</code>, now with two decimal places</span>
       <div class="feedback"></div>
@@ -149,16 +149,16 @@ print(items[1][0], items[1][2])</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>Which layout makes the trailing space in <code>"Map "</code> impossible to see?</p>
-      <span class="opt" data-correct="1"><code>{title:^12}</code>, centered</span>
       <span class="opt"><code>{title!r}</code></span>
+      <span class="opt" data-correct="1"><code>{title:^12}</code>, centered</span>
       <span class="opt"><code>{title:&gt;8}</code>, right-aligned</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The width is only a minimum.">
       <p>With no precision, what does <code>f"|{'River Atlas':&gt;8}|"</code> display?</p>
-      <span class="opt" data-correct="1"><code>|River Atlas|</code>: the width is only a minimum</span>
       <span class="opt"><code>|River At|</code></span>
       <span class="opt"><code>|Atlas|</code></span>
+      <span class="opt" data-correct="1"><code>|River Atlas|</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: four layouts, two titles, one record</h2>
@@ -302,6 +302,10 @@ print(type(shown).__name__, shown, length)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

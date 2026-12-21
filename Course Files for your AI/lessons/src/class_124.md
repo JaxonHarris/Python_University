@@ -37,16 +37,17 @@ A **baseline** is a simple approach against which you compare a proposed change.
 
 ```quiz
 Which of these decisions belongs inside the router's boundary?
+* Which public page, hours or location, to suggest for a menu choice
 - Whether a visitor may borrow a reference book
 - Whether a hold can be placed on a waitlisted title
-* Which public page, hours or location, to suggest for a menu choice
 ```
 
 ```quiz
 Why keep the fixed menu even if a learned model is proposed later?
 - A fixed menu can never send a visitor to the desk
-* It is a baseline: both versions are measured on the same labeled cases before any change
+* It is a baseline
 - A learned model is not allowed to read menu choices
+? Both versions are measured on the same labeled cases before any change.
 ```
 
 ## 2 · Give the menu a contract
@@ -78,9 +79,10 @@ What does `choose("renew")` return?
 
 ```quiz
 After `choose` returns `"DESK"`, what has happened?
+* Nothing yet
 - A staff member has been sent the visitor's request
-* Nothing yet: the label tells the interface to offer the desk option
 - The visitor's reservation has been queued for a change
+? The label tells the interface to offer the desk option.
 ```
 
 ## 3 · Diagnose a misleading count
@@ -95,8 +97,8 @@ Now consider a team that counts every desk referral as a failure. The easiest wa
 
 ```quiz
 A router sends 8 of 10 cases to a page. What else must you know to judge it?
-* How many of those 8 matched an independently chosen expected destination
 - How fast the page loaded for each visitor
+* How many of those 8 matched an independently chosen expected destination
 - How many pages the library website has in total
 ```
 

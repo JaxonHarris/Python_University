@@ -96,16 +96,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>What is the metaclass of an ordinary class such as <code>class Label:</code>?</p>
-      <span class="opt" data-correct="1"><code>type</code></span>
       <span class="opt"><code>object</code></span>
+      <span class="opt" data-correct="1"><code>type</code></span>
       <span class="opt">It has none</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which class keyword does Python keep for itself, so that no hook receives it?</p>
-      <span class="opt" data-correct="1"><code>metaclass=</code></span>
       <span class="opt"><code>edition=</code></span>
       <span class="opt"><code>branch=</code></span>
+      <span class="opt" data-correct="1"><code>metaclass=</code></span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Stamp the namespace</h2>
@@ -137,10 +137,10 @@ print(type(Card).__name__, Card().branch)</pre>
       <span class="opt">Between <code>hook 2</code> and <code>after Card</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="Card has no stamp yet when the hook runs.">
       <p>What happens if <code>Stamp</code> writes <code>namespace["stamp"] = edition</code> after its <code>super().__new__(...)</code> call instead of before it?</p>
-      <span class="opt" data-correct="1">The hook fails with <code>AttributeError</code>: <code>Card</code> has no <code>stamp</code> yet when the hook runs</span>
       <span class="opt"><code>hook 2</code> prints, slightly later</span>
+      <span class="opt" data-correct="1">The hook fails with <code>AttributeError</code></span>
       <span class="opt"><code>hook None</code> prints</span>
       <div class="feedback"></div>
     </div>
@@ -149,9 +149,9 @@ print(type(Card).__name__, Card().branch)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>With <code>stamp = 9</code> in the body, which lines print before the error?</p>
-      <span class="opt" data-correct="1"><code>body</code> and <code>before Card</code></span>
       <span class="opt"><code>body</code>, <code>before Card</code> and <code>hook 9</code></span>
       <span class="opt">None</span>
+      <span class="opt" data-correct="1"><code>body</code> and <code>before Card</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -195,8 +195,8 @@ print(issubclass(Stamp, type), isinstance(Mini, type))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Why does <code>Stamp.__new__</code> check the namespace before calling <code>super().__new__</code>?</p>
-      <span class="opt" data-correct="1">So a bad class is rejected before <code>type</code> builds it and runs the parent hooks</span>
       <span class="opt">Because <code>type.__new__</code> empties the namespace</span>
+      <span class="opt" data-correct="1">So a bad class is rejected before <code>type</code> builds it and runs the parent hooks</span>
       <span class="opt">Because <code>__new__</code> can't raise an error after delegating</span>
       <div class="feedback"></div>
     </div>
@@ -313,6 +313,10 @@ print(issubclass(Stamp, type), isinstance(Mini, type))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

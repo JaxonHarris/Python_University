@@ -94,8 +94,9 @@ What does the list comprehension print for `{"version": 1, "free": None}`?
 ```quiz
 Why is `if row.get("free"):` insufficient for a required count?
 - `get` raises `KeyError` for a missing field
-* Zero and absence both fail a truth test, so a full branch looks like a missing count
 - It accepts `0` but rejects `None`
+* Zero and absence both fail a truth test
+? A full branch looks like a missing count.
 ```
 
 ## 3 · Trace the failure path
@@ -112,9 +113,9 @@ If a rejected record reaches the sign, show **unknown** through the existing pub
 
 ```quiz
 What does `required({"version": 3, "free": 1})` do?
+* Raises `unsupported version`
 - Returns `("free",)`, because the row has `free`
 - Raises `missing or invalid tag`
-* Raises `unsupported version`
 ```
 
 ```quiz

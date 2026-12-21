@@ -59,8 +59,8 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     </div>
     <div class="q">
       <p>A traceback lists <code>import_rows</code>, then <code>parse</code>, then <code>convert</code>. In which function did the error arise?</p>
-      <span class="opt"><code>convert</code>, the last frame listed</span>
       <span class="opt"><code>import_rows</code>, the first frame listed</span>
+      <span class="opt"><code>convert</code>, the last frame listed</span>
       <span class="opt">Whichever function contains the <code>try</code> statement</span>
       
     </div>
@@ -85,14 +85,14 @@ print(import_one({"copies": " 4 "}))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Why doesn't <code>int</code> appear in the frame list?</p>
-      <span class="opt">It's a built-in written in C, so it adds no Python function frame</span>
       <span class="opt"><code>extract_tb</code> hides functions from the standard library</span>
       <span class="opt"><code>int</code> succeeded, so it isn't part of the failure</span>
+      <span class="opt">It's a built-in written in C, so it adds no Python function frame</span>
       
     </div>
     <div class="q">
       <p><code>import_one</code> catches the <code>ValueError</code> and returns <code>None</code>. Why would nobody see the usual traceback printout?</p>
-      <span class="opt">The error was handled, so it never reaches the top level, where Python prints unhandled tracebacks</span>
+      <span class="opt">The error was handled</span>
       <span class="opt"><code>extract_tb</code> deletes the traceback after reading it</span>
       <span class="opt"><code>ValueError</code> never produces a traceback</span>
       
@@ -129,8 +129,8 @@ import_one({&quot;copies&quot;: &quot;  &quot;, &quot;patron&quot;: &quot;P-1047
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>The last frame is <code>to_count</code>, but the fix goes in <code>parse_row</code>. What evidence supports that?</p>
-      <span class="opt">The contract makes <code>parse_row</code> responsible for rejecting blank fields before it calls <code>to_count</code></span>
       <span class="opt">The last frame in a traceback is never the one to repair</span>
+      <span class="opt">The contract makes <code>parse_row</code> responsible for rejecting blank fields before it calls <code>to_count</code></span>
       <span class="opt"><code>to_count</code> is too short to contain a bug</span>
       
     </div>
@@ -164,9 +164,9 @@ for copies in [&quot;  &quot;, &quot; 4x &quot;, &quot; 0 &quot;, &quot; 4 &quot
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>After the guard, what frame list does a blank field produce?</p>
-      <span class="opt"><code>['import_one', 'parse_row']</code></span>
       <span class="opt"><code>['import_one', 'parse_row', 'to_count']</code></span>
       <span class="opt"><code>['parse_row']</code></span>
+      <span class="opt"><code>['import_one', 'parse_row']</code></span>
       
     </div>
   <table>

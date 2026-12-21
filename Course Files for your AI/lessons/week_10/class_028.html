@@ -98,8 +98,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p>A kit keeps a list of its parts. Which design fits?</p>
-      <span class="opt" data-correct="1">Composition: give the kit a <code>parts</code> attribute that holds a list</span>
       <span class="opt">Inheritance: make the kit a subclass of <code>list</code></span>
+      <span class="opt" data-correct="1">Composition: give the kit a <code>parts</code> attribute that holds a list</span>
       <span class="opt">Neither: keep every kit's parts in one shared list</span>
       <div class="feedback"></div>
     </div>
@@ -124,9 +124,9 @@ for item in [Item("B4"), Kit("K2", 3)]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>For <code>Kit("K2", 3).ticket()</code>, where does Python find <code>ticket</code>?</p>
-      <span class="opt" data-correct="1">On <code>Item</code>: <code>Kit</code> inherits it</span>
       <span class="opt">On <code>Kit</code></span>
       <span class="opt">Nowhere, so it raises <code>AttributeError</code></span>
+      <span class="opt" data-correct="1">On <code>Item</code>: <code>Kit</code> inherits it</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -142,16 +142,16 @@ for item in [Item("B4"), Kit("K2", 3)]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>If <code>Kit.__init__</code> left out <code>super().__init__(tag)</code>, when would the error appear?</p>
-      <span class="opt" data-correct="1">When <code>label</code> reads <code>self.tag</code>, as the ticket is printed</span>
       <span class="opt">As soon as <code>class Kit(Item):</code> is defined</span>
+      <span class="opt" data-correct="1">When <code>label</code> reads <code>self.tag</code>, as the ticket is printed</span>
       <span class="opt">Never: Python runs <code>Item.__init__</code> anyway</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="It needs the base class&#x27;s arguments.">
       <p>A subclass defines no <code>__init__</code> of its own. What runs when you create one?</p>
-      <span class="opt" data-correct="1">The base class's <code>__init__</code>, so it needs the base class's arguments</span>
       <span class="opt">No initializer at all</span>
       <span class="opt">Python raises <code>TypeError</code> straight away</span>
+      <span class="opt" data-correct="1">The base class's <code>__init__</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: which version runs?</h2>
@@ -311,6 +311,10 @@ for item in [Item("B4"), Kit("K2", 3), Laptop("L1")]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

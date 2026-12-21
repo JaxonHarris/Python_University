@@ -64,13 +64,13 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
       <p><code>g</code> was just created from a generator function that starts with <code>value = yield 0</code>. What does <code>g.send(4)</code> do?</p>
       <span class="opt">Runs to the first <code>yield</code>, stores 4 in <code>value</code>, and returns 0</span>
       <span class="opt">Returns 4</span>
-      <span class="opt">Raises <code>TypeError</code>: no <code>yield</code> is paused yet to receive the 4</span>
+      <span class="opt">Raises <code>TypeError</code></span>
       
     </div>
     <div class="q">
       <p>A primed generator is paused at <code>amount = yield total</code>, with <code>total</code> equal to 5. The caller runs <code>g.send(2)</code>. What is assigned to <code>amount</code>, and when?</p>
-      <span class="opt">5, as soon as <code>yield total</code> ran</span>
       <span class="opt">2, when <code>send</code> resumes the generator</span>
+      <span class="opt">5, as soon as <code>yield total</code> ran</span>
       <span class="opt"><code>None</code>, because <code>send</code> only works with <code>next</code></span>
       
     </div>
@@ -114,15 +114,15 @@ g.close()</pre>
     <div class="q">
       <p>What does <code>g.throw(ValueError("reset"))</code> return in the trace above?</p>
       <span class="opt">The <code>ValueError</code> object</span>
-      <span class="opt"><code>3</code>, the total before the reset</span>
       <span class="opt"><code>0</code>, the value <code>counter</code> yields after handling the exception</span>
+      <span class="opt"><code>3</code>, the total before the reset</span>
       
     </div>
     <div class="q">
       <p>When <code>counter</code> executes <code>return total</code>, where does the <code>2</code> go?</p>
-      <span class="opt">It becomes the value of <code>yield from counter()</code>, so <code>final</code> is <code>2</code></span>
       <span class="opt">The caller's <code>send(None)</code> returns <code>2</code> directly</span>
       <span class="opt">It's lost: a generator's return value is always ignored</span>
+      <span class="opt">It becomes the value of <code>yield from counter()</code>, so <code>final</code> is <code>2</code></span>
       
     </div>
   <h2>3 · Follow a different ending</h2>
@@ -132,16 +132,16 @@ g.close()</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>A fresh <code>desk</code> is primed, sent <code>3</code>, then closed. Which of these appears?</p>
-      <span class="opt"><code>('final', 3)</code> and then <code>counter closed</code></span>
       <span class="opt"><code>counter closed</code> only</span>
+      <span class="opt"><code>('final', 3)</code> and then <code>counter closed</code></span>
       <span class="opt">Nothing: <code>close</code> skips <code>finally</code> blocks</span>
       
     </div>
     <div class="q">
       <p>A generator's <code>finally</code> block contains <code>yield "bye"</code>. What happens when the paused generator is closed?</p>
       <span class="opt"><code>close()</code> returns <code>"bye"</code></span>
+      <span class="opt"><code>close()</code> raises <code>RuntimeError</code></span>
       <span class="opt">The <code>yield</code> is skipped and the generator closes quietly</span>
-      <span class="opt"><code>close()</code> raises <code>RuntimeError</code>, because the generator ignored <code>GeneratorExit</code></span>
       
     </div>
   <h2>4 · Worked example: one shift, two counts</h2>
@@ -180,8 +180,8 @@ print(&quot;done&quot;, g.gi_frame is None)</pre>
     <div class="q">
       <p>In the desk contract, why does <code>next(g)</code> on a primed generator finish the count?</p>
       <span class="opt"><code>next</code> always closes a generator</span>
-      <span class="opt"><code>next(g)</code> is the same as <code>g.send(None)</code>, and <code>None</code> is this contract's finish signal</span>
       <span class="opt"><code>next</code> skips the <code>yield</code> and runs <code>return</code></span>
+      <span class="opt"><code>next(g)</code> is the same as <code>g.send(None)</code>, and <code>None</code> is this contract's finish signal</span>
       
     </div>
   <table>

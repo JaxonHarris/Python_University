@@ -97,16 +97,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>What does <code>type("Label", (), {})</code> return?</p>
-      <span class="opt" data-correct="1">A new class named <code>Label</code>, with <code>object</code> as its only base</span>
       <span class="opt">The string <code>"Label"</code></span>
+      <span class="opt" data-correct="1">A new class named <code>Label</code>, with <code>object</code> as its only base</span>
       <span class="opt">An instance of a class named <code>Label</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p><code>ticket</code> was made by calling a class. What does <code>type(ticket)</code> return?</p>
-      <span class="opt" data-correct="1">That class</span>
       <span class="opt">A new copy of that class</span>
       <span class="opt">The class's name, as a string</span>
+      <span class="opt" data-correct="1">That class</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Make a branch label</h2>
@@ -126,17 +126,17 @@ print(EastLabel.branch)</pre>
   <p>The <code>type</code> line makes a class, and nothing else: no label exists yet. <code>EastLabel("M7")</code> makes the first label. <code>EastLabel</code> has no initializer of its own, so Python finds <code>Label.__init__</code> through the bases, and it sets <code>code</code> on the new instance. <code>ticket.show</code> finds <code>render</code> in the class and binds <code>ticket</code> as <code>self</code>, so <code>self.branch</code> comes from the class and <code>self.code</code> from the instance.</p>
   <p>Both identity checks print <code>True</code>: <code>ticket</code> is an <code>EastLabel</code>, and <code>EastLabel</code> is itself an object whose type is <code>type</code>. The last line still prints <code>East</code> after the dictionary entry changes, because <code>type</code> <strong>copied</strong> the namespace into the new class. The copy is shallow: a list stored in <code>fields</code> would still be shared by the dictionary and the class.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="The class kept its own copy of the namespace.">
       <p>After <code>fields["branch"] = "West"</code>, what would <code>ticket.show()</code> return?</p>
-      <span class="opt" data-correct="1"><code>East M7</code>: the class kept its own copy of the namespace</span>
+      <span class="opt" data-correct="1"><code>East M7</code></span>
       <span class="opt"><code>West M7</code></span>
       <span class="opt">An <code>AttributeError</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="ticket has no branch of its own.">
       <p>When <code>ticket.show()</code> runs, where does <code>render</code> find <code>self.branch</code>?</p>
-      <span class="opt" data-correct="1">On the class: <code>ticket</code> has no <code>branch</code> of its own</span>
       <span class="opt">On the instance, set by <code>__init__</code></span>
+      <span class="opt" data-correct="1">On the class</span>
       <span class="opt">In the <code>fields</code> dictionary, read again at each call</span>
       <div class="feedback"></div>
     </div>
@@ -146,9 +146,9 @@ print(EastLabel.branch)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>Without the comma, what is <code>(Label)</code>?</p>
-      <span class="opt" data-correct="1">The class <code>Label</code> itself, inside grouping parentheses</span>
       <span class="opt">A tuple holding <code>Label</code></span>
       <span class="opt">An empty tuple</span>
+      <span class="opt" data-correct="1">The class <code>Label</code> itself, inside grouping parentheses</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -189,8 +189,8 @@ print(made[0] is made[1], issubclass(made[2], Label))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Which call creates a class instead of reporting one?</p>
-      <span class="opt" data-correct="1"><code>type("HillLabel", (Label,), {"branch": "Hill"})</code></span>
       <span class="opt"><code>type(ticket)</code></span>
+      <span class="opt" data-correct="1"><code>type("HillLabel", (Label,), {"branch": "Hill"})</code></span>
       <span class="opt"><code>type(EastLabel)</code></span>
       <div class="feedback"></div>
     </div>
@@ -308,6 +308,10 @@ print(made[0] is made[1], issubclass(made[2], Label))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

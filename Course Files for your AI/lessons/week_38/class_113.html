@@ -92,16 +92,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Two events have the same tick and different sequence numbers. What does sorting by both establish?</p>
-      <span class="opt" data-correct="1">A reproducible display order, but not which event caused the other</span>
       <span class="opt">That the lower sequence number caused the higher one</span>
+      <span class="opt" data-correct="1">A reproducible display order, but not which event caused the other</span>
       <span class="opt">The exact real time each event happened</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which field lets you connect a reader's record to a desk's record of the same lookup?</p>
-      <span class="opt" data-correct="1">The synthetic request token</span>
       <span class="opt">The tick</span>
       <span class="opt">The event name</span>
+      <span class="opt" data-correct="1">The synthetic request token</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Reconstruct one path</h2>
@@ -114,17 +114,17 @@ print([(e[0], e[3]) for e in ordered if e[2] == "A"])</pre>
   <p>The key function returns the tuple <code>(tick, sequence)</code> for each event, and tuples compare item by item. Both starts happened at tick 5, so the sequence numbers decide: A's start, with sequence 1, comes before B's. <code>sorted</code> returns a new list and leaves <code>events</code> in its original order.</p>
   <p>The order is A, B, B, A. Only the start at 5 and timeout at 7 belong to A. B's success in the middle shows that another request completed. It cannot establish that A succeeded. Keep the original records untouched so another person can repeat the reconstruction.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="A time range would mix requests.">
       <p>Why filter by token when events overlap?</p>
-      <span class="opt" data-correct="1">Another lookup can finish between A's start and finish, so a time range would mix requests</span>
+      <span class="opt" data-correct="1">Another lookup can finish between A's start and finish</span>
       <span class="opt">Filtering by token sorts the events as well</span>
       <span class="opt">Tokens are always in time order</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="sorted returns a new list.">
       <p>After the sort, what does <code>events[0]</code> hold?</p>
-      <span class="opt" data-correct="1"><code>(7, 4, "A", "timeout")</code>, because <code>sorted</code> returns a new list</span>
       <span class="opt"><code>(5, 1, "A", "start")</code></span>
+      <span class="opt" data-correct="1"><code>(7, 4, "A", "timeout")</code></span>
       <span class="opt"><code>(5, 2, "B", "start")</code></span>
       <div class="feedback"></div>
     </div>
@@ -134,9 +134,9 @@ print([(e[0], e[3]) for e in ordered if e[2] == "A"])</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>A reader change precedes a timeout. Which evidence could test a competing load explanation?</p>
-      <span class="opt" data-correct="1">Queue depth and traffic around the event, compared across both versions</span>
       <span class="opt">The order of the change marker and the timeout</span>
       <span class="opt">The number of events with token A</span>
+      <span class="opt" data-correct="1">Queue depth and traffic around the event, compared across both versions</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: a timeline helper</h2>
@@ -286,6 +286,10 @@ print(events[0])</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

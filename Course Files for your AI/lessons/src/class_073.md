@@ -45,15 +45,16 @@ Text becomes bytes only through an **encoding**. The scanner contract says ASCII
 ```quiz
 `Book` declares `__slots__ = ("number",)` and inherits directly from `object`. What happens on `book.colour = "red"`?
 - The name is stored in `book.__dict__`, like any other attribute
+* `AttributeError`
 - Python silently ignores the assignment
-* `AttributeError`: there is no slot called `colour` and no instance dictionary
+? There is no slot called `colour` and no instance dictionary.
 ```
 
 ```quiz
 Which method does `f"{book:label}"` call, and with what argument?
 - `__str__`, with no argument
-* `__format__`, with the string `"label"`
 - `__format__`, with the string `":label"`
+* `__format__`, with the string `"label"`
 ```
 
 ## 2 · Trace the label
@@ -89,16 +90,16 @@ Two cautions. First, `print(book)` and `str(book)` do **not** call `__format__`:
 
 ```quiz
 After `book.number = 9`, what does `bytes(book)` return?
-- `b'BK-007'`: the bytes were fixed when the record was made
 * `b'BK-009'`: `__bytes__` formats the current number each time
+- `b'BK-007'`: the bytes were fixed when the record was made
 - `AttributeError`: a slotted attribute can't be reassigned
 ```
 
 ```quiz
 What does `f"{book:wide}"` do?
 - Returns `"7"`, because unknown specifiers are ignored
-- Returns `"BK-007"`, the default label
 * Raises `ValueError("unknown format")`
+- Returns `"BK-007"`, the default label
 ```
 
 ## 3 · Follow inheritance
@@ -115,15 +116,15 @@ Slots are inherited, but the **restriction** is only as strong as the weakest cl
 
 ```quiz
 `class Loose(Book): pass` declares no slots. What does `Loose(7).shelf = "C4"` do?
-* It works: `Loose` instances have an instance dictionary again
 - It raises `AttributeError`, because `Book` declared slots
 - It raises `TypeError` while `Loose` is being defined
+* It works: `Loose` instances have an instance dictionary again
 ```
 
 ```quiz
 `class Plain(Book): __slots__ = ()`. Which statement is true of `Plain(7)`?
-- It has an empty instance dictionary
 * It has no instance dictionary and refuses `shelf`, just like a `Book`
+- It has an empty instance dictionary
 - It has no slots at all, so even `number` is refused
 ```
 
@@ -189,8 +190,8 @@ Now change `Plain` so that it declares `__slots__ = ("__dict__",)`, and predict 
 ```quiz
 Why does `__bytes__` call `format(self, "label")` instead of building its own string?
 - Because `__bytes__` is not allowed to use f-strings
-- Because `bytes()` passes the specifier `"label"` automatically
 * So the printer and the scanner can never disagree: there is one rule for the label
+- Because `bytes()` passes the specifier `"label"` automatically
 ```
 
 | Code | What it does |

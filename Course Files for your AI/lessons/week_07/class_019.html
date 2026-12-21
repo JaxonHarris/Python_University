@@ -95,17 +95,17 @@
   <p>One inspection of one list position is a <strong>probe</strong>. The probe count is the <em>cost</em> of the search; the index is its <em>answer</em>.</p>
   <p>Python's built-in <code>list.index</code> also finds the first match, but for a missing target it raises <code>ValueError</code>. Our function makes a miss an ordinary result you can test. One warning comes with that choice: <strong>never use a returned <code>-1</code> as an index.</strong> On a non-empty list, <code>ids[-1]</code> quietly reads the <em>last</em> element, and an unsuccessful search would look like a success.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="40 isn&#x27;t in the list.">
       <p>What does <code>[10, 20].index(40)</code> do?</p>
-      <span class="opt" data-correct="1">Raises <code>ValueError</code>, because 40 isn't in the list</span>
+      <span class="opt" data-correct="1">Raises <code>ValueError</code></span>
       <span class="opt">Returns <code>-1</code></span>
       <span class="opt">Returns <code>None</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>A search returns <code>-1</code> and the program prints <code>ids[-1]</code> for <code>ids = [17, 23, 31]</code>. What prints?</p>
-      <span class="opt" data-correct="1"><code>31</code>, the last element, which looks like a real result</span>
       <span class="opt">An <code>IndexError</code></span>
+      <span class="opt" data-correct="1"><code>31</code>, the last element, which looks like a real result</span>
       <span class="opt"><code>None</code></span>
       <div class="feedback"></div>
     </div>
@@ -126,9 +126,9 @@ print(first_scan([], 10))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>first_scan([7, 7, 7], 7)</code> return?</p>
-      <span class="opt" data-correct="1"><code>(0, 1)</code></span>
       <span class="opt"><code>(2, 3)</code></span>
       <span class="opt"><code>(0, 3)</code></span>
+      <span class="opt" data-correct="1"><code>(0, 1)</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -138,10 +138,10 @@ print(first_scan([], 10))</pre>
       <span class="opt"><code>(3, 3)</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The first mismatch ends the call.">
       <p>Someone indents <code>return -1, probes</code> into the loop, level with the <code>if</code>. What does <code>first_scan([10, 20], 20)</code> return?</p>
-      <span class="opt" data-correct="1"><code>(-1, 1)</code>, because the first mismatch ends the call</span>
       <span class="opt"><code>(1, 2)</code>, the same as before</span>
+      <span class="opt" data-correct="1"><code>(-1, 1)</code></span>
       <span class="opt"><code>(-1, 2)</code></span>
       <div class="feedback"></div>
     </div>
@@ -155,11 +155,11 @@ else:
   <p>The pair <code>(0, 1)</code> stands for a hit at the very first position. The condition compares with the agreed miss value, <code>-1</code>, so this prints <code>Found 17 after 1</code>. Replace the pair with <code>(-1, 3)</code> and predict: <code>No match</code>.</p>
   <p>Now consider the shorter test <code>if position:</code>. In a condition, <code>0</code> is <strong>false</strong> and <code>-1</code> is <strong>true</strong>. That test would call a hit at index 0 a miss, and call a real miss a hit, which then reads <code>ids[-1]</code>. Both mistakes are silent. Always test against the agreement: <code>position != -1</code>.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="0 is false.">
       <p>With <code>if position:</code> instead, and the pair <code>(0, 1)</code>, what prints?</p>
-      <span class="opt" data-correct="1"><code>No match</code>, because 0 is false</span>
       <span class="opt"><code>Found 17 after 1</code></span>
       <span class="opt">An error</span>
+      <span class="opt" data-correct="1"><code>No match</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=7">
@@ -312,6 +312,10 @@ print(log)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

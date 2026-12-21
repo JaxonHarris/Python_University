@@ -35,16 +35,17 @@ Make a fresh practice folder for today. Don't name a file after a module you mea
 
 ```quiz
 What does `math.ceil(7 / 6)` return?
-* `2`
 - `1`
 - `1.1666666666666667`
+* `2`
 ```
 
 ```quiz
 A program has only `from math import ceil`. What does `math.ceil(2.5)` do?
-* Raises `NameError`: the name `math` was never bound
+* Raises `NameError`
 - Returns `3`
 - Returns `2`
+? The name `math` was never bound.
 ```
 
 ## 2 · Run the file directly
@@ -68,16 +69,16 @@ Every module has a special name, `__name__`. Running a file directly sets that f
 
 ```quiz
 What would `crates_needed(6)` return?
-* `1`
 - `2`
+* `1`
 - `0`
 ```
 
 ```quiz
 When you run `python3 crates.py`, what is `__name__` inside that file?
-* `"__main__"`
 - `"crates"`
 - `"crates.py"`
+* `"__main__"`
 ```
 
 ## 3 · Import the same code
@@ -97,8 +98,8 @@ How many lines does `python3 desk.py` print?
 
 ```quiz
 `crates.py` gains a line `print("crates loaded")` at the top level, outside the guard. What does `python3 desk.py` print now?
-* `crates loaded`, then `2`
 - Only `2`
+* `crates loaded`, then `2`
 - `2`, then `crates loaded`
 ```
 
@@ -140,9 +141,9 @@ Now add `from math import floor` and a fifth column, `floor(books / 6)`, and pre
 
 ```quiz
 You save a practice file as `csv.py`, then run a program in the same folder that says `import csv`. Which `csv` does it get?
-* Your own `csv.py`, which hides the standard library's module
 - The standard library's `csv`, always
 - An error, because two modules share a name
+* Your own `csv.py`, which hides the standard library's module
 ```
 
 | You write | Names you get | Use it as |

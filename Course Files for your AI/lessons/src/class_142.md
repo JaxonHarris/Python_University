@@ -47,7 +47,8 @@ A trial costs 90 units to set up and 10 units per week. What does it cost over f
 Both options pay the same 20 units of monitoring every week. What does that charge do to the difference between their totals?
 - It doubles the difference
 - It flips which option is cheaper
-* Nothing: it appears on both sides and cancels
+* Nothing
+? It appears on both sides and cancels.
 ```
 
 ## 2 · Compare two horizons
@@ -70,16 +71,16 @@ You can see why without the loop. Each week the candidate saves one unit on each
 
 ```quiz
 What does the loop print for week 2, which it skips?
-- `2 640 640 0`
 * `2 640 740 -100`
+- `2 640 640 0`
 - `2 600 700 -100`
 ```
 
 ```quiz
 Suppose the setup were 400 units instead of 300. In which week would the candidate first be strictly cheaper?
 - Week 4
-- Week 3
 * Week 5
+- Week 3
 ```
 
 ## 3 · Diagnose: two horizon mistakes
@@ -94,16 +95,17 @@ Now test the horizon. Keep four weeks but **halve** the weekly volume to 50 look
 
 ```quiz
 At 50 lookups a week for four weeks, what is `baseline - candidate`?
-* -100: the baseline is 680 units and the candidate is 780
 - 100: the candidate is still cheaper
 - 0: the options tie
+* -100: the baseline is 680 units and the candidate is 780
 ```
 
 ```quiz
 At 100 lookups a week, the candidate alone needs 30 more units of monitoring each week. Which option is cheaper over four weeks?
+* The baseline, by 20 units
 - The candidate, by 100 units
 - They tie at 1,280 units
-* The baseline, by 20 units: 1,280 against 1,300
+? 1,280 against 1,300.
 ```
 
 ## 4 · Worked example: one total for any period
@@ -152,8 +154,9 @@ Now change the uneven plan's last week from 200 to 300, and predict the new diff
 ```quiz
 Why must both options be compared at the same request volume?
 - Because `sum` only accepts lists of the same length
-* Because a service can look cheaper simply because it handled less work
+* Because a service can look cheaper simply
 - Because per-request costs cancel at equal volumes
+? It handled less work.
 ```
 
 | Charge | How it enters a total | Example today |

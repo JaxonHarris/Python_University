@@ -77,8 +77,8 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     </div>
     <div class="q">
       <p>An ASGI body event is sent as <code>{"type": "http.response.body", "body": b"open"}</code>, with no <code>more_body</code> key. What does the server conclude?</p>
-      <span class="opt">It must wait: a missing <code>more_body</code> means more is coming</span>
       <span class="opt">This is the last body event: <code>more_body</code> defaults to <code>False</code></span>
+      <span class="opt">It must wait: a missing <code>more_body</code> means more is coming</span>
       <span class="opt">The event is invalid until <code>more_body</code> is added</span>
       
     </div>
@@ -137,9 +137,9 @@ for app in (good_app, bare_app):
     </div>
     <div class="q">
       <p>A WSGI app returns <code>b"open"</code> instead of <code>[b"open"]</code>. What does the server get when it iterates the result?</p>
-      <span class="opt">Four integers, one per byte</span>
       <span class="opt">One chunk, <code>b"open"</code></span>
       <span class="opt">Four one-letter strings</span>
+      <span class="opt">Four integers, one per byte</span>
       
     </div>
   <h2>3 · Match the workload</h2>
@@ -174,9 +174,9 @@ asyncio.run(main())</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>A blocking database query runs directly inside an async endpoint. What happens to a second request on the same event loop?</p>
+      <span class="opt">It is delayed until the query returns, because the loop cannot switch tasks</span>
       <span class="opt">Nothing: <code>async def</code> makes the query cooperative</span>
       <span class="opt">It runs on another core while the query waits</span>
-      <span class="opt">It is delayed until the query returns, because the loop cannot switch tasks</span>
       
     </div>
   <h2>4 · Worked example: a split response</h2>
@@ -230,8 +230,8 @@ print(assemble(events[:2]))</pre>
     <div class="q">
       <p>A caller receives a start event and one body event with <code>more_body=True</code>, then nothing more. Is the response complete?</p>
       <span class="opt">Yes: a start and a body are always a whole response</span>
-      <span class="opt">Yes, as long as the status is 200</span>
       <span class="opt">No: <code>more_body=True</code> promises at least one further body event</span>
+      <span class="opt">Yes, as long as the status is 200</span>
       
     </div>
   <table>

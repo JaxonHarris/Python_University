@@ -35,8 +35,8 @@ Two limits matter at runtime. An ABC checks only that each abstract **name** has
 
 ```quiz
 The children's corner wrote `Corner` with a correct `label(self, count)` method, and doesn't inherit anything from Meridian. Which contract can describe it without changing its bases?
-- An ABC, as long as `Corner` overrides every abstract method
 * A protocol: it compares structure, not inheritance
+- An ABC, as long as `Corner` overrides every abstract method
 - Neither: Python requires a shared base class for a common method
 ```
 
@@ -79,8 +79,8 @@ This example isolates a known signature error. In real code, a `TypeError` could
 ```quiz
 `Sign` had no `label` method at all. What would `isinstance(Sign(), Labels)` give?
 - `True`, because `Labels` is runtime-checkable
-* `False`: the required member is missing
 - `TypeError`, because protocols can't be used with `isinstance`
+* `False`: the required member is missing
 ```
 
 ```quiz
@@ -101,15 +101,15 @@ An ABC can also adopt an unrelated class as a **virtual subclass**, with a call 
 ```quiz
 A provider has the right signature, but `label(7)` returns `"Desk 0"`. What catches it?
 - A static checker comparing it with `Labels`
-- `isinstance(source, Labels)`
 * A unit test that checks the exact text for a chosen count
+- `isinstance(source, Labels)`
 ```
 
 ```quiz
 After `Source.register(Sign)`, can a `Sign` instance call a concrete `receipt` method defined on `Source`?
 - Yes: registration adds the ABC's methods to `Sign`
-* No: registration changes `isinstance` answers, not lookup
 - Only if `Sign` already has every abstract method
+* No: registration changes `isinstance` answers, not lookup
 ```
 
 ## 4 · Worked example: what an ABC checks
@@ -181,9 +181,9 @@ Now give `Half` a class attribute `branch = "Hill"`, and predict its new line.
 
 ```quiz
 The contract promises `label(count: int) -> str`. Which replacement can serve every caller?
+* `def label(self, count: object) -> str`
 - `def label(self, count: bool) -> str`
 - `def label(self, count: int) -> object`
-* `def label(self, count: object) -> str`
 ```
 
 | Tool | What it checks | When |

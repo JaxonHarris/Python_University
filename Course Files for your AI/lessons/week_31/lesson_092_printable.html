@@ -54,15 +54,15 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <div class="q">
       <p><code>status("Bay", source())</code> is written by mistake, where <code>source()</code> returns 0. What happens?</p>
       <span class="opt">The service works normally and shows "full"</span>
+      <span class="opt"><code>status</code> calls <code>0("Bay")</code> and raises <code>TypeError</code></span>
       <span class="opt">The service shows "unknown"</span>
-      <span class="opt"><code>status</code> calls <code>0("Bay")</code> and raises <code>TypeError</code>: an <code>int</code> is not callable</span>
       
     </div>
     <div class="q">
       <p>Where should the real reader be chosen?</p>
-      <span class="opt">Once, where the application is assembled, and then passed in</span>
       <span class="opt">Inside <code>status</code>, with an <code>if</code> for tests</span>
       <span class="opt">In a global variable that each test edits</span>
+      <span class="opt">Once, where the application is assembled, and then passed in</span>
       
     </div>
   <h2>2 · Watch the calls</h2>
@@ -86,16 +86,16 @@ print(source.call_args_list == [
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>A mock has <code>side_effect=[1, TimeoutError()]</code>. What does its second call do?</p>
-      <span class="opt">Returns <code>None</code></span>
       <span class="opt">Raises <code>TimeoutError</code></span>
+      <span class="opt">Returns <code>None</code></span>
       <span class="opt">Returns <code>1</code> again</span>
       
     </div>
     <div class="q">
       <p>After the loop above, what is <code>source.call_count</code>?</p>
       <span class="opt">2, because the raising call doesn't count</span>
-      <span class="opt">4, counting the comparison at the end</span>
       <span class="opt">3: every call is recorded, including the one that raised</span>
+      <span class="opt">4, counting the comparison at the end</span>
       
     </div>
   <h2>3 · Decide what to catch</h2>
@@ -110,14 +110,14 @@ print(source.call_args_list == [
     <div class="q">
       <p>Should a timeout handler also turn an unexpected <code>KeyError</code> into "unknown"?</p>
       <span class="opt">Yes: the visitor sees a safe answer either way</span>
-      <span class="opt">No: a missing key has a different cause and may be a programming defect</span>
       <span class="opt">Only if the key is a branch code</span>
+      <span class="opt">No: a missing key has a different cause and may be a programming defect</span>
       
     </div>
     <div class="q">
       <p>Why is <code>return "space" if free else "full"</code> outside the <code>try</code> block?</p>
-      <span class="opt">It must run before the read</span>
       <span class="opt">So an error in it can't be mistaken for a timeout</span>
+      <span class="opt">It must run before the read</span>
       <span class="opt"><code>return</code> is not allowed inside <code>try</code></span>
       
     </div>

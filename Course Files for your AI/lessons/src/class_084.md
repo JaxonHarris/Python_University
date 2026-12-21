@@ -35,16 +35,16 @@ Neither report can establish the absence of undisclosed issues. A source scan sa
 
 ```quiz
 Which question does a static source check such as Bandit answer?
-- Does any installed package version have a published advisory?
 * Does our source code contain selected risky patterns, such as a call to `eval`?
+- Does any installed package version have a published advisory?
 - Has every indirect dependency been examined?
 ```
 
 ```quiz
 The static checker has no open warnings, but the dependency audit skipped an indirect package in the lockfile. Can the release pass a policy that requires exact coverage?
 - Yes: no warnings anywhere means the release is clean
-- Yes, if the skipped package is indirect
 * No: source review can't stand in for an advisory check of the skipped package
+- Yes, if the skipped package is indirect
 ```
 
 ## 2 · Check the denominator
@@ -70,8 +70,9 @@ The second run prints `[]` and `hold`: every expected pair is present, but `CASE
 ```quiz
 In the first run, why is `("sheet", "4")` reported missing?
 - Sets ignore tuples that share a first element
-* The run checked `("sheet", "3")`, a different pair, so the expected version was never examined
 - `sorted` drops one of the sheet entries
+* The run checked `("sheet", "3")`, a different pair
+? The expected version was never examined.
 ```
 
 ```quiz
@@ -96,15 +97,15 @@ In a continuous integration workflow, a **failed tool invocation** must be recor
 ```quiz
 The scanner returned no findings but stopped before completion. What's the decision?
 - Approve: there were no findings
-- Approve, and rerun the scan after release
 * Hold until a completed run on the intended target, with its coverage and revision recorded
+- Approve, and rerun the scan after release
 ```
 
 ```quiz
 A report flags `ink`, which Meridian never listed directly. Where do you start the repair?
 - Add `ink` to the ignore list
-* Trace `ink` back through `sheet` to `desk`, the direct requirement that introduced it
 - Delete `ink` from the lockfile by hand
+* Trace `ink` back through `sheet` to `desk`, the direct requirement that introduced it
 ```
 
 ## 4 · Worked example: a release decision that checks its own denominator
@@ -167,9 +168,9 @@ Now add `("quill", "1")` to the clean run's `checked` set and predict its line.
 
 ```quiz
 Why can't zero reported issues establish complete coverage?
+* Zero issues says nothing about which packages and versions were actually examined
 - Tools always report at least one issue on real projects
 - Indirect dependencies never have advisories
-* Zero issues says nothing about which packages and versions were actually examined
 ```
 
 | Evidence | Answers | Cannot show |

@@ -42,16 +42,16 @@ Give each control an **owner**, a **trigger**, a **checkable expectation** and a
 
 ```quiz
 What type of control checks the branch before a notice is displayed?
-* Preventive
 - Detective
 - Corrective
+* Preventive
 ```
 
 ```quiz
 A weekly sample finds a wrong answer that visitors already saw. What kind of control found it?
+* Detective
 - Preventive
 - Corrective
-* Detective
 ```
 
 ## 2 · Find gaps in the map
@@ -100,9 +100,9 @@ The first is `True` and the second is `False`: `<=` between sets is a subset tes
 
 ```quiz
 In your scratch file, add `"card_token"` to `APPROVED`. What do the two checks print?
+* `True True`
 - `True False`
 - `False True`
-* `True True`
 ```
 
 ## 4 · Worked example: at least one, or all?
@@ -134,8 +134,9 @@ Now add `"date_test": "desk"` to `owners`, and predict the first line again.
 ```quiz
 A notice passed every scope check, but the time printed on it is wrong. What does this illustrate?
 - A missing preventive control
+* Residual risk
 - A control without an owner
-* Residual risk: correct scope can't guarantee accurate source content
+? Correct scope can't guarantee accurate source content.
 ```
 
 | Term | Meaning in Meridian's map |

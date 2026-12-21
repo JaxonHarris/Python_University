@@ -92,16 +92,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>In a sample, exactly one row has the pair <code>("Bay", "PM")</code>. What does that show?</p>
-      <span class="opt" data-correct="1">One event in this sample has that pair; it doesn't identify a person or cover the whole population</span>
       <span class="opt">Exactly one visitor ever used the Bay branch in the afternoon</span>
+      <span class="opt" data-correct="1">One event in this sample has that pair; it doesn't identify a person or cover the whole population</span>
       <span class="opt">The row is safe to publish, because nobody else shares it</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Two rows share a combination, and both have the same sensitive result. Can grouping alone rule out disclosure?</p>
-      <span class="opt" data-correct="1">No: anyone who links a record to that group learns the shared result</span>
       <span class="opt">Yes: a group of two is never a singleton</span>
       <span class="opt">Yes, as long as names were removed</span>
+      <span class="opt" data-correct="1">No: anyone who links a record to that group learns the shared result</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Measure the difference</h2>
@@ -124,10 +124,10 @@ print(sum(size == 1 for size in pairs.values()))</pre>
       <span class="opt"><code>("Hill", "AM")</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="A Counter reports missing items as zero.">
       <p>What does <code>pairs[("Hill", "PM")]</code> return, given that no row has that pair?</p>
-      <span class="opt" data-correct="1"><code>0</code>: a <code>Counter</code> reports missing items as zero</span>
       <span class="opt">A <code>KeyError</code></span>
+      <span class="opt" data-correct="1"><code>0</code></span>
       <span class="opt"><code>None</code></span>
       <div class="feedback"></div>
     </div>
@@ -137,9 +137,9 @@ print(sum(size == 1 for size in pairs.values()))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>The report drops shift from today onward. What happens to yesterday's snapshot that included shift?</p>
-      <span class="opt" data-correct="1">Nothing: it still holds shift and needs its own review</span>
       <span class="opt">It loses shift as well, because it came from the same job</span>
       <span class="opt">It no longer counts as a copy</span>
+      <span class="opt" data-correct="1">Nothing: it still holds shift and needs its own review</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: three views of one sample</h2>
@@ -289,6 +289,10 @@ print(shifts.most_common(1), shifts["Night"])</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -58,15 +58,15 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <div class="q">
       <p>A function decorated with <code>@lru_cache(maxsize=2)</code> is called as <code>label(["A", "B"])</code>. What happens?</p>
       <span class="opt">The list is converted to a tuple and cached</span>
-      <span class="opt"><code>TypeError</code>: a list is unhashable, so it can't be part of the key</span>
       <span class="opt">The call works but is never cached</span>
+      <span class="opt"><code>TypeError</code></span>
       
     </div>
     <div class="q">
       <p><code>record_checkout(code)</code> writes one line to the desk log and is decorated with <code>@cache</code>. It is called twice with <code>"M7"</code>. How many log lines appear?</p>
+      <span class="opt">One: the second call is a hit, so the body doesn't run</span>
       <span class="opt">Two, one per call</span>
       <span class="opt">None: cached functions never run</span>
-      <span class="opt">One: the second call is a hit, so the body doesn't run</span>
       
     </div>
   <h2>2 · Follow two available slots</h2>
@@ -125,8 +125,8 @@ print(label.cache_info().currsize)</pre>
     <div class="q">
       <p>A branch keeps ID <code>A</code> but is renamed in a new catalog revision. Which cache key prevents a stale label?</p>
       <span class="opt"><code>(code,)</code>, with the cache made larger</span>
+      <span class="opt"><code>(code, revision)</code></span>
       <span class="opt"><code>(code,)</code>, with <code>@cache</code> instead of <code>@lru_cache</code></span>
-      <span class="opt"><code>(code, revision)</code>, so the new revision is a different key</span>
       
     </div>
   <h2>4 · Worked example: capacity, freshness and a cached iterator</h2>

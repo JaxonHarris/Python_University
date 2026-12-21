@@ -95,17 +95,17 @@ print("East" in latest)</pre>
   <p>A dictionary stores <strong>one value per key</strong> at a time. The literal mentions North twice, and the second entry <strong>replaces</strong> the first before any loop runs. So <code>latest["North"]</code> is <code>2</code>, the dictionary has <code>2</code> keys, and the five morning slips can't be recovered from it. A dictionary is a summary, not a log.</p>
   <p><code>.get("East", 0)</code> returns the default <code>0</code> because East is absent, and it <strong>adds nothing</strong>: the membership check <code>"East" in latest</code> is still <code>False</code>. Keep this distinction in mind all week. In a numeric summary, a branch that <strong>reported zero</strong> loans and a branch that <strong>didn't report at all</strong> can both print as <code>0</code>. Only <code>in</code> tells them apart.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="The second &quot;A&quot; replaces the first value.">
       <p><code>d = {"A": 1, "B": 2, "A": 9}</code>. What is <code>len(d)</code>?</p>
       <span class="opt"><code>3</code></span>
-      <span class="opt" data-correct="1"><code>2</code>, because the second <code>"A"</code> replaces the first value</span>
       <span class="opt"><code>1</code></span>
+      <span class="opt" data-correct="1"><code>2</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p><code>d = {"North": 2}</code>, then <code>x = d.get("East", 0)</code>. What is <code>"East" in d</code> now?</p>
-      <span class="opt"><code>True</code>, because <code>.get</code> added East with the default</span>
       <span class="opt" data-correct="1"><code>False</code>, because <code>.get</code> returns the default without adding a key</span>
+      <span class="opt"><code>True</code>, because <code>.get</code> added East with the default</span>
       <span class="opt">An error, because East is missing</span>
       <div class="feedback"></div>
     </div>
@@ -120,18 +120,18 @@ for branch, loans in batches:
   <p>Why <code>.get(branch, 0)</code> and not <code>totals[branch]</code>? The first time a branch appears, it isn't a key yet, and square brackets raise <code>KeyError</code>. The default <code>0</code> means "nothing counted so far", which is exactly right for a branch's first batch.</p>
   <p>Here's a claim you can check at any point: <strong>after every pass, each key holds the sum of the batches seen so far for that branch.</strong> That's how you test a loop before it finishes. Now move <code>totals = {}</code> inside the loop on paper. Which row first shows the damage?</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="&quot;Bay&quot; isn&#x27;t a key yet.">
       <p><code>totals = {}</code>, then <code>totals["Bay"] = totals["Bay"] + 1</code>. What happens?</p>
-      <span class="opt" data-correct="1"><code>KeyError</code>, because <code>"Bay"</code> isn't a key yet</span>
       <span class="opt"><code>totals</code> becomes <code>{'Bay': 1}</code></span>
+      <span class="opt" data-correct="1"><code>KeyError</code></span>
       <span class="opt"><code>totals</code> becomes <code>{'Bay': 0}</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="Each pass starts from an empty dictionary.">
       <p>In the loop above, <code>totals = {}</code> is moved inside the loop. What does <code>totals</code> hold at the end?</p>
       <span class="opt"><code>{'North': 7, 'West': 3}</code></span>
-      <span class="opt" data-correct="1"><code>{'North': 2}</code>, because each pass starts from an empty dictionary</span>
       <span class="opt"><code>{'North': 5, 'West': 3}</code></span>
+      <span class="opt" data-correct="1"><code>{'North': 2}</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Count instead of adding quantities</h2>
@@ -154,8 +154,8 @@ for branch, count in deliveries.items():
     </div>
     <div class="q" data-q="q=6">
       <p>West is updated on the first and third passes. Where does West appear when you loop over <code>deliveries.items()</code>?</p>
-      <span class="opt" data-correct="1">First, because a key keeps the position where it was first inserted</span>
       <span class="opt">Last, because it was updated most recently</span>
+      <span class="opt" data-correct="1">First, because a key keeps the position where it was first inserted</span>
       <span class="opt">In a random position</span>
       <div class="feedback"></div>
     </div>
@@ -311,6 +311,10 @@ print("South" in totals, totals.get("South", 0))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

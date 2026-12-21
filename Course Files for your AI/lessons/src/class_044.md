@@ -32,16 +32,16 @@ The lookup uses two more new pieces of syntax. A string in triple quotes on a fu
 
 ```quiz
 `@trace` sits above `def lookup`. When does `trace` itself run?
-* Once, when Python runs the definition
 - Every time `lookup` is called
+* Once, when Python runs the definition
 - Never; `@trace` is only a label
 ```
 
 ```quiz
 With `def lookup(code, *, branch):`, how must `branch` be passed?
-* By keyword, as `branch="Hill"`
 - By position, as the second argument
 - Either way
+* By keyword, as `branch="Hill"`
 ```
 
 ## 2 · Follow the arguments
@@ -87,8 +87,8 @@ For `lookup("A1", branch="Bay")`, what is `kwargs` inside `wrapper`?
 
 ```quiz
 On the failing call, which trace lines print?
-* Only `start lookup`
 - `start lookup`, then `found`
+* Only `start lookup`
 - Neither of them
 ```
 
@@ -102,9 +102,9 @@ Forwarding the arguments and returning the value remain **your** job. Remove jus
 
 ```quiz
 Without `@wraps(fn)`, what does `print(lookup.__name__)` show?
-* `wrapper`
 - `lookup`
 - `trace`
+* `wrapper`
 ```
 
 ```quiz
@@ -164,8 +164,8 @@ Now add `print(lookup("M7", "Hill"))` at the end, and predict both what prints a
 
 ```quiz
 A decorated function raises an exception that the wrapper doesn't catch. Where can it be handled?
-* In the caller: it propagates out through the wrapper
 - Inside the decorator, automatically
+* In the caller: it propagates out through the wrapper
 - Nowhere; decorated functions can't raise
 ```
 

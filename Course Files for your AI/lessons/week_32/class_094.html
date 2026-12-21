@@ -138,11 +138,11 @@ for row in rows:
       <span class="opt">It raises <code>ValueError</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="A full branch looks like a missing count.">
       <p>Why is <code>if row.get("free"):</code> insufficient for a required count?</p>
       <span class="opt"><code>get</code> raises <code>KeyError</code> for a missing field</span>
-      <span class="opt" data-correct="1">Zero and absence both fail a truth test, so a full branch looks like a missing count</span>
       <span class="opt">It accepts <code>0</code> but rejects <code>None</code></span>
+      <span class="opt" data-correct="1">Zero and absence both fail a truth test</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Trace the failure path</h2>
@@ -156,9 +156,9 @@ for row in rows:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>What does <code>required({"version": 3, "free": 1})</code> do?</p>
+      <span class="opt" data-correct="1">Raises <code>unsupported version</code></span>
       <span class="opt">Returns <code>("free",)</code>, because the row has <code>free</code></span>
       <span class="opt">Raises <code>missing or invalid tag</code></span>
-      <span class="opt" data-correct="1">Raises <code>unsupported version</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -337,6 +337,10 @@ print(tag_old({"free": 2}), complete(tag_old({"free": 2})))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

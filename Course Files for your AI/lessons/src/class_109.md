@@ -41,16 +41,16 @@ The worker stores the operation key, the fields that define the action and the r
 
 ```quiz
 A desk loses the reply to its request for Iris and sends the request again. Which key should the retry carry?
-* The same key as the first attempt, so the worker can recognize the repeat
 - A fresh key, because it is a new attempt
+* The same key as the first attempt, so the worker can recognize the repeat
 - A key built from the book code, so every Iris request matches
 ```
 
 ```quiz
 Two visitors deliberately reserve Iris at the same branch, one minute apart. Should their requests share a key?
-* No: they are two intended actions, even though the details match
 - Yes: identical details mean an identical command
 - Only if the first request succeeded
+* No: they are two intended actions, even though the details match
 ```
 
 ## 2 · Trace a receipt lookup
@@ -89,8 +89,8 @@ What would `inspect("R1", "Iris")` return if the stored receipt were `("Iris", "
 
 ```quiz
 After the loop runs, how many entries does `receipts` hold?
-* One: classifying a request never writes to the ledger
 - Two: R2 was added as new work
+* One: classifying a request never writes to the ledger
 - Three: one per request
 ```
 
@@ -108,9 +108,9 @@ If a visitor deliberately wants another try after restocking, that is a **new in
 
 ```quiz
 A delayed copy of R3 arrives after Elm is restocked. What should the worker answer?
-* `unavailable`, the stored outcome, with no change to stock
 - `reserved`, because a copy is now available
 - `conflict`, because the stock changed
+* `unavailable`, the stored outcome, with no change to stock
 ```
 
 ## 4 · Worked example: classify first, then act
@@ -161,9 +161,10 @@ Now add `("R4", "Elm")` as one more call after the restock, and predict its answ
 
 ```quiz
 In the worked example, why did R2 get `unavailable` even though its details match R1?
-* It has a different key, so it is new work, and R1 already took the only Iris copy
+* It has a different key
 - It conflicts with R1
 - The worker replays R1's outcome for any matching book
+? It is new work, and R1 already took the only Iris copy.
 ```
 
 ## 5 · Repeated commands on one card

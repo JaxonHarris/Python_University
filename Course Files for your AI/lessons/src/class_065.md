@@ -46,8 +46,8 @@ What does `(2, 10) < (2, 8)` evaluate to?
 
 ```quiz
 What does `"2.10" < "2.8"` evaluate to?
-* `True`, because the character `1` comes before `8`
 - `False`, because 10 is greater than 8
+* `True`, because the character `1` comes before `8`
 - It raises `TypeError`
 ```
 
@@ -73,9 +73,9 @@ So 2.10 and 2.11 both meet the numeric requirements, and only 2.11 offers an app
 
 ```quiz
 If `receipts` changed its upper bound to `(2, 13)`, which versions would print?
-* `(2, 10)`, `(2, 11)` and `(2, 12)`
 - Only `(2, 11)`
 - `(2, 8)` through `(2, 12)`
+* `(2, 10)`, `(2, 11)` and `(2, 12)`
 ```
 
 ```quiz
@@ -99,16 +99,17 @@ A **resolver**, such as the one in pip, searches for one version of every packag
 
 ```quiz
 `catalog` needs renderer below 3.0, and `receipts` needs at least 3.0. Would an extra `arm` file for 2.11 fix this?
-* No: the ranges don't overlap, so no version fits
 - Yes: more files always widen the choices
+* No: the ranges don't overlap, so no version fits
 - Only if it's built from source
 ```
 
 ```quiz
 A resolver drops its first choice of `receipts` and tries an older release that accepts renderer 2.11. What is it doing?
-* Backtracking: revisiting an earlier choice to satisfy all constraints together
 - Building renderer from source
 - Ignoring the `receipts` constraint
+* Backtracking
+? Revisiting an earlier choice to satisfy all constraints together.
 ```
 
 ## 4 · Worked example: eligible versions for one target

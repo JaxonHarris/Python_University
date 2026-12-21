@@ -96,16 +96,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p><code>pyproject.toml</code> says <code>renderer&gt;=2.10,&lt;2.12</code>. What does that record tell you?</p>
-      <span class="opt" data-correct="1">Which versions the project allows, not which one is installed</span>
       <span class="opt">That renderer 2.11 is installed</span>
+      <span class="opt" data-correct="1">Which versions the project allows, not which one is installed</span>
       <span class="opt">That every machine will get the same version</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="The files and the behavior still need checks.">
       <p>Two environments both report renderer 2.11. What does that prove on its own?</p>
-      <span class="opt" data-correct="1">Only that the labels match; the files and the behavior still need checks</span>
       <span class="opt">That the installed files are byte-for-byte identical</span>
       <span class="opt">That the report prints correctly</span>
+      <span class="opt" data-correct="1">Only that the labels match</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Compare the records</h2>
@@ -127,8 +127,8 @@ for name in sorted(approved.keys() | observed.keys()):
     </div>
     <div class="q" data-q="q=4">
       <p>If the loop used <code>for name in sorted(approved):</code> instead, which line would disappear?</p>
-      <span class="opt" data-correct="1"><code>preview - 1.0</code></span>
       <span class="opt"><code>font 1.0 -</code></span>
+      <span class="opt" data-correct="1"><code>preview - 1.0</code></span>
       <span class="opt"><code>renderer 2.11 2.10</code></span>
       <div class="feedback"></div>
     </div>
@@ -146,9 +146,9 @@ for name in sorted(approved.keys() | observed.keys()):
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>Why is copying a virtual environment folder to another machine a poor way to reproduce it?</p>
-      <span class="opt" data-correct="1">It can point at the old machine's base Python and hold files built for another platform</span>
       <span class="opt">Virtual environments can't contain more than one package</span>
       <span class="opt">Copying deletes the lockfile</span>
+      <span class="opt" data-correct="1">It can point at the old machine's base Python and hold files built for another platform</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -189,8 +189,8 @@ print("approved names only:", [name for name in approved
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Every version label matches the approved record. What should still happen before the service update?</p>
-      <span class="opt" data-correct="1">Check the artifacts against the approved identifiers, and run a service test with a known result</span>
       <span class="opt">Nothing: matching labels prove the environment is correct</span>
+      <span class="opt" data-correct="1">Check the artifacts against the approved identifiers, and run a service test with a known result</span>
       <span class="opt">Copy the environment folder to the server</span>
       <div class="feedback"></div>
     </div>
@@ -309,6 +309,10 @@ print("approved names only:", [name for name in approved
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -90,18 +90,18 @@
   <p>Python's <code>perf_counter_ns</code> returns an integer count in nanoseconds from a performance clock. Its starting point is undefined, so a single reading means nothing. Only differences have meaning here. Elapsed time includes time spent waiting, such as a pause for the network or a <code>sleep</code>. Reporting nanoseconds does not guarantee nanosecond accuracy. A short interval can include substantial clock and function call overhead.</p>
   <p>Units matter as soon as you report a number. There are 1,000,000 nanoseconds in a millisecond, so divide a nanosecond difference by <code>1_000_000</code> to get milliseconds. Use <code>/</code>, not <code>//</code>, so you keep the fraction.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="The two timers measure different operations.">
       <p>One team's timer covers the lookup and the other's covers the lookup plus drawing the sign. What can a comparison of their numbers tell the director about lookup speed?</p>
-      <span class="opt" data-correct="1">Nothing reliable: the two timers measure different operations</span>
       <span class="opt">That the faster number belongs to the faster reader</span>
+      <span class="opt" data-correct="1">Nothing reliable</span>
       <span class="opt">The lookup speed, after subtracting a few milliseconds for drawing</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>A clock difference is 750000 nanoseconds. How many milliseconds is that?</p>
-      <span class="opt" data-correct="1">0.75 milliseconds: 750000 divided by 1,000,000</span>
       <span class="opt">750 milliseconds</span>
       <span class="opt">0 milliseconds, because there is less than one full millisecond</span>
+      <span class="opt" data-correct="1">0.75 milliseconds: 750000 divided by 1,000,000</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Substitute a predictable clock</h2>
@@ -129,8 +129,8 @@ print(value, duration, duration / 1_000_000)</pre>
     </div>
     <div class="q" data-q="q=4">
       <p>Can the injected ticks tell you how fast the real reader is on your computer?</p>
-      <span class="opt" data-correct="1">No: the durations are chosen by the test, so they check only the timing logic</span>
       <span class="opt">Yes, because 2.5 ms is a realistic duration</span>
+      <span class="opt" data-correct="1">No: the durations are chosen by the test, so they check only the timing logic</span>
       <span class="opt">Yes, as long as the lambda returns the right value</span>
       <div class="feedback"></div>
     </div>
@@ -141,9 +141,9 @@ print(value, duration, duration / 1_000_000)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>Six of ten requests time out. What is the timeout rate?</p>
-      <span class="opt" data-correct="1">6 / 10: every attempt belongs in the denominator</span>
       <span class="opt">6 / 4, timeouts per success</span>
       <span class="opt">It cannot be computed, because timed-out requests have no duration</span>
+      <span class="opt" data-correct="1">6 / 10: every attempt belongs in the denominator</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: four calls with one timeout</h2>
@@ -190,9 +190,9 @@ print("successful ms", durations)</textarea>
   <p>Now change the operations to <code>(stuck, read, read, read)</code> and predict the three durations before you run it. Remember that the timeout still uses up one tick.</p>
   <h2>5 · The timing boundary on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="No duration is returned.">
       <p>When <code>operation()</code> raises inside <code>measure</code>, which line does not run?</p>
-      <span class="opt" data-correct="1"><code>stop = clock()</code>, so no duration is returned</span>
+      <span class="opt" data-correct="1"><code>stop = clock()</code></span>
       <span class="opt"><code>start = clock()</code></span>
       <span class="opt">Both clock calls run, and the duration is zero</span>
       <div class="feedback"></div>
@@ -311,6 +311,10 @@ print("successful ms", durations)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

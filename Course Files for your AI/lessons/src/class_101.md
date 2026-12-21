@@ -34,16 +34,16 @@ At completion, subtract the arrival tick from the current tick. A request still 
 
 ```quiz
 Arrivals are added with `line.append(item)`. Which call removes the oldest waiting request?
-* `line.popleft()`, because the oldest item sits at the left
 - `line.pop()`, because it removes the last item added
+* `line.popleft()`, because the oldest item sits at the left
 - `line.append()` again, which pushes the oldest out
 ```
 
 ```quiz
 Why does each item in the line hold a pair such as `("A", 1)` instead of the label alone?
-* The arrival tick is needed at completion to compute the wait
 - A deque can only store tuples
 - The tick keeps the labels in sorted order
+* The arrival tick is needed at completion to compute the wait
 ```
 
 ## 2 · Follow the oldest token
@@ -78,8 +78,8 @@ In this example, how long does C wait?
 
 ```quiz
 Why does D have no completed wait in the output?
-* It joins at tick 4, the last tick, and a new arrival cannot be served in its arrival tick
 - It was rejected because the line was full
+* It joins at tick 4, the last tick, and a new arrival cannot be served in its arrival tick
 - Its wait is 0, so nothing is printed
 ```
 
@@ -93,9 +93,9 @@ Work it through. At tick 2 only A is waiting, so `pop` and `popleft` agree. At t
 
 ```quiz
 With `pop` in place of `popleft`, what list of waits does the example produce, ignoring labels?
-* `[1, 1, 2]`, the same as the correct program
 - `[1, 2, 1]`, which reveals the mistake
 - `[1, 1]`, because C is never served
+* `[1, 1, 2]`, the same as the correct program
 ```
 
 ## 4 · Worked example: waits for every completion
@@ -136,9 +136,10 @@ Now change the first batch from `"AB"` to `"ABC"`, and predict every line before
 
 ```quiz
 A second worker is added, so up to two older requests are served at the start of each tick. Can that second worker serve a request in the tick it arrives?
-* No: both services happen before that tick's arrivals join
+* No
 - Yes, if the first worker is busy
 - Yes, but only when the line was empty
+? Both services happen before that tick's arrivals join.
 ```
 
 | Code or idea | What it does |

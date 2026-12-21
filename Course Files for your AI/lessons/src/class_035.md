@@ -32,16 +32,17 @@ The `unittest` runner finds methods whose names start with `test` on a subclass 
 
 ```quiz
 Which method will the `unittest` runner find and run?
-* `def test_zero_allowed(self):`
 - `def check_zero(self):`
 - `def zero_test(self):`
+* `def test_zero_allowed(self):`
 ```
 
 ```quiz
 Why work out a test's expected value by hand, instead of copying the function's calculation?
-* A copied calculation repeats any mistake, so the test would agree with the bug
+* A copied calculation repeats any mistake
 - Copying code into a test is a syntax error
 - `unittest` can't call your functions
+? The test would agree with the bug.
 ```
 
 ## 2 · Read two different checks
@@ -71,16 +72,16 @@ The guard at the bottom works as in Lesson 031: running the file directly starts
 
 ```quiz
 `quantity` is changed to return `-1` for a negative instead of raising. What does `test_negative_rejected` report?
-* A failure: `ValueError` was expected but never raised
 - OK, because `-1` still signals a rejection
+* A failure: `ValueError` was expected but never raised
 - An error in `test_zero_allowed`
 ```
 
 ```quiz
 What does `self.assertEqual(quantity("0"), 0)` check?
-* That calling `quantity("0")` returns exactly `0`
 - That a function named `quantity` exists
 - That `0` equals `0`, which is always true
+* That calling `quantity("0")` returns exactly `0`
 ```
 
 ## 3 · Watch a check fail
@@ -100,8 +101,8 @@ With the condition changed to `count <= 0`, what does the runner report for `tes
 
 ```quiz
 With the expected value changed to `1`, what does the runner report?
-* A failure, showing `0 != 1`
 - An error
+* A failure, showing `0 != 1`
 - OK, because `quantity("0")` still works
 ```
 
@@ -151,9 +152,9 @@ Now add a third version that returns `-1` for a negative count instead of raisin
 
 ```quiz
 Inside `with self.assertRaises(ValueError):`, what should be indented?
-* Only the one call you expect to raise
 - The whole test class
 - Every call in the test, so that none can crash
+* Only the one call you expect to raise
 ```
 
 | Piece | Code | Meaning |

@@ -38,15 +38,16 @@ A **hit** skips the function body entirely. That's the point for pure calculatio
 ```quiz
 A function decorated with `@lru_cache(maxsize=2)` is called as `label(["A", "B"])`. What happens?
 - The list is converted to a tuple and cached
-* `TypeError`: a list is unhashable, so it can't be part of the key
 - The call works but is never cached
+* `TypeError`
+? A list is unhashable, so it can't be part of the key.
 ```
 
 ```quiz
 `record_checkout(code)` writes one line to the desk log and is decorated with `@cache`. It is called twice with `"M7"`. How many log lines appear?
+* One: the second call is a hit, so the body doesn't run
 - Two, one per call
 - None: cached functions never run
-* One: the second call is a hit, so the body doesn't run
 ```
 
 ## 2 · Follow two available slots
@@ -116,8 +117,9 @@ A cached function returns a generator. The first caller runs `list(...)` on it. 
 ```quiz
 A branch keeps ID `A` but is renamed in a new catalog revision. Which cache key prevents a stale label?
 - `(code,)`, with the cache made larger
+* `(code, revision)`
 - `(code,)`, with `@cache` instead of `@lru_cache`
-* `(code, revision)`, so the new revision is a different key
+? The new revision is a different key.
 ```
 
 ## 4 · Worked example: capacity, freshness and a cached iterator

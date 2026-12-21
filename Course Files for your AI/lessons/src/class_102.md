@@ -34,9 +34,9 @@ More waiting room can reduce rejections during a short burst. It cannot make a w
 
 ```quiz
 A line with room for two is empty after service, and A, B and C arrive in that order. Under today's policy, what happens?
-* A and B are admitted; C is rejected and the rejection is recorded
 - B and C are admitted, because the newest requests are kept
 - All three are admitted and the line holds three
+* A and B are admitted; C is rejected and the rejection is recorded
 ```
 
 ```quiz
@@ -73,16 +73,16 @@ B takes the remaining place. C and D are rejected. The event counts are one admi
 
 ```quiz
 In this example, what does `events["completed"]` print, and why?
-* `0`: a `Counter` reports zero for a key that was never counted
 - Nothing: the line raises `KeyError`
+* `0`: a `Counter` reports zero for a key that was never counted
 - `1`, because A is in the line
 ```
 
 ```quiz
 A line starts with one request, receives seven arrivals, completes four and rejects two. What is the ending depth?
-* 2, because 1 + 7 = 4 + 2 + ending depth
 - 3, because 7 - 4 = 3
 - 1, because 7 - 4 - 2 = 1
+* 2, because 1 + 7 = 4 + 2 + ending depth
 ```
 
 ## 3 · Compare two limits
@@ -95,9 +95,10 @@ With a limit of one, A is admitted at tick 0 and B and C are rejected. A complet
 
 ```quiz
 Why can the average completed wait favor the smaller line unfairly?
-* Rejected requests never complete, so their loss is missing from the average
+* Rejected requests never complete
 - A smaller line makes the worker faster
 - The average includes rejected requests as zero waits
+? Their loss is missing from the average.
 ```
 
 ## 4 · Worked example: eviction versus an explicit policy
@@ -148,8 +149,8 @@ Now change the limits to `(0, 3)` and predict both tuples before you run it. Wha
 
 ```quiz
 A trace passes the check `initial + arrivals == completed + rejected + ending`. Does that prove the departures were FIFO?
-* No: the check counts requests but says nothing about their order
 - Yes: any order violation would break the equality
+* No: the check counts requests but says nothing about their order
 - Yes, as long as the ending depth is zero
 ```
 

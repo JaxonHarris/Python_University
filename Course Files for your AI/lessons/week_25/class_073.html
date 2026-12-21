@@ -101,18 +101,18 @@
   </ul>
   <p>Text becomes bytes only through an <strong>encoding</strong>. The scanner contract says ASCII, so the code should say ASCII explicitly instead of relying on a default.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="There is no slot called colour and no instance dictionary.">
       <p><code>Book</code> declares <code>__slots__ = ("number",)</code> and inherits directly from <code>object</code>. What happens on <code>book.colour = "red"</code>?</p>
       <span class="opt">The name is stored in <code>book.__dict__</code>, like any other attribute</span>
+      <span class="opt" data-correct="1"><code>AttributeError</code></span>
       <span class="opt">Python silently ignores the assignment</span>
-      <span class="opt" data-correct="1"><code>AttributeError</code>: there is no slot called <code>colour</code> and no instance dictionary</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which method does <code>f"{book:label}"</code> call, and with what argument?</p>
       <span class="opt"><code>__str__</code>, with no argument</span>
-      <span class="opt" data-correct="1"><code>__format__</code>, with the string <code>"label"</code></span>
       <span class="opt"><code>__format__</code>, with the string <code>":label"</code></span>
+      <span class="opt" data-correct="1"><code>__format__</code>, with the string <code>"label"</code></span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Trace the label</h2>
@@ -139,16 +139,16 @@ print(format(book, "label"), hasattr(book, "__dict__"))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>After <code>book.number = 9</code>, what does <code>bytes(book)</code> return?</p>
-      <span class="opt"><code>b'BK-007'</code>: the bytes were fixed when the record was made</span>
       <span class="opt" data-correct="1"><code>b'BK-009'</code>: <code>__bytes__</code> formats the current number each time</span>
+      <span class="opt"><code>b'BK-007'</code>: the bytes were fixed when the record was made</span>
       <span class="opt"><code>AttributeError</code>: a slotted attribute can't be reassigned</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>What does <code>f"{book:wide}"</code> do?</p>
       <span class="opt">Returns <code>"7"</code>, because unknown specifiers are ignored</span>
-      <span class="opt">Returns <code>"BK-007"</code>, the default label</span>
       <span class="opt" data-correct="1">Raises <code>ValueError("unknown format")</code></span>
+      <span class="opt">Returns <code>"BK-007"</code>, the default label</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Follow inheritance</h2>
@@ -163,15 +163,15 @@ print(format(book, "label"), hasattr(book, "__dict__"))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p><code>class Loose(Book): pass</code> declares no slots. What does <code>Loose(7).shelf = "C4"</code> do?</p>
-      <span class="opt" data-correct="1">It works: <code>Loose</code> instances have an instance dictionary again</span>
       <span class="opt">It raises <code>AttributeError</code>, because <code>Book</code> declared slots</span>
       <span class="opt">It raises <code>TypeError</code> while <code>Loose</code> is being defined</span>
+      <span class="opt" data-correct="1">It works: <code>Loose</code> instances have an instance dictionary again</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p><code>class Plain(Book): __slots__ = ()</code>. Which statement is true of <code>Plain(7)</code>?</p>
-      <span class="opt">It has an empty instance dictionary</span>
       <span class="opt" data-correct="1">It has no instance dictionary and refuses <code>shelf</code>, just like a <code>Book</code></span>
+      <span class="opt">It has an empty instance dictionary</span>
       <span class="opt">It has no slots at all, so even <code>number</code> is refused</span>
       <div class="feedback"></div>
     </div>
@@ -225,8 +225,8 @@ for cls in [Special, Plain, Loose]:
     <div class="q" data-q="q=7">
       <p>Why does <code>__bytes__</code> call <code>format(self, "label")</code> instead of building its own string?</p>
       <span class="opt">Because <code>__bytes__</code> is not allowed to use f-strings</span>
-      <span class="opt">Because <code>bytes()</code> passes the specifier <code>"label"</code> automatically</span>
       <span class="opt" data-correct="1">So the printer and the scanner can never disagree: there is one rule for the label</span>
+      <span class="opt">Because <code>bytes()</code> passes the specifier <code>"label"</code> automatically</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -345,6 +345,10 @@ for cls in [Special, Plain, Loose]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

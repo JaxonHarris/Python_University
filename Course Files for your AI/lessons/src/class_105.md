@@ -32,16 +32,16 @@ In Python, `expected - seen` gives the IDs that were expected but have no result
 
 ```quiz
 The expected set is `{"A", "B"}` and the results cover `{"B", "C"}`. What is wrong?
-* A is missing and C is unexpected, even though both sets have two members
 - Nothing, because both sets have the same size
+* A is missing and C is unexpected, even though both sets have two members
 - Only C is wrong, because it is extra
 ```
 
 ```quiz
 The sign displayed "status unknown" for request R9. How should R9 be recorded?
-* As an observed bad outcome
 - As missing evidence
 - As excluded from the window
+* As an observed bad outcome
 ```
 
 ## 2 · Bound the uncertainty
@@ -73,8 +73,8 @@ What is the best-case balance for this window?
 
 ```quiz
 Why not record the missing request as `"ok"` and move on?
-* That would claim an outcome nobody observed, and it changes a possible miss into a pass
 - A missing request is always a timeout, so it should be recorded as bad
+* That would claim an outcome nobody observed, and it changes a possible miss into a pass
 - Missing requests are excluded from eligible counts
 ```
 
@@ -90,9 +90,9 @@ Without the timeout, the bounds are zero and one failure, so the target is met e
 
 ```quiz
 A complete window has 800 requests and four bad events. Can an elective change proceed?
-* No: the target is met, but the balance is 0 and the policy needs at least one unused failure
 - Yes: the window meets the 99.5 percent target
 - No: the window misses the target
+* No: the target is met, but the balance is 0 and the policy needs at least one unused failure
 ```
 
 ## 4 · Worked example: a preflight check
@@ -132,9 +132,10 @@ Now change the second call to `preflight(expected, ["A", "B", "B", "D"])`. Predi
 
 ```quiz
 `preflight(set(), [])` returns three empty lists. What does that window establish about the good fraction?
-* Nothing: with no eligible requests the denominator is zero, so the decision is deferred
+* Nothing
 - The service was 100 percent good
 - The service was 0 percent good
+? With no eligible requests the denominator is zero, so the decision is deferred.
 ```
 
 | Situation | What it is | What to do |

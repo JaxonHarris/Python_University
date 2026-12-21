@@ -32,9 +32,9 @@ An **artifact** is the actual file produced by the build. A **SHA-256 digest** i
 
 ```quiz
 Thursday's rebuild has the same name, version and tags as Wednesday's tested wheel. What would show that the test report covers it?
-* Its full SHA-256 digest equals the digest recorded for the tested file
 - Its filename matches the tested filename
 - Its version number matches the release tag
+* Its full SHA-256 digest equals the digest recorded for the tested file
 ```
 
 ```quiz
@@ -65,16 +65,17 @@ The digest alone can't tell you who made the change, why it happened or whether 
 
 ```quiz
 What is `len(sha256(b"").hexdigest())`?
-* `64`
 - `0`
+* `64`
 - `32`
 ```
 
 ```quiz
 The rebuild's digest differs from the recorded one. What can you conclude?
-* The bytes differ from the tested file, so the earlier test report doesn't cover it
 - The rebuild contains a bug
 - Someone tampered with the rebuild on purpose
+* The bytes differ from the tested file
+? The earlier test report doesn't cover it.
 ```
 
 ## 3 · Diagnose: a log keyed by name
@@ -115,8 +116,8 @@ The name lookup succeeds but the digests differ. What should the review record?
 
 ```quiz
 The artifact matches its tested digest, but the upload configuration points to a public index. What follows?
-* Stop the upload: the destination isn't approved, and only the release lead can authorize a change of scope
 - Upload it, because the bytes are verified
+* Stop the upload: the destination isn't approved, and only the release lead can authorize a change of scope
 - Remove the credentials from the configuration and upload anyway
 ```
 
@@ -160,9 +161,10 @@ Notice the wording of the success message. Even a clean result means **ready for
 
 ```quiz
 `failed_checks` returns an empty list for a candidate. What has that established?
-* The four recorded checks passed, so the candidate can go to the release lead for a decision
 - The candidate is approved for public release
 - The software inside is free of bugs
+* The four recorded checks passed
+? The candidate can go to the release lead for a decision.
 ```
 
 | Evidence | Who provides it | What it settles |

@@ -97,16 +97,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Creation is June 1 and day zero. When does a seven-day review first become due?</p>
-      <span class="opt" data-correct="1">June 8: seven calendar days after June 1, and the boundary is inclusive</span>
       <span class="opt">June 7: June 1 is day one</span>
+      <span class="opt" data-correct="1">June 8: seven calendar days after June 1, and the boundary is inclusive</span>
       <span class="opt">June 9: the full seventh day must pass first</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>A record created on June 1 is copied into a snapshot on June 5. Under today's rule, when is the snapshot's copy due for review?</p>
-      <span class="opt" data-correct="1">June 8: the copy keeps the original creation date</span>
       <span class="opt">June 12: seven days after the snapshot</span>
       <span class="opt">Never: snapshots are outside the rule</span>
+      <span class="opt" data-correct="1">June 8: the copy keeps the original creation date</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Cross a calendar boundary</h2>
@@ -128,10 +128,10 @@ for today in [date(2028, 2, 28), due, date(2028, 3, 1)]:
       <span class="opt">A <code>ValueError</code>, because February has no 29th</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The due date itself no longer qualifies.">
       <p>With <code>today &gt; due</code> instead of <code>today &gt;= due</code>, what does the loop print?</p>
-      <span class="opt" data-correct="1"><code>False</code>, <code>False</code>, <code>True</code>: the due date itself no longer qualifies</span>
       <span class="opt"><code>False</code>, <code>True</code>, <code>True</code>, as before</span>
+      <span class="opt" data-correct="1"><code>False</code>, <code>False</code>, <code>True</code></span>
       <span class="opt"><code>True</code>, <code>True</code>, <code>True</code></span>
       <div class="feedback"></div>
     </div>
@@ -139,11 +139,11 @@ for today in [date(2028, 2, 28), due, date(2028, 3, 1)]:
   <p>Compare two records created on the same date. One supports <strong>incident diagnosis</strong>; the other prevents <strong>duplicate reservations</strong>. Their useful lifetimes can differ. Removing a receipt too soon can allow an old command to be processed twice, so a short period is not automatically the safer one.</p>
   <p>Ask each owner three questions: which event starts the clock, which unit the period uses, and what evidence is needed before changing the period. Write the answers down as part of the rule, not as comments in someone's code.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The owner still decides what, if anything, to do.">
       <p>Today is a record's due date. What does that establish?</p>
-      <span class="opt" data-correct="1">The record is due for review; the owner still decides what, if anything, to do</span>
       <span class="opt">The record must be deleted today</span>
       <span class="opt">The record has already been reviewed</span>
+      <span class="opt" data-correct="1">The record is due for review</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -187,8 +187,8 @@ for args in [(created, -1, due), (date(2027, 6, 9), 7, due)]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Why does <code>review_due</code> check <code>type(period) is not int</code> instead of <code>isinstance(period, int)</code>?</p>
-      <span class="opt" data-correct="1">So that <code>True</code> and <code>False</code> are refused, since <code>bool</code> is a subclass of <code>int</code></span>
       <span class="opt">Because <code>isinstance</code> does not work with integers</span>
+      <span class="opt" data-correct="1">So that <code>True</code> and <code>False</code> are refused, since <code>bool</code> is a subclass of <code>int</code></span>
       <span class="opt">So that <code>7.0</code> is accepted</span>
       <div class="feedback"></div>
     </div>
@@ -307,6 +307,10 @@ for args in [(created, -1, due), (date(2027, 6, 9), 7, due)]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

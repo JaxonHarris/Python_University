@@ -47,8 +47,8 @@ A record starts June 1 and ends June 10. What is the last day it applies?
 
 ```quiz
 A notice was published yesterday and starts next month. Does it apply today?
-- Yes, because it is the newest notice
 * No, today is before its start date
+- Yes, because it is the newest notice
 - Yes, if it is approved
 ```
 
@@ -101,15 +101,15 @@ Keep the **internal** reason, such as `overlap: old and next both active on 2027
 
 ```quiz
 The old end moves to June 11, and the two closing times differ. What should the public message do?
+* Offer the library desk for confirmation, without naming internal IDs
 - Show the newer notice's time
 - Show both times and let the visitor choose
-* Offer the library desk for confirmation, without naming internal IDs
 ```
 
 ```quiz
 What does the overlap look like with the end moved to June 11?
-* June 10 is covered by both approved records
 - June 10 is covered by neither record
+* June 10 is covered by both approved records
 - Every day from June 1 to June 30 is covered twice
 ```
 

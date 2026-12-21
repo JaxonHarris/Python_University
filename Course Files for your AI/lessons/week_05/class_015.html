@@ -104,21 +104,21 @@ print(len(seen))</pre>
     <div class="q" data-q="q=1">
       <p><code>log = ["T", "T", "S", "T"]</code>. What is <code>len(set(log))</code>?</p>
       <span class="opt"><code>4</code></span>
-      <span class="opt" data-correct="1"><code>2</code></span>
       <span class="opt"><code>1</code></span>
+      <span class="opt" data-correct="1"><code>2</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p><code>s = {"A1"}</code>, then <code>s.add("A1")</code>, then <code>s.add("A2")</code>. What is <code>len(s)</code>?</p>
-      <span class="opt"><code>3</code></span>
       <span class="opt" data-correct="1"><code>2</code></span>
+      <span class="opt"><code>3</code></span>
       <span class="opt"><code>1</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="Write set() for an empty set.">
       <p>What does <code>type({})</code> give you?</p>
       <span class="opt">An empty set</span>
-      <span class="opt" data-correct="1">An empty dictionary; write <code>set()</code> for an empty set</span>
+      <span class="opt" data-correct="1">An empty dictionary</span>
       <span class="opt">An error</span>
       <div class="feedback"></div>
     </div>
@@ -140,15 +140,15 @@ print(observed - expected)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=4">
       <p><code>expected = {"A", "B", "C"}</code>, <code>seen = {"B", "D"}</code>. What is <code>expected - seen</code>?</p>
-      <span class="opt" data-correct="1"><code>{'A', 'C'}</code> (in some order)</span>
       <span class="opt"><code>{'D'}</code></span>
       <span class="opt"><code>{'B'}</code></span>
+      <span class="opt" data-correct="1"><code>{'A', 'C'}</code> (in some order)</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=5">
       <p>Same sets. Which expression finds books that turned up but weren't on the list?</p>
-      <span class="opt"><code>expected - seen</code></span>
       <span class="opt" data-correct="1"><code>seen - expected</code></span>
+      <span class="opt"><code>expected - seen</code></span>
       <span class="opt"><code>expected &amp; seen</code></span>
       <div class="feedback"></div>
     </div>
@@ -172,11 +172,11 @@ print(first_arrivals)</pre>
       <span class="opt">1</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="Arrival order is lost.">
       <p>A colleague prints <code>list(set(scans))</code> to show first arrivals. What's wrong?</p>
       <span class="opt">It drops a book</span>
-      <span class="opt" data-correct="1">The set may put the books in any order, so arrival order is lost</span>
       <span class="opt"><code>list()</code> can't take a set</span>
+      <span class="opt" data-correct="1">The set may put the books in any order</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: reconcile North's bin</h2>
@@ -325,6 +325,10 @@ print(missing == {"P2"})</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

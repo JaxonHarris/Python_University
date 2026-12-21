@@ -34,9 +34,9 @@ Writing the rule down before the results arrive keeps you from choosing a rule t
 
 ```quiz
 One five-minute interval has 50 entries and 49 final outcomes with zero observed failures. Does it qualify?
-* No: one outcome is unaccounted for, so the interval is incomplete
 - Yes: it has zero failures
 - Yes: it has at least 50 entries
+* No: one outcome is unaccounted for, so the interval is incomplete
 ```
 
 ```quiz
@@ -68,16 +68,16 @@ With no windows the first test returns True because no element failed the predic
 
 ```quiz
 Why can `all` on an empty window list mislead the responder?
-* It returns `True` without testing a single report
 - It raises `ValueError` on an empty list
+* It returns `True` without testing a single report
 - It returns `False`, hiding a real recovery
 ```
 
 ```quiz
 What does `all(acceptable(w) for w in [(50, 3), (49, 0)])` return?
-* `False`
 - `True`
 - A `TypeError`
+* `False`
 ```
 
 ## 3 · Check the gaps
@@ -139,8 +139,8 @@ Now change the second window in `good` to `(15, 100, 100, 3)` and predict its li
 
 ```quiz
 Two windows pass after the old reader returns. Has the new parser been proved responsible?
-* No: recovery supports the mitigation, but another change such as lower demand could explain it
 - Yes: the problem stopped when the parser was removed
+* No: recovery supports the mitigation, but another change such as lower demand could explain it
 - Yes: two passing windows are the course's proof of cause
 ```
 

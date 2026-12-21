@@ -97,9 +97,9 @@ print(len(arrivals), len(by_id))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>After <code>by_id = sorted(arrivals)</code>, what does <code>print(arrivals)</code> show?</p>
-      <span class="opt" data-correct="1"><code>[42, 17, 31, 17]</code>, unchanged</span>
       <span class="opt"><code>[17, 17, 31, 42]</code></span>
       <span class="opt"><code>None</code></span>
+      <span class="opt" data-correct="1"><code>[42, 17, 31, 17]</code>, unchanged</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -121,16 +121,16 @@ print(cart)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>print([3, 1, 2].sort())</code> print?</p>
-      <span class="opt" data-correct="1"><code>None</code></span>
       <span class="opt"><code>[1, 2, 3]</code></span>
+      <span class="opt" data-correct="1"><code>None</code></span>
       <span class="opt"><code>[3, 1, 2]</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The sort happened before cart was rebound to None.">
       <p><code>alias</code> and <code>cart</code> name the same list, and then the program runs <code>cart = cart.sort()</code>. What does <code>print(alias)</code> show?</p>
-      <span class="opt" data-correct="1">The sorted list: the sort happened before <code>cart</code> was rebound to <code>None</code></span>
       <span class="opt"><code>None</code></span>
       <span class="opt">The original, unsorted order</span>
+      <span class="opt" data-correct="1">The sorted list</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Decide what ascending means</h2>
@@ -150,16 +150,16 @@ print(sorted(numbers, reverse=True))</pre>
     </div>
     <div class="q" data-q="q=6">
       <p>What does <code>sorted([4, 10, 7], reverse=True)</code> return?</p>
-      <span class="opt" data-correct="1"><code>[10, 7, 4]</code></span>
       <span class="opt"><code>[4, 7, 10]</code></span>
+      <span class="opt" data-correct="1"><code>[10, 7, 4]</code></span>
       <span class="opt"><code>[7, 10, 4]</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="The leading zero is lost.">
       <p>Do <code>int("02")</code> and <code>int("2")</code> give the same value?</p>
-      <span class="opt" data-correct="1">Yes, both are <code>2</code>, so the leading zero is lost</span>
       <span class="opt">No, <code>int("02")</code> raises <code>ValueError</code></span>
       <span class="opt">No, <code>int("02")</code> keeps its zero</span>
+      <span class="opt" data-correct="1">Yes, both are <code>2</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: one log, three views</h2>
@@ -309,6 +309,10 @@ print(broken)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

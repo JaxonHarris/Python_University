@@ -103,8 +103,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p><code>observed["primary"]</code> is <code>set()</code>. What does that establish?</p>
-      <span class="opt" data-correct="1">The primary was checked and listed none of the IDs at that observation time</span>
       <span class="opt">The primary was never checked</span>
+      <span class="opt" data-correct="1">The primary was checked and listed none of the IDs at that observation time</span>
       <span class="opt">The records were physically erased from the primary</span>
       <div class="feedback"></div>
     </div>
@@ -123,14 +123,14 @@ for name in sorted(scope):
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>len(targets.intersection({"R2", "R8"}))</code> give, with <code>targets = {"R1", "R2"}</code>?</p>
-      <span class="opt" data-correct="1"><code>1</code></span>
       <span class="opt"><code>2</code></span>
       <span class="opt"><code>3</code></span>
+      <span class="opt" data-correct="1"><code>1</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The method accepts any iterable.">
       <p><code>targets &amp; ["R2"]</code> raises <code>TypeError</code>, but <code>targets.intersection(["R2"])</code> works. Why?</p>
-      <span class="opt" data-correct="1">The <code>&amp;</code> operator needs both operands to be sets; the method accepts any iterable</span>
+      <span class="opt" data-correct="1">The <code>&amp;</code> operator needs both operands to be sets</span>
       <span class="opt">Lists cannot hold strings that are also in a set</span>
       <span class="opt"><code>intersection</code> converts <code>targets</code> into a list first</span>
       <div class="feedback"></div>
@@ -141,16 +141,16 @@ for name in sorted(scope):
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>Yesterday the cache had zero matches. Today a snapshot was restored into it. What should happen next?</p>
-      <span class="opt" data-correct="1">Check again: the earlier observation does not cover the restored state</span>
       <span class="opt">Nothing: the cache was already clean</span>
+      <span class="opt" data-correct="1">Check again: the earlier observation does not cover the restored state</span>
       <span class="opt">Delete the snapshot, because it is older</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>The observations include a key <code>"export"</code> that is not in <code>scope</code>. What does <code>sorted(observed.keys() - scope)</code> give?</p>
-      <span class="opt" data-correct="1"><code>['export']</code>: a location nobody expected, which someone should review</span>
       <span class="opt">An empty list, because extra keys are ignored</span>
       <span class="opt">A <code>TypeError</code>, because dictionary keys cannot be subtracted</span>
+      <span class="opt" data-correct="1"><code>['export']</code>: a location nobody expected, which someone should review</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: account for every expected location</h2>
@@ -299,6 +299,10 @@ print("defaulted snapshot:", len(targets &amp; observed.get("snapshot", set())))
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

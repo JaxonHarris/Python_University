@@ -32,16 +32,17 @@ A leading underscore, as in `_body`, marks an **internal helper** by convention.
 
 ```quiz
 In this design, which method should a desk program call?
-* `render`, the public method with the checks
 - `_body`, because it does the formatting
 - Either one; they give the same result
+* `render`, the public method with the checks
 ```
 
 ```quiz
 A caller writes `board._body(-5)`. What happens?
-* It returns `'-5 loans'`: calling the helper directly skips the checks
+* It returns `'-5 loans'`
 - It raises `ValueError`
 - Python refuses to call a name that starts with `_`
+? Calling the helper directly skips the checks.
 ```
 
 ## 2 · Trace both paths
@@ -75,16 +76,17 @@ Read the four results in order. Zero produces a full report, `Meridian | 0 loans
 
 ```quiz
 What would `board.render(12)` return?
-* `'Meridian | 12 loans'`
 - `'12 loans'`
+* `'Meridian | 12 loans'`
 - It raises `ValueError`
 ```
 
 ```quiz
 What would `board.render("4")` do?
-* Raise `TypeError`, because `"4"` isn't a plain `int`
 - Return `'Meridian | 4 loans'`
 - Raise `ValueError`
+* Raise `TypeError`
+? `"4"` isn't a plain `int`.
 ```
 
 ## 3 · Test the exact type rule
@@ -95,15 +97,16 @@ Python treats `bool` as a **subclass** of `int`: in arithmetic, `True` behaves l
 
 ```quiz
 What does `isinstance(False, int)` give?
-* `True`: `bool` is a subclass of `int`
+* `True`
 - `False`
 - `TypeError`
+? `bool` is a subclass of `int`.
 ```
 
 ```quiz
 What does `True + True` give?
-* `2`
 - `True`
+* `2`
 - `TypeError`
 ```
 
@@ -165,9 +168,9 @@ Now add `True` to the inner list of values, and predict what happens before you 
 
 ```quiz
 The library adds a rule that counts over 500 are rejected. With this design, how many methods need to change?
-* One: the base class's `render`
 - One in every subclass
 - None, because `_body` handles it
+* One: the base class's `render`
 ```
 
 | Piece | Code | Job |

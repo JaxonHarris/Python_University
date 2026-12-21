@@ -103,8 +103,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p>What Python value does <code>json.loads('{"copies": 3.0}')</code> give for <code>copies</code>?</p>
-      <span class="opt" data-correct="1">The float <code>3.0</code>, which the contract rejects</span>
       <span class="opt">The integer <code>3</code></span>
+      <span class="opt" data-correct="1">The float <code>3.0</code>, which the contract rejects</span>
       <span class="opt">The string <code>"3.0"</code></span>
       <div class="feedback"></div>
     </div>
@@ -131,16 +131,16 @@ for text in ['{', '[]', '{"copies":true}', '{"copies":0}']:
   <p>That third case is the subtle one. In Python, <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, and <code>True &lt;= 9</code> holds as well. An <code>isinstance</code> check would accept it and store <code>True</code> as a copy count. <code>type(count) is not int</code> asks for <strong>exactly</strong> <code>int</code>, so it rejects booleans. Zero passes, because the range <code>0 &lt;= count &lt;= 9</code> includes both ends.</p>
   <p>The first three calls leave the count at 4, because <code>record["copies"] = count</code> runs only after the <strong>last</strong> check. There is no half-finished update to undo. And the <code>except</code> clause names <code>json.JSONDecodeError</code>, not <code>Exception</code>: a typo elsewhere in the function would still raise its own error instead of quietly becoming a 400.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="isinstance would accept True.">
       <p>Why does the listing use <code>type(count) is not int</code> instead of <code>not isinstance(count, int)</code>?</p>
-      <span class="opt" data-correct="1"><code>bool</code> is a subclass of <code>int</code>, so <code>isinstance</code> would accept <code>True</code></span>
       <span class="opt"><code>isinstance</code> doesn't work on values from <code>json.loads</code></span>
       <span class="opt"><code>type</code> is faster, and the result is the same</span>
+      <span class="opt" data-correct="1"><code>bool</code> is a subclass of <code>int</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="Zero is falsy, so it gets 422 instead of 204.">
       <p>A teammate replaces the range check with <code>if not count or count &gt; 9:</code>. Which request now gets the wrong status?</p>
-      <span class="opt" data-correct="1"><code>{"copies":0}</code>: zero is falsy, so it gets 422 instead of 204</span>
+      <span class="opt" data-correct="1"><code>{"copies":0}</code></span>
       <span class="opt"><code>{"copies":9}</code></span>
       <span class="opt"><code>{"copies":10}</code></span>
       <div class="feedback"></div>
@@ -151,16 +151,16 @@ for text in ['{', '[]', '{"copies":true}', '{"copies":0}']:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>What does <code>update('{"copies": 12, "copies": 3}', book)</code> return, and what is stored?</p>
-      <span class="opt" data-correct="1">204, and the count becomes 3</span>
       <span class="opt">422, because 12 is out of range</span>
+      <span class="opt" data-correct="1">204, and the count becomes 3</span>
       <span class="opt">400, because duplicate keys are invalid JSON for <code>json.loads</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>Which text gets 400 rather than 422?</p>
-      <span class="opt" data-correct="1"><code>{"copies": 3</code></span>
       <span class="opt"><code>{"copies": "3"}</code></span>
       <span class="opt"><code>{}</code></span>
+      <span class="opt" data-correct="1"><code>{"copies": 3</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: a strict contract and a loose one</h2>
@@ -333,6 +333,10 @@ for text in ['{"copies": 7}', '{"copies": 7}', '{"copies": 12}']:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

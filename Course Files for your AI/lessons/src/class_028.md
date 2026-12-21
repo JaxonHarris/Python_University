@@ -39,8 +39,8 @@ Which line makes `Kit` a subclass of `Item`?
 
 ```quiz
 A kit keeps a list of its parts. Which design fits?
-* Composition: give the kit a `parts` attribute that holds a list
 - Inheritance: make the kit a subclass of `list`
+* Composition: give the kit a `parts` attribute that holds a list
 - Neither: keep every kit's parts in one shared list
 ```
 
@@ -72,9 +72,9 @@ Python looks for a method on the object's own class first, then on its base clas
 
 ```quiz
 For `Kit("K2", 3).ticket()`, where does Python find `ticket`?
-* On `Item`: `Kit` inherits it
 - On `Kit`
 - Nowhere, so it raises `AttributeError`
+* On `Item`: `Kit` inherits it
 ```
 
 ```quiz
@@ -94,16 +94,17 @@ If `Kit` defined no initializer at all, it would inherit the one from `Item`, wh
 
 ```quiz
 If `Kit.__init__` left out `super().__init__(tag)`, when would the error appear?
-* When `label` reads `self.tag`, as the ticket is printed
 - As soon as `class Kit(Item):` is defined
+* When `label` reads `self.tag`, as the ticket is printed
 - Never: Python runs `Item.__init__` anyway
 ```
 
 ```quiz
 A subclass defines no `__init__` of its own. What runs when you create one?
-* The base class's `__init__`, so it needs the base class's arguments
 - No initializer at all
 - Python raises `TypeError` straight away
+* The base class's `__init__`
+? It needs the base class's arguments.
 ```
 
 ## 4 · Worked example: which version runs?

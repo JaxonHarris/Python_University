@@ -93,9 +93,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>The queue rejects a public lookup before it reaches the reader. How does Meridian's indicator treat it?</p>
-      <span class="opt" data-correct="1">It is eligible and bad: it counts in the denominator but not in the good count</span>
       <span class="opt">It is excluded, because the reader never saw it</span>
       <span class="opt">It is good, because the queue followed its overflow policy</span>
+      <span class="opt" data-correct="1">It is eligible and bad: it counts in the denominator but not in the good count</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -117,18 +117,18 @@ print(good, len(good), len(outcomes))</pre>
   <p>Requests 1 and 5 qualify. Two out of five is 40 percent. Short-circuit evaluation skips the duration comparison for the timeout and rejection. They still count in the denominator. Filtering them out would report two successes out of three.</p>
   <p><code>enumerate(outcomes, start=1)</code> yields pairs such as <code>(1, ("ok", 200))</code>, and the loop target <code>number, (status, ms)</code> unpacks the tuple inside the pair in the same step. Without <code>start=1</code>, the numbers would begin at 0 and no longer match how people label the requests. The <code>and</code> operator evaluates its right side only when the left side is true, so <code>None &lt;= 200</code>, which would raise <code>TypeError</code>, never runs. The program prints <code>[1, 5] 2 5</code>.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="and skips the comparison.">
       <p>Why does <code>ms &lt;= 200</code> never raise an error for the timeout row?</p>
-      <span class="opt" data-correct="1"><code>status == "ok"</code> is false, so <code>and</code> skips the comparison</span>
       <span class="opt">Python treats <code>None</code> as zero in a comparison</span>
+      <span class="opt" data-correct="1"><code>status == "ok"</code> is false</span>
       <span class="opt"><code>enumerate</code> skips rows that contain <code>None</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>A filter first drops every row whose duration is <code>None</code>, then computes the rate. What does it report?</p>
-      <span class="opt" data-correct="1">2 good out of 3, about 67 percent, hiding the timeout and the rejection</span>
       <span class="opt">2 good out of 5, the same 40 percent</span>
       <span class="opt">3 good out of 3, 100 percent</span>
+      <span class="opt" data-correct="1">2 good out of 3, about 67 percent, hiding the timeout and the rejection</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Write the measurement rules</h2>
@@ -144,8 +144,8 @@ print(good, len(good), len(outcomes))</pre>
     </div>
     <div class="q" data-q="q=6">
       <p>A maintenance probe checks the reader every minute. Under today's definition, what happens to it?</p>
-      <span class="opt" data-correct="1">It is excluded by definition before the sample is collected</span>
       <span class="opt">It counts as a good request when it succeeds</span>
+      <span class="opt" data-correct="1">It is excluded by definition before the sample is collected</span>
       <span class="opt">It counts in the denominator but never in the good count</span>
       <div class="feedback"></div>
     </div>
@@ -181,9 +181,9 @@ print(counts([]))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>A window contains no eligible requests. What should <code>counts</code> report?</p>
-      <span class="opt" data-correct="1"><code>(0, 0)</code>, and the ratio is deferred</span>
       <span class="opt"><code>(0, 0)</code>, which means 100 percent</span>
       <span class="opt"><code>(0, 0)</code>, which means 0 percent</span>
+      <span class="opt" data-correct="1"><code>(0, 0)</code>, and the ratio is deferred</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -301,6 +301,10 @@ print(counts([]))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

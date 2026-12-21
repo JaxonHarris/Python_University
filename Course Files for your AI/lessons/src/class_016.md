@@ -43,14 +43,15 @@ A dictionary stores **one value per key** at a time. The literal mentions North 
 ```quiz
 `d = {"A": 1, "B": 2, "A": 9}`. What is `len(d)`?
 - `3`
-* `2`, because the second `"A"` replaces the first value
 - `1`
+* `2`
+? The second `"A"` replaces the first value.
 ```
 
 ```quiz
 `d = {"North": 2}`, then `x = d.get("East", 0)`. What is `"East" in d` now?
-- `True`, because `.get` added East with the default
 * `False`, because `.get` returns the default without adding a key
+- `True`, because `.get` added East with the default
 - An error, because East is missing
 ```
 
@@ -75,16 +76,18 @@ Here's a claim you can check at any point: **after every pass, each key holds th
 
 ```quiz
 `totals = {}`, then `totals["Bay"] = totals["Bay"] + 1`. What happens?
-* `KeyError`, because `"Bay"` isn't a key yet
 - `totals` becomes `{'Bay': 1}`
+* `KeyError`
 - `totals` becomes `{'Bay': 0}`
+? `"Bay"` isn't a key yet.
 ```
 
 ```quiz
 In the loop above, `totals = {}` is moved inside the loop. What does `totals` hold at the end?
 - `{'North': 7, 'West': 3}`
-* `{'North': 2}`, because each pass starts from an empty dictionary
 - `{'North': 5, 'West': 3}`
+* `{'North': 2}`
+? Each pass starts from an empty dictionary.
 ```
 
 ## 3 · Count instead of adding quantities
@@ -115,8 +118,8 @@ With the batches above, what is `deliveries["West"]` after the loop?
 
 ```quiz
 West is updated on the first and third passes. Where does West appear when you loop over `deliveries.items()`?
-* First, because a key keeps the position where it was first inserted
 - Last, because it was updated most recently
+* First, because a key keeps the position where it was first inserted
 - In a random position
 ```
 

@@ -126,16 +126,16 @@ print("stop" if failed else "hold" if missing else "review")</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>Change the records so <code>review</code> is <code>("B", "pass")</code> and <code>export</code> is <code>("A", "fail")</code>. What does the last line print?</p>
-      <span class="opt"><code>stop</code></span>
       <span class="opt" data-correct="1"><code>hold</code></span>
+      <span class="opt"><code>stop</code></span>
       <span class="opt"><code>review</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>One current control fails and another record is missing. What should the report show?</p>
       <span class="opt">Only the failure, since it decides the outcome</span>
-      <span class="opt">Only the gap, since it needs the most work</span>
       <span class="opt" data-correct="1">Stop, with both findings listed</span>
+      <span class="opt">Only the gap, since it needs the most work</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Inspect the supporting record</h2>
@@ -143,11 +143,11 @@ print("stop" if failed else "hold" if missing else "review")</pre>
   <p>Specify the missing case and its expected transition: a visitor challenges the route, the case enters the review queue as pending, and the desk confirms or corrects it. Then record three roles: the <strong>evidence owner</strong> who runs the test, an <strong>independent reviewer</strong> who did not write it, and what new information would justify reconsidering the result, such as a change to the review rule.</p>
   <p>In a scratch copy of Section 2, add a record <code>"speed": ("B", "fail")</code> and set every mandatory record to <code>("B", "pass")</code>. Predict the outcome, then delete <code>and key in required</code> and predict again.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="speed is not mandatory.">
       <p>With the <code>key in required</code> filter in place, what does the extra <code>speed</code> failure change?</p>
-      <span class="opt" data-correct="1">Nothing: the outcome is <code>review</code>, because <code>speed</code> is not mandatory</span>
       <span class="opt">The outcome becomes <code>stop</code></span>
       <span class="opt">The outcome becomes <code>hold</code></span>
+      <span class="opt" data-correct="1">Nothing: the outcome is <code>review</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: the decision order</h2>
@@ -176,9 +176,9 @@ except ValueError as error:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=6">
       <p>All mandatory checks pass on B. Who can authorize the trial?</p>
+      <span class="opt" data-correct="1">The designated director</span>
       <span class="opt">The policy owner who wrote the checks</span>
       <span class="opt">The gate function, by returning <code>review</code></span>
-      <span class="opt" data-correct="1">The designated director</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -294,6 +294,10 @@ except ValueError as error:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

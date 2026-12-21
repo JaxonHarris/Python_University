@@ -38,16 +38,17 @@ A good request gives the function's contract, the Python version, the approved e
 
 ```quiz
 You need to know which modules call the copy-count validator in a project you've never seen. Which tool fits best?
-* A read-only retrieval assistant, checked against the actual source
 - An agent with write access to the repository
+* A read-only retrieval assistant, checked against the actual source
 - No tool: guess from the file names
 ```
 
 ```quiz
 Which of these belongs in a prompt about Meridian's validator?
-* The contract: exact integers from 0 through 9
 - A patron's borrowing record, to make the example realistic
 - The repository's deploy credentials
+* The contract
+? Exact integers from 0 through 9.
 ```
 
 ## 2 · Check a proposed change
@@ -78,8 +79,8 @@ What does `isinstance(False, int)` return?
 
 ```quiz
 What would `proposal(False)` return?
-* `False`, because `0 < False` is `False`
 - `True`, because `False` is an `int`
+* `False`, because `0 < False` is `False`
 - It raises `TypeError`
 ```
 
@@ -93,16 +94,17 @@ Then compare costs honestly. Time saved drafting has to be weighed against time 
 
 ```quiz
 A generated patch calls a function you've never seen, and it passes only the tests the assistant wrote. What should you check first?
-* That the function exists in the official documentation for the supported version
 - That the assistant sounded confident
 - That the patch is shorter than the original
+* That the function exists in the official documentation for the supported version
 ```
 
 ```quiz
 Why do tests written from the contract carry more weight than tests the assistant wrote?
-* They're independent: they can catch cases the assistant never considered
+* They're independent
 - They run faster
 - The assistant's tests can't use `assertEqual`
+? They can catch cases the assistant never considered.
 ```
 
 ## 4 · Worked example: one subTest per boundary
@@ -158,8 +160,8 @@ One test method ran for each class, but the proposal produced **two** failures, 
 
 ```quiz
 The corrected function passes every boundary test. Who is responsible for the change that gets committed?
-* The human maintainer who approves it
 - The AI tool that wrote it
+* The human maintainer who approves it
 - Nobody, because the tests passed
 ```
 

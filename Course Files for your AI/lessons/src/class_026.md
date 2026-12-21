@@ -32,16 +32,16 @@ Write the desk worker's two questions at the top of two columns: *succeeded?* an
 
 ```quiz
 In `reader.check_out()`, what is `self` inside the method?
-* `reader`, supplied by Python
 - The class `Device`
+* `reader`, supplied by Python
 - Nothing; the call has no arguments
 ```
 
 ```quiz
 Which call has the same effect as `reader.check_out()`?
-* `Device.check_out(reader)`
 - `check_out(reader)`
 - `reader.check_out`
+* `Device.check_out(reader)`
 ```
 
 ## 2 · Trace a second request
@@ -74,8 +74,8 @@ If the list were `[1, 2, 3]`, what would the third row be?
 
 ```quiz
 On the second call, which lines of `check_out` run?
-* The `if` test and `return False`, and nothing after them
 - Every line, but `available` is already `False`
+* The `if` test and `return False`, and nothing after them
 - Only `return True`
 ```
 
@@ -89,9 +89,10 @@ Every call is a new request. Store the result with `accepted = reader.check_out(
 
 ```quiz
 On a fresh reader, after `request = reader.check_out`, what is `reader.available`?
-* `True`: nothing has been called yet
 - `False`
 - `None`
+* `True`
+? Nothing has been called yet.
 ```
 
 ```quiz
@@ -144,8 +145,8 @@ Now change the last line to print `device.check_out()` in place of `accepted`, a
 
 ```quiz
 A rejected checkout must leave the device exactly as it found it. Which line makes sure of that?
-* `return False` inside the `if`, before `self.available = False` can run
 - `self.available = True` at the start of the method
+* `return False` inside the `if`, before `self.available = False` can run
 - `return True` at the end
 ```
 

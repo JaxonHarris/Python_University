@@ -92,16 +92,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>What does an overall deadline limit that a per-attempt timeout does not?</p>
-      <span class="opt" data-correct="1">The total time across every attempt, pause and bit of local work</span>
       <span class="opt">Only the length of the first call</span>
+      <span class="opt" data-correct="1">The total time across every attempt, pause and bit of local work</span>
       <span class="opt">The number of retries</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Why measure elapsed time with <code>time.monotonic_ns()</code> instead of the wall-clock time?</p>
-      <span class="opt" data-correct="1">Its readings never run backward when the system clock is changed</span>
       <span class="opt">It always reports the correct time of day</span>
       <span class="opt">It returns milliseconds, which match the budget</span>
+      <span class="opt" data-correct="1">Its readings never run backward when the system clock is changed</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Check both edges</h2>
@@ -123,10 +123,10 @@ for now, finish in [(1150, 1200), (1150, 1201), (1200, 1200)]:
       <span class="opt"><code>skip</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="No new attempt begins.">
       <p>The third pair finishes at 1200, which is not after the deadline. Why does it print <code>skip</code>?</p>
-      <span class="opt" data-correct="1">The start leaves zero milliseconds, so no new attempt begins</span>
       <span class="opt">1200 is later than the deadline</span>
+      <span class="opt" data-correct="1">The start leaves zero milliseconds</span>
       <span class="opt">The loop stops after two usable replies</span>
       <div class="feedback"></div>
     </div>
@@ -136,9 +136,9 @@ for now, finish in [(1150, 1200), (1150, 1201), (1200, 1200)]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>On the 200 ms budget, the first read used 130 ms and the pause used 20 ms. What allowance goes to the second read?</p>
-      <span class="opt" data-correct="1">50 ms</span>
       <span class="opt">70 ms</span>
       <span class="opt">200 ms</span>
+      <span class="opt" data-correct="1">50 ms</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -179,8 +179,8 @@ print(run(200, 130, 90, [500, 40]))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>A 200 ms budget has spent 120 ms on a read and 25 ms on a pause. What remains?</p>
-      <span class="opt" data-correct="1">55 ms</span>
       <span class="opt">80 ms</span>
+      <span class="opt" data-correct="1">55 ms</span>
       <span class="opt">175 ms</span>
       <div class="feedback"></div>
     </div>
@@ -298,6 +298,10 @@ print(run(200, 130, 90, [500, 40]))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

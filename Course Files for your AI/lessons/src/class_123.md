@@ -44,8 +44,8 @@ The observation map has no key for `"cache"`. Can the cache's match count be rep
 
 ```quiz
 `observed["primary"]` is `set()`. What does that establish?
-* The primary was checked and listed none of the IDs at that observation time
 - The primary was never checked
+* The primary was checked and listed none of the IDs at that observation time
 - The records were physically erased from the primary
 ```
 
@@ -72,16 +72,17 @@ A single overall pass or fail would hide the need for two **different** follow-u
 
 ```quiz
 What does `len(targets.intersection({"R2", "R8"}))` give, with `targets = {"R1", "R2"}`?
-* `1`
 - `2`
 - `3`
+* `1`
 ```
 
 ```quiz
 `targets & ["R2"]` raises `TypeError`, but `targets.intersection(["R2"])` works. Why?
-* The `&` operator needs both operands to be sets; the method accepts any iterable
+* The `&` operator needs both operands to be sets
 - Lists cannot hold strings that are also in a set
 - `intersection` converts `targets` into a list first
+? The method accepts any iterable.
 ```
 
 ## 3 · Rehearse a restoration
@@ -94,16 +95,16 @@ Yesterday's clean cache check cannot cover this newly restored copy. That observ
 
 ```quiz
 Yesterday the cache had zero matches. Today a snapshot was restored into it. What should happen next?
-* Check again: the earlier observation does not cover the restored state
 - Nothing: the cache was already clean
+* Check again: the earlier observation does not cover the restored state
 - Delete the snapshot, because it is older
 ```
 
 ```quiz
 The observations include a key `"export"` that is not in `scope`. What does `sorted(observed.keys() - scope)` give?
-* `['export']`: a location nobody expected, which someone should review
 - An empty list, because extra keys are ignored
 - A `TypeError`, because dictionary keys cannot be subtracted
+* `['export']`: a location nobody expected, which someone should review
 ```
 
 ## 4 · Worked example: account for every expected location

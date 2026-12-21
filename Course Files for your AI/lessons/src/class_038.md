@@ -39,8 +39,8 @@ After `class ShelfRangeError(ValueError): pass`, is a `ShelfRangeError` also a `
 
 ```quiz
 A `try` has two `except` clauses, and both could match the exception. Which runs?
-* Only the first one that matches
 - Both, in order
+* Only the first one that matches
 - The more specific one, wherever it is
 ```
 
@@ -77,9 +77,9 @@ The first call reaches `else` and prints `shelf 3`. The second raises `ShelfRang
 
 ```quiz
 What would the loop print for the raw value `"12"`?
-* `ShelfRangeError outside shelf range`
 - `invalid number`
 - `shelf 12`
+* `ShelfRangeError outside shelf range`
 ```
 
 ```quiz
@@ -99,16 +99,16 @@ Now remove the `ValueError` handler instead. The `"?"` attempt still runs `final
 
 ```quiz
 With `except ValueError` moved first, what does the `"0"` attempt print?
-* `invalid number`
 - `ShelfRangeError outside shelf range`
+* `invalid number`
 - `shelf 0`
 ```
 
 ```quiz
 With the `ValueError` handler removed, what's the last thing the `"?"` attempt does before the program stops?
-* Runs `finally`, adding 1 to `attempts`
 - Prints `invalid number`
 - Prints `attempts 3`
+* Runs `finally`, adding 1 to `attempts`
 ```
 
 ## 4 · Worked example: every route through `try`

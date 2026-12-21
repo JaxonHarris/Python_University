@@ -38,16 +38,16 @@ Represent a request as a **branch** and a precise **topic**. A record may be use
 ```quiz
 A search returns the Hill hours article for a question about Bay. What has retrieval established?
 - That the article answers the visitor's question
-* That the article is worth inspecting, nothing more
 - That the article is approved for public use
+* That the article is worth inspecting, nothing more
 - That Bay and Hill share a closing time
 ```
 
 ```quiz
 Why write `branch=Bay` instead of the bare word `Bay`?
+* The label keeps a branch name from matching some other kind of information that uses the same word
 - Sets can only hold strings that contain `=`
 - It makes the set smaller
-* The label keeps a branch name from matching some other kind of information that uses the same word
 ```
 
 ## 2 · Compare two selection rules
@@ -75,8 +75,8 @@ S1 shares the topic, and S2 shares the branch. S3 shares both, so it prints `S3 
 ```quiz
 Which rule would accept S1, the Hill closing record, for a Bay request?
 - `wanted <= tags`
-- Neither rule
 * `len(wanted.intersection(tags)) > 0`
+- Neither rule
 ```
 
 ```quiz
@@ -99,16 +99,16 @@ What should happen when the visitor supplies only a topic? Don't guess the branc
 
 ```quiz
 With `wanted = set()`, how many of the three sources print `True`?
+* All three
 - None of them
 - Only S3
-* All three
 ```
 
 ```quiz
 A visitor asks "when do you close?" without naming a branch. What is the best next step?
 - Return the first closing record in the catalog
-- Return every branch's closing time
 * Ask which branch they mean, and keep the desk option visible
+- Return every branch's closing time
 ```
 
 ## 4 · Worked example: a candidate list
@@ -158,8 +158,8 @@ Now add an `S5` record tagged `branch=Bay` and `topic=location`, and predict whe
 ```quiz
 Two records cover a Bay closing request. What should the candidate step return?
 - Whichever record appears first in the catalog
-* Both IDs, in sorted order, for the later checks
 - Only the record with the most tags
+* Both IDs, in sorted order, for the later checks
 ```
 
 | Code | What it tells you |

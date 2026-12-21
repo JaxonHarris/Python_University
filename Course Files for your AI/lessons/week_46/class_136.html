@@ -94,18 +94,18 @@
     <li>A change to the <strong>routing rules</strong> affects every future visitor, so it requires separate testing and approval. A reviewer changes this case, not the router.</li>
   </ul>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="Nobody has examined the case yet.">
       <p>A visitor accepted review two minutes ago and the case is in the queue. What does that establish?</p>
       <span class="opt">A reviewer has confirmed the route</span>
-      <span class="opt" data-correct="1">A request is waiting; nobody has examined the case yet</span>
       <span class="opt">The routing rule will be changed</span>
+      <span class="opt" data-correct="1">A request is waiting</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>A desk reviewer finds that "where is Bay" should go to L, not H. What may they change?</p>
+      <span class="opt" data-correct="1">This case's final page, from H to L</span>
       <span class="opt">The routing rule, so future visitors get L</span>
       <span class="opt">Nothing: only the service lead may change a route</span>
-      <span class="opt" data-correct="1">This case's final page, from H to L</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Preserve the first choice</h2>
@@ -310,6 +310,10 @@ except AttributeError:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

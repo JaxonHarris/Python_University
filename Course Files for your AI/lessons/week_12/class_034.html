@@ -96,9 +96,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>How do you read <code>dict[str, int]</code>?</p>
-      <span class="opt" data-correct="1">A dictionary with string keys and integer values</span>
       <span class="opt">A list holding a string and an integer</span>
       <span class="opt">A string that contains a dictionary</span>
+      <span class="opt" data-correct="1">A dictionary with string keys and integer values</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -124,16 +124,16 @@ print(branch_totals([]))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>branch_totals([["Bay", "4"], ["Hill", "1"], ["Bay", "0"]])</code> return?</p>
-      <span class="opt" data-correct="1"><code>{'Bay': 4, 'Hill': 1}</code></span>
       <span class="opt"><code>{'Bay': 0, 'Hill': 1}</code></span>
+      <span class="opt" data-correct="1"><code>{'Bay': 4, 'Hill': 1}</code></span>
       <span class="opt"><code>{'Bay': '40', 'Hill': '1'}</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The row can&#x27;t unpack into two names.">
       <p>What happens with the row <code>["Hill", "2", "extra"]</code>?</p>
-      <span class="opt" data-correct="1"><code>ValueError</code>, because the row can't unpack into two names</span>
       <span class="opt">The hint rejects it before the function runs</span>
       <span class="opt"><code>"extra"</code> is ignored</span>
+      <span class="opt" data-correct="1"><code>ValueError</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Challenge a promise</h2>
@@ -150,10 +150,10 @@ print(twice("4"))</pre>
       <span class="opt"><code>0</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="It documents the expectation, and Python doesn&#x27;t check it.">
       <p><code>count: int</code> is a hint on a parameter. What does it do while the program runs?</p>
-      <span class="opt" data-correct="1">Nothing: it documents the expectation, and Python doesn't check it</span>
       <span class="opt">Converts the argument to an <code>int</code></span>
+      <span class="opt" data-correct="1">Nothing</span>
       <span class="opt">Raises <code>TypeError</code> for a string</span>
       <div class="feedback"></div>
     </div>
@@ -182,11 +182,11 @@ print(totals)</textarea>
   <p>Now add the call <code>add_count(totals, "Lake", 2)</code>, passing a number instead of text, just before the last print. Predict what happens: does the hint stop it?</p>
   <h2>5 · Hints on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="The hint doesn&#x27;t change what the code does.">
       <p>A function is hinted <code>-&gt; int</code>, but one path through it ends without a <code>return</code>. What does that path give back?</p>
-      <span class="opt" data-correct="1"><code>None</code>: the hint doesn't change what the code does</span>
       <span class="opt"><code>0</code></span>
       <span class="opt">A <code>TypeError</code> raised by the hint</span>
+      <span class="opt" data-correct="1"><code>None</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -302,6 +302,10 @@ print(totals)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

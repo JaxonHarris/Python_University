@@ -34,16 +34,16 @@ A **singleton** is a group containing one row in the sample. It need not represe
 
 ```quiz
 In a sample, exactly one row has the pair `("Bay", "PM")`. What does that show?
-* One event in this sample has that pair; it doesn't identify a person or cover the whole population
 - Exactly one visitor ever used the Bay branch in the afternoon
+* One event in this sample has that pair; it doesn't identify a person or cover the whole population
 - The row is safe to publish, because nobody else shares it
 ```
 
 ```quiz
 Two rows share a combination, and both have the same sensitive result. Can grouping alone rule out disclosure?
-* No: anyone who links a record to that group learns the shared result
 - Yes: a group of two is never a singleton
 - Yes, as long as names were removed
+* No: anyone who links a record to that group learns the shared result
 ```
 
 ## 2 · Measure the difference
@@ -76,9 +76,10 @@ What does `pairs[("Hill", "AM")]` return?
 
 ```quiz
 What does `pairs[("Hill", "PM")]` return, given that no row has that pair?
-* `0`: a `Counter` reports missing items as zero
 - A `KeyError`
+* `0`
 - `None`
+? A `Counter` reports missing items as zero.
 ```
 
 ## 3 · Test a proposed change
@@ -91,9 +92,9 @@ Would this change also reduce the detail in a snapshot created yesterday? No. Ch
 
 ```quiz
 The report drops shift from today onward. What happens to yesterday's snapshot that included shift?
-* Nothing: it still holds shift and needs its own review
 - It loses shift as well, because it came from the same job
 - It no longer counts as a copy
+* Nothing: it still holds shift and needs its own review
 ```
 
 ## 4 · Worked example: three views of one sample

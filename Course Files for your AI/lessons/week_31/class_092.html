@@ -90,18 +90,18 @@
   <p>Give the service the reader as a parameter. This is <strong>dependency injection</strong>: the service depends on a reader, and the caller supplies it. Pass the function <strong>itself</strong>, <code>read</code>, not the result of calling it, <code>read()</code>. A call runs immediately, before the service starts, and hands over whatever it returned: a number, which has no callable interface, so the service's own <code>read(code)</code> fails with <code>TypeError: 'int' object is not callable</code>. And if that early call times out, the error is raised outside the service's <code>try</code>, so the service never gets the chance to show "unknown".</p>
   <p>Choose the real reader <strong>once</strong>, where the application is assembled. In tests, a dictionary's lookup method can stand in for a local store, and a test double can record its arguments or raise a chosen error.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="An int is not callable.">
       <p><code>status("Bay", source())</code> is written by mistake, where <code>source()</code> returns 0. What happens?</p>
       <span class="opt">The service works normally and shows "full"</span>
+      <span class="opt" data-correct="1"><code>status</code> calls <code>0("Bay")</code> and raises <code>TypeError</code></span>
       <span class="opt">The service shows "unknown"</span>
-      <span class="opt" data-correct="1"><code>status</code> calls <code>0("Bay")</code> and raises <code>TypeError</code>: an <code>int</code> is not callable</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Where should the real reader be chosen?</p>
-      <span class="opt" data-correct="1">Once, where the application is assembled, and then passed in</span>
       <span class="opt">Inside <code>status</code>, with an <code>if</code> for tests</span>
       <span class="opt">In a global variable that each test edits</span>
+      <span class="opt" data-correct="1">Once, where the application is assembled, and then passed in</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Watch the calls</h2>
@@ -125,16 +125,16 @@ print(source.call_args_list == [
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>A mock has <code>side_effect=[1, TimeoutError()]</code>. What does its second call do?</p>
-      <span class="opt">Returns <code>None</code></span>
       <span class="opt" data-correct="1">Raises <code>TimeoutError</code></span>
+      <span class="opt">Returns <code>None</code></span>
       <span class="opt">Returns <code>1</code> again</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>After the loop above, what is <code>source.call_count</code>?</p>
       <span class="opt">2, because the raising call doesn't count</span>
-      <span class="opt">4, counting the comparison at the end</span>
       <span class="opt" data-correct="1">3: every call is recorded, including the one that raised</span>
+      <span class="opt">4, counting the comparison at the end</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Decide what to catch</h2>
@@ -149,14 +149,14 @@ print(source.call_args_list == [
     <div class="q" data-q="q=5">
       <p>Should a timeout handler also turn an unexpected <code>KeyError</code> into "unknown"?</p>
       <span class="opt">Yes: the visitor sees a safe answer either way</span>
-      <span class="opt" data-correct="1">No: a missing key has a different cause and may be a programming defect</span>
       <span class="opt">Only if the key is a branch code</span>
+      <span class="opt" data-correct="1">No: a missing key has a different cause and may be a programming defect</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>Why is <code>return "space" if free else "full"</code> outside the <code>try</code> block?</p>
-      <span class="opt">It must run before the read</span>
       <span class="opt" data-correct="1">So an error in it can't be mistaken for a timeout</span>
+      <span class="opt">It must run before the read</span>
       <span class="opt"><code>return</code> is not allowed inside <code>try</code></span>
       <div class="feedback"></div>
     </div>
@@ -323,6 +323,10 @@ print(careless("Pier", desks.__getitem__))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

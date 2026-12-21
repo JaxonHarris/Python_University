@@ -89,17 +89,17 @@
   <p>A <code>Path</code>, from the <code>pathlib</code> module, represents a <strong>location</strong>. Making one doesn't create a file. A <strong>relative</strong> path such as <code>Path("deliveries.csv")</code> is interpreted from the <strong>working directory</strong>, the folder you launched Python from, when the file is opened. Check <code>Path.cwd()</code> if you're unsure where that is. When <code>folder</code> is a <code>Path</code>, <code>folder / "deliveries.csv"</code> joins a folder and a filename.</p>
   <p>Use a new practice folder. Mode <code>"x"</code> creates a file only if that name is free. Run the same code a second time and <code>open</code> raises <code>FileExistsError</code>, which protects your first copy. Use a fresh filename if you repeat the demonstration.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="No file is created.">
       <p>What does <code>Path("deliveries.csv")</code> do on its own?</p>
-      <span class="opt" data-correct="1">Names a location; no file is created</span>
+      <span class="opt" data-correct="1">Names a location</span>
       <span class="opt">Creates an empty file</span>
       <span class="opt">Opens the file for reading</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="Mode &quot;x&quot; refuses to replace a file.">
       <p>A program opens <code>deliveries.csv</code> with mode <code>"x"</code>, and that file already exists. What happens?</p>
-      <span class="opt" data-correct="1"><code>FileExistsError</code>: mode <code>"x"</code> refuses to replace a file</span>
       <span class="opt">The file is overwritten</span>
+      <span class="opt" data-correct="1"><code>FileExistsError</code></span>
       <span class="opt">The new rows are added to the end</span>
       <div class="feedback"></div>
     </div>
@@ -122,9 +122,9 @@ with path.open(encoding="utf-8", newline="") as source:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>row[1]</code> hold for the Bay, East row?</p>
-      <span class="opt" data-correct="1">The text <code>'4'</code></span>
       <span class="opt">The number <code>4</code></span>
       <span class="opt"><code>' East'</code></span>
+      <span class="opt" data-correct="1">The text <code>'4'</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -138,18 +138,18 @@ with path.open(encoding="utf-8", newline="") as source:
   <p>Open <code>deliveries.csv</code> in a plain text editor. You'll see <code>"Bay, East",4</code>: the writer put <strong>quotes</strong> around the field that contains a comma, so a reader can tell that comma apart from the separators. The reader removes those quotes and returns every field as a string.</p>
   <p>The call <code>next(reader, None)</code> takes <strong>one</strong> row from the reader: here, the header. If the file had no rows at all, it would return <code>None</code> instead of raising an error. Once the header is taken, the <code>for</code> loop sees only the data rows, so a file that holds just a header gives the loop nothing to do.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="next already took the only row.">
       <p>The file holds only the header line. What does the <code>for</code> loop print?</p>
-      <span class="opt" data-correct="1">Nothing: <code>next</code> already took the only row</span>
       <span class="opt">The header again</span>
+      <span class="opt" data-correct="1">Nothing</span>
       <span class="opt"><code>None</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>The file is completely empty. What does <code>next(reader, None)</code> return?</p>
-      <span class="opt" data-correct="1"><code>None</code></span>
       <span class="opt"><code>[]</code></span>
       <span class="opt">It raises an error</span>
+      <span class="opt" data-correct="1"><code>None</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: two ways to read one file</h2>
@@ -300,6 +300,10 @@ with path.open(encoding="utf-8", newline="") as source:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -34,9 +34,9 @@ One strategy is to introduce readers that understand both formats before changin
 
 ```quiz
 After a rollback, which receipts must the previous reader be able to read?
-* Every receipt it might meet, including those the candidate wrote while it was active
 - Only receipts in the old format, because rollback removes the new ones
 - None: rollback starts with an empty store
+* Every receipt it might meet, including those the candidate wrote while it was active
 ```
 
 ```quiz
@@ -74,16 +74,16 @@ A stricter reader could reject extra fields too, so test the actual fallback con
 
 ```quiz
 What does the loop print for the first sample?
-* `('R1', 'reserved')`
 - `missing version`
+* `('R1', 'reserved')`
 - `('R1', 'reserved', 2)`
 ```
 
 ```quiz
 Why does the second sample fail?
-* The reader looks up `"result"`, but the candidate renamed it to `"outcome"`
 - `json.loads` cannot parse a value named `"unavailable"`
 - The second sample has no `version` field
+* The reader looks up `"result"`, but the candidate renamed it to `"outcome"`
 ```
 
 ## 3 · Check both directions
@@ -106,8 +106,8 @@ Which writer and reader combination checks fallback after a new receipt was save
 
 ```quiz
 The previous reader parses a receipt and returns `("R4", "reserved")`, but the command's real outcome was `unavailable`. Is the receipt compatible?
-* No: the meaning of the result must survive, not just the syntax
 - Yes: it parsed without an error
+* No: the meaning of the result must survive, not just the syntax
 - Yes, if the key matches
 ```
 
@@ -158,9 +158,9 @@ Now change the new writer to store both fields, `"result":"unavailable"` and `"o
 
 ```quiz
 A stored receipt's text is `[]`. Which exception does `previous` raise?
-* `TypeError`: `json.loads` returns a list, and a list can't be indexed by `"key"`
 - `KeyError`, because `"key"` is missing
 - `json.JSONDecodeError`, because `[]` is not valid JSON
+* `TypeError`: `json.loads` returns a list, and a list can't be indexed by `"key"`
 ```
 
 | Situation | What the previous reader does | Decision |

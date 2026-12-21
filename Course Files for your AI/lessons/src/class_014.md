@@ -47,8 +47,8 @@ The order of the fields is an **agreement**. Whoever records a scan writes `(boo
 ```quiz
 `rec = ("D9", "East")`, then `book, branch = rec`, then `print(branch)`. What prints?
 - `D9`
-* `East`
 - `('D9', 'East')`
+* `East`
 ```
 
 ## 2 · Immutable: the slots can't change
@@ -71,9 +71,9 @@ One limit, straight from Lesson 013's shallow copy: immutability is **one level 
 
 ```quiz
 `scan = ("B1", "North")`. Which line runs without an error?
+* `scan = ("B2", "North")`
 - `scan[0] = "B2"`
 - `scan.append("West")`
-* `scan = ("B2", "North")`
 ```
 
 ```quiz
@@ -104,15 +104,16 @@ The dangerous mistake raises nothing. `branch, book = ("T4", "West")` succeeds a
 ```quiz
 What does `print(len(("East",)), len(("East")))` show?
 - `1 1`
-* `1 4`
 - `4 4`
+* `1 4`
 ```
 
 ```quiz
 `book, branch = ("Z1", "North", 2)`. What happens?
+* `ValueError`
 - `book` is `"Z1"` and the `2` is dropped
 - `branch` is `("North", 2)`
-* `ValueError`, because three values don't fit two names
+? Three values don't fit two names.
 ```
 
 ## 4 · Turn text into records
@@ -135,16 +136,17 @@ for book, branch in records:
 
 ```quiz
 `for book, branch in [("A1", "West"), ("B2", "East")]: print(book)`. What prints?
-* `A1` then `B2`
 - `West` then `East`
+* `A1` then `B2`
 - `('A1', 'West')` then `('B2', 'East')`
 ```
 
 ```quiz
 Why does the code write `records.append((book, branch))` with double parentheses?
 - Python requires double parentheses for every append
-* The inner parentheses build one tuple, so `append` gets one record instead of two arguments
 - It makes the tuple immutable
+* The inner parentheses build one tuple
+? `append` gets one record instead of two arguments.
 ```
 
 ## 5 · Worked example: route the scans

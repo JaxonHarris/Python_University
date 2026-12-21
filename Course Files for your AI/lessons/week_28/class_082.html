@@ -108,8 +108,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p><code>value = json.loads("true")</code>. What does <code>isinstance(value, int)</code> return?</p>
-      <span class="opt"><code>False</code>, because <code>True</code> is a Boolean</span>
       <span class="opt" data-correct="1"><code>True</code>, because <code>bool</code> is a subclass of <code>int</code></span>
+      <span class="opt"><code>False</code>, because <code>True</code> is a Boolean</span>
       <span class="opt"><code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
@@ -140,15 +140,15 @@ finally:
     <div class="q" data-q="q=3">
       <p>Why does the O'Hill record with <code>copies</code> equal to 0 pass <code>valid</code>?</p>
       <span class="opt">0 is falsy, so the range check is skipped</span>
-      <span class="opt">The apostrophe is removed by <code>json.loads</code></span>
       <span class="opt" data-correct="1"><code>type(0) is int</code> is <code>True</code> and <code>0 &lt;= 0 &lt;= 9</code>, so every condition holds</span>
+      <span class="opt">The apostrophe is removed by <code>json.loads</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="True passes and SQLite stores it as 1.">
       <p>Suppose <code>valid</code> used <code>isinstance(row["copies"], int)</code> instead of <code>type(...) is int</code>. What would the query print?</p>
       <span class="opt"><code>[("O'Hill", 0)]</code>, unchanged</span>
-      <span class="opt" data-correct="1"><code>[('Bay', 1), ("O'Hill", 0)]</code>: <code>True</code> passes and SQLite stores it as 1</span>
       <span class="opt">A <code>TypeError</code> during the insert</span>
+      <span class="opt" data-correct="1"><code>[('Bay', 1), ("O'Hill", 0)]</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Identify each protection</h2>
@@ -161,15 +161,15 @@ finally:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>A branch name contains an apostrophe. How should it enter the <code>INSERT</code>?</p>
+      <span class="opt" data-correct="1">Bind it as a parameter with a <code>?</code> placeholder</span>
       <span class="opt">Build the SQL with an f-string and double the apostrophe</span>
       <span class="opt">Remove the apostrophe before inserting</span>
-      <span class="opt" data-correct="1">Bind it as a parameter with a <code>?</code> placeholder</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="row[&quot;copies&quot;] is never read.">
       <p>In <code>valid({"branch": "Bay"})</code>, why is there no <code>KeyError</code> for <code>copies</code>?</p>
-      <span class="opt" data-correct="1"><code>and</code> stops at the first false condition, the field-set check, so <code>row["copies"]</code> is never read</span>
       <span class="opt"><code>type(row) is dict</code> catches the missing key</span>
+      <span class="opt" data-correct="1"><code>and</code> stops at the first false condition, the field-set check</span>
       <span class="opt"><code>set(row)</code> adds the missing key with value <code>None</code></span>
       <div class="feedback"></div>
     </div>
@@ -349,6 +349,10 @@ finally:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

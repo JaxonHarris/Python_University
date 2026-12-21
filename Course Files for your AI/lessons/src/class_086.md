@@ -36,15 +36,15 @@ A **process** normally has its own address space and its own interpreter, with i
 ```quiz
 Why can two worker processes speed up a pure Python arithmetic job that two threads cannot?
 - Processes skip the GIL check for arithmetic
-* Each process has its own interpreter and GIL, so both can run Python bytecode at once
 - Processes share memory, so no data has to move
+* Each process has its own interpreter and GIL, so both can run Python bytecode at once
 ```
 
 ```quiz
 A branch total takes a few microseconds to compute. What is the likely effect of moving it into a new process?
+* It runs slower overall: starting the process and moving the data cost more than the work
 - It runs faster, because it gets a core to itself
 - The same speed, because the work is identical
-* It runs slower overall: starting the process and moving the data cost more than the work
 ```
 
 ## 2 · Inspect one message
@@ -109,8 +109,8 @@ What does the first line of the pipe example print?
 ```quiz
 Why does `delivered is counts` print `False`?
 - `recv` returns a tuple, and a tuple is never a list
-* The receiver rebuilt a new list from the serialized bytes
 - `counts.append(4)` replaced `counts` with a new list
+* The receiver rebuilt a new list from the serialized bytes
 ```
 
 ## 3 · Move the sender into a real worker
@@ -129,16 +129,16 @@ With a result **queue**, order matters too. If a parent joins a producer before 
 
 ```quiz
 With the spawn method, what goes wrong if `main()` runs at the top level of the module with no main guard?
-- Nothing: the child never imports the parent's module
 * Each child's import runs process-starting code again, launching unwanted workers (Python stops this with a `RuntimeError`)
+- Nothing: the child never imports the parent's module
 - The target function cannot be found, because guarded code is hidden
 ```
 
 ```quiz
 `child.join(timeout=4)` returns. What should the parent check before trusting the result?
 - Nothing: `join` returns only after the child succeeds
-- That `join` returned `True`
 * `child.exitcode` (or `is_alive()`) and that the expected result really arrived
+- That `join` returned `True`
 ```
 
 

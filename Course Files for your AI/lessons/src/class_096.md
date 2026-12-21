@@ -34,15 +34,16 @@ Agree on what **stops** the change before you look at any results: for example, 
 
 ```quiz
 Why pair observations by snapshot ID rather than by branch name?
+* Two visits to the same branch can have different counts
 - Branch names might be misspelled
-* Two visits to the same branch can have different counts, so the name doesn't identify one observation
 - IDs sort faster than names
+? The name doesn't identify one observation.
 ```
 
 ```quiz
 During a shadow comparison, which path updates the public sign?
-* The current path; the candidate's result is only compared
 - The candidate, so its errors are visible
+* The current path; the candidate's result is only compared
 - Both, alternately
 ```
 
@@ -76,15 +77,16 @@ Even `strict=True` checks only **lengths**. It pairs items by **position**, so t
 ```quiz
 Without `strict=True`, what would the code above print?
 - `incomplete comparison` and then `['B']`
-* Only `['B']`: plain `zip` stops quietly at the shorter list
 - `['B', 'C']`
+* Only `['B']`
+? Plain `zip` stops quietly at the shorter list.
 ```
 
 ```quiz
 Two feeds have equal lengths but reversed order. Does `strict=True` match observations by ID?
+* No: it pairs by position and checks only length, so check IDs or index by ID
 - Yes: `strict` sorts both inputs first
 - Yes: `strict` raises if the IDs differ
-* No: it pairs by position and checks only length, so check IDs or index by ID
 ```
 
 ## 3 · Design an order-independent check
@@ -172,7 +174,8 @@ Now change the candidate's C count to 3 in `new` and predict the first and last 
 All replay counts agree between the two feeds. Why keep an independent expected result?
 - To make the replay run faster
 - Because equal dictionaries might still have different orders
-* Both converters could share a mistaken assumption, so agreement doesn't prove correctness
+* Both converters could share a mistaken assumption
+? Agreement doesn't prove correctness.
 ```
 
 | Code or idea | What it checks |

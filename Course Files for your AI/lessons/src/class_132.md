@@ -32,16 +32,16 @@ Assign one classroom cost unit per desk offer and a variable cost per wrong page
 
 ```quiz
 A router makes six automatic choices in eight eligible cases. What is its coverage?
-- 6/6, because coverage counts only automatic choices
 * 6/8, three quarters
+- 6/6, because coverage counts only automatic choices
 - 2/8, the share sent to the desk
 ```
 
 ```quiz
 Why keep desk offers separate from wrong automatic routes?
 - Because a desk offer is always free
-- Because desk offers can't be counted
 * The service declined to choose, and referral work and wrong answers can carry different costs
+- Because desk offers can't be counted
 ```
 
 ## 2 · Compare two fixed policies
@@ -67,16 +67,16 @@ The baseline prints `0.5 0 2`: it covers half the questions, with two offers and
 
 ```quiz
 At a wrong-page cost of four, which policy is cheaper?
-* The baseline: 2 units against 4
 - The candidate: it covers every case
 - They tie
+* The baseline: 2 units against 4
 ```
 
 ```quiz
 At a wrong-page cost of one, what are the two totals?
+* Baseline 2, candidate 1
 - Baseline 1, candidate 2
 - Both 2
-* Baseline 2, candidate 1
 ```
 
 ## 3 · Diagnose: check the alignment
@@ -90,15 +90,16 @@ Equal lengths are not enough, though. Two lists of the same length can still hol
 ```quiz
 `truth` has four labels and `routes` has three. What does ordinary `zip(truth, routes)` do?
 - Raises `ValueError`
-- Pads the shorter list with `None`
 * Stops after three pairs, without any error
+- Pads the shorter list with `None`
 ```
 
 ```quiz
 Why must duplicate case IDs be rejected before records go into a dictionary?
 - Dictionaries can't store string keys twice in a row
-* A repeated key keeps only its last value, so one case silently disappears
 - Duplicates make `zip` raise an error
+* A repeated key keeps only its last value
+? One case silently disappears.
 ```
 
 ## 4 · Worked example: find the decision boundary
@@ -154,9 +155,9 @@ Now change the desk cost from one unit to two (`2 * offers`). Predict the new bo
 
 ```quiz
 The cheaper policy changes when the wrong-page weight doubles. What should the director see?
+* Both rankings, the counts and the weight assumptions behind them
 - Only the ranking under the larger weight, since it is more cautious
 - Only the cheaper total, to keep the briefing short
-* Both rankings, the counts and the weight assumptions behind them
 ```
 
 | Quantity | How to compute it | What to remember |

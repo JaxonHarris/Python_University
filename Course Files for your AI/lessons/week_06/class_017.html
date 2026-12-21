@@ -95,18 +95,18 @@ print(large)</pre>
   <p>Name the three decisions. <strong>Visit</strong>: the loop takes the pairs in arrival order and unpacks each one. <strong>Keep</strong>: the condition keeps deliveries of at least six loans. <strong>Transform</strong>: the append keeps only the <em>name</em> from each qualifying pair. The output is <code>['Bay', 'Bay']</code>. Bay appears twice because two different batches qualified, and that's correct for a list of deliveries.</p>
   <p>If you wanted only distinct names, you could convert the result to a set (Lesson 015). That would answer a different question, <em>which branches had a large delivery?</em>, and it would lose the arrival order and the repeat.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="Only the 8 qualifies.">
       <p>Change the condition to <code>count &gt; 6</code>. What does <code>large</code> hold?</p>
-      <span class="opt" data-correct="1"><code>['Bay']</code>, because only the 8 qualifies</span>
       <span class="opt"><code>['Bay', 'Bay']</code></span>
+      <span class="opt" data-correct="1"><code>['Bay']</code></span>
       <span class="opt"><code>[]</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>What does <code>set(['Bay', 'Bay'])</code> lose compared with the list?</p>
       <span class="opt">Nothing; both hold Bay</span>
-      <span class="opt" data-correct="1">The repeat (how many large deliveries) and the arrival order</span>
       <span class="opt">The branch name</span>
+      <span class="opt" data-correct="1">The repeat (how many large deliveries) and the arrival order</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Read the middle first</h2>
@@ -133,11 +133,11 @@ print([count * 2 for site, count in rows])</pre>
       <span class="opt">Once, after the loop finishes</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The pair needs parentheses.">
       <p>What happens with <code>[site, count for site, count in rows]</code>?</p>
       <span class="opt">A list of pairs</span>
       <span class="opt">A flat list of names and numbers</span>
-      <span class="opt" data-correct="1"><code>SyntaxError</code>, because the pair needs parentheses</span>
+      <span class="opt" data-correct="1"><code>SyntaxError</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Dictionary comprehensions and replacement</h2>
@@ -151,17 +151,17 @@ print(busy)</pre>
   <p>The second comprehension starts from totals already calculated by that method. Its keys are unique, so there's nothing to lose, and the filter keeps the branches that meet the threshold: <code>{'Bay': 14}</code>. This is where dictionary comprehensions shine: <strong>reshaping or filtering a dictionary you already have.</strong></p>
   <p>Change Pine's delivery to 12. Before running, decide which other line you must update to keep this demonstration consistent. (The hard-coded <code>totals</code>.) In a working report, compute totals from the source rows instead of keeping a second copy by hand.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The second pair replaces the first.">
       <p>What is <code>{s: c for s, c in [("A", 1), ("A", 2)]}</code>?</p>
-      <span class="opt" data-correct="1"><code>{'A': 2}</code>, because the second pair replaces the first</span>
+      <span class="opt" data-correct="1"><code>{'A': 2}</code></span>
       <span class="opt"><code>{'A': 3}</code></span>
       <span class="opt"><code>{'A': 1}</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=7">
       <p>With <code>totals = {"Bay": 14, "Pine": 4}</code>, what is <code>{s: n for s, n in totals.items() if n &gt;= 4}</code>?</p>
-      <span class="opt" data-correct="1"><code>{'Bay': 14, 'Pine': 4}</code></span>
       <span class="opt"><code>{'Bay': 14}</code></span>
+      <span class="opt" data-correct="1"><code>{'Bay': 14, 'Pine': 4}</code></span>
       <span class="opt"><code>['Bay', 'Pine']</code></span>
       <div class="feedback"></div>
     </div>
@@ -307,6 +307,10 @@ print(latest)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

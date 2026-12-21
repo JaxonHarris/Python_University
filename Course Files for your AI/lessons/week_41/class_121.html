@@ -96,16 +96,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Thirty event rows, each with a branch and a token, become one visit count per branch. Which operation is that?</p>
-      <span class="opt" data-correct="1">Aggregation: it combines many observations into one summary per group</span>
       <span class="opt">Projection: it selects the <code>branch</code> field</span>
+      <span class="opt" data-correct="1">Aggregation: it combines many observations into one summary per group</span>
       <span class="opt">Neither: counting is only a reporting format</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>A daily summary row already holds <code>branch</code>, <code>visits</code> and <code>trace</code>. Keeping only <code>branch</code> and <code>visits</code> is which operation?</p>
-      <span class="opt" data-correct="1">Projection: it selects fields from one row</span>
       <span class="opt">Aggregation: it reduces the size of the row</span>
       <span class="opt">Data minimization, which replaces both operations</span>
+      <span class="opt" data-correct="1">Projection: it selects fields from one row</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Select the permitted shape</h2>
@@ -127,17 +127,17 @@ print("trace" in source, "trace" in report)</pre>
   <p><code>row.get("visits")</code> returns <code>None</code> when the key is missing, and <code>type(None) is not int</code>, so the check fails safely instead of crashing. An exact type check also rejects <code>True</code>. <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, but <code>type(True)</code> is <code>bool</code>, not <code>int</code>.</p>
   <p>The new dictionary holds immutable scalar values: a string and an integer. If you selected a whole <strong>nested</strong> dictionary, the comprehension would copy only the outer level. The report would refer to the very same inner dictionary as the source, so it might still carry unnecessary detail, and a change made through either one would show in both.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="type(True) is bool, not int.">
       <p>What does <code>staffing({"branch": "Bay", "visits": True})</code> do?</p>
-      <span class="opt" data-correct="1">Raises <code>ValueError("visits")</code>, because <code>type(True)</code> is <code>bool</code>, not <code>int</code></span>
+      <span class="opt" data-correct="1">Raises <code>ValueError("visits")</code></span>
       <span class="opt">Returns <code>{'branch': 'Bay', 'visits': True}</code></span>
       <span class="opt">Returns <code>{'branch': 'Bay', 'visits': 1}</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>The source team adds a <code>"phone"</code> field to every row. What does today's <code>staffing</code> return for such a row?</p>
-      <span class="opt" data-correct="1">The same two fields: the comprehension selects only <code>branch</code> and <code>visits</code></span>
       <span class="opt">A row that also contains <code>phone</code></span>
+      <span class="opt" data-correct="1">The same two fields: the comprehension selects only <code>branch</code> and <code>visits</code></span>
       <span class="opt">A <code>KeyError</code>, because <code>phone</code> is not expected</span>
       <div class="feedback"></div>
     </div>
@@ -150,11 +150,11 @@ print("trace" in source, "trace" in report)</pre>
   </ul>
   <p>When a row fails, the person fixing it needs to know <strong>which field</strong> failed, not the whole record. Propose a diagnostic message that names the failing field and, at most, the field names present, without printing any values such as a trace token.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The missing count is unknown, not zero.">
       <p><code>staffing({"branch": "Bay"})</code> runs. What happens?</p>
-      <span class="opt" data-correct="1"><code>ValueError("visits")</code>: the missing count is unknown, not zero</span>
       <span class="opt">It returns <code>{'branch': 'Bay', 'visits': 0}</code></span>
       <span class="opt">A <code>KeyError</code> from the comprehension</span>
+      <span class="opt" data-correct="1"><code>ValueError("visits")</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -198,8 +198,8 @@ print(len(cases[0]), "fields still in the first source row")</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Why does a test that checks only <code>set(report) == {"branch", "visits"}</code> miss a branch whose value is a whole sentence?</p>
-      <span class="opt" data-correct="1">It checks the key names, not the values, so a wrong value still passes</span>
       <span class="opt">It would catch it, because the sentence adds a new key</span>
+      <span class="opt" data-correct="1">It checks the key names, not the values, so a wrong value still passes</span>
       <span class="opt">Sets cannot hold the key <code>branch</code></span>
       <div class="feedback"></div>
     </div>
@@ -317,6 +317,10 @@ print(len(cases[0]), "fields still in the first source row")</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

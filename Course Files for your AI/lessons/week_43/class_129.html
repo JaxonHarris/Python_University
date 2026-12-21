@@ -97,16 +97,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>A reply says "Bay closes at 18:00 [B1]". What must a reviewer check?</p>
-      <span class="opt">Only that B1 exists in the catalog</span>
       <span class="opt" data-correct="1">That B1's subject, date and meaning match the claim</span>
+      <span class="opt">Only that B1 exists in the catalog</span>
       <span class="opt">That the reply cites at least two sources</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="The eligible records disagree.">
       <p>Three eligible records say 18:00 and one says 17:00. What does today's rule do?</p>
       <span class="opt">Returns 18:00, the majority value</span>
+      <span class="opt" data-correct="1">Offers the desk</span>
       <span class="opt">Returns 17:00, the most cautious value</span>
-      <span class="opt" data-correct="1">Offers the desk, because the eligible records disagree</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Group sources by value</h2>
@@ -149,15 +149,15 @@ print(reply({}))</pre>
     <div class="q" data-q="q=5">
       <p>Which part of "Bay and Hill close at 18:00 every Monday" does B1 support?</p>
       <span class="opt">Hill's closing time</span>
-      <span class="opt">The Monday schedule</span>
       <span class="opt" data-correct="1">Bay's main building closing at 18:00 on June 21</span>
+      <span class="opt">The Monday schedule</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="It has no evidence about the return desk.">
       <p>After the rewrite, what should the reply say about return desk hours?</p>
       <span class="opt">That they match the main building</span>
-      <span class="opt" data-correct="1">Nothing from B1: it has no evidence about the return desk</span>
       <span class="opt">That the return desk closes at 17:00</span>
+      <span class="opt" data-correct="1">Nothing from B1</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: two questions, two checks</h2>
@@ -189,11 +189,11 @@ print("building:", check(building))</textarea>
   <p>Now set <code>returns = {"R1": "17:30"}</code> before the first print, and predict the second line.</p>
   <h2>5 · Grounded replies on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="A new source, or a resolved disagreement.">
       <p>Why keep <code>missing</code> and <code>conflict</code> as separate internal reasons?</p>
+      <span class="opt" data-correct="1">Each one needs a different fix</span>
       <span class="opt">Visitors see a different message for each</span>
       <span class="opt">So the function can return a majority value for conflicts</span>
-      <span class="opt" data-correct="1">Each one needs a different fix: a new source, or a resolved disagreement</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -309,6 +309,10 @@ print("building:", check(building))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

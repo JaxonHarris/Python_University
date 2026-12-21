@@ -97,15 +97,15 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Which of these decisions belongs inside the router's boundary?</p>
+      <span class="opt" data-correct="1">Which public page, hours or location, to suggest for a menu choice</span>
       <span class="opt">Whether a visitor may borrow a reference book</span>
       <span class="opt">Whether a hold can be placed on a waitlisted title</span>
-      <span class="opt" data-correct="1">Which public page, hours or location, to suggest for a menu choice</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="Both versions are measured on the same labeled cases before any change.">
       <p>Why keep the fixed menu even if a learned model is proposed later?</p>
       <span class="opt">A fixed menu can never send a visitor to the desk</span>
-      <span class="opt" data-correct="1">It is a baseline: both versions are measured on the same labeled cases before any change</span>
+      <span class="opt" data-correct="1">It is a baseline</span>
       <span class="opt">A learned model is not allowed to read menu choices</span>
       <div class="feedback"></div>
     </div>
@@ -128,10 +128,10 @@ for choice in ["hours", "renew", "location", ""]:
       <span class="opt" data-correct="1"><code>"DESK"</code>, the default passed to <code>get</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The label tells the interface to offer the desk option.">
       <p>After <code>choose</code> returns <code>"DESK"</code>, what has happened?</p>
+      <span class="opt" data-correct="1">Nothing yet</span>
       <span class="opt">A staff member has been sent the visitor's request</span>
-      <span class="opt" data-correct="1">Nothing yet: the label tells the interface to offer the desk option</span>
       <span class="opt">The visitor's reservation has been queued for a change</span>
       <div class="feedback"></div>
     </div>
@@ -142,8 +142,8 @@ for choice in ["hours", "renew", "location", ""]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>A router sends 8 of 10 cases to a page. What else must you know to judge it?</p>
-      <span class="opt" data-correct="1">How many of those 8 matched an independently chosen expected destination</span>
       <span class="opt">How fast the page loaded for each visitor</span>
+      <span class="opt" data-correct="1">How many of those 8 matched an independently chosen expected destination</span>
       <span class="opt">How many pages the library website has in total</span>
       <div class="feedback"></div>
     </div>
@@ -302,6 +302,10 @@ for router in [choose, guess]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

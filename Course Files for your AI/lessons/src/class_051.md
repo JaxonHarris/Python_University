@@ -43,8 +43,8 @@ Which text does `re.fullmatch(re.escape("B+"), value)` accept?
 
 ```quiz
 In `re.sub(pattern, r"Bay\1", text)`, what does the `\1` in the replacement string mean?
-* Insert the text of group 1 from the match
 - A literal backslash followed by the digit 1
+* Insert the text of group 1 from the match
 - Replace only the first match
 ```
 
@@ -77,9 +77,10 @@ The split pattern `, *` consumes a comma and any ordinary spaces after it. The s
 
 ```quiz
 What would `re.sub(re.escape("A.2") + r"(?P<sep>[:/])", r"Bay\1", "A.2:07")` return, with a string instead of a callback?
-* `Bay:07`: the replacement string reads `\1` as group 1, the colon
 - `Bay\1:07`, the same as the callback
 - It raises `re.error`
+* `Bay:07`
+? The replacement string reads `\1` as group 1, the colon.
 ```
 
 ```quiz
@@ -103,16 +104,18 @@ Keep patterns simple, and put limits such as the length check **before** scannin
 
 ```quiz
 What does `rename("XA.2:07", "A.2", "Bay")` return?
-* `XBay:07`: the alias inside the longer name is replaced
 - `XA.2:07`, unchanged
+* `XBay:07`
 - It raises `ValueError`
+? The alias inside the longer name is replaced.
 ```
 
 ```quiz
 Why is the empty last field from `re.split` worth keeping?
-* It shows that the note ended with a delimiter, so a field may be missing
 - It makes the list the same length as the note
 - `re.split` can't remove it
+* It shows that the note ended with a delimiter
+? A field may be missing.
 ```
 
 ## 4 · Worked example: escape, then check every field
@@ -159,9 +162,10 @@ Now change the note's ending from `A.2/10,` to `A.2/10`, with no trailing comma.
 
 ```quiz
 A callback returns `r"X\1"` for each match. What does `re.sub(r"(A)", lambda m: r"X\1", "AA")` return?
-* `X\1X\1`: a callback's result is used literally
+* `X\1X\1`
 - `XAXA`
 - It raises `re.error`
+? A callback's result is used literally.
 ```
 
 | Piece | Grammar | Today's job |

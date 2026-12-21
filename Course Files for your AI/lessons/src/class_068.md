@@ -38,16 +38,16 @@ Compare `py3-none-any`: a generic Python 3 build with no specific ABI or platfor
 
 ```quiz
 In `cp312-cp312-win_amd64`, which field names the platform?
-* `win_amd64`, the last one
 - The first `cp312`
+* `win_amd64`, the last one
 - The second `cp312`
 ```
 
 ```quiz
 A managed desktop has no build tools. Which file should its branch prefer?
-* A wheel whose tags and requirements fit the desktop
 - The `.tar.gz` source distribution
 - Either one, since both contain the same code
+* A wheel whose tags and requirements fit the desktop
 ```
 
 ## 2 · Check the tags as a unit
@@ -80,8 +80,8 @@ What does `"a-b-c-d-e".rsplit("-", 3)` return?
 
 ```quiz
 Why is the third file rejected even though each of its words appears in `accepted`?
-* The test checks the whole triple, and that triple isn't in the set
 - `none` is not a valid ABI tag
+* The test checks the whole triple, and that triple isn't in the set
 - `rsplit` puts `cp312` in the wrong variable
 ```
 
@@ -116,9 +116,9 @@ The first line lists what is missing, and the second lists anything unexpected. 
 
 ```quiz
 `Root-Is-Purelib` is `false`. Where does the archive root go?
-* platlib
 - purelib
 - The platform named in the tag
+* platlib
 ```
 
 ```quiz
@@ -168,8 +168,8 @@ Now change only the minimum for version 1.3 to `(3, 12)`, and predict its line. 
 
 ```quiz
 Which check would wrongly accept a wheel that needs Python 3.12 on a 3.9 machine?
-* Comparing the strings `"3.9" >= "3.12"`
 - Comparing the tuples `(3, 9) >= (3, 12)`
+* Comparing the strings `"3.9" >= "3.12"`
 - Checking the tag triple
 ```
 

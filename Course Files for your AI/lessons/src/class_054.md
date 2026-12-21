@@ -37,9 +37,9 @@ JSON has its own quoting. `json.dumps` turns a dictionary into a JSON document, 
 
 ```quiz
 What is the exact text returned by `html.escape("A & <B>")`?
-* `A &amp; &lt;B&gt;`
 - `A & &lt;B&gt;`
 - `A &amp; <B>`
+* `A &amp; &lt;B&gt;`
 ```
 
 ```quiz
@@ -76,16 +76,16 @@ These checks succeed for this dictionary of string keys, text and an integer. De
 
 ```quiz
 Does the JSON text in `payload` contain the characters `&lt;`?
-* No: JSON keeps `<` as is, and HTML escaping never ran on it
 - Yes: `json.dumps` escapes HTML characters
+* No: JSON keeps `<` as is, and HTML escaping never ran on it
 - Only when `ensure_ascii=False`
 ```
 
 ```quiz
 If `raw = {"title": "A & B"}`, what is `json.loads(json.dumps(raw))["title"]`?
-* `A & B`
 - `A &amp; B`
 - `"A & B"` with a backslash before each quote
+* `A & B`
 ```
 
 ## 3 · Diagnose double escaping
@@ -111,8 +111,8 @@ What does `html.escape(html.escape("A & B"))` return?
 
 ```quiz
 Why is storing the escaped title in the record a mistake?
-* The JSON export and plain-text reports get the references, and the page escapes them twice
 - `json.dumps` can't encode an ampersand
+* The JSON export and plain-text reports get the references, and the page escapes them twice
 - `html.escape` only works once per string
 ```
 
@@ -157,9 +157,9 @@ Now replace `html.escape(record["title"])` in the heading with `record["title"]`
 
 ```quiz
 What is the last point at which the page and the JSON export can share exactly the same data?
-* The raw record, just before `html.escape` runs for the page
 - After `html.escape` has run on the title
 - After `json.dumps` has run
+* The raw record, just before `html.escape` runs for the page
 ```
 
 | Step | Input | Output | Today's job |

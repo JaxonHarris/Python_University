@@ -207,8 +207,8 @@ Never treat a trace header as proof of **authorization**. Any caller can send on
 
 ```quiz
 The catalog receives a request whose trace header was dropped on the way. What does its lookup span look like?
-- It joins the desk's trace, because both are part of the same request
 * It starts a new trace with no parent, so the desk trace shows a missing child
+- It joins the desk's trace, because both are part of the same request
 - No span is recorded at all
 ```
 
@@ -257,8 +257,9 @@ Now change the head rule to `r["n"] % 20 == 0`, and predict the first line befor
 ```quiz
 What does tail sampling need that head sampling does not?
 - A trace ID on every span
-* A buffer that holds each trace until it completes, so the outcome can be judged
+* A buffer that holds each trace until it completes
 - A collector that counts every failure
+? The outcome can be judged.
 ```
 
 ## 5 · Service visibility on one card

@@ -103,16 +103,16 @@
     </div>
     <div class="q" data-q="q=2">
       <p><code>low</code> is 0 and <code>high</code> is 5. Which index is probed next?</p>
-      <span class="opt" data-correct="1">2, the lower middle</span>
       <span class="opt">3</span>
+      <span class="opt" data-correct="1">2, the lower middle</span>
       <span class="opt">2.5</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=3">
       <p><code>low</code> and <code>high</code> are both 4. What does that mean?</p>
-      <span class="opt" data-correct="1">Exactly one candidate remains, and it still needs a probe</span>
       <span class="opt">The search has failed</span>
       <span class="opt">Two candidates remain</span>
+      <span class="opt" data-correct="1">Exactly one candidate remains, and it still needs a probe</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Follow both directions</h2>
@@ -147,8 +147,8 @@ print(locate(catalog, 21))</pre>
     </div>
     <div class="q" data-q="q=5">
       <p>What does <code>locate(catalog, 28)</code> return?</p>
-      <span class="opt" data-correct="1"><code>(6, 3)</code></span>
       <span class="opt"><code>(6, 7)</code></span>
+      <span class="opt" data-correct="1"><code>(6, 3)</code></span>
       <span class="opt"><code>(6, 1)</code></span>
       <div class="feedback"></div>
     </div>
@@ -156,11 +156,11 @@ print(locate(catalog, 21))</pre>
   <p>Take the two IDs <code>[4, 8]</code> and seek 8. The lower middle is index 0, value 4, which is too small. Suppose the code said <code>low = mid</code> instead of <code>low = mid + 1</code>. Then <code>low</code> stays 0, <code>high</code> stays 1, and the next pass starts with <strong>exactly the same bounds</strong>. It probes index 0 again, forever. Trace that mistake on paper only; don't run it.</p>
   <p>The <code>+ 1</code> removes a position you already know can't match. The <code>- 1</code> on the other side does the same job. Every pass must make the range <strong>strictly smaller</strong>, or the loop has no path to its end. Use the <a href="search.html">interactive search desk</a>, or draw seven boxes on paper: find the last ID, then try an ID below the smallest, marking the bounds before every probe.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The loop never ends.">
       <p>With <code>low = mid</code> instead of <code>low = mid + 1</code>, what happens when you seek 8 in <code>[4, 8]</code>?</p>
-      <span class="opt" data-correct="1">The bounds never change, so the loop never ends</span>
       <span class="opt">It returns <code>(1, 2)</code> as usual</span>
       <span class="opt"><code>IndexError</code></span>
+      <span class="opt" data-correct="1">The bounds never change</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=7">
@@ -318,6 +318,10 @@ print(locate([2, 9, 1], 1))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

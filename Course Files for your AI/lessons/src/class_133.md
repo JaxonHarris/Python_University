@@ -43,16 +43,17 @@ Keep the counts beside the rates. A channel with no automatic choices has no den
 
 ```quiz
 A channel has two eligible requests and one of them is offered DESK. What is its coverage?
-- Two out of two
 * One out of two
+- Two out of two
 - Zero, because DESK is a failure
 ```
 
 ```quiz
 What does the channel label tell you about the person who asked?
 - Which visitors need more help
+* Nothing
 - Whether the visitor was a regular user
-* Nothing: it only records which interface the request came through
+? It only records which interface the request came through.
 ```
 
 ## 2 · Reconstruct the headline
@@ -80,15 +81,16 @@ The kiosk gets one automatic choice in two cases, `0.5`. The web gets eight in e
 ```quiz
 What is the equal average of the two channel coverages, 1/2 and 8/8?
 - 90 percent
-* 75 percent
 - 50 percent
+* 75 percent
 ```
 
 ```quiz
 Why is the pooled coverage, 9/10, closer to the web's rate than the kiosk's?
-* The web supplies eight of the ten requests, so it carries more weight in the pooled count
+* The web supplies eight of the ten requests
 - The kiosk's rate is rounded down
 - Pooling always favors the higher rate
+? It carries more weight in the pooled count.
 ```
 
 ## 3 · Look for a competing explanation
@@ -161,7 +163,8 @@ Now move the single `DESK` in scenario B from the web to the kiosk. Predict the 
 A channel has zero automatic choices and zero recorded wrong pages. What is its error fraction among automatic choices?
 - Zero
 - One
-* Undefined: there are no automatic choices to divide by
+* Undefined
+? There are no automatic choices to divide by.
 ```
 
 | Measure | Numerator | Denominator |

@@ -91,16 +91,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>In <code>reader.check_out()</code>, what is <code>self</code> inside the method?</p>
-      <span class="opt" data-correct="1"><code>reader</code>, supplied by Python</span>
       <span class="opt">The class <code>Device</code></span>
+      <span class="opt" data-correct="1"><code>reader</code>, supplied by Python</span>
       <span class="opt">Nothing; the call has no arguments</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which call has the same effect as <code>reader.check_out()</code>?</p>
-      <span class="opt" data-correct="1"><code>Device.check_out(reader)</code></span>
       <span class="opt"><code>check_out(reader)</code></span>
       <span class="opt"><code>reader.check_out</code></span>
+      <span class="opt" data-correct="1"><code>Device.check_out(reader)</code></span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Trace a second request</h2>
@@ -127,8 +127,8 @@ for attempt in [1, 2]:
     </div>
     <div class="q" data-q="q=4">
       <p>On the second call, which lines of <code>check_out</code> run?</p>
-      <span class="opt" data-correct="1">The <code>if</code> test and <code>return False</code>, and nothing after them</span>
       <span class="opt">Every line, but <code>available</code> is already <code>False</code></span>
+      <span class="opt" data-correct="1">The <code>if</code> test and <code>return False</code>, and nothing after them</span>
       <span class="opt">Only <code>return True</code></span>
       <div class="feedback"></div>
     </div>
@@ -136,11 +136,11 @@ for attempt in [1, 2]:
   <p>Start fresh, and replace the loop with <code>request = reader.check_out</code>. That line only <strong>names</strong> the bound method; nothing happens yet, and <code>reader.available</code> is still <code>True</code>. It changes when you call <code>request()</code>: the parentheses do the work.</p>
   <p>Every call is a new request. Store the result with <code>accepted = reader.check_out()</code> and print <code>accepted</code>, and you report the request that really happened. Print <code>reader.check_out()</code> instead, and you make a <strong>second</strong> request. Its <code>False</code> would tell a visitor that their successful loan had failed.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="Nothing has been called yet.">
       <p>On a fresh reader, after <code>request = reader.check_out</code>, what is <code>reader.available</code>?</p>
-      <span class="opt" data-correct="1"><code>True</code>: nothing has been called yet</span>
       <span class="opt"><code>False</code></span>
       <span class="opt"><code>None</code></span>
+      <span class="opt" data-correct="1"><code>True</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -180,8 +180,8 @@ for device in [reader, reader, tablet, reader]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>A rejected checkout must leave the device exactly as it found it. Which line makes sure of that?</p>
-      <span class="opt" data-correct="1"><code>return False</code> inside the <code>if</code>, before <code>self.available = False</code> can run</span>
       <span class="opt"><code>self.available = True</code> at the start of the method</span>
+      <span class="opt" data-correct="1"><code>return False</code> inside the <code>if</code>, before <code>self.available = False</code> can run</span>
       <span class="opt"><code>return True</code> at the end</span>
       <div class="feedback"></div>
     </div>
@@ -299,6 +299,10 @@ for device in [reader, reader, tablet, reader]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

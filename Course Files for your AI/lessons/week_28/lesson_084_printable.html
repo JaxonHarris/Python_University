@@ -56,16 +56,16 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Which question does a static source check such as Bandit answer?</p>
-      <span class="opt">Does any installed package version have a published advisory?</span>
       <span class="opt">Does our source code contain selected risky patterns, such as a call to <code>eval</code>?</span>
+      <span class="opt">Does any installed package version have a published advisory?</span>
       <span class="opt">Has every indirect dependency been examined?</span>
       
     </div>
     <div class="q">
       <p>The static checker has no open warnings, but the dependency audit skipped an indirect package in the lockfile. Can the release pass a policy that requires exact coverage?</p>
       <span class="opt">Yes: no warnings anywhere means the release is clean</span>
-      <span class="opt">Yes, if the skipped package is indirect</span>
       <span class="opt">No: source review can't stand in for an advisory check of the skipped package</span>
+      <span class="opt">Yes, if the skipped package is indirect</span>
       
     </div>
   <h2>2 · Check the denominator</h2>
@@ -83,8 +83,8 @@ for checked, findings in [(first, set()), (second, {"CASE-7"})]:
     <div class="q">
       <p>In the first run, why is <code>("sheet", "4")</code> reported missing?</p>
       <span class="opt">Sets ignore tuples that share a first element</span>
-      <span class="opt">The run checked <code>("sheet", "3")</code>, a different pair, so the expected version was never examined</span>
       <span class="opt"><code>sorted</code> drops one of the sheet entries</span>
+      <span class="opt">The run checked <code>("sheet", "3")</code>, a different pair</span>
       
     </div>
     <div class="q">
@@ -106,15 +106,15 @@ for checked, findings in [(first, set()), (second, {"CASE-7"})]:
     <div class="q">
       <p>The scanner returned no findings but stopped before completion. What's the decision?</p>
       <span class="opt">Approve: there were no findings</span>
-      <span class="opt">Approve, and rerun the scan after release</span>
       <span class="opt">Hold until a completed run on the intended target, with its coverage and revision recorded</span>
+      <span class="opt">Approve, and rerun the scan after release</span>
       
     </div>
     <div class="q">
       <p>A report flags <code>ink</code>, which Meridian never listed directly. Where do you start the repair?</p>
       <span class="opt">Add <code>ink</code> to the ignore list</span>
-      <span class="opt">Trace <code>ink</code> back through <code>sheet</code> to <code>desk</code>, the direct requirement that introduced it</span>
       <span class="opt">Delete <code>ink</code> from the lockfile by hand</span>
+      <span class="opt">Trace <code>ink</code> back through <code>sheet</code> to <code>desk</code>, the direct requirement that introduced it</span>
       
     </div>
   <h2>4 · Worked example: a release decision that checks its own denominator</h2>
@@ -164,9 +164,9 @@ print(&quot; -&gt; &quot;.join(path_to(&quot;ink&quot;)))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Why can't zero reported issues establish complete coverage?</p>
+      <span class="opt">Zero issues says nothing about which packages and versions were actually examined</span>
       <span class="opt">Tools always report at least one issue on real projects</span>
       <span class="opt">Indirect dependencies never have advisories</span>
-      <span class="opt">Zero issues says nothing about which packages and versions were actually examined</span>
       
     </div>
   <table>
