@@ -109,7 +109,7 @@ Is `0.1 + 0.2 == 0.3` True or False?
 | `%` | the **remainder** (what's left over) | `7 % 2` | `1` |
 | `**` | to the power of | `2 ** 10` | `1024` |
 
-**Which part goes first?** Like in school math, Python doesn't just go left to right. It does `**` first, then `*`, `/`, `//` and `%`, then `+` and `-` last. Anything in brackets `( )` goes before all of these. When you aren't sure, add brackets. They cost nothing and make your meaning clear.
+**Which part goes first?** This is called the **order of operations**. Like in school math, Python doesn't just go left to right. It does `**` first, then `*`, `/`, `//` and `%`, then `+` and `-` last. Anything in brackets `( )` goes before all of these. When you aren't sure, add brackets. They cost nothing and make your meaning clear.
 
 **Predict each one.**
 
