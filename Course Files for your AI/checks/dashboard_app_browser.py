@@ -6,11 +6,14 @@ Checks that the dashboard opens from disk, that the bundled Python runs, that
 every worked lab passes its checker inside the browser, that every homework key
 passes its own hidden checks while the blank starter does not (except refactor
 tasks whose starter already behaves correctly), that every quiz sample answer is
-accepted, and that the schedule dates every item in order for several setups.
+accepted, that every assignment can be submitted, that every link opens a
+dashboard screen, that finishing a lesson saves without downloads, and that the
+schedule dates every item in order for several setups.
 """
 from pathlib import Path
-import json
+import re
 import sys
+from html import unescape
 
 from playwright.sync_api import sync_playwright
 
@@ -18,6 +21,43 @@ ROOT = Path(__file__).resolve().parents[1]
 URL = (ROOT.parent / "Python University Dashboard.html").as_uri()
 # Refactoring homework: the starter is working legacy code, so it passes the behavior checks.
 STARTER_ALREADY_WORKS = {"HW-022", "HW-042"}
+
+
+def frame_pages():
+    """Course pages that open inside the dashboard. Quizzes and printouts have their own screens."""
+    return [path for path in sorted((ROOT / "lessons").rglob("*.html"))
+            if not re.search(r"quiz_week|printable", path.name) and "src" not in path.parts]
+
+
+def lesson_end(browser):
+    """The exit ticket and "Finish lesson": progress updates and nothing is downloaded."""
+    failures, downloads = [], []
+    page = browser.new_page(offline=True)
+    page.on("download", lambda d: downloads.append(d.suggested_filename))
+    page.add_init_script("""if (window.top === window && !localStorage.getItem('pythonUniversity.dashboard.v1'))
+        localStorage.setItem('pythonUniversity.dashboard.v1', JSON.stringify({version: 1, welcomed: true, saved: '2027-01-04T00:00:00.000Z',
+            setup: {start: '2027-01-04', studyDays: [1, 2, 3, 4, 5], perDay: 1, labDays: [6], labsPerDay: 2, holidays: 'us', customHolidays: [],
+                    breaks: [], latePolicy: false, gradeMode: 'self', replans: [], lockedDue: {}, pausedFrom: null, classTime: ''}}))""")
+    page.goto(URL + "#item/L001")
+    lesson = page.frame_locator("iframe.frame")
+    lesson.locator("#exit").fill("Quotes make text, so + glues.")
+    lesson.get_by_role("button", name="Finish lesson").click()
+    lesson.locator(".pu-finish h2", has_text="is finished").wait_for()
+    page.locator("[data-welcome]").wait_for()   # no folder yet: the setup steps open
+    page.locator("[data-skip]").click()
+    state = page.evaluate("PU.store.get()")
+    if "L001" not in state["done"]:
+        failures.append("finishing a lesson does not update progress")
+    if state["outbox"].get("submissions/lesson_001_exit.txt") != "Quotes make text, so + glues.":
+        failures.append("the exit ticket does not wait for the course folder")
+    page.reload()
+    lesson.locator(".pu-finish h2", has_text="is finished").wait_for()
+    if lesson.locator("#exit").input_value() != "Quotes make text, so + glues.":
+        failures.append("the exit ticket is gone after a reload")
+    if downloads:
+        failures.append("downloaded instead of saving: %s" % downloads)
+    page.close()
+    return failures
 
 
 def main():
@@ -123,7 +163,52 @@ def main():
             PU.views.doc(v, 'SYLLABUS.md'); return v.innerText || v.textContent; }""")
         if "not in this copy" in text or len(text) < 200:
             failures.append("the syllabus does not open in the dashboard: " + text[:150])
+        # Every link in a lesson, practice page or guide opens a dashboard screen.
+        links = [[path.relative_to(ROOT).as_posix(), unescape(href)] for path in frame_pages()
+                 for href in re.findall(r'<a [^>]*href="([^"]+)"', re.sub(r"(?s)<script.*?</script>", "", path.read_text(encoding="utf-8")))]
+        dead = page.evaluate("""links => {
+            const bad = new Set(), seen = new Set(), queue = ['SYLLABUS.md', 'POLICIES.md', 'START_HERE.md'];
+            const follow = (from, href) => {
+                if (/^(https?:|#|mailto:)/.test(href)) return;
+                const u = new URL(href, 'http://course/' + from);
+                const to = PU.screenFor(decodeURIComponent(u.pathname.slice(1)) + u.search + u.hash);
+                if (!to) bad.add(from + ' -> ' + href);
+                else if (to.startsWith('doc/')) queue.push(decodeURI(to.slice(4)));
+            };
+            links.forEach(([from, href]) => follow(from, href));
+            while (queue.length) {
+                const doc = queue.pop();
+                if (seen.has(doc)) continue;
+                seen.add(doc);
+                for (const m of DOCS.docs[doc].matchAll(/\\]\\(([^)\\s]+)\\)/g)) follow(doc, m[1]);
+            }
+            return [...bad];
+        }""", links)
+        failures += ["link opens nothing: " + d for d in dead]
+        failures += ["no dashboard bridge in " + path.name for path in frame_pages()
+                     if "window.PU_FRAME=" not in path.read_text(encoding="utf-8")]
+
+        # Every homework, lab and project can be submitted, even untouched.
+        stuck = page.evaluate("""async () => {
+            const s = PU.store.get();
+            s.setup = Object.assign(PU.schedule.defaultSetup('2027-01-04'), {gradeMode: 'self'});
+            const bad = [];
+            for (const it of PU.items.filter(i => i.files)) {
+                s.drafts[it.id] = {files: Object.assign({}, it.files)};
+                try {
+                    const a = await PU.work.submitWork(it, Object.assign({}, it.files), () => {});
+                    if (!a.parts.length || a.parts.some(p => /could not run/.test(p.label))) bad.push(it.id + ': ' + (a.parts[0] || {}).label);
+                } catch (e) { bad.push(it.id + ': ' + e.message.slice(-200)); }
+            }
+            const first = PU.item('HW-001');
+            await PU.work.submitWork(first, (await PU.keys('HW-001')).files, () => {});
+            if (PU.grades.item('HW-001').score !== 100) bad.push('HW-001: the worked copy does not score 100');
+            return bad;
+        }""")
+        failures += ["cannot submit " + x for x in stuck]
         failures += ["page error: " + e for e in errors]
+        page.close()
+        failures += lesson_end(browser)
         browser.close()
     for f in failures:
         print("FAIL", f)

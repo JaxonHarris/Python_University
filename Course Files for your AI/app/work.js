@@ -24,29 +24,39 @@
   function docLinks(root) {
     $$('a[data-open]', root).forEach(a => a.onclick = e => { e.preventDefault(); openPath(a.dataset.open); });
   }
-  function openPath(path) {
-    const clean = path.split('#')[0];
+  /* Where a link to a course file goes in the dashboard: a screen's hash, or '' when
+     the file has no screen of its own. */
+  function screenFor(path) {
+    let clean = path.split('#')[0];
+    // Links to the old course home, its reader and its study desk open the matching screen.
+    const reader = clean.match(/^(?:read|code)\.html\?(?:doc|file)=(.+)$/);
+    if (reader) clean = reader[1];
+    if (clean === '' || clean === 'index.html') return 'today';
+    if (clean === 'dashboard/index.html') return /#(review|practice)/.test(path) ? 'practice' : 'grades';
+    if (clean === 'calendar/CALENDAR.csv' || clean === 'calendar/course.ics') return 'schedule';
     // A lesson page or graded item opens its own screen.
     const lesson = C.items.find(it => it.page === clean);
-    if (lesson) { location.hash = 'item/' + lesson.id; return; }
-    const m = clean.match(/(hw_\d+|lab_week_\d+)\.py$/);
-    if (m) {
-      const it = C.items.find(i => i.file === m[1] + '.py');
-      if (it) { location.hash = 'item/' + it.id; return; }
-    }
+    if (lesson) return 'item/' + lesson.id;
+    const file = clean.split('/').pop();
+    const work = C.items.find(i => i.files && i.kind !== 'project' && i.kind !== 'capstone' && i.file === file) || (C.fun || []).find(f => f.file === file) ||
+      C.items.find(i => i.doc && i.doc.replace(/[^/]*$/, '') === clean.replace(/[^/]*$/, '') && (i.doc === clean || i.files[file] != null));
+    if (work) return 'item/' + work.id;
     const q = clean.match(/quiz_week_(\d+)\.(html|md)$/);
-    if (q) { location.hash = 'item/QUIZ-' + q[1]; return; }
-    if (/stage_0\d\/(midterm|final)\.html$/.test(clean)) {
-      const it = C.items.find(i => (i.kind === 'midterm' || i.kind === 'final') && clean.includes('stage_0' + i.stage) && clean.includes(i.kind));
-      if (it) { location.hash = 'item/' + it.id; return; }
-    }
-    if (/project\.md$/.test(clean)) {
-      const it = C.items.find(i => i.doc === clean);
-      if (it) { location.hash = 'item/' + it.id; return; }
-    }
-    if (clean.endsWith('.md')) { location.hash = 'doc/' + encodeURI(clean); return; }
-    if (clean.endsWith('.html')) { location.hash = 'page/' + encodeURI(clean); return; }
-    PU.ui.toast('That file is part of the course materials and opens inside an assignment.');
+    if (q) return 'item/QUIZ-' + q[1];
+    const cards = clean.match(/flashcards_week_(\d+)\.tsv$/);
+    if (cards) return 'practice/cards-' + +cards[1];
+    const exam = clean.match(/stage_0(\d)\/(midterm|final)\.html$/);
+    const paper = exam && C.items.find(i => i.kind === exam[2] && i.stage === +exam[1]);
+    if (paper) return 'item/' + paper.id;
+    if (clean.endsWith('.md') && pathDoc(clean)) return 'doc/' + encodeURI(clean);
+    if (clean.endsWith('.html') && clean.startsWith('lessons/')) return 'page/' + encodeURI(clean);
+    return '';
+  }
+  PU.screenFor = screenFor;
+  function openPath(path) {
+    const to = screenFor(path);
+    if (to) location.hash = to;
+    else PU.ui.toast('That file is part of the course materials. You do not need to open it.');
   }
   PU.openPath = openPath;
 
@@ -107,18 +117,22 @@
   }
 
   // --------------------------------------------------- lesson pages (iframe)
-  let frameHandler = null;
-  function frameMessages(frame, itemId) {
+  /* Course pages run in a frame and talk to the dashboard with messages (see
+     tools/frame_bridge.js and tools/lesson_nav.js). */
+  let frameHandler = null, sendLesson = null;
+  function frameMessages(frame, it) {
     if (frameHandler) window.removeEventListener('message', frameHandler);
+    const post = m => frame.contentWindow && frame.contentWindow.postMessage(Object.assign({pu: 1}, m), '*');
+    sendLesson = it ? () => post(lessonState(it)) : null;
     frameHandler = async e => {
       const m = e.data || {};
       if (m.pu !== 1 || e.source !== frame.contentWindow) return;
       if (m.type === 'open') {
-        const href = String(m.href);
-        if (/^https?:/.test(href)) { window.open(href, '_blank', 'noopener'); return; }
-        const marker = 'Course%20Files%20for%20your%20AI/';
-        const i = href.indexOf(marker) >= 0 ? href.indexOf(marker) + marker.length : href.indexOf('Course Files for your AI/') + 'Course Files for your AI/'.length;
-        openPath(decodeURIComponent(href.slice(i)));
+        let href = String(m.href);
+        if (/^https?:/.test(href) && !href.startsWith(location.origin + '/')) { window.open(href, '_blank', 'noopener'); return; }
+        try { href = decodeURIComponent(href); } catch (err) { return; }
+        const i = href.indexOf('Course Files for your AI/');
+        if (i >= 0) openPath(href.slice(i + 'Course Files for your AI/'.length));
       } else if (m.type === 'run') {
         let text, r = null;
         try {
@@ -131,19 +145,93 @@
         } catch (err) { text = 'Python could not start: ' + err.message; }
         let image = null;
         try { const pic = r && PU.python.draw(r.drawing); if (pic) image = pic.toDataURL('image/png'); } catch (err) {}
-        frame.contentWindow.postMessage({pu: 1, type: 'ran', box: m.box, text, image}, '*');
-      } else if (m.type === 'ready' && GLOSSARY.length) {
-        const item = PU.item(itemId);
-        const n = item && item.n ? item.n : 999;
-        frame.contentWindow.postMessage({pu: 1, type: 'glossary', terms: GLOSSARY.filter(g => !g.first_lesson || +g.first_lesson.slice(1) <= n)}, '*');
+        post({type: 'ran', box: m.box, text, image});
+      } else if (m.type === 'save') {
+        const name = String(m.name || '').replace(/[^\w.-]+/g, '_').replace(/^\.+/, '').slice(-80) || 'answer.txt';
+        const r = await PU.saveFile('submissions/' + name, String(m.text || ''), {keepOld: !/^lesson_\d+_exit\.txt$/.test(name)});
+        post({type: 'saved', ref: m.ref, ok: r.ok, text: r.text});
+      } else if (m.type === 'ready') {
+        if (it) await recallExit(it);
+        if (sendLesson) sendLesson();
+        const n = it && it.n ? it.n : 999;
+        if (GLOSSARY.length) post({type: 'glossary', terms: GLOSSARY.filter(g => !g.first_lesson || +g.first_lesson.slice(1) <= n)});
+      } else if (m.type === 'goto') {
+        location.hash = PU.item(m.id) ? 'item/' + m.id : 'today';
+      } else if (it && m.type === 'exit') {
+        keepExit(it, m.text);
+        if (!m.save) return;
+        const r = await PU.saveFile(exitPath(it), String(m.text));
+        post({type: 'saved', ref: m.ref, ok: r.ok, text: r.text});
+      } else if (it && m.type === 'finish') {
+        keepExit(it, m.text);
+        await finishLesson(it);
+      } else if (it && m.type === 'unfinish') {
+        unfinishLesson(it);
       }
     };
     window.addEventListener('message', frameHandler);
-    cleanup.push(() => { window.removeEventListener('message', frameHandler); frameHandler = null; });
+    cleanup.push(() => { window.removeEventListener('message', frameHandler); frameHandler = null; sendLesson = null; });
+  }
+
+  // ------------------------------------------------ exit tickets, finishing
+  const exitPath = it => 'submissions/lesson_' + String(it.n).padStart(3, '0') + '_exit.txt';
+  const exitText = it => ((st().exits[it.id] || {}).text || '');
+  function keepExit(it, text) {
+    text = String(text == null ? '' : text).slice(0, 20000);
+    if (text === exitText(it)) return;
+    st().exits[it.id] = {text, at: new Date().toISOString()};
+    PU.store.save('exit');
+  }
+  // An answer that is only in the folder (saved on another computer, or put there by hand).
+  async function recallExit(it) {
+    if (exitText(it).trim()) return;
+    const text = await PU.folder.read(exitPath(it));
+    if (text && text.trim()) keepExit(it, text);
+  }
+
+  function openWork() {
+    return C.items.filter(x => !PU.schedule.isFinished(x.id))
+      .sort((a, b) => (PU.dueOf(a.id) || '').localeCompare(PU.dueOf(b.id) || '') || a.order - b.order);
+  }
+  PU.work.openWork = openWork;
+  function stepLabel(x) {
+    return x.kind === 'class' ? 'Next lesson: ' + x.id + ' · ' + x.title : 'Next: ' + KIND()[x.kind] + ' · ' + (x.kind === 'hw' ? x.id + ' · ' : '') + x.title;
+  }
+
+  const exitNotes = {};     // lesson id -> where its exit ticket went, shown after finishing
+  function lessonState(it) {
+    const lessons = C.items.filter(i => i.kind === 'class');
+    return {type: 'lesson', done: !!st().done[it.id], count: lessons.filter(l => st().done[l.id]).length, total: lessons.length,
+            exit: exitText(it), note: exitNotes[it.id] || '', next: openWork().slice(0, 1).map(x => ({id: x.id, label: stepLabel(x)}))};
+  }
+
+  async function finishLesson(it) {
+    // Progress first: asking Chrome for the folder can take the student a while.
+    if (!st().done[it.id]) st().done[it.id] = new Date().toISOString();
+    PU.store.save('lesson');
+    paintLesson(it);
+    if (exitText(it).trim()) {
+      const r = await PU.saveFile(exitPath(it), exitText(it));
+      exitNotes[it.id] = 'Exit ticket: ' + r.text[0].toLowerCase() + r.text.slice(1) + (r.text.endsWith('.') ? '' : '.');
+    } else await PU.askFolder();
+    paintLesson(it);
+  }
+  function unfinishLesson(it) {
+    delete st().done[it.id];
+    PU.store.save('lesson');
+    paintLesson(it);
+  }
+  function paintLesson(it) {
+    const box = $('#lessonDone');
+    if (box && box.dataset.id === it.id) {
+      const done = !!st().done[it.id];
+      box.innerHTML = done ? '<span class="pill ok">Finished ✓</span>' : '<button class="btn">Finish lesson</button>';
+      if (!done) $('button', box).onclick = () => finishLesson(it);
+    }
+    if (sendLesson) sendLesson();
   }
 
   function lessonView(view, it) {
-    const done = !!st().done[it.id];
     const due = PU.dueOf(it.id);
     const items = C.items.filter(i => i.kind === 'class');
     const idx = items.indexOf(it);
@@ -155,25 +243,18 @@
       (it.notes ? '<p class="muted small" style="margin:0">' + esc(it.notes) + '</p>' : '') + '</div>' +
       '<div class="row">' + (prev ? '<a class="btn ghost small" href="#item/' + prev.id + '">← ' + prev.id + '</a>' : '') +
       (it.guide ? '<a class="btn ghost small" href="#doc/' + encodeURI(it.guide) + '">Pack guide</a>' : '') +
-      '<button class="btn" id="markDone">' + (done ? 'Done ✓' : 'Mark lesson done') + '</button>' +
+      '<span id="lessonDone" data-id="' + it.id + '"></span>' +
       (next ? '<a class="btn ghost small" href="#item/' + next.id + '">' + next.id + ' →</a>' : '') + '</div></div>' +
       (tasks.length ? '<div class="banner info"><div class="grow">After this lesson: ' + tasks.map(t => '<a href="#item/' + t.id + '">' + esc(KIND()[t.kind] + ' · ' + t.title) + '</a>').join(', ') + '</div></div>' : '') +
       (fun.length ? '<div class="banner ok"><div class="grow">🎨 <b>Just for fun</b> (optional, not graded): ' + fun.map(f => '<a href="#item/' + f.id + '">' + esc(f.title) + '</a>' + (f.blurb ? ' · ' + esc(f.blurb) : '')).join('; ') + '</div></div>' : '') +
       '<iframe class="frame" title="' + esc(it.title) + '" src="' + encodeURI('Course Files for your AI/' + it.page) + '"></iframe>';
-    const frame = $('iframe', view);
-    frameMessages(frame, it.id);
-    $('#markDone', view).onclick = () => {
-      if (st().done[it.id]) delete st().done[it.id];
-      else st().done[it.id] = new Date().toISOString();
-      PU.store.save('lesson');
-      $('#markDone', view).textContent = st().done[it.id] ? 'Done ✓' : 'Mark lesson done';
-      if (st().done[it.id]) PU.ui.toast(next ? 'Nice work. Next up: ' + next.id + ' · ' + next.title : 'That was the last lesson!');
-    };
+    frameMessages($('iframe', view), it);
+    paintLesson(it);
   }
 
   views.page = (view, path) => {
-    view.innerHTML = '<div class="workhead"><div><a href="#practice">← Practice</a><h1>' + esc((C.practice.find(p => p.page === path) || {}).title || path.split('/').pop()) + '</h1></div></div>' +
-      '<iframe class="frame" src="' + encodeURI('Course Files for your AI/' + path) + '"></iframe>';
+    view.innerHTML = '<div class="workhead"><div><a href="javascript:history.back()">← Back</a><h1>' + esc((C.practice.find(p => p.page === path) || {}).title || path.split('/').pop()) + '</h1></div></div>' +
+      '<iframe class="frame" title="Course page" src="' + encodeURI('Course Files for your AI/' + path) + '"></iframe>';
     frameMessages($('iframe', view), null);
   };
 
@@ -397,24 +478,53 @@
   };
 
   // ----------------------------------------------------- saving to the folder
+  /* a.filed says whether this attempt is in the course folder. Without the folder the
+     attempt stays in saved progress, and fileWaiting() writes it once it is connected. */
   async function saveSubmission(it, a) {
+    a.filed = false;
     if (PU.folder.status() !== 'connected') return false;
     const base = 'submissions/' + it.folder + '/';
+    const newest = lastAttempt(it.id) === a;
     const summary = {item: it.id, title: it.title, kind: it.kind, attempt: a.n, submitted: a.at, due: PU.dueOf(it.id),
                      parts: a.parts, checker: a.checker || undefined};
     try {
       if (a.files) {
         for (const [name, text] of Object.entries(a.files)) {
-          await PU.folder.write(base + name, text);
+          if (newest) await PU.folder.write(base + name, text);
           await PU.folder.write(base + 'attempt_' + a.n + '/' + name, text);
         }
       }
       if (a.answers) await PU.folder.write(base + 'answers_attempt_' + a.n + '.md', answersMarkdown(it, a));
       await PU.folder.write(base + 'result_attempt_' + a.n + '.json', JSON.stringify(summary, null, 1));
       await writeNeedsGrading();
+      a.filed = true;
+      PU.store.save('filed');
       return true;
     } catch (e) { console.warn(e); PU.ui.toast('Could not save into the course folder: ' + e.message, 6000); return false; }
   }
+
+  // Everything saved while the folder was not connected goes into it now. Returns how many things were written.
+  PU.work.fileWaiting = async () => {
+    const s = st();
+    let n = 0;
+    for (const [path, text] of Object.entries(s.outbox)) {
+      if (PU.folder.status() !== 'connected') return n;
+      try { await PU.folder.write(path, text); delete s.outbox[path]; n++; } catch (e) { console.warn(e); }
+    }
+    for (const id in s.subs) {
+      for (const a of s.subs[id].attempts) if (!a.filed && PU.item(id) && PU.folder.status() === 'connected' && await saveSubmission(PU.item(id), a)) n++;
+    }
+    if (n) PU.store.save('filed');
+    return n;
+  };
+  // The folder was connected while a lesson is open: tell the lesson its exit ticket is saved.
+  PU.work.folderChanged = () => {
+    const box = $('#lessonDone');
+    const it = box && PU.item(box.dataset.id);
+    if (!it) return;
+    if (exitNotes[it.id]) exitNotes[it.id] = 'Exit ticket saved in your course folder: Course Files for your AI → ' + exitPath(it).split('/').join(' → ') + '.';
+    paintLesson(it);
+  };
 
   function answersMarkdown(it, a) {
     let s = '# ' + it.title + '\n\nAttempt ' + a.n + ', submitted ' + a.at + '\n\n';
@@ -461,7 +571,7 @@
     const box = document.createElement('div');
     box.className = 'card';
     box.innerHTML = '<h2>Score your written answers</h2><p class="muted small">Compare each answer with the model answer and rubric, then pick your points. Be honest: this is how you learn.</p>' +
-      parts.map((p, i) => '<div class="q"><b>' + esc(p.label) + '</b>' + (p.question ? '<p class="small">' + esc(p.question) + '</p>' : '') +
+      parts.map((p, i) => '<div class="q"><b>' + esc(p.label) + '</b>' + (p.question ? '<div class="asked">' + esc(questionText(p)) + '</div>' : '') +
         '<p class="small"><b>Your answer:</b></p><pre class="console" style="min-height:0">' + esc(p.answer || '(blank)') + '</pre>' +
         (p.model ? '<div class="model"><b>Model answer:</b> ' + esc(p.model) + '</div>' : '') + (p.rubric ? '<p class="small muted">' + esc(p.rubric) + '</p>' : '') +
         '<label class="small">Points <select data-i="' + i + '">' + Array.from({length: p.max * 2 + 1}, (_, k) => k / 2).map(v => '<option value="' + v + '">' + v + ' of ' + p.max + '</option>').join('') + '</select></label></div>').join('') +
@@ -484,6 +594,13 @@
       (k.md ? PU.md.render(k.md, 'instructor/keys/x.md') : '');
     for (const [name, text] of Object.entries(k.files || {})) html += '<h3>' + esc(name) + '</h3><pre><code>' + esc(text) + '</code></pre>';
     return html + '</div></details>';
+  }
+
+  // The question as asked. Written parts end with their own label in brackets, which the page shows separately.
+  function questionText(p) {
+    const label = '\n(' + String(p.label).replace((p.q || '') + ' · ', '') + ')';
+    const text = p.question || '';
+    return (text.endsWith(label) ? text.slice(0, -label.length) : text).slice(0, 3000);
   }
 
   function resultCard(it, a) {
@@ -592,6 +709,7 @@
     if (!isFun) $('#submit', view).onclick = async () => {
       if (!await PU.ui.ask('Submit ' + kindName.toLowerCase() + '?', attempts.length ? 'This is attempt ' + (attempts.length + 1) + '. Your best score counts.' : 'You can submit again later. Your best score counts.', 'Submit')) return;
       $('#submit', view).disabled = true;
+      await PU.askFolder();
       try { await submitWork(it, ed.files(), status); location.hash = 'results/' + it.id; }
       catch (e) { status('Something went wrong: ' + e.message); $('#submit', view).disabled = false; }
     };
@@ -622,6 +740,25 @@
     const s = st();
     const subs = s.subs[it.id] = s.subs[it.id] || {attempts: []};
     const a = {n: subs.attempts.length + 1, at: new Date().toISOString(), files: JSON.parse(JSON.stringify(files)), parts: []};
+    try { await checkWork(it, a, files, status); }
+    catch (e) {
+      // The checks themselves broke (not the student's code). Keep the work and leave it for a grader.
+      console.warn(e);
+      const k = await PU.keys(it.id);
+      a.parts = [{label: 'Your work (the automatic checks could not run)', kind: 'written', max: 10, score: null, question: 'Grade this ' + KIND()[it.kind].toLowerCase() + ' with the rubric.',
+                  answer: files[it.file] || '(files in the submission folder)', model: (k && k.md || '').slice(0, 3000), rubric: 'Score out of 10 in proportion to the rubric\'s points.'}];
+    }
+    subs.attempts.push(a);
+    PU.store.save('submit');
+    status('Grading…');
+    await gradeWritten(it, a, status);
+    PU.store.save('graded');
+    await saveSubmission(it, a);
+    return a;
+  }
+
+  // Run every automatic check for a submission and fill in a.parts.
+  async function checkWork(it, a, files, status) {
     if (it.kind === 'lab') {
       status('Checking your lab…');
       const text = await runChecker(it, files);
@@ -647,7 +784,17 @@
       if (!a.parts.length) a.parts.push({label: 'Checker', kind: 'auto', max: 1, score: 0});
     } else if (it.kind === 'hw') {
       const k = await PU.keys(it.id);
-      if (k && k.tests) {
+      if (k && k.runs) {
+        // A small program: run it with set answers and look for the line it must print.
+        status('Running your program with test answers…');
+        for (const [typed, line] of k.runs) {
+          const r = await PU.python.run({files, main: it.file, stdin: typed, folder: it.folder, prompt: false});
+          const ok = (r.output || []).map(p => p[1]).join('').split('\n').some(l => l.trimEnd() === line);
+          a.parts.push({label: 'Typing ' + typed.join(', ') + ' prints: ' + line + (ok ? '' : r.status === 'error' ? ' (your program stopped with an error)' : ' (your program printed something else)'),
+                        kind: 'auto', max: it.points / k.runs.length, score: ok ? it.points / k.runs.length : 0});
+        }
+        a.report = {};
+      } else if (k && k.tests) {
         status('Running the hidden checks from the answer key…');
         const r = await PU.python.checkHomework({file: it.file, student: files[it.file], starter: it.files[it.file], key: k.tests});
         a.report = r;
@@ -675,19 +822,17 @@
       if (r) a.testOutput = (r.output || []).map(p => p[1]).join('').slice(-4000);
       a.parts.push({label: 'Project (rubric)', kind: 'written', max: 100, score: null, question: 'Grade the project with its rubric.', answer: '(files in the submission folder)', model: ''});
     }
-    subs.attempts.push(a);
-    status('Grading…');
-    await gradeWritten(it, a, status);
-    PU.store.save('submit');
-    await saveSubmission(it, a);
-    delete st().drafts[it.id].t;
-    return a;
   }
 
   // ---------------------------------------------------------- quizzes, exams
   function quizQuestions(it) {
     if (it.quiz) return it.quiz.sections.flatMap(sec => sec.questions.map(q => Object.assign({section: sec.title}, q)));
     return it.exam.questions.map(q => Object.assign({}, q, {parts: q.options ? [{label: 'Your choice', options: q.options}] : [{label: 'Your answer', explain: true}]}));
+  }
+
+  function questionHtml(q) {
+    return '<div class="doc" style="border:0;padding:0;background:none">' + PU.md.render(q.prompt || '', '') + '</div>' +
+      (q.code ? '<pre><code>' + esc(q.code) + '</code></pre>' : '');
   }
 
   function checkPart(part, value) {
@@ -732,14 +877,13 @@
         '<li>When time runs out, your answers are submitted automatically.</li><li>After you submit you see your score and the full answer key.</li></ul>' +
         (it.exam && it.exam.scope ? '<p class="muted small">' + esc(it.exam.scope) + '</p>' : '') +
         '<button class="btn" id="begin">Start the ' + kindName.toLowerCase() + ' now</button></div>';
-      $('#begin', view).onclick = () => { draft.started = new Date().toISOString(); PU.store.save('quiz-start'); route(); };
+      $('#begin', view).onclick = async () => { await PU.askFolder(); draft.started = new Date().toISOString(); PU.store.save('quiz-start'); route(); };
       return;
     }
     const endsAt = new Date(draft.started).getTime() + it.minutes * 6e4;
     let html = head + '<div class="timer" id="timer" role="timer"></div><p class="muted small">Answer every box you can. Blank answers score 0.</p>';
     qs.forEach((q, qi) => {
-      html += '<div class="q"><h3>' + (qi + 1) + '. ' + esc(q.title || '') + '</h3><div class="doc" style="border:0;padding:0;background:none">' + PU.md.render(q.prompt || '', '') + '</div>' +
-        (q.code ? '<pre><code>' + esc(q.code) + '</code></pre>' : '');
+      html += '<div class="q"><h3>' + (qi + 1) + '. ' + esc(q.title || '') + '</h3>' + questionHtml(q);
       q.parts.forEach((p, pi) => {
         const key = q.id + '|' + pi;
         const v = draft.answers[key] || '';
@@ -787,7 +931,7 @@
     const timer = setInterval(tick, 1000);
     cleanup.push(() => { clearInterval(timer); if (!busy) save(); });
     tick();
-    $('#finish', view).onclick = async () => { if (await PU.ui.ask('Submit now?', 'You have one try. After this you will see the answer key.', 'Submit')) finish(false); };
+    $('#finish', view).onclick = async () => { if (await PU.ui.ask('Submit now?', 'You have one try. After this you will see the answer key.', 'Submit')) { await PU.askFolder(); finish(false); } };
   }
 
   async function submitQuiz(it, answers, status) {
@@ -841,8 +985,14 @@
       (g && g.score != null ? (g.final ? 'Score: ' : 'Score so far: ') + pct(g.score) : 'Waiting for grading') + '</b>' + (one ? '' : ' · best of ' + list.length + ' attempt' + (list.length > 1 ? 's' : '')) +
       (g && g.score != null && g.final && g.raw < 85 ? ' · Below 85%: review Pack ' + it.pack + ' and ' + (one ? 'practice in the drills.' : 'try again.') : '') + '</div></div>';
     const latest = list[list.length - 1];
+    if (!latest.filed && PU.folder.status() !== 'connected') {
+      html += '<div class="banner warn"><div class="grow"><b>Saved in Chrome, not in your course folder yet.</b> Connect the folder and this submission is written into it right away.</div><button class="btn" id="resFolder">' +
+        (PU.folder.status() === 'needs-permission' ? 'Reconnect folder' : 'Connect course folder') + '</button></div>';
+    }
     html += '<div id="resNow"></div>' + resultCard(it, latest);
     view.innerHTML = html + '<div id="selfBox"></div><div id="detail"></div><div id="key"></div>' + (list.length > 1 ? '<details class="card"><summary>Earlier attempts</summary>' + list.slice(0, -1).reverse().map(a => resultCard(it, a)).join('') + '</details>' : '');
+    const connect = $('#resFolder', view);
+    if (connect) connect.onclick = PU.connectFolder;
     const waiting = latest.parts.filter(p => p.kind === 'written' && p.score == null);
     const mode = st().setup.gradeMode;
     if (waiting.length && !latest.needsAI) {
@@ -860,17 +1010,23 @@
     if (latest.answers) {
       const groups = [];
       for (const p of latest.parts) { const g = groups.find(x => x.q === (p.q || p.label)); g ? g.parts.push(p) : groups.push({q: p.q || p.label, parts: [p]}); }
-      detail = '<div class="card"><h2>Your answers and the model answers</h2>' + groups.map(g => '<div class="q"><h3>' + esc(g.q) + '</h3>' +
-        '<p class="small">' + esc((g.parts[0].question || '').split('\n(')[0]).slice(0, 700) + '</p>' +
-        g.parts.map(p => '<p class="small" style="margin:8px 0 2px"><b>' + esc(p.label.replace(g.q + ' · ', '')) + '</b> <span class="pill ' +
-          (p.score == null ? 'info' : p.score >= p.max * 0.99 ? 'ok' : p.score > 0 ? 'warn' : 'bad') + '">' +
-          (p.score == null ? 'waiting' : (Math.round(p.score * 100) / 100) + ' / ' + (Math.round(p.max * 100) / 100)) + '</span></p><pre class="console" style="min-height:0;margin:0">' +
-          esc(p.answer || '(blank)') + '</pre>' + (p.feedback ? '<div class="feedback">' + esc(p.feedback) + '</div>' : '')).join('') +
-        (g.parts[0].model ? '<div class="model"><b>Model answer:</b> ' + PU.md.render(g.parts[0].model, '') + '</div>' : '') + '</div>').join('') + '</div>';
+      const asked = {};
+      quizQuestions(it).forEach((q, i) => { asked[q.id] = Object.assign({number: i + 1}, q); });
+      detail = '<div class="card"><h2>Your answers and the model answers</h2>' + groups.map(g => {
+        const q = asked[g.q];
+        return '<div class="q"><h3>' + (q ? q.number + '. ' + esc(q.title || '') : esc(g.q)) + '</h3>' +
+          (q ? questionHtml(q) + (q.options ? '<ol type="A">' + q.options.map(o => '<li>' + esc(o) + '</li>').join('') + '</ol>' : '') : '<div class="asked">' + esc(questionText(g.parts[0])) + '</div>') +
+          g.parts.map((p, i) => '<p class="small" style="margin:8px 0 2px"><b>' + esc(q && q.options ? 'Your choice' : p.label.replace(g.q + ' · ', '')) + '</b> <span class="pill ' +
+            (p.score == null ? 'info' : p.score >= p.max * 0.99 ? 'ok' : p.score > 0 ? 'warn' : 'bad') + '">' +
+            (p.score == null ? 'waiting' : (Math.round(p.score * 100) / 100) + ' / ' + (Math.round(p.max * 100) / 100)) + '</span></p>' +
+            (q && q.parts[i] && typeof q.parts[i].code === 'string' ? '<pre><code>' + esc(q.parts[i].code) + '</code></pre>' : '') +
+            '<pre class="console" style="min-height:0;margin:0">' + esc(p.answer || '(blank)') + '</pre>' + (p.feedback ? '<div class="feedback">' + esc(p.feedback) + '</div>' : '')).join('') +
+          (g.parts[0].model ? '<div class="model"><b>Model answer:</b> ' + PU.md.render(g.parts[0].model, '') + '</div>' : '') + '</div>';
+      }).join('') + '</div>';
     } else if (latest.checker) {
       detail = '<details class="card"><summary><b>Checker report</b></summary><div class="console">' + checkerHtml(latest.checker) + '</div></details>';
     } else if (latest.report) {
-      detail = '<details class="card"><summary><b>Check results</b></summary><ul class="items">' + latest.parts.map(p => '<li><span class="check' + (p.score >= p.max ? ' on' : '') + '">' + (p.score >= p.max ? '✓' : '') + '</span><span class="t">' + esc(p.label) + '</span></li>').join('') + '</ul></details>';
+      detail = '<details class="card"' + (latest.parts.some(p => p.kind === 'auto' && p.score < p.max) ? ' open' : '') + '><summary><b>Check results</b></summary><ul class="items">' + latest.parts.map(p => '<li><span class="check' + (p.score >= p.max ? ' on' : '') + '">' + (p.score >= p.max ? '✓' : '') + '</span><span class="t">' + esc(p.label) + '</span></li>').join('') + '</ul></details>';
     }
     if (latest.testOutput) detail += '<details class="card"><summary><b>Your tests</b></summary><pre class="console">' + esc(latest.testOutput) + '</pre></details>';
     $('#detail', view).innerHTML = detail;

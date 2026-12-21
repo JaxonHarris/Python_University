@@ -68,7 +68,8 @@ def render(paper):
 <div class="paper"></div></article>""")
     tokens = {"TITLE": escape(data["title"]), "SCOPE": escape(data["scope"]),
               "ID": paper, "MINUTES": str(data["minutes"]), "COUNT": str(len(parts)),
-              "ITEMS": "\n".join(parts)}
+              "ITEMS": "\n".join(parts),
+              "BRIDGE": (ROOT / "tools/frame_bridge.js").read_text()}
     template = (ROOT / "tools/exam_template.tmpl").read_text()
     return re.sub(r"@@([A-Z]+)@@", lambda m: tokens[m[1]], template)
 

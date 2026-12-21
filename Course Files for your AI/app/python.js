@@ -441,6 +441,14 @@ def check_homework(spec_json):
     return json.dumps(report)
 
 # ----- answer spaces and step-through ---------------------------------------
+def _plain(value):
+    """The value when JSON can carry it, otherwise its text (for example [...] in a starter)."""
+    try:
+        return json.loads(json.dumps(value, allow_nan=False))
+    except (TypeError, ValueError):
+        return repr(value)
+
+
 def answer_spaces(source):
     """UPPER_CASE answer spaces in a lab: name, value (if a plain literal), line, the comment above."""
     try:
@@ -463,9 +471,9 @@ def answer_spaces(source):
             while i >= 0 and lines[i].strip().startswith("#"):
                 notes.insert(0, lines[i].strip().lstrip("#").strip())
                 i -= 1
-            found.append({"name": name, "value": value if isinstance(value, (str, int, float, list, tuple)) else None,
+            found.append({"name": name, "value": _plain(value) if isinstance(value, (str, int, float, list, tuple)) else None,
                           "line": node.lineno, "note": " ".join(notes)[-900:]})
-    return json.dumps(found, default=list)
+    return json.dumps(found)
 
 
 def trace_program(spec_json):

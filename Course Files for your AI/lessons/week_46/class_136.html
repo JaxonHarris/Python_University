@@ -338,6 +338,71 @@ document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",
 })();
 </script>
 <!-- course-bar --><script>
+/* Bridge between a course page and "Python University Dashboard.html".
+   Lesson, practice-paper and drill pages are self-contained and also open on
+   their own; then this script does nothing. Inside the dashboard the page sits
+   in a frame, so links open in the dashboard and files save into the course
+   folder instead of the Downloads folder.
+   Inlined by tools/add_lesson_nav.py, tools/exam_page.py and tools/drills.py. */
+(()=>{
+const inFrame=(()=>{try{return window.top!==window;}catch(e){return true;}})();
+if(!inFrame)return;
+const send=m=>parent.postMessage(Object.assign({pu:1},m),'*');
+const listeners=[];
+let count=0;
+const waiting=new Map();
+
+/* A short message right after the button that was clicked. */
+function note(button,text,state){
+  if(!button||!button.parentNode)return;
+  let n=button.nextElementSibling;
+  if(!n||!n.classList.contains('pu-note')){
+    n=document.createElement('span');n.className='pu-note';n.setAttribute('role','status');
+    button.parentNode.insertBefore(n,button.nextSibling);
+  }
+  n.textContent=text;n.dataset.state=state||'';
+}
+function request(message,button){
+  const ref=++count;
+  waiting.set(ref,button);
+  note(button,'Saving…');
+  send(Object.assign({ref},message));
+}
+
+// Pages save a file by clicking a hidden download link. Send that file to the dashboard.
+const files=new Map(), makeUrl=URL.createObjectURL, click=HTMLAnchorElement.prototype.click;
+URL.createObjectURL=function(file){
+  const url=makeUrl.call(URL,file);
+  if(file instanceof Blob)files.set(url,file);
+  return url;
+};
+HTMLAnchorElement.prototype.click=function(){
+  const file=this.hasAttribute('download')&&files.get(this.href);
+  if(!file)return click.call(this);
+  const name=this.download, button=document.activeElement;
+  file.text().then(text=>request({type:'save',name,text},button));
+};
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.getAttribute('href').startsWith('#'))return;
+  e.preventDefault();
+  send({type:'open',href:a.href});
+},true);
+
+addEventListener('message',e=>{
+  const m=e.data||{};
+  if(e.source!==parent||m.pu!==1)return;
+  if(m.type==='saved'&&waiting.has(m.ref)){note(waiting.get(m.ref),m.text,m.ok?'ok':'wait');waiting.delete(m.ref);}
+  listeners.forEach(f=>f(m));
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  const css=document.createElement('style');
+  css.textContent='.pu-note{display:inline-block;margin:6px 0 0 10px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:inherit}.pu-note[data-state=ok]{color:#1a6b45;font-weight:600}.pu-note[data-state=wait]{color:#8a4b00;font-weight:600}header .pu-note{color:inherit!important}@media print{.pu-note{display:none}}';
+  document.head.append(css);
+});
+window.PU_FRAME={send,request,note,onMessage:f=>listeners.push(f)};
+})();
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L136", "at": 136, "total": 147, "pack": 46, "guide": "lessons/week_46/README.md", "prev": {"short": "L135", "title": "L135 · Investigate a change over time", "path": "lessons/week_45/class_135.html"}, "next": {"short": "L137", "title": "L137 · Trace a contested decision", "path": "lessons/week_46/class_137.html"}, "task": {"short": "Homework HW-048", "path": "lessons/week_45/hw_048.py"}} replaced by that lesson's place in the course. */
@@ -418,22 +483,17 @@ function start(){
   card.append(box);
   document.body.append(card);
 }
-/* Inside "Python University Dashboard.html" the page sits in a frame. The
-   dashboard has its own navigation, so the bar is left out, links open in the
-   dashboard, and code examples run in the dashboard's offline Python. */
+/* Inside "Python University Dashboard.html" the page sits in a frame (see
+   frame_bridge.js, inlined just before this script). The dashboard has its own
+   navigation, so the bar is left out. Code examples run in the dashboard's
+   offline Python, and the dashboard saves the exit ticket and the progress. */
 function embedded(){
+  const frame=window.PU_FRAME, send=m=>frame.send(Object.assign({lesson:D.id},m));
   const css=document.createElement('style');
-  css.textContent='.saveCode,a[href*="_printable"],.pu-hide-in-dashboard{display:none!important}.pu-run{margin-left:8px}';
+  css.textContent='.saveCode,a[href*="_printable"],.pu-hide-in-dashboard{display:none!important}.pu-run{margin-left:8px}.pu-finish{border:2px solid #2f6b5c;margin-top:28px}.pu-finish h2{margin:0 0 6px;border:0;padding:0}.pu-finish p{margin:0 0 14px;font-family:system-ui,sans-serif;font-size:.95rem}.pu-finish .btn{margin:0 8px 8px 0}.pu-finish .pu-undo{background:none;border:0;color:#42504c;text-decoration:underline;padding:8px 4px;font:14px system-ui,sans-serif;cursor:pointer}';
   document.head.append(css);
-  const send=m=>parent.postMessage(Object.assign({pu:1,lesson:D.id},m),'*');
-  document.addEventListener('click',e=>{
-    const a=e.target.closest&&e.target.closest('a[href]');
-    if(!a)return;
-    const href=a.getAttribute('href');
-    if(href.startsWith('#'))return;
-    e.preventDefault();
-    send({type:'open',href:a.href});
-  },true);
+  for(const p of document.querySelectorAll('.wrap > p'))if(p.textContent.startsWith('Show example output reveals'))
+    p.innerHTML='<b>Show example output</b> shows the checked result of the original code. To try your own changes, edit the code and click <b>▶ Run in Python</b>. When you reach the bottom, write your exit ticket and click <b>Finish lesson</b>: your answer saves in your course folder and your progress updates.';
   const boxes=[...document.querySelectorAll('[id^="runbox"]')];
   boxes.forEach((box,i)=>{
     const editor=box.querySelector('textarea'),out=box.querySelector('pre');
@@ -443,17 +503,70 @@ function embedded(){
     b.onclick=()=>{out.textContent='Running…';send({type:'run',box:i,code:editor.value});};
     const trace=box.querySelector('.trace');
     (trace&&trace.parentNode?trace.parentNode.insertBefore(b,trace.nextSibling):box.append(b));
+    const changed=()=>{out.textContent='You changed this example. Click ▶ Run in Python to see what your version prints.';};
+    if(trace)trace.addEventListener('click',()=>{if(out.textContent.startsWith('This draft differs'))changed();});
+    editor.addEventListener('input',changed);
   });
-  addEventListener('message',e=>{
-    const m=e.data||{};
-    if(m.pu===1&&m.type==='glossary')return glossary(m.terms||[]);
-    if(m.pu!==1||m.type!=='ran')return;
+  const lesson=lessonEnd(frame,send);
+  frame.onMessage(m=>{
+    if(m.type==='glossary')return glossary(m.terms||[]);
+    if(m.type==='lesson')return lesson(m);
+    if(m.type!=='ran')return;
     const box=boxes[m.box],out=box&&box.querySelector('pre');
     if(out)out.textContent=m.text;
     const old=box&&box.querySelector('.pu-pic');if(old)old.remove();
     if(box&&m.image&&/^data:image\/png;base64,/.test(m.image)){const img=document.createElement('img');img.className='pu-pic';img.src=m.image;img.alt='Drawing made by the program';img.style.cssText='max-width:100%;display:block;margin-top:8px;border:1px solid #ddd;border-radius:8px';box.append(img);}
   });
   send({type:'ready',title:document.title});
+}
+/* The exit ticket and the "Finish lesson" card at the bottom of the page.
+   Returns a function that takes the dashboard's record of this lesson:
+   {done, count, total, exit, note, next:[{id,label}]}. */
+function lessonEnd(frame,send){
+  const exit=document.getElementById('exit'),save=document.getElementById('saveExit');
+  const name='Lesson '+Number(D.id.replace(/\D/g,''));
+  const card=document.createElement('section');
+  card.className='card pu-finish';card.setAttribute('aria-label','Finish this lesson');
+  const title=document.createElement('h2'),text=document.createElement('p'),row=document.createElement('div');
+  text.setAttribute('role','status');
+  card.append(title,text,row);
+  (document.querySelector('.wrap')||document.body).append(card);
+  const button=(label,cls,run)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.onclick=run;return b;};
+  let state={done:false,next:[]},typed=false,timer=null;
+  const answer=()=>exit?exit.value:'';
+  function paint(){
+    title.textContent=state.done?name+' is finished ✓':'Finish '+name.toLowerCase();
+    text.textContent=state.done?'Your progress is updated: '+state.count+' of '+state.total+' lessons finished.'+(state.note?' '+state.note:''):
+      answer().trim()?'Your exit ticket is written. Finishing saves it and updates your progress.':
+      'Your exit ticket is still empty. Write it above first, or finish without it.';
+  }
+  function buttons(){
+    row.textContent='';
+    if(!state.done){
+      const b=button('Finish lesson','btn',()=>{b.disabled=true;b.textContent='Saving…';typed=false;clearTimeout(timer);send({type:'finish',text:answer()});});
+      row.append(b);return;
+    }
+    for(const n of state.next||[])row.append(button(n.label,'btn',()=>send({type:'goto',id:n.id})));
+    row.append(button('Back to Today','btn ghost',()=>send({type:'goto',id:'today'})));
+    if(state.undo!==false)row.append(button('Undo','pu-undo',()=>send({type:'unfinish'})));
+  }
+  // Keep every draft, so leaving the page never loses the answer.
+  const draft=()=>{clearTimeout(timer);if(typed){typed=false;send({type:'exit',text:answer()});}};
+  if(exit){
+    exit.addEventListener('input',()=>{typed=true;clearTimeout(timer);timer=setTimeout(draft,500);if(!state.done)paint();});
+    exit.addEventListener('blur',draft);
+  }
+  if(exit&&save)save.onclick=()=>{
+    if(!answer().trim()){frame.note(save,'Write your answer in the box first.','wait');exit.focus();return;}
+    typed=false;clearTimeout(timer);
+    frame.request({type:'exit',lesson:D.id,save:true,text:answer()},save);
+  };
+  paint();buttons();
+  return m=>{
+    state=m;
+    if(exit&&m.exit&&!exit.value.trim())exit.value=m.exit;
+    paint();buttons();
+  };
 }
 /* Glossary: the first use of each course term becomes a tap-to-see word. */
 function glossary(terms){
@@ -498,8 +611,7 @@ function glossary(terms){
   document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.pu-term');if(s){e.stopPropagation();show(s);}else close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&document.activeElement.classList.contains('pu-term')){e.preventDefault();show(document.activeElement);}});
 }
-const inFrame=(()=>{try{return window.top!==window;}catch(e){return true;}})();
-if(inFrame){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',embedded);else embedded();}
+if(window.PU_FRAME){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',embedded);else embedded();}
 else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script><!-- /course-bar --></body></html>

@@ -32,6 +32,20 @@ Mastery is tracked **raw** (no late penalty applies to a timed quiz; it follows 
 
 ---
 
+## HW-001 rubric (hw_001.py)
+
+Three runs, 2 points each. The last line must match exactly, including the comma, the
+spaces and the two full stops. Questions shown by `input()` can use any wording. Total /6.
+
+- Typing `Ada` and `36` prints `Hello, Ada. In 5 years you will be 41.`
+- Typing `Kofi` and `0` prints `Hello, Kofi. In 5 years you will be 5.`
+- Typing `Mary Ann` and `95` prints `Hello, Mary Ann. In 5 years you will be 100.`
+
+Common slips: adding 5 to text gives a TypeError, so convert the age with `int()` first;
+gluing `"5"` to the age gives `365`; joining text to a number needs `str()` or an f-string.
+
+---
+
 ## HW-002 rubric (hw_002.py)
 
 Each task is 1 point for a correct, runnable solution; 0.5 for correct logic with a
