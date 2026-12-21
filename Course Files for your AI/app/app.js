@@ -1,0 +1,732 @@
+'use strict';
+/* Python University Dashboard: screens, navigation, setup and the Chrome pop-up.
+   Work screens (lessons, homework, labs, quizzes, exams, projects) are in work.js. */
+(function () {
+  const PU = window.PU;
+  const C = window.PU_COURSE;
+  const D = PU.dates;
+  const esc = PU.md.esc;
+  const st = () => PU.store.get();
+  const KIND = {class: 'Lesson', hw: 'Homework', lab: 'Lab', quiz: 'Quiz', midterm: 'Midterm', project: 'Project', capstone: 'Capstone', final: 'Final'};
+  PU.KIND = KIND;
+
+  // ------------------------------------------------------------- utilities
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => [...(root || document).querySelectorAll(sel)];
+  function h(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+  function toast(text, ms) {
+    const t = h('<div class="toast" role="status"></div>');
+    t.textContent = text;
+    document.body.append(t);
+    setTimeout(() => t.remove(), ms || 3200);
+  }
+  function modal(html, opts) {
+    const m = h('<div class="modal" role="dialog" aria-modal="true"><div class="box' + (opts && opts.wide ? ' wide' : '') + '"></div></div>');
+    m.firstElementChild.innerHTML = html;
+    document.body.append(m);
+    if (!(opts && opts.sticky)) m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+    return m;
+  }
+  function ask(title, text, okLabel, danger) {
+    return new Promise(res => {
+      const m = modal('<h2>' + esc(title) + '</h2><p>' + text + '</p><div class="row" style="justify-content:flex-end">' +
+        '<button class="btn ghost" data-no>Cancel</button><button class="btn' + (danger ? ' danger' : '') + '" data-yes>' + esc(okLabel || 'OK') + '</button></div>');
+      $('[data-no]', m).onclick = () => { m.remove(); res(false); };
+      $('[data-yes]', m).onclick = () => { m.remove(); res(true); };
+    });
+  }
+  PU.ui = {$, $$, h, toast, modal, ask};
+
+  function isChrome() {
+    const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+    if (brands.length) return brands.some(b => b.brand === 'Google Chrome');
+    return /Chrome\//.test(navigator.userAgent) && !/Edg\/|OPR\/|Brave/.test(navigator.userAgent) && !!window.chrome;
+  }
+  function os() {
+    const p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
+    if (p.includes('mac')) return 'mac';
+    if (p.includes('win')) return 'windows';
+    return 'other';
+  }
+  PU.os = os;
+
+  function sched() { return PU.schedule.get(); }
+  function dueOf(id) { const s = sched(); return s && s.items[id] ? s.items[id].due : null; }
+  PU.dueOf = dueOf;
+
+  function statusOf(it) {
+    const done = PU.schedule.isFinished(it.id);
+    const due = dueOf(it.id);
+    const t = D.today();
+    if (done) {
+      if (it.kind === 'class') return {key: 'done', label: 'Done', cls: 'ok'};
+      const g = PU.grades.item(it.id);
+      if (g && g.score != null && g.final) return {key: 'graded', label: Math.round(g.score) + '%', cls: g.score >= 85 ? 'ok' : g.score >= 70 ? 'warn' : 'bad'};
+      return {key: 'waiting', label: g && g.score != null ? Math.round(g.score) + '% so far' : 'Submitted', cls: 'info'};
+    }
+    if (due && due < t) return {key: 'late', label: 'Overdue', cls: 'bad'};
+    if (due === t) return {key: 'today', label: 'Due today', cls: 'warn'};
+    return {key: 'open', label: '', cls: ''};
+  }
+  PU.statusOf = statusOf;
+
+  function itemRow(it, opts) {
+    const s = statusOf(it);
+    const due = dueOf(it.id);
+    const sub = [KIND[it.kind] + (it.pack && it.kind !== 'class' ? ' · Pack ' + it.pack : it.kind === 'class' ? ' · Pack ' + it.pack : '')];
+    if (due && !(opts && opts.noDate)) sub.push((it.kind === 'class' ? '' : 'Due ') + D.fmt(due));
+    if (it.minutes) sub.push(it.minutes >= 60 ? (it.minutes / 60) + ' h' : it.minutes + ' min');
+    const done = s.key === 'done' || s.key === 'graded' || s.key === 'waiting';
+    return '<li class="' + (done ? 'done' : '') + '"><span class="check' + (done ? ' on' : '') + '">' + (done ? '✓' : '') + '</span>' +
+      '<span class="tag ' + it.kind + '">' + KIND[it.kind] + '</span>' +
+      '<span class="t"><b>' + esc((it.kind === 'class' || it.kind === 'hw' ? it.id + ' · ' : '') + it.title) + '</b><small>' + esc(sub.join(' · ')) + '</small></span>' +
+      (s.label ? '<span class="pill ' + s.cls + '">' + esc(s.label) + '</span>' : '') +
+      '<a class="btn small' + (done ? ' ghost' : '') + '" href="#item/' + it.id + '">' + (done ? 'Open' : it.kind === 'class' ? 'Start' : 'Open') + '</a></li>';
+  }
+  PU.itemRow = itemRow;
+
+  // ------------------------------------------------------------- the shell
+  function shell() {
+    const app = document.getElementById('app');
+    app.innerHTML =
+      '<header class="top"><button class="brand" data-go="today"><span class="logo">Py</span>Python University</button>' +
+      '<span id="gradeChip" class="chip" title="Your running course grade"></span>' +
+      '<span id="folderChip" class="chip"></span>' +
+      '<button id="saveChip" class="chip" title="Download a backup of your progress">Save progress file</button></header>' +
+      '<div class="shell"><nav class="side" aria-label="Dashboard">' +
+      '<button data-go="today">🏠 Today</button><button data-go="schedule">📅 Schedule</button>' +
+      '<button data-go="grades">📊 Grades</button><button data-go="review">🔁 Daily review</button><button data-go="practice">🧩 Practice</button>' +
+      '<button data-go="guide">📘 Course guide</button><div class="sep"></div>' +
+      '<button data-go="settings">⚙️ Settings</button><button data-go="help">❓ Help</button>' +
+      '<div class="foot" id="savedNote"></div></nav><main id="main"><div class="wrap" id="view"></div></main></div>';
+    app.hidden = false;
+    document.getElementById('missing').remove();
+    $$('[data-go]', app).forEach(b => b.onclick = () => { location.hash = b.dataset.go; });
+    $('#saveChip').onclick = saveProgressFile;
+    $('#folderChip').onclick = connectFolder;
+    PU.folder.onChange(paintChips);
+    PU.store.onChange(paintChips);
+    paintChips();
+  }
+
+  function paintChips() {
+    const f = PU.folder.status();
+    const chip = $('#folderChip');
+    if (!chip) return;
+    chip.className = 'chip ' + (f === 'connected' ? 'good' : 'warn');
+    chip.textContent = f === 'connected' ? '📁 Folder connected' : f === 'needs-permission' ? '📁 Reconnect folder' :
+      f === 'unsupported' ? '⚠️ Use Google Chrome' : '📁 Connect folder';
+    chip.title = f === 'connected' ? 'Submissions and progress are saved in your course folder.' : 'Click to let the dashboard save into your course folder.';
+    const g = st().setup ? PU.grades.course() : null;
+    $('#gradeChip').textContent = g && g.pct != null ? 'Grade ' + g.pct.toFixed(1) + '% · ' + g.letter : 'Grade —';
+    const s = st().saved;
+    $('#savedNote').textContent = s ? 'Progress saved ' + new Date(s).toLocaleString() : '';
+  }
+  PU.paintChips = paintChips;
+
+  async function connectFolder() {
+    try {
+      const ok = await PU.folder.connect();
+      if (ok) {
+        toast('Course folder connected. Your work now saves into it.');
+        await PU.ai.loadGradesFile();
+        PU.store.save('folder');
+        route();
+      }
+    } catch (e) { modal('<h2>That folder did not work</h2><p>' + esc(e.message) + '</p><button class="btn" onclick="this.closest(\'.modal\').remove()">OK</button>'); }
+  }
+  PU.connectFolder = connectFolder;
+
+  function saveProgressFile() {
+    const blob = new Blob([JSON.stringify(st(), null, 1)], {type: 'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'python-university-progress-' + D.today() + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('Progress file saved to your Downloads folder.');
+  }
+
+  function loadProgressFile() {
+    const input = h('<input type="file" accept=".json,application/json">');
+    input.onchange = async () => {
+      const file = input.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!data || data.version !== 1 || !('subs' in data)) throw new Error('This is not a Python University progress file.');
+        if (!await ask('Load this progress file?', 'Your current progress in this browser will be replaced by the file from ' +
+          esc(data.saved ? new Date(data.saved).toLocaleString() : 'an unknown date') + '.', 'Load it')) return;
+        PU.store.replace(data);
+        toast('Progress loaded.');
+        route();
+      } catch (e) { toast(e.message || 'That file could not be read.'); }
+    };
+    input.click();
+  }
+
+  // ---------------------------------------------------------------- routes
+  const views = {};
+  function route() {
+    const hash = decodeURIComponent(location.hash.slice(1)) || 'today';
+    const [name, ...rest] = hash.split('/');
+    const arg = rest.join('/');
+    $$('nav.side [data-go]').forEach(b => b.classList.toggle('on', b.dataset.go === name));
+    const view = $('#view');
+    if (PU.work && PU.work.leave) PU.work.leave();
+    view.innerHTML = '';
+    window.scrollTo(0, 0);
+    if (!st().setup && name !== 'help' && name !== 'settings') { setupWizard(); return; }
+    (views[name] || views.today)(view, arg);
+  }
+  PU.route = route;
+  PU.views = views;
+
+  // ----------------------------------------------------------------- Today
+  views.today = view => {
+    const s = st().setup;
+    const t = D.today();
+    const sch = sched();
+    const late = PU.schedule.overdue();
+    const items = C.items;
+    const open = items.filter(it => !PU.schedule.isFinished(it.id)).sort((a, b) => (dueOf(a.id) || '').localeCompare(dueOf(b.id) || '') || a.order - b.order);
+    const todays = items.filter(it => dueOf(it.id) === t);
+    const lessonsDone = items.filter(it => it.kind === 'class' && st().done[it.id]).length;
+    const graded = items.filter(it => it.kind !== 'class' && PU.schedule.isFinished(it.id)).length;
+    const work = items.filter(it => it.kind !== 'class').length;
+    const g = PU.grades.course();
+    const waiting = PU.work.waitingForAI();
+    let html = '';
+    if (s.pausedFrom) {
+      html += '<div class="banner info"><div class="grow"><b>The course is paused</b> since ' + esc(D.fmt(s.pausedFrom)) +
+        '. Due dates wait for you. When you resume, every remaining date moves forward.</div><button class="btn" id="resume">Resume the course</button></div>';
+    } else if (s.start > t) {
+      html += '<div class="banner info"><div class="grow"><b>Your course starts ' + esc(D.fmt(s.start)) + '.</b> You can look around now. ' +
+        'You can also start early from Settings.</div></div>';
+    } else if (late.length) {
+      html += '<div class="banner ' + (late.length > 3 ? 'bad' : 'warn') + '"><div class="grow"><b>You are behind schedule: ' + late.length +
+        ' item' + (late.length > 1 ? 's are' : ' is') + ' past due.</b> ' +
+        (s.latePolicy ? 'The late policy takes 5 points per late day (up to 30) from late work, even after a re-plan.' :
+          'There is no late penalty, but re-planning keeps your dates realistic.') +
+        '</div><button class="btn warn" id="replan">Re-plan remaining dates</button></div>';
+    }
+    if (waiting.length && s.gradeMode === 'own') {
+      html += '<div class="banner warn"><div class="grow"><b>' + waiting.length + ' submission' + (waiting.length > 1 ? 's are' : ' is') +
+        ' waiting for your AI to grade.</b> ' + esc(PU.work.gateText()) + '</div><a class="btn" href="#grading">Get it graded</a></div>';
+    } else if (waiting.length) {
+      html += '<div class="banner info"><div class="grow"><b>' + waiting.length + ' written answer set' + (waiting.length > 1 ? 's need' : ' needs') +
+        ' grading.</b> Open them to finish grading.</div><a class="btn" href="#grading">Finish grading</a></div>';
+    }
+    const name = s.name ? ', ' + esc(s.name) : '';
+    html += '<div class="spread"><h1>Welcome back' + name + '</h1><span class="muted">' + esc(D.fmt(t, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'})) + '</span></div>';
+    html += '<div class="grid3" style="margin:6px 0 18px">' +
+      '<div class="stat"><b>' + lessonsDone + ' / 147</b><span>Lessons done</span><div class="bar"><i style="width:' + (lessonsDone / 1.47) + '%"></i></div></div>' +
+      '<div class="stat"><b>' + graded + ' / ' + work + '</b><span>Assignments submitted</span><div class="bar"><i style="width:' + (100 * graded / work) + '%"></i></div></div>' +
+      '<div class="stat"><b>' + (g.pct == null ? '—' : g.pct.toFixed(1) + '%') + '</b><span>Running grade ' + esc(g.letter || '') + '</span></div>' +
+      '<div class="stat"><b>' + esc(D.fmt(sch.finish, {month: 'short', day: 'numeric', year: 'numeric'})) + '</b><span>Projected finish</span></div></div>';
+    const next = open.slice(0, 6);
+    html += '<div class="grid2"><div class="card"><h2>Up next</h2>' + (next.length ? '<ul class="items">' + next.map(it => itemRow(it)).join('') + '</ul>' :
+      '<p>Everything is finished. Congratulations!</p><a class="btn" href="#grades">See your report card</a>') + '</div>';
+    html += '<div class="card"><h2>Today</h2>' + (todays.length ? '<ul class="items">' + todays.map(it => itemRow(it, {noDate: true})).join('') + '</ul>' :
+      '<p class="muted">Nothing is scheduled for today' + (D.offDay(s, t) ? ' (' + esc(D.offDay(s, t)) + ')' : '') + '.</p>') +
+      '<h3 style="margin-top:16px">This week</h3>' + weekStrip(t) + '</div></div>';
+    const rc = PU.work.reviewCount();
+    if (rc) html += '<div class="banner info"><div class="grow"><b>Daily review:</b> ' + rc + ' question' + (rc > 1 ? 's' : '') + ' you missed are waiting. A few minutes a day locks them in.</div><a class="btn" href="#review">Review now</a></div>';
+    const review = PU.work.reviewList().slice(0, 5);
+    if (review.length) {
+      html += '<div class="card"><h2>Review these</h2><p class="muted small">You scored below 85% here. The course asks for 85% on each skill before moving on.</p><ul class="items">' +
+        review.map(r => '<li><span class="t"><b>' + esc(r.text) + '</b><small>' + esc(r.detail) + '</small></span>' + r.links + '</li>').join('') + '</ul></div>';
+    }
+    view.innerHTML = html;
+    const r = $('#replan', view); if (r) r.onclick = () => replanDialog();
+    const res = $('#resume', view); if (res) res.onclick = resume;
+  };
+
+  function weekStrip(t) {
+    const sch = sched();
+    let out = '<ul class="items">';
+    for (let i = 1; i <= 6; i++) {
+      const d = D.addDays(t, i);
+      const ids = (sch.days[d] || []);
+      const off = D.offDay(st().setup, d);
+      out += '<li><span class="t"><b>' + esc(D.fmt(d, {weekday: 'short', month: 'short', day: 'numeric'})) + '</b><small>' +
+        esc(ids.length ? ids.map(id => PU.item(id).kind === 'class' ? id : KIND[PU.item(id).kind] + (PU.item(id).pack ? ' ' + PU.item(id).pack : '')).join(', ') : off || 'Free day') +
+        '</small></span></li>';
+    }
+    return out + '</ul>';
+  }
+
+  // -------------------------------------------------------------- Schedule
+  views.schedule = view => {
+    const s = st().setup;
+    const sch = sched();
+    const t = D.today();
+    const filter = sessionStorage.getItem('pu.filter') || 'upcoming';
+    let html = '<div class="spread"><h1>Schedule</h1><div class="row">' +
+      '<button class="btn ghost small" id="replan">Re-plan remaining dates</button>' +
+      '<button class="btn ghost small" id="pause">' + (s.pausedFrom ? 'Resume course' : 'Pause course') + '</button>' +
+      '<button class="btn ghost small" id="move">Move start date</button>' +
+      '<a class="btn ghost small" href="#settings">Change schedule options</a></div></div>' +
+      '<p class="muted">Lessons start ' + esc(D.fmt(s.start)) + ' · projected finish ' + esc(D.fmt(sch.finish)) + ' · ' +
+      s.studyDays.map(d => D.WEEKDAYS[d].slice(0, 3)).join(', ') + ' · ' + s.perDay + ' lesson' + (s.perDay > 1 ? 's' : '') + ' a day' +
+      (s.labDays.length ? ' · labs on ' + s.labDays.map(d => D.WEEKDAYS[d]).join(' and ') : ' · labs on study days') + '</p>' +
+      '<div class="row" style="margin:8px 0 4px">' + ['upcoming', 'all', 'late', 'graded work'].map(f =>
+        '<button class="btn small ' + (f === filter ? '' : 'ghost') + '" data-filter="' + f + '">' + f[0].toUpperCase() + f.slice(1) + '</button>').join('') + '</div>';
+    const dates = Object.keys(sch.days).sort();
+    let month = '';
+    let shown = 0;
+    for (const d of dates) {
+      let ids = sch.days[d];
+      if (filter === 'upcoming' && d < t && ids.every(id => PU.schedule.isFinished(id))) continue;
+      if (filter === 'late') ids = ids.filter(id => d < t && !PU.schedule.isFinished(id) && (sch.items[id] || {}).due === d);
+      if (filter === 'graded work') ids = ids.filter(id => PU.item(id).kind !== 'class' && (sch.items[id] || {}).due === d);
+      if (!ids.length) continue;
+      const m = D.fmt(d, {month: 'long', year: 'numeric'});
+      if (m !== month) { html += '<div class="month">' + esc(m) + '</div>'; month = m; }
+      html += '<div class="day"><h3 class="' + (d === t ? 'today' : '') + '">' + esc(D.fmt(d, {weekday: 'long', month: 'short', day: 'numeric'})) + (d === t ? ' · Today' : '') + '</h3><ul class="items">' +
+        ids.map(id => {
+          const it = PU.item(id), e = sch.items[id];
+          if (e && e.periods && e.due !== d) return '<li><span class="tag ' + it.kind + '">' + KIND[it.kind] + '</span><span class="t"><b>Work period: ' + esc(it.title) + '</b><small>Period ' +
+            (e.periods.indexOf(d) + 1) + ' of ' + e.periods.length + '</small></span><a class="btn small ghost" href="#item/' + id + '">Open</a></li>';
+          return itemRow(it, {noDate: true});
+        }).join('') + '</ul></div>';
+      if (++shown > 400) break;
+    }
+    if (!shown) html += '<p class="muted">Nothing to show here.</p>';
+    view.innerHTML = html;
+    $$('[data-filter]', view).forEach(b => b.onclick = () => { sessionStorage.setItem('pu.filter', b.dataset.filter); route(); });
+    $('#replan', view).onclick = () => replanDialog();
+    $('#pause', view).onclick = () => (s.pausedFrom ? resume() : pause());
+    $('#move', view).onclick = moveStart;
+  };
+
+  function replanDialog() {
+    const s = st().setup;
+    const late = PU.schedule.overdue();
+    let first = D.today();
+    const m = modal('<h2>Re-plan the remaining dates</h2><p>Everything you have not finished moves so the next lesson is on the date you choose. ' +
+      'Finished work keeps its dates.' + (s.latePolicy && late.length ? ' <b>Your late policy is on:</b> the ' + late.length +
+        ' item' + (late.length > 1 ? 's' : '') + ' already late keep' + (late.length > 1 ? '' : 's') + ' their old due date for the penalty.' : '') + '</p>' +
+      '<label class="field"><span>Next lesson on</span><input type="date" id="rpDate" value="' + first + '" min="' + first + '"></label>' +
+      '<p class="muted small" id="rpOut"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-no>Cancel</button><button class="btn" data-yes>Re-plan</button></div>');
+    const preview = () => {
+      const copy = JSON.parse(JSON.stringify(s));
+      copy.replans = (copy.replans || []).filter(r => r.slot < PU.schedule.firstOpenSlot());
+      copy.replans.push({slot: PU.schedule.firstOpenSlot(), date: $('#rpDate', m).value});
+      $('#rpOut', m).textContent = 'New projected finish: ' + D.fmt(PU.schedule.build(copy).finish);
+    };
+    $('#rpDate', m).oninput = preview; preview();
+    $('[data-no]', m).onclick = () => m.remove();
+    $('[data-yes]', m).onclick = () => {
+      PU.schedule.replan($('#rpDate', m).value);
+      m.remove();
+      toast('Your remaining dates have been re-planned.');
+      route();
+    };
+  }
+  PU.replanDialog = replanDialog;
+
+  async function pause() {
+    if (!await ask('Pause the course?', 'Nothing new will be due while the course is paused. When you resume, every remaining date moves forward to start from that day.', 'Pause')) return;
+    st().setup.pausedFrom = D.today();
+    st().log.push({at: new Date().toISOString(), what: 'Paused'});
+    PU.store.save('pause');
+    route();
+  }
+  function resume() {
+    const s = st().setup;
+    const from = D.today();
+    s.pausedFrom = null;
+    st().log.push({at: new Date().toISOString(), what: 'Resumed'});
+    PU.schedule.replan(from, 'Resumed and re-planned from ' + from);
+    toast('Welcome back. Your remaining dates start today.');
+    route();
+  }
+
+  function moveStart() {
+    const started = Object.keys(st().done).length || Object.keys(st().subs).length;
+    if (started) {
+      modal('<h2>Move the start date</h2><p>You have already started, so the start date stays. Use <b>Re-plan remaining dates</b> instead: it moves everything you have not finished.</p>' +
+        '<div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="this.closest(\'.modal\').remove()">Close</button><button class="btn" id="goRp">Re-plan</button></div>');
+      $('#goRp').onclick = () => { $('.modal').remove(); replanDialog(); };
+      return;
+    }
+    const s = st().setup;
+    const m = modal('<h2>Move the start date</h2><p>Lesson 1 will be on this date and every other date follows from it.</p>' +
+      '<label class="field"><span>Start date</span><input type="date" id="msDate" value="' + s.start + '"></label>' +
+      '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-no>Cancel</button><button class="btn" data-yes>Move</button></div>');
+    $('[data-no]', m).onclick = () => m.remove();
+    $('[data-yes]', m).onclick = () => {
+      s.start = $('#msDate', m).value;
+      s.replans = [];
+      st().log.push({at: new Date().toISOString(), what: 'Start moved to ' + s.start});
+      PU.store.save('start');
+      m.remove();
+      route();
+    };
+  }
+
+  // ---------------------------------------------------------------- Grades
+  views.grades = view => {
+    const g = PU.grades.course();
+    const names = PU.grades.CATEGORY_NAME;
+    const all = C.items.filter(it => it.kind !== 'class');
+    const finished = all.every(it => PU.schedule.isFinished(it.id)) && C.items.every(it => it.kind !== 'class' || st().done[it.id]);
+    let html = '<div class="spread"><h1>' + (finished ? 'Report card · Course complete 🎓' : 'Grades') + '</h1>' +
+      '<div class="score">' + (g.pct == null ? '—' : g.pct.toFixed(1) + '% · ' + esc(g.letter)) + '</div></div>' +
+      '<p class="muted">Weights and letter bands come from the course policies. ' +
+      (st().setup.latePolicy ? 'Late policy on: −5 points per late day, up to −30; missing overdue work counts as 0.' : 'No late policy: missing work is not counted until you submit it.') +
+      ' Labs and homework keep your best attempt.</p>';
+    html += '<div class="card"><table><thead><tr><th>Category</th><th>Weight</th><th>Average</th><th>Scored</th><th>Waiting</th></tr></thead><tbody>';
+    for (const c in C.weights) {
+      const x = g.cats[c];
+      html += '<tr><td>' + names[c] + '</td><td>' + x.weight + '%</td><td>' + (x.avg == null ? '—' : x.avg.toFixed(1) + '%') + '</td><td>' +
+        x.scores.length + ' of ' + x.total + '</td><td>' + (x.waiting || '') + '</td></tr>';
+    }
+    html += '</tbody></table><p class="small muted" style="margin:10px 0 0">Bands: ' + C.bands.map(b => b[0] + ' ≥ ' + b[1]).join(' · ').replace(' ≥ 0', ' below 60') + '</p></div>';
+    if (finished) html += '<div class="banner ok"><div class="grow"><b>You finished Python University' + (st().setup.name ? ', ' + esc(st().setup.name) : '') +
+      '.</b> Final grade ' + g.pct.toFixed(1) + '% (' + esc(g.letter) + '), finished ' + esc(D.fmt(D.today())) + '.</div><button class="btn" onclick="print()">Print report card</button></div>';
+    const review = PU.work.reviewList();
+    if (review.length) html += '<div class="card"><h2>Scored low: review these lessons</h2><ul class="items">' +
+      review.map(r => '<li><span class="t"><b>' + esc(r.text) + '</b><small>' + esc(r.detail) + '</small></span>' + r.links + '</li>').join('') + '</ul></div>';
+    html += '<div class="card"><h2>Every graded item</h2><table><thead><tr><th>Item</th><th>Due</th><th>Score</th><th>Status</th></tr></thead><tbody>';
+    for (const it of all) {
+      const gr = PU.grades.item(it.id);
+      const s = statusOf(it);
+      html += '<tr><td><a href="#item/' + it.id + '">' + esc(KIND[it.kind] + ' · ' + it.title) + '</a></td><td>' + esc(dueOf(it.id) ? D.fmt(dueOf(it.id), {month: 'short', day: 'numeric', year: 'numeric'}) : '') +
+        '</td><td>' + (gr && gr.score != null ? gr.score.toFixed(1) + '%' + (gr.penalty ? ' <span class="muted small">(−' + gr.penalty + ' late)</span>' : '') : '—') + '</td><td>' +
+        (s.label ? '<span class="pill ' + s.cls + '">' + esc(s.label) + '</span>' : '') + '</td></tr>';
+    }
+    view.innerHTML = html + '</tbody></table></div>';
+  };
+
+  // -------------------------------------------------------------- Practice
+  views.practice = (view, arg) => {
+    if (arg && arg.startsWith('cards')) return flashcards(view, +arg.split('-')[1] || 1);
+    let html = '<h1>Practice</h1><p class="muted">Ungraded practice: workshops, practice banks and timed certification practice forms. Use them whenever you like.</p>';
+    for (let stage = 1; stage <= 5; stage++) {
+      const list = C.practice.filter(p => p.stage === stage);
+      if (!list.length) continue;
+      html += '<div class="card"><h2>Stage ' + stage + '</h2><ul class="items">' + list.map(p =>
+        '<li><span class="tag">' + (p.kind === 'doc' ? 'Guide' : 'Practice') + '</span><span class="t"><b>' + esc(p.title) + '</b></span>' +
+        '<a class="btn small ghost" href="#' + (p.doc ? 'doc/' + encodeURI(p.doc) : 'page/' + encodeURI(p.page)) + '">Open</a></li>').join('') + '</ul></div>';
+    }
+    if ((C.fun || []).length) html += '<div class="card"><h2>🎨 Just for fun</h2><p class="muted small">Optional projects, not graded. Each one opens after its lesson.</p><ul class="items">' +
+      C.fun.map(f => { const open = st().done[f.after_lesson]; return '<li><span class="t"><b>' + esc(f.title) + '</b><small>' + esc((f.blurb || '') + ' · after ' + f.after_lesson) + '</small></span>' +
+        (open ? '<a class="btn small ghost" href="#item/' + f.id + '">Open</a>' : '<span class="pill">🔒 after ' + esc(f.after_lesson) + '</span>') + '</li>'; }).join('') + '</ul></div>';
+    html += '<div class="card"><h2>Flashcards</h2><p class="muted small">One deck per pack.</p><div class="row">' +
+      Object.keys(C.decks).map(n => '<a class="btn small ghost" href="#practice/cards-' + n + '">Pack ' + n + '</a>').join('') + '</div></div>';
+    view.innerHTML = html;
+  };
+
+  function flashcards(view, pack) {
+    const cards = C.decks[pack] || [];
+    let i = 0, back = false;
+    view.innerHTML = '<div class="deck"><div class="spread"><a href="#practice">← Practice</a><b>Pack ' + pack + ' · ' + esc(C.packs[pack - 1] || '') + '</b></div>' +
+      '<p class="muted" id="fcCount"></p><div class="flash" id="fc" tabindex="0"></div><div class="row" style="justify-content:center;margin-top:12px">' +
+      '<button class="btn ghost" id="fcPrev">← Previous</button><button class="btn" id="fcFlip">Flip</button><button class="btn ghost" id="fcNext">Next →</button></div></div>';
+    const paint = () => {
+      if (!cards.length) { $('#fc').textContent = 'No cards for this pack.'; return; }
+      $('#fc').textContent = cards[i][back ? 1 : 0];
+      $('#fcCount').textContent = 'Card ' + (i + 1) + ' of ' + cards.length + (back ? ' · answer' : ' · question');
+    };
+    $('#fc').onclick = $('#fcFlip').onclick = () => { back = !back; paint(); };
+    $('#fcNext').onclick = () => { i = (i + 1) % cards.length; back = false; paint(); };
+    $('#fcPrev').onclick = () => { i = (i - 1 + cards.length) % cards.length; back = false; paint(); };
+    paint();
+  }
+
+  // ----------------------------------------------------------- Course guide
+  views.guide = view => {
+    let html = '<h1>Course guide</h1><div class="card"><h2>About the course</h2><ul class="items">' +
+      [['SYLLABUS.md', 'Syllabus: what you will learn, stage by stage'], ['POLICIES.md', 'Policies: grading, mastery and rules'], ['START_HERE.md', 'Start here: how the course works']]
+        .map(([p, t]) => '<li><span class="t"><b>' + esc(t) + '</b></span><a class="btn small ghost" href="#doc/' + p + '">Read</a></li>').join('') + '</ul></div>';
+    html += '<div class="card"><h2>Pack guides</h2><ul class="items">' + C.packs.map((name, i) => {
+      const p = 'lessons/week_' + String(i + 1).padStart(2, '0') + '/README.md';
+      return '<li><span class="tag">Pack ' + (i + 1) + '</span><span class="t"><b>' + esc(name) + '</b></span><a class="btn small ghost" href="#doc/' + p + '">Read</a></li>';
+    }).join('') + '</ul></div>';
+    view.innerHTML = html;
+  };
+
+  // --------------------------------------------------------------- Settings
+  views.settings = view => {
+    const s = st().setup;
+    const f = PU.folder.status();
+    let html = '<h1>Settings</h1>';
+    html += '<div class="card"><h2>Course folder</h2><p>' + (f === 'connected' ? '✅ Connected. Submissions save into <b>Course Files for your AI/submissions</b>, and a copy of your progress into <b>progress/progress.json</b>.' :
+      'Not connected. Your progress is kept in Chrome, but submissions cannot be saved into the course folder until you connect it.') + '</p>' +
+      '<div class="row"><button class="btn" id="setFolder">' + (f === 'connected' ? 'Choose the folder again' : 'Connect course folder') + '</button><button class="btn ghost" id="setHelp">Show the setup steps</button></div></div>';
+    if (s) {
+      html += '<div class="card"><h2>Schedule and grading options</h2><p class="muted">Lessons start ' + esc(D.fmt(s.start)) + '. Late policy: <b>' + (s.latePolicy ? 'on' : 'off') +
+        '</b>. Written answers graded by: <b>' + ({builtin: 'the built-in AI in Chrome', own: 'your own AI', self: 'you, with the rubric'})[s.gradeMode] + '</b>.</p>' +
+        '<button class="btn" id="setEdit">Change schedule and grading options</button></div>';
+    }
+    const cf = st().comfort || {};
+    html += '<div class="card"><h2>Comfort</h2><div class="row"><label class="field"><span>Text size</span><select id="cfSize">' +
+      [['90', 'Small'], ['100', 'Normal'], ['115', 'Large'], ['130', 'Extra large']].map(([v, t]) => '<option value="' + v + '"' + (String(cf.size || 100) === v ? ' selected' : '') + '>' + t + '</option>').join('') +
+      '</select></label><label class="field"><span>Colors</span><select id="cfTheme">' + [['light', 'Light'], ['dark', 'Dark'], ['contrast', 'High contrast']].map(([v, t]) =>
+        '<option value="' + v + '"' + ((cf.theme || 'light') === v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label>' +
+      '<label class="field"><span>Motion</span><select id="cfMotion"><option value="">Normal</option><option value="reduce"' + (cf.motion ? ' selected' : '') + '>Reduce</option></select></label></div>' +
+      '<p class="muted small">Everything works with the keyboard and screen readers: Tab moves between controls, and results are announced.</p></div>';
+    html += '<div class="card"><h2>Grades from your own AI</h2><p class="muted small">If your AI gave you a grades block (it starts with ' + PU.ai.BEGIN + '), paste it on the grading page.</p>' +
+      '<a class="btn ghost" href="#grading">Open the grading page</a></div>';
+    html += '<div class="card"><h2>Backup</h2><p class="muted small">Progress saves automatically in Chrome' + (f === 'connected' ? ' and in your course folder' : '') +
+      '. A progress file is an extra copy you can keep anywhere, or load on another computer.</p><div class="row"><button class="btn ghost" id="setSave">Save progress file</button>' +
+      '<button class="btn ghost" id="setLoad">Load progress file</button></div></div>';
+    html += '<div class="card"><h2>Start over</h2><p class="muted small">Erase all progress in this browser and set up the course again. Files already in your course folder are not deleted.</p>' +
+      '<button class="btn danger" id="setReset">Erase my progress</button></div>';
+    view.innerHTML = html;
+    ['cfSize', 'cfTheme', 'cfMotion'].forEach(id => $('#' + id, view).onchange = () => {
+      st().comfort = {size: +$('#cfSize', view).value, theme: $('#cfTheme', view).value, motion: $('#cfMotion', view).value};
+      PU.store.save('comfort');
+      applyComfort();
+    });
+    $('#setFolder', view).onclick = connectFolder;
+    $('#setHelp', view).onclick = () => welcome(true);
+    if (s) $('#setEdit', view).onclick = () => setupWizard(true);
+    $('#setSave', view).onclick = saveProgressFile;
+    $('#setLoad', view).onclick = loadProgressFile;
+    $('#setReset', view).onclick = async () => {
+      if (!await ask('Erase all progress?', 'This removes your lessons, submissions, grades and schedule from this browser. Save a progress file first if you might want it back.', 'Erase everything', true)) return;
+      if (!await ask('Are you sure?', 'This cannot be undone.', 'Yes, erase', true)) return;
+      PU.store.reset();
+      location.hash = 'today';
+      route();
+    };
+  };
+
+  views.help = view => {
+    view.innerHTML = '<h1>Help</h1><div class="card"><h2>How the course works</h2><ul>' +
+      '<li><b>Today</b> shows what is next. Click <b>Start</b> or <b>Open</b> on any item.</li>' +
+      '<li>Lessons open right here. Code examples have a <b>Run in Python</b> button. Python runs inside this page, with no internet.</li>' +
+      '<li>Homework, labs and projects open in an editor. Use <b>Run</b> to try your code and <b>Check</b> to see what still needs work, then <b>Submit</b>.</li>' +
+      '<li>Quizzes and exams are timed. You get one try. When time runs out, your answers are submitted automatically.</li>' +
+      '<li>After you submit, you see your score and the answer key for that item.</li>' +
+      '<li>Labs and homework can be resubmitted as often as you like. Your best score counts.</li></ul></div>' +
+      '<div class="card"><h2>Saving</h2><p>Your progress saves by itself. Connect your course folder (top right) so submissions are saved as files too. ' +
+      'Use <b>Save progress file</b> for an extra backup.</p><button class="btn ghost" id="hlpSetup">Show the Chrome setup steps</button></div>' +
+      '<div class="card"><h2>Your own AI</h2><p>This whole folder is made to be shared with an AI assistant (Claude, ChatGPT, Gemini and others). ' +
+      'The file <b>Course Files for your AI/AI_GRADING_GUIDE.md</b> tells any AI how to grade your work and record grades that this dashboard reads.</p></div>';
+    $('#hlpSetup', view).onclick = () => welcome(true);
+  };
+
+  // ------------------------------------------------------- Chrome pop-up
+  function welcome(again) {
+    if (document.querySelector('[data-welcome]')) return;
+    const chrome = isChrome();
+    const sys = os();
+    const openWith = sys === 'windows' ? 'Right-click <b>Python University Dashboard.html</b>, choose <b>Open with</b>, then <b>Google Chrome</b>.' :
+      'Control-click (or right-click) <b>Python University Dashboard.html</b>, choose <b>Open With</b>, then <b>Google Chrome</b>.';
+    const folderWhere = sys === 'windows' ? 'In the window that opens, click the course folder (the one that holds this dashboard), then click <b>Select Folder</b>.' :
+      'In the window that opens, click the course folder (the one that holds this dashboard), then click <b>Open</b>. If you do not see it, look in <b>Documents</b> in the sidebar.';
+    const m = modal(
+      '<h1 data-welcome>Welcome to Python University</h1>' +
+      (chrome ? '<div class="banner ok"><div class="grow">✅ You are using Google Chrome. Good, this course needs it.</div></div>' :
+        '<div class="banner bad"><div class="grow"><b>This course must run in Google Chrome.</b> Other browsers cannot run Python here or save your work.<br>' + openWith +
+        '<br>No Chrome yet? Get it free at <b>google.com/chrome</b>, then open this file with it.</div></div>') +
+      '<p>Everything happens on this page: lessons, homework, labs, quizzes, exams, grades. You never need to open another file. ' +
+      'Python is built in and works without internet.</p>' +
+      '<h2>One-time setup so your work is saved</h2><ol class="steps">' +
+      '<li>Click <b>Connect course folder</b> below.</li>' +
+      '<li>' + folderWhere + '</li>' +
+      '<li>Chrome asks to let this page edit files. Click <b>Edit files</b>' + ' (or <b>Allow</b>). If it offers <b>Allow on every visit</b>, choose that so you are not asked again.</li>' +
+      '<li>Done. Your submissions now save in <b>Course Files for your AI → submissions</b>. If Chrome asks again another day, click <b>Reconnect folder</b> at the top and allow it.</li></ol>' +
+      '<p class="muted small">Tips: keep <b>Python University Dashboard.html</b> and the <b>Course Files for your AI</b> folder together, and do not rename them. ' +
+      (sys === 'mac' ? 'To find this page quickly, drag the dashboard file to the Dock or bookmark it in Chrome (⌘D).' : sys === 'windows' ? 'To find this page quickly, bookmark it in Chrome (Ctrl+D).' : 'Bookmark this page in Chrome to find it quickly.') + '</p>' +
+      '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-skip>' + (again ? 'Close' : 'Skip for now') + '</button>' +
+      (PU.folder.status() === 'connected' ? '' : '<button class="btn" data-connect' + (window.showDirectoryPicker ? '' : ' disabled') + '>Connect course folder</button>') + '</div>',
+      {wide: true, sticky: !again});
+    const finish = () => {
+      m.remove();
+      if (!st().welcomed) { st().welcomed = true; PU.store.save('welcome'); }
+      if (!st().setup) setupWizard();
+    };
+    $('[data-skip]', m).onclick = finish;
+    const c = $('[data-connect]', m);
+    if (c) c.onclick = async () => {
+      try {
+        if (await PU.folder.connect()) { toast('Course folder connected.'); await PU.ai.loadGradesFile(); finish(); }
+      } catch (e) { toast(e.message, 6000); }
+    };
+  }
+  PU.welcome = welcome;
+
+  // ------------------------------------------------------------ setup wizard
+  function setupWizard(editing) {
+    if (document.getElementById('wz')) return;
+    if (!editing && !st().welcomed && !document.querySelector('.modal')) { welcome(false); return; }
+    if (!editing && document.querySelector('.modal')) return;
+    const old = st().setup;
+    const s = JSON.parse(JSON.stringify(old || PU.schedule.defaultSetup(D.today())));
+    let step = 0;
+    const steps = ['Start', 'Study days', 'Days off', 'Late work', 'Grading', 'Review'];
+    const m = modal('<div id="wz"></div>', {wide: true, sticky: true});
+    const box = $('#wz', m);
+    const dayPicker = (name, chosen) => '<div class="days">' + D.WEEKDAYS.map((d, i) =>
+      '<label class="' + (chosen.includes(i) ? 'on' : '') + '"><input type="checkbox" name="' + name + '" value="' + i + '"' + (chosen.includes(i) ? ' checked' : '') + '>' + d.slice(0, 3) + '</label>').join('') + '</div>';
+    const choice = (name, value, current, title, text) => '<label class="choice' + (String(current) === String(value) ? ' on' : '') + '"><input type="radio" name="' + name + '" value="' + value + '"' +
+      (String(current) === String(value) ? ' checked' : '') + '><b>' + title + '</b><br><span class="muted small">' + text + '</span></label>';
+
+    function workload(copy) {
+      const sch = PU.schedule.build(copy);
+      const weeks = Math.max(1, D.diff(copy.start, sch.finish) / 7);
+      const perWeek = copy.studyDays.length * copy.perDay * 30;
+      let maxLab = 0;
+      for (const d in sch.days) {
+        const labs = sch.days[d].filter(id => PU.item(id).kind === 'lab').length;
+        if (labs > maxLab) maxLab = labs;
+      }
+      const lastClass = sch.items.L147 ? sch.items.L147.due : sch.finish;
+      const lastLab = sch.items['LAB-49'] ? sch.items['LAB-49'].due : sch.finish;
+      return {sch, weeks, perWeek, maxLab, lag: D.diff(lastClass, lastLab)};
+    }
+
+    function paint() {
+      let body = '';
+      if (step === 0) {
+        body = '<h2>When do you want to start?</h2><p>Lesson 1 is on this date. Every other due date is worked out from it.</p>' +
+          (old && (Object.keys(st().done).length || Object.keys(st().subs).length) ? '<p class="muted small">You have already started, so the start date is fixed. Use Re-plan on the Schedule page to move unfinished work.</p>' :
+            '<label class="field"><span>Start date</span><input type="date" id="wStart" value="' + s.start + '"></label>') +
+          '<label class="field"><span>Your first name (optional)</span><input type="text" id="wName" value="' + esc(s.name || '') + '" placeholder="For your report card"></label>' +
+          '<label class="field"><span>Usual class time (optional)</span><input type="text" id="wTime" value="' + esc(s.classTime || '') + '" placeholder="For example 7:30 p.m."></label>';
+      } else if (step === 1) {
+        body = '<h2>Which days will you study?</h2><p class="muted">Each lesson takes about 30 minutes. The course has 147 lessons.</p>' +
+          '<label class="field"><span>Lesson days</span>' + dayPicker('study', s.studyDays) + '</label>' +
+          '<label class="field"><span>Lessons per study day</span><select id="wPer">' + [1, 2, 3].map(n => '<option value="' + n + '"' + (s.perDay === n ? ' selected' : '') + '>' + n + ' (' + n * 30 + ' min)</option>').join('') + '</select></label>' +
+          '<label class="field"><span>Lab days</span><span class="muted small" style="font-weight:400">Each pack ends with a lab (60–90 min) and a 30-minute quiz. Pick the day(s) for them, or none to do them on your lesson days.</span>' + dayPicker('lab', s.labDays) + '</label>' +
+          '<label class="field"><span>Most packs on one lab day</span><select id="wLpd">' + [1, 2, 3].map(n => '<option value="' + n + '"' + (s.labsPerDay === n ? ' selected' : '') + '>' + n + ' (about ' + n * 2 + ' hours)</option>').join('') + '</select></label>';
+      } else if (step === 2) {
+        const yr = +s.start.slice(0, 4);
+        body = '<h2>Days off</h2><p class="muted">Nothing is scheduled on days off. Everything moves to the next study day.</p>' +
+          choice('hol', 'us', s.holidays, 'US federal holidays', D.usHolidays(yr).map(x => x[0]).join(', ') + '.') +
+          choice('hol', 'none', s.holidays, 'No holidays', 'Study on every chosen day.') +
+          '<label class="field"><span>Extra days off (one at a time)</span><div class="row"><input type="date" id="wHol"><button class="btn small ghost" id="wHolAdd" type="button">Add day off</button></div></label>' +
+          '<div id="wHolList" class="row small"></div>' +
+          '<label class="field" style="margin-top:14px"><span>Planned breaks (vacations, busy weeks)</span><div class="row"><input type="text" id="wBrName" placeholder="Name, e.g. Vacation" style="width:170px">' +
+          '<input type="date" id="wBrFrom"> to <input type="date" id="wBrTo"><button class="btn small ghost" id="wBrAdd" type="button">Add break</button></div></label><div id="wBrList"></div>';
+      } else if (step === 3) {
+        body = '<h2>Late work</h2><p class="muted">You can change this later in Settings.</p>' +
+          choice('late', 'false', s.latePolicy, 'No late penalty', 'If you fall behind, the dashboard warns you and offers to re-plan your remaining dates. Missing work is not counted until you submit it.') +
+          choice('late', 'true', s.latePolicy, 'Use the late policy', 'Like a real class: 5 points off per late day (up to 30 points) and missing overdue work counts as 0. You can still re-plan, but work that is already late keeps its penalty.');
+      } else if (step === 4) {
+        body = '<h2>Grading written answers</h2><p class="muted">Code is checked automatically. Written answers (explanations, short essays) need a grader.</p>' +
+          choice('gm', 'builtin', s.gradeMode, 'Built-in AI (recommended)', 'Chrome\'s own small AI grades your written answers right on this computer, offline, against the answer key. Needs Chrome 148 or newer and a fairly recent computer. Projects and the capstone still go to your own AI.') +
+          choice('gm', 'own', s.gradeMode, 'My own AI', 'After each pack, share the course folder with your AI (Claude, ChatGPT, Gemini...). It grades using the guide in the folder. You cannot open the next pack\'s quiz until the last pack is graded.') +
+          choice('gm', 'self', s.gradeMode, 'Score myself', 'After you submit, the dashboard shows the model answer and rubric and you choose your points.') +
+          '<div class="row"><button class="btn small ghost" id="wTest" type="button">Test the built-in AI</button><span class="small" id="wTestOut"></span></div>';
+      } else {
+        const w = workload(s);
+        body = '<h2>Your plan</h2><div class="grid3" style="margin:10px 0">' +
+          '<div class="stat"><b>' + esc(D.fmt(s.start, {month: 'short', day: 'numeric', year: 'numeric'})) + '</b><span>Lesson 1</span></div>' +
+          '<div class="stat"><b>' + esc(D.fmt(w.sch.finish, {month: 'short', day: 'numeric', year: 'numeric'})) + '</b><span>Projected finish (' + Math.round(w.weeks) + ' weeks)</span></div>' +
+          '<div class="stat"><b>' + (w.perWeek / 60).toFixed(1) + ' h</b><span>Lessons per week, plus homework, labs and quizzes</span></div></div>' +
+          '<ul><li>Lessons on ' + s.studyDays.map(d => D.WEEKDAYS[d]).join(', ') + ', ' + s.perDay + ' a day.</li>' +
+          '<li>Labs and quizzes on ' + (s.labDays.length ? s.labDays.map(d => D.WEEKDAYS[d]).join(' and ') : 'your lesson days') + ', up to ' + s.labsPerDay + ' pack' + (s.labsPerDay > 1 ? 's' : '') + ' a day.</li>' +
+          '<li>Days off: ' + (s.holidays === 'us' ? 'US federal holidays' : 'no holidays') + (s.customHolidays.length ? ' plus ' + s.customHolidays.length + ' extra' : '') + (s.breaks.length ? ', ' + s.breaks.length + ' break' + (s.breaks.length > 1 ? 's' : '') : '') + '.</li>' +
+          '<li>Late policy ' + (s.latePolicy ? 'on' : 'off') + '. Written answers graded by ' + ({builtin: 'the built-in AI', own: 'your own AI', self: 'you'})[s.gradeMode] + '.</li></ul>' +
+          (w.maxLab * 2 > 4 ? '<div class="banner warn"><div class="grow">Some lab days have ' + w.maxLab + ' packs (about ' + w.maxLab * 2 + ' hours). Consider adding a second lab day or fewer lessons per day.</div></div>' : '') +
+          (w.lag > 21 ? '<div class="banner warn"><div class="grow">Labs finish ' + w.lag + ' days after your last lesson because there are not enough lab days. Add a lab day or allow more packs per lab day.</div></div>' : '') +
+          (s.studyDays.length === 0 ? '<div class="banner bad"><div class="grow">Pick at least one lesson day.</div></div>' : '');
+      }
+      box.innerHTML = '<div class="spread"><span class="muted small">Step ' + (step + 1) + ' of ' + steps.length + ' · ' + steps[step] + '</span>' +
+        (editing ? '<button class="btn small ghost" data-cancel>Cancel</button>' : '') + '</div>' + body +
+        '<div class="row" style="justify-content:space-between;margin-top:18px">' + (step ? '<button class="btn ghost" data-back>← Back</button>' : '<span></span>') +
+        '<button class="btn" data-next' + (step === 5 && !s.studyDays.length ? ' disabled' : '') + '>' + (step === 5 ? (editing ? 'Save changes' : 'Start the course') : 'Next →') + '</button></div>';
+      wire();
+    }
+
+    function read() {
+      const v = id => { const e = $('#' + id, box); return e ? e.value : null; };
+      if (step === 0) {
+        if (v('wStart')) s.start = v('wStart');
+        s.name = (v('wName') || '').trim().slice(0, 40);
+        s.classTime = (v('wTime') || '').trim().slice(0, 30);
+      } else if (step === 1) {
+        s.studyDays = $$('input[name=study]:checked', box).map(e => +e.value);
+        s.labDays = $$('input[name=lab]:checked', box).map(e => +e.value).filter(d => !s.studyDays.includes(d) || true);
+        s.perDay = +v('wPer');
+        s.labsPerDay = +v('wLpd');
+      } else if (step === 2) {
+        const r = $('input[name=hol]:checked', box); if (r) s.holidays = r.value;
+      } else if (step === 3) {
+        const r = $('input[name=late]:checked', box); if (r) s.latePolicy = r.value === 'true';
+      } else if (step === 4) {
+        const r = $('input[name=gm]:checked', box); if (r) s.gradeMode = r.value;
+      }
+    }
+
+    function wire() {
+      $$('.days label', box).forEach(l => l.onclick = e => { e.preventDefault(); const i = $('input', l); i.checked = !i.checked; l.classList.toggle('on', i.checked); });
+      $$('label.choice', box).forEach(l => l.addEventListener('change', () => { $$('input[name="' + $('input', l).name + '"]', box).forEach(i => i.closest('label').classList.toggle('on', i.checked)); }));
+      const back = $('[data-back]', box); if (back) back.onclick = () => { read(); step--; paint(); };
+      const cancel = $('[data-cancel]', box); if (cancel) cancel.onclick = () => m.remove();
+      $('[data-next]', box).onclick = () => {
+        read();
+        if (step === 1 && !s.studyDays.length) { toast('Pick at least one lesson day.'); return; }
+        if (step < steps.length - 1) { step++; paint(); return; }
+        if (old && !editing) return;
+        st().setup = s;
+        st().log.push({at: new Date().toISOString(), what: editing ? 'Changed schedule options' : 'Started the course'});
+        PU.store.save('setup');
+        m.remove();
+        toast(editing ? 'Saved. Your schedule has been updated.' : 'You are all set. Lesson 1 is ' + D.fmt(s.start) + '.');
+        location.hash = 'today';
+        route();
+      };
+      if (step === 2) {
+        const paintLists = () => {
+          $('#wHolList', box).innerHTML = s.customHolidays.map((d, i) => '<span class="pill info">' + esc(D.fmt(d)) + ' <a href="#" data-rh="' + i + '">✕</a></span>').join(' ');
+          $('#wBrList', box).innerHTML = s.breaks.map((b, i) => '<p class="small"><b>' + esc(b.name) + '</b>: ' + esc(D.fmt(b.from)) + ' to ' + esc(D.fmt(b.to)) + ' <a href="#" data-rb="' + i + '">remove</a></p>').join('');
+          $$('[data-rh]', box).forEach(a => a.onclick = e => { e.preventDefault(); s.customHolidays.splice(+a.dataset.rh, 1); paintLists(); });
+          $$('[data-rb]', box).forEach(a => a.onclick = e => { e.preventDefault(); s.breaks.splice(+a.dataset.rb, 1); paintLists(); });
+        };
+        $('#wHolAdd', box).onclick = () => { const d = $('#wHol', box).value; if (d && !s.customHolidays.includes(d)) s.customHolidays.push(d); paintLists(); };
+        $('#wBrAdd', box).onclick = () => {
+          const from = $('#wBrFrom', box).value, to = $('#wBrTo', box).value;
+          if (!from || !to || to < from) { toast('Pick a start and end date for the break.'); return; }
+          s.breaks.push({name: $('#wBrName', box).value.trim() || 'Break', from, to});
+          paintLists();
+        };
+        paintLists();
+      }
+      if (step === 4) {
+        $('#wTest', box).onclick = async () => {
+          const out = $('#wTestOut', box);
+          out.textContent = 'Checking…';
+          try {
+            const a = await PU.ai.availability();
+            if (a === 'unavailable') { out.textContent = '❌ Not available in this browser or on this computer. Choose "My own AI" or "Score myself".'; return; }
+            out.textContent = a === 'available' ? 'Grading a sample answer…' : 'Chrome is downloading its AI model. This happens once and can take a while…';
+            const r = await PU.ai.test(p => { out.textContent = 'Downloading Chrome\'s AI model: ' + Math.round(p * 100) + '%'; });
+            out.textContent = r.ok ? '✅ Works. Sample score ' + r.sample.score + '/2: ' + r.sample.feedback : '❌ Not available.';
+          } catch (e) { out.textContent = '❌ ' + e.message; }
+        };
+      }
+    }
+    paint();
+  }
+  PU.setupWizard = setupWizard;
+
+  function applyComfort() {
+    const cf = st().comfort || {};
+    document.documentElement.style.fontSize = (cf.size || 100) + '%';
+    document.body.style.fontSize = (16 * (cf.size || 100) / 100) + 'px';
+    document.documentElement.dataset.theme = cf.theme || 'light';
+    document.documentElement.dataset.motion = cf.motion || '';
+  }
+
+  // ----------------------------------------------------------------- start
+  PU.start = async function () {
+    PU.store.load();
+    applyComfort();
+    shell();
+    await PU.folder.init();
+    try { await PU.ai.loadGradesFile(); } catch (e) { console.warn(e); }
+    window.addEventListener('hashchange', route);
+    route();
+    if (!st().welcomed) welcome(false);
+    else if (PU.folder.status() === 'needs-permission') toast('Click "Reconnect folder" at the top so your work saves into the course folder.', 6000);
+    // Warm up Python in the background so the first Run is quick.
+    setTimeout(() => { if (st().setup) PU.python.load().catch(() => {}); }, 2500);
+  };
+})();

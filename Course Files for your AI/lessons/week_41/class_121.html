@@ -421,6 +421,88 @@ function start(){
   card.append(box);
   document.body.append(card);
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+/* Inside "Python University Dashboard.html" the page sits in a frame. The
+   dashboard has its own navigation, so the bar is left out, links open in the
+   dashboard, and code examples run in the dashboard's offline Python. */
+function embedded(){
+  const css=document.createElement('style');
+  css.textContent='.saveCode,a[href*="_printable"],.pu-hide-in-dashboard{display:none!important}.pu-run{margin-left:8px}';
+  document.head.append(css);
+  const send=m=>parent.postMessage(Object.assign({pu:1,lesson:D.id},m),'*');
+  document.addEventListener('click',e=>{
+    const a=e.target.closest&&e.target.closest('a[href]');
+    if(!a)return;
+    const href=a.getAttribute('href');
+    if(href.startsWith('#'))return;
+    e.preventDefault();
+    send({type:'open',href:a.href});
+  },true);
+  const boxes=[...document.querySelectorAll('[id^="runbox"]')];
+  boxes.forEach((box,i)=>{
+    const editor=box.querySelector('textarea'),out=box.querySelector('pre');
+    if(!editor||!out)return;
+    const b=document.createElement('button');
+    b.type='button';b.className='btn pu-run';b.textContent='▶ Run in Python';
+    b.onclick=()=>{out.textContent='Running…';send({type:'run',box:i,code:editor.value});};
+    const trace=box.querySelector('.trace');
+    (trace&&trace.parentNode?trace.parentNode.insertBefore(b,trace.nextSibling):box.append(b));
+  });
+  addEventListener('message',e=>{
+    const m=e.data||{};
+    if(m.pu===1&&m.type==='glossary')return glossary(m.terms||[]);
+    if(m.pu!==1||m.type!=='ran')return;
+    const box=boxes[m.box],out=box&&box.querySelector('pre');
+    if(out)out.textContent=m.text;
+    const old=box&&box.querySelector('.pu-pic');if(old)old.remove();
+    if(box&&m.image&&/^data:image\/png;base64,/.test(m.image)){const img=document.createElement('img');img.className='pu-pic';img.src=m.image;img.alt='Drawing made by the program';img.style.cssText='max-width:100%;display:block;margin-top:8px;border:1px solid #ddd;border-radius:8px';box.append(img);}
+  });
+  send({type:'ready',title:document.title});
+}
+/* Glossary: the first use of each course term becomes a tap-to-see word. */
+function glossary(terms){
+  if(!terms.length||document.querySelector('.pu-term'))return;
+  const css=document.createElement('style');
+  css.textContent='.pu-term{border-bottom:2px dotted #2c7a6b;cursor:help}.pu-tip{position:absolute;z-index:99;max-width:340px;background:#153e38;color:#fff;border-radius:10px;padding:10px 12px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)}.pu-tip code{background:rgba(255,255,255,.15);padding:0 4px;border-radius:4px}';
+  document.head.append(css);
+  const byWord=new Map(),byCode=new Map();
+  for(const t of terms)for(const w of [t.term].concat(t.aliases||[]))if(w){if(t.match==='code')byCode.set(w,t);else byWord.set(w.toLowerCase(),t);}
+  const used=new Set();
+  // "code" terms are common English words, so only inline <code> that is exactly the term is marked.
+  for(const c of document.querySelectorAll('code')){
+    if(c.closest('pre,textarea,a,button,h1'))continue;
+    const t=byCode.get(c.textContent.trim());
+    if(!t||used.has(t.term))continue;
+    used.add(t.term);c.classList.add('pu-term');c.tabIndex=0;c.dataset.term=c.textContent.trim();
+    c.setAttribute('role','button');c.setAttribute('aria-label',c.textContent.trim()+': '+t.short);
+  }
+  const words=[...byWord.keys()].sort((a,b)=>b.length-a.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+  const re=words.length&&new RegExp('\\b('+words.join('|')+')\\b','i');
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('pre,code,textarea,button,a,h1,script,style,.pu-term,label,select,option')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of re?nodes:[]){
+    const m=re.exec(node.nodeValue);if(!m)continue;
+    const t=byWord.get(m[1].toLowerCase());if(!t||used.has(t.term))continue;
+    used.add(t.term);
+    const after=node.splitText(m.index);after.nodeValue=after.nodeValue.slice(m[1].length);
+    const span=document.createElement('span');span.className='pu-term';span.tabIndex=0;span.textContent=m[1];
+    span.setAttribute('role','button');span.setAttribute('aria-label',m[1]+': '+t.short);
+    node.parentNode.insertBefore(span,after);
+  }
+  let tip=null;
+  const close=()=>{if(tip){tip.remove();tip=null;}};
+  const show=span=>{
+    close();const t=span.dataset.term?byCode.get(span.dataset.term):byWord.get(span.textContent.toLowerCase());if(!t)return;
+    tip=document.createElement('div');tip.className='pu-tip';tip.setAttribute('role','tooltip');
+    const b=document.createElement('b');b.textContent=t.term+': ';tip.append(b,document.createTextNode(t.long||t.short));
+    if(t.example){const c=document.createElement('div');c.style.marginTop='6px';const code=document.createElement('code');code.textContent=t.example;c.append('Example: ',code);tip.append(c);}
+    document.body.append(tip);const r=span.getBoundingClientRect();
+    tip.style.left=Math.max(8,Math.min(r.left+scrollX,innerWidth-360))+'px';tip.style.top=(r.bottom+scrollY+6)+'px';
+  };
+  document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.pu-term');if(s){e.stopPropagation();show(s);}else close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if((e.key==='Enter'||e.key===' ')&&document.activeElement.classList.contains('pu-term')){e.preventDefault();show(document.activeElement);}});
+}
+const inFrame=(()=>{try{return window.top!==window;}catch(e){return true;}})();
+if(inFrame){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',embedded);else embedded();}
+else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script><!-- /course-bar --></body></html>
