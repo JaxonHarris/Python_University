@@ -24,7 +24,7 @@ Recall from Lesson 087 where an event loop can switch tasks: only at an `await` 
 
 ## 1 · Locate the boundary
 
-**Middleware** wraps an application. It receives the same call the server would make, so it can establish context **before** calling the app, look at or change response events **while** the app runs, and clean up **afterward**. A request identifier should be **opaque** (it means nothing on its own) and free of personal information: never a patron's name or card number. Our examples use fixed synthetic IDs from a trusted test harness.
+**Middleware** wraps an application. It receives the same call the server would make, so it can establish context **before** calling the app, look at or change response events **while** the app runs, and clean up **afterward**. A request identifier should be **opaque** (it means nothing on its own) and free of personal information: never a patron's name or card number. Our examples use fixed made-up IDs from a trusted test harness.
 
 Where should the middleware keep the ID so that code deep inside the handler, such as a logging helper, can read it without passing it through every call?
 

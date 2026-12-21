@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 Last time Meridian saw a timeout shortly after changing its reader. Recall from Lesson 113 why that sequence alone did not establish the cause: one event following another is not evidence that the first caused the second, and another explanation may fit the same timeline.
 
-Today you will deliberately trigger a timeout in an offline test, so the failure happens exactly when you choose. Then you will verify three things: the public response, the number of attempts and the restoration of ordinary behavior afterward. Everything uses a synthetic in-memory reader; no branch, visitor or live service is involved.
+Today you will deliberately trigger a timeout in an offline test, so the failure happens exactly when you choose. Then you will verify three things: the public response, the number of attempts and the restoration of ordinary behavior afterward. Everything uses a made-up in-memory reader; no branch, visitor or live service is involved.
 
 ## 1 · Define a failure experiment
 
@@ -32,7 +32,7 @@ Today you will deliberately trigger a timeout in an offline test, so the failure
 
 A timeout tells you nothing about how many seats a branch has free. It provides no evidence that a branch is full, so `"unknown"` is the honest public reply.
 
-Replace only the dependency that supplies the fault, which here is the reader's `free` method. If you replace the entire service, you bypass its error handler, and the handler is exactly the behavior under review. Keep the original reader available outside the test, and use a synthetic in-memory object throughout.
+Replace only the dependency that supplies the fault, which here is the reader's `free` method. If you replace the entire service, you bypass its error handler, and the handler is exactly the behavior under review. Keep the original reader available outside the test, and use a made-up in-memory object throughout.
 
 **Predict.**
 

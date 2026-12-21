@@ -24,7 +24,7 @@ Lesson 100 counted requests with integers, which is enough for depth and through
 
 ## 1 · Preserve order and arrival time
 
-A deque supports adding at the right with append and removing at the left with popleft. Together these operations implement a first-in, first-out line, often called FIFO. Store the request label and arrival tick together. Within one batch, use the order supplied. The labels below are synthetic tokens with no visitor information.
+A deque supports adding at the right with append and removing at the left with popleft. Together these operations implement a first-in, first-out line, often called FIFO. Store the request label and arrival tick together. Within one batch, use the order supplied. The labels below are made-up tokens with no visitor information.
 
 A `deque`, from the `collections` module, is built for this job. Adding or removing at either end is fast whatever the length. A plain list can imitate it with `pop(0)`, but every removal from the front shifts all the remaining items, which gets slower as the line grows.
 

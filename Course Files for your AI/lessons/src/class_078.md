@@ -270,7 +270,7 @@ Now add `class Bare(Formatter): pass` after `Badge`, and predict the error and w
 
 The rule for the day: **register classes when they are defined, construct a fresh instance when one is requested, and never let a later definition overwrite an approved key.**
 
-**Independent practice** Add a `Plain` formatter with its own key to the Section 2 code and check that both formats work. Attempt to define another class under `badge` inside a `try` block, catch `ValueError` and verify that `make("badge")` still builds a `Badge`. Predict what happens if you omit the key entirely, and what happens if you add `colour="red"` to a header. Then write a short test that distinguishes a class registry from a registry of shared instances, and explain in a comment how state could leak from one branch to another if the same mutable formatter were reused.
+**Independent practice** Add a `Plain` formatter with its own key to the Section 2 code and check that both formats work. Attempt to define another class under `badge` inside a `try` block, catch `ValueError` and verify that `make("badge")` still builds a `Badge`. Predict what happens if you omit the key entirely, and what happens if you add `colour="red"` to a header. Then write a short test that tells a class registry apart from a registry of shared instances. Explain in a comment how state could leak from one branch to another if the same mutable formatter were reused.
 
 ## 6 · Exit ticket
 

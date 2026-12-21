@@ -88,7 +88,7 @@ The service lead proposes a **static menu** that does not depend on the failed r
 - that it opens without the reader, so the failed component isn't hiding behind it,
 - that visitors can still reach a **desk option** from it, so nobody is left without a way to ask staff.
 
-Then name the signal that would show visitors are receiving useful service again. For example: in a synthetic rehearsal, every case either reaches the expected page or reaches the desk option, with none ending at an error or a wrong branch.
+Then name the signal that would show visitors are receiving useful service again. For example: in a made-up rehearsal, every case either reaches the expected page or reaches the desk option, with none ending at an error or a wrong branch.
 
 **Predict.**
 
@@ -102,7 +102,7 @@ The static menu opens, but its desk link points at the failed reader. What shoul
 
 ```quiz
 Which signal best shows visitors are receiving useful service again?
-* Synthetic cases reach the expected page or the desk option, with none sent to a wrong branch
+* Made-up cases reach the expected page or the desk option, with none sent to a wrong branch
 - The candidate's error log has stopped growing
 - The service lead has approved the static menu
 ```

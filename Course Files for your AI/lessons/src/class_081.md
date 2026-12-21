@@ -174,7 +174,7 @@ Annex Atrium 2
 TypeError: unhashable type: 'list'
 ```
 
-With one slot, every request replaces the previous key, so nothing is ever a hit. With no limit (`maxsize=None` behaves like `@cache`), the repeated A and B are both hits, but the cache keeps all three keys. After the rename, `stale("A")` is a hit that returns the **old** name, while `fresh("A", 2)` is a new key and reads the catalog again; the old revision's entry is still there, so the size is 2. The cached iterator is empty for its second reader. The list argument fails before the body runs.
+With one slot, every request replaces the previous key, so nothing is ever a hit. With no limit (`maxsize=None` behaves like `@cache`), the repeated A and B are both hits, but the cache keeps all three keys. After the rename, `stale("A")` is a hit that returns the **old** name, while `fresh("A", 2)` is a new key and reads the catalog again. The old revision's entry is still there, so the size is 2. The cached iterator is empty for its second reader. The list argument fails before the body runs.
 
 Now change `maxsize` in `stale` to `0` and predict the second `stale("A")` before you run it.
 

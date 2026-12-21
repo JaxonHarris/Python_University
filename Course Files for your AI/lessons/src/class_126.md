@@ -16,7 +16,7 @@ recall-check: ["one|single|1|\\bL\\b|replac|overwr|last|later", "conflict|hid|si
 
 Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.
 
-## 0 · The scenario: two plausible answers
+## 0 · The scenario: two believable answers
 
 A visitor selects both **opening times** and **directions**. Which page should win? Any choice the router makes would be a guess, and Lesson 124 showed what guessing does to visitors.
 

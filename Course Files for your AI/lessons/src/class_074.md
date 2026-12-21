@@ -90,7 +90,7 @@ Inside `show`, which `zone` does `read()` return?
 
 ## 3 · Explain a delayed failure
 
-On paper, insert `print(zone)` just before the assignment inside `show`. The assignment still makes `zone` local in the **whole** body of `show`, so the new line reads a local that has no value yet, and the call raises `UnboundLocalError: cannot access local variable 'zone' where it is not associated with a value`. The enclosing `annex` can't rescue the read: Python never looks past the local scope for a name it has already classified as local.
+On paper, insert `print(zone)` just before the assignment inside `show`. The assignment still makes `zone` local in the **whole** body of `show`, so the new line reads a local that has no value yet. The call raises `UnboundLocalError: cannot access local variable 'zone' where it is not associated with a value`. The enclosing `annex` can't rescue the read: Python never looks past the local scope for a name it has already classified as local.
 
 Now remove the `print`, add `nonlocal zone` as the first line of `show`, and replace `locals()["zone"]` with a direct `zone`. The assignment now rebinds the **enclosing** variable, so `show` prints `desk desk main`, and the final line prints `desk main`: `read` and the returned `reader` see the change because they share that binding.
 
@@ -182,7 +182,7 @@ failed at call time: meridian_barcodes
 
 `decimal` is loaded only when the first receipt is printed, which can save startup work if the feature is rare. The price shows in `barcode`: defining it succeeded even though the fictional `meridian_barcodes` doesn't exist, and the failure appears only when a customer first needs a barcode. A test that calls each deferred path before release finds that failure first.
 
-Imports can also collide. If two modules each provide `render`, then `from labels import render` followed by `from receipts import render` leaves only the second binding; the same happens with `from labels import *` followed by `from receipts import *`. Import the modules instead, under distinct names, and call them qualified: `import labels as lab`, `import receipts as rec`, then `lab.render(...)` and `rec.render(...)`. Remember too that importing a module **runs its code**, so review where every imported module comes from.
+Imports can also collide. If two modules each provide `render`, then `from labels import render` followed by `from receipts import render` leaves only the second one. The same happens with `from labels import *` followed by `from receipts import *`. Import the modules instead, under distinct names, and call them qualified: `import labels as lab`, `import receipts as rec`, then `lab.render(...)` and `rec.render(...)`. Remember too that importing a module **runs its code**, so review where every imported module comes from.
 
 ## 5 · Scopes on one card
 

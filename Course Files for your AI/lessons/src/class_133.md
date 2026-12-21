@@ -30,7 +30,7 @@ A **subgroup** is a subset of requests selected by a stated characteristic. Meri
 - `L`, a route to the location page,
 - `DESK`, an offer of staff assistance, which is not an automatic route.
 
-The channel describes **how a request arrived**. It supplies no evidence about a visitor's identity, and these synthetic observations contain no visitors or personal attributes at all.
+The channel describes **how a request arrived**. It supplies no evidence about a visitor's identity, and these made-up observations contain no visitors or personal attributes at all.
 
 For each channel, count three things: all **eligible** requests, **automatic** routes and **wrong** automatic routes. Then:
 

@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 Meridian Library is rehearsing a review of its FAQ pilot. A briefing says the proposed router "handles every supported branch correctly." The test it cites includes **Bay** cases only.
 
-In Lesson 129 you saw that placing a source ID beside a sentence does not establish support: checking that a source exists is only the first step in reviewing an answer. The same is true of a briefing: a citation is a pointer, and you still have to follow it and read what it covers. Today you'll trace a claim through a bundle of evidence and rewrite it to fit what was actually tested. Everything here is a fictional rehearsal with synthetic cases; no live system changes.
+In Lesson 129 you saw that placing a source ID beside a sentence does not establish support: checking that a source exists is only the first step in reviewing an answer. The same is true of a briefing: a citation is a pointer, and you still have to follow it and read what it covers. Today you'll trace a claim through a bundle of evidence and rewrite it to fit what was actually tested. Everything here is a fictional rehearsal with made-up cases; no live system changes.
 
 ## 1 · Give a reviewer a path
 
@@ -31,13 +31,13 @@ A **decision record** links a claim to the observation behind it. For each claim
 - the result and the owner of the check,
 - a short pointer to the underlying test and its inputs.
 
-A reviewer should be able to reproduce a count from those pointers without reading any private visitor text. Synthetic cases make that possible.
+A reviewer should be able to reproduce a count from those pointers without reading any private visitor text. Made-up cases make that possible.
 
 Keep three kinds of statement apart, and label each one:
 
 | Kind | Example |
 |---|---|
-| Observation | 18 of 20 synthetic kiosk cases reached the expected page under version B. |
+| Observation | 18 of 20 made-up kiosk cases reached the expected page under version B. |
 | Recommendation | Run more kiosk tests before widening the trial. |
 | Assumption | Next month's demand will look like this month's. |
 
@@ -93,9 +93,9 @@ C2 printed an empty list. What has that check established about E3?
 
 ## 3 · Narrow an overclaim
 
-Go back to C1. The only report for it shows **ten correct Bay routes in ten synthetic cases**. "Handles every supported branch correctly" says far more than that.
+Go back to C1. The only report for it shows **ten correct Bay routes in ten made-up cases**. "Handles every supported branch correctly" says far more than that.
 
-Write the strongest claim you can defend. For example: "Under version B, the router chose the expected Bay page in 10 of 10 synthetic cases." Include the version if it is known, the branch, the count and the denominator. Then list the extra records you would need to widen it: Hill cases, and cases from a second interface such as the kiosk.
+Write the strongest claim you can defend. For example: "Under version B, the router chose the expected Bay page in 10 of 10 made-up cases." Include the version if it is known, the branch, the count and the denominator. Then list the extra records you would need to widen it: Hill cases, and cases from a second interface such as the kiosk.
 
 Now suppose someone files a second copy of the same Bay report under a new ID, E4. The index now lists more references, but nothing new was tested. A copy adds a citation, not coverage, so the Hill and kiosk gap stays open.
 
@@ -105,7 +105,7 @@ Now suppose someone files a second copy of the same Bay report under a new ID, E
 The only report for C1 covers 10 Bay cases. Which revision fits the evidence?
 - "The router handles every supported branch correctly."
 - "The router handles every branch, with Bay confirmed."
-* "Under version B, 10 of 10 synthetic Bay cases reached the expected page."
+* "Under version B, 10 of 10 made-up Bay cases reached the expected page."
 ```
 
 ```quiz

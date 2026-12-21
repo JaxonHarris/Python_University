@@ -22,7 +22,7 @@ A worker reserves a book for a visitor at the desk. The reply disappears before 
 
 In the last pack, a second branch lookup was acceptable because a lookup only reads: repeating it changes nothing in the catalog. A reservation is a **write**. It takes one copy out of stock. If the worker blindly repeated it, one visitor could hold two copies, and the next visitor could find the shelf empty for no reason.
 
-Meridian Library is moving from read-only lookups to synthetic reservation commands. Today you'll classify each incoming command as **new**, **replayed** or **conflicting**, and decide what the worker should do with each.
+Meridian Library is moving from read-only lookups to made-up reservation commands. Today you'll classify each incoming command as **new**, **replayed** or **conflicting**, and decide what the worker should do with each.
 
 ## 1 · Identify the intention
 

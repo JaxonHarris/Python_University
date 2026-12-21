@@ -118,7 +118,7 @@ for value, expected in cases:
     if proposal(value) != expected:
         print(repr(value), expected)</pre>
   <p>The loop prints only disagreements, so two lines appear: <code>0 True</code> and <code>True False</code>. Zero fails because <code>0 &lt; 0</code> is <code>False</code>: the proposal wrote <code>&lt;</code> where the contract says "from zero." The boolean is the surprising one. <code>bool</code> is a <strong>subclass</strong> of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, and <code>True</code> equals <code>1</code>, so <code>0 &lt; True &lt;= 9</code> is also <code>True</code>. The proposal accepts <code>True</code> as a copy count, and the contract says it shouldn't.</p>
-  <p>A plausible explanation from the assistant can't outweigh either counterexample. Check the documented relationship between <code>bool</code> and <code>int</code> yourself, and use independent tests with exact expected results, including cases the assistant never tried.</p>
+  <p>A believable explanation from the assistant can't outweigh either counterexample. Check the documented relationship between <code>bool</code> and <code>int</code> yourself, and use independent tests with exact expected results, including cases the assistant never tried.</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>isinstance(False, int)</code> return?</p>
@@ -188,7 +188,7 @@ for case in [CopyCount, FixedCount]:
       <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
     </div>
   <p>One test method ran for each class, but the proposal produced <strong>two</strong> failures, one per failing <code>subTest</code>. Without <code>subTest</code>, the first failed assertion would end the method, and you'd never see the boolean case. <code>type(value) is int</code> rejects <code>True</code>, because the type of <code>True</code> is exactly <code>bool</code>. The extra cases, <code>-1</code>, <code>3.0</code> and <code>"3"</code>, came from the contract, not from the assistant, and both candidates handle them. <code>assertIs</code> insists on the actual objects <code>True</code> and <code>False</code>, so a function returning <code>1</code> would fail too.</p>
-  <p><strong>Make a review record.</strong> Write the tool and source provenance, the approved scope, the observed failures, the required correction, the retest plan and the human decision owner. Keep the rationale short, and don't copy sensitive inputs into it. Under Meridian policy, a maintainer must approve any commit and a release lead must approve deployment. Stop for review when the scope expands or licensing remains unresolved. The tool never owns the decision.</p>
+  <p><strong>Make a review record.</strong> Write the tool and source provenance, the approved scope, the observed failures, the required correction, the retest plan and the human decision owner. Keep the reason short, and don't copy sensitive inputs into it. Under Meridian policy, a maintainer must approve any commit and a release lead must approve deployment. Stop for review when the scope expands or licensing remains unresolved. The tool never owns the decision.</p>
   <h2>5 · AI-assisted review on one card</h2>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">

@@ -171,7 +171,7 @@ Now add `"none"` to the list of failure points, so one attempt succeeds, and pre
 
 The rule for the day: **a timeout tells you nothing about the commit. Look up the receipt with a bound key, and trust a missing row only when the ledger is healthy.**
 
-**Independent practice** Use an in-memory receipt table. Write a helper that retrieves the stored outcome for the same item and raises `ValueError` for a mismatched item. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone cannot detect a repeated stock decrement: a worker that wrongly decremented twice would still reply `reserved` both times, so the test must also check stock and the receipt count.
+**Independent practice** Use an in-memory receipt table. Write a helper that retrieves the stored outcome for the same item and raises `ValueError` for a mismatched item. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone can't catch stock being taken off twice. A worker that wrongly decremented twice would still reply `reserved` both times, so the test must also check stock and the receipt count.
 
 ```quiz
 A test calls the reservation twice with the same key and checks that both replies are `reserved`. What can this test miss?

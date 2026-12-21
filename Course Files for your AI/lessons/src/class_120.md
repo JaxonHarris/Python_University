@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 The staffing report from Lesson 119 omits names and tokens. It still includes branch and shift. If another copy contains those same fields, how many records might match a particular combination? Write down a guess before you read on.
 
-Today you'll measure how distinct the combinations in a synthetic sample are, and explain the limits of that evidence to the reporting lead.
+Today you'll measure how distinct the combinations in a made-up sample are, and explain the limits of that evidence to the reporting lead.
 
 ## 1 · Think in groups
 

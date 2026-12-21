@@ -18,7 +18,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: a wrong answer without a crash
 
-Meridian Library assigns a volunteer to the branch with the largest queue. If two queues tie, the **earlier** branch wins. The program sometimes chooses the wrong branch, and it never raises an exception. A crash at least tells you where it happened. A plausible wrong result tells you nothing, so the only way to expose it is a test whose expected answer you worked out yourself.
+Meridian Library assigns a volunteer to the branch with the largest queue. If two queues tie, the **earlier** branch wins. The program sometimes chooses the wrong branch, and it never raises an exception. A crash at least tells you where it happened. A believable wrong result tells you nothing, so the only way to expose it is a test whose expected answer you worked out yourself.
 
 Today you'll locate the first incorrect state change, practice the debugger commands that would show it, and design a regression case that keeps the fault from coming back.
 

@@ -24,7 +24,7 @@ Yesterday's alert told the Meridian desk where to look, not why. Today you will 
 
 ## 1 · Record the minimum evidence
 
-An **event** is a single observation. Use a shared integer tick for this exercise, a sequence number from the recorder, a synthetic request token and an event name. So each event is a tuple `(tick, sequence, token, name)`.
+An **event** is a single observation. Use a shared integer tick for this exercise, a sequence number from the recorder, a made-up request token and an event name. So each event is a tuple `(tick, sequence, token, name)`.
 
 Two components can handle the same request. The token connects their records. A deployment marker belongs to the timeline as a whole, not to any one request.
 
@@ -43,7 +43,7 @@ Two events have the same tick and different sequence numbers. What does sorting 
 Which field lets you connect a reader's record to a desk's record of the same lookup?
 - The tick
 - The event name
-* The synthetic request token
+* The made-up request token
 ```
 
 ## 2 · Reconstruct one path

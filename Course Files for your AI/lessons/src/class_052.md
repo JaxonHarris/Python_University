@@ -31,7 +31,7 @@ An f-string evaluates the expression inside each pair of braces and inserts the 
 
 The width is only a minimum. If a value is longer and there's no precision, it simply takes more room, and pushes the next column over. Strings are left-aligned by default, and numbers are right-aligned.
 
-For numbers, `{copies:03d}` asks for a decimal integer padded with zeroes to at least three digits, and `{length:6.2f}` asks for fixed-point notation with exactly two digits after the point, padded with spaces on the left to at least six positions. For a float, the precision counts **decimal places**, not characters.
+For numbers, `{copies:03d}` asks for a decimal integer padded with zeroes to at least three digits, and `{length:6.2f}` asks for a decimal number with exactly two digits after the point. It's padded with spaces on the left to at least six positions. For a float, the precision counts **decimal places**, not characters.
 
 **Predict.**
 

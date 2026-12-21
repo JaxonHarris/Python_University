@@ -144,7 +144,7 @@ With the spawn method, what goes wrong if `main()` runs at the top level of the 
 
 ## 4 · Worked example: reconcile batch results
 
-Four synthetic batches go to two processes. Each worker sends `(batch_id, subtotal)` pairs, and they can arrive in any order. The parent must detect a missing batch, a duplicate and an unexpected ID, and rebuild **input order** before it reports. Predict all four lines, then press **Show example output**.
+Four made-up batches go to two processes. Each worker sends `(batch_id, subtotal)` pairs, and they can arrive in any order. The parent must detect a missing batch, a duplicate and an unexpected ID, and rebuild **input order** before it reports. Predict all four lines, then press **Show example output**.
 
 ```runbox
 # Worked example: reconcile batch results that arrive out of order

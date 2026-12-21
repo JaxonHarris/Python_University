@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 A public notice says Bay closes at six. An assistant drafting the reply adds that the return desk closes then too. Which part of the reply has evidence?
 
-Only the first part. The notice says nothing about the return desk, so the second claim is unsupported, however plausible it sounds. Today you'll tie each claim to its source IDs, check eligible sources for disagreement and withhold additions that no source supports.
+Only the first part. The notice says nothing about the return desk, so the second claim is unsupported, however believable it sounds. Today you'll tie each claim to its source IDs, check eligible sources for disagreement and withhold additions that no source supports.
 
 ## 1 · Keep each claim checkable
 
@@ -92,7 +92,7 @@ Why does the function call `sorted(keys)` instead of returning `keys` as collect
 
 ## 3 · Audit a proposed reply
 
-A synthetic notice, B1, applies to Bay on June 21 and says the **main building** closes at 18:00. Review this draft sentence:
+A made-up notice, B1, applies to Bay on June 21 and says the **main building** closes at 18:00. Review this draft sentence:
 
 "Bay and Hill close at 18:00 every Monday."
 

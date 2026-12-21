@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 Meridian Library has a stable catalog and an unfinished search feature. The stable team and the search team have both edited the code that builds the display label, and now a label prints wrong. How could you find out which change introduced it?
 
-You need a picture of the history: which commits exist, which ones came before which, and where each branch stands. Today you'll draw commit histories on paper, use Python sets to find the files both teams touched, and choose an integration strategy for a release. Leave your real repository untouched; everything today is paper and synthetic data.
+You need a picture of the history: which commits exist, which ones came before which, and where each branch stands. Today you'll draw commit histories on paper, use Python sets to find the files both teams touched, and choose an integration strategy for a release. Leave your real repository untouched; everything today is paper and made-up data.
 
 ## 1 · Commits, parents and branch tips
 

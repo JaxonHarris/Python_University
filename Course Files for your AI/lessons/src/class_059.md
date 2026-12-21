@@ -30,7 +30,7 @@ Meridian's update endpoint accepts a small Unicode string that represents a JSON
 - valid JSON that violates the contract gets **422 Unprocessable Content**,
 - success updates one existing record and returns **204** with no body.
 
-`json.loads` decodes text into Python values: a JSON object becomes a `dict`, an array a `list`, a string a `str`, `true` and `false` become `True` and `False`, `null` becomes `None`, and a number becomes an `int` or, if it has a decimal point or an exponent, a `float`. So `json.loads("3.0")` is the float `3.0`, not the integer 3. The contract has to be checked **after** decoding, on these Python values.
+`json.loads` decodes text into Python values: a JSON object becomes a `dict`, an array a `list`, a string a `str`, `true` and `false` become `True` and `False`, and `null` becomes `None`. A number becomes an `int`, or a `float` if it has a decimal point or an exponent. So `json.loads("3.0")` is the float `3.0`, not the integer 3. The contract has to be checked **after** decoding, on these Python values.
 
 **Predict.**
 

@@ -98,7 +98,7 @@ The program runs normally and prints its five lines. Then `--summary` prints a s
 
 The summary reports `100%` for `slots.py`, counting 11 lines. That scope is the **whole file**, including the headers, the test lines and `changed`, so it isn't the same scope as our four lines. And 100% doesn't mean "correct": `changed` is wrong, and every one of its lines ran. The mistake shows up only because the loop **compares** results with expected values.
 
-A count tells you that a line ran, not which arrow led to it. For this simple shape you can subtract (5 − 3 = 2 calls took the false arrow), but for a decision such as `if a or b`, line counts can't show which conditions were ever true. Branch coverage tools record the arrows themselves. When in doubt, annotate the listing by hand.
+A count tells you that a line ran, not which arrow led to it. For this simple shape you can subtract (5 − 3 = 2 calls took the false arrow). But for a decision such as `if a or b`, line counts can't show which conditions were ever true. Branch coverage tools record the arrows themselves. When in doubt, annotate the listing by hand.
 
 **Predict.**
 

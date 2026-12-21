@@ -104,7 +104,7 @@ Can you get the pooled p95 by taking a weighted average of the group p95 values?
 
 ## 4 · Worked example: rebuild the new month's mean
 
-This program builds the table for the candidate's month, pools the calls, compares that with the mean of the group means, and then wraps the pooled mean in a function with an explicit answer for two empty lists. Predict every line, then press **Show example output**.
+This program builds the table for the candidate's month and pools the calls. It compares that with the mean of the group means, then wraps the pooled mean in a function with an explicit answer for two empty lists. Predict every line, then press **Show example output**.
 
 ```runbox
 # Worked example: rebuild the new month's mean from its groups

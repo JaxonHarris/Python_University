@@ -18,7 +18,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: one branch, two readers
 
-Recall the Pack 31 sign: with a free count of zero, it shows **full**. Now Meridian adds a new reader that sends two fields, `capacity` and `held`, instead of `free`. Feed that record to the old sign code, and `row["free"]` raises `KeyError`; feed it to code that tests `row.get("free")`, and the missing count comes back as `None`, which is falsy just like zero, so a branch with free desks shows *full*.
+Recall the Pack 31 sign: with a free count of zero, it shows **full**. Now Meridian adds a new reader that sends two fields, `capacity` and `held`, instead of `free`. Feed that record to the old sign code, and `row["free"]` raises `KeyError`; feed it to code that tests `row.get("free")`, and the missing count comes back as `None`. `None` is falsy just like zero, so a branch with free desks shows *full*.
 
 Today you'll route each record to the parser it was written for, and reject a record whose version you don't support, without guessing a count.
 

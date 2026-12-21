@@ -90,7 +90,7 @@ One current control fails and another record is missing. What should the report 
 
 A test report for the review control says **pass**. Read what it actually tested: every case is a visitor accepting the suggested page. No case has a visitor **challenging** a wrong route. So the report establishes that accepted routes are recorded, and nothing about challenges.
 
-Specify the missing case and its expected transition: a visitor challenges the route, the case enters the review queue as pending, and the desk confirms or corrects it. Then record three roles: the **evidence owner** who runs the test, an **independent reviewer** who did not write it, and what new information would justify reconsidering the result, such as a change to the review rule.
+Specify the missing case and its expected transition: a visitor challenges the route, the case enters the review queue as pending, and the desk confirms or corrects it. Then record three things: the **evidence owner** who runs the test, an **independent reviewer** who didn't write it, and what new information would be a good reason to look at the result again, such as a change to the review rule.
 
 In a scratch copy of Section 2, add a record `"speed": ("B", "fail")` and set every mandatory record to `("B", "pass")`. Predict the outcome, then delete `and key in required` and predict again.
 

@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 The backport from Lesson 061 can be done two ways. A **direct** fix is quick but might need rework. A **staged** fix, which moves the helper first, takes longer but is less likely to go wrong. Meanwhile, the release also needs a backup and a successful restore test.
 
-Today you'll separate the things that might go wrong from the things that already stop the release, compare the two options with numbers, and write a decision that another maintainer can revisit when the facts change.
+Today you'll separate the things that might go wrong from the things that already stop the release. Then you'll compare the two options with numbers and write a decision that another maintainer can revisit when the facts change.
 
 ## 1 · Name the uncertainty
 

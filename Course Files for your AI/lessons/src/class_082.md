@@ -29,7 +29,7 @@ The format you accept decides how much damage a hostile message can do before yo
 - **Pickle** can reconstruct arbitrary Python objects, and it may **invoke code during loading**. A malicious pickle can run its payload inside `pickle.loads` itself, so checking the resulting dictionary afterwards comes too late. Refuse untrusted pickle data before deserialization.
 - **JSON** decodes into ordinary data only: dicts, lists, strings, numbers, `True`, `False` and `None`. Decoding can still consume substantial time and memory on a huge input, so **limit the message size before parsing**, and apply a **schema** after parsing.
 
-Meridian's schema for this lesson assumes a bounded synthetic message with unique field names:
+Meridian's schema for this lesson assumes a bounded made-up message with unique field names:
 
 - Exactly two fields, `branch` and `copies`. A missing field or an extra field fails.
 - `branch` must be one of the approved names.

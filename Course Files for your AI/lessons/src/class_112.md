@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 Bay reports six failed lookups this hour and Hill reports four. Which branch has the larger failure rate? You can't tell yet: six failures out of six thousand lookups is a very different hour from four failures out of eight. Before you read on, write down the one number you would ask each branch for.
 
-Recall what belongs in the visitor indicator: one final outcome for each eligible lookup, counted the same way for every group. Meridian Library has just moved some traffic to a new availability reader. Today you will compare two groups fairly and identify when the evidence warrants investigation. Every event in this pack is synthetic; no service is contacted.
+Recall what belongs in the visitor indicator: one final outcome for each eligible lookup, counted the same way for every group. Meridian Library has just moved some traffic to a new availability reader. Today you will compare two groups fairly and identify when the evidence calls for investigation. Every event in this pack is made up; no service is contacted.
 
 ## 1 · Choose the labels
 
@@ -28,7 +28,7 @@ A **metric** summarizes many observations. Group by a small set of known labels 
 
 Adding a unique request ID to every combination could create a separate time series for every request. The metric would grow without bound, and no single series would hold enough observations to summarize anything.
 
-Use one final outcome per eligible lookup. Include rejections and timeouts, because a lookup that never produced a result still failed the visitor. Save a synthetic correlation ID for a separate diagnostic trace when needed; Lesson 113 uses one. Never put visitor searches into metric labels. They are private, and they are unbounded too.
+Use one final outcome per eligible lookup. Include rejections and timeouts, because a lookup that never produced a result still failed the visitor. Save a made-up correlation ID for a separate diagnostic trace when needed; Lesson 113 uses one. Never put visitor searches into metric labels. They are private, and they are unbounded too.
 
 An **alert** directs attention to a symptom. Its presence alone cannot tell you the cause.
 

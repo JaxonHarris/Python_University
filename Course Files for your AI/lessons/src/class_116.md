@@ -24,7 +24,7 @@ Today you will compare matched requests, request by request, and decide whether 
 
 ## 1 · Limit exposure
 
-A **canary release** offers a change to a small group before widening exposure. The existing version is the **control**. A **candidate** is the proposed replacement. Here we rehearse the decision offline by replaying identical synthetic requests against both versions. No visitors or live readers participate.
+A **canary release** offers a change to a small group before widening exposure. The existing version is the **control**. A **candidate** is the proposed replacement. Here we rehearse the decision offline by replaying identical made-up requests against both versions. No visitors or live readers participate.
 
 Before comparing rates, check the request IDs and the independent expected results. The decision then follows a fixed priority:
 
@@ -54,7 +54,7 @@ The candidate timed out on 4 of 20 matched requests, and its 16 successful repli
 
 ## 2 · Find a shared defect
 
-Each mapping gives a branch label per synthetic snapshot. Predict what comparing the readers directly would miss.
+Each mapping gives a branch label per made-up snapshot. Predict what comparing the readers directly would miss.
 
 ```python
 expected = {"A": "full", "B": "space", "C": "space"}

@@ -65,7 +65,7 @@ print(staffing_note(300, 340))
 print(staffing_note(300, 300))
 ```
 
-The first line is `Short by 40 staff minutes this week.` The helper reports the shortfall as a positive magnitude, using `-gap`, so the reader never has to parse "remaining minus 40." The second line is `0 staff minutes remain this week.`
+The first line is `Short by 40 staff minutes this week.` The helper reports the shortfall as a positive number, using `-gap`, so the reader never has to parse "remaining minus 40." The second line is `0 staff minutes remain this week.`
 
 Zero is a policy question, not a math question. A director who requires spare capacity may pause even at equality, because zero headroom leaves no margin for unexpected work. If your rule treats equality as acceptable, name that policy explicitly in the note.
 

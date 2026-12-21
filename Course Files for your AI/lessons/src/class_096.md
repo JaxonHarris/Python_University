@@ -24,7 +24,7 @@ Today you'll pair up observations from the two feeds, detect incomplete evidence
 
 ## 1 · Compare like with like
 
-In a **shadow comparison**, the current path still supplies the public result. The candidate computes its result only for comparison, and never updates the sign. In this lesson you **replay** synthetic inputs, so nothing live is involved. A live shadow path would need its own review: it costs computing time, it reads real data, and it might write somewhere by accident.
+In a **shadow comparison**, the current path still supplies the public result. The candidate computes its result only for comparison, and never updates the sign. In this lesson you **replay** made-up inputs, so nothing live is involved. A live shadow path would need its own review: it costs computing time, it reads real data, and it might write somewhere by accident.
 
 Each **snapshot ID** here uniquely identifies one branch at one observation time. Compare normalized counts only when the IDs match. The branch name by itself is too weak: a second visit to Bay an hour later can legitimately show a different count, and pairing it with the first visit would report a false disagreement.
 

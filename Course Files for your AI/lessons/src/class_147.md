@@ -18,7 +18,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: your final classroom review
 
-This is the last lesson of the weekday sequence. In the rehearsal, the director listens to your staffing brief from Lesson 144 and asks one question: **"What evidence would change your mind?"** Before you read on, write down the most consequential assumption in that brief.
+This is the last lesson of the weekday sequence. In the rehearsal, the director listens to your staffing brief from Lesson 144 and asks one question: **"What evidence would change your mind?"** Before you read on, write down the assumption in that brief that matters most.
 
 Today you'll defend a recommendation, revise it when the evidence changes and leave a clear record for a second reviewer. Everything is still a fictional rehearsal: no live system changes, and the director, not you, makes the decision.
 

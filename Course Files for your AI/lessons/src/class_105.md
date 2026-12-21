@@ -22,7 +22,7 @@ A counter at entry shows 200 requests. The result ledger contains 199 verified s
 
 ## 1 · Reconcile before calculating
 
-Two records serve different purposes. The entry ledger tells us which synthetic IDs were eligible. The result ledger tells us what happened. A recorded timeout is evidence of a bad outcome. An absent record gives no outcome. An explicit unknown response on the sign is itself an observed service failure.
+Two records serve different purposes. The entry ledger tells us which made-up IDs were eligible. The result ledger tells us what happened. A recorded timeout is evidence of a bad outcome. An absent record gives no outcome. An explicit unknown response on the sign is itself an observed service failure.
 
 Compare the ID sets. Check for missing and unexpected IDs in both directions. If a source arrives as a list, detect duplicates before collapsing it to a set or dictionary. Otherwise a repeated ID can hide a conflict. Equal counts alone do not prove agreement.
 

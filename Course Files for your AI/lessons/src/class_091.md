@@ -18,7 +18,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: the wasted trip
 
-Meridian's Bay branch display says a study desk is free, but every desk is reserved, and a visitor makes a wasted trip. Before you read on, write down two plausible causes.
+Meridian's Bay branch display says a study desk is free, but every desk is reserved, and a visitor makes a wasted trip. Before you read on, write down two believable causes.
 
 Here are three: the **data** was wrong or stale (the source still listed a released hold), the **rule** was wrong (it treated "all held" as "space"), or the **display** was wrong (it showed the right answer with the wrong words). None of them needs the visitor's name to diagnose: you need the counts, the rule and the words on the sign. Today you'll pull the rule out on its own, so you can test it without a display, a file or a person.
 

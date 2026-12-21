@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 Meridian's daily summary gets slower as the number of branches grows. The team suspects the display code. What measurement would tell **many cheap calls** apart from **one costly call**? A stopwatch around the whole summary can't. You need a count of calls and a split of time by function.
 
-Today you'll compare call counts, execution time and live allocation evidence before recommending a single change. Every number is either produced by a tiny synthetic run or invented for the exercise.
+Today you'll compare call counts, execution time and live allocation evidence before recommending a single change. Every number is either produced by a tiny made-up run or invented for the exercise.
 
 ## 1 · Read a function profile
 
@@ -182,7 +182,7 @@ An index replaces repeated full scans. Which pair describes the trade?
 
 The rule for the day: **verify results before measuring speed, read own time and cumulative time for what each includes, and treat memory growth as a question to test, not a verdict.**
 
-**Independent practice** Profile `report` and `report_indexed` on the same synthetic rows and requests, and record only call counts. Then describe a fair timing comparison: equal inputs, several sizes, repeated trials and a separate memory observation. State how many distinct keys the dictionary keeps for your rows.
+**Independent practice** Profile `report` and `report_indexed` on the same made-up rows and requests, and record only call counts. Then describe a fair timing comparison: equal inputs, several sizes, repeated trials and a separate memory observation. State how many distinct keys the dictionary keeps for your rows.
 
 ## 6 · Exit ticket
 

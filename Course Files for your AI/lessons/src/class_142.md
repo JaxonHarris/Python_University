@@ -24,7 +24,7 @@ The honest answer is "it depends on how long you look." A large setup charge mak
 
 ## 1 · State what the numbers mean
 
-Meridian compares the two designs in invented **resource units**. These are synthetic assumptions for a planning exercise, not a real budget. Each charge has a shape:
+Meridian compares the two designs in invented **resource units**. These are made-up assumptions for a planning exercise, not a real budget. Each charge has a shape:
 
 - A **one-time setup** cost is counted once, at the start of the period.
 - A **recurring** cost applies every week, whether or not anyone uses the service.

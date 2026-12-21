@@ -94,7 +94,7 @@ What would `sorted(risks - covered)` print if `links` also had `"no_review": set
 
 Here is one way to write it. The approved fields are `APPROVED = {"topic", "branch", "route"}`, and the export keeps only those keys: `{k: request[k] for k in sorted(APPROVED) if k in request}`. The test request also carries an invented `"card_token": "T-0000"`. Two checks follow: `set(row) <= APPROVED` asks whether every exported key is approved, and `"card_token" in row` asks whether the token leaked. Predict both values before you read on.
 
-The first is `True` and the second is `False`: `<=` between sets is a subset test, and the token was supplied but did not leave. In a scratch file, write the export and both checks, and run them to confirm. A test like this gives a reviewer something to inspect. The control record should still say **who** inspects failures (the data owner), **what** the reviewer sees (the test's name, input and result) and **when** a failure must stop any expansion of the trial (whenever it fails on the proposed version).
+The first is `True` and the second is `False`: `<=` between sets is a subset test, and the token was supplied but did not leave. In a scratch file, write the export and both checks, and run them to confirm. A test like this gives a reviewer something to inspect. The control record should still say three things: **who** inspects failures (the data owner), **what** the reviewer sees (the test's name, input and result) and **when** a failure must stop any expansion of the trial (whenever it fails on the proposed version).
 
 **Predict.**
 

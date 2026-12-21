@@ -86,7 +86,7 @@
   <p>The primary store no longer lists a reviewed record. A reporting cache and a snapshot also received copies. Recall from Lesson 118 how the flow map identifies those destinations: every arrow out of the source is a place a copy might still live.</p>
   <p>Today you'll distinguish three outcomes for each location: <strong>confirmed matches</strong>, <strong>checked with no match</strong>, and <strong>no evidence at all</strong>.</p>
   <h2>1 · Bound the claim</h2>
-  <p>Suppose an owner has separately approved a set of synthetic IDs for removal, and another team reports that removal is complete. We will inspect a <strong>simulated inventory</strong> of what each copy currently lists. This check changes nothing. It can establish only whether the supplied inventory still lists an ID at a given observation time. It does not show physical erasure, and it says nothing about a copy the inventory never mentions.</p>
+  <p>Suppose an owner has separately approved a set of made-up IDs for removal, and another team reports that removal is complete. We will inspect a <strong>simulated inventory</strong> of what each copy currently lists. This check changes nothing. It can establish only whether the supplied inventory still lists an ID at a given observation time. It does not show physical erasure, and it says nothing about a copy the inventory never mentions.</p>
   <p>The observations arrive as a dictionary that maps each location name to the set of IDs it listed:</p>
   <ul>
     <li>An <strong>empty set</strong> for a location means it was checked and no IDs were listed.</li>
@@ -174,7 +174,7 @@ print("defaulted snapshot:", len(targets &amp; observed.get("snapshot", set())))
       <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
       <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
     </div>
-  <p><code>observed.keys()</code> is a view that supports set operations, so <code>set(scope) - observed.keys()</code> finds the missing checks and <code>observed.keys() - scope</code> finds the surprises. The <code>export</code> entry lists a target, but it is outside the expected scope, so it is not counted with the others; it goes to the inventory's owner as a discrepancy, because the flow map may be missing an arrow. The last line is the trap: the default turned an unchecked snapshot into a confident-looking zero.</p>
+  <p><code>observed.keys()</code> is a view that supports set operations, so <code>set(scope) - observed.keys()</code> finds the missing checks and <code>observed.keys() - scope</code> finds the surprises. The <code>export</code> entry lists a target, but it's outside the expected scope, so it isn't counted with the others. It goes to the inventory's owner as a mismatch, because the flow map may be missing an arrow. The last line is the trap: the default turned an unchecked snapshot into a confident-looking zero.</p>
   <p>Now add <code>"snapshot": {"R1", "R3"}</code> to <code>observed</code>, and predict all five lines before you run it.</p>
   <h2>5 · Scoped checks on one card</h2>
   <p><strong>Predict.</strong></p>
@@ -190,11 +190,11 @@ print("defaulted snapshot:", len(targets &amp; observed.get("snapshot", set())))
     <tr><td>checked, matches</td><td><code>len(targets &amp; observed[name]) &gt; 0</code></td><td>the count, routed to the owner</td></tr>
     <tr><td>checked, no match</td><td><code>observed[name] == set()</code></td><td>zero, at that observation time</td></tr>
     <tr><td>never checked</td><td><code>name not in observed</code></td><td>unchecked; request evidence</td></tr>
-    <tr><td>unexpected location</td><td><code>observed.keys() - scope</code></td><td>a discrepancy for the inventory owner</td></tr>
+    <tr><td>unexpected location</td><td><code>observed.keys() - scope</code></td><td>a mismatch for the inventory owner</td></tr>
     <tr><td>restored copy</td><td>a new state</td><td>a fresh check before use</td></tr>
   </table>
   <p>The rule for the day: <strong>fix the scope first, keep "unchecked" separate from "zero", and claim only what the observed inventory showed at that time.</strong></p>
-  <p><strong>Independent practice</strong> Write a function returning the names of expected locations with missing observations. Require a nonempty scope. Test an absent key and a present empty set separately, and show that only the absent key is reported. Add an unexpected location to the observations, and decide in a comment who should review that discrepancy in the inventory. Leave <code>scope</code> and <code>observed</code> unchanged.</p>
+  <p><strong>Independent practice</strong> Write a function returning the names of expected locations with missing observations. Require a nonempty scope. Test an absent key and a present empty set separately, and show that only the absent key is reported. Add an unexpected location to the observations, and decide in a comment who should review that mismatch in the inventory. Leave <code>scope</code> and <code>observed</code> unchanged.</p>
   <h2>6 · Exit ticket</h2>
   <p>In two or three sentences: <strong>Write one sentence describing exactly what a complete zero-match check establishes. Give one example of something still outside that evidence, such as an undocumented export.</strong> Save your answer to <code>submissions/lesson_123_exit.txt</code>.</p>
   <div class="card">

@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 The kiosk recorded two referrals in four requests. The web recorded fifty in a hundred. Both rates are one half, and Lesson 133 taught you to report the counts beside them. Today you'll see why that matters: you'll quantify the effect of changing **just one decision**, and keep that calculation apart from any prediction about future requests.
 
-The Meridian desk lead wants to know which channel's rate is fragile before anyone acts on it. All counts in this pack are synthetic.
+The Meridian desk lead wants to know which channel's rate is fragile before anyone acts on it. All counts in this pack are made up.
 
 ## 1 · Hold the denominator fixed
 

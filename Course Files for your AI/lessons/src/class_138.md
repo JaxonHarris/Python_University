@@ -85,7 +85,7 @@ What does `Counter(latest)["withdrawn"]` return for this list?
 
 ## 3 · Translate a correction into a test
 
-Several fictional corrections involve the phrase "branch directions" being routed to hours, H, instead of location, L. Write a **synthetic** example that reproduces the mismatch, so that you test the rule without copying any visitor's words. Ask the content owner to verify the expected page.
+Several fictional corrections involve the phrase "branch directions" being routed to hours, H, instead of location, L. Write a **made-up** example that reproduces the mismatch, so that you test the rule without copying any visitor's words. Ask the content owner to verify the expected page.
 
 Then test a proposed rule in three places: on the example, on nearby phrases with different meanings, such as "branch hours", and on independent cases **held aside** for evaluation. Cases used to design a change tend to favor it. Only examples the rule has never seen can check whether the improvement extends further.
 
@@ -163,7 +163,7 @@ What is the honest way to report "three of four"?
 
 The rule for the day: **report a correction fraction with its denominator and its unresolved cases, and never read challenged cases as all requests.**
 
-**Independent practice** Write a helper that accepts a mapping from case token to latest status and returns the decided, corrected and unresolved counts. Test an empty mapping and an all-pending mapping. Add a comment with a plan for evaluating a sample of unchallenged synthetic questions, and explain why using the corrected examples both to design and to evaluate a change would overstate the evidence.
+**Independent practice** Write a helper that accepts a mapping from case token to latest status and returns the decided, corrected and unresolved counts. Test an empty mapping and an all-pending mapping. Add a comment with a plan for evaluating a sample of unchallenged made-up questions, and explain why using the corrected examples both to design and to evaluate a change would overstate the evidence.
 
 ## 6 · Exit ticket
 

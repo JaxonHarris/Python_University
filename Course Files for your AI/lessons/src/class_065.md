@@ -153,7 +153,7 @@ receipts needs 3.x: []
 
 Text sorting puts `'2.8'` last; tuple sorting puts `(2, 8)` first. Reversing the input with `builds[::-1]` makes no difference to the result, because the set and `sorted` decide the order. A target with no releases, `riscv`, gives an empty list rather than an error.
 
-Look at the last two lines. Adding an otherwise compatible `x86` file at exactly 2.12 changes nothing, because a new file can't override a **declared** upper bound: 2.12 still fails `receipts`. And when `receipts` needs 3.x, the result is empty for every target. Both of those empty results, and the `riscv` one, look alike, but their causes differ, so a good report says **why** a list is empty: no overlap in the ranges, or no file for the target.
+Look at the last two lines. Adding an otherwise compatible `x86` file at exactly 2.12 changes nothing, because a new file can't override a **declared** upper bound: 2.12 still fails `receipts`. And when `receipts` needs 3.x, the result is empty for every target. Both of those empty results, and the `riscv` one, look alike. Their causes differ, though, so a good report says **why** a list is empty: no overlap in the ranges, or no file for the target.
 
 ## 5 · Compatible builds on one card
 

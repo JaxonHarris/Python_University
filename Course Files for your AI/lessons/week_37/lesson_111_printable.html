@@ -166,7 +166,7 @@ for fail_at in [&quot;before insert&quot;, &quot;before send&quot;]:
     <tr><td>ledger unavailable</td><td>unknown</td><td>pause and reconcile</td></tr>
   </table>
   <p>The rule for the day: <strong>a timeout tells you nothing about the commit. Look up the receipt with a bound key, and trust a missing row only when the ledger is healthy.</strong></p>
-  <p><strong>Independent practice</strong> Use an in-memory receipt table. Write a helper that retrieves the stored outcome for the same item and raises <code>ValueError</code> for a mismatched item. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone cannot detect a repeated stock decrement: a worker that wrongly decremented twice would still reply <code>reserved</code> both times, so the test must also check stock and the receipt count.</p>
+  <p><strong>Independent practice</strong> Use an in-memory receipt table. Write a helper that retrieves the stored outcome for the same item and raises <code>ValueError</code> for a mismatched item. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone can't catch stock being taken off twice. A worker that wrongly decremented twice would still reply <code>reserved</code> both times, so the test must also check stock and the receipt count.</p>
     <div class="q">
       <p>A test calls the reservation twice with the same key and checks that both replies are <code>reserved</code>. What can this test miss?</p>
       <span class="opt">A conflict: the replies would differ</span>

@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 A visitor asks when Bay closes. The menu from the last pack already routes that question to the hours topic. The first article the search turns up is titled **Hill hours**. It's about closing times, so the topic is right, but it describes the wrong branch.
 
-What has the router established so far, and what still needs checking? The router knows the visitor wants a closing time. It doesn't yet know which record, if any, states Bay's closing time. Today you'll retrieve plausible sources and learn to separate a **partial overlap** from **full coverage** of the request.
+What has the router established so far, and what still needs checking? The router knows the visitor wants a closing time. It doesn't yet know which record, if any, states Bay's closing time. Today you'll retrieve believable sources and learn to separate a **partial overlap** from **full coverage** of the request.
 
 ## 1 · Retrieval is not answering
 
