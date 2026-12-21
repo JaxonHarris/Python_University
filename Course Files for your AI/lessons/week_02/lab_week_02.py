@@ -25,6 +25,9 @@
 # TODO ANSWER: replace each ... with the band you predict, in quotes,
 # for example "Family".
 
+# PREDICTIONS is a dictionary, which you'll meet properly in Lesson 009.
+# Each line pairs a question (left of the colon) with your answer
+# (right of the colon). Only replace the ... after each colon.
 PREDICTIONS = {
     0: ...,
     12: ...,

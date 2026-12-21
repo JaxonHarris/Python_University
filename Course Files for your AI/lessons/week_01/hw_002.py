@@ -19,7 +19,7 @@ first = "Mira"
 last = "Lane"
 # TODO
 
-# T4 — Print the quotient, floor quotient and remainder on separate lines.
+# T4 — Print x / y, then x // y, then the remainder x % y, each on its own line.
 x = 10
 y = 3
 # TODO
