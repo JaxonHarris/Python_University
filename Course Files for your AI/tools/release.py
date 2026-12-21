@@ -16,6 +16,7 @@ PUBLIC={'index.html','read.html','code.html','lessons/week_12/review.md','lesson
 PUBLIC.update('dashboard/'+name for name in 'index.html README.md study.svg desk.css course.js record.js desk.js docs.js home.css home.js reader.js code-files.js code.js progress.js'.split())
 PUBLIC.update('lessons/lesson_000/'+name for name in 'index.html hello.py practice.py lesson_000_printable.html'.split())
 PUBLIC.update(['lessons/lesson_001/index.html','lessons/lesson_001/lesson_001_printable.html'])
+PUBLIC.update('lessons/fun/'+p.name for p in sorted((ROOT/'lessons/fun').glob('*.py')))
 PUBLIC.update('lessons/stage_01/'+name for name in 'README.md project.md practice.md workload.py'.split())
 PRIVATE={'BUILD_AUDIT.md','BACKLOG.md','BUILD_STATE.json','HANDOFF.md','MISSION.md','PROFESSOR.md','instructor/keys/stage_01_keys.md','lessons/src/class_007.md'}
 PUBLIC.update('lessons/stage_01/'+name+'.md' for name in 'garden syntax expressions decisions iteration lists collections strings calls recovery modules'.split())
