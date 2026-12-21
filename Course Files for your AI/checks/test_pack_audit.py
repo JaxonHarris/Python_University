@@ -19,8 +19,14 @@ from checks.test_packs import EXAMPLES
 from checks.private_material import needs_private_material
 
 
+# Early lessons rewritten as deep-format sources (traces keep their trailing newline).
+DEEP_EARLY = [n for n in range(13) if (ROOT/f'lessons/src/class_{n:03}.md').exists()
+              and (ROOT/f'lessons/src/class_{n:03}.md').read_text().startswith('---\nformat: deep\n')]
+
 PINS = [
-    [],
+    [
+        "83e4f039f1065b53b4aed95a0705864a8583a76cdf3c0f44faa35e42df537b5d"
+    ],
     [
         "50e48f1f63d3b4d1cee647b71b0488a48bd0a6b42abed58ea1881d77f7810df8",
         "cc8abca8ee1573a349a74579367701205f343a2a6bd8d4ffdd865470b90d0f18",
@@ -34,16 +40,16 @@ PINS = [
         "c294f10b96937fcac8e72d08f24537fe8a914a1518c1524a2f4c93a1b9605160"
     ],
     [
-        "187a4b0a3b46f1dce4403da50b255145ae1b976d61b73ee4084c0ad373ad852a"
+        "12fc8f164db43b85bbcd0b95347e176fd67ce9198c7ba4046b9e0dcd8f090968"
     ],
     [
-        "8767fde526130e8c93121648dce2f9dc52c49ef46a51bbc27935778b4bc766d4"
+        "de0e5bceb272d214814ab13196777a6a9027957e62189c1a7c82847e38dd8670"
     ],
     [
         "2176752efcf3c9d32575c57309059479af5d13286fef5516197e8f7ad5514451"
     ],
     [
-        "433822889ebe7b5bb806f017098e2f1bcea09afb1f9c7fc63840a0ed0d9ee22b"
+        "100322ff1c2c73406c7c04c88964878094030b844efcab9966c90b6f50e4371a"
     ],
     [
         "649c92e6c766ac01b719000064f54b9982e553c7c1e2c2ab991224ae58ebe992"
@@ -58,7 +64,7 @@ PINS = [
         "836334049b025fdedffc11f1e5e113cfa4b2e12597ae0f053c29e0647df0e231"
     ],
     [
-        "9c32c3740afd28193d21960fe462a7bb1fd342173d693005afc69edec9a739b9"
+        "d3464959376c37eda20626ca5b47a9b1b21868d9db65d6eae8f833579e153fd2"
     ]
 ]
 
@@ -71,7 +77,15 @@ def classroom(n):
 @needs_private_material
 class CoursePacks(TestCase):
     def test_early_traces(self):
-        self.assertEqual(render(ROOT/'lessons/src/class_007.md'),COURSE_BAR.sub('',classroom(7).read_text()))
+        if 7 not in DEEP_EARLY:
+            self.assertEqual(render(ROOT/'lessons/src/class_007.md'),COURSE_BAR.sub('',classroom(7).read_text()))
+        from tools import study_lesson
+        rows={r['id']:r for r in study_lesson.read_schedule()}
+        rows['class-L000']=dict(rows['class-L001'],id='class-L000',item='L000 — Your first Python program')
+        for n in DEEP_EARLY:
+            src=ROOT/f'lessons/src/class_{n:03}.md'
+            if True:
+                self.assertEqual(study_lesson.render(src.read_text(),rows[f'class-L{n:03}']),COURSE_BAR.sub('',classroom(n).read_text()))
         for n,pins in enumerate(PINS):
             page = classroom(n).read_text()
             examples = re.findall(r'<textarea(?! id="(?:exit|recallAnswer)")[^>]*>(.*?)</textarea>',page,re.S)
@@ -95,7 +109,8 @@ class CoursePacks(TestCase):
                         out += "NameError: name 'm' is not defined\n"
                     else:
                         self.assertEqual(p.returncode,0,p.stderr)
-                    self.assertEqual(out,expected+'\n')
+                    # Pages rendered from lessons/src keep the trailing newline in the trace.
+                    self.assertEqual(out,expected if n in DEEP_EARLY else expected+'\n')
 
     def test_lesson_and_print_contract(self):
         self.assertEqual(set(EXAMPLES)|{18},set(range(13,148)))
@@ -109,7 +124,7 @@ class CoursePacks(TestCase):
                 sheet=path.with_name(f'lesson_{n:03}_printable.html').read_text()
                 self.assertNotRegex(sheet,r'<script|data-correct|<textarea')
                 self.assertIn('exit ticket',sheet.lower())
-                if n!=1:
+                if n!=1 or n in DEEP_EARLY:
                     self.assertEqual(sheet,printable(path,f'{n:03}'))
                 source=(ROOT/f'lessons/src/class_{n:03}.md').read_text() if n>=13 else ''
                 if n<13 or source.startswith('---\nformat: deep\n'):

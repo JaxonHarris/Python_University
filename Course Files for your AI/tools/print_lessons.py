@@ -93,8 +93,7 @@ if __name__=='__main__':
     from packs import PACKS
     for n in range(3*len(PACKS)+1):
         number=str(n).zfill(3)
-        if n==1:continue  # Original handout is already authored separately.
-        src=ROOT/'lessons'/('lesson_000/index.html' if n==0 else f'week_{(n-1)//3+1:02}/class_{number}.html')
+        src=ROOT/'lessons'/(f'lesson_{number}/index.html' if n<2 else f'week_{(n-1)//3+1:02}/class_{number}.html')
         body=printable(src,number)
         dest=src.parent/f'lesson_{number}_printable.html'
         if dest.exists() and dest.read_text()==body:continue

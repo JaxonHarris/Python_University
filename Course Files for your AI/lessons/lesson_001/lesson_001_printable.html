@@ -1,82 +1,147 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Lesson 001 — Printable handout</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python University · L001 handout</title>
 <style>
-  body{font-family:Georgia,serif;color:#111;max-width:760px;margin:0 auto;padding:24px;line-height:1.5}
-  h1{font-size:1.5rem}h2{font-size:1.15rem;border-bottom:1px solid #999;padding-bottom:4px;margin-top:1.4em}
-  pre{background:#f4f4f4;border:1px solid #ddd;padding:12px;white-space:pre-wrap}
-  .box{border:1px solid #999;padding:12px;margin:12px 0}
-  .line{border-bottom:1px solid #666;height:28px;margin:10px 0}
-  @media print{body{font-size:12pt}.no-print{display:none}}
-</style>
-</head>
-<body>
-<h1>Lesson 001 — print, strings &amp; integers</h1>
-<p><strong>Python University · Week 0 · Paper handout</strong> · 30 minutes · No computer required.</p>
-<p class="meta">Checked against the official Python tutorial: <em>An Interactive Introduction to Python</em>,
-Arithmetic Operators section. Check date: 2026-12-12.</p>
+@page{margin:17mm}
+body{color:#152e29;max-width:46rem;margin:auto;padding:1rem;font:12pt/1.42 Georgia,serif}
+h1,h2,h3{break-after:avoid;line-height:1.15}h2{margin-top:1.4em}
+header,small{font:10pt system-ui;color:#384944}
+header{padding-bottom:.6em;border-bottom:1px solid}
+p,li{orphans:3;widows:3}a{color:inherit;overflow-wrap:anywhere}
+pre,code{font:10pt/1.4 monospace;overflow-wrap:anywhere}
+pre{border-left:2px solid #698079;padding:.6em;white-space:pre-wrap}
+table{border-collapse:collapse;font-size:10pt}td,th{padding:5px;border:1px solid #84928e}
+tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
+.opt:before{content:'○  '}.write{height:6em;border-bottom:1px solid #84928e}
+@media print{body{margin:0;padding:0;max-width:none}}
+</style></head>
+<body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L001 &nbsp; / &nbsp; 30 minutes</header>
+<p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-<h2>Objectives</h2>
-<ul>
-<li>Explain what a <strong>string</strong> and an <strong>integer</strong> are, and why Python treats them differently.</li>
-<li>Use <code>print()</code> to show values and combine text and numbers safely.</li>
-<li>Convert between strings and integers with <code>int()</code> and <code>str()</code>.</li>
-<li>Run a small program that asks for input and does a little arithmetic.</li>
-</ul>
-
-<h2>Diagnostic (low-stakes, no grading)</h2>
-<div class="box">Circle one for each.
-<p>1. Have you written any Python since 2021? &nbsp; Recently / A little, long ago / Not since 2021 / Never</p>
-<p>2. How comfortable are you with variables and basic arithmetic? &nbsp; Very / Somewhat / Not at all</p>
-<p>3. Do you have a Python environment on this Mac right now? &nbsp; Yes / Not sure / No</p>
-</div>
-
-<h2>1 · What is a string?</h2>
-<p>A <strong>string</strong> is text written between quotes.</p>
+<div>
+  <p>Python University · Pack 1 · Lesson 001 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 001: print, strings and integers</h1>
+  <p><a href="../week_01/README.md">Pack readings and assignments</a> · <a href="lesson_001_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Dec 14, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 000 (running a program, comments and reading an error). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Say what a <strong>string</strong> and an <strong>integer</strong> are, and why Python treats them differently.</li>
+    <li>Use <code>print()</code> to show text and numbers.</li>
+    <li>Turn text into a number with <code>int()</code>, and a number into text with <code>str()</code>.</li>
+    <li>Write a small program that asks the user for two numbers and adds them.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> If you put quote marks around a number, like <code>"42"</code>, what do you think Python treats it as?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 20 minutes for the explanations, predictions and examples. Leave six minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>1 · Strings: text in quotes</h2>
+  <p>A <strong>string</strong> is a piece of text written inside quote marks. Single quotes and double quotes both work, as long as the opening and closing marks match:</p>
 <pre>"hello"
 'hello'
 "hello world"   # a space is just another character</pre>
-<p>Python does not know the difference between <code>"42"</code> (the text four-two) and <code>42</code> (the number).</p>
-
-<h2>2 · Why "4" + "2" is not 6</h2>
-<pre>"4" + "2"     # '42'  (text glued together — concatenation)
-4 + 2         # 6     (numbers added)</pre>
-<div class="box"><strong>Predict:</strong> What does <code>print("4" + "2")</code> show? &nbsp;
-Answer: ____________________</div>
-
-<h2>3 · Converting between the two</h2>
+  <p>A whole number with no quotes, like <code>42</code>, is an <strong>integer</strong>. Here's the key idea of this lesson: <code>"42"</code> (with quotes) is a string, two characters of text. <code>42</code> (no quotes) is a number. They look alike on screen, but Python treats them very differently.</p>
+  <p><strong>Try it.</strong> Predict all three lines, then check:</p>
+    <div>
+      <pre>print(&quot;hello&quot;)
+print(42)
+print(&quot;42&quot;)</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>print()</code> doesn't show quote marks, so the string <code>"42"</code> and the number <code>42</code> look the same in the output. The difference shows up when you do math with them.</p>
+    <div class="q">
+      <p>What does <code>print("2 + 2")</code> show?</p>
+      <span class="opt"><code>2 + 2</code>, the text exactly as written</span>
+      <span class="opt"><code>4</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>print(2 + 2)</code> show?</p>
+      <span class="opt"><code>2 + 2</code></span>
+      <span class="opt"><code>4</code></span>
+      
+    </div>
+  <h2>2 · Why <code>"4" + "2"</code> isn't 6</h2>
+  <p>With numbers, <code>+</code> adds. With strings, <code>+</code> glues the text together end to end. Gluing strings is called <strong>concatenation</strong>.</p>
+<pre>"4" + "2"     # gives '42'  (text glued together)
+4 + 2         # gives 6     (numbers added)</pre>
+    <div class="q">
+      <p>What does <code>print("4" + "2")</code> show?</p>
+      <span class="opt"><code>6</code></span>
+      <span class="opt"><code>42</code></span>
+      
+    </div>
+  <h2>3 · Converting between text and numbers</h2>
+  <p>Two built-in tools convert values. (Python calls tools like these <strong>functions</strong>: you write the name, then the value in brackets.)</p>
+  <ul>
+    <li><code>int(...)</code> turns a string of digits into an integer. <code>int</code> is short for integer.</li>
+    <li><code>str(...)</code> turns a number into a string. <code>str</code> is short for string.</li>
+  </ul>
 <pre>int("4") + int("2")   # 6
 str(4) + str(2)       # '42'
 str(4 + 2)            # '6'  (add first, then convert)</pre>
-
-<h2>4 · Your first real program</h2>
-<pre>first = input("First whole number: ")
-second = input("Second whole number: ")
+  <p><strong>Guided practice.</strong> This program prints <code>42</code>, but we want the number <code>6</code>. Predict what it prints now, check, and then change the last line so it prints <code>6</code>. (Hint: convert both values with <code>int()</code> before adding.)</p>
+    <div>
+      <pre>a = &quot;4&quot;
+b = &quot;2&quot;
+print(a + b)   # fix me: I want the number 6</pre>
+      <div> </div>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>str(4 + 2)</code> give?</p>
+      <span class="opt"><code>'42'</code></span>
+      <span class="opt"><code>'6'</code></span>
+      
+    </div>
+  <p><code>a = "4"</code> makes a <strong>variable</strong>: the name <code>a</code> now points to the string <code>"4"</code>. Lesson 003 covers variables in detail.</p>
+    <div class="q">
+      <p>Which line prints the number 6?</p>
+      <span class="opt"><code>print(a + b)</code></span>
+      <span class="opt"><code>print(str(a) + str(b))</code></span>
+      <span class="opt"><code>print(int(a) + int(b))</code></span>
+      
+    </div>
+  <h2>4 · Your first real program: asking the user</h2>
+  <p><code>input("...")</code> shows a question, waits for the user to type an answer, and gives back what they typed. In the dashboard, a box pops up for you to type into.</p>
+  <p><strong>One thing to know:</strong> <code>input()</code> <strong>always</strong> gives back a string, even if the user types digits.</p>
+  <p>This program asks for two whole numbers and is supposed to add them. It has a bug. For the example output, the user typed <code>4</code> and then <code>2</code>. (The example output shows only what the program prints.)</p>
+    <div>
+      <pre>first = input(&quot;First whole number: &quot;)
+second = input(&quot;Second whole number: &quot;)
 # TODO: turn both into integers, add them, and print the total.
 print(first + second)</pre>
-<div class="box"><strong>Task:</strong> Rewrite the last line so the program adds the two <em>numbers</em> instead of
-gluing the two <em>strings</em>. Write your corrected program below.
-<div class="line"></div><div class="line"></div><div class="line"></div>
+      <div> </div>
+      
+    </div>
+  <p>It printed <code>42</code> instead of <code>6</code>. Why? <code>first</code> and <code>second</code> are strings, so <code>+</code> glued them. Fix the last line using what you learned in Section 3, then run it again with <code>4</code> and <code>2</code>.</p>
+    <div class="q">
+      <p>The user types <code>10</code> and <code>5</code>. What does the buggy program print?</p>
+      <span class="opt"><code>15</code></span>
+      <span class="opt"><code>105</code></span>
+      
+    </div>
+  <p><strong>Independent practice</strong> Fix the program above so it prints the real total. Then test it with two other numbers, including one test where one of the numbers is <code>0</code>. Predict each answer before you run it.</p>
+  <h2>5 · Exit ticket</h2>
+  <p>In one or two sentences: <strong>Why does <code>"4" + "2"</code> give <code>"42"</code>, but <code>int("4") + int("2")</code> give <code>6</code>?</strong> Save your answer to <code>submissions/lesson_001_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>6 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): from the Python tutorial, <strong>3.1.1 Numbers</strong> and <strong>3.1.2 Text</strong> at <a href="https://docs.python.org/3/tutorial/introduction.html#text">docs.python.org/3/tutorial/introduction.html</a>. Lines starting with <code>&gt;&gt;&gt;</code> are explained in Lesson 002; for now, read <code>&gt;&gt;&gt;</code> as "type this".</p>
+  <p><strong>Homework (graded):</strong> HW-001. Write a program that asks for a person's name and age (as a whole number), then prints <code>Hello, NAME. In 5 years you will be AGE+5.</code> with the real name and the real age plus 5.</p>
+  <p><strong>Coming up:</strong> On Wed Dec 16, continue with <a href="../week_01/class_002.html">Lesson 002: types, math and your first error messages</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/introduction.html#text">Python Tutorial · Text</a></p>
 </div>
 
-<h2>5 · Exit ticket</h2>
-<div class="box">In one or two sentences: <strong>Why does <code>"4" + "2"</code> give <code>"42"</code> but
-<code>int("4") + int("2")</code> give <code>6</code>?</strong>
-<div class="line"></div><div class="line"></div>
-</div>
 
-<h2>6 · Assigned reading</h2>
-<p>Python tutorial, <em>An Interactive Introduction to Python</em> → <strong>Arithmetic Operators</strong> section
-(about 10 minutes): https://docs.python.org/3/tutorial/introduction.html</p>
-
-<h2>7 · Homework (graded) — HW-001</h2>
-<div class="box">Write a program that asks for a person's <strong>name</strong> and <strong>age</strong> (whole number),
-then prints: <code>Hello, NAME. In 5 years you will be AGE+5.</code>
-<br><strong>Submitted and passed.</strong> For review only.
-<br><em>No answers are provided on this handout.</em></div>
-
-<p class="no-print"><button onclick="window.print()">Print this handout</button></p>
-</body>
-</html>
+</body></html>

@@ -232,13 +232,14 @@ def deep_blocks(source):
 
 def deep_quiz(block,number):
     lines=block[8:-4].split('\n')
-    opts=[]
+    opts=[];why=''
     for line in lines[1:]:
+        if line.startswith('? '):why=f' data-why="{escape(line[2:].replace("`",""),quote=True)}"';continue
         if line[:2] not in ('- ','* '):raise ValueError(line)
         mark=' data-correct="1"' if line[0]=='*' else ''
         opts.append(f'      <span class="opt"{mark}>{rich(line[2:])}</span>')
     if sum('data-correct' in o for o in opts)!=1:raise ValueError('Expected one correct option: '+lines[0])
-    return (f'    <div class="q" data-q="q={number}">\n      <p>{rich(lines[0])}</p>\n'
+    return (f'    <div class="q" data-q="q={number}"{why}>\n      <p>{rich(lines[0])}</p>\n'
             +'\n'.join(opts)+'\n      <div class="feedback"></div>\n    </div>')
 
 
@@ -310,6 +311,7 @@ def render_deep(source,row):
     if not traces or exits!=1 or quizzes<6:
         raise ValueError('Expected a runbox, at least six predictions and one exit ticket')
     script=DEEP_SCRIPT.replace('NUMBER',number).replace('TRACES',json.dumps(traces).replace('</','<\\/'))
+    if any(' data-why="' in h for h in html):script+=WHY_SCRIPT
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -322,7 +324,7 @@ def render_deep(source,row):
 <div class="wrap">
   <p class="meta">Python University · Pack {(n-1)//3+1} · Lesson {number} · <span class="badge">30 min</span> <span class="badge">class {(n-1)%3+1} of 3</span></p>
   <h1>Lesson {number}: {escape(heading)}</h1>
-  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_{number}_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p><a href="{'README.md' if n>=2 else '../week_01/README.md'}">Pack readings and assignments</a> · <a href="lesson_{number}_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
   <p>{day}, 8:30–9:00 p.m. CT. Prerequisites: {rich(meta['prereq'])} <strong>Open-book. Predict first and trace each example.</strong></p>
 {chr(10).join(html)}
   <p class="meta">Further reading · <a href="{escape(url,quote=True)}">{escape(title)}</a></p>
@@ -400,6 +402,13 @@ RECALL_SCRIPT = """
 """
 
 
+# Pages whose quizzes carry a "? why" line show that reason after a correct pick.
+WHY_SCRIPT='''document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
+'''
+
 def recall_card(question, answer, checks):
     """A typed recall answer with a self-check: every pattern in checks must match."""
     for pattern in checks:re.compile(pattern)
@@ -417,9 +426,16 @@ if __name__=='__main__':
     from packs import PACKS
     for value in (sys.argv[1:] or range(13,3*len(PACKS)+1)):
         number=f'{int(value):03}'
-        row=next(r for r in read_schedule() if r['id']=='class-L'+number)
+        rows=read_schedule()
+        if number=='000':
+            # Lesson 000 is the unscheduled orientation before Lesson 001.
+            first=next(r for r in rows if r['id']=='class-L001')
+            row=dict(first,id='class-L000',item='L000 — Your first Python program')
+        else:
+            row=next(r for r in rows if r['id']=='class-L'+number)
         src=ROOT/'lessons/src'/f'class_{number}.md'
-        target=ROOT/'lessons'/f'week_{(int(number)-1)//3+1:02}'/f'class_{number}.html'
+        target=(ROOT/'lessons'/f'lesson_{number}'/'index.html' if int(number)<2 else
+                ROOT/'lessons'/f'week_{(int(number)-1)//3+1:02}'/f'class_{number}.html')
         content=render(src.read_text(),row)
         if target.exists() and target.read_text()==content:continue
         temp=target.with_suffix('.rendering')

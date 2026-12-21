@@ -20,163 +20,160 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
 <div>
-  <p>Python University · Week 4 · Lesson 010 · <span>30 min</span> <span>class 1 of 3</span></p>
-  <h1>Lesson 010: Reading Files — <code>open()</code> and the Line-by-Line Loop</h1>
-  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_010_printable.html">Print lesson</a></p>
-    <p>Thu Dec 31, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 007 (<code>while</code> loops), Lesson 008 (<code>for</code> loops, <code>range()</code>, <code>.split()</code>, <code>.strip()</code>), Lesson 009 (<code>break</code>/<code>continue</code>, dictionaries). <strong>Open-book. Predict first and trace each example.</strong>
-
-<strong>What you'll be able to do after this lesson</strong>
-</p><ul><li>Explain the difference between a <strong>file on disk</strong> and a <strong>list in memory</strong> — and why real programs read files instead of hard-coding data.</li><li>Open a text file with <code>open()</code> and read it <strong>line by line</strong> with a <code>for</code> loop.</li><li>Use <code>while</code> + <code>readline()</code> to read one line at a time, and recognize the end-of-file signal (<code>""</code>).</li><li>Clean up a line with <code>.strip()</code> and split it into fields with <code>.split()</code> — then process each line.</li><li>Close a file with <code>.close()</code>, and use the <code>with</code> block that closes it for you.</li></ul>
-
-
+  <p>Python University · Pack 4 · Lesson 010 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 010: Reading files with open()</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_010_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Dec 31, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 007 (<code>while</code> loops), Lesson 008 (<code>for</code> loops, <code>.strip()</code>), Lesson 009 (<code>.split()</code>, <code>break</code> / <code>continue</code>, dictionaries). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Explain the difference between a <strong>file</strong> saved on disk and a list in a running program, and why programs read data from files.</li>
+    <li>Open a text file with <code>open()</code> and read it line by line with a <code>for</code> loop.</li>
+    <li>Read one line at a time with <code>.readline()</code>, and spot the end of the file.</li>
+    <li>Tidy each line with <code>.strip()</code> and cut it into parts with <code>.split()</code>.</li>
+    <li>Close a file, or let a <code>with</code> block close it for you.</li>
+  </ul>
   <div>
-    <p><label><strong>Recall · 2 minutes</strong> How can you split a line into three fields?</label></p>
+    <p><label><strong>Recall · 2 minutes</strong> <code>d = {"a": 1}</code>. What does <code>d.get("z", 0)</code> give?</label></p>
     <div class="write"></div>
     
     
     
-  </div><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  </div>
+  <p>Use 20 minutes for the explanations, predictions and examples. Leave six minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
   
-
-    <h2>0 · The scenario: the Meridian shift roster file</h2>
-  <p>Back at <strong>Meridian Utilities</strong> — the fictional civilian security team that watches a regional water and power utility. All names, numbers, and events in this course are <strong>synthetic</strong> — invented for practice, and not based on any real incident.</p>
-  <p>In the Week 3 pack you processed the shift roster as a <strong>list of strings hard-coded inside the program</strong>. The problem: every time a shift changes — a new meter, a reassignment, a decommissioned sector — someone has to edit the <em>code</em> and re-ship the program. Real programs don't do that. They keep the data in a <strong>text file</strong> on disk, and the program <strong>reads the file at startup</strong>. Change the file, not the code.</p>
-  <p>Today's task is the <strong>roster file</strong>: a plain-text file, one entry per line, in this format:</p>
+  
+  <h2>0 · Today's project: the equipment file</h2>
+  <p>Back at the made-up water utility. Until now your data has been typed straight into the program, like <code>names = ["alice", "bob"]</code>. The problem: every time the data changes, someone has to edit the code. Real programs keep their data in a <strong>file</strong> instead, and read it when they start. Change the file, not the code.</p>
+  <p>Today's file lists the utility's equipment, one item per line:</p>
 <pre>meter 42, sector 7, online
 pump 11, sector 2, offline
 gate 3, sector 5, online</pre>
-  <p>Each line is <code>&lt;device&gt; &lt;number&gt;, &lt;sector&gt; &lt;number&gt;, &lt;status&gt;</code>. Today you'll learn to <strong>read that file line by line</strong>, clean each line, split it into fields, and act on each one — the same scan-and-report shape you built in Lesson 009, but with the data coming from a file instead of a list.</p>
-  <h2>1 · Files live on disk; your data lives in memory</h2>
-  <p>Two places to keep data, and the reason file I/O exists:</p>
+  <p>Each line has three parts separated by a comma and a space: the device, the sector (area) it's in, and whether it's online. You'll read the file line by line, split each line into its parts, and report on each one: the same loop-and-report shape as Lesson 009, but with the data coming from a file.</p>
+  <h2>1 · Files on disk, lists in memory</h2>
   <table>
-    <tr><th></th><th>File on disk</th><th>List in memory</th></tr>
-    <tr><td>Lives</td><td>on the hard drive, forever (until deleted)</td><td>only while the program is running</td></tr>
-    <tr><td>Who can see it</td><td>you, the program, and anything else with the path</td><td>only the running program</td></tr>
-    <tr><td>How you change it</td><td>edit the file — the program picks up the change next run</td><td>edit the code, re-ship the program</td></tr>
+    <tr><th></th><th>File on disk</th><th>List in a program</th></tr>
+    <tr><td>Where it lives</td><td>saved on the computer, until someone deletes it</td><td>in the computer's <strong>memory</strong>, only while the program runs</td></tr>
+    <tr><td>How you change it</td><td>edit the file; the program sees the change next time it runs</td><td>edit the code</td></tr>
   </table>
-  <p>A text file is just a <strong>sequence of lines</strong> separated by newlines — exactly what you get when you <code>.split("\n")</code> a string. The difference: a file is <em>on disk</em>, so the program must <strong>open</strong> it to read it, and <strong>close</strong> it when done. Today's one rule: <em>open, loop over the lines, close.</em></p>
+  <p>A <strong>text file</strong> is just lines of text, one after another. To use one, a program <strong>opens</strong> it, reads it, and <strong>closes</strong> it when it's done.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p>Where does the data in a list live, and where does the data in a file live?</p>
-      <span class="opt">Both in the hard drive</span>
-      <span class="opt">List: in memory, gone when the program ends. File: on disk, persists between runs.</span>
+      <p>Where does a list's data live, and where does a file's data live?</p>
+      <span class="opt">Both on the disk</span>
+      <span class="opt">List: in memory, gone when the program ends. File: on disk, kept between runs.</span>
       <span class="opt">Both in memory, in different variables</span>
       
     </div>
     <div class="q">
-      <p>Why would a team keep the roster in a file instead of hard-coding it in the program?</p>
+      <p>Why keep the equipment list in a file instead of typing it into the program?</p>
       <span class="opt">Files are faster than lists</span>
-      <span class="opt">The data can change (new meters, reassignments) without editing and re-shipping the code</span>
       <span class="opt">Lists can't hold strings</span>
+      <span class="opt">The data can change without anyone editing the code</span>
       
     </div>
-  <h2>2 · <code>open()</code>: getting a file object</h2>
-  <p>The built-in <code>open()</code> function opens a file on disk and hands back a <strong>file object</strong> — something you can read from (and later, write to). The most common form for reading text:</p>
+  <h2>2 · <code>open()</code>: connecting to a file</h2>
+  <p>The built-in <code>open()</code> function connects your program to a file and gives back a <strong>file object</strong>: something you can read from.</p>
 <pre>roster = open("roster.txt")</pre>
-  <p>That's it — no mode argument needed for reading text; <code>open()</code> defaults to read mode. Two facts to hold: <strong>(a)</strong> <code>open()</code> does <em>not</em> read the file's contents into your program — it opens a connection to the file, and you pull data out of it with the methods below; <strong>(b)</strong> when you're done you call <code>.close()</code> to release the connection (Section 5). The three ways to pull text out of a file object:</p>
+  <p><code>"roster.txt"</code> is the file's name. <code>open()</code> doesn't read anything yet. It just opens the connection. You then pull text out with one of these:</p>
   <table>
-    <tr><th>Method</th><th>Does</th><th>Result</th></tr>
-    <tr><td><code>f.read()</code></td><td>reads <strong>everything</strong> left in the file</td><td>one big string, newlines included</td></tr>
-    <tr><td><code>f.readline()</code></td><td>reads <strong>one line</strong> (newline included)</td><td>one string; <code>""</code> (empty string) at end of file</td></tr>
-    <tr><td><code>for line in f:</code></td><td>iterates <strong>line by line</strong></td><td>each pass, <code>line</code> is the next line</td></tr>
+    <tr><th>How</th><th>What it does</th><th>What you get</th></tr>
+    <tr><td><code>f.read()</code></td><td>reads the whole file</td><td>one big string</td></tr>
+    <tr><td><code>f.readline()</code></td><td>reads the next line</td><td>one string, ending in a newline; <code>""</code> when there's nothing left</td></tr>
+    <tr><td><code>for line in f:</code></td><td>loops over the lines</td><td>each pass, <code>line</code> is the next line</td></tr>
   </table>
-  <p>Notice the end-of-file signal: <code>readline()</code> returns the <strong>empty string <code>""</code></strong> when there are no more lines. That one fact is the whole engine of the <code>while</code> loop in Section 3.</p>
+  <p>A <strong>newline</strong> is the invisible character at the end of each line that starts a new line. Python writes it as <code>\n</code>.</p>
+  <p>The key fact: when <code>.readline()</code> reaches the end of the file, it gives back <code>""</code>, the empty string. That's how a loop knows to stop.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p><code>f = open("roster.txt")</code> — what does <code>f</code> hold right after this line?</p>
+      <p><code>f = open("roster.txt")</code>. What does <code>f</code> point to right after this line?</p>
       <span class="opt">The file's text as one string</span>
-      <span class="opt">A file object — a connection to the file, not its contents yet</span>
+      <span class="opt">A file object: a connection to the file, not its text yet</span>
       <span class="opt">A list of the file's lines</span>
       
     </div>
     <div class="q">
-      <p><code>f.readline()</code> on a file with 3 lines, called for the 4th time — what does it return?</p>
+      <p>A file has 3 lines. You call <code>f.readline()</code> a fourth time. What do you get?</p>
       <span class="opt">An error</span>
       <span class="opt">The last line again</span>
-      <span class="opt">The empty string <code>""</code> — the end-of-file signal</span>
+      <span class="opt">The empty string <code>""</code></span>
       
     </div>
-  <h2>3 · The <code>while</code> + <code>readline()</code> pattern</h2>
-  <p>Now the loop you built in Lesson 007 meets the file object. <code>while</code> asks <em>"is the condition true?"</em> before every pass; <code>readline()</code> gives us <em>one line</em>, or <code>""</code> at the end. Combine them and you have a loop that reads exactly as many lines as the file has — no counting, no <code>len()</code>:</p>
+  <h2>3 · Reading with <code>while</code> and <code>.readline()</code></h2>
+  <p>Here's the <code>while</code> loop from Lesson 007 reading a file one line at a time:</p>
 <pre>roster = open("roster.txt")
 line = roster.readline()
 while line != "":
     print(line.strip())
     line = roster.readline()
 roster.close()</pre>
-  <p>Trace it by hand: each pass prints the current line, then <strong>reads the next one at the bottom of the loop</strong>. The pass that reads <code>""</code> is the one that stops the loop — the condition is checked <em>before</em> the body, so the empty line is never printed. The order matters: <strong>read, check, process, read again</strong>. (The <code>.strip()</code> here removes the trailing newline that <code>readline()</code> keeps.)</p>
+  <p>Read the first line. While it isn't empty: print it, then read the next one. When <code>.readline()</code> gives <code>""</code>, the condition is <code>False</code> and the loop ends. <code>.strip()</code> removes the newline at the end of each line, and <code>.close()</code> ends the connection to the file.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p><code>line = f.readline()</code> then <code>while line != "": print(line); line = f.readline()</code> on a 3-line file — how many lines print?</p>
-      <span class="opt">2 — the last one is lost</span>
-      <span class="opt">3 — every real line prints; the <code>""</code> read is what stops the loop</span>
-      <span class="opt">4 — including the empty string</span>
+      <p>On a 3-line file, how many lines does that loop print?</p>
+      <span class="opt">2</span>
+      <span class="opt">3</span>
+      <span class="opt">4</span>
       
     </div>
     <div class="q">
-      <p>What if you forget the <code>line = f.readline()</code> at the bottom of the loop? (The file has 3 lines.)</p>
+      <p>What if you forget the <code>line = roster.readline()</code> at the bottom of the loop?</p>
       <span class="opt">It prints the first line once, then stops</span>
-      <span class="opt">Infinite loop — <code>line</code> never changes, so <code>line != ""</code> stays true forever</span>
-      <span class="opt">An error, because <code>line</code> is undefined</span>
+      <span class="opt">It loops forever printing the first line</span>
+      <span class="opt">An error, because <code>line</code> doesn't exist</span>
       
     </div>
     <div class="q">
-      <p><code>readline()</code> on a line containing <code>gate 3, sector 5, online</code> — what exactly does it return?</p>
-      <span class="opt"><code>gate 3, sector 5, online</code> — no newline</span>
-      <span class="opt"><code>"gate 3, sector 5, online\n"</code> — the trailing newline is included</span>
+      <p>The file's line is <code>gate 3, sector 5, online</code>. What exactly does <code>.readline()</code> give back?</p>
+      <span class="opt"><code>"gate 3, sector 5, online"</code> with no newline</span>
+      <span class="opt"><code>"gate 3, sector 5, online\n"</code>, with the newline at the end</span>
       <span class="opt">A list of the line's words</span>
       
     </div>
-  <h2>4 · <code>for line in f:</code> — the cleaner way</h2>
-  <p>Python gives the file object a <strong>for loop</strong> directly. The same scan, without the manual read-and-check dance:</p>
+  <h2>4 · The easier way: <code>for line in f</code></h2>
+  <p>A <code>for</code> loop can go straight through a file, one line per pass. Same result, less to get wrong:</p>
 <pre>roster = open("roster.txt")
 for line in roster:
     print(line.strip())
 roster.close()</pre>
-  <p>Same result, less to get wrong: <code>for</code> handles the <code>readline()</code> and the end-of-file test for you. Which do you use? <strong><code>for line in f</code> is the default</strong> — reach for it every time. <strong><code>while</code> + <code>readline()</code></strong> is the tool for when you need to <em>peek or stop mid-stream</em> — for example, stop the moment you find a specific line, or read only when some outside condition says so. (You already know the search shape from Lesson 009's <code>break</code> — today it just operates on a file instead of a list.)</p>
-  <p>And the processing part: each line is a string, so the string methods from Lesson 008 apply. <code>line.strip()</code> removes the trailing newline; <code>line.split(",")</code> splits the roster line into its three fields; <code>.strip()</code> each field to clean the spaces around them:</p>
+  <p>Use <code>for line in f</code> by default. Use <code>while</code> with <code>.readline()</code> only when you need to decide line by line whether to keep reading.</p>
+  <p>Each line is a string, so the string methods you know all work. Cut a line into its three parts like this:</p>
 <pre>for line in roster:
     device, sector, status = line.strip().split(", ")
     print(device, sector, status)</pre>
-  <p>That <code>device, sector, status = ...</code> line is <strong>unpacking</strong>: one string, split into 3 pieces, assigned to 3 names in one step. It works because <code>.split(", ")</code> returns a 3-item list, and Python hands each item to the next name on the left.</p>
+  <p><code>line.strip().split(", ")</code> gives a list of 3 strings. <code>device, sector, status = ...</code> hands them out to three names in one go: first item to <code>device</code>, second to <code>sector</code>, third to <code>status</code>. This is called <strong>unpacking</strong>. The number of names must match the number of pieces.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p><code>line = "meter 42, sector 7, online\n"</code> then <code>parts = line.strip().split(", ")</code> — what is <code>parts</code>?</p>
+      <p><code>line = "meter 42, sector 7, online\n"</code>, then <code>parts = line.strip().split(", ")</code>. What is <code>parts</code>?</p>
+      <span class="opt"><code>["meter 42", "sector 7", "online\n"]</code></span>
       <span class="opt"><code>["meter 42", "sector 7", "online"]</code></span>
-      <span class="opt"><code>["meter 42", "sector 7", "online"]</code> — <code>.strip()</code> first removes the newline, then <code>.split(", ")</code> cuts on comma-space</span>
-      <span class="opt"><code>["meter 42", "sector 7", "online\n"]</code> — the newline survives</span>
+      <span class="opt"><code>"meter 42 sector 7 online"</code></span>
       
     </div>
     <div class="q">
-      <p><code>a, b, c = "x, y, z".split(", ")</code> — what is <code>b</code>?</p>
+      <p><code>a, b, c = "x, y, z".split(", ")</code>. What is <code>b</code>?</p>
+      <span class="opt"><code>"y"</code></span>
       <span class="opt"><code>"x"</code></span>
-      <span class="opt"><code>"y"</code> — the second item of the split goes to the second name</span>
-      <span class="opt"><code>"x, y, z"</code> — unpacking doesn't split</span>
+      <span class="opt"><code>"x, y, z"</code></span>
       
     </div>
-  <h2>5 · <code>close()</code> and the <code>with</code> block</h2>
-  <p>Every open file is a connection your program is holding. Two ways to release it:</p>
-<pre>roster = open("roster.txt")
-for line in roster:
-    print(line.strip())
-roster.close()</pre>
-  <p>…or the <strong><code>with</strong> block</strong>, which closes the file automatically when the block ends — even if the code inside raises an error:</p>
+  <h2>5 · <code>with</code>: closing files for you</h2>
+  <p>Forgetting <code>.close()</code> is a classic beginner bug. A <code>with</code> block closes the file automatically when the block ends, even if an error happens inside it:</p>
 <pre>with open("roster.txt") as roster:
     for line in roster:
         print(line.strip())
 # roster is closed here, automatically</pre>
-  <p>Both are correct. <strong><code>with</code> is the habit to form</strong>: it's one fewer line to forget, and forgetting <code>.close()</code> is the classic beginner file bug. The rule for this week: <em>every <code>open()</code> gets a <code>with</code>.</em></p>
-  <p><strong>Predict.</strong></p>
+  <p>Read it as "with this file open, call it <code>roster</code>, and do the indented lines". Make it a habit: <strong>every <code>open()</code> goes in a <code>with</code></strong>.</p>
     <div class="q">
-      <p><code>with open("roster.txt") as f: ...</code> — when does <code>f</code> get closed?</p>
-      <span class="opt">Never — I must call <code>f.close()</code> myself</span>
-      <span class="opt">Automatically, when execution leaves the <code>with</code> block (including on errors)</span>
-      <span class="opt">When the program calls <code>exit()</code></span>
+      <p><code>with open("roster.txt") as f:</code> and an indented block. When is <code>f</code> closed?</p>
+      <span class="opt">Never, unless you call <code>f.close()</code> yourself</span>
+      <span class="opt">Automatically, as soon as the indented block ends</span>
+      <span class="opt">When the computer restarts</span>
       
     </div>
-  <h2>6 · The Meridian roster report (in-browser: pasted file content)</h2>
-  <p>One honest note before we run: <strong>this example does not read your disk</strong> — a web page can't reach files on your machine. So to demo file reading in-browser, we fake the file with a string holding its content, then <code>.split("\n")</code> it into lines — exactly the shape of what <code>open()</code> + <code>for line in f</code> would hand you, line by line, newlines included. On your own computer, the same loop runs against the real file with <code>open()</code> (that's the homework and the lab).</p>
-  <p>Write a program that: (1) "reads" the roster below line by line; (2) strips and splits each line into <code>device, sector, status</code>; (3) prints <code>OFFLINE:</code> plus the line for any <code>offline</code> entry, and the plain line for everything else; (4) counts the offline entries and prints a summary. (In the real file version, steps 1 and 4 would use <code>open()</code> and a running counter.)</p>
+  <h2>6 · The equipment report</h2>
+  <p>So that everyone sees the same output, this example puts the file's text straight into the program as a string, then splits it into lines with <code>.split("\n")</code>. That gives the same lines a <code>for</code> loop over the real file would. Text inside three quote marks (<code>"""</code>) can run over several lines. In the homework and lab you'll use <code>open()</code> on a real file.</p>
+  <p>The program prints each line, adds <code>OFFLINE:</code> in front of any offline equipment, and counts the offline items.</p>
     <div>
       <pre># Worked example — Meridian roster report
 # In the browser we simulate the file with a string (a real file on disk
@@ -198,26 +195,18 @@ print(&quot;total offline:&quot;, offline)</pre>
       <div> </div>
       
     </div>
-  <p><em>Expected output: <code>meter 42, sector 7, online</code>, <code>OFFLINE: pump 11, sector 2, offline</code>, <code>gate 3, sector 5, online</code>, <code>OFFLINE: pump 8, sector 2, offline</code>, <code>valve 15, sector 9, online</code>, then <code>total offline: 2</code>. The offline entries get the <code>OFFLINE:</code> prefix; the rest print as-is; the counter tallies them.</em></p>
-  <h2>7 · <code>while</code> and <code>for</code> over a file, one last time</h2>
-  <p>Two loops, one job. <strong><code>for line in f</code></strong> is the default: simple, can't be made to run too long or too few times — it runs exactly once per line. Use it whenever you just want to process every line. <strong><code>while</code> + <code>readline()</code></strong> is the tool for <em>control</em>: you decide <em>when</em> to read the next line, so you can stop early on a match (your <code>break</code> skill from Lesson 009), read conditionally, or react to what you just read before deciding to continue. The shared facts: a line keeps its trailing <code>\n</code> (use <code>.strip()</code>); end of file is the <code>""</code> read; and every <code>open()</code> gets a <code>with</code> block. The shape you'll reuse all week: <em>open (with), loop over lines, strip + split, act on each, close (automatic).</em></p>
-  <p><strong>Independent practice</strong> From memory, write a context-managed loop reading a fictional roster. Trace its result on an empty file and a single offline device.</p>
-  <h2>8 · Exit ticket</h2>
-  <p>In two or three sentences: <strong>When would you choose <code>while</code> + <code>readline()</code> over <code>for line in f</code> for reading a file? And why does every <code>open()</code> deserve a <code>with</code> block?</strong> Save your answer to <code>submissions/lesson_010_exit.txt</code>.
-
-    <h2>9 · Before next class</h2>
+  <p><strong>Independent practice</strong> Write a <code>with</code> block that reads an equipment file and prints only the offline lines, from memory. Then trace it twice on paper: once for an empty file (what prints?) and once for a file with one offline pump.</p>
+  <h2>7 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>When would you pick <code>while</code> with <code>.readline()</code> over <code>for line in f</code>? Why should every <code>open()</code> go in a <code>with</code> block?</strong> Save your answer to <code>submissions/lesson_010_exit.txt</code>.</p>
   <div>
-  <p><strong>Reading</strong> (free, official, about 20–30 minutes): from the Python tutorial at <a href="https://docs.python.org/3/tutorial/">docs.python.org/3/tutorial/</a> —</p>
-    <ul>
-      <li><strong>Chapter 7, "Input and Output"</strong> — <a href="https://docs.python.org/3/tutorial/inputoutput.html">inputoutput.html</a>: section <strong>7.2</strong>, "Reading and Writing Files" (<code>open()</code>, <code>.read()</code>, <code>.readline()</code>, <code>for</code> over a file, <code>with</code> blocks) and section <strong>7.2.1</strong>, "Methods of File Objects". Pairs with Sections 2–5.</li>
-      <li><strong>Chapter 4, "More Control Flow Tools"</strong> — <a href="https://docs.python.org/3/tutorial/controlflow.html">controlflow.html</a>: skim section <strong>4.2</strong>, "The <code>for</code> Statement" — compare iterating over a list with iterating over a file’s lines. Pairs with Sections 3–4.</li>
-    </ul>
-  <p><strong>Due dates</strong> · Today’s disk exercise is optional practice. The graded assignment is <a href="hw_007.py">HW-007</a> after Lesson 012, due Tue Jan 12 at 11:59 p.m. CT. Complete the Week 4 lab on <strong>Sat Jan 16</strong>, then take the quiz that same day. Next class (Mon Jan 4): Week 4, class 2 — writing files and building data up as you read.</p>
     <div class="write"></div>
     
   </div>
+  <h2>8 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 20 minutes): from the Python tutorial, <strong>7.2 Reading and Writing Files</strong> and <strong>7.2.1 Methods of File Objects</strong> at <a href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files">docs.python.org/3/tutorial/inputoutput.html</a>.</p>
+  <p><strong>Coming up:</strong> On Mon Jan 4, continue with <a href="class_011.html">Lesson 011</a>. HW-007 comes after Lesson 012, due <strong>Tue Jan 12, 11:59 p.m. CT</strong>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files">Python Tutorial · Reading and Writing Files</a></p>
 </div>
-
 
 
 </body></html>
