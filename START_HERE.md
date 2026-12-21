@@ -5,23 +5,23 @@
 The desk runs locally. Export your session before closing it and keep the JSON download privately.
 
 You completed L001 and passed HW-001, and L002 is behind you. Lesson 003
-starts today, Saturday, Dec 19, 2026, as a make-up class. After that, classes
-run every weekday. If you fall behind, open the earliest item you haven't
+starts today, Monday, Dec 21, 2026. After that, classes run every
+weekday. If you fall behind, open the earliest item you haven't
 finished; missed slots shift forward and never get compressed.
 
 | Date | What to open |
 |---|---|
-| Sat Dec 19 | [L003 · Variables and assignment](lessons/week_01/class_003.html) |
-| Mon Dec 21 | [L004 · Decisions](lessons/week_02/class_004.html) and [HW-002](lessons/week_01/hw_002.py), due 11:59 p.m. CT |
-| Tue Dec 22 | [L005 · Comparisons and boolean logic](lessons/week_02/class_005.html) |
-| Wed Dec 23 | [L006 · Input validation](lessons/week_02/class_006.html) |
-| Thu Dec 24 | [L007 · while loops and lists](lessons/week_03/class_007.html) |
+| Mon Dec 21 | [L003 · Variables and assignment](lessons/week_01/class_003.html) |
+| Tue Dec 22 | [L004 · Decisions](lessons/week_02/class_004.html) and [HW-002](lessons/week_01/hw_002.py), due 11:59 p.m. CT |
+| Wed Dec 23 | [L005 · Comparisons and boolean logic](lessons/week_02/class_005.html) |
+| Thu Dec 24 | [L006 · Input validation](lessons/week_02/class_006.html) |
 | Sat Dec 26 | [Week 1 converter lab](lessons/week_01/lab_week_01.py), then [timed quiz](lessons/week_01/quiz_week_01.html) |
-| Mon Dec 28 | [L008 · for loops, range() and string methods](lessons/week_03/class_008.html) and [HW-003](lessons/week_02/hw_003.py), due 11:59 p.m. CT |
-| Tue Dec 29 | [L009 · break, continue and dictionaries](lessons/week_03/class_009.html) |
-| Wed Dec 30 | [L010 · Reading files](lessons/week_04/class_010.html) |
-| Thu Dec 31 | [L011 · Writing files](lessons/week_04/class_011.html) and [HW-004](lessons/week_03/hw_004.py), due 11:59 p.m. CT |
+| Mon Dec 28 | [L007 · while loops and lists](lessons/week_03/class_007.html) |
+| Tue Dec 29 | [L008 · for loops, range() and string methods](lessons/week_03/class_008.html) and [HW-003](lessons/week_02/hw_003.py), due 11:59 p.m. CT |
+| Wed Dec 30 | [L009 · break, continue and dictionaries](lessons/week_03/class_009.html) |
+| Thu Dec 31 | [L010 · Reading files](lessons/week_04/class_010.html) |
 | Sat Jan 2 | [Week 2 lab](lessons/week_02/lab_week_02.py), then [timed quiz](lessons/week_02/quiz_week_02.html) |
+| Mon Jan 4 | [L011 · Writing files](lessons/week_04/class_011.html) and [HW-004](lessons/week_03/hw_004.py), due 11:59 p.m. CT |
 
 Classes run 8:30 to 9:00 p.m. Central. Start the timer when you're ready.
 For each prediction, write down what you expect before you run the example.
@@ -131,7 +131,7 @@ quiz when listed. Sundays are clear.
 The optional [calendar export](calendar/course.ics) is a snapshot. Preview
 it in a separate calendar and check for duplicates if you imported an older
 version. Flexible Saturday entries leave your day free on the calendar.
-Classes run through July 19, 2027. Saturday labs and quizzes continue through December 4. Check the CSV for revisions.
+Classes run through July 20, 2027. Saturday labs and quizzes continue through December 4. Check the CSV for revisions.
 
 ## Ground rules
 

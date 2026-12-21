@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Mon May 10 | [L100 · Compare demand with capacity](class_100.html) | [Print](lesson_100_printable.html) | [sum](https://docs.python.org/3.12/library/functions.html#sum) |
-| Tue May 11 | [L101 · Trace a waiting line](class_101.html) | [Print](lesson_101_printable.html) | [deque objects](https://docs.python.org/3.12/library/collections.html#collections.deque) |
-| Wed May 12 | [L102 · Choose an overflow policy](class_102.html) | [Print](lesson_102_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
+| Tue May 11 | [L100 · Compare demand with capacity](class_100.html) | [Print](lesson_100_printable.html) | [sum](https://docs.python.org/3.12/library/functions.html#sum) |
+| Wed May 12 | [L101 · Trace a waiting line](class_101.html) | [Print](lesson_101_printable.html) | [deque objects](https://docs.python.org/3.12/library/collections.html#collections.deque) |
+| Thu May 13 | [L102 · Choose an overflow policy](class_102.html) | [Print](lesson_102_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
 
 ## Simulation agreement
 
@@ -24,7 +24,7 @@ At each tick, serve older requests first, then admit arrivals in listed order un
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu May 13 by 11:59 p.m. CT | [HW-037 · Backlog trace](hw_037.py) | 30 minutes, open-book |
+| Fri May 14 by 11:59 p.m. CT | [HW-037 · Backlog trace](hw_037.py) | 30 minutes, open-book |
 | Sat Aug 21 | [Lab · Meridian queue limits](lab_week_34.py) | Flexible 60–90 minutes, open-book |
 | Sat Aug 21 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_34.html) ([paper copy](quiz_week_34.md)) | 30 minutes, timed, closed-book |
 

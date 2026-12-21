@@ -1,6 +1,6 @@
 # Week 2 Pack — Decisions, boolean logic & input validation
 
-**Pack dates** — Mon Dec 21 through Sat Jan 2, 2027. Classes meet weekdays
+**Pack dates** — Tue Dec 22 through Sat Jan 2, 2027. Classes meet weekdays
 from 8:30–9:00 p.m. CT, including Thu Dec 24. Fri Dec 25 and Sundays are clear.
 
 **Goal by Saturday** — write a working `if`/`elif`/`else` chain, combine conditions
@@ -11,9 +11,9 @@ decision chain by hand.
 
 | Class | Day | Lesson | File |
 |---|---|---|---|
-| 1 | Mon Dec 21 | Lesson 004 — Decisions with `if` / `elif` / `else` | [`class_004.html`](class_004.html) |
-| 2 | Tue Dec 22 | Lesson 005 — Comparisons & boolean logic | [`class_005.html`](class_005.html) |
-| 3 | Wed Dec 23 | Lesson 006 — Input validation | [`class_006.html`](class_006.html) |
+| 1 | Tue Dec 22 | Lesson 004 — Decisions with `if` / `elif` / `else` | [`class_004.html`](class_004.html) |
+| 2 | Wed Dec 23 | Lesson 005 — Comparisons & boolean logic | [`class_005.html`](class_005.html) |
+| 3 | Thu Dec 24 | Lesson 006 — Input validation | [`class_006.html`](class_006.html) |
 
 Each class is 30 minutes, timed, and ends with an exit ticket you save to
 `submissions/lesson_00X_exit.txt`.
@@ -38,7 +38,7 @@ their own; the links are for checking your understanding against the source.
 
 | Item | Due | Time | Notes |
 |---|---|---|---|
-| HW-003 | Mon Dec 28, 11:59 p.m. CT | 30 min | [`hw_003.py`](hw_003.py) — conditions, boolean logic & validation. |
+| HW-003 | Tue Dec 29, 11:59 p.m. CT | 30 min | [`hw_003.py`](hw_003.py) — conditions, boolean logic & validation. |
 | Weekend Lab | Sat Jan 2 | 60–90 min, flexible | [`lab_week_02.py`](lab_week_02.py) — Build a "movie rating" program with a validated age input. |
 | Week 2 Quiz | Sat Jan 2 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_02.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_02.md). |
 

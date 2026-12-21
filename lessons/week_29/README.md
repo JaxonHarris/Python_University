@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Mon Apr 19 | [L085 · Protect shared work](class_085.html) | [Print](lesson_085_printable.html) | [Queue operations](https://docs.python.org/3.12/library/queue.html#queue.Queue.get_nowait) |
-| Tue Apr 20 | [L086 · Move results between processes](class_086.html) | [Print](lesson_086_printable.html) | [Pipes and queues](https://docs.python.org/3.12/library/multiprocessing.html#pipes-and-queues) |
-| Wed Apr 21 | [L087 · Limit concurrent tasks](class_087.html) | [Print](lesson_087_printable.html) | [Running tasks concurrently](https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather) |
+| Tue Apr 20 | [L085 · Protect shared work](class_085.html) | [Print](lesson_085_printable.html) | [Queue operations](https://docs.python.org/3.12/library/queue.html#queue.Queue.get_nowait) |
+| Wed Apr 21 | [L086 · Move results between processes](class_086.html) | [Print](lesson_086_printable.html) | [Pipes and queues](https://docs.python.org/3.12/library/multiprocessing.html#pipes-and-queues) |
+| Thu Apr 22 | [L087 · Limit concurrent tasks](class_087.html) | [Print](lesson_087_printable.html) | [Running tasks concurrently](https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather) |
 
 ## L086 · A real process boundary
 
@@ -72,7 +72,7 @@ Additional reading checked Dec 17, 2026. See [threading and the GIL](https://doc
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu Apr 22 by 11:59 p.m. CT | [HW-032 · Batch result reconciliation](hw_032.py) | 30 minutes, open-book |
+| Fri Apr 23 by 11:59 p.m. CT | [HW-032 · Batch result reconciliation](hw_032.py) | 30 minutes, open-book |
 | Sat Jul 17 | [Lab · Meridian branch status desk](lab_week_29.py) | Flexible 60–90 minutes, open-book |
 | Sat Jul 17 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_29.html) ([paper copy](quiz_week_29.md)) | 30 minutes, timed, closed-book |
 

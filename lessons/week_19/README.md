@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Mon Mar 8 | [L055 · Style and useful docstrings](class_055.html) | [Print](lesson_055_printable.html) | [Documentation strings](https://docs.python.org/3/tutorial/controlflow.html#documentation-strings) |
-| Tue Mar 9 | [L056 · Linting with syntax trees](class_056.html) | [Print](lesson_056_printable.html) | [ast.get_docstring](https://docs.python.org/3/library/ast.html#ast.get_docstring) |
-| Wed Mar 10 | [L057 · Statement and branch coverage](class_057.html) | [Print](lesson_057_printable.html) | [trace](https://docs.python.org/3/library/trace.html) |
+| Tue Mar 9 | [L055 · Style and useful docstrings](class_055.html) | [Print](lesson_055_printable.html) | [Documentation strings](https://docs.python.org/3/tutorial/controlflow.html#documentation-strings) |
+| Wed Mar 10 | [L056 · Linting with syntax trees](class_056.html) | [Print](lesson_056_printable.html) | [ast.get_docstring](https://docs.python.org/3/library/ast.html#ast.get_docstring) |
+| Thu Mar 11 | [L057 · Statement and branch coverage](class_057.html) | [Print](lesson_057_printable.html) | [trace](https://docs.python.org/3/library/trace.html) |
 
 For L055 review [PEP 8](https://peps.python.org/pep-0008/) and [PEP 257](https://peps.python.org/pep-0257/). For L057 see the [branch coverage example](https://coverage.readthedocs.io/en/latest/branch.html). No installation is needed.
 
@@ -22,7 +22,7 @@ For L055 review [PEP 8](https://peps.python.org/pep-0008/) and [PEP 257](https:/
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu Mar 11 by 11:59 p.m. CT | [HW-022 · Routing slip review](hw_022.py) | 30 minutes, open-book |
+| Fri Mar 12 by 11:59 p.m. CT | [HW-022 · Routing slip review](hw_022.py) | 30 minutes, open-book |
 | Sat May 1 | [Lab · Shelf helper review](lab_week_19.py) | Flexible 60–90 minutes, open-book |
 | Sat May 1 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_19.html) ([paper copy](quiz_week_19.md)) | 30 minutes, timed, closed-book |
 

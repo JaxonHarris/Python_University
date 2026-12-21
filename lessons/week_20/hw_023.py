@@ -1,5 +1,5 @@
 """HW-023 · Read-only catalog · 30 minutes, open-book
-Due Tue Mar 16, 2027 by 11:59 p.m. CT.
+Due Wed Mar 17, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_023/hw_023.py with test results in comments.
 Simulate requests using ordinary strings and synthetic dictionaries.
 No sockets, web server, files or external services.

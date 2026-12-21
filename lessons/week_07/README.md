@@ -20,9 +20,9 @@ you can reveal or save as a `.py` file.
 
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Jan 13 | [L019 · Linear search](class_019.html) | [Print](lesson_019_printable.html) | [More on Lists · list.index](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists) |
-| Thu Jan 14 | [L020 · Binary search](class_020.html) | [Print](lesson_020_printable.html) | [Searching Sorted Lists](https://docs.python.org/3/library/bisect.html#searching-sorted-lists) |
-| Fri Jan 15 | [L021 · Probe counts and Big O](class_021.html) | [Print](lesson_021_printable.html) | [Performance Notes](https://docs.python.org/3/library/bisect.html#performance-notes) |
+| Thu Jan 14 | [L019 · Linear search](class_019.html) | [Print](lesson_019_printable.html) | [More on Lists · list.index](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists) |
+| Fri Jan 15 | [L020 · Binary search](class_020.html) | [Print](lesson_020_printable.html) | [Searching Sorted Lists](https://docs.python.org/3/library/bisect.html#searching-sorted-lists) |
+| Tue Jan 19 | [L021 · Probe counts and Big O](class_021.html) | [Print](lesson_021_printable.html) | [Performance Notes](https://docs.python.org/3/library/bisect.html#performance-notes) |
 
 Allow 5–10 minutes per reading outside class. References checked Dec 16,
 2026. The standard library uses insertion positions in its bisect examples.
@@ -33,7 +33,7 @@ Our practice functions return an index or -1. No imports are needed.
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue Jan 19 by 11:59 p.m. CT | [HW-010 · First and last scans](hw_010.py) | Open-book, 30 minutes |
+| Wed Jan 20 by 11:59 p.m. CT | [HW-010 · First and last scans](hw_010.py) | Open-book, 30 minutes |
 | Sat Feb 6 | [Lab · Catalog lookup study](lab_week_07.py) | Open-book, flexible 60–90 minutes |
 | Sat Feb 6 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_07.html) ([paper copy](quiz_week_07.md)) | Closed-book, timed, 30 minutes |
 

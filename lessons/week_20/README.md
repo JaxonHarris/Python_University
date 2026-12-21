@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Thu Mar 11 | [L058 · HTTP methods and resources](class_058.html) | [Print](lesson_058_printable.html) | [HTTPStatus](https://docs.python.org/3/library/http.html#http.HTTPStatus) |
-| Fri Mar 12 | [L059 · JSON contracts and state](class_059.html) | [Print](lesson_059_printable.html) | [json.loads](https://docs.python.org/3/library/json.html#json.loads) |
-| Mon Mar 15 | [L060 · Log records and handlers](class_060.html) | [Print](lesson_060_printable.html) | [Logger propagation](https://docs.python.org/3/library/logging.html#logging.Logger.propagate) |
+| Fri Mar 12 | [L058 · HTTP methods and resources](class_058.html) | [Print](lesson_058_printable.html) | [HTTPStatus](https://docs.python.org/3/library/http.html#http.HTTPStatus) |
+| Mon Mar 15 | [L059 · JSON contracts and state](class_059.html) | [Print](lesson_059_printable.html) | [json.loads](https://docs.python.org/3/library/json.html#json.loads) |
+| Tue Mar 16 | [L060 · Log records and handlers](class_060.html) | [Print](lesson_060_printable.html) | [Logger propagation](https://docs.python.org/3/library/logging.html#logging.Logger.propagate) |
 
 Check [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.6) for the Allow field and [assertLogs](https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertLogs) for event testing. No live service is needed.
 
@@ -22,7 +22,7 @@ Check [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue Mar 16 by 11:59 p.m. CT | [HW-023 · Read-only catalog](hw_023.py) | 30 minutes, open-book |
+| Wed Mar 17 by 11:59 p.m. CT | [HW-023 · Read-only catalog](hw_023.py) | 30 minutes, open-book |
 | Sat May 8 | [Lab · Meridian stock updates](lab_week_20.py) | Flexible 60–90 minutes, open-book |
 | Sat May 8 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_20.html) ([paper copy](quiz_week_20.md)) | 30 minutes, timed, closed-book |
 

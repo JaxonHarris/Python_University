@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Thu May 13 | [L103 · Count the right requests](class_103.html) | [Print](lesson_103_printable.html) | [Enumerating items](https://docs.python.org/3.12/library/functions.html#enumerate) |
-| Fri May 14 | [L104 · Compute an error budget](class_104.html) | [Print](lesson_104_printable.html) | [Floor division](https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations) |
-| Mon May 17 | [L105 · Decide with incomplete evidence](class_105.html) | [Print](lesson_105_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
+| Fri May 14 | [L103 · Count the right requests](class_103.html) | [Print](lesson_103_printable.html) | [Enumerating items](https://docs.python.org/3.12/library/functions.html#enumerate) |
+| Mon May 17 | [L104 · Compute an error budget](class_104.html) | [Print](lesson_104_printable.html) | [Floor division](https://docs.python.org/3.12/reference/expressions.html#binary-arithmetic-operations) |
+| Tue May 18 | [L105 · Decide with incomplete evidence](class_105.html) | [Print](lesson_105_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
 
 ## Evidence rules
 
@@ -24,7 +24,7 @@ Treat the objective and decision policy as fictional internal choices. Use uniqu
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue May 18 by 11:59 p.m. CT | [HW-038 · Budget arithmetic](hw_038.py) | 30 minutes, open-book |
+| Wed May 19 by 11:59 p.m. CT | [HW-038 · Budget arithmetic](hw_038.py) | 30 minutes, open-book |
 | Sat Aug 28 | [Lab · Meridian readiness review](lab_week_35.py) | Flexible 60–90 minutes, open-book |
 | Sat Aug 28 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_35.html) ([paper copy](quiz_week_35.md)) | 30 minutes, timed, closed-book |
 

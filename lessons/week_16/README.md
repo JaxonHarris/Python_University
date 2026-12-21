@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Tue Feb 23 | [L046 · Building classes with type](class_046.html) | [Print](lesson_046_printable.html) | [Built-in type](https://docs.python.org/3/library/functions.html#type) |
-| Wed Feb 24 | [L047 · Cooperative subclass hooks](class_047.html) | [Print](lesson_047_printable.html) | [object.__init_subclass__](https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__) |
-| Thu Feb 25 | [L048 · Metaclasses and class keywords](class_048.html) | [Print](lesson_048_printable.html) | [Creating the class object](https://docs.python.org/3/reference/datamodel.html#creating-the-class-object) |
+| Wed Feb 24 | [L046 · Building classes with type](class_046.html) | [Print](lesson_046_printable.html) | [Built-in type](https://docs.python.org/3/library/functions.html#type) |
+| Thu Feb 25 | [L047 · Cooperative subclass hooks](class_047.html) | [Print](lesson_047_printable.html) | [object.__init_subclass__](https://docs.python.org/3/reference/datamodel.html#object.__init_subclass__) |
+| Fri Feb 26 | [L048 · Metaclasses and class keywords](class_048.html) | [Print](lesson_048_printable.html) | [Creating the class object](https://docs.python.org/3/reference/datamodel.html#creating-the-class-object) |
 
 Review the [Python FAQ on functions defined in loops](https://docs.python.org/3/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result) for L046.
 
@@ -22,7 +22,7 @@ Review the [Python FAQ on functions defined in loops](https://docs.python.org/3/
 
 | When | Task | Conditions |
 |---|---|---|
-| Fri Feb 26 by 11:59 p.m. CT | [HW-019 · Branch label factory](hw_019.py) | 30 minutes, open-book |
+| Mon Mar 1 by 11:59 p.m. CT | [HW-019 · Branch label factory](hw_019.py) | 30 minutes, open-book |
 | Sat Apr 10 | [Lab · Meridian card registry](lab_week_16.py) | Flexible 60–90 minutes, open-book |
 | Sat Apr 10 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_16.html) ([paper copy](quiz_week_16.md)) | 30 minutes, timed, closed-book |
 

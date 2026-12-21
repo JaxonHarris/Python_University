@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Tue Apr 6 | [L076 · Check an interface contract](class_076.html) | [Print](lesson_076_printable.html) | [Runtime-checkable protocols](https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable) |
-| Wed Apr 7 | [L077 · Trace cooperative methods](class_077.html) | [Print](lesson_077_printable.html) | [Built-in super](https://docs.python.org/3.12/library/functions.html#super) |
-| Thu Apr 8 | [L078 · Register and build a formatter](class_078.html) | [Print](lesson_078_printable.html) | [Subclass hooks](https://docs.python.org/3.12/reference/datamodel.html#object.__init_subclass__) |
+| Wed Apr 7 | [L076 · Check an interface contract](class_076.html) | [Print](lesson_076_printable.html) | [Runtime-checkable protocols](https://docs.python.org/3.12/library/typing.html#typing.runtime_checkable) |
+| Thu Apr 8 | [L077 · Trace cooperative methods](class_077.html) | [Print](lesson_077_printable.html) | [Built-in super](https://docs.python.org/3.12/library/functions.html#super) |
+| Fri Apr 9 | [L078 · Register and build a formatter](class_078.html) | [Print](lesson_078_printable.html) | [Subclass hooks](https://docs.python.org/3.12/reference/datamodel.html#object.__init_subclass__) |
 
 ## Choose a small extension point
 
@@ -28,7 +28,7 @@ Read [ABC registration](https://docs.python.org/3.12/library/abc.html#abc.ABCMet
 
 | When | Task | Conditions |
 |---|---|---|
-| Fri Apr 9 by 11:59 p.m. CT | [HW-029 · Receipt chain](hw_029.py) | 30 minutes, open-book |
+| Mon Apr 12 by 11:59 p.m. CT | [HW-029 · Receipt chain](hw_029.py) | 30 minutes, open-book |
 | Sat Jun 26 | [Lab · Meridian formatter factory](lab_week_26.py) | Flexible 60–90 minutes, open-book |
 | Sat Jun 26 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_26.html) ([paper copy](quiz_week_26.md)) | 30 minutes, timed, closed-book |
 

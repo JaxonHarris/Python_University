@@ -675,7 +675,7 @@ assert batch(Partner(),[False,-1,"0",0,0])==(["Partner 0","Partner 0"],3)
 
     def test_spawned_subtotal(self):
         code, = reviewed(ROOT/'lessons/week_29/README.md',
-                         'd0f30ad23d8a39adac63aa47126a3f9d7ea9c88e5fcf598debc7594e29a50b07')
+                         'f79165a6d9d040388c8bffca66a6bce2afe572c0078663d8bc2d0906ec9abd2a')
         with TemporaryDirectory(dir=ROOT) as folder:
             script = ROOT / folder / "branch_worker.py"
             script.write_text(code)

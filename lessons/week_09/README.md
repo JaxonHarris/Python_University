@@ -12,15 +12,15 @@ you can reveal or save as a `.py` file.
 
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Fri Jan 22 | [L025 · Classes and instances](class_025.html) | [Print](lesson_025_printable.html) | [Class Objects](https://docs.python.org/3/tutorial/classes.html#class-objects) |
-| Mon Jan 25 | [L026 · Methods and state changes](class_026.html) | [Print](lesson_026_printable.html) | [Method Objects](https://docs.python.org/3/tutorial/classes.html#method-objects) |
-| Tue Jan 26 | [L027 · Independent histories](class_027.html) | [Print](lesson_027_printable.html) | [Class and Instance Variables](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables) |
+| Mon Jan 25 | [L025 · Classes and instances](class_025.html) | [Print](lesson_025_printable.html) | [Class Objects](https://docs.python.org/3/tutorial/classes.html#class-objects) |
+| Tue Jan 26 | [L026 · Methods and state changes](class_026.html) | [Print](lesson_026_printable.html) | [Method Objects](https://docs.python.org/3/tutorial/classes.html#method-objects) |
+| Wed Jan 27 | [L027 · Independent histories](class_027.html) | [Print](lesson_027_printable.html) | [Class and Instance Variables](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables) |
 
 ## Work to submit
 
 | When | Task | Conditions |
 |---|---|---|
-| Wed Jan 27 by 11:59 p.m. CT | [HW-012 · Room reservations](hw_012.py) | 30 minutes, open-book |
+| Thu Jan 28 by 11:59 p.m. CT | [HW-012 · Room reservations](hw_012.py) | 30 minutes, open-book |
 | Sat Feb 20 | [Lab · Device desk](lab_week_09.py) | Flexible 60–90 minutes, open-book |
 | Sat Feb 20 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_09.html) ([paper copy](quiz_week_09.md)) | 30 minutes, timed, closed-book |
 

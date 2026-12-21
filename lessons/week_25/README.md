@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Thu Apr 1 | [L073 · One record for print and scan](class_073.html) | [Print](lesson_073_printable.html) | [Object slots](https://docs.python.org/3.12/reference/datamodel.html#object.__slots__) |
-| Fri Apr 2 | [L074 · Follow a name through its scopes](class_074.html) | [Print](lesson_074_printable.html) | [Resolution of names](https://docs.python.org/3.12/reference/executionmodel.html#resolution-of-names) |
-| Mon Apr 5 | [L075 · Design a lazy module interface](class_075.html) | [Print](lesson_075_printable.html) | [Customizing module attribute access](https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access) |
+| Fri Apr 2 | [L073 · One record for print and scan](class_073.html) | [Print](lesson_073_printable.html) | [Object slots](https://docs.python.org/3.12/reference/datamodel.html#object.__slots__) |
+| Mon Apr 5 | [L074 · Follow a name through its scopes](class_074.html) | [Print](lesson_074_printable.html) | [Resolution of names](https://docs.python.org/3.12/reference/executionmodel.html#resolution-of-names) |
+| Tue Apr 6 | [L075 · Design a lazy module interface](class_075.html) | [Print](lesson_075_printable.html) | [Customizing module attribute access](https://docs.python.org/3.12/reference/datamodel.html#customizing-module-attribute-access) |
 
 ## Plan the interface
 
@@ -28,7 +28,7 @@ In the reference on packages, look for the example of wildcard imports. For real
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue Apr 6 by 11:59 p.m. CT | [HW-028 · Shelf label protocol](hw_028.py) | 30 minutes, open-book |
+| Wed Apr 7 by 11:59 p.m. CT | [HW-028 · Shelf label protocol](hw_028.py) | 30 minutes, open-book |
 | Sat Jun 12 | [Lab · Meridian branch modules](lab_week_25.py) | Flexible 60–90 minutes, open-book |
 | Sat Jun 12 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_25.html) ([paper copy](quiz_week_25.md)) | 30 minutes, timed, closed-book |
 

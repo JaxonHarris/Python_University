@@ -1,5 +1,5 @@
 """HW-020 · Catalog code checks · 30 minutes, open-book
-Due Wed Mar 3, 2027 by 11:59 p.m. CT.
+Due Thu Mar 4, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_020/hw_020.py with test results in comments.
 Use fictional catalog identifiers and standard-library Python only.
 """

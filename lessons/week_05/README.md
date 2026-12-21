@@ -21,9 +21,9 @@ you can reveal or save as a `.py` file.
 
 | January 2027 | Lesson | Paper copy | Python Tutorial |
 |---|---|---|---|
-| Tue Jan 5 | [L013 · List aliases and shallow copies](class_013.html) | [Print](lesson_013_printable.html) | [More on Lists](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists) |
-| Wed Jan 6 | [L014 · Tuples and unpacking](class_014.html) | [Print](lesson_014_printable.html) | [Tuples and Sequences](https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences) |
-| Thu Jan 7 | [L015 · Sets and membership](class_015.html) | [Print](lesson_015_printable.html) | [Sets](https://docs.python.org/3/tutorial/datastructures.html#sets) |
+| Wed Jan 6 | [L013 · List aliases and shallow copies](class_013.html) | [Print](lesson_013_printable.html) | [More on Lists](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists) |
+| Thu Jan 7 | [L014 · Tuples and unpacking](class_014.html) | [Print](lesson_014_printable.html) | [Tuples and Sequences](https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences) |
+| Fri Jan 8 | [L015 · Sets and membership](class_015.html) | [Print](lesson_015_printable.html) | [Sets](https://docs.python.org/3/tutorial/datastructures.html#sets) |
 
 Allow 5–10 minutes of reading per lesson outside class. References checked
 Dec 16, 2026. Each lesson includes an offline explanation and practice.
@@ -33,7 +33,7 @@ Save each exit ticket in your own working folder.
 
 | When | Activity | Conditions |
 |---|---|---|
-| Fri Jan 8 by 11:59 p.m. CT | [HW-008 · Branch returns](hw_008.py) | 30 minutes, open-book |
+| Mon Jan 11 by 11:59 p.m. CT | [HW-008 · Branch returns](hw_008.py) | 30 minutes, open-book |
 | Sat Jan 23 | [Lab · Meridian inventory reconciliation](lab_week_05.py) | Flexible 60–90 minutes, open-book |
 | Sat Jan 23 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_05.html) ([paper copy](quiz_week_05.md)) | 30 minutes, timed, closed-book |
 

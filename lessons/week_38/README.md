@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed May 26 | [L112 · Detect a change in outcomes](class_112.html) | [Print](lesson_112_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
-| Thu May 27 | [L113 · Build a timeline from events](class_113.html) | [Print](lesson_113_printable.html) | [Key functions](https://docs.python.org/3.12/howto/sorting.html#key-functions) |
-| Fri May 28 | [L114 · Verify a mitigation](class_114.html) | [Print](lesson_114_printable.html) | [all](https://docs.python.org/3.12/library/functions.html#all) |
+| Thu May 27 | [L112 · Detect a change in outcomes](class_112.html) | [Print](lesson_112_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
+| Fri May 28 | [L113 · Build a timeline from events](class_113.html) | [Print](lesson_113_printable.html) | [Key functions](https://docs.python.org/3.12/howto/sorting.html#key-functions) |
+| Tue Jun 1 | [L114 · Verify a mitigation](class_114.html) | [Print](lesson_114_printable.html) | [all](https://docs.python.org/3.12/library/functions.html#all) |
 
 ## Incident notebook
 
@@ -24,7 +24,7 @@ Keep four columns for observations, hypotheses, actions and checks. Use only syn
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue Jun 1 by 11:59 p.m. CT | [HW-041 · Reader outcome counts](hw_041.py) | 30 minutes, open-book |
+| Wed Jun 2 by 11:59 p.m. CT | [HW-041 · Reader outcome counts](hw_041.py) | 30 minutes, open-book |
 | Sat Sep 18 | [Lab · Meridian incident timeline](lab_week_38.py) | Flexible 60–90 minutes, open-book |
 | Sat Sep 18 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_38.html) ([paper copy](quiz_week_38.md)) | 30 minutes, timed, closed-book |
 

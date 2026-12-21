@@ -1,5 +1,5 @@
 """HW-019 · Branch label factory · 30 minutes, open-book
-Due Fri Feb 26, 2027 by 11:59 p.m. CT.
+Due Mon Mar 1, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_019/hw_019.py with test results in comments.
 Use fictional data. No source generation or execution from strings.
 """

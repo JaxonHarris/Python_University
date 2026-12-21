@@ -1,4 +1,4 @@
-# HW-010 | First and last scans | Tue Jan 19, 2027 by 11:59 p.m. CT
+# HW-010 | First and last scans | Wed Jan 20, 2027 by 11:59 p.m. CT
 # Open-book, 30 minutes. Use a copy and keep scan order unchanged.
 # Inputs are synthetic integer IDs. One probe inspects one list position.
 scans = [42, 17, 42, 8, 23]

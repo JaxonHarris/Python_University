@@ -1,5 +1,5 @@
 """HW-025 · Shared renderer choices · 30 minutes, open-book
-Due Wed Mar 24, 2027 by 11:59 p.m. CT.
+Due Thu Mar 25, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_025/hw_025.py with tests and reasoning in comments.
 Work only with the fictional tuples. No package tools or installs.
 
