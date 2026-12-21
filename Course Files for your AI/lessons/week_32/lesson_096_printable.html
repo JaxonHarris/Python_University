@@ -47,21 +47,21 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   <p>For the same Bay snapshot, the old feed reports <strong>one</strong> free desk and the candidate reports <strong>nine</strong>. Both signs say <em>space</em>. Which comparison from Lesson 095 finds the disagreement? Comparing the normalized counts: <code>Snapshot(1) == Snapshot(9)</code> is <code>False</code>, even though the labels match.</p>
   <p>Today you'll pair up observations from the two feeds, detect incomplete evidence, and decide whether Meridian should switch.</p>
   <h2>1 · Compare like with like</h2>
-  <p>In a <strong>shadow comparison</strong>, the current path still supplies the public result. The candidate computes its result only for comparison, and never updates the sign. In this lesson you <strong>replay</strong> synthetic inputs, so nothing live is involved. A live shadow path would need its own review: it costs computing time, it reads real data, and it might write somewhere by accident.</p>
+  <p>In a <strong>shadow comparison</strong>, the current path still supplies the public result. The candidate computes its result only for comparison, and never updates the sign. In this lesson you <strong>replay</strong> made-up inputs, so nothing live is involved. A live shadow path would need its own review: it costs computing time, it reads real data, and it might write somewhere by accident.</p>
   <p>Each <strong>snapshot ID</strong> here uniquely identifies one branch at one observation time. Compare normalized counts only when the IDs match. The branch name by itself is too weak: a second visit to Bay an hour later can legitimately show a different count, and pairing it with the first visit would report a false disagreement.</p>
   <p>Agree on what <strong>stops</strong> the change before you look at any results: for example, "any missing snapshot or any changed count blocks the switch". Deciding afterwards invites explaining away the evidence you don't like.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Why pair observations by snapshot ID rather than by branch name?</p>
+      <span class="opt">Two visits to the same branch can have different counts</span>
       <span class="opt">Branch names might be misspelled</span>
-      <span class="opt">Two visits to the same branch can have different counts, so the name doesn't identify one observation</span>
       <span class="opt">IDs sort faster than names</span>
       
     </div>
     <div class="q">
       <p>During a shadow comparison, which path updates the public sign?</p>
-      <span class="opt">The current path; the candidate's result is only compared</span>
       <span class="opt">The candidate, so its errors are visible</span>
+      <span class="opt">The current path; the candidate's result is only compared</span>
       <span class="opt">Both, alternately</span>
       
     </div>
@@ -86,15 +86,15 @@ print(differences)</pre>
     <div class="q">
       <p>Without <code>strict=True</code>, what would the code above print?</p>
       <span class="opt"><code>incomplete comparison</code> and then <code>['B']</code></span>
-      <span class="opt">Only <code>['B']</code>: plain <code>zip</code> stops quietly at the shorter list</span>
       <span class="opt"><code>['B', 'C']</code></span>
+      <span class="opt">Only <code>['B']</code></span>
       
     </div>
     <div class="q">
       <p>Two feeds have equal lengths but reversed order. Does <code>strict=True</code> match observations by ID?</p>
+      <span class="opt">No: it pairs by position and checks only length, so check IDs or index by ID</span>
       <span class="opt">Yes: <code>strict</code> sorts both inputs first</span>
       <span class="opt">Yes: <code>strict</code> raises if the IDs differ</span>
-      <span class="opt">No: it pairs by position and checks only length, so check IDs or index by ID</span>
       
     </div>
   <h2>3 · Design an order-independent check</h2>
@@ -159,7 +159,7 @@ print(ready(old, new), report(expected, new))</pre>
       <p>All replay counts agree between the two feeds. Why keep an independent expected result?</p>
       <span class="opt">To make the replay run faster</span>
       <span class="opt">Because equal dictionaries might still have different orders</span>
-      <span class="opt">Both converters could share a mistaken assumption, so agreement doesn't prove correctness</span>
+      <span class="opt">Both converters could share a mistaken assumption</span>
       
     </div>
   <table>

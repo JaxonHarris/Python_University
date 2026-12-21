@@ -32,15 +32,16 @@ The first parameter, named `self` by convention, refers to the new device being 
 
 ```quiz
 In `first = Device("M1")`, who supplies the value of `self`?
-* Python: it's the new device being set up
+* Python
 - You do, with `"M1"`
 - The name `first`
+? It's the new device being set up.
 ```
 
 ```quiz
 Inside `__init__`, what does `self.tag = tag` do?
-* Saves the parameter's value as an attribute on this device
 - Compares the attribute with the parameter
+* Saves the parameter's value as an attribute on this device
 - Makes a second device
 ```
 
@@ -64,9 +65,9 @@ Draw two boxes, one for each call to `Device`, with an arrow from each name, as 
 
 ```quiz
 How many `Device` objects exist after the code above runs?
-* 2, one for each call to `Device`
 - 1, because there's only one class
 - 3
+* 2, one for each call to `Device`
 ```
 
 ```quiz
@@ -86,16 +87,16 @@ Now, in a fresh run, write `desk = Device("M2")` instead. That's a **call** to t
 
 ```quiz
 After `desk = second` and `desk.available = False`, what does `print(second.available)` show?
-* `False`: `desk` and `second` name the same device
 - `True`: `desk` is a copy
+* `False`: `desk` and `second` name the same device
 - `AttributeError`
 ```
 
 ```quiz
 After `desk = Device("M2")` and `desk.available = False`, what does `print(second.available)` show?
-* `True`: `desk` is a new device that happens to share a tag
 - `False`: the tags match, so it's the same device
 - `M2`
+* `True`: `desk` is a new device that happens to share a tag
 ```
 
 ## 4 · Worked example: a second name or a second device?
@@ -140,9 +141,10 @@ Now add `print(first.color)` as the last line, and predict what happens before y
 
 ```quiz
 After `a = Device("M3")` and then `b = a`, how many `Device` objects are there?
-* 1: `b = a` draws a second arrow, not a second box
+* 1
 - 2, one for each name
 - 0, until an attribute changes
+? `b = a` draws a second arrow, not a second box.
 ```
 
 | Term | Example | Meaning |

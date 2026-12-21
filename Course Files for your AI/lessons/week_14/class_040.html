@@ -89,11 +89,11 @@
   <p>An <strong>abstract base class</strong> describes a family of related classes. Inherit from <code>ABC</code>, from the <code>abc</code> module, and put <code>@abstractmethod</code> directly above each method that every concrete member must supply. A line that begins with <code>@</code> is a <strong>decorator</strong>; here, it marks the method below it as abstract when Python defines the class.</p>
   <p>The class definition itself succeeds. What fails is <strong>constructing an instance</strong> of a class that still has an abstract method. A subclass that doesn't supply the method stays abstract too, and a finished implementation can also be inherited from an intermediate class.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="A class with an abstract method can&#x27;t be instantiated.">
       <p><code>Report</code> has an abstract <code>render</code>. What does <code>Report()</code> do?</p>
-      <span class="opt" data-correct="1">Raises <code>TypeError</code>: a class with an abstract method can't be instantiated</span>
       <span class="opt">Creates a report whose <code>render</code> returns <code>None</code></span>
       <span class="opt">Raises <code>AttributeError</code></span>
+      <span class="opt" data-correct="1">Raises <code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -124,33 +124,33 @@ print(Receipt().render(3))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>When does <code>Draft</code>'s mistake show up?</p>
-      <span class="opt" data-correct="1">When <code>Draft()</code> is constructed</span>
       <span class="opt">When <code>class Draft(Report):</code> is defined</span>
+      <span class="opt" data-correct="1">When <code>Draft()</code> is constructed</span>
       <span class="opt">Only when <code>render</code> is called</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p><code>class Slip(Receipt): pass</code>. What does <code>Slip().render(2)</code> return?</p>
-      <span class="opt" data-correct="1"><code>'Loans 2'</code>, inherited from <code>Receipt</code></span>
       <span class="opt"><code>TypeError</code>, because <code>Slip</code> defines nothing</span>
       <span class="opt"><code>None</code></span>
+      <span class="opt" data-correct="1"><code>'Loans 2'</code>, inherited from <code>Receipt</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Find the limit</h2>
   <p>In a practice copy, replace the whole <code>Receipt.render</code> method with <code>def render(self): return "ready"</code>, and put construction and the call on separate lines. Predict which line fails.</p>
   <p>Construction works, because the abstract name now has a concrete replacement: the check only looks at <strong>names</strong>. Then passing 3 raises <code>TypeError</code>, because the replacement accepts no count. A separate type checker could flag this incompatible override before the program runs; the abstract base can't.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The abstract name has a concrete replacement.">
       <p>With <code>def render(self): return "ready"</code>, what does <code>Receipt()</code> do?</p>
-      <span class="opt" data-correct="1">Succeeds: the abstract name has a concrete replacement</span>
+      <span class="opt" data-correct="1">Succeeds</span>
       <span class="opt">Raises <code>TypeError</code> straight away</span>
       <span class="opt">Raises <code>AttributeError</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The method accepts no count.">
       <p>Then what does <code>.render(3)</code> do on that receipt?</p>
-      <span class="opt" data-correct="1">Raises <code>TypeError</code>: the method accepts no count</span>
       <span class="opt">Returns <code>'ready'</code></span>
+      <span class="opt" data-correct="1">Raises <code>TypeError</code></span>
       <span class="opt">Returns <code>'Loans 3'</code></span>
       <div class="feedback"></div>
     </div>
@@ -195,9 +195,9 @@ for kind in [Forgot, WrongShape, Receipt]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p><code>class Middle(Report)</code> supplies <code>render</code>, and <code>class Last(Middle): pass</code>. What does <code>Last()</code> do?</p>
-      <span class="opt" data-correct="1">Succeeds: <code>Last</code> inherits a concrete <code>render</code> from <code>Middle</code></span>
       <span class="opt">Raises <code>TypeError</code>, because <code>Last</code> defines nothing</span>
       <span class="opt">Raises <code>AttributeError</code></span>
+      <span class="opt" data-correct="1">Succeeds: <code>Last</code> inherits a concrete <code>render</code> from <code>Middle</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -314,6 +314,10 @@ for kind in [Forgot, WrongShape, Receipt]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -38,16 +38,16 @@ A rule about exactly 168 elapsed hours would need a different representation: po
 
 ```quiz
 Creation is June 1 and day zero. When does a seven-day review first become due?
-* June 8: seven calendar days after June 1, and the boundary is inclusive
 - June 7: June 1 is day one
+* June 8: seven calendar days after June 1, and the boundary is inclusive
 - June 9: the full seventh day must pass first
 ```
 
 ```quiz
 A record created on June 1 is copied into a snapshot on June 5. Under today's rule, when is the snapshot's copy due for review?
-* June 8: the copy keeps the original creation date
 - June 12: seven days after the snapshot
 - Never: snapshots are outside the rule
+* June 8: the copy keeps the original creation date
 ```
 
 ## 2 · Cross a calendar boundary
@@ -79,9 +79,10 @@ What does `date(2027, 2, 27) + timedelta(days=2)` give? 2027 is not a leap year.
 
 ```quiz
 With `today > due` instead of `today >= due`, what does the loop print?
-* `False`, `False`, `True`: the due date itself no longer qualifies
 - `False`, `True`, `True`, as before
+* `False`, `False`, `True`
 - `True`, `True`, `True`
+? The due date itself no longer qualifies.
 ```
 
 ## 3 · Find the policy gaps
@@ -94,9 +95,10 @@ Ask each owner three questions: which event starts the clock, which unit the per
 
 ```quiz
 Today is a record's due date. What does that establish?
-* The record is due for review; the owner still decides what, if anything, to do
 - The record must be deleted today
 - The record has already been reviewed
+* The record is due for review
+? The owner still decides what, if anything, to do.
 ```
 
 ```quiz
@@ -156,8 +158,8 @@ Now add a copy made on June 5 from the June 1 record. Predict what `review_due(d
 
 ```quiz
 Why does `review_due` check `type(period) is not int` instead of `isinstance(period, int)`?
-* So that `True` and `False` are refused, since `bool` is a subclass of `int`
 - Because `isinstance` does not work with integers
+* So that `True` and `False` are refused, since `bool` is a subclass of `int`
 - So that `7.0` is accepted
 ```
 

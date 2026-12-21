@@ -120,20 +120,20 @@
 
 print(staffing_note(300, 340))
 print(staffing_note(300, 300))</pre>
-  <p>The first line is <code>Short by 40 staff minutes this week.</code> The helper reports the shortfall as a positive magnitude, using <code>-gap</code>, so the reader never has to parse "remaining minus 40." The second line is <code>0 staff minutes remain this week.</code></p>
+  <p>The first line is <code>Short by 40 staff minutes this week.</code> The helper reports the shortfall as a positive number, using <code>-gap</code>, so the reader never has to parse "remaining minus 40." The second line is <code>0 staff minutes remain this week.</code></p>
   <p>Zero is a policy question, not a math question. A director who requires spare capacity may pause even at equality, because zero headroom leaves no margin for unexpected work. If your rule treats equality as acceptable, name that policy explicitly in the note.</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>staffing_note(300, 250)</code> return?</p>
+      <span class="opt" data-correct="1"><code>50 staff minutes remain this week.</code></span>
       <span class="opt"><code>Short by 50 staff minutes this week.</code></span>
       <span class="opt"><code>-50 staff minutes remain this week.</code></span>
-      <span class="opt" data-correct="1"><code>50 staff minutes remain this week.</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>Without the <code>-</code> in <code>{-gap}</code>, what would <code>staffing_note(300, 340)</code> return?</p>
-      <span class="opt" data-correct="1"><code>Short by -40 staff minutes this week.</code></span>
       <span class="opt"><code>Short by 40 staff minutes this week.</code></span>
+      <span class="opt" data-correct="1"><code>Short by -40 staff minutes this week.</code></span>
       <span class="opt"><code>-40 staff minutes remain this week.</code></span>
       <div class="feedback"></div>
     </div>
@@ -149,9 +149,9 @@ print(staffing_note(300, 300))</pre>
       <span class="opt" data-correct="1">Stop: spare capacity doesn't repair a failed control</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="Pause if forecast workload exceeds 240 minutes.&quot;.">
       <p>Which follow-up can someone actually check at the next review?</p>
-      <span class="opt" data-correct="1">"The desk lead reruns the staffing plan at 40 accepted cases and reports by Friday's review; pause if forecast workload exceeds 240 minutes."</span>
+      <span class="opt" data-correct="1">"The desk lead reruns the staffing plan at 40 accepted cases and reports by Friday's review</span>
       <span class="opt">"Keep an eye on staffing."</span>
       <span class="opt">"Revisit the trial when things settle down."</span>
       <div class="feedback"></div>
@@ -187,8 +187,8 @@ print(sorted({decide(*row[1:]) for row in cases}))</textarea>
     <div class="q" data-q="q=7">
       <p>What makes an executive follow-up testable?</p>
       <span class="opt">A confident tone and a short sentence</span>
-      <span class="opt">A promise that the trial will save units</span>
       <span class="opt" data-correct="1">A named owner, the evidence to collect, a threshold and a review point</span>
+      <span class="opt">A promise that the trial will save units</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -305,6 +305,10 @@ print(sorted({decide(*row[1:]) for row in cases}))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

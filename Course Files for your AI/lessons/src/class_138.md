@@ -36,8 +36,8 @@ Dividing corrections by completed decisions describes the reviewed cases with ou
 
 ```quiz
 Two corrections, three confirmations and five unresolved cases are reported. What fraction of decisions changed?
-- Two tenths: two out of all ten cases
 * Two fifths: only five cases have a decision
+- Two tenths: two out of all ten cases
 - Two thirds: two corrections for three confirmations
 ```
 
@@ -85,7 +85,7 @@ What does `Counter(latest)["withdrawn"]` return for this list?
 
 ## 3 · Translate a correction into a test
 
-Several fictional corrections involve the phrase "branch directions" being routed to hours, H, instead of location, L. Write a **synthetic** example that reproduces the mismatch, so that you test the rule without copying any visitor's words. Ask the content owner to verify the expected page.
+Several fictional corrections involve the phrase "branch directions" being routed to hours, H, instead of location, L. Write a **made-up** example that reproduces the mismatch, so that you test the rule without copying any visitor's words. Ask the content owner to verify the expected page.
 
 Then test a proposed rule in three places: on the example, on nearby phrases with different meanings, such as "branch hours", and on independent cases **held aside** for evaluation. Cases used to design a change tend to favor it. Only examples the rule has never seen can check whether the improvement extends further.
 
@@ -94,15 +94,16 @@ Then test a proposed rule in three places: on the example, on nearby phrases wit
 ```quiz
 Why test an adjusted rule on examples kept aside?
 - Because the corrected examples might be deleted
+* Cases used to design the change may favor it
 - To make the test run faster
-* Cases used to design the change may favor it; independent examples check whether it extends further
+? Independent examples check whether it extends further.
 ```
 
 ```quiz
 Who should confirm that "branch directions" belongs on L?
 - The router, by re-running itself
-* The content owner of those pages
 - The visitor who challenged the route
+* The content owner of those pages
 ```
 
 ## 4 · Worked example: the same corrections, different denominators
@@ -146,9 +147,10 @@ Now add `"corrected"` to `queue` and predict its line before you run it.
 
 ```quiz
 What is the honest way to report "three of four"?
+* Reviewers corrected 3 of the 4 challenged cases with a decision
 - The router is wrong 75 percent of the time
-* Reviewers corrected 3 of the 4 challenged cases with a decision; 2 more are unresolved
 - The router is right 25 percent of the time
+? 2 more are unresolved.
 ```
 
 | Quantity | Today's example | What it describes |
@@ -161,7 +163,7 @@ What is the honest way to report "three of four"?
 
 The rule for the day: **report a correction fraction with its denominator and its unresolved cases, and never read challenged cases as all requests.**
 
-**Independent practice** Write a helper that accepts a mapping from case token to latest status and returns the decided, corrected and unresolved counts. Test an empty mapping and an all-pending mapping. Add a comment with a plan for evaluating a sample of unchallenged synthetic questions, and explain why using the corrected examples both to design and to evaluate a change would overstate the evidence.
+**Independent practice** Write a helper that accepts a mapping from case token to latest status and returns the decided, corrected and unresolved counts. Test an empty mapping and an all-pending mapping. Add a comment with a plan for evaluating a sample of unchallenged made-up questions, and explain why using the corrected examples both to design and to evaluate a change would overstate the evidence.
 
 ## 6 · Exit ticket
 

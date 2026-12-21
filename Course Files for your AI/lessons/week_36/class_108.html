@@ -103,8 +103,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p>A visitor arrives while the breaker is open and the call is skipped. How does the visitor indicator count that request?</p>
-      <span class="opt" data-correct="1">As a bad request: the visitor asked and got no usable answer</span>
       <span class="opt">It leaves the request out, because no call was made</span>
+      <span class="opt" data-correct="1">As a bad request: the visitor asked and got no usable answer</span>
       <span class="opt">As a good request, because the breaker protected the reader</span>
       <div class="feedback"></div>
     </div>
@@ -134,14 +134,14 @@ for now in (9, 10, 10):
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>Why does the third arrival, also at tick 10, print <code>skip</code>?</p>
-      <span class="opt" data-correct="1">The second arrival already changed the state to <code>HALF_OPEN</code>, reserving the probe</span>
       <span class="opt">Tick 10 is still before the expiry</span>
       <span class="opt"><code>admit</code> admits only one request per tick</span>
+      <span class="opt" data-correct="1">The second arrival already changed the state to <code>HALF_OPEN</code>, reserving the probe</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="Neither call sees the reservation.">
       <p>If the loop called <code>admit(State.OPEN, now, 10)</code> each time instead of passing the stored <code>state</code>, what would the two arrivals at 10 print?</p>
-      <span class="opt" data-correct="1"><code>probe</code> both times: neither call sees the reservation</span>
+      <span class="opt" data-correct="1"><code>probe</code> both times</span>
       <span class="opt"><code>probe</code>, then <code>skip</code></span>
       <span class="opt"><code>skip</code> both times</span>
       <div class="feedback"></div>
@@ -151,16 +151,16 @@ for now in (9, 10, 10):
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>A probe fails at tick 12 and the cooldown is five ticks. What happens to arrivals at 16 and 17?</p>
-      <span class="opt" data-correct="1">16 is skipped and 17 becomes the probe</span>
       <span class="opt">Both are skipped, because the failure added a second cooldown</span>
+      <span class="opt" data-correct="1">16 is skipped and 17 becomes the probe</span>
       <span class="opt">16 becomes the probe, because four ticks have passed</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>The breaker opens at tick 4 for five ticks. An idle arrival at 8 is skipped. When is the earliest probe?</p>
-      <span class="opt" data-correct="1">Tick 9: the skip leaves the original expiry in place</span>
       <span class="opt">Tick 13: the skip restarts the five ticks</span>
       <span class="opt">Tick 8: an idle reader may take the call</span>
+      <span class="opt" data-correct="1">Tick 9: the skip leaves the original expiry in place</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: does a skip restart the timer?</h2>
@@ -196,9 +196,9 @@ trace(range(10, 17), 14, restart=True)</textarea>
   <p>Now change both calls to <code>range(10, 17, 6)</code>, which gives arrivals at 10 and 16 only, and predict both lines before you run it.</p>
   <h2>5 · The breaker on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="The second sees the outstanding probe.">
       <p>What prevents two arrivals in a row at the expiry from both becoming probes?</p>
-      <span class="opt" data-correct="1">The first admission changes the state to half-open, so the second sees the outstanding probe</span>
+      <span class="opt" data-correct="1">The first admission changes the state to half-open</span>
       <span class="opt">The cooldown restarts after the first arrival</span>
       <span class="opt">Probes are retried until one succeeds</span>
       <div class="feedback"></div>
@@ -316,6 +316,10 @@ trace(range(10, 17), 14, restart=True)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

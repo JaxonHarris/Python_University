@@ -41,16 +41,17 @@ If you wanted only distinct names, you could convert the result to a set (Lesson
 
 ```quiz
 Change the condition to `count > 6`. What does `large` hold?
-* `['Bay']`, because only the 8 qualifies
 - `['Bay', 'Bay']`
+* `['Bay']`
 - `[]`
+? Only the 8 qualifies.
 ```
 
 ```quiz
 What does `set(['Bay', 'Bay'])` lose compared with the list?
 - Nothing; both hold Bay
-* The repeat (how many large deliveries) and the arrival order
 - The branch name
+* The repeat (how many large deliveries) and the arrival order
 ```
 
 ## 2 · Read the middle first
@@ -62,7 +63,7 @@ print(large)
 print([count * 2 for site, count in rows])
 ```
 
-A **list comprehension** builds a new list in one expression. Read it in the order Python runs it, not left to right:
+A **list comprehension** builds a new list in one **expression** (a piece of code that works out to a value, like `2 + 3` or `name.upper()`). Read it in the order Python runs it, not left to right:
 
 1. The **`for` clause**, `for site, count in rows`: what one pass gives you. It's the same as the loop's header.
 2. The optional **`if` clause**, `if count >= 6`: the filter. Rows that fail it are skipped.
@@ -92,7 +93,8 @@ When does the expression at the front of a comprehension run?
 What happens with `[site, count for site, count in rows]`?
 - A list of pairs
 - A flat list of names and numbers
-* `SyntaxError`, because the pair needs parentheses
+* `SyntaxError`
+? The pair needs parentheses.
 ```
 
 ## 3 · Dictionary comprehensions and replacement
@@ -116,15 +118,16 @@ Change Pine's delivery to 12. Before running, decide which other line you must u
 
 ```quiz
 What is `{s: c for s, c in [("A", 1), ("A", 2)]}`?
-* `{'A': 2}`, because the second pair replaces the first
+* `{'A': 2}`
 - `{'A': 3}`
 - `{'A': 1}`
+? The second pair replaces the first.
 ```
 
 ```quiz
 With `totals = {"Bay": 14, "Pine": 4}`, what is `{s: n for s, n in totals.items() if n >= 4}`?
-* `{'Bay': 14, 'Pine': 4}`
 - `{'Bay': 14}`
+* `{'Bay': 14, 'Pine': 4}`
 - `['Bay', 'Pine']`
 ```
 

@@ -96,15 +96,15 @@
     <div class="q" data-q="q=1">
       <p>Why can two worker processes speed up a pure Python arithmetic job that two threads cannot?</p>
       <span class="opt">Processes skip the GIL check for arithmetic</span>
-      <span class="opt" data-correct="1">Each process has its own interpreter and GIL, so both can run Python bytecode at once</span>
       <span class="opt">Processes share memory, so no data has to move</span>
+      <span class="opt" data-correct="1">Each process has its own interpreter and GIL, so both can run Python bytecode at once</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>A branch total takes a few microseconds to compute. What is the likely effect of moving it into a new process?</p>
+      <span class="opt" data-correct="1">It runs slower overall: starting the process and moving the data cost more than the work</span>
       <span class="opt">It runs faster, because it gets a core to itself</span>
       <span class="opt">The same speed, because the work is identical</span>
-      <span class="opt" data-correct="1">It runs slower overall: starting the process and moving the data cost more than the work</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Inspect one message</h2>
@@ -154,8 +154,8 @@ except Exception:
     <div class="q" data-q="q=4">
       <p>Why does <code>delivered is counts</code> print <code>False</code>?</p>
       <span class="opt"><code>recv</code> returns a tuple, and a tuple is never a list</span>
-      <span class="opt" data-correct="1">The receiver rebuilt a new list from the serialized bytes</span>
       <span class="opt"><code>counts.append(4)</code> replaced <code>counts</code> with a new list</span>
+      <span class="opt" data-correct="1">The receiver rebuilt a new list from the serialized bytes</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Move the sender into a real worker</h2>
@@ -167,20 +167,20 @@ except Exception:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>With the spawn method, what goes wrong if <code>main()</code> runs at the top level of the module with no main guard?</p>
-      <span class="opt">Nothing: the child never imports the parent's module</span>
       <span class="opt" data-correct="1">Each child's import runs process-starting code again, launching unwanted workers (Python stops this with a <code>RuntimeError</code>)</span>
+      <span class="opt">Nothing: the child never imports the parent's module</span>
       <span class="opt">The target function cannot be found, because guarded code is hidden</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p><code>child.join(timeout=4)</code> returns. What should the parent check before trusting the result?</p>
       <span class="opt">Nothing: <code>join</code> returns only after the child succeeds</span>
-      <span class="opt">That <code>join</code> returned <code>True</code></span>
       <span class="opt" data-correct="1"><code>child.exitcode</code> (or <code>is_alive()</code>) and that the expected result really arrived</span>
+      <span class="opt">That <code>join</code> returned <code>True</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: reconcile batch results</h2>
-  <p>Four synthetic batches go to two processes. Each worker sends <code>(batch_id, subtotal)</code> pairs, and they can arrive in any order. The parent must detect a missing batch, a duplicate and an unexpected ID, and rebuild <strong>input order</strong> before it reports. Predict all four lines, then press <strong>Show example output</strong>.</p>
+  <p>Four made-up batches go to two processes. Each worker sends <code>(batch_id, subtotal)</code> pairs, and they can arrive in any order. The parent must detect a missing batch, a duplicate and an unexpected ID, and rebuild <strong>input order</strong> before it reports. Predict all four lines, then press <strong>Show example output</strong>.</p>
     <div id="runbox2">
       <textarea spellcheck="false"># Worked example: reconcile batch results that arrive out of order
 def reconcile(expected, arrived):

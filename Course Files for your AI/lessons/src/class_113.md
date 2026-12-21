@@ -24,7 +24,7 @@ Yesterday's alert told the Meridian desk where to look, not why. Today you will 
 
 ## 1 · Record the minimum evidence
 
-An **event** is a single observation. Use a shared integer tick for this exercise, a sequence number from the recorder, a synthetic request token and an event name. So each event is a tuple `(tick, sequence, token, name)`.
+An **event** is a single observation. Use a shared integer tick for this exercise, a sequence number from the recorder, a made-up request token and an event name. So each event is a tuple `(tick, sequence, token, name)`.
 
 Two components can handle the same request. The token connects their records. A deployment marker belongs to the timeline as a whole, not to any one request.
 
@@ -34,16 +34,16 @@ A recorder may receive events out of order. Sort by recorded event time, then us
 
 ```quiz
 Two events have the same tick and different sequence numbers. What does sorting by both establish?
-* A reproducible display order, but not which event caused the other
 - That the lower sequence number caused the higher one
+* A reproducible display order, but not which event caused the other
 - The exact real time each event happened
 ```
 
 ```quiz
 Which field lets you connect a reader's record to a desk's record of the same lookup?
-* The synthetic request token
 - The tick
 - The event name
+* The made-up request token
 ```
 
 ## 2 · Reconstruct one path
@@ -66,16 +66,18 @@ The order is A, B, B, A. Only the start at 5 and timeout at 7 belong to A. B's s
 
 ```quiz
 Why filter by token when events overlap?
-* Another lookup can finish between A's start and finish, so a time range would mix requests
+* Another lookup can finish between A's start and finish
 - Filtering by token sorts the events as well
 - Tokens are always in time order
+? A time range would mix requests.
 ```
 
 ```quiz
 After the sort, what does `events[0]` hold?
-* `(7, 4, "A", "timeout")`, because `sorted` returns a new list
 - `(5, 1, "A", "start")`
+* `(7, 4, "A", "timeout")`
 - `(5, 2, "B", "start")`
+? `sorted` returns a new list.
 ```
 
 ## 3 · Separate facts from hypotheses
@@ -88,9 +90,9 @@ If the parser is slow, new-reader lookups should take longer than old-reader loo
 
 ```quiz
 A reader change precedes a timeout. Which evidence could test a competing load explanation?
-* Queue depth and traffic around the event, compared across both versions
 - The order of the change marker and the timeout
 - The number of events with token A
+* Queue depth and traffic around the event, compared across both versions
 ```
 
 ## 4 · Worked example: a timeline helper

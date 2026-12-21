@@ -90,17 +90,17 @@
   <p>The following toy samples assume every call succeeds. Group membership is fixed by the replay for this exercise. In a real design, a new cache can change which calls hit. Compare the same requests end to end as well as investigating group effects.</p>
   <p><code>statistics.mean</code> returns the sum of the data divided by the number of data points. It raises <code>StatisticsError</code> on empty data, so an empty sample needs your own decision before you call it.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="A larger share of cheap hits can lower the mean even if every call got slower.">
       <p>A month with many more cache hits shows a lower overall mean. What does that alone prove about the new reader?</p>
-      <span class="opt" data-correct="1">Nothing yet: a larger share of cheap hits can lower the mean even if every call got slower</span>
+      <span class="opt" data-correct="1">Nothing yet</span>
       <span class="opt">That the new reader is faster</span>
       <span class="opt">That the cache is broken</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>What does <code>statistics.mean([])</code> do?</p>
-      <span class="opt" data-correct="1">Raises <code>StatisticsError</code></span>
       <span class="opt">Returns 0</span>
+      <span class="opt" data-correct="1">Raises <code>StatisticsError</code></span>
       <span class="opt">Returns <code>None</code></span>
       <div class="feedback"></div>
     </div>
@@ -117,9 +117,9 @@ print(mean(old), mean(new), mean(replay_new))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>Which pair of numbers from the example compares the two readers on the same workload?</p>
-      <span class="opt" data-correct="1">50 and 52, the old month and the candidate replay</span>
       <span class="opt">50 and 20, the two monthly means</span>
       <span class="opt">20 and 52, the candidate's month and its replay</span>
+      <span class="opt" data-correct="1">50 and 52, the old month and the candidate replay</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -135,20 +135,20 @@ print(mean(old), mean(new), mean(replay_new))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>One branch averages 20 ms over nine requests and another averages 100 ms over one. What is the pooled mean?</p>
-      <span class="opt" data-correct="1">28 ms: 280 ms total over 10 requests</span>
       <span class="opt">60 ms, the average of 20 and 100</span>
+      <span class="opt" data-correct="1">28 ms: 280 ms total over 10 requests</span>
       <span class="opt">20 ms, because most requests are fast</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>Can you get the pooled p95 by taking a weighted average of the group p95 values?</p>
-      <span class="opt" data-correct="1">No: the group summaries discard the ordering of the other observations, so pool them and rank again</span>
       <span class="opt">Yes, if you weight by group size</span>
       <span class="opt">Yes, because p95 behaves like a mean</span>
+      <span class="opt" data-correct="1">No: the group summaries discard the ordering of the other observations, so pool them and rank again</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: rebuild the new month's mean</h2>
-  <p>This program builds the table for the candidate's month, pools the calls, compares that with the mean of the group means, and then wraps the pooled mean in a function with an explicit answer for two empty lists. Predict every line, then press <strong>Show example output</strong>.</p>
+  <p>This program builds the table for the candidate's month and pools the calls. It compares that with the mean of the group means, then wraps the pooled mean in a function with an explicit answer for two empty lists. Predict every line, then press <strong>Show example output</strong>.</p>
     <div id="runbox">
       <textarea spellcheck="false"># Worked example: rebuild the new month's mean from its groups
 from statistics import mean
@@ -297,6 +297,10 @@ print(overall([12], [92] * 9), overall([], []))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

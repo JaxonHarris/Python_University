@@ -98,18 +98,18 @@
   <p>These are <strong>conventions</strong>, not rules of the language. A line with 82 characters still runs; only a style checker would complain about it. PEP 8 itself says that consistency within a project matters more than consistency with the guide, so follow a project's established conventions.</p>
   <p>One kind of change needs extra care: renaming something <strong>public</strong>. A function's name and its parameter names are part of how other code calls it. Before you rename either one, think about the existing callers.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="The 79-character limit is a PEP 8 recommendation, not a syntax rule.">
       <p>A teammate's statement is 82 characters long. What happens when Python runs it?</p>
-      <span class="opt" data-correct="1">It runs normally: the 79-character limit is a PEP 8 recommendation, not a syntax rule</span>
       <span class="opt">Python raises <code>SyntaxError</code></span>
+      <span class="opt" data-correct="1">It runs normally</span>
       <span class="opt">Python prints a warning and then runs it</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which name follows PEP 8 for a module-level constant?</p>
-      <span class="opt" data-correct="1"><code>DEFAULT_BRANCH</code></span>
       <span class="opt"><code>defaultBranch</code></span>
       <span class="opt"><code>Default_Branch</code></span>
+      <span class="opt" data-correct="1"><code>DEFAULT_BRANCH</code></span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Read a small contract</h2>
@@ -139,8 +139,8 @@ print(route_label("C1", "  "))</pre>
     </div>
     <div class="q" data-q="q=4">
       <p>The parameter <code>branch</code> is renamed to <code>site</code>, and nothing else changes. Which call breaks?</p>
-      <span class="opt" data-correct="1"><code>route_label("B4", branch=" Hill ")</code>, with <code>TypeError</code></span>
       <span class="opt"><code>route_label("A7")</code></span>
+      <span class="opt" data-correct="1"><code>route_label("B4", branch=" Hill ")</code>, with <code>TypeError</code></span>
       <span class="opt"><code>route_label("C1", "  ")</code></span>
       <div class="feedback"></div>
     </div>
@@ -151,14 +151,14 @@ print(route_label("C1", "  "))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>With the docstring below the assignment, what is <code>route_label.__doc__</code>?</p>
-      <span class="opt" data-correct="1"><code>None</code></span>
       <span class="opt">The same string as before</span>
       <span class="opt">The empty string <code>""</code></span>
+      <span class="opt" data-correct="1"><code>None</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="A comment is not a statement, so the string is still the first statement.">
       <p>What if the first line of the body is the comment <code># Return a routing label</code>, followed by the docstring?</p>
-      <span class="opt" data-correct="1">The docstring still works: a comment is not a statement, so the string is still the first statement</span>
+      <span class="opt" data-correct="1">The docstring still works</span>
       <span class="opt"><code>__doc__</code> becomes the comment text</span>
       <span class="opt"><code>__doc__</code> becomes <code>None</code></span>
       <div class="feedback"></div>
@@ -208,8 +208,8 @@ print(route_label_site("B4", " Hill "))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>What can <code>route_label.__doc__</code> tell you on its own?</p>
-      <span class="opt" data-correct="1">What the docstring says, not whether the function does it</span>
       <span class="opt">That the function returns <code>Main</code> for a blank branch</span>
+      <span class="opt" data-correct="1">What the docstring says, not whether the function does it</span>
       <span class="opt">That the function follows PEP 8</span>
       <div class="feedback"></div>
     </div>
@@ -327,6 +327,10 @@ print(route_label_site("B4", " Hill "))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

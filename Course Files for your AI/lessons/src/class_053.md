@@ -38,9 +38,9 @@ A **dollar template**, `string.Template`, uses another, simpler grammar. Write `
 
 ```quiz
 What does `Template("$$ $cost").substitute(cost=7)` return?
-* `$ 7`
 - `$$ 7`
 - `7 7`
+* `$ 7`
 ```
 
 ```quiz
@@ -83,16 +83,16 @@ The four lines are:
 
 ```quiz
 After `layout.format_map(record)` prints the fallback, is `"shelf" in record` true?
-* No: `__missing__` returns a value but doesn't store the key
 - Yes: `__missing__` adds the key
+* No: `__missing__` returns a value but doesn't store the key
 - It raises `KeyError`
 ```
 
 ```quiz
 What does `Template("${title}s").substitute(title="Map")` return?
-* `Maps`
 - `${Map}s`
 - It raises `KeyError` for `titles`
+* `Maps`
 ```
 
 ## 3 · Test a strict card
@@ -110,15 +110,16 @@ For a final card, check the required keys and values **explicitly** before you f
 
 ```quiz
 `data` is a `Preview` with only a title. What does `card.substitute(data)` do?
-* Returns the card with `[shelf pending]`: the fallback answers the lookup
+* Returns the card with `[shelf pending]`
 - Raises `KeyError` for `shelf`
 - Returns `Map at $shelf`
+? The fallback answers the lookup.
 ```
 
 ```quiz
 Which call raises an error when `shelf` is missing from a plain dictionary?
-* `card.substitute(record)`
 - `card.safe_substitute(record)`
+* `card.substitute(record)`
 - Neither of them
 ```
 
@@ -166,9 +167,10 @@ Now add a fifth record, `{"title": "Map", "shelf": ""}`. Predict both results, a
 
 ```quiz
 With a `Preview` object that has only a title, what does `layout.format(**data)` do?
-* Raises `KeyError`: keyword expansion copies only stored entries
 - Uses the `__missing__` fallback
 - Prints the layout with `{shelf}` left in place
+* Raises `KeyError`
+? Keyword expansion copies only stored entries.
 ```
 
 | Call | Looks up fields in | Missing field |

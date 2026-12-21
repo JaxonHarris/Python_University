@@ -39,15 +39,15 @@ A shift in inputs or outputs over time is sometimes called **drift**. A rising r
 ```quiz
 A channel rises from one offer in twenty to three in twenty. Does the example rule trigger review?
 - No: the rise is only two offers
-- No: twenty requests is sparse
 * Yes: both windows have twenty requests and the rise is exactly ten points
+- No: twenty requests is sparse
 ```
 
 ```quiz
 DESK offers rose this week. What would show whether routing accuracy fell?
 - The DESK count itself
-* Independently labeled outcomes for matched cases
 - A second week of predicted labels
+* Independently labeled outcomes for matched cases
 ```
 
 ## 2 · Keep the last two windows
@@ -76,16 +76,17 @@ The bounded deque can't detect a **missing week** by itself. It holds whatever w
 
 ```quiz
 After the third append, what does `recent` hold?
-- All three rates
 * The rates for the second and third weeks
+- All three rates
 - Only the third week's rate
 ```
 
 ```quiz
 Suppose a week's records were lost and the next week was appended instead. What does the deque do?
 - It raises an error
+* Nothing special
 - It leaves a gap
-* Nothing special: it compares whichever two weeks were appended last
+? It compares whichever two weeks were appended last.
 ```
 
 ## 3 · Test a traffic change
@@ -102,8 +103,8 @@ Explain the change using counts, even though neither channel's rate moved. This 
 ```quiz
 With both channel rates unchanged, kiosk at 40 percent and web at 10 percent, the volumes become 50 and 50. What is the pooled referral rate?
 - 50 percent
-* 25 percent
 - 40 percent
+* 25 percent
 ```
 
 ## 4 · Worked example: adjacent windows with labels

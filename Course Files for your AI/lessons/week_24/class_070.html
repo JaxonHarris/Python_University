@@ -83,7 +83,7 @@
     JavaScript is off. The checks won't run. Read on; the content is complete without it.
   </div>
   <h2>0 · The scenario: a wrong answer without a crash</h2>
-  <p>Meridian Library assigns a volunteer to the branch with the largest queue. If two queues tie, the <strong>earlier</strong> branch wins. The program sometimes chooses the wrong branch, and it never raises an exception. A crash at least tells you where it happened. A plausible wrong result tells you nothing, so the only way to expose it is a test whose expected answer you worked out yourself.</p>
+  <p>Meridian Library assigns a volunteer to the branch with the largest queue. If two queues tie, the <strong>earlier</strong> branch wins. The program sometimes chooses the wrong branch, and it never raises an exception. A crash at least tells you where it happened. A believable wrong result tells you nothing, so the only way to expose it is a test whose expected answer you worked out yourself.</p>
   <p>Today you'll locate the first incorrect state change, practice the debugger commands that would show it, and design a regression case that keeps the fault from coming back.</p>
   <h2>1 · Choose the observation</h2>
   <p>A <strong>print</strong> shows the value you asked for when execution reached that line. If you guessed the wrong value to print, you have to edit the code and run it again. A <strong>debugger</strong> lets you pause and ask new questions about the current state without changing the code. In a normal Python 3.12 setup, <code>breakpoint()</code> calls a hook that starts <strong>pdb</strong> by default. A configured hook may choose a different debugger, and setting the environment variable <code>PYTHONBREAKPOINT=0</code> turns the pause off. Keep debugger commands on paper today.</p>
@@ -91,9 +91,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>The debugger is stopped at a line that calls a Python helper. With no other breakpoints set, how do <code>step</code> and <code>next</code> differ?</p>
-      <span class="opt" data-correct="1"><code>step</code> stops inside the helper; <code>next</code> runs the whole call and stops at the next line of the current function</span>
       <span class="opt"><code>next</code> stops inside the helper; <code>step</code> skips over it</span>
       <span class="opt">They do the same thing when there is only one call on the line</span>
+      <span class="opt" data-correct="1"><code>step</code> stops inside the helper; <code>next</code> runs the whole call and stops at the next line of the current function</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -118,16 +118,16 @@ for sizes in ([2, 8, 4], [8, 8, 4], [9]):
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>winner([5, 5, 5])</code> return?</p>
-      <span class="opt" data-correct="1"><code>2</code></span>
       <span class="opt"><code>0</code></span>
+      <span class="opt" data-correct="1"><code>2</code></span>
       <span class="opt"><code>1</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="best keeps its starting value.">
       <p>Why does <code>winner([9])</code> return <code>0</code> without entering the loop?</p>
-      <span class="opt" data-correct="1"><code>range(1, 1)</code> is empty, so <code>best</code> keeps its starting value</span>
       <span class="opt">The loop raises <code>IndexError</code> and stops early</span>
       <span class="opt"><code>sizes[0] &gt;= sizes[0]</code> is checked and is <code>True</code></span>
+      <span class="opt" data-correct="1"><code>range(1, 1)</code> is empty</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Diagnose: pause only when it matters</h2>
@@ -159,8 +159,8 @@ print(winner_traced([8, 8, 4]))</textarea>
     </div>
     <div class="q" data-q="q=6">
       <p>You want pdb to pause at line 5 only when a local <code>count</code> is zero. What do you type?</p>
-      <span class="opt" data-correct="1"><code>break 5, count == 0</code></span>
       <span class="opt"><code>break 5</code> and then <code>p count == 0</code></span>
+      <span class="opt" data-correct="1"><code>break 5, count == 0</code></span>
       <span class="opt"><code>tbreak count == 0</code></span>
       <div class="feedback"></div>
     </div>
@@ -197,9 +197,9 @@ print(len(distinct), all(original(s) == e for s, e in distinct))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Which test input is the smallest one that exposes the tie fault?</p>
-      <span class="opt" data-correct="1"><code>[3, 3]</code>, expected index <code>0</code></span>
       <span class="opt"><code>[3]</code>, expected index <code>0</code></span>
       <span class="opt"><code>[3, 4]</code>, expected index <code>1</code></span>
+      <span class="opt" data-correct="1"><code>[3, 3]</code>, expected index <code>0</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -317,6 +317,10 @@ print(len(distinct), all(original(s) == e for s, e in distinct))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

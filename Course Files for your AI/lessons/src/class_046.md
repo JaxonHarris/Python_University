@@ -32,22 +32,22 @@ With **one** argument, `type(value)` reports the object's class: `type("M7")` is
 
 A `class` statement does the same job for you: Python collects the body's names into a namespace, then builds the class from the name, the bases and that namespace. Lesson 048 shows where that step can be customized.
 
-A function stored in a class's namespace becomes a method. When you look it up through an instance, Python **binds** that instance as the first argument, `self`. So a function written outside any class can still become a method.
+A function stored in a class's namespace becomes a method. When you look it up through an instance, Python **binds** that instance to it: it passes the instance in automatically as the first argument, `self`. So a function written outside any class can still become a method.
 
 **Predict.**
 
 ```quiz
 What does `type("Label", (), {})` return?
-* A new class named `Label`, with `object` as its only base
 - The string `"Label"`
+* A new class named `Label`, with `object` as its only base
 - An instance of a class named `Label`
 ```
 
 ```quiz
 `ticket` was made by calling a class. What does `type(ticket)` return?
-* That class
 - A new copy of that class
 - The class's name, as a string
+* That class
 ```
 
 ## 2 · Make a branch label
@@ -77,16 +77,18 @@ Both identity checks print `True`: `ticket` is an `EastLabel`, and `EastLabel` i
 
 ```quiz
 After `fields["branch"] = "West"`, what would `ticket.show()` return?
-* `East M7`: the class kept its own copy of the namespace
+* `East M7`
 - `West M7`
 - An `AttributeError`
+? The class kept its own copy of the namespace.
 ```
 
 ```quiz
 When `ticket.show()` runs, where does `render` find `self.branch`?
-* On the class: `ticket` has no `branch` of its own
 - On the instance, set by `__init__`
+* On the class
 - In the `fields` dictionary, read again at each call
+? `ticket` has no `branch` of its own.
 ```
 
 ## 3 · Diagnose a missing comma
@@ -99,9 +101,9 @@ Restore the comma, then give `EastLabel` a second instance with its own code. Ch
 
 ```quiz
 Without the comma, what is `(Label)`?
-* The class `Label` itself, inside grouping parentheses
 - A tuple holding `Label`
 - An empty tuple
+* The class `Label` itself, inside grouping parentheses
 ```
 
 ```quiz
@@ -154,8 +156,8 @@ Now add `"Pier"` to the end of the list, and predict all five lines before you r
 
 ```quiz
 Which call creates a class instead of reporting one?
-* `type("HillLabel", (Label,), {"branch": "Hill"})`
 - `type(ticket)`
+* `type("HillLabel", (Label,), {"branch": "Hill"})`
 - `type(EastLabel)`
 ```
 

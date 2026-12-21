@@ -34,16 +34,17 @@ Units matter as soon as you report a number. There are 1,000,000 nanoseconds in 
 
 ```quiz
 One team's timer covers the lookup and the other's covers the lookup plus drawing the sign. What can a comparison of their numbers tell the director about lookup speed?
-* Nothing reliable: the two timers measure different operations
 - That the faster number belongs to the faster reader
+* Nothing reliable
 - The lookup speed, after subtracting a few milliseconds for drawing
+? The two timers measure different operations.
 ```
 
 ```quiz
 A clock difference is 750000 nanoseconds. How many milliseconds is that?
-* 0.75 milliseconds: 750000 divided by 1,000,000
 - 750 milliseconds
 - 0 milliseconds, because there is less than one full millisecond
+* 0.75 milliseconds: 750000 divided by 1,000,000
 ```
 
 ## 2 · Substitute a predictable clock
@@ -79,8 +80,8 @@ In the example, which tick does `measure` store as `start`?
 
 ```quiz
 Can the injected ticks tell you how fast the real reader is on your computer?
-* No: the durations are chosen by the test, so they check only the timing logic
 - Yes, because 2.5 ms is a realistic duration
+* No: the durations are chosen by the test, so they check only the timing logic
 - Yes, as long as the lambda returns the right value
 ```
 
@@ -96,9 +97,9 @@ A failure rate uses every attempt as its denominator. If six of ten requests tim
 
 ```quiz
 Six of ten requests time out. What is the timeout rate?
-* 6 / 10: every attempt belongs in the denominator
 - 6 / 4, timeouts per success
 - It cannot be computed, because timed-out requests have no duration
+* 6 / 10: every attempt belongs in the denominator
 ```
 
 ## 4 · Worked example: four calls with one timeout
@@ -159,9 +160,10 @@ Now change the operations to `(stuck, read, read, read)` and predict the three d
 
 ```quiz
 When `operation()` raises inside `measure`, which line does not run?
-* `stop = clock()`, so no duration is returned
+* `stop = clock()`
 - `start = clock()`
 - Both clock calls run, and the duration is zero
+? No duration is returned.
 ```
 
 | Term | Meaning today |

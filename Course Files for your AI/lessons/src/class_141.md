@@ -74,23 +74,23 @@ Both findings go in the report. The failure decides today's outcome, but the gap
 
 ```quiz
 Change the records so `review` is `("B", "pass")` and `export` is `("A", "fail")`. What does the last line print?
-- `stop`
 * `hold`
+- `stop`
 - `review`
 ```
 
 ```quiz
 One current control fails and another record is missing. What should the report show?
 - Only the failure, since it decides the outcome
-- Only the gap, since it needs the most work
 * Stop, with both findings listed
+- Only the gap, since it needs the most work
 ```
 
 ## 3 · Inspect the supporting record
 
 A test report for the review control says **pass**. Read what it actually tested: every case is a visitor accepting the suggested page. No case has a visitor **challenging** a wrong route. So the report establishes that accepted routes are recorded, and nothing about challenges.
 
-Specify the missing case and its expected transition: a visitor challenges the route, the case enters the review queue as pending, and the desk confirms or corrects it. Then record three roles: the **evidence owner** who runs the test, an **independent reviewer** who did not write it, and what new information would justify reconsidering the result, such as a change to the review rule.
+Specify the missing case and its expected transition: a visitor challenges the route, the case enters the review queue as pending, and the desk confirms or corrects it. Then record three things: the **evidence owner** who runs the test, an **independent reviewer** who didn't write it, and what new information would be a good reason to look at the result again, such as a change to the review rule.
 
 In a scratch copy of Section 2, add a record `"speed": ("B", "fail")` and set every mandatory record to `("B", "pass")`. Predict the outcome, then delete `and key in required` and predict again.
 
@@ -98,9 +98,10 @@ In a scratch copy of Section 2, add a record `"speed": ("B", "fail")` and set ev
 
 ```quiz
 With the `key in required` filter in place, what does the extra `speed` failure change?
-* Nothing: the outcome is `review`, because `speed` is not mandatory
 - The outcome becomes `stop`
 - The outcome becomes `hold`
+* Nothing: the outcome is `review`
+? `speed` is not mandatory.
 ```
 
 ## 4 · Worked example: the decision order
@@ -142,9 +143,9 @@ Now remove the `if not required` guard, and predict what `decide(set(), set(), s
 
 ```quiz
 All mandatory checks pass on B. Who can authorize the trial?
+* The designated director
 - The policy owner who wrote the checks
 - The gate function, by returning `review`
-* The designated director
 ```
 
 | Finding | Meaning | Outcome |

@@ -99,16 +99,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>A logger is set to INFO and has one handler set to WARNING. Which of DEBUG, INFO and ERROR reach the handler's destination?</p>
-      <span class="opt" data-correct="1">ERROR only</span>
       <span class="opt">INFO and ERROR</span>
+      <span class="opt" data-correct="1">ERROR only</span>
       <span class="opt">All three</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which part decides that a record appears as <code>WARNING meridian.books update 422</code>?</p>
-      <span class="opt" data-correct="1">The handler's formatter</span>
       <span class="opt">The logger's level</span>
       <span class="opt">The handler's level</span>
+      <span class="opt" data-correct="1">The handler's formatter</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Predict the captured lines</h2>
@@ -148,8 +148,8 @@ finally:
     </div>
     <div class="q" data-q="q=4">
       <p>What does <code>captured.records[0].levelname</code> contain?</p>
-      <span class="opt" data-correct="1"><code>'INFO'</code></span>
       <span class="opt"><code>'WARNING'</code></span>
+      <span class="opt" data-correct="1"><code>'INFO'</code></span>
       <span class="opt"><code>'DEBUG'</code></span>
       <div class="feedback"></div>
     </div>
@@ -160,9 +160,9 @@ finally:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p><code>meridian</code> is set to ERROR and has a handler with no level. <code>meridian.books</code> is set to INFO, propagates, and logs a WARNING. Does <code>meridian</code>'s handler receive it?</p>
-      <span class="opt" data-correct="1">Yes: ancestor logger levels aren't reapplied during propagation</span>
       <span class="opt">No: <code>meridian</code>'s ERROR level blocks it</span>
       <span class="opt">Only if the child has no handler</span>
+      <span class="opt" data-correct="1">Yes: ancestor logger levels aren't reapplied during propagation</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -222,10 +222,10 @@ print(len(stream.getvalue().splitlines()), child.propagate)</textarea>
   <p>The last line shows that the stream still holds only the three lines from the first part. During <code>assertLogs</code>, the child's own handler was swapped out, so nothing reached the stream, and afterward <code>assertLogs</code> restored the handler and <code>propagate</code> as they were. Now set the child's handler to WARNING with <code>child.handlers[0].setLevel(logging.WARNING)</code> before the first warning, and predict whether the output changes.</p>
   <h2>5 · Logging on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="assertLogs uses its own handler.">
       <p>A successful <code>assertLogs</code> check shows the right level and message. What can it still miss?</p>
-      <span class="opt" data-correct="1">A mistake in the configured handler's formatter, because <code>assertLogs</code> uses its own handler</span>
       <span class="opt">Whether the event happened at all</span>
+      <span class="opt" data-correct="1">A mistake in the configured handler's formatter</span>
       <span class="opt">The order of the events</span>
       <div class="feedback"></div>
     </div>
@@ -343,6 +343,10 @@ print(len(stream.getvalue().splitlines()), child.propagate)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

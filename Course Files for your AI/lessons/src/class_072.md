@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 Meridian's daily summary gets slower as the number of branches grows. The team suspects the display code. What measurement would tell **many cheap calls** apart from **one costly call**? A stopwatch around the whole summary can't. You need a count of calls and a split of time by function.
 
-Today you'll compare call counts, execution time and live allocation evidence before recommending a single change. Every number is either produced by a tiny synthetic run or invented for the exercise.
+Today you'll compare call counts, execution time and live allocation evidence before recommending a single change. Every number is either produced by a tiny made-up run or invented for the exercise.
 
 ## 1 · Read a function profile
 
@@ -32,16 +32,17 @@ Imagine a report with 18 milliseconds of cumulative time, including 15 in a help
 
 ```quiz
 A caller has cumulative time 75 ms and internal time 15 ms. Its only child takes 60 ms. How much time does the profile attribute to the whole call?
-* 75 ms, because cumulative time already includes the child
 - 135 ms, the cumulative time plus the child
+* 75 ms
 - 15 ms, the internal time
+? Cumulative time already includes the child.
 ```
 
 ```quiz
 A helper has many calls, low internal time and high cumulative time. Where should you look next?
-* At the functions it calls, since most of its cumulative time is spent in them
 - At its own lines, since it does most of the work
 - Nowhere: high cumulative time is always harmless
+* At the functions it calls, since most of its cumulative time is spent in them
 ```
 
 ## 2 · Count a repeated operation
@@ -79,8 +80,8 @@ The requests change to `["A", "A", "A"]`. What does the loop print for the call 
 
 ```quiz
 In `stats.stats`, what does `record[1]` hold for a function?
-* The total number of calls to it
 - Its cumulative time
+* The total number of calls to it
 - Its line number
 ```
 
@@ -120,9 +121,9 @@ The cumulative column adds up to 147 ms, but the whole run took 75 ms: `format`'
 
 ```quiz
 A later snapshot shows 6 KiB more live memory at one line. Does that establish a leak?
-* No: it could be intentional retention, so repeat equal batches after cleanup and inspect the references
 - Yes: any positive difference is a leak
 - No: tracemalloc can only measure temporary allocations
+* No: it could be intentional retention, so repeat equal batches after cleanup and inspect the references
 ```
 
 ## 4 · Worked example: trade memory for work
@@ -181,7 +182,7 @@ An index replaces repeated full scans. Which pair describes the trade?
 
 The rule for the day: **verify results before measuring speed, read own time and cumulative time for what each includes, and treat memory growth as a question to test, not a verdict.**
 
-**Independent practice** Profile `report` and `report_indexed` on the same synthetic rows and requests, and record only call counts. Then describe a fair timing comparison: equal inputs, several sizes, repeated trials and a separate memory observation. State how many distinct keys the dictionary keeps for your rows.
+**Independent practice** Profile `report` and `report_indexed` on the same made-up rows and requests, and record only call counts. Then describe a fair timing comparison: equal inputs, several sizes, repeated trials and a separate memory observation. State how many distinct keys the dictionary keeps for your rows.
 
 ## 6 · Exit ticket
 

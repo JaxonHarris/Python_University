@@ -24,7 +24,7 @@ Today you'll distinguish three outcomes for each location: **confirmed matches**
 
 ## 1 · Bound the claim
 
-Suppose an owner has separately approved a set of synthetic IDs for removal, and another team reports that removal is complete. We will inspect a **simulated inventory** of what each copy currently lists. This check changes nothing. It can establish only whether the supplied inventory still lists an ID at a given observation time. It does not show physical erasure, and it says nothing about a copy the inventory never mentions.
+Suppose an owner has separately approved a set of made-up IDs for removal, and another team reports that removal is complete. We will inspect a **simulated inventory** of what each copy currently lists. This check changes nothing. It can establish only whether the supplied inventory still lists an ID at a given observation time. It does not show physical erasure, and it says nothing about a copy the inventory never mentions.
 
 The observations arrive as a dictionary that maps each location name to the set of IDs it listed:
 
@@ -44,8 +44,8 @@ The observation map has no key for `"cache"`. Can the cache's match count be rep
 
 ```quiz
 `observed["primary"]` is `set()`. What does that establish?
-* The primary was checked and listed none of the IDs at that observation time
 - The primary was never checked
+* The primary was checked and listed none of the IDs at that observation time
 - The records were physically erased from the primary
 ```
 
@@ -72,16 +72,17 @@ A single overall pass or fail would hide the need for two **different** follow-u
 
 ```quiz
 What does `len(targets.intersection({"R2", "R8"}))` give, with `targets = {"R1", "R2"}`?
-* `1`
 - `2`
 - `3`
+* `1`
 ```
 
 ```quiz
 `targets & ["R2"]` raises `TypeError`, but `targets.intersection(["R2"])` works. Why?
-* The `&` operator needs both operands to be sets; the method accepts any iterable
+* The `&` operator needs both operands to be sets
 - Lists cannot hold strings that are also in a set
 - `intersection` converts `targets` into a list first
+? The method accepts any iterable.
 ```
 
 ## 3 · Rehearse a restoration
@@ -94,16 +95,16 @@ Yesterday's clean cache check cannot cover this newly restored copy. That observ
 
 ```quiz
 Yesterday the cache had zero matches. Today a snapshot was restored into it. What should happen next?
-* Check again: the earlier observation does not cover the restored state
 - Nothing: the cache was already clean
+* Check again: the earlier observation does not cover the restored state
 - Delete the snapshot, because it is older
 ```
 
 ```quiz
 The observations include a key `"export"` that is not in `scope`. What does `sorted(observed.keys() - scope)` give?
-* `['export']`: a location nobody expected, which someone should review
 - An empty list, because extra keys are ignored
 - A `TypeError`, because dictionary keys cannot be subtracted
+* `['export']`: a location nobody expected, which someone should review
 ```
 
 ## 4 · Worked example: account for every expected location
@@ -136,7 +137,7 @@ primary 0
 defaulted snapshot: 0
 ```
 
-`observed.keys()` is a view that supports set operations, so `set(scope) - observed.keys()` finds the missing checks and `observed.keys() - scope` finds the surprises. The `export` entry lists a target, but it is outside the expected scope, so it is not counted with the others; it goes to the inventory's owner as a discrepancy, because the flow map may be missing an arrow. The last line is the trap: the default turned an unchecked snapshot into a confident-looking zero.
+`observed.keys()` is a view that supports set operations, so `set(scope) - observed.keys()` finds the missing checks and `observed.keys() - scope` finds the surprises. The `export` entry lists a target, but it's outside the expected scope, so it isn't counted with the others. It goes to the inventory's owner as a mismatch, because the flow map may be missing an arrow. The last line is the trap: the default turned an unchecked snapshot into a confident-looking zero.
 
 Now add `"snapshot": {"R1", "R3"}` to `observed`, and predict all five lines before you run it.
 
@@ -156,12 +157,12 @@ Every location in `scope` has an observation, and every count is zero. What has 
 | checked, matches | `len(targets & observed[name]) > 0` | the count, routed to the owner |
 | checked, no match | `observed[name] == set()` | zero, at that observation time |
 | never checked | `name not in observed` | unchecked; request evidence |
-| unexpected location | `observed.keys() - scope` | a discrepancy for the inventory owner |
+| unexpected location | `observed.keys() - scope` | a mismatch for the inventory owner |
 | restored copy | a new state | a fresh check before use |
 
 The rule for the day: **fix the scope first, keep "unchecked" separate from "zero", and claim only what the observed inventory showed at that time.**
 
-**Independent practice** Write a function returning the names of expected locations with missing observations. Require a nonempty scope. Test an absent key and a present empty set separately, and show that only the absent key is reported. Add an unexpected location to the observations, and decide in a comment who should review that discrepancy in the inventory. Leave `scope` and `observed` unchanged.
+**Independent practice** Write a function returning the names of expected locations with missing observations. Require a nonempty scope. Test an absent key and a present empty set separately, and show that only the absent key is reported. Add an unexpected location to the observations, and decide in a comment who should review that mismatch in the inventory. Leave `scope` and `observed` unchanged.
 
 ## 6 · Exit ticket
 

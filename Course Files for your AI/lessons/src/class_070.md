@@ -18,7 +18,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: a wrong answer without a crash
 
-Meridian Library assigns a volunteer to the branch with the largest queue. If two queues tie, the **earlier** branch wins. The program sometimes chooses the wrong branch, and it never raises an exception. A crash at least tells you where it happened. A plausible wrong result tells you nothing, so the only way to expose it is a test whose expected answer you worked out yourself.
+Meridian Library assigns a volunteer to the branch with the largest queue. If two queues tie, the **earlier** branch wins. The program sometimes chooses the wrong branch, and it never raises an exception. A crash at least tells you where it happened. A believable wrong result tells you nothing, so the only way to expose it is a test whose expected answer you worked out yourself.
 
 Today you'll locate the first incorrect state change, practice the debugger commands that would show it, and design a regression case that keeps the fault from coming back.
 
@@ -32,9 +32,9 @@ At a pdb prompt, `list` shows nearby source and `p best` evaluates a name in the
 
 ```quiz
 The debugger is stopped at a line that calls a Python helper. With no other breakpoints set, how do `step` and `next` differ?
-* `step` stops inside the helper; `next` runs the whole call and stops at the next line of the current function
 - `next` stops inside the helper; `step` skips over it
 - They do the same thing when there is only one call on the line
+* `step` stops inside the helper; `next` runs the whole call and stops at the next line of the current function
 ```
 
 ```quiz
@@ -67,16 +67,17 @@ The defect is the `>=`. When `sizes[i]` **equals** `sizes[best]`, the condition 
 
 ```quiz
 What does `winner([5, 5, 5])` return?
-* `2`
 - `0`
+* `2`
 - `1`
 ```
 
 ```quiz
 Why does `winner([9])` return `0` without entering the loop?
-* `range(1, 1)` is empty, so `best` keeps its starting value
 - The loop raises `IndexError` and stops early
 - `sizes[0] >= sizes[0]` is checked and is `True`
+* `range(1, 1)` is empty
+? `best` keeps its starting value.
 ```
 
 ## 3 · Diagnose: pause only when it matters
@@ -120,8 +121,8 @@ How do a temporary breakpoint and a disabled breakpoint differ?
 
 ```quiz
 You want pdb to pause at line 5 only when a local `count` is zero. What do you type?
-* `break 5, count == 0`
 - `break 5` and then `p count == 0`
+* `break 5, count == 0`
 - `tbreak count == 0`
 ```
 
@@ -173,9 +174,9 @@ To verify, use a fresh run. At a pdb prompt, `return` runs until the current fun
 
 ```quiz
 Which test input is the smallest one that exposes the tie fault?
-* `[3, 3]`, expected index `0`
 - `[3]`, expected index `0`
 - `[3, 4]`, expected index `1`
+* `[3, 3]`, expected index `0`
 ```
 
 | Tool or command | What it does | Use it when |

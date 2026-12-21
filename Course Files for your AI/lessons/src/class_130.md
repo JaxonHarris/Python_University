@@ -42,15 +42,15 @@ In each name, the word *positive* or *negative* describes the **prediction**, an
 ```quiz
 H is positive. A location question is routed to the hours page. Which cell grows?
 - True negative
-- False negative
 * False positive
+- False negative
 ```
 
 ```quiz
 An hours question is routed to the location page. Which cell grows?
-* False negative
 - False positive
 - True positive
+* False negative
 ```
 
 ## 2 · Count the four cells
@@ -76,16 +76,16 @@ The H row prints `H 2 1`: two hits and one miss. The L row prints `L 2 1`: two l
 
 ```quiz
 In the grid from this code, how many false positives are there?
-- One
 * Two
+- One
 - Three
 ```
 
 ```quiz
 Why does `counts["L", "L"]` give a number even if no such pair had occurred?
 - `Counter` adds every possible pair when it is created
-- The loop only asks for keys that exist
 * A `Counter` returns `0` for a missing key instead of raising `KeyError`
+- The loop only asks for keys that exist
 ```
 
 ## 3 · Diagnose: two ways a matrix misleads
@@ -103,15 +103,15 @@ Why does `counts["L", "L"]` give a number even if no such pair had occurred?
 ```quiz
 If the pairs were stored as (prediction, reference), what would stay the same?
 - The false positive count
-* The number of correct decisions on the diagonal
 - Nothing at all
+* The number of correct decisions on the diagonal
 ```
 
 ```quiz
 Why should reference labels be assigned before anyone views the predictions?
+* Seeing the proposed answer can sway the reviewer and inflate agreement
 - So the matrix can be computed faster
 - Because `Counter` needs the labels in a fixed order
-* Seeing the proposed answer can sway the reviewer and inflate agreement
 ```
 
 ## 4 · Worked example: a checked matrix function

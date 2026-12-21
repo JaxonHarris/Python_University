@@ -66,7 +66,7 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
       <p>Two threads share one dictionary, <code>record</code>. What does each thread see?</p>
       <span class="opt">Its own private copy of <code>record</code></span>
       <span class="opt">Only the version of <code>record</code> that existed when the thread started</span>
-      <span class="opt">The same object: a change by one thread is visible to the other</span>
+      <span class="opt">The same object</span>
       
     </div>
   <h2>2 · Lose an update, then protect it</h2>
@@ -94,9 +94,9 @@ print(&quot;one at a time:&quot;, total)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Both desks read 10. Desk A writes <code>10 + 2</code>, then Desk B writes <code>10 + 3</code>. What is the final total?</p>
+      <span class="opt">13</span>
       <span class="opt">15</span>
       <span class="opt">12</span>
-      <span class="opt">13</span>
       
     </div>
     <div class="q">
@@ -141,16 +141,16 @@ print(record["count"], record["copies"])</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What does the example print after both workers finish?</p>
-      <span class="opt"><code>3 10</code></span>
       <span class="opt"><code>3 10</code> twice, once per worker</span>
       <span class="opt">It depends on which worker took the first delivery</span>
+      <span class="opt"><code>3 10</code></span>
       
     </div>
     <div class="q">
       <p>With two consumers, why is <code>if not jobs.empty(): amount = jobs.get()</code> unreliable?</p>
+      <span class="opt">Another worker can take the last item between the check and the <code>get</code></span>
       <span class="opt"><code>empty()</code> raises an exception when the queue is shared</span>
       <span class="opt"><code>get()</code> returns <code>None</code> when the queue is empty</span>
-      <span class="opt">Another worker can take the last item between the check and the <code>get</code>, so this <code>get</code> may block forever</span>
       
     </div>
   <h2>4 · Worked example: fresh state, two totals</h2>

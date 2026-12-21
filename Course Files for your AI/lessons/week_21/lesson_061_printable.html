@@ -45,7 +45,7 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   
   <h2>0 · The scenario: two teams, one label</h2>
   <p>Meridian Library has a stable catalog and an unfinished search feature. The stable team and the search team have both edited the code that builds the display label, and now a label prints wrong. How could you find out which change introduced it?</p>
-  <p>You need a picture of the history: which commits exist, which ones came before which, and where each branch stands. Today you'll draw commit histories on paper, use Python sets to find the files both teams touched, and choose an integration strategy for a release. Leave your real repository untouched; everything today is paper and synthetic data.</p>
+  <p>You need a picture of the history: which commits exist, which ones came before which, and where each branch stands. Today you'll draw commit histories on paper, use Python sets to find the files both teams touched, and choose an integration strategy for a release. Leave your real repository untouched; everything today is paper and made-up data.</p>
   <h2>1 · Commits, parents and branch tips</h2>
   <p>A <strong>commit</strong> identifies a snapshot of the project and records its <strong>parent</strong> or parents: the commit or commits it was built on. A <strong>branch</strong> is just a name that points to one commit, its <strong>tip</strong>. When you commit on a branch, the new commit's parent is the old tip, and the name moves forward.</p>
   <p>Draw this on paper:</p>
@@ -71,8 +71,8 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     </div>
     <div class="q">
       <p><code>main</code> is still at <code>A</code> when <code>feature</code> reaches <code>D</code>. What can a fast-forward do?</p>
-      <span class="opt">Move the <code>main</code> name to <code>D</code>, with no new commit</span>
       <span class="opt">Create a merge commit with parents <code>A</code> and <code>D</code></span>
+      <span class="opt">Move the <code>main</code> name to <code>D</code>, with no new commit</span>
       <span class="opt">Copy <code>C</code> and <code>D</code> into new commits on <code>main</code></span>
       
     </div>
@@ -90,9 +90,9 @@ print(parents["M"])</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What would <code>sorted(main.difference(feature))</code> print?</p>
-      <span class="opt"><code>['hours.py']</code></span>
       <span class="opt"><code>['search.py']</code></span>
       <span class="opt"><code>['hours.py', 'search.py']</code></span>
+      <span class="opt"><code>['hours.py']</code></span>
       
     </div>
     <div class="q">
@@ -109,16 +109,16 @@ print(parents["M"])</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>After you rebase <code>C</code> and <code>D</code> onto <code>B</code>, what is true of <code>C2</code> and <code>D2</code>?</p>
-      <span class="opt">They are new commits with new identities; <code>C</code> and <code>D</code> are unchanged</span>
       <span class="opt">They are <code>C</code> and <code>D</code> with their parents edited in place</span>
+      <span class="opt">They are new commits with new identities</span>
       <span class="opt">They replace <code>B</code> on <code>main</code></span>
       
     </div>
     <div class="q">
       <p>You cherry-pick <code>D</code> alone onto <code>B</code>, and it applies without conflicts. Why might the release still fail?</p>
-      <span class="opt"><code>D</code> calls a helper from <code>C</code>, which <code>B</code> doesn't have</span>
       <span class="opt">Cherry-picks always drop the last line of a change</span>
       <span class="opt">A cherry-pick can't be tested</span>
+      <span class="opt"><code>D</code> calls a helper from <code>C</code>, which <code>B</code> doesn't have</span>
       
     </div>
   <h2>4 · Worked example: what does the fix bring along?</h2>

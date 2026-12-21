@@ -34,15 +34,16 @@ The following toy samples assume every call succeeds. Group membership is fixed 
 
 ```quiz
 A month with many more cache hits shows a lower overall mean. What does that alone prove about the new reader?
-* Nothing yet: a larger share of cheap hits can lower the mean even if every call got slower
+* Nothing yet
 - That the new reader is faster
 - That the cache is broken
+? A larger share of cheap hits can lower the mean even if every call got slower.
 ```
 
 ```quiz
 What does `statistics.mean([])` do?
-* Raises `StatisticsError`
 - Returns 0
+* Raises `StatisticsError`
 - Returns `None`
 ```
 
@@ -67,9 +68,9 @@ Within each group the old reader wins: 10 against 12 for hits and 90 against 92 
 
 ```quiz
 Which pair of numbers from the example compares the two readers on the same workload?
-* 50 and 52, the old month and the candidate replay
 - 50 and 20, the two monthly means
 - 20 and 52, the candidate's month and its replay
+* 50 and 52, the old month and the candidate replay
 ```
 
 ```quiz
@@ -89,21 +90,21 @@ For example, if one branch averages 20 ms over nine requests and another average
 
 ```quiz
 One branch averages 20 ms over nine requests and another averages 100 ms over one. What is the pooled mean?
-* 28 ms: 280 ms total over 10 requests
 - 60 ms, the average of 20 and 100
+* 28 ms: 280 ms total over 10 requests
 - 20 ms, because most requests are fast
 ```
 
 ```quiz
 Can you get the pooled p95 by taking a weighted average of the group p95 values?
-* No: the group summaries discard the ordering of the other observations, so pool them and rank again
 - Yes, if you weight by group size
 - Yes, because p95 behaves like a mean
+* No: the group summaries discard the ordering of the other observations, so pool them and rank again
 ```
 
 ## 4 · Worked example: rebuild the new month's mean
 
-This program builds the table for the candidate's month, pools the calls, compares that with the mean of the group means, and then wraps the pooled mean in a function with an explicit answer for two empty lists. Predict every line, then press **Show example output**.
+This program builds the table for the candidate's month and pools the calls. It compares that with the mean of the group means, then wraps the pooled mean in a function with an explicit answer for two empty lists. Predict every line, then press **Show example output**.
 
 ```runbox
 # Worked example: rebuild the new month's mean from its groups

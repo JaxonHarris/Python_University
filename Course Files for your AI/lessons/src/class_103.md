@@ -36,9 +36,9 @@ The limit is inclusive: a correct answer at exactly 200 milliseconds is good, an
 
 ```quiz
 The queue rejects a public lookup before it reaches the reader. How does Meridian's indicator treat it?
-* It is eligible and bad: it counts in the denominator but not in the good count
 - It is excluded, because the reader never saw it
 - It is good, because the queue followed its overflow policy
+* It is eligible and bad: it counts in the denominator but not in the good count
 ```
 
 ```quiz
@@ -70,16 +70,17 @@ Requests 1 and 5 qualify. Two out of five is 40 percent. Short-circuit evaluatio
 
 ```quiz
 Why does `ms <= 200` never raise an error for the timeout row?
-* `status == "ok"` is false, so `and` skips the comparison
 - Python treats `None` as zero in a comparison
+* `status == "ok"` is false
 - `enumerate` skips rows that contain `None`
+? `and` skips the comparison.
 ```
 
 ```quiz
 A filter first drops every row whose duration is `None`, then computes the rate. What does it report?
-* 2 good out of 3, about 67 percent, hiding the timeout and the rejection
 - 2 good out of 5, the same 40 percent
 - 3 good out of 3, 100 percent
+* 2 good out of 3, about 67 percent, hiding the timeout and the rejection
 ```
 
 ## 3 · Write the measurement rules
@@ -99,8 +100,8 @@ A lookup fails on its first internal attempt after 90 ms and succeeds on the sec
 
 ```quiz
 A maintenance probe checks the reader every minute. Under today's definition, what happens to it?
-* It is excluded by definition before the sample is collected
 - It counts as a good request when it succeeds
+* It is excluded by definition before the sample is collected
 - It counts in the denominator but never in the good count
 ```
 
@@ -147,9 +148,9 @@ Now change R3's time from `201` to `200`, and add a sixth row, `("R6", "timeout"
 
 ```quiz
 A window contains no eligible requests. What should `counts` report?
-* `(0, 0)`, and the ratio is deferred
 - `(0, 0)`, which means 100 percent
 - `(0, 0)`, which means 0 percent
+* `(0, 0)`, and the ratio is deferred
 ```
 
 | Request | Eligible? | Good? |

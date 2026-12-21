@@ -45,25 +45,25 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   
   <h2>0 · The scenario: the quieter alert</h2>
   <p>Bay reports six failed lookups this hour and Hill reports four. Which branch has the larger failure rate? You can't tell yet: six failures out of six thousand lookups is a very different hour from four failures out of eight. Before you read on, write down the one number you would ask each branch for.</p>
-  <p>Recall what belongs in the visitor indicator: one final outcome for each eligible lookup, counted the same way for every group. Meridian Library has just moved some traffic to a new availability reader. Today you will compare two groups fairly and identify when the evidence warrants investigation. Every event in this pack is synthetic; no service is contacted.</p>
+  <p>Recall what belongs in the visitor indicator: one final outcome for each eligible lookup, counted the same way for every group. Meridian Library has just moved some traffic to a new availability reader. Today you will compare two groups fairly and identify when the evidence calls for investigation. Every event in this pack is made up; no service is contacted.</p>
   <h2>1 · Choose the labels</h2>
   <p>A <strong>metric</strong> summarizes many observations. Group by a small set of known labels such as reader version and outcome. <strong>Cardinality</strong> is the number of distinct label combinations. Two versions and three possible outcomes produce at most six combinations: each version can appear with <code>ok</code>, <code>timeout</code> or <code>rejected</code>.</p>
   <p>Adding a unique request ID to every combination could create a separate time series for every request. The metric would grow without bound, and no single series would hold enough observations to summarize anything.</p>
-  <p>Use one final outcome per eligible lookup. Include rejections and timeouts, because a lookup that never produced a result still failed the visitor. Save a synthetic correlation ID for a separate diagnostic trace when needed; Lesson 113 uses one. Never put visitor searches into metric labels. They are private, and they are unbounded too.</p>
+  <p>Use one final outcome per eligible lookup. Include rejections and timeouts, because a lookup that never produced a result still failed the visitor. Save a made-up correlation ID for a separate diagnostic trace when needed; Lesson 113 uses one. Never put visitor searches into metric labels. They are private, and they are unbounded too.</p>
   <p>An <strong>alert</strong> directs attention to a symptom. Its presence alone cannot tell you the cause.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Labels are reader version (<code>old</code>, <code>new</code>) and outcome (<code>ok</code>, <code>timeout</code>, <code>rejected</code>). How many distinct label combinations can occur?</p>
-      <span class="opt">Six</span>
       <span class="opt">Five</span>
+      <span class="opt">Six</span>
       <span class="opt">Three</span>
       
     </div>
     <div class="q">
       <p>Why keep a unique request token out of the metric labels?</p>
-      <span class="opt">Each request could create its own series, so the number of series would grow without bound</span>
       <span class="opt">Counter cannot store strings as part of a key</span>
       <span class="opt">A token would make the failure fraction larger</span>
+      <span class="opt">Each request could create its own series</span>
       
     </div>
   <h2>2 · Compare counts with rates</h2>
@@ -89,8 +89,8 @@ for version in ("old", "new"):
     </div>
     <div class="q">
       <p>In the sample above, what is <code>counts["old", "rejected"]</code>?</p>
-      <span class="opt"><code>0</code>, because a Counter returns zero for a missing key</span>
       <span class="opt">A <code>KeyError</code></span>
+      <span class="opt"><code>0</code></span>
       <span class="opt"><code>None</code></span>
       
     </div>
@@ -140,8 +140,8 @@ print(len(Counter(rows)), &quot;label combinations seen&quot;)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>The new reader crosses the alert. What does that establish?</p>
-      <span class="opt">A symptom worth investigating, not its cause</span>
       <span class="opt">That the new parser is defective</span>
+      <span class="opt">A symptom worth investigating, not its cause</span>
       <span class="opt">That the old reader should be removed</span>
       
     </div>

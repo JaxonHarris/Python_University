@@ -39,9 +39,9 @@ Unused capacity at an empty tick cannot be saved to serve extra requests later. 
 
 ```quiz
 The line is empty at tick 0 and three requests arrive during that tick. How many complete at tick 0?
-* None: service happens before the arrivals join, so the first can complete at tick 1
 - One, because the worker has capacity for one per tick
 - Three, if the worker was idle before
+* None: service happens before the arrivals join, so the first can complete at tick 1
 ```
 
 ```quiz
@@ -75,16 +75,16 @@ Look at how the code enforces the counting rule. `min(1, waiting)` serves one re
 
 ```quiz
 Why does the burst trace complete only two requests even though six arrive and the worker has six ticks of capacity?
-* Idle capacity at ticks 0 to 3 expires, and arrivals at tick 3 can first be served at tick 4
 - `min(1, waiting)` stops the worker after two completions
+* Idle capacity at ticks 0 to 3 expires, and arrivals at tick 3 can first be served at tick 4
 - The burst is larger than the capacity, so requests are lost
 ```
 
 ```quiz
 In the burst trace, what are the peak backlog and the final backlog?
-* Peak 6, final 4
 - Peak 4, final 4
 - Peak 6, final 0
+* Peak 6, final 4
 ```
 
 ## 3 · Reconcile the ledger
@@ -104,8 +104,8 @@ At the end of a row, cumulative arrivals are 6 and cumulative completions are 2 
 
 ```quiz
 After four zero-arrival ticks are added to the burst trace, what is the throughput over all ten ticks?
-* 0.6 per tick: six completions in ten ticks
 - About 0.33 per tick, the same as before
+* 0.6 per tick: six completions in ten ticks
 - 1 per tick, because the line ends empty
 ```
 
@@ -149,9 +149,9 @@ Now move the whole burst to the end, `arrivals = [0, 0, 0, 2, 0, 4]`, and predic
 
 ```quiz
 On a service limit of two, the burst `[0, 0, 0, 6, 0, 0]` is traced again. Which depth stays the same as with a limit of one?
-* The peak, 6, because all six join at tick 3 after that tick's service
 - The final depth, 4
 - Neither: a faster worker lowers every depth
+* The peak, 6, because all six join at tick 3 after that tick's service
 ```
 
 | Term | Meaning in today's model |

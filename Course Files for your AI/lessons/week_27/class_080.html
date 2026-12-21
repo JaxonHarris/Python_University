@@ -103,16 +103,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>What group keys does <code>groupby</code> produce for the consecutive records <code>E, E, W, E</code>, without sorting?</p>
-      <span class="opt"><code>E, W</code></span>
       <span class="opt" data-correct="1"><code>E, W, E</code></span>
+      <span class="opt"><code>E, W</code></span>
       <span class="opt"><code>E, E, W, E</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p><code>f = partial(adjust, 0)</code>, where <code>adjust(offset, branch, count)</code> takes three arguments. <code>starmap(f, [("B", 3)])</code> makes which call?</p>
       <span class="opt"><code>adjust(0, ("B", 3))</code></span>
-      <span class="opt"><code>adjust("B", 3, 0)</code></span>
       <span class="opt" data-correct="1"><code>adjust(0, "B", 3)</code></span>
+      <span class="opt"><code>adjust("B", 3, 0)</code></span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Read the run report</h2>
@@ -138,15 +138,15 @@ print(list(rows))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>For the numbers <code>3, 1, 4</code>, what do <code>list(accumulate(nums))</code> and <code>reduce(add, nums, 0)</code> give?</p>
-      <span class="opt" data-correct="1"><code>[3, 4, 8]</code> and <code>8</code></span>
       <span class="opt"><code>[3, 4, 8]</code> and <code>[0, 3, 4, 8]</code></span>
       <span class="opt"><code>8</code> and <code>[3, 4, 8]</code></span>
+      <span class="opt" data-correct="1"><code>[3, 4, 8]</code> and <code>8</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>In the code above, why does <code>print(list(rows))</code> show <code>[]</code>?</p>
-      <span class="opt"><code>starmap</code> skips rows whose offset is 0</span>
       <span class="opt" data-correct="1"><code>rows</code> is a one-pass iterator, and <code>groupby</code> already consumed every row</span>
+      <span class="opt"><code>starmap</code> skips rows whose offset is 0</span>
       <span class="opt"><code>groupby</code> deletes items from <code>first</code> and <code>second</code></span>
       <div class="feedback"></div>
     </div>
@@ -159,18 +159,18 @@ print(list(rows))</pre>
   </ul>
   <p>Now trace the same records after <code>sorted(rows, key=itemgetter(0))</code>. Sorting brings equal keys together, so <code>groupby</code> gives <strong>one result per branch</strong>: <code>A 6</code>, <code>B 4</code>. That's Finance's answer, but the supervisor's three runs are gone. Two more costs: <code>sorted</code> builds a full list of the data, and you must sort with the <strong>same</strong> key function you group by. If per-branch totals are all you need, a dictionary can aggregate unsorted input in one pass, keeping one total per distinct key.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The outer iterator moved past every group before it was read.">
       <p><code>saved = list(groupby("AABA"))</code>. What does <code>[list(g) for k, g in saved]</code> give?</p>
       <span class="opt"><code>[['A', 'A'], ['B'], ['A']]</code></span>
+      <span class="opt" data-correct="1"><code>[[], [], []]</code></span>
       <span class="opt"><code>[['A', 'A', 'A'], ['B']]</code></span>
-      <span class="opt" data-correct="1"><code>[[], [], []]</code>: the outer iterator moved past every group before it was read</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The run boundaries are lost.">
       <p>The supervisor needs chronological runs of deliveries. Why would sorting by branch be a mistake?</p>
       <span class="opt"><code>groupby</code> raises an error on sorted input</span>
-      <span class="opt" data-correct="1">Sorting merges separated runs of the same branch, so the run boundaries are lost</span>
       <span class="opt">Sorting changes the copy counts</span>
+      <span class="opt" data-correct="1">Sorting merges separated runs of the same branch</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: runs, branch totals and a saved-group trap</h2>
@@ -210,9 +210,9 @@ print("kept  ", [(key, len(rows)) for key, rows in kept])</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>How many chronological groups and how many distinct branches are there in the keys <code>A, B, A</code>?</p>
+      <span class="opt" data-correct="1">3 groups and 2 branches</span>
       <span class="opt">2 groups and 2 branches</span>
       <span class="opt">3 groups and 3 branches</span>
-      <span class="opt" data-correct="1">3 groups and 2 branches</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -330,6 +330,10 @@ print("kept  ", [(key, len(rows)) for key, rows in kept])</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

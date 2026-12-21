@@ -20,143 +20,161 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
 <div>
-  <p>Python University · Week 3 · Lesson 008 · <span>30 min</span> <span>class 2 of 3</span></p>
-  <h1>Lesson 008: For Loops, <code>range()</code> &amp; String Methods</h1>
-  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_008_printable.html">Print lesson</a></p>
-    <p>Tue Dec 29, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 007 (<code>while</code> loops, lists, <code>len()</code>, <code>.append()</code>, <code>.split()</code>) and Week 2 (<code>if</code>/<code>elif</code>/<code>else</code>, <code>and</code>/<code>or</code>/<code>not</code>). <strong>Open-book. Predict first and trace each example.</strong>
-
-<strong>What you'll be able to do after this lesson</strong>
-</p><ul><li>Write a <code>for</code> loop that hands you <strong>each item of a list</strong>, one per pass, and count its passes with <code>range()</code>.</li><li>Explain the <strong>half-open</strong> rule of <code>range()</code> — and why it makes <code>for i in range(len(x))</code> safe.</li><li>Use <code>range(start, stop)</code> and <code>range(start, stop, step)</code> to step through values.</li><li>Clean and transform strings with <code>.upper()</code>, <code>.lower()</code>, <code>.strip()</code>, and <code>.count()</code>.</li><li>Combine all four: loop over a list of usernames with a <code>range()</code>-numbered report, normalize each name, and count suspicious characters.</li></ul>
-
-
+  <p>Python University · Pack 3 · Lesson 008 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 008: for loops, range() and string methods</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_008_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Dec 29, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 007 (<code>while</code> loops, lists, <code>len()</code>, <code>.append()</code>) and Pack 2 (<code>if</code> / <code>elif</code> / <code>else</code>, <code>and</code> / <code>or</code> / <code>not</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Write a <code>for</code> loop that gives you each item of a list, one per pass.</li>
+    <li>Use <code>range()</code> to loop over numbers, and explain why it stops <em>before</em> its end number.</li>
+    <li>Use <code>range(len(x))</code> when you need each item's position.</li>
+    <li>Tidy up text with <code>.upper()</code>, <code>.lower()</code>, <code>.strip()</code> and <code>.count()</code>.</li>
+    <li>Combine them all in a numbered report.</li>
+  </ul>
   <div>
-    <p><label><strong>Recall · 2 minutes</strong> How do you get the last item of a nonempty list?</label></p>
+    <p><label><strong>Recall · 2 minutes</strong> How do you get the last item of a list that isn't empty?</label></p>
     <div class="write"></div>
     
     
     
-  </div><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  </div>
+  <p>Use 20 minutes for the explanations, predictions and examples. Leave six minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
   
-
-    <h2>0 · The scenario: the Meridian roster</h2>
-  <p>Back at <strong>Meridian Utilities</strong> — the fictional civilian security team that watches a regional water and power utility. All names, numbers, and events in this course are <strong>synthetic</strong> — invented for practice, and not based on any real incident.</p>
-  <p>Yesterday the team watched a stream of log lines with a <code>while</code> loop. Today the task is the <strong>access roster</strong>: a list of the usernames that were granted access this month. The team's rules of thumb:</p>
-    <ul>
-      <li>Report every account, <strong>numbered</strong>, so the audit log reads cleanly.</li>
-      <li>Compare names <strong>case-insensitively</strong> — <code>"ALICE"</code> and <code>"alice"</code> are the same account.</li>
-      <li>Flag any username containing a <code>!</code> — in Meridian's registry, a <code>!</code> means the account is <strong>pending deactivation</strong> and needs a human look.</li>
-    </ul>
-  <p>By the end of class you'll have written a program that walks the roster with a <code>for</code> loop, numbers each line with <code>range()</code>, normalizes each name with string methods, and counts the <code>!</code> flags. That is not a coincidence: it is exactly the shape of a lot of real access-review tooling.</p>
-  <h2>1 · <code>for</code>: the loop that hands you each item</h2>
-  <p>You previewed <code>for</code> in Lesson 007. Today is the full contract:</p>
-  <pre>for &lt;variable&gt; in &lt;sequence&gt;:
+  
+  <h2>0 · Today's project: a user list report</h2>
+  <p>Back at the made-up water utility. Yesterday you watched a stream of log codes with a <code>while</code> loop. Today the job is the list of <strong>usernames</strong> that were given access this month. The rules:</p>
+  <ul>
+    <li>List every account with a number, so the report is easy to read.</li>
+    <li>Ignore capital letters when comparing names: <code>"ALICE"</code> and <code>"alice"</code> are the same account.</li>
+    <li>Flag any username containing <code>!</code>. Here, <code>!</code> means the account is about to be closed and a person should check it.</li>
+  </ul>
+  <p>By the end of class you'll write a program that goes through the list with a <code>for</code> loop, numbers each line with <code>range()</code>, tidies each name with string methods, and counts the <code>!</code> flags.</p>
+  <h2>1 · <code>for</code>: one pass per item</h2>
+  <p>You previewed <code>for</code> in Lesson 007. Here's exactly how it works:</p>
+<pre>for &lt;variable&gt; in &lt;sequence&gt;:
     &lt;body&gt;</pre>
-    <ol>
-      <li>Take the <strong>first</strong> item of the sequence; give it to the variable; run the body.</li>
-      <li>Repeat for the <strong>next</strong> item — and so on — until the sequence runs out.</li>
-      <li>After the last item, continue with the line after the body.</li>
-    </ol>
-  <p>Three facts to hold onto: <strong>(a)</strong> the body runs <em>once per item</em> — exactly <code>len(sequence)</code> passes for a list; <strong>(b)</strong> the loop variable is <em>reused</em> each pass, so after the loop it holds the <em>last</em> value; <strong>(c)</strong> you never manage an index — Python hands you the items in order, which is why <code>for</code> is the first choice for "do this for <em>every</em> item" and <code>while</code> is the tool for "do this <em>while some condition holds</em>".</p>
-  <p><strong>Trace it by hand first</strong> (write the value of <code>name</code> after each pass), then check:</p>
+  <ul>
+    <li>Take the first item and point the variable at it. Run the body.</li>
+    <li>Do the same for the next item, and so on, until there are no items left.</li>
+    <li>Then carry on with the line after the loop.</li>
+  </ul>
+  <p>A <strong>sequence</strong> is anything with items in order, such as a list or a string. Three facts:</p>
+  <ul>
+    <li>The body runs once per item: a list of 4 items means 4 passes.</li>
+    <li>The same variable is reused each pass, so after the loop it still points to the last item.</li>
+    <li>You never handle positions yourself. That's why <code>for</code> is the first choice for "do this for every item", and <code>while</code> is for "keep going while something is true".</li>
+  </ul>
+  <p><strong>Trace it by hand first</strong> (write the loop variable down after each pass), then check:</p>
     <div class="q">
-      <p><code>for c in ["a", "b"]:</code> <code>print(c)</code> — What is printed, in order?</p>
+      <p><code>for c in ["a", "b"]:</code> <code>print(c)</code>. What prints, in order?</p>
       <span class="opt">a then b</span>
       <span class="opt">b then a</span>
       <span class="opt">Nothing</span>
       
     </div>
     <div class="q">
-      <p><code>for n in [10, 20, 30]: pass</code> <code>print(n)</code> — What prints?</p>
+      <p><code>for n in [10, 20, 30]:</code> with a body that does nothing, then <code>print(n)</code> after the loop. What prints?</p>
       <span class="opt">10</span>
-      <span class="opt">30 — the last value the loop left in <code>n</code></span>
-      <span class="opt">Error</span>
+      <span class="opt">30</span>
+      <span class="opt">An error</span>
       
     </div>
-  <h2>2 · <code>range()</code>: the sequence of numbers</h2>
-  <p><code>range()</code> builds a <strong>sequence of integers</strong> without storing all of them. The golden rule is <strong>half-open</strong>: it starts at the first value and stops <em>before</em> the second:</p>
-  <pre>for i in range(3):      # 0, 1, 2  — stops BEFORE 3
+  <h2>2 · <code>range()</code>: a run of numbers</h2>
+  <p><code>range()</code> gives you whole numbers to loop over. The key rule: it <strong>starts at the first number and stops just before the second</strong>.</p>
+<pre>for i in range(3):      # 0, 1, 2  — stops BEFORE 3
     print(i)</pre>
-  <p>With two arguments you choose both ends: <code>range(2, 5)</code> gives <code>2, 3, 4</code>. With three you add a <strong>step</code>: <code>range(0, 10, 3)</code> gives <code>0, 3, 6, 9</code>. The pattern you'll use with lists is <code>range(len(x))</code> — it produces one index per item, from <code>0</code> up to but not including <code>len(x)</code>, which is exactly the set of valid indexes.</p>
+  <ul>
+    <li><code>range(3)</code> gives <code>0, 1, 2</code>. One number means "start at 0, stop before this".</li>
+    <li><code>range(2, 5)</code> gives <code>2, 3, 4</code>. Two numbers mean "start here, stop before there".</li>
+    <li><code>range(0, 10, 3)</code> gives <code>0, 3, 6, 9</code>. A third number is the <strong>step</strong>: how much to jump each time.</li>
+  </ul>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p><code>for i in range(4): print(i)</code> — What is printed, in order?</p>
-      <span class="opt">0 1 2 3</span>
+      <p><code>for i in range(4): print(i)</code>. What prints, in order?</p>
       <span class="opt">1 2 3 4</span>
+      <span class="opt">0 1 2 3</span>
       
     </div>
     <div class="q">
-      <p><code>for i in range(2, 5): print(i)</code> — What is printed, in order?</p>
+      <p><code>for i in range(2, 5): print(i)</code>. What prints, in order?</p>
       <span class="opt">2 3 4</span>
       <span class="opt">2 3 4 5</span>
       
     </div>
     <div class="q">
-      <p><code>for i in range(0, 10, 3): print(i)</code> — What is printed, in order?</p>
-      <span class="opt">0 3 6 9</span>
+      <p><code>for i in range(0, 10, 3): print(i)</code>. What prints, in order?</p>
       <span class="opt">0 3 6 9 10</span>
+      <span class="opt">0 3 6 9</span>
       
     </div>
-  <h2>3 · Indexing while you walk: <code>range(len(x))</code></h2>
-  <p>Most of the time a bare <code>for item in x</code> is the cleanest choice. But sometimes the body needs the <strong>position</strong> of the item, not just the item — Meridian's report needs a line number. The pattern: walk the <em>indexes</em> with <code>range(len(x))</code>, and pull each item by index:</p>
-  <pre>codes = ["ok", "warn", "crit"]
+  <h2>3 · When you need the position: <code>range(len(x))</code></h2>
+  <p>Usually <code>for item in x</code> is all you need. But sometimes you also need each item's <strong>position</strong>, for example to number a report. Then loop over the positions with <code>range(len(x))</code> and read each item by its index:</p>
+<pre>codes = ["ok", "warn", "crit"]
 for i in range(len(codes)):
     print(i, codes[i])</pre>
-  <p>Output: <code>0 ok</code>, <code>1 warn</code>, <code>2 crit</code>. Because <code>range(len(codes))</code> stops <em>before</em> <code>len(codes)</code>, <code>codes[i]</code> is always a valid index — the half-open rule is doing the safety work for you. (If you ever see a loop that indexes with a <em>hand-rolled counter</em> instead of <code>range(len(x))</code>, that is the Week 1 off-by-one bug wearing a hat: the counter can overshoot by one and the last index is out of range.)</p>
+  <p>This prints <code>0 ok</code>, <code>1 warn</code>, <code>2 crit</code>. <code>len(codes)</code> is 3, so <code>range(3)</code> gives 0, 1, 2: exactly the valid indexes. Because <code>range()</code> stops <em>before</em> the length, <code>codes[i]</code> never asks for a position that doesn't exist.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p><code>nums = [5, 6, 7]</code> <code>for i in range(len(nums)): print(i)</code> — What is printed?</p>
-      <span class="opt">0 1 2</span>
+      <p><code>nums = [5, 6, 7]</code> then <code>for i in range(len(nums)): print(i)</code>. What prints?</p>
       <span class="opt">1 2 3</span>
+      <span class="opt">0 1 2</span>
       
     </div>
     <div class="q">
-      <p><code>x = ["a", "b", "c"]</code> <code>for i in range(len(x) + 1): print(x[i])</code> — What happens?</p>
-      <span class="opt">Prints a, b, c — then IndexError on <code>x[3]</code></span>
+      <p><code>x = ["a", "b", "c"]</code> then <code>for i in range(len(x) + 1): print(x[i])</code>. What happens?</p>
       <span class="opt">Prints a, b, c and stops</span>
+      <span class="opt">Prints a, b, c, then an <code>IndexError</code> on <code>x[3]</code></span>
       
     </div>
   <h2>4 · String methods: <code>.upper()</code>, <code>.lower()</code>, <code>.strip()</code>, <code>.count()</code></h2>
-  <p>Strings carry four methods you'll reach for constantly. Two rules first: <strong>(a)</strong> a string method <em>returns a new string</em> — it never changes the original; <strong>(b)</strong> <code>.count(sub)</code> counts <em>non-overlapping</em> occurrences of <code>sub</code>. The four:</p>
+  <p>A <strong>method</strong> is an action that belongs to a value. You call it with a dot (Lesson 006). Strings have four you'll use all the time. Two rules first:</p>
+  <ul>
+    <li>A string method gives back a <strong>new</strong> string. It never changes the original.</li>
+    <li><code>.count(...)</code> counts how many times a piece of text appears, without counting overlapping matches.</li>
+  </ul>
   <table>
-    <tr><th>Method</th><th>Does</th><th>Example</th></tr>
-    <tr><td><code>"Hi".upper()</code></td><td>all characters to uppercase</td><td><code>"HI"</code></td></tr>
-    <tr><td><code>"Hi".lower()</code></td><td>all characters to lowercase</td><td><code>"hi"</code></td></tr>
-    <tr><td><code>"  Hi ".strip()</code></td><td>removes whitespace from both ends</td><td><code>"Hi"</code></td></tr>
-    <tr><td><code>"banana".count("an")</code></td><td>counts non-overlapping occurrences</td><td><code>2</code> — the <code>an</code>s at positions 0 and 3</td></tr>
+    <tr><th>Method</th><th>What it does</th><th>Example</th></tr>
+    <tr><td><code>"Hi".upper()</code></td><td>makes every letter a capital</td><td><code>"HI"</code></td></tr>
+    <tr><td><code>"Hi".lower()</code></td><td>makes every letter lowercase</td><td><code>"hi"</code></td></tr>
+    <tr><td><code>"  Hi ".strip()</code></td><td>removes spaces from both ends</td><td><code>"Hi"</code></td></tr>
+    <tr><td><code>"banana".count("an")</code></td><td>counts how many times <code>an</code> appears</td><td><code>2</code></td></tr>
   </table>
-  <p>The one that earns its keep in security work is <code>.lower()</code>: comparing <code>name.lower() == "admin"</code> means <code>"ADMIN"</code>, <code>"Admin"</code>, and <code>"admin"</code> all match. That is how you make a check <strong>case-insensitive</strong>.</p>
+  <p><code>.lower()</code> is the one you'll use most. Comparing <code>name.lower() == "admin"</code> matches <code>"ADMIN"</code>, <code>"Admin"</code> and <code>"admin"</code> alike, so capital letters stop mattering.</p>
+  <p>You can <strong>chain</strong> methods: <code>"  Bob ".strip().lower()</code> first strips the spaces, giving <code>"Bob"</code>, then lowercases that, giving <code>"bob"</code>. Python works left to right.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p><code>print("Hi".upper())</code> — What prints?</p>
+      <p><code>print("Hi".upper())</code>. What prints?</p>
+      <span class="opt">Hi</span>
       <span class="opt">HI</span>
-      <span class="opt">Hi</span>
       
     </div>
     <div class="q">
-      <p><code>print("  Hi ".strip())</code> — What prints?</p>
+      <p><code>print("  Hi ".strip())</code>. What prints?</p>
+      <span class="opt">Hi</span>
       <span class="opt">"  Hi " (unchanged, with spaces)</span>
-      <span class="opt">Hi</span>
       
     </div>
     <div class="q">
-      <p><code>print("banana".count("an"))</code> — What prints?</p>
-      <span class="opt">3 — it counts every <code>a</code> next to every <code>n</code></span>
-      <span class="opt">2 — non-overlapping: <code>an</code> at 1, then <code>an</code> at 3</span>
+      <p><code>print("banana".count("an"))</code>. What prints?</p>
+      <span class="opt">3</span>
+      <span class="opt">2</span>
       
     </div>
     <div class="q">
-      <p><code>print("ADMIN".lower() == "admin")</code> — What prints?</p>
-      <span class="opt">False</span>
+      <p><code>print("ADMIN".lower() == "admin")</code>. What prints?</p>
       <span class="opt">True</span>
+      <span class="opt">False</span>
       
     </div>
-  <h2>5 · The Meridian roster report</h2>
-  <p>The roster below is a synthetic month of access grants. Write a program that:</p>
-    <ol>
-      <li>Walks the roster with <code>for i in range(len(names))</code> so each line gets a <strong>1-based</strong> number (<code>i + 1</code>).</li>
-      <li>For each username: <code>.strip()</code> it, then <code>.lower()</code> it; if the result is <code>"admin"</code>, print <code>ADMIN flagged</code>.</li>
-      <li>Count how many usernames contain a <code>!</code> with <code>.count("!")</code>; after the loop, print how many accounts were reviewed and how many are pending deactivation.</li>
-    </ol>
+  <h2>5 · The user list report</h2>
+  <p>Write a program that:</p>
+  <ul>
+    <li>goes through <code>names</code> with <code>for i in range(len(names))</code> and numbers each line starting from 1 (so print <code>i + 1</code>, because <code>i</code> starts at 0);</li>
+    <li>tidies each username with <code>.strip()</code> and <code>.lower()</code>, and prints <code>ADMIN flagged</code> if the result is <code>"admin"</code>;</li>
+    <li>counts how many usernames contain a <code>!</code>, and after the loop prints how many accounts were checked and how many are about to be closed.</li>
+  </ul>
     <div>
       <pre># Worked example — Meridian roster report
 names = [&quot;  Alice &quot;, &quot;bob&quot;, &quot;ADMIN&quot;, &quot;carol!&quot;, &quot;dave&quot;, &quot;Eve!&quot;]
@@ -173,26 +191,25 @@ print(&quot;pending deactivation:&quot;, pending)</pre>
       <div> </div>
       
     </div>
-  <p><em>Expected output: six numbered lines (the first reading <code>1 alice</code>), <code>ADMIN flagged</code> right after line 3, then <code>accounts reviewed: 6</code> and <code>pending deactivation: 2</code>. The <code>!</code> check runs on the <em>original</em> name — <code>.lower()</code> and <code>.strip()</code> would not touch it, but keeping the two checks on their own variable is the habit that keeps the logic readable.</em></p>
-  <h2>6 · <code>for</code> vs <code>while</code>, one last time</h2>
-  <p>Two loops, two jobs. <strong><code>for</code></strong>: you know the <em>items</em> — a list, a <code>range()</code>, the characters of a string — and you do the same work for each. <strong><code>while</code></strong>: you know a <em>condition</em> — "while the queue is not empty", "while the input is invalid" — and you keep going until it stops holding. The Meridian log watcher from Lesson 007 used <code>while</code> because the list was being <em>drained</em>; today's roster uses <code>for</code> because the list just <em>sits there</em> and every item gets the same treatment. When in doubt: <em>every item, same work</em> → <code>for</code>; <em>keep going until something changes</em> → <code>while</code>.</p>
-  <p><strong>Independent practice</strong> Create three synthetic labels with different capitalization and spacing. Write a loop to normalize and number them starting at one.</p>
+  <p><code>pending</code> is a counter (Lesson 007). It goes up by 1 for each name with a <code>!</code> in it.</p>
+  <h2>6 · <code>for</code> or <code>while</code>?</h2>
+  <ul>
+    <li><strong><code>for</code></strong>: you have the items already (a list, a <code>range()</code>, the letters of a string) and want to do the same thing to each one.</li>
+    <li><strong><code>while</code></strong>: you have a condition ("while the list isn't empty", "while the answer is wrong") and want to keep going until it changes.</li>
+  </ul>
+  <p>Lesson 007's log watcher used <code>while</code> because it used up the list. Today's report uses <code>for</code> because the list stays the same and every item gets the same treatment.</p>
+  <p><strong>Independent practice</strong> Make a list of three labels with messy capitals and spaces, like <code>"  KITCHEN"</code>, <code>"garage "</code> and <code>"Hall"</code>. Write a loop that tidies each one with <code>.strip().lower()</code> and prints it with a number starting at 1.</p>
   <h2>7 · Exit ticket</h2>
-  <p>In two or three sentences: <strong>Why does <code>range(len(x))</code> always produce valid indexes, and when would you still choose a bare <code>for item in x</code> instead?</strong> Save your answer to <code>submissions/lesson_008_exit.txt</code>.</p>
-
-    <h2>8 · Before next class</h2>
+  <p>In two or three sentences: <strong>Why does <code>range(len(x))</code> only ever give valid positions? When would you still pick a plain <code>for item in x</code> instead?</strong> Save your answer to <code>submissions/lesson_008_exit.txt</code>.</p>
   <div>
-  <p><strong>Reading</strong> (free, official, about 20–30 minutes): from the Python tutorial at <a href="https://docs.python.org/3/tutorial/">docs.python.org/3/tutorial/</a> —</p>
-    <ul>
-      <li><strong>Chapter 4, "More Control Flow Tools"</strong> — <a href="https://docs.python.org/3/tutorial/controlflow.html">controlflow.html</a>: section <strong>4.2</strong>, "for Statements" (the <code>for</code> loop over lists) and section <strong>4.3</strong>, "The <code>range()</code> Function" (the half-open rule, <code>start/stop/step</code>). Pairs with Sections 1 and 3.</li>
-      <li><strong>String methods</strong> — <a href="https://docs.python.org/3/library/stdtypes.html#string-methods">stdtypes.html, "String Methods"</a>: the official list of the <code>str</code> methods you met today — <code>.upper()</code>, <code>.lower()</code>, <code>.strip()</code>, <code>.count()</code>, and friends. Pairs with Section 4.</li>
-    </ul>
-  <p><strong>Due dates:</strong> <strong>HW-004</strong> is due <strong>Mon Jan 4, 11:59 p.m. CT</strong>. On <strong>Sat Jan 9</strong>, complete the Week 3 lab and then take the Week 3 quiz. Fri Dec 25 is a holiday. Next class (Wed Dec 30): <code>break</code>/<code>continue</code> and dictionary lookups.</p>
     <div class="write"></div>
     
   </div>
+  <h2>8 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 20 minutes): from the Python tutorial, <strong>4.2 for Statements</strong> and <strong>4.3 The range() Function</strong> at <a href="https://docs.python.org/3/tutorial/controlflow.html#for-statements">docs.python.org/3/tutorial/controlflow.html</a>. Then skim the list of <a href="https://docs.python.org/3/library/stdtypes.html#string-methods">String Methods</a> and find the four you used today.</p>
+  <p><strong>Coming up:</strong> HW-004 is due <strong>Mon Jan 4, 11:59 p.m. CT</strong>. On Wed Dec 30, continue with <a href="class_009.html">Lesson 009: break, continue and dictionaries</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#for-statements">Python Tutorial · for Statements</a></p>
 </div>
-
 
 
 </body></html>

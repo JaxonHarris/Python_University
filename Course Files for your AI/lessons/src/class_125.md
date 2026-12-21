@@ -39,15 +39,15 @@ Use the **same** normalization for the approved phrases and for the incoming exa
 ```quiz
 What does `" ".join("   ".split())` produce?
 - A single space, `" "`
-* An empty string, `""`
 - A `ValueError`, because there is nothing to join
+* An empty string, `""`
 ```
 
 ```quiz
 What does `" ".join("BRANCH\tMap".casefold().split())` produce?
+* `"branch map"`
 - `"BRANCH Map"`
 - `"branch\tmap"`
-* `"branch map"`
 ```
 
 ## 2 · Try the edge cases
@@ -77,8 +77,8 @@ Which input reaches the key `"opening hours"`?
 ```quiz
 Why does `find users` go to the desk instead of the location page?
 - `casefold` removes the letters after `us`
-* The whole normalized phrase is compared, and `find users` is not a key
 - `split` treats `users` as two words
+* The whole normalized phrase is compared, and `find users` is not a key
 ```
 
 ## 3 · Diagnose a silent collision
@@ -93,9 +93,9 @@ The fix is to check before storing. If the normalized key is already present **w
 
 ```quiz
 Two approved phrases normalize to the same key and point to different pages. What should the table builder do?
+* Raise `ValueError` so an owner resolves the conflict
 - Keep the later page, since it is the most recent edit
 - Keep both pages and choose one at random
-* Raise `ValueError` so an owner resolves the conflict
 ```
 
 ## 4 · Worked example: compare two policies
@@ -139,8 +139,9 @@ Now add `"find us?"` to the list and predict its line before you run it.
 ```quiz
 A new rule matches more phrases than the old one. What does that show on its own?
 - That the new rule routes visitors better
-* Nothing yet: the extra matches must be checked against expected destinations
+* Nothing yet
 - That the old rule had a bug
+? The extra matches must be checked against expected destinations.
 ```
 
 | Step | What it does | What it leaves alone |

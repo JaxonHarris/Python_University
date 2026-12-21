@@ -37,9 +37,9 @@ A **runtime dependency** is something the installed program needs when it runs. 
 
 ```quiz
 In a PEP 517 build, which tool supplies the `build_wheel` hook?
-* The backend, such as Hatchling
 - The frontend, such as `build`
 - The lockfile
+* The backend, such as Hatchling
 ```
 
 ```quiz
@@ -74,16 +74,16 @@ The first two records declare both fields by **different routes**. The last lack
 
 ```quiz
 Why does the code use `.discard("version")` instead of `.remove("version")`?
-* `.discard()` does nothing when the item is absent, while `.remove()` would raise `KeyError`
 - `.remove()` only works on lists
+* `.discard()` does nothing when the item is absent, while `.remove()` would raise `KeyError`
 - `.discard()` also deletes the key from the dictionary
 ```
 
 ```quiz
 What would the loop print for `{"name": "meridian_notice"}`?
-* `['version']`
 - `[]`
 - `['name']`
+* `['version']`
 ```
 
 ## 3 · Diagnose: a version with two sources
@@ -98,15 +98,16 @@ A legacy project may still configure its build in `setup.py`. Read its role befo
 
 ```quiz
 What does the Section 2 loop print for `{"name": "meridian_notice", "version": "1.2", "dynamic": ["version"]}`?
-* `[]`: the check misses the conflict
+* `[]`
 - `['version']`
 - `['name', 'version']`
+? The check misses the conflict.
 ```
 
 ```quiz
 A project lists `version` in `dynamic`. What should you compare after the build?
-* The version in the built metadata with the reviewed release tag
 - The lockfile with the build requirements
+* The version in the built metadata with the reviewed release tag
 - Nothing: a dynamic version is always correct
 ```
 
@@ -160,9 +161,9 @@ Even when `issues` returns `[]`, you still need to examine the finished wheel. T
 
 ```quiz
 `issues(project)` returns `[]`. What has that established?
-* Only that the name and exactly one version route are declared
 - That the wheel builds and has the right version
 - That every dependency is installed
+* Only that the name and exactly one version route are declared
 ```
 
 | Record | Answers the question | Example |

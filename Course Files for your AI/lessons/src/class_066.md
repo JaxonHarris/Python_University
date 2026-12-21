@@ -36,16 +36,17 @@ The same version label can have several files, for different platforms or rebuil
 
 ```quiz
 `pyproject.toml` says `renderer>=2.10,<2.12`. What does that record tell you?
-* Which versions the project allows, not which one is installed
 - That renderer 2.11 is installed
+* Which versions the project allows, not which one is installed
 - That every machine will get the same version
 ```
 
 ```quiz
 Two environments both report renderer 2.11. What does that prove on its own?
-* Only that the labels match; the files and the behavior still need checks
 - That the installed files are byte-for-byte identical
 - That the report prints correctly
+* Only that the labels match
+? The files and the behavior still need checks.
 ```
 
 ## 2 · Compare the records
@@ -75,8 +76,8 @@ Which entry in the output is **unexpected**: installed but never approved?
 
 ```quiz
 If the loop used `for name in sorted(approved):` instead, which line would disappear?
-* `preview - 1.0`
 - `font 1.0 -`
+* `preview - 1.0`
 - `renderer 2.11 2.10`
 ```
 
@@ -98,9 +99,9 @@ Here's the diagnosis Meridian faces. A colleague copies the `.venv` folder from 
 
 ```quiz
 Why is copying a virtual environment folder to another machine a poor way to reproduce it?
-* It can point at the old machine's base Python and hold files built for another platform
 - Virtual environments can't contain more than one package
 - Copying deletes the lockfile
+* It can point at the old machine's base Python and hold files built for another platform
 ```
 
 ```quiz
@@ -155,8 +156,8 @@ The `both empty` line is the trap. Two empty mappings have no differences, so `c
 
 ```quiz
 Every version label matches the approved record. What should still happen before the service update?
-* Check the artifacts against the approved identifiers, and run a service test with a known result
 - Nothing: matching labels prove the environment is correct
+* Check the artifacts against the approved identifiers, and run a service test with a known result
 - Copy the environment folder to the server
 ```
 

@@ -45,7 +45,7 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   
   <h2>0 · The scenario: two ways to ship the fix</h2>
   <p>The backport from Lesson 061 can be done two ways. A <strong>direct</strong> fix is quick but might need rework. A <strong>staged</strong> fix, which moves the helper first, takes longer but is less likely to go wrong. Meanwhile, the release also needs a backup and a successful restore test.</p>
-  <p>Today you'll separate the things that might go wrong from the things that already stop the release, compare the two options with numbers, and write a decision that another maintainer can revisit when the facts change.</p>
+  <p>Today you'll separate the things that might go wrong from the things that already stop the release. Then you'll compare the two options with numbers and write a decision that another maintainer can revisit when the facts change.</p>
   <h2>1 · Name the uncertainty</h2>
   <p>Four words get mixed up in release meetings. Keep them apart:</p>
   <ul>
@@ -58,16 +58,16 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>"Every branch uses the same record layout," and nobody has checked yet. What is it?</p>
-      <span class="opt">An assumption: it needs evidence</span>
       <span class="opt">A blocker: it stops the release now</span>
+      <span class="opt">An assumption: it needs evidence</span>
       <span class="opt">A dependency: the release relies on it</span>
       
     </div>
     <div class="q">
       <p>The mandatory restore test ran this morning and failed. What is it now?</p>
-      <span class="opt">A blocker</span>
       <span class="opt">A risk with a low likelihood</span>
       <span class="opt">An assumption</span>
+      <span class="opt">A blocker</span>
       
     </div>
   <h2>2 · Compare two choices</h2>
@@ -92,8 +92,8 @@ print([name for name, passed in checks.items() if not passed])</pre>
     </div>
     <div class="q">
       <p><code>checks</code> is <code>{"backup": True}</code>, with the restore test never recorded. What does <code>bool(checks) and all(checks.values())</code> give?</p>
-      <span class="opt"><code>True</code>, even though a required check is missing</span>
       <span class="opt"><code>False</code>, because the restore test is missing</span>
+      <span class="opt"><code>True</code>, even though a required check is missing</span>
       <span class="opt"><code>None</code></span>
       
     </div>
@@ -103,9 +103,9 @@ print([name for name, passed in checks.items() if not passed])</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>The direct fix's chance drops to <code>0.10</code>. What is its expected total now, and which option is cheaper on average?</p>
-      <span class="opt"><code>1.8</code>; the direct fix is cheaper</span>
       <span class="opt"><code>3.0</code>; the staged fix is still cheaper</span>
       <span class="opt"><code>1.8</code>; the staged fix is still cheaper</span>
+      <span class="opt"><code>1.8</code>; the direct fix is cheaper</span>
       
     </div>
     <div class="q">
@@ -151,8 +151,8 @@ for checks in cases:
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Why does <code>blockers</code> compare <code>REQUIRED</code> with <code>checks.keys()</code> instead of relying on <code>all(checks.values())</code>?</p>
-      <span class="opt"><code>all()</code> can't see a check that was never recorded</span>
       <span class="opt"><code>all()</code> is slower on dictionaries</span>
+      <span class="opt"><code>all()</code> can't see a check that was never recorded</span>
       <span class="opt"><code>checks.keys()</code> sorts the names</span>
       
     </div>

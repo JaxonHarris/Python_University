@@ -64,15 +64,15 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <div class="q">
       <p>A module sets <code>zone = "main"</code>. A function <code>def f(): zone = "desk"</code> is called once. What is the module's <code>zone</code> afterwards?</p>
       <span class="opt"><code>"desk"</code>: the function changed it</span>
-      <span class="opt"><code>"main"</code>: the assignment created a new local inside <code>f</code></span>
       <span class="opt"><code>UnboundLocalError</code> is raised during the call</span>
+      <span class="opt"><code>"main"</code>: the assignment created a new local inside <code>f</code></span>
       
     </div>
     <div class="q">
       <p>Which scope is searched right after the local scope of a nested function?</p>
+      <span class="opt">The scope of the function it was written inside</span>
       <span class="opt">The global scope of the module</span>
       <span class="opt">The scope of whichever function called it</span>
-      <span class="opt">The scope of the function it was written inside</span>
       
     </div>
   <h2>2 · Trace three bindings</h2>
@@ -101,7 +101,7 @@ print(reader(), zone)</pre>
       
     </div>
   <h2>3 · Explain a delayed failure</h2>
-  <p>On paper, insert <code>print(zone)</code> just before the assignment inside <code>show</code>. The assignment still makes <code>zone</code> local in the <strong>whole</strong> body of <code>show</code>, so the new line reads a local that has no value yet, and the call raises <code>UnboundLocalError: cannot access local variable 'zone' where it is not associated with a value</code>. The enclosing <code>annex</code> can't rescue the read: Python never looks past the local scope for a name it has already classified as local.</p>
+  <p>On paper, insert <code>print(zone)</code> just before the assignment inside <code>show</code>. The assignment still makes <code>zone</code> local in the <strong>whole</strong> body of <code>show</code>, so the new line reads a local that has no value yet. The call raises <code>UnboundLocalError: cannot access local variable 'zone' where it is not associated with a value</code>. The enclosing <code>annex</code> can't rescue the read: Python never looks past the local scope for a name it has already classified as local.</p>
   <p>Now remove the <code>print</code>, add <code>nonlocal zone</code> as the first line of <code>show</code>, and replace <code>locals()["zone"]</code> with a direct <code>zone</code>. The assignment now rebinds the <strong>enclosing</strong> variable, so <code>show</code> prints <code>desk desk main</code>, and the final line prints <code>desk main</code>: <code>read</code> and the returned <code>reader</code> see the change because they share that binding.</p>
   <p>The same failure appears with globals. A function that does <code>total = total + 1</code> on a module-level <code>total</code>, without <code>global total</code>, raises <code>UnboundLocalError</code> on its first call. Prefer returning a new value, or a closure with <code>nonlocal</code>, over many functions rebinding one module global.</p>
   <p><strong>Predict.</strong></p>
@@ -109,7 +109,7 @@ print(reader(), zone)</pre>
       <p>With <code>print(zone)</code> inserted before <code>zone = "desk"</code> in <code>show</code>, what happens when <code>show()</code> runs?</p>
       <span class="opt">It prints <code>annex</code>, then assigns <code>desk</code></span>
       <span class="opt">It prints <code>main</code>, the global value</span>
-      <span class="opt">It raises <code>UnboundLocalError</code>, because <code>zone</code> is local throughout <code>show</code></span>
+      <span class="opt">It raises <code>UnboundLocalError</code></span>
       
     </div>
     <div class="q">
@@ -173,14 +173,14 @@ except ModuleNotFoundError as error:
       
     </div>
   <p><code>decimal</code> is loaded only when the first receipt is printed, which can save startup work if the feature is rare. The price shows in <code>barcode</code>: defining it succeeded even though the fictional <code>meridian_barcodes</code> doesn't exist, and the failure appears only when a customer first needs a barcode. A test that calls each deferred path before release finds that failure first.</p>
-  <p>Imports can also collide. If two modules each provide <code>render</code>, then <code>from labels import render</code> followed by <code>from receipts import render</code> leaves only the second binding; the same happens with <code>from labels import *</code> followed by <code>from receipts import *</code>. Import the modules instead, under distinct names, and call them qualified: <code>import labels as lab</code>, <code>import receipts as rec</code>, then <code>lab.render(...)</code> and <code>rec.render(...)</code>. Remember too that importing a module <strong>runs its code</strong>, so review where every imported module comes from.</p>
+  <p>Imports can also collide. If two modules each provide <code>render</code>, then <code>from labels import render</code> followed by <code>from receipts import render</code> leaves only the second one. The same happens with <code>from labels import *</code> followed by <code>from receipts import *</code>. Import the modules instead, under distinct names, and call them qualified: <code>import labels as lab</code>, <code>import receipts as rec</code>, then <code>lab.render(...)</code> and <code>rec.render(...)</code>. Remember too that importing a module <strong>runs its code</strong>, so review where every imported module comes from.</p>
   <h2>5 · Scopes on one card</h2>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>After <code>from labels import *</code> and then <code>from receipts import *</code>, and both define <code>render</code>, which <code>render</code> is bound?</p>
       <span class="opt">The one from <code>labels</code>, because it was imported first</span>
-      <span class="opt">Python raises <code>ImportError</code> for the duplicate name</span>
       <span class="opt">The one from <code>receipts</code>: the later import rebinds the name</span>
+      <span class="opt">Python raises <code>ImportError</code> for the duplicate name</span>
       
     </div>
   <table>

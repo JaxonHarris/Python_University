@@ -41,16 +41,17 @@ A fast general-purpose digest such as SHA-256 alone is unsuitable: it was design
 
 ```quiz
 Why should a service that only verifies passwords prefer an adaptive password hash to reversible encryption?
+* Verification never needs the original back
 - Encryption is slower than hashing
-* Verification never needs the original back, so a one-way, deliberately costly verifier avoids storing anything that a key could reveal
 - Encrypted passwords cannot be compared at all
+? A one-way, deliberately costly verifier avoids storing anything that a key could reveal.
 ```
 
 ```quiz
 Two staff members enroll with identical passwords. What does a separate random salt for each record achieve?
 - It lets the service recover each password
-- It makes the two records identical, so they can be deduplicated
 * It makes the two records differ, so one precomputed guess table can't be reused across records
+- It makes the two records identical, so they can be deduplicated
 ```
 
 ## 2 · Compare a pair of public test values
@@ -82,9 +83,10 @@ What does the loop above print for `b"other"`?
 
 ```quiz
 `compare_digest(tag_a, tag_b)` returns `True`. What has that proved?
-* Only that the two values are equal; not where either one came from
+* Only that the two values are equal
 - That Meridian created both tags
 - That the whole request ran in constant time
+? Not where either one came from.
 ```
 
 ## 3 · Trace a library decision
@@ -102,15 +104,15 @@ A failed attempt can never supply a replacement verifier: until verification suc
 ```quiz
 Verification succeeds, and the library reports that the stored parameters are outdated. What's next?
 - Deny access until an administrator resets the password
-- Keep the old record; parameters only matter at enrollment
 * Hash the verified candidate with the current settings and replace the record through the authorized update path
+- Keep the old record; parameters only matter at enrollment
 ```
 
 ```quiz
 Verification raises an error because the stored record is damaged. What should the service do?
 - Allow access, because the user may well be genuine
-* Deny access with a generic message, and record an internal operational category
 - Replace the damaged record with a hash of the candidate
+* Deny access with a generic message, and record an internal operational category
 ```
 
 ## 4 · Worked example: what a comparison shows, and a sign-in decision table
@@ -162,8 +164,8 @@ Now add the case `("error", True)`, for a library failure, and predict its line 
 
 ```quiz
 The archive owner must recover a report later. Which mechanism fits, and who must protect the key?
-- An adaptive password hash; nobody needs a key
 * Authenticated encryption such as Fernet; the service owner controls key access, storage and rotation
+- An adaptive password hash; nobody needs a key
 - `compare_digest`; the reader keeps the key
 ```
 

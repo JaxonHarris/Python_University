@@ -24,7 +24,7 @@ No. Our desk only ever **calls** `render(count)` and uses the string it gets bac
 
 ## 1 · Describe what the caller needs
 
-A **protocol** describes the operations a caller depends on. With **structural typing**, a type checker recognizes a compatible implementation by its members, even when the class never inherits from the protocol. The actual call at runtime uses ordinary method lookup, as always.
+A **protocol** describes the operations a caller depends on. With **structural typing**, a type checker recognizes a compatible implementation by its members, even when the class never inherits from the protocol. When the program actually runs, the call uses ordinary method lookup, as always.
 
 Our desk needs exactly one operation: it supplies a count and expects a string. In the protocol below, the method's body is `...`, an ellipsis, which stands in for an implementation. The independent classes do the real work.
 
@@ -39,9 +39,10 @@ What does the `Renderer` protocol promise a caller?
 
 ```quiz
 Does `Compact` need to be written `class Compact(Renderer):` for `ticket` to accept it?
-* No: it fits by having a compatible `render` method
 - Yes, or Python raises `TypeError`
+* No
 - Yes, or the protocol's `...` runs instead
+? It fits by having a compatible `render` method.
 ```
 
 ## 2 · Switch providers
@@ -71,9 +72,9 @@ An abstract base, as in Lessons 040 and 041, remains useful for a family that sh
 
 ```quiz
 What would `ticket(Partner(), 0)` return?
-* `'[Total 0]'`
 - `'[0]'`
 - `'Total 0'`
+* `'[Total 0]'`
 ```
 
 ```quiz
@@ -93,16 +94,17 @@ The annotation itself runs no validation. An optional `@runtime_checkable` proto
 
 ```quiz
 `Partner.render` now always returns `"Total 1"`. Which single test would still pass?
-* `ticket(Partner(), 1) == "[Total 1]"`
 - `ticket(Partner(), 0) == "[Total 0]"`
+* `ticket(Partner(), 1) == "[Total 1]"`
 - `ticket(Partner(), 5) == "[Total 5]"`
 ```
 
 ```quiz
 What can a protocol describe, even with a type checker's help?
-* The shape: member names, parameters and types
 - That each result is correct
 - That the class has been tested
+* The shape
+? Member names, parameters and types.
 ```
 
 ## 4 · Worked example: shape passes, behavior decides

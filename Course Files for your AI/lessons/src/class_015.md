@@ -48,22 +48,23 @@ What can go in a set? Values that can't change: strings, numbers, and tuples of 
 ```quiz
 `log = ["T", "T", "S", "T"]`. What is `len(set(log))`?
 - `4`
-* `2`
 - `1`
+* `2`
 ```
 
 ```quiz
 `s = {"A1"}`, then `s.add("A1")`, then `s.add("A2")`. What is `len(s)`?
-- `3`
 * `2`
+- `3`
 - `1`
 ```
 
 ```quiz
 What does `type({})` give you?
 - An empty set
-* An empty dictionary; write `set()` for an empty set
+* An empty dictionary
 - An error
+? Write `set()` for an empty set.
 ```
 
 ## 2 · Compare two groups
@@ -80,7 +81,7 @@ print(observed - expected)
 
 `&` is **intersection**: values in **both** sets. `B2` and `B7` match, so the length is `2`. `-` is **difference**: start with the **left** set and remove anything that appears on the right. `expected - observed` is `{'B5'}`, a book that was expected but never scanned, which is the one to chase. `observed - expected` is `{'Z1'}`, a book that turned up without being expected, perhaps one from another branch.
 
-Read the difference aloud as "**in the left, not in the right**". Swapping the operands changes the question, so decide which question you're asking *before* you type.
+Read the difference aloud as "**in the left, not in the right**". Swapping the two sets around changes the question, so decide which question you're asking *before* you type.
 
 | Code | Reads as | Tonight it means |
 |---|---|---|
@@ -92,15 +93,15 @@ Read the difference aloud as "**in the left, not in the right**". Swapping the o
 
 ```quiz
 `expected = {"A", "B", "C"}`, `seen = {"B", "D"}`. What is `expected - seen`?
-* `{'A', 'C'}` (in some order)
 - `{'D'}`
 - `{'B'}`
+* `{'A', 'C'}` (in some order)
 ```
 
 ```quiz
 Same sets. Which expression finds books that turned up but weren't on the list?
-- `expected - seen`
 * `seen - expected`
+- `expected - seen`
 - `expected & seen`
 ```
 
@@ -135,8 +136,9 @@ In the program above, how many times does `first_arrivals.append` run?
 ```quiz
 A colleague prints `list(set(scans))` to show first arrivals. What's wrong?
 - It drops a book
-* The set may put the books in any order, so arrival order is lost
 - `list()` can't take a set
+* The set may put the books in any order
+? Arrival order is lost.
 ```
 
 ## 4 · Worked example: reconcile North's bin
@@ -191,7 +193,7 @@ Now break it. Change `observed.add(book)` to `observed = {book}` and predict aga
 | compare two groups | `&`, `-` on sets | reads like the question |
 | show distinct values in arrival order | list **and** set together | set checks, list remembers order |
 
-The pack in one line: **lists remember, tuples bind, sets decide.** Keep the original list even after you build a set from it. Questions like "how many scans?", "what came first?" and "which book was scanned twice?" need the events, and a set has already thrown that information away.
+The pack in one line: **lists keep order, tuples keep a record together, sets answer "is it in there?"** Keep the original list even after you build a set from it. Questions like "how many scans?", "what came first?" and "which book was scanned twice?" need the events, and a set has already thrown that information away.
 
 **Independent practice** Write `missing(expected, scans)` that takes a set of expected IDs and a list of scan events and returns the set of expected IDs never scanned. Leave both inputs unchanged. Test it with no scans, with a repeated valid scan, and with a scan of an unexpected ID. Then write one more line that counts **unexpected distinct** books without counting the same book twice.
 

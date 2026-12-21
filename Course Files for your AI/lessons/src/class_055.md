@@ -41,16 +41,17 @@ One kind of change needs extra care: renaming something **public**. A function's
 
 ```quiz
 A teammate's statement is 82 characters long. What happens when Python runs it?
-* It runs normally: the 79-character limit is a PEP 8 recommendation, not a syntax rule
 - Python raises `SyntaxError`
+* It runs normally
 - Python prints a warning and then runs it
+? The 79-character limit is a PEP 8 recommendation, not a syntax rule.
 ```
 
 ```quiz
 Which name follows PEP 8 for a module-level constant?
-* `DEFAULT_BRANCH`
 - `defaultBranch`
 - `Default_Branch`
+* `DEFAULT_BRANCH`
 ```
 
 ## 2 · Read a small contract
@@ -90,8 +91,8 @@ What does `route_label("D2", "")` return?
 
 ```quiz
 The parameter `branch` is renamed to `site`, and nothing else changes. Which call breaks?
-* `route_label("B4", branch=" Hill ")`, with `TypeError`
 - `route_label("A7")`
+* `route_label("B4", branch=" Hill ")`, with `TypeError`
 - `route_label("C1", "  ")`
 ```
 
@@ -107,16 +108,17 @@ The labels the function returns are still correct. Moving the string changed the
 
 ```quiz
 With the docstring below the assignment, what is `route_label.__doc__`?
-* `None`
 - The same string as before
 - The empty string `""`
+* `None`
 ```
 
 ```quiz
 What if the first line of the body is the comment `# Return a routing label`, followed by the docstring?
-* The docstring still works: a comment is not a statement, so the string is still the first statement
+* The docstring still works
 - `__doc__` becomes the comment text
 - `__doc__` becomes `None`
+? A comment is not a statement, so the string is still the first statement.
 ```
 
 ## 4 · Worked example: refactor with evidence
@@ -177,8 +179,8 @@ Now add a fourth assertion: `version("E5", "\t")` should return `Main/E5`. Predi
 
 ```quiz
 What can `route_label.__doc__` tell you on its own?
-* What the docstring says, not whether the function does it
 - That the function returns `Main` for a blank branch
+* What the docstring says, not whether the function does it
 - That the function follows PEP 8
 ```
 

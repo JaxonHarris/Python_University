@@ -37,16 +37,16 @@ For today, the reader has already parsed the CSV, and each row holds exactly two
 
 ```quiz
 A row's quantity is `"0"`. Under these rules, what happens to it?
-* It's valid: it adds 0, and its title appears in the ranking
 - It's rejected, because zero isn't positive
+* It's valid: it adds 0, and its title appears in the ranking
 - It's skipped without being counted anywhere
 ```
 
 ```quiz
 Titles Z and A both total 3, and Z's first valid row came first. Which is ranked first?
-* Z
 - A, because it comes first alphabetically
 - Either one; the rules don't say
+* Z
 ```
 
 ## 2 · Work through one batch
@@ -87,8 +87,8 @@ What would `ranking([["M", "?"], ["M", "-4"]])` return?
 
 ```quiz
 In `ranking`, what does `continue` do after a rejection?
-* Skips the rest of this pass and moves on to the next row
 - Ends the loop
+* Skips the rest of this pass and moves on to the next row
 - Tries the same row again
 ```
 
@@ -102,16 +102,17 @@ Then try the rows A with 1, Z with 2 and A with 1. A and Z tie at 2, and A's fir
 
 ```quiz
 With the first Z count changed to `"-2"`, what does `ranking` return?
-* `([('A', 3), ('Z', 1)], 2)`
 - `([('Z', 1), ('A', 3)], 2)`
 - `([('Z', 3), ('A', 3)], 1)`
+* `([('A', 3), ('Z', 1)], 2)`
 ```
 
 ```quiz
 Which batch would catch a report that breaks ties alphabetically?
-* `[["Z", "2"], ["A", "2"]]`: the right rule puts Z first, the wrong one A
+* `[["Z", "2"], ["A", "2"]]`
 - `[["A", "2"], ["Z", "2"]]`
 - `[["A", "1"], ["Z", "2"]]`
+? The right rule puts Z first, the wrong one A.
 ```
 
 ## 4 · Worked example: check your traces
@@ -161,8 +162,8 @@ Now change `reverse=True` to `reverse=False`, and predict all four lines before 
 
 ```quiz
 Which earlier skills keep Z ahead of A when both total 3?
-* A stable sort, from Lesson 023, plus the dictionary's insertion order
 - Binary search, from Lesson 020
+* A stable sort, from Lesson 023, plus the dictionary's insertion order
 - Type hints, from Lesson 034
 ```
 

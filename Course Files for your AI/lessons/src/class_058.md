@@ -49,8 +49,8 @@ The cataloging desk knows the path `/books/7` and wants to replace the book's wh
 
 ```quiz
 A network error hides the reply, so a client resends the same request. Which repeat could create a second book?
-* `POST /books`
 - `PUT /books/7`
+* `POST /books`
 - `GET /books/7`
 ```
 
@@ -82,9 +82,9 @@ The order of the checks matters. The path is checked first, so a PUT to a book t
 
 ```quiz
 What does `dispatch("DELETE", "/books/7")` return?
-* 405, `{'Allow': 'GET'}` and `None`
 - 404, `{}` and `None`
 - 200, `{}` and `'Atlas'`
+* 405, `{'Allow': 'GET'}` and `None`
 ```
 
 ```quiz
@@ -112,16 +112,16 @@ Here is a common bug. A client always calls `json.loads(body)` on the reply. Aft
 
 ```quiz
 A client receives `204 No Content` after an update. What should it do with the body?
-* Skip decoding: there is no content to decode
 - Decode it with `json.loads` to read the new title
+* Skip decoding: there is no content to decode
 - Treat 204 as an error, because there is no body
 ```
 
 ```quiz
 Which status would you expect after a POST that created `/books/8`?
-* 201, with `Location: /books/8`
 - 200, with the path in the body
 - 204, with no headers
+* 201, with `Location: /books/8`
 ```
 
 ## 4 · Worked example: create, read, replace and refuse

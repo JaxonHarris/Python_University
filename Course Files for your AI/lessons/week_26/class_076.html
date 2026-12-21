@@ -95,8 +95,8 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>The children's corner wrote <code>Corner</code> with a correct <code>label(self, count)</code> method, and doesn't inherit anything from Meridian. Which contract can describe it without changing its bases?</p>
-      <span class="opt">An ABC, as long as <code>Corner</code> overrides every abstract method</span>
       <span class="opt" data-correct="1">A protocol: it compares structure, not inheritance</span>
+      <span class="opt">An ABC, as long as <code>Corner</code> overrides every abstract method</span>
       <span class="opt">Neither: Python requires a shared base class for a common method</span>
       <div class="feedback"></div>
     </div>
@@ -131,8 +131,8 @@ for source in (Desk(), Sign()):
     <div class="q" data-q="q=3">
       <p><code>Sign</code> had no <code>label</code> method at all. What would <code>isinstance(Sign(), Labels)</code> give?</p>
       <span class="opt"><code>True</code>, because <code>Labels</code> is runtime-checkable</span>
-      <span class="opt" data-correct="1"><code>False</code>: the required member is missing</span>
       <span class="opt"><code>TypeError</code>, because protocols can't be used with <code>isinstance</code></span>
+      <span class="opt" data-correct="1"><code>False</code>: the required member is missing</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -149,15 +149,15 @@ for source in (Desk(), Sign()):
     <div class="q" data-q="q=5">
       <p>A provider has the right signature, but <code>label(7)</code> returns <code>"Desk 0"</code>. What catches it?</p>
       <span class="opt">A static checker comparing it with <code>Labels</code></span>
-      <span class="opt"><code>isinstance(source, Labels)</code></span>
       <span class="opt" data-correct="1">A unit test that checks the exact text for a chosen count</span>
+      <span class="opt"><code>isinstance(source, Labels)</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>After <code>Source.register(Sign)</code>, can a <code>Sign</code> instance call a concrete <code>receipt</code> method defined on <code>Source</code>?</p>
       <span class="opt">Yes: registration adds the ABC's methods to <code>Sign</code></span>
-      <span class="opt" data-correct="1">No: registration changes <code>isinstance</code> answers, not lookup</span>
       <span class="opt">Only if <code>Sign</code> already has every abstract method</span>
+      <span class="opt" data-correct="1">No: registration changes <code>isinstance</code> answers, not lookup</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: what an ABC checks</h2>
@@ -216,9 +216,9 @@ print(isinstance(Sign(), Source), Source in Sign.__mro__, hasattr(Sign(), "recei
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>The contract promises <code>label(count: int) -&gt; str</code>. Which replacement can serve every caller?</p>
+      <span class="opt" data-correct="1"><code>def label(self, count: object) -&gt; str</code></span>
       <span class="opt"><code>def label(self, count: bool) -&gt; str</code></span>
       <span class="opt"><code>def label(self, count: int) -&gt; object</code></span>
-      <span class="opt" data-correct="1"><code>def label(self, count: object) -&gt; str</code></span>
       <div class="feedback"></div>
     </div>
   <table>

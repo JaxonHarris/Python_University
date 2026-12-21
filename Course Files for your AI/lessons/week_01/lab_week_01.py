@@ -26,6 +26,9 @@
 #     f  multiplies by 9/5, then adds 32
 # TODO ANSWER: replace each ... with the number you predict.
 
+# PREDICTIONS is a dictionary, which you'll meet properly in Lesson 009.
+# Each line pairs a question (left of the colon) with your answer
+# (right of the colon). Only replace the ... after each colon.
 PREDICTIONS = {
     "0 f": ...,
     "100 f": ...,
@@ -41,6 +44,11 @@ PREDICTIONS = {
 # above. Keep the indentation. Then add one print statement that shows
 # the result and the chosen unit, for example 32.0 f.
 
+# You don't need to change or fully understand the guard lines below yet.
+# "not in (...)" checks the answer against a short list of allowed
+# letters (Lesson 005 and Pack 3), and try / except catches a reading
+# that isn't a number instead of crashing (Pack 10). Your work is only
+# at the three TODO lines and the print.
 choice = input("Output unit (c, k or f): ")
 if choice not in ("c", "k", "f"):
     print("Unknown choice")

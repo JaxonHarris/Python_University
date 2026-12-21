@@ -134,8 +134,8 @@ print(a.render("B7"), a is b)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>When does <code>formats</code> first contain <code>"badge"</code>?</p>
-      <span class="opt">When <code>make("badge")</code> runs for the first time</span>
       <span class="opt" data-correct="1">When the <code>class Badge</code> statement finishes running its hook</span>
+      <span class="opt">When <code>make("badge")</code> runs for the first time</span>
       <span class="opt">When <code>a.render("B7")</code> is called</span>
       <div class="feedback"></div>
     </div>
@@ -259,9 +259,9 @@ print(sorted(classes), classes["badge"].__name__, make("plain").show("K2"))</tex
     </div>
   <p>The hook raises before it touches either dictionary, so the <code>class Rival</code> statement fails, the name <code>Rival</code> is never bound, and <code>classes["badge"]</code> is still <code>Badge</code>. Put the <code>if</code> check <strong>after</strong> the assignment and the rival would silently replace the approved class.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="They share one history list.">
       <p>In the shared registry, the East desk shows <code>B7</code>. Why does the West desk's history also contain <code>B7</code>?</p>
-      <span class="opt" data-correct="1">Both requests returned the same stored object, so they share one <code>history</code> list</span>
+      <span class="opt" data-correct="1">Both requests returned the same stored object</span>
       <span class="opt"><code>history</code> is a class attribute shared by every <code>Badge</code></span>
       <span class="opt"><code>make_shared</code> copies the East formatter's history into each new instance</span>
       <div class="feedback"></div>
@@ -270,11 +270,11 @@ print(sorted(classes), classes["badge"].__name__, make("plain").show("K2"))</tex
   <p>Now add <code>class Bare(Formatter): pass</code> after <code>Badge</code>, and predict the error and whether <code>classes</code> changes.</p>
   <h2>5 · Registries and factories on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="The hook&#x27;s required keyword-only key is missing.">
       <p><code>class Bare(Formatter): pass</code> gives no <code>key</code>. What happens?</p>
       <span class="opt"><code>Bare</code> is registered under the key <code>None</code></span>
+      <span class="opt" data-correct="1"><code>TypeError</code> during the class statement</span>
       <span class="opt">Nothing until <code>make("Bare")</code> is called</span>
-      <span class="opt" data-correct="1"><code>TypeError</code> during the class statement: the hook's required keyword-only <code>key</code> is missing</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -286,7 +286,7 @@ print(sorted(classes), classes["badge"].__name__, make("plain").show("K2"))</tex
     <tr><td>release approval</td><td>a person decides the class may ship</td><td>outside the code, before it is merged</td></tr>
   </table>
   <p>The rule for the day: <strong>register classes when they are defined, construct a fresh instance when one is requested, and never let a later definition overwrite an approved key.</strong></p>
-  <p><strong>Independent practice</strong> Add a <code>Plain</code> formatter with its own key to the Section 2 code and check that both formats work. Attempt to define another class under <code>badge</code> inside a <code>try</code> block, catch <code>ValueError</code> and verify that <code>make("badge")</code> still builds a <code>Badge</code>. Predict what happens if you omit the key entirely, and what happens if you add <code>colour="red"</code> to a header. Then write a short test that distinguishes a class registry from a registry of shared instances, and explain in a comment how state could leak from one branch to another if the same mutable formatter were reused.</p>
+  <p><strong>Independent practice</strong> Add a <code>Plain</code> formatter with its own key to the Section 2 code and check that both formats work. Attempt to define another class under <code>badge</code> inside a <code>try</code> block, catch <code>ValueError</code> and verify that <code>make("badge")</code> still builds a <code>Badge</code>. Predict what happens if you omit the key entirely, and what happens if you add <code>colour="red"</code> to a header. Then write a short test that tells a class registry apart from a registry of shared instances. Explain in a comment how state could leak from one branch to another if the same mutable formatter were reused.</p>
   <h2>6 · Exit ticket</h2>
   <p>In two or three sentences: <strong>Trace the keyword <code>key</code> from a class header into the hook. Explain why registration, instance construction and release approval are separate decisions.</strong> Save your answer to <code>submissions/lesson_078_exit.txt</code>.</p>
   <div class="card">
@@ -391,6 +391,10 @@ print(sorted(classes), classes["badge"].__name__, make("plain").show("K2"))</tex
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

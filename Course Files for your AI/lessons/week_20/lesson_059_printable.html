@@ -53,7 +53,7 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <li>valid JSON that violates the contract gets <strong>422 Unprocessable Content</strong>,</li>
     <li>success updates one existing record and returns <strong>204</strong> with no body.</li>
   </ul>
-  <p><code>json.loads</code> decodes text into Python values: a JSON object becomes a <code>dict</code>, an array a <code>list</code>, a string a <code>str</code>, <code>true</code> and <code>false</code> become <code>True</code> and <code>False</code>, <code>null</code> becomes <code>None</code>, and a number becomes an <code>int</code> or, if it has a decimal point or an exponent, a <code>float</code>. So <code>json.loads("3.0")</code> is the float <code>3.0</code>, not the integer 3. The contract has to be checked <strong>after</strong> decoding, on these Python values.</p>
+  <p><code>json.loads</code> decodes text into Python values: a JSON object becomes a <code>dict</code>, an array a <code>list</code>, a string a <code>str</code>, <code>true</code> and <code>false</code> become <code>True</code> and <code>False</code>, and <code>null</code> becomes <code>None</code>. A number becomes an <code>int</code>, or a <code>float</code> if it has a decimal point or an exponent. So <code>json.loads("3.0")</code> is the float <code>3.0</code>, not the integer 3. The contract has to be checked <strong>after</strong> decoding, on these Python values.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Under this policy, what status does the text <code>[]</code> get?</p>
@@ -64,8 +64,8 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     </div>
     <div class="q">
       <p>What Python value does <code>json.loads('{"copies": 3.0}')</code> give for <code>copies</code>?</p>
-      <span class="opt">The float <code>3.0</code>, which the contract rejects</span>
       <span class="opt">The integer <code>3</code></span>
+      <span class="opt">The float <code>3.0</code>, which the contract rejects</span>
       <span class="opt">The string <code>"3.0"</code></span>
       
     </div>
@@ -94,14 +94,14 @@ for text in ['{', '[]', '{"copies":true}', '{"copies":0}']:
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Why does the listing use <code>type(count) is not int</code> instead of <code>not isinstance(count, int)</code>?</p>
-      <span class="opt"><code>bool</code> is a subclass of <code>int</code>, so <code>isinstance</code> would accept <code>True</code></span>
       <span class="opt"><code>isinstance</code> doesn't work on values from <code>json.loads</code></span>
       <span class="opt"><code>type</code> is faster, and the result is the same</span>
+      <span class="opt"><code>bool</code> is a subclass of <code>int</code></span>
       
     </div>
     <div class="q">
       <p>A teammate replaces the range check with <code>if not count or count &gt; 9:</code>. Which request now gets the wrong status?</p>
-      <span class="opt"><code>{"copies":0}</code>: zero is falsy, so it gets 422 instead of 204</span>
+      <span class="opt"><code>{"copies":0}</code></span>
       <span class="opt"><code>{"copies":9}</code></span>
       <span class="opt"><code>{"copies":10}</code></span>
       
@@ -112,16 +112,16 @@ for text in ['{', '[]', '{"copies":true}', '{"copies":0}']:
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What does <code>update('{"copies": 12, "copies": 3}', book)</code> return, and what is stored?</p>
-      <span class="opt">204, and the count becomes 3</span>
       <span class="opt">422, because 12 is out of range</span>
+      <span class="opt">204, and the count becomes 3</span>
       <span class="opt">400, because duplicate keys are invalid JSON for <code>json.loads</code></span>
       
     </div>
     <div class="q">
       <p>Which text gets 400 rather than 422?</p>
-      <span class="opt"><code>{"copies": 3</code></span>
       <span class="opt"><code>{"copies": "3"}</code></span>
       <span class="opt"><code>{}</code></span>
+      <span class="opt"><code>{"copies": 3</code></span>
       
     </div>
   <h2>4 · Worked example: a strict contract and a loose one</h2>

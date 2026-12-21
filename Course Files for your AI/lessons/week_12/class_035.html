@@ -91,14 +91,14 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Which method will the <code>unittest</code> runner find and run?</p>
-      <span class="opt" data-correct="1"><code>def test_zero_allowed(self):</code></span>
       <span class="opt"><code>def check_zero(self):</code></span>
       <span class="opt"><code>def zero_test(self):</code></span>
+      <span class="opt" data-correct="1"><code>def test_zero_allowed(self):</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="The test would agree with the bug.">
       <p>Why work out a test's expected value by hand, instead of copying the function's calculation?</p>
-      <span class="opt" data-correct="1">A copied calculation repeats any mistake, so the test would agree with the bug</span>
+      <span class="opt" data-correct="1">A copied calculation repeats any mistake</span>
       <span class="opt">Copying code into a test is a syntax error</span>
       <span class="opt"><code>unittest</code> can't call your functions</span>
       <div class="feedback"></div>
@@ -118,21 +118,21 @@ class QuantityTests(unittest.TestCase):
             quantity("-1")
 if __name__ == "__main__":
     unittest.main()</pre>
-  <p>Run <code>python3 test_quantity.py -v</code>. Expect two tests and <code>OK</code>. The first method compares the result with zero using <code>assertEqual</code>. The second passes only when the indented call inside <code>with self.assertRaises(ValueError):</code> raises <code>ValueError</code>. If <code>quantity</code> returned a sentinel such as <code>-1</code> instead of raising, that check would <strong>fail</strong>.</p>
+  <p>Run <code>python3 test_quantity.py -v</code>. Expect two tests and <code>OK</code>. The first method compares the result with zero using <code>assertEqual</code>. The second passes only when the indented call inside <code>with self.assertRaises(ValueError):</code> raises <code>ValueError</code>. If <code>quantity</code> returned a <strong>sentinel</strong> (a special stand-in value that means "something went wrong") such as <code>-1</code> instead of raising an error, that check would <strong>fail</strong>.</p>
   <p>The guard at the bottom works as in Lesson 031: running the file directly starts the runner, but importing it doesn't.</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p><code>quantity</code> is changed to return <code>-1</code> for a negative instead of raising. What does <code>test_negative_rejected</code> report?</p>
-      <span class="opt" data-correct="1">A failure: <code>ValueError</code> was expected but never raised</span>
       <span class="opt">OK, because <code>-1</code> still signals a rejection</span>
+      <span class="opt" data-correct="1">A failure: <code>ValueError</code> was expected but never raised</span>
       <span class="opt">An error in <code>test_zero_allowed</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>What does <code>self.assertEqual(quantity("0"), 0)</code> check?</p>
-      <span class="opt" data-correct="1">That calling <code>quantity("0")</code> returns exactly <code>0</code></span>
       <span class="opt">That a function named <code>quantity</code> exists</span>
       <span class="opt">That <code>0</code> equals <code>0</code>, which is always true</span>
+      <span class="opt" data-correct="1">That calling <code>quantity("0")</code> returns exactly <code>0</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Watch a check fail</h2>
@@ -148,8 +148,8 @@ if __name__ == "__main__":
     </div>
     <div class="q" data-q="q=6">
       <p>With the expected value changed to <code>1</code>, what does the runner report?</p>
-      <span class="opt" data-correct="1">A failure, showing <code>0 != 1</code></span>
       <span class="opt">An error</span>
+      <span class="opt" data-correct="1">A failure, showing <code>0 != 1</code></span>
       <span class="opt">OK, because <code>quantity("0")</code> still works</span>
       <div class="feedback"></div>
     </div>
@@ -189,9 +189,9 @@ for label, version in [("original", quantity), ("with &lt;=", quantity_bug)]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Inside <code>with self.assertRaises(ValueError):</code>, what should be indented?</p>
-      <span class="opt" data-correct="1">Only the one call you expect to raise</span>
       <span class="opt">The whole test class</span>
       <span class="opt">Every call in the test, so that none can crash</span>
+      <span class="opt" data-correct="1">Only the one call you expect to raise</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -311,6 +311,10 @@ for label, version in [("original", quantity), ("with &lt;=", quantity_bug)]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -41,16 +41,17 @@ Notice there are no parentheses after `waiting_days` in `key=waiting_days`. Writ
 
 ```quiz
 What does `waiting_days(("B2", 4))` return?
-* `4`
 - `("B2", 4)`
+* `4`
 - `"B2"`
 ```
 
 ```quiz
 What happens with `sorted(holds, key=waiting_days())`?
-* `TypeError`: the function is called right away, with no record
 - The same result as `key=waiting_days`
 - The list comes back unsorted
+* `TypeError`
+? The function is called right away, with no record.
 ```
 
 ```quiz
@@ -79,16 +80,16 @@ Stability keeps only the order the input already has. If an earlier step had sor
 
 ```quiz
 Swap Z9 and A1 in the input: `queue = [("A1", 6), ("M4", 2), ("Z9", 6)]`. What is `ranked` now?
-* `[('A1', 6), ('Z9', 6), ('M4', 2)]`
 - `[('Z9', 6), ('A1', 6), ('M4', 2)]`
+* `[('A1', 6), ('Z9', 6), ('M4', 2)]`
 - `[('M4', 2), ('A1', 6), ('Z9', 6)]`
 ```
 
 ```quiz
 What does it mean that Python's sort is stable?
-* Records with equal keys keep their relative input order
 - The original list is never changed
 - The same input always takes the same time to sort
+* Records with equal keys keep their relative input order
 ```
 
 ## 3 · When a second field matters
@@ -116,8 +117,8 @@ If `by_branch_then_id` returned only `branch`, what would the sort give?
 
 ```quiz
 Which is smaller, `("Bay", "Z9")` or `("Hill", "A1")`?
-* `("Bay", "Z9")`: the first fields already differ, so the second is never compared
 - `("Hill", "A1")`, because `"A1"` comes first
+* `("Bay", "Z9")`: the first fields already differ, so the second is never compared
 - Neither; they tie
 ```
 

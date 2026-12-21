@@ -65,21 +65,21 @@ print(len(seen))</pre>
     <div class="q">
       <p><code>log = ["T", "T", "S", "T"]</code>. What is <code>len(set(log))</code>?</p>
       <span class="opt"><code>4</code></span>
-      <span class="opt"><code>2</code></span>
       <span class="opt"><code>1</code></span>
+      <span class="opt"><code>2</code></span>
       
     </div>
     <div class="q">
       <p><code>s = {"A1"}</code>, then <code>s.add("A1")</code>, then <code>s.add("A2")</code>. What is <code>len(s)</code>?</p>
-      <span class="opt"><code>3</code></span>
       <span class="opt"><code>2</code></span>
+      <span class="opt"><code>3</code></span>
       <span class="opt"><code>1</code></span>
       
     </div>
     <div class="q">
       <p>What does <code>type({})</code> give you?</p>
       <span class="opt">An empty set</span>
-      <span class="opt">An empty dictionary; write <code>set()</code> for an empty set</span>
+      <span class="opt">An empty dictionary</span>
       <span class="opt">An error</span>
       
     </div>
@@ -91,7 +91,7 @@ print(len(expected &amp; observed))
 print(expected - observed)
 print(observed - expected)</pre>
   <p><code>&amp;</code> is <strong>intersection</strong>: values in <strong>both</strong> sets. <code>B2</code> and <code>B7</code> match, so the length is <code>2</code>. <code>-</code> is <strong>difference</strong>: start with the <strong>left</strong> set and remove anything that appears on the right. <code>expected - observed</code> is <code>{'B5'}</code>, a book that was expected but never scanned, which is the one to chase. <code>observed - expected</code> is <code>{'Z1'}</code>, a book that turned up without being expected, perhaps one from another branch.</p>
-  <p>Read the difference aloud as "<strong>in the left, not in the right</strong>". Swapping the operands changes the question, so decide which question you're asking <em>before</em> you type.</p>
+  <p>Read the difference aloud as "<strong>in the left, not in the right</strong>". Swapping the two sets around changes the question, so decide which question you're asking <em>before</em> you type.</p>
   <table>
     <tr><th>Code</th><th>Reads as</th><th>Tonight it means</th></tr>
     <tr><td><code>expected &amp; observed</code></td><td>in both</td><td>returned as planned</td></tr>
@@ -101,15 +101,15 @@ print(observed - expected)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p><code>expected = {"A", "B", "C"}</code>, <code>seen = {"B", "D"}</code>. What is <code>expected - seen</code>?</p>
-      <span class="opt"><code>{'A', 'C'}</code> (in some order)</span>
       <span class="opt"><code>{'D'}</code></span>
       <span class="opt"><code>{'B'}</code></span>
+      <span class="opt"><code>{'A', 'C'}</code> (in some order)</span>
       
     </div>
     <div class="q">
       <p>Same sets. Which expression finds books that turned up but weren't on the list?</p>
-      <span class="opt"><code>expected - seen</code></span>
       <span class="opt"><code>seen - expected</code></span>
+      <span class="opt"><code>expected - seen</code></span>
       <span class="opt"><code>expected &amp; seen</code></span>
       
     </div>
@@ -136,8 +136,8 @@ print(first_arrivals)</pre>
     <div class="q">
       <p>A colleague prints <code>list(set(scans))</code> to show first arrivals. What's wrong?</p>
       <span class="opt">It drops a book</span>
-      <span class="opt">The set may put the books in any order, so arrival order is lost</span>
       <span class="opt"><code>list()</code> can't take a set</span>
+      <span class="opt">The set may put the books in any order</span>
       
     </div>
   <h2>4 · Worked example: reconcile North's bin</h2>
@@ -180,7 +180,7 @@ print(missing == {&quot;P2&quot;})</pre>
     <tr><td>compare two groups</td><td><code>&amp;</code>, <code>-</code> on sets</td><td>reads like the question</td></tr>
     <tr><td>show distinct values in arrival order</td><td>list <strong>and</strong> set together</td><td>set checks, list remembers order</td></tr>
   </table>
-  <p>The pack in one line: <strong>lists remember, tuples bind, sets decide.</strong> Keep the original list even after you build a set from it. Questions like "how many scans?", "what came first?" and "which book was scanned twice?" need the events, and a set has already thrown that information away.</p>
+  <p>The pack in one line: <strong>lists keep order, tuples keep a record together, sets answer "is it in there?"</strong> Keep the original list even after you build a set from it. Questions like "how many scans?", "what came first?" and "which book was scanned twice?" need the events, and a set has already thrown that information away.</p>
   <p><strong>Independent practice</strong> Write <code>missing(expected, scans)</code> that takes a set of expected IDs and a list of scan events and returns the set of expected IDs never scanned. Leave both inputs unchanged. Test it with no scans, with a repeated valid scan, and with a scan of an unexpected ID. Then write one more line that counts <strong>unexpected distinct</strong> books without counting the same book twice.</p>
   <h2>6 · Exit ticket</h2>
   <p>In two or three sentences: <strong>Give a pair of sets for which reversing the difference changes the result, and say what each direction means at the return desk. Describe one question you can answer from the original event list that the set alone cannot.</strong> Save your answer to <code>submissions/lesson_015_exit.txt</code>.</p>

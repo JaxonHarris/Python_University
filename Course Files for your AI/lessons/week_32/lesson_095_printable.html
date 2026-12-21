@@ -54,15 +54,15 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Does a frozen data class with <code>free: int</code> reject <code>Snapshot("4")</code> during ordinary generated initialization?</p>
+      <span class="opt">No: freezing limits later assignment, and the annotation alone doesn't validate</span>
       <span class="opt">Yes: the annotation makes <code>__init__</code> raise <code>TypeError</code></span>
       <span class="opt">Yes: <code>frozen=True</code> refuses values of the wrong type</span>
-      <span class="opt">No: freezing limits later assignment, and the annotation alone doesn't validate</span>
       
     </div>
     <div class="q">
       <p><code>snap = Snapshot(2)</code>. What does <code>snap.free = 3</code> do?</p>
-      <span class="opt">Raises <code>FrozenInstanceError</code></span>
       <span class="opt">Changes <code>free</code> to 3</span>
+      <span class="opt">Raises <code>FrozenInstanceError</code></span>
       <span class="opt">Creates a new <code>Snapshot(3)</code> and leaves <code>snap</code> alone</span>
       
     </div>
@@ -92,14 +92,14 @@ print(from_holds(3, 3).free)</pre>
     <div class="q">
       <p>A feed reports capacity 8 and held 8. What does <code>from_holds(8, 8).free</code> return?</p>
       <span class="opt">It raises <code>ValueError</code>, because no desks remain</span>
-      <span class="opt"><code>0</code>: each held desk consumes one of the eight places</span>
       <span class="opt"><code>8</code></span>
+      <span class="opt"><code>0</code>: each held desk consumes one of the eight places</span>
       
     </div>
     <div class="q">
       <p>Two independently created <code>Snapshot(4)</code> objects compare equal. Must they be identical (<code>is</code>)?</p>
-      <span class="opt">Yes: equal frozen objects are always the same object</span>
       <span class="opt">No: <code>==</code> compares field values, while <code>is</code> tests whether they are the same object</span>
+      <span class="opt">Yes: equal frozen objects are always the same object</span>
       <span class="opt">Yes, because <code>frozen=True</code> caches instances</span>
       
     </div>
@@ -168,8 +168,8 @@ print(one == nine, one == direct(1), one is direct(1))</pre>
     <div class="q">
       <p>Old feed <code>free=1</code>; new feed <code>capacity=12, held=3</code>. Both signs say "space". Which comparison exposes the difference?</p>
       <span class="opt"><code>classify(old_row) == classify(new_row)</code></span>
-      <span class="opt"><code>direct(1) == from_holds(12, 3)</code>, which is <code>False</code></span>
       <span class="opt"><code>direct(1) is from_holds(12, 3)</code></span>
+      <span class="opt"><code>direct(1) == from_holds(12, 3)</code>, which is <code>False</code></span>
       
     </div>
   <table>

@@ -40,16 +40,16 @@ Notice how the examples pass values: `log.info("update %d", 204)`, not an f-stri
 
 ```quiz
 A logger is set to INFO and has one handler set to WARNING. Which of DEBUG, INFO and ERROR reach the handler's destination?
-* ERROR only
 - INFO and ERROR
+* ERROR only
 - All three
 ```
 
 ```quiz
 Which part decides that a record appears as `WARNING meridian.books update 422`?
-* The handler's formatter
 - The logger's level
 - The handler's level
+* The handler's formatter
 ```
 
 ## 2 · Predict the captured lines
@@ -98,8 +98,8 @@ Why is `update 204` missing from the stream's output?
 
 ```quiz
 What does `captured.records[0].levelname` contain?
-* `'INFO'`
 - `'WARNING'`
+* `'INFO'`
 - `'DEBUG'`
 ```
 
@@ -115,9 +115,9 @@ That's how duplicate lines appear. A developer attaches a handler to `meridian.b
 
 ```quiz
 `meridian` is set to ERROR and has a handler with no level. `meridian.books` is set to INFO, propagates, and logs a WARNING. Does `meridian`'s handler receive it?
-* Yes: ancestor logger levels aren't reapplied during propagation
 - No: `meridian`'s ERROR level blocks it
 - Only if the child has no handler
+* Yes: ancestor logger levels aren't reapplied during propagation
 ```
 
 ```quiz
@@ -194,9 +194,10 @@ The last line shows that the stream still holds only the three lines from the fi
 
 ```quiz
 A successful `assertLogs` check shows the right level and message. What can it still miss?
-* A mistake in the configured handler's formatter, because `assertLogs` uses its own handler
 - Whether the event happened at all
+* A mistake in the configured handler's formatter
 - The order of the events
+? `assertLogs` uses its own handler.
 ```
 
 | Piece | Decides | Check it with |

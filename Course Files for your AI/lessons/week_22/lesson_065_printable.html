@@ -65,8 +65,8 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     </div>
     <div class="q">
       <p>What does <code>"2.10" &lt; "2.8"</code> evaluate to?</p>
-      <span class="opt"><code>True</code>, because the character <code>1</code> comes before <code>8</code></span>
       <span class="opt"><code>False</code>, because 10 is greater than 8</span>
+      <span class="opt"><code>True</code>, because the character <code>1</code> comes before <code>8</code></span>
       <span class="opt">It raises <code>TypeError</code></span>
       
     </div>
@@ -84,9 +84,9 @@ for version, targets in builds:
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>If <code>receipts</code> changed its upper bound to <code>(2, 13)</code>, which versions would print?</p>
-      <span class="opt"><code>(2, 10)</code>, <code>(2, 11)</code> and <code>(2, 12)</code></span>
       <span class="opt">Only <code>(2, 11)</code></span>
       <span class="opt"><code>(2, 8)</code> through <code>(2, 12)</code></span>
+      <span class="opt"><code>(2, 10)</code>, <code>(2, 11)</code> and <code>(2, 12)</code></span>
       
     </div>
     <div class="q">
@@ -104,16 +104,16 @@ for version, targets in builds:
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p><code>catalog</code> needs renderer below 3.0, and <code>receipts</code> needs at least 3.0. Would an extra <code>arm</code> file for 2.11 fix this?</p>
-      <span class="opt">No: the ranges don't overlap, so no version fits</span>
       <span class="opt">Yes: more files always widen the choices</span>
+      <span class="opt">No: the ranges don't overlap, so no version fits</span>
       <span class="opt">Only if it's built from source</span>
       
     </div>
     <div class="q">
       <p>A resolver drops its first choice of <code>receipts</code> and tries an older release that accepts renderer 2.11. What is it doing?</p>
-      <span class="opt">Backtracking: revisiting an earlier choice to satisfy all constraints together</span>
       <span class="opt">Building renderer from source</span>
       <span class="opt">Ignoring the <code>receipts</code> constraint</span>
+      <span class="opt">Backtracking</span>
       
     </div>
   <h2>4 · Worked example: eligible versions for one target</h2>
@@ -145,7 +145,7 @@ print(&quot;receipts needs 3.x:&quot;, eligible(builds, [catalog, ((3, 0), (4, 0
       
     </div>
   <p>Text sorting puts <code>'2.8'</code> last; tuple sorting puts <code>(2, 8)</code> first. Reversing the input with <code>builds[::-1]</code> makes no difference to the result, because the set and <code>sorted</code> decide the order. A target with no releases, <code>riscv</code>, gives an empty list rather than an error.</p>
-  <p>Look at the last two lines. Adding an otherwise compatible <code>x86</code> file at exactly 2.12 changes nothing, because a new file can't override a <strong>declared</strong> upper bound: 2.12 still fails <code>receipts</code>. And when <code>receipts</code> needs 3.x, the result is empty for every target. Both of those empty results, and the <code>riscv</code> one, look alike, but their causes differ, so a good report says <strong>why</strong> a list is empty: no overlap in the ranges, or no file for the target.</p>
+  <p>Look at the last two lines. Adding an otherwise compatible <code>x86</code> file at exactly 2.12 changes nothing, because a new file can't override a <strong>declared</strong> upper bound: 2.12 still fails <code>receipts</code>. And when <code>receipts</code> needs 3.x, the result is empty for every target. Both of those empty results, and the <code>riscv</code> one, look alike. Their causes differ, though, so a good report says <strong>why</strong> a list is empty: no overlap in the ranges, or no file for the target.</p>
   <h2>5 · Compatible builds on one card</h2>
   <p><strong>Predict.</strong></p>
     <div class="q">

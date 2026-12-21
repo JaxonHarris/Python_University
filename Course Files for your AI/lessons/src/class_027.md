@@ -32,16 +32,16 @@ When you read an attribute, Python looks on the **instance first**, then on its 
 
 ```quiz
 A class body contains `branch = "Bay"`. After making three devices, how many `branch` values exist?
-* One, stored on the class and shared by all three
 - Three, one per device
+* One, stored on the class and shared by all three
 - None until `__init__` runs
 ```
 
 ```quiz
 `a` has no `history` of its own, but its class does. What does `a.history` give?
-* The class's list
 - `AttributeError`
 - A new empty list for `a`
+* The class's list
 ```
 
 ## 2 · Reproduce the fault
@@ -63,15 +63,16 @@ The idle device B shows `Bay ['out']`: A's loan appears on B's record. The `is` 
 
 ```quiz
 What do `[] == []` and `[] is []` give?
-* `True`, then `False`: equal contents, but two separate lists
+* `True`, then `False`
 - `True`, then `True`
 - `False`, then `False`
+? Equal contents, but two separate lists.
 ```
 
 ```quiz
 After the code above, what does `print(Device.history)` show?
-* `['out']`
 - `[]`
+* `['out']`
 - `AttributeError`
 ```
 
@@ -99,9 +100,9 @@ Now assign `b.branch = "Hill"`. Assigning through an instance always creates or 
 
 ```quiz
 After `b.branch = "Hill"`, what does `print(a.branch, Device.branch)` show?
-* `Bay Bay`
 - `Hill Hill`
 - `Bay Hill`
+* `Bay Bay`
 ```
 
 ```quiz
@@ -160,8 +161,8 @@ Now add `print(a.history is b.history, c.history is d.history)` as the last line
 
 ```quiz
 Which attribute should a device class make in `__init__`?
-* `history`, a list that must be separate for every device
 - `branch`, when every device is at the same branch
+* `history`, a list that must be separate for every device
 - Neither; both belong in the class body
 ```
 

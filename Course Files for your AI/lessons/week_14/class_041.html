@@ -91,14 +91,14 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>In this design, which method should a desk program call?</p>
-      <span class="opt" data-correct="1"><code>render</code>, the public method with the checks</span>
       <span class="opt"><code>_body</code>, because it does the formatting</span>
       <span class="opt">Either one; they give the same result</span>
+      <span class="opt" data-correct="1"><code>render</code>, the public method with the checks</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="Calling the helper directly skips the checks.">
       <p>A caller writes <code>board._body(-5)</code>. What happens?</p>
-      <span class="opt" data-correct="1">It returns <code>'-5 loans'</code>: calling the helper directly skips the checks</span>
+      <span class="opt" data-correct="1">It returns <code>'-5 loans'</code></span>
       <span class="opt">It raises <code>ValueError</code></span>
       <span class="opt">Python refuses to call a name that starts with <code>_</code></span>
       <div class="feedback"></div>
@@ -128,32 +128,32 @@ for value in [0, -1, True, 4]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What would <code>board.render(12)</code> return?</p>
-      <span class="opt" data-correct="1"><code>'Meridian | 12 loans'</code></span>
       <span class="opt"><code>'12 loans'</code></span>
+      <span class="opt" data-correct="1"><code>'Meridian | 12 loans'</code></span>
       <span class="opt">It raises <code>ValueError</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="&quot;4&quot; isn&#x27;t a plain int.">
       <p>What would <code>board.render("4")</code> do?</p>
-      <span class="opt" data-correct="1">Raise <code>TypeError</code>, because <code>"4"</code> isn't a plain <code>int</code></span>
       <span class="opt">Return <code>'Meridian | 4 loans'</code></span>
       <span class="opt">Raise <code>ValueError</code></span>
+      <span class="opt" data-correct="1">Raise <code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Test the exact type rule</h2>
   <p>Python treats <code>bool</code> as a <strong>subclass</strong> of <code>int</code>: in arithmetic, <code>True</code> behaves like 1 and <code>False</code> like 0. So <code>isinstance(True, int)</code> is <code>True</code>, while <code>type(True) is int</code> is <code>False</code>, because <code>True</code>'s exact type is <code>bool</code>. This printer accepts only <strong>plain</strong> integers, so it uses the exact check, which excludes <code>True</code>, <code>False</code> and every other <code>int</code> subclass. Decide whether that's what you want before you reuse the check elsewhere.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="bool is a subclass of int.">
       <p>What does <code>isinstance(False, int)</code> give?</p>
-      <span class="opt" data-correct="1"><code>True</code>: <code>bool</code> is a subclass of <code>int</code></span>
+      <span class="opt" data-correct="1"><code>True</code></span>
       <span class="opt"><code>False</code></span>
       <span class="opt"><code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>What does <code>True + True</code> give?</p>
-      <span class="opt" data-correct="1"><code>2</code></span>
       <span class="opt"><code>True</code></span>
+      <span class="opt" data-correct="1"><code>2</code></span>
       <span class="opt"><code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
@@ -201,9 +201,9 @@ for report in [Board(), Receipt(), Rogue()]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>The library adds a rule that counts over 500 are rejected. With this design, how many methods need to change?</p>
-      <span class="opt" data-correct="1">One: the base class's <code>render</code></span>
       <span class="opt">One in every subclass</span>
       <span class="opt">None, because <code>_body</code> handles it</span>
+      <span class="opt" data-correct="1">One: the base class's <code>render</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -224,7 +224,7 @@ for report in [Board(), Receipt(), Rogue()]:
     <button class="btn" id="saveExit">Save exit ticket</button>
   </div>
   <h2>7 · Before next class</h2>
-  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/typing.html#typing.final"><code>typing.final</code></a>. The <code>@final</code> marker asks a type checker to warn when a subclass overrides a method such as <code>render</code>. Python itself still allows the override at runtime, as <code>Rogue</code> showed. Pairs with Sections 1 and 4.</p>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/typing.html#typing.final"><code>typing.final</code></a>. The <code>@final</code> marker asks a type checker to warn when a subclass overrides a method such as <code>render</code>. Python itself still allows the override when the program runs, as <code>Rogue</code> showed. Pairs with Sections 1 and 4.</p>
   <p><strong>Coming up:</strong> HW-017 is due <strong>Fri Feb 19, 11:59 p.m. CT</strong>; its <code>show</code> method is a template method like today's <code>render</code>. On Thu Feb 18, finish the pack with <a href="class_042.html">Lesson 042: structural interfaces</a>.</p>
   <p class="meta">Further reading · <a href="https://docs.python.org/3/library/typing.html#typing.final">Python Standard Library · typing.final</a></p>
 </div>
@@ -320,6 +320,10 @@ for report in [Board(), Receipt(), Rogue()]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

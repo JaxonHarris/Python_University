@@ -102,10 +102,10 @@
       <span class="opt">The line number</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="That is a design decision, recorded in a docstring and checked by a test.">
       <p>Which tool could decide that a blank branch should fall back to <code>Main</code>?</p>
-      <span class="opt" data-correct="1">None of them: that is a design decision, recorded in a docstring and checked by a test</span>
       <span class="opt">A formatter</span>
+      <span class="opt" data-correct="1">None of them</span>
       <span class="opt">A linter</span>
       <div class="feedback"></div>
     </div>
@@ -128,11 +128,11 @@ for node in tree.body:
   <p>The program prints one line: <code>4 DOC1 copies</code>. Counting the lines of <code>source</code> from 1, <code>title</code> starts on line 1 and has a docstring, so it passes. <code>copies</code> starts on line 4 and has none, so the rule reports it.</p>
   <p>The only statements that <strong>run</strong> are the ones outside the string: the import, the assignment, the parse and the loop. Parsing turns the text into nodes without executing any of it. That's why <code>missing_count</code>, a name that is never defined, causes no error here. If <code>copies</code> were ever called, it would raise <code>NameError</code>, but our rule checks docstrings only, and finding an unknown name would take a different rule. One kind of mistake does show up during parsing: text that isn't valid Python makes <code>ast.parse</code> raise <code>SyntaxError</code>.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="It builds a tree that describes the code and runs none of it.">
       <p>Does <code>ast.parse(source)</code> call <code>copies</code>?</p>
-      <span class="opt" data-correct="1">No: it builds a tree that describes the code and runs none of it</span>
       <span class="opt">Yes, once, to check that it works</span>
       <span class="opt">Only if <code>copies</code> has no docstring</span>
+      <span class="opt" data-correct="1">No</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -149,16 +149,16 @@ for node in tree.body:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>After adding a docstring to <code>copies</code>, the report is empty. What has that shown?</p>
-      <span class="opt" data-correct="1">Every public top-level function has a docstring, nothing more</span>
       <span class="opt"><code>copies</code> now runs without errors</span>
+      <span class="opt" data-correct="1">Every public top-level function has a docstring, nothing more</span>
       <span class="opt">The docstring is accurate</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The loop only looks at tree.body, the top-level statements.">
       <p>The sample gains <code>class Desk:</code> with an undocumented method <code>show</code>. Is <code>show</code> reported?</p>
-      <span class="opt" data-correct="1">No: the loop only looks at <code>tree.body</code>, the top-level statements</span>
       <span class="opt">Yes, as line 1 of the class</span>
       <span class="opt">Yes, but only if <code>show</code> is public</span>
+      <span class="opt" data-correct="1">No</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: findings as data</h2>
@@ -325,6 +325,10 @@ except SyntaxError as error:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

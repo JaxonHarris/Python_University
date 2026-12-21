@@ -47,22 +47,22 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   <p>Recall the order of events in a tick: the worker serves first, then arrivals join. Two requests arrive together and a third arrives one tick later. A depth count tells us how many remain. How could we identify the oldest one?</p>
   <p>Lesson 100 counted requests with integers, which is enough for depth and throughput but forgets <strong>who</strong> is waiting. Meridian's director also wants to know how long each completed request waited, and whether anyone was served out of turn. Today you will trace first-in, first-out service and calculate each completed wait.</p>
   <h2>1 · Preserve order and arrival time</h2>
-  <p>A deque supports adding at the right with append and removing at the left with popleft. Together these operations implement a first-in, first-out line, often called FIFO. Store the request label and arrival tick together. Within one batch, use the order supplied. The labels below are synthetic tokens with no visitor information.</p>
+  <p>A deque supports adding at the right with append and removing at the left with popleft. Together these operations implement a first-in, first-out line, often called FIFO. Store the request label and arrival tick together. Within one batch, use the order supplied. The labels below are made-up tokens with no visitor information.</p>
   <p>A <code>deque</code>, from the <code>collections</code> module, is built for this job. Adding or removing at either end is fast whatever the length. A plain list can imitate it with <code>pop(0)</code>, but every removal from the front shifts all the remaining items, which gets slower as the line grows.</p>
   <p>At completion, subtract the arrival tick from the current tick. A request still waiting at the end of the observation has no known completion time. Keep it visible in the final depth. Do not give it a wait of zero, or of the time so far: either number would be an invention.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Arrivals are added with <code>line.append(item)</code>. Which call removes the oldest waiting request?</p>
-      <span class="opt"><code>line.popleft()</code>, because the oldest item sits at the left</span>
       <span class="opt"><code>line.pop()</code>, because it removes the last item added</span>
+      <span class="opt"><code>line.popleft()</code>, because the oldest item sits at the left</span>
       <span class="opt"><code>line.append()</code> again, which pushes the oldest out</span>
       
     </div>
     <div class="q">
       <p>Why does each item in the line hold a pair such as <code>("A", 1)</code> instead of the label alone?</p>
-      <span class="opt">The arrival tick is needed at completion to compute the wait</span>
       <span class="opt">A deque can only store tuples</span>
       <span class="opt">The tick keeps the labels in sorted order</span>
+      <span class="opt">The arrival tick is needed at completion to compute the wait</span>
       
     </div>
   <h2>2 · Follow the oldest token</h2>
@@ -89,8 +89,8 @@ print(list(line))</pre>
     </div>
     <div class="q">
       <p>Why does D have no completed wait in the output?</p>
-      <span class="opt">It joins at tick 4, the last tick, and a new arrival cannot be served in its arrival tick</span>
       <span class="opt">It was rejected because the line was full</span>
+      <span class="opt">It joins at tick 4, the last tick, and a new arrival cannot be served in its arrival tick</span>
       <span class="opt">Its wait is 0, so nothing is printed</span>
       
     </div>
@@ -100,9 +100,9 @@ print(list(line))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>With <code>pop</code> in place of <code>popleft</code>, what list of waits does the example produce, ignoring labels?</p>
-      <span class="opt"><code>[1, 1, 2]</code>, the same as the correct program</span>
       <span class="opt"><code>[1, 2, 1]</code>, which reveals the mistake</span>
       <span class="opt"><code>[1, 1]</code>, because C is never served</span>
+      <span class="opt"><code>[1, 1, 2]</code>, the same as the correct program</span>
       
     </div>
   <h2>4 · Worked example: waits for every completion</h2>
@@ -130,7 +130,7 @@ print(&quot;waits&quot;, waits, &quot;still waiting&quot;, [label for label, _ i
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>A second worker is added, so up to two older requests are served at the start of each tick. Can that second worker serve a request in the tick it arrives?</p>
-      <span class="opt">No: both services happen before that tick's arrivals join</span>
+      <span class="opt">No</span>
       <span class="opt">Yes, if the first worker is busy</span>
       <span class="opt">Yes, but only when the line was empty</span>
       

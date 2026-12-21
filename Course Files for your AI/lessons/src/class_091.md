@@ -18,7 +18,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: the wasted trip
 
-Meridian's Bay branch display says a study desk is free, but every desk is reserved, and a visitor makes a wasted trip. Before you read on, write down two plausible causes.
+Meridian's Bay branch display says a study desk is free, but every desk is reserved, and a visitor makes a wasted trip. Before you read on, write down two believable causes.
 
 Here are three: the **data** was wrong or stale (the source still listed a released hold), the **rule** was wrong (it treated "all held" as "space"), or the **display** was wrong (it showed the right answer with the wrong words). None of them needs the visitor's name to diagnose: you need the counts, the rule and the words on the sign. Today you'll pull the rule out on its own, so you can test it without a display, a file or a person.
 
@@ -60,16 +60,16 @@ True
 
 ```quiz
 Meridian moves the counts from a file to an in-memory table with the same data contract. Which part changes first?
-- The policy, because the data now comes from somewhere else
 * The reader: the policy still receives the same values
+- The policy, because the data now comes from somewhere else
 - The presenter, because the sign must be rebuilt
 ```
 
 ```quiz
 A rule calls the global clock to find today's weekday. What makes yesterday's decision reproducible?
 - Running the rule again tomorrow at the same time
-- Logging the rule's result
 * Passing the date (or weekday) to the rule as an argument
+- Logging the rule's result
 ```
 
 ## 2 · Trace a pure function
@@ -97,8 +97,8 @@ Why the exact check `type(n) is not int`? In Python, `bool` is a **subclass** of
 ```quiz
 What does `walk_in(3, False)` do?
 - Returns `True`, because `False` counts as zero holds
-* Raises `ValueError("invalid count")`
 - Raises `TypeError`, because `bool` and `int` can't be compared
+* Raises `ValueError("invalid count")`
 ```
 
 ```quiz
@@ -121,15 +121,15 @@ Now imagine replacing the consistency check with a check for negative numbers al
 ```quiz
 Which test case catches the `>=` mutant?
 - `(3, 2)`, expecting `True`
-- `(5, 1)`, expecting `True`
 * `(3, 3)`, expecting `False`
+- `(5, 1)`, expecting `True`
 ```
 
 ```quiz
 With only a negative-number check, what does `walk_in(2, 3)` return?
 - It raises `ValueError("inconsistent counts")`
-* `False`, so a corrupt snapshot looks like a full branch
 - `True`, because 3 is not negative
+* `False`, so a corrupt snapshot looks like a full branch
 ```
 
 ## 4 · Worked example: a maintenance reserve
@@ -184,9 +184,9 @@ Now change the threshold to six desks. Predict which line of output changes befo
 
 ```quiz
 The sign must switch from English to Spanish. Who owns the change?
+* The presenter
 - The policy
 - The reader
-* The presenter
 ```
 
 | Part | Input | Output | Changes when |

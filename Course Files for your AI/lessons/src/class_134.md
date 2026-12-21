@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 The kiosk recorded two referrals in four requests. The web recorded fifty in a hundred. Both rates are one half, and Lesson 133 taught you to report the counts beside them. Today you'll see why that matters: you'll quantify the effect of changing **just one decision**, and keep that calculation apart from any prediction about future requests.
 
-The Meridian desk lead wants to know which channel's rate is fragile before anyone acts on it. All counts in this pack are synthetic.
+The Meridian desk lead wants to know which channel's rate is fragile before anyone acts on it. All counts in this pack are made up.
 
 ## 1 · Hold the denominator fixed
 
@@ -70,15 +70,15 @@ This calculation measures **sensitivity** to a single changed decision. It does 
 ```quiz
 What does `print(Fraction(50, 100))` show?
 - `50/100`
-- `0.5`
 * `1/2`
+- `0.5`
 ```
 
 ```quiz
 Does the one-case calculation give a confidence interval for the kiosk's rate?
 - Yes: 25 points either side is the interval
-* No: it describes one fixed change, not sampling uncertainty
 - Yes, once the result is written as a `Fraction`
+* No: it describes one fixed change, not sampling uncertainty
 ```
 
 ## 3 · Keep sparse evidence visible
@@ -97,8 +97,8 @@ Don't drop a sparse or empty group from the report. A channel that vanishes look
 
 ```quiz
 A comparison has 19 kiosk requests and 120 web requests. Under the desk lead's rule, what happens?
-- No flag: the total is well over twenty
 * The comparison is flagged as sparse, and the counts stay in the report
+- No flag: the total is well over twenty
 - The kiosk group is removed from the report
 ```
 
@@ -137,8 +137,9 @@ Now add `(0, 5)` to the list and predict what happens. Which line fails, and why
 ```quiz
 A channel has 5 referrals in 5 fixed requests. What is the largest referral count after changing at most one outcome?
 - 6
-* 5: no automatic case is left to change
+* 5
 - 4
+? No automatic case is left to change.
 ```
 
 | Quantity | Formula | 2/5 to 3/5 | 50/100 to 51/100 |

@@ -39,9 +39,9 @@ An in-memory exercise can demonstrate a lost reply while the connection stays op
 
 ```quiz
 R7 arrives again, and the healthy ledger holds a receipt `("Elm", "reserved")` for R7. The retry also asks for Elm. What should the worker do?
-* Return `reserved` from the receipt, with no new stock change
 - Decrement stock again, because the desk never got a reply
 - Reject it as a conflict
+* Return `reserved` from the receipt, with no new stock change
 ```
 
 ```quiz
@@ -78,16 +78,17 @@ A missing row here indicates a new key only under the healthy-ledger assumptions
 
 ```quiz
 What does the second loop pass print?
-* `None`: no receipt row has the key R8
 - An empty tuple `()`
+* `None`
 - A `KeyError`
+? No receipt row has the key R8.
 ```
 
 ```quiz
 What happens if `(key,)` is written as `(key)` for the key `"R7"`?
-* `ProgrammingError`: the string supplies two bindings for one placeholder
 - It works the same, because the parentheses make a tuple
 - The query matches keys starting with R
+* `ProgrammingError`: the string supplies two bindings for one placeholder
 ```
 
 ## 3 · Locate the interruption
@@ -170,12 +171,12 @@ Now add `"none"` to the list of failure points, so one attempt succeeds, and pre
 
 The rule for the day: **a timeout tells you nothing about the commit. Look up the receipt with a bound key, and trust a missing row only when the ledger is healthy.**
 
-**Independent practice** Use an in-memory receipt table. Write a helper that retrieves the stored outcome for the same item and raises `ValueError` for a mismatched item. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone cannot detect a repeated stock decrement: a worker that wrongly decremented twice would still reply `reserved` both times, so the test must also check stock and the receipt count.
+**Independent practice** Use an in-memory receipt table. Write a helper that retrieves the stored outcome for the same item and raises `ValueError` for a mismatched item. Call it twice, then count rows. Add a second item with the same key to the test input. Explain why checking the return value alone can't catch stock being taken off twice. A worker that wrongly decremented twice would still reply `reserved` both times, so the test must also check stock and the receipt count.
 
 ```quiz
 A test calls the reservation twice with the same key and checks that both replies are `reserved`. What can this test miss?
-* A second stock decrement: both replies look the same either way
 - A conflict: the replies would differ
+* A second stock decrement: both replies look the same either way
 - Nothing: matching replies prove idempotence
 ```
 

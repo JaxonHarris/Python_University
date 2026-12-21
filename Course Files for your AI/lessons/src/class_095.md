@@ -36,15 +36,15 @@ A **data class** gives the count a name. `@dataclass` writes `__init__`, `__repr
 
 ```quiz
 Does a frozen data class with `free: int` reject `Snapshot("4")` during ordinary generated initialization?
+* No: freezing limits later assignment, and the annotation alone doesn't validate
 - Yes: the annotation makes `__init__` raise `TypeError`
 - Yes: `frozen=True` refuses values of the wrong type
-* No: freezing limits later assignment, and the annotation alone doesn't validate
 ```
 
 ```quiz
 `snap = Snapshot(2)`. What does `snap.free = 3` do?
-* Raises `FrozenInstanceError`
 - Changes `free` to 3
+* Raises `FrozenInstanceError`
 - Creates a new `Snapshot(3)` and leaves `snap` alone
 ```
 
@@ -82,14 +82,14 @@ It prints `True False` and then `0`. `a` and `b` are two separately created obje
 ```quiz
 A feed reports capacity 8 and held 8. What does `from_holds(8, 8).free` return?
 - It raises `ValueError`, because no desks remain
-* `0`: each held desk consumes one of the eight places
 - `8`
+* `0`: each held desk consumes one of the eight places
 ```
 
 ```quiz
 Two independently created `Snapshot(4)` objects compare equal. Must they be identical (`is`)?
-- Yes: equal frozen objects are always the same object
 * No: `==` compares field values, while `is` tests whether they are the same object
+- Yes: equal frozen objects are always the same object
 - Yes, because `frozen=True` caches instances
 ```
 
@@ -178,8 +178,8 @@ Now call `from_holds(True, 0)` and `from_holds(4, 4.0)` in a scratch copy, and p
 ```quiz
 Old feed `free=1`; new feed `capacity=12, held=3`. Both signs say "space". Which comparison exposes the difference?
 - `classify(old_row) == classify(new_row)`
-* `direct(1) == from_holds(12, 3)`, which is `False`
 - `direct(1) is from_holds(12, 3)`
+* `direct(1) == from_holds(12, 3)`, which is `False`
 ```
 
 | Code | What it does |

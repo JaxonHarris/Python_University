@@ -20,7 +20,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 Last time Meridian saw a timeout shortly after changing its reader. Recall from Lesson 113 why that sequence alone did not establish the cause: one event following another is not evidence that the first caused the second, and another explanation may fit the same timeline.
 
-Today you will deliberately trigger a timeout in an offline test, so the failure happens exactly when you choose. Then you will verify three things: the public response, the number of attempts and the restoration of ordinary behavior afterward. Everything uses a synthetic in-memory reader; no branch, visitor or live service is involved.
+Today you will deliberately trigger a timeout in an offline test, so the failure happens exactly when you choose. Then you will verify three things: the public response, the number of attempts and the restoration of ordinary behavior afterward. Everything uses a made-up in-memory reader; no branch, visitor or live service is involved.
 
 ## 1 · Define a failure experiment
 
@@ -32,22 +32,23 @@ Today you will deliberately trigger a timeout in an offline test, so the failure
 
 A timeout tells you nothing about how many seats a branch has free. It provides no evidence that a branch is full, so `"unknown"` is the honest public reply.
 
-Replace only the dependency that supplies the fault, which here is the reader's `free` method. If you replace the entire service, you bypass its error handler, and the handler is exactly the behavior under review. Keep the original reader available outside the test, and use a synthetic in-memory object throughout.
+Replace only the dependency that supplies the fault, which here is the reader's `free` method. If you replace the entire service, you bypass its error handler, and the handler is exactly the behavior under review. Keep the original reader available outside the test, and use a made-up in-memory object throughout.
 
 **Predict.**
 
 ```quiz
 To test how `sign` handles a timeout, what should the test replace?
-* Only the reader's `free` method, so `sign` and its handler still run
 - The `sign` function itself, with one that returns `"unknown"`
+* Only the reader's `free` method
 - The whole service, with a fake that never calls the reader
+? `sign` and its handler still run.
 ```
 
 ```quiz
 During the test, the reader raises `TimeoutError`. What does that say about the branch?
-* Nothing about its capacity: the count was never read, so `"unknown"` is the honest reply
 - The branch is full
 - The branch has space, because the error came from the reader and not the branch
+* Nothing about its capacity: the count was never read, so `"unknown"` is the honest reply
 ```
 
 ## 2 · Scope the replacement
@@ -90,8 +91,8 @@ What does the middle `print` show?
 
 ```quiz
 After the `with` block ends, what does `source.free()` run?
-* The original `Reader.free`, which returns `3`
 - The mock, which still raises `TimeoutError`
+* The original `Reader.free`, which returns `3`
 - Nothing: the patch deleted the method, so it raises `AttributeError`
 ```
 
@@ -105,9 +106,9 @@ Catching every exception inside `sign` might make a programming defect look like
 
 ```quiz
 With `side_effect=ValueError()`, what happens when the test calls `sign(source)`?
-* `ValueError` escapes `sign`, and the patch is still removed when the `with` block exits
 - `sign` returns `"unknown"`
 - The error escapes and the patch stays in place, because cleanup never ran
+* `ValueError` escapes `sign`, and the patch is still removed when the `with` block exits
 ```
 
 ```quiz
@@ -167,8 +168,8 @@ Now add a fourth case, `("slow", {"side_effect": TimeoutError("waited 2 s")})`. 
 
 ```quiz
 Which argument makes the patched `free` **raise** a timeout when called?
-* `side_effect=TimeoutError()`
 - `return_value=TimeoutError()`
+* `side_effect=TimeoutError()`
 - `TimeoutError()` passed as the third positional argument
 ```
 

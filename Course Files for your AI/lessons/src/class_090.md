@@ -30,7 +30,7 @@ Three kinds of evidence answer different questions:
 - A **metric** **summarizes** measurements: the number of requests, or how many failed, per minute.
 - A **trace** **connects** the operations of one flow, such as one request passing from desk to catalog.
 
-A trace is made of **spans**. Each span describes one operation, with its timing and its own **span ID**. Related spans share a **trace ID**. A child span also records its **parent's span ID**, and that field is what shows direct ancestry: two spans with the same trace ID belong to the same flow, but only `child.parent == parent.span` says one is the direct child of the other. A request label alone, like the ID from Lesson 089, need not encode any of those relationships.
+A trace is made of **spans**. Each span describes one operation, with its timing and its own **span ID**. Related spans share a **trace ID**. A child span also records its **parent's span ID**, and that field shows which span is the direct parent. Two spans with the same trace ID belong to the same flow, but only `child.parent == parent.span` says one is the direct child of the other. A request label alone, like the ID from Lesson 089, need not encode any of those relationships.
 
 Here is one request as three invented span records. Each span's **own** time is its total minus its direct children's totals:
 
@@ -207,8 +207,8 @@ Never treat a trace header as proof of **authorization**. Any caller can send on
 
 ```quiz
 The catalog receives a request whose trace header was dropped on the way. What does its lookup span look like?
-- It joins the desk's trace, because both are part of the same request
 * It starts a new trace with no parent, so the desk trace shows a missing child
+- It joins the desk's trace, because both are part of the same request
 - No span is recorded at all
 ```
 
@@ -248,7 +248,7 @@ Head sampling kept exactly 100 traces: 300 spans and 180,000 bytes of raw retain
 
 The tail rule kept every failure for only 7,200 more bytes, but to do that it had to hold **all 1,000** traces until each finished. And the plain **counter** saw all five failures without storing a single span: plan a separate way, such as a metric, to count every failure, whatever the sampler keeps.
 
-The 180,000 bytes also leave costs out. Indexing and storage overhead come on top; exporting spans uses CPU and network; tail sampling needs the buffer; and, on the **request path**, creating spans and writing logs add latency to every request, kept or not.
+The 180,000 bytes also leave costs out. Indexing and storage cost extra on top. Exporting spans uses CPU and network, and tail sampling needs the buffer. On the **request path**, creating spans and writing logs slow down every request, kept or not.
 
 Now change the head rule to `r["n"] % 20 == 0`, and predict the first line before you run it.
 
@@ -257,8 +257,9 @@ Now change the head rule to `r["n"] % 20 == 0`, and predict the first line befor
 ```quiz
 What does tail sampling need that head sampling does not?
 - A trace ID on every span
-* A buffer that holds each trace until it completes, so the outcome can be judged
+* A buffer that holds each trace until it completes
 - A collector that counts every failure
+? The outcome can be judged.
 ```
 
 ## 5 · Service visibility on one card

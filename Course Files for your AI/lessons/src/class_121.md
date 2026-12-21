@@ -37,16 +37,16 @@ A projection alone cannot turn raw events into a reliable daily total. If the ro
 
 ```quiz
 Thirty event rows, each with a branch and a token, become one visit count per branch. Which operation is that?
-* Aggregation: it combines many observations into one summary per group
 - Projection: it selects the `branch` field
+* Aggregation: it combines many observations into one summary per group
 - Neither: counting is only a reporting format
 ```
 
 ```quiz
 A daily summary row already holds `branch`, `visits` and `trace`. Keeping only `branch` and `visits` is which operation?
-* Projection: it selects fields from one row
 - Aggregation: it reduces the size of the row
 - Data minimization, which replaces both operations
+* Projection: it selects fields from one row
 ```
 
 ## 2 · Select the permitted shape
@@ -80,15 +80,16 @@ The new dictionary holds immutable scalar values: a string and an integer. If yo
 
 ```quiz
 What does `staffing({"branch": "Bay", "visits": True})` do?
-* Raises `ValueError("visits")`, because `type(True)` is `bool`, not `int`
+* Raises `ValueError("visits")`
 - Returns `{'branch': 'Bay', 'visits': True}`
 - Returns `{'branch': 'Bay', 'visits': 1}`
+? `type(True)` is `bool`, not `int`.
 ```
 
 ```quiz
 The source team adds a `"phone"` field to every row. What does today's `staffing` return for such a row?
-* The same two fields: the comprehension selects only `branch` and `visits`
 - A row that also contains `phone`
+* The same two fields: the comprehension selects only `branch` and `visits`
 - A `KeyError`, because `phone` is not expected
 ```
 
@@ -106,9 +107,10 @@ When a row fails, the person fixing it needs to know **which field** failed, not
 
 ```quiz
 `staffing({"branch": "Bay"})` runs. What happens?
-* `ValueError("visits")`: the missing count is unknown, not zero
 - It returns `{'branch': 'Bay', 'visits': 0}`
 - A `KeyError` from the comprehension
+* `ValueError("visits")`
+? The missing count is unknown, not zero.
 ```
 
 ```quiz
@@ -166,8 +168,8 @@ Now add `{"branch": "Hill", "visits": -1}` and `{"branch": "Bay", "visits": 3.0}
 
 ```quiz
 Why does a test that checks only `set(report) == {"branch", "visits"}` miss a branch whose value is a whole sentence?
-* It checks the key names, not the values, so a wrong value still passes
 - It would catch it, because the sentence adds a new key
+* It checks the key names, not the values, so a wrong value still passes
 - Sets cannot hold the key `branch`
 ```
 

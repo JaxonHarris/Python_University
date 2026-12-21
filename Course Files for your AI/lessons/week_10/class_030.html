@@ -86,14 +86,14 @@
   <p>A batch of quantities arrives as text: <code>"2"</code>, <code>"-1"</code>, <code>"two"</code> and <code>"0"</code>. Recall Lesson 018: what happens when <code>int</code> receives the text <code>"two"</code>? Should the valid row after it be ignored?</p>
   <p><code>int("two")</code> raises <code>ValueError</code>, and without a handler the program stops right there, so the valid <code>"0"</code> is never counted. Lesson 018 avoided that by checking the text before converting it. Today you'll use Python's own error mechanism: reject an invalid value, recover at the right level, and tell an empty input apart from a missing file.</p>
   <h2>1 · Separate detection from recovery</h2>
-  <p>An <strong>exception</strong> interrupts the usual sequence of statements. A function can use <code>raise</code> to report a problem to whoever called it. Python then looks for a matching <strong>handler</strong>: first in the current function, then in its caller, and so on outward. With no match, the exception travels all the way out and ends the program with a <strong>traceback</strong>.</p>
+  <p>An <strong>exception</strong> is Python's word for an error that happens while the program runs. It stops the usual line-by-line order. A function can use <code>raise</code> to report a problem to whoever called it. Python then looks for a matching <strong>handler</strong>: first in the current function, then in its caller, and so on outward. With no match, the exception travels all the way out and ends the program with a <strong>traceback</strong>.</p>
   <p>Put the operation that might fail inside <code>try</code>. Use <code>except</code> to name the failure you know how to handle. In the code below, two different things can go wrong: <code>int()</code> fails on <code>"two"</code> before your own rule even runs, and your rule raises on <code>-1</code>. For this row both mean the same thing, an unsuitable quantity, so one <code>except ValueError</code> handles both.</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>What does <code>raise ValueError("negative quantity")</code> do inside a function?</p>
-      <span class="opt" data-correct="1">Stops the function and reports the problem to the caller</span>
       <span class="opt">Prints the message and carries on</span>
       <span class="opt">Returns the message as a string</span>
+      <span class="opt" data-correct="1">Stops the function and reports the problem to the caller</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -119,18 +119,18 @@ for raw in ["2", "-1", "two", "0"]:
   <p>Expect <code>accepted 2</code>, two <code>rejected</code> lines, then <code>accepted 0</code>. The <code>else</code> part runs only when the <code>try</code> part finished <strong>without</strong> an exception, so a failed row never reuses an earlier count. Zero is accepted, because the rule rejects only negatives.</p>
   <p>Now, on paper, move the <code>try</code> outside the loop, so the whole loop sits inside it. The first rejection jumps straight to the handler, <strong>after</strong> the loop, so <code>"two"</code> and <code>"0"</code> are never processed.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="int ignores spaces around the digits.">
       <p>What does <code>quantity(" 7 ")</code> return?</p>
-      <span class="opt" data-correct="1"><code>7</code>, because <code>int</code> ignores spaces around the digits</span>
       <span class="opt">It raises <code>ValueError</code></span>
+      <span class="opt" data-correct="1"><code>7</code></span>
       <span class="opt"><code>" 7 "</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The first rejection ends the whole loop.">
       <p>With the <code>try</code> moved outside the loop, how many <code>accepted</code> lines print?</p>
-      <span class="opt" data-correct="1">1: the first rejection ends the whole loop</span>
       <span class="opt">2</span>
       <span class="opt">0</span>
+      <span class="opt" data-correct="1">1</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Handle a missing file</h2>
@@ -148,17 +148,17 @@ else:
   <p>Run it in a fresh practice folder. With the file absent, <code>open</code> raises <code>FileNotFoundError</code>, the handler returns <code>None</code>, and you see <code>No batch received</code>. Now create an <strong>empty</strong> file with that exact name and run it again: you see <code>Rows 0</code>. Zero rows and no file are different facts, and <code>None</code> keeps them apart. A manager should hear "the batch never arrived", not "the batch was empty".</p>
   <p>The <code>with</code> block closes the file even when <code>return</code> leaves it early. Other failures, such as denied access, aren't caught here, so they stay visible instead of being disguised as a missing file.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The program prints Rows 0.">
       <p>The file exists but is empty. What does <code>read_batch</code> return?</p>
-      <span class="opt" data-correct="1"><code>[]</code>, an empty list, so the program prints <code>Rows 0</code></span>
+      <span class="opt" data-correct="1"><code>[]</code>, an empty list</span>
       <span class="opt"><code>None</code></span>
       <span class="opt">It raises <code>FileNotFoundError</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="An empty file would look missing.">
       <p>Why test <code>rows is None</code> rather than <code>if not rows</code>?</p>
-      <span class="opt" data-correct="1"><code>not rows</code> is also true for an empty list, so an empty file would look missing</span>
       <span class="opt"><code>is None</code> runs faster</span>
+      <span class="opt" data-correct="1"><code>not rows</code> is also true for an empty list</span>
       <span class="opt"><code>not rows</code> raises an error when <code>rows</code> is <code>None</code></span>
       <div class="feedback"></div>
     </div>
@@ -198,11 +198,11 @@ except ValueError:
   <p>Now edit <code>rows</code> so that the only bad row is the last one, and predict both lines before you run it.</p>
   <h2>5 · Exceptions on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="The row is rejected.">
       <p>What happens when the loop in Section 2 meets the row <code>"3.5"</code>?</p>
-      <span class="opt" data-correct="1"><code>int</code> raises <code>ValueError</code>, so the row is rejected</span>
       <span class="opt"><code>quantity</code> returns <code>3</code></span>
       <span class="opt"><code>quantity</code> returns <code>3.5</code></span>
+      <span class="opt" data-correct="1"><code>int</code> raises <code>ValueError</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -319,6 +319,10 @@ except ValueError:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

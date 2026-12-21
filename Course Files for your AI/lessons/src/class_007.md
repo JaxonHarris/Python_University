@@ -1,67 +1,74 @@
-title: While Loops & Lists
-week: 03
-lesson: 007
-duration: 30
-meta: Python University · Week 3 · Lesson 007 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span>
-
-Mon Dec 28, 2026, 8:30–9:00 p.m. CT. Prerequisites: Week 2 (`if`/`elif`/`else`, `and`/`or`/`not`, the `while` retry loop, `int()`/`input()`) and Week 1 (variables, strings, numbers). **Open-book. Predict first and trace each example.**
-
+---
+format: deep
+recall-answer: Before every pass, including the very first. If the condition is `False` the first time, the body never runs at all.
+recall-check: ["before|each|every|start"]
+prereq: Pack 2 (`if` / `elif` / `else`, `and` / `or` / `not`, the `while` retry loop, `int()` and `input()`) and Pack 1 (variables, strings, numbers).
+---
 **What you'll be able to do after this lesson**
 
-- Write a `while` loop that runs **while a condition is true**, and trace it by hand.
-- Explain why a loop can run zero times or repeat indefinitely.
-- Use a `while` loop with a **counter** to repeat work a known number of times.
-- Create a **list**, read its items with `for` and by **index**, and change it with `.append()`.
-- Combine both: a `while` loop that **processes items off a list one at a time** — a pattern real programs use to watch a stream of events.
+- Write a `while` loop and trace it by hand.
+- Explain why a loop might run zero times, or never stop.
+- Use a **counter** to repeat something a set number of times.
+- Make a **list**, read its items by position, and add to it with `.append()`.
+- Use a `for` loop to handle every item in a list.
+- Combine them: a loop that works through a list one item at a time.
 
-## 0 · The scenario: the Meridian desk
+**Recall · 2 minutes** When does a `while` loop check its condition?
 
-**Meridian Utilities** is a small, fictional civilian security team that watches the network of a regional water and power utility. All names, numbers, and events in this course are **synthetic** — invented for practice, and not based on any real incident.
+Use 20 minutes for the explanations, predictions and examples. Leave six minutes to practice on your own and two for the exit ticket.
 
-Today's task: their log watcher. Every minute, a new log line arrives: a timestamp and an **event code**. The team's rules of thumb:
+## 0 · Today's project: a log watcher
 
-- Codes `"ok"` — routine, no action.
-- Codes `"warn"` or `"crit"` — something to flag.
-- Any `"crit"` — the on-call engineer gets paged *immediately*.
+Many programs watch a stream of events and react to them. Today's example is a made-up water utility. (All names and events in this course are invented for practice.) Every minute its system writes one **event code** to a log:
 
-By the end of class you'll have written a program that reads a batch of log lines from a list, counts what it saw, and decides who to alert — using only `while`, `if`, and lists. That is not a coincidence: it is exactly the shape of a lot of real monitoring software.
+- `"ok"`: everything normal, do nothing.
+- `"warn"` or `"crit"` (critical): something to flag.
+- Any `"crit"`: call the engineer on duty right away.
 
-## 1 · The `while` loop, stated precisely
+By the end of class you'll write a program that reads a batch of codes, counts them, and decides who to alert, using only `while`, `if` and lists.
 
-You met `while` in Pack 2 as a *retry* tool (Lesson 006). Today we use it for its full power. The contract is simple:
+## 1 · The `while` loop, step by step
 
-```
+You met `while` in Lesson 006 as a way to ask again. Here's exactly how it works:
+
+```python
 while <condition>:
     <body>
 ```
 
-1. Check the condition.
-2. If **True** → run the whole body, then go back to step 1.
-3. If **False** → stop, and continue with the line after the body.
+- Check the condition.
+- If it's `True`, run the whole body, then go back and check again.
+- If it's `False`, skip the body and carry on with the next line after the loop.
 
-Three facts to hold onto: **(a)** the body may run *zero* times (condition False on the first check); **(b)** the condition is re-checked *before every* pass, so values that change inside the body can end the loop; **(c)** if nothing in the body ever changes the condition, the loop never ends — that is the **infinite loop** you met in Lesson 006, and `Ctrl+C` is still the escape hatch.
+Three facts to remember:
 
-**Trace it by hand first** (write each value of `n` after each pass), then check:
+- The body might run **zero** times, if the condition is `False` the first time.
+- The condition is checked again **before every pass**, so a value that changes inside the body can end the loop.
+- If nothing in the body ever changes the condition, the loop never ends. That's an **infinite loop** (Lesson 006). The Stop button ends it.
 
-```quiz w1 012
+**Trace it by hand first** (write `n` down after each pass), then check:
+
+```quiz
 Start with `n = 0`. Trace `while n < 3: print(n); n = n + 1`. Which numbers print?
-0 1 2|012
-1 2 3|123
-0 1 2 3|0123
+- 1 2 3
+* 0 1 2
+- 0 1 2 3
+? It prints 0, 1 and 2. When n becomes 3, the check `3 < 3` is False and the loop stops.
 ```
 
-```quiz w2 none
+```quiz
 Start with `n = 5`. What does `while n < 3: print(n)` do?
-Prints 5 once|5
-Prints nothing|none
-Repeats forever|forever
+- Prints 5 once
+- Repeats forever
+* Prints nothing
+? `5 < 3` is False on the very first check, so the body never runs.
 ```
 
-## 2 · The counter loop: repeat a known number of times
+## 2 · The counter loop: repeat a set number of times
 
-Suppose you must print a status banner **four** times. The pattern: start a counter, loop *while the counter is below the target*, increment it **inside** the body:
+To print a message **four** times, use a **counter**: a variable that counts the passes. Start it at 0, loop while it's below 4, and add 1 **inside** the body:
 
-```
+```python
 count = 0
 while count < 4:
     print("watcher online")
@@ -69,43 +76,45 @@ while count < 4:
 print("done")
 ```
 
-Trace it: `count` goes 0 → 1 → 2 → 3 → 4. The body runs when `count` is 0, 1, 2, 3 — **four passes** — and stops the moment `count` reaches 4. Notice the *path to False*: the increment line. Remove it and you have an infinite loop. Every counter loop must have one.
+Trace it: `count` goes 0, 1, 2, 3, 4. The body runs when `count` is 0, 1, 2 and 3: **four times**. It stops when `count` reaches 4. The line `count = count + 1` is what eventually makes the condition `False`. Delete it and the loop never ends. Every counter loop needs one.
 
 **Predict.**
 
-```quiz c1 4
+```quiz
 Start count at zero. Print count and add one each time while count is less than four. How many lines print?
-3|3
-4|4
-5|5
+- 3
+- 5
+* 4
 ```
 
-```quiz c2 123
+```quiz
 Start count at one. Print count and add one while `count <= 3`. Which numbers print?
-1 2|12
-1 2 3|123
-1 2 3 4|1234
+* 1 2 3
+- 1 2
+- 1 2 3 4
+? `<=` includes 3, so 3 prints. Then count is 4 and `4 <= 3` is False.
 ```
 
-```quiz c3 forever
+```quiz
 Start count at zero. The body of `while count < 4:` only prints count. What happens?
-Stops after four lines|stops
-Repeats until interrupted|forever
+- Stops after four lines
+* Repeats until you stop it
+? Nothing changes `count`, so `count < 4` stays True.
 ```
 
-## 3 · Lists: a named, ordered collection
+## 3 · Lists: many values under one name
 
-So far your data has been one variable at a time. Real programs hold **many values together**. A **list** is an ordered, changeable collection, written with square brackets:
+So far each variable has held one value. A **list** holds many values in order, inside square brackets, separated by commas:
 
-```
+```python
 colors = ["red", "green", "blue"]
 nums = [3, 1, 4, 1, 5]
 mixed = [1, "two", 3.0]   # a list may hold different types
 ```
 
-Lists are **indexed from zero**, and you read or replace an item with square brackets. Negative indexes count from the end (`-1` is the last):
+Each item has a position number called its **index**. Python counts positions **from 0**, so the first item is at index 0. Write the index in square brackets to read an item, or to replace it. Negative indexes count from the end: `-1` is the last item.
 
-```
+```python
 print(colors[0])    # red
 print(colors[2])    # blue
 print(colors[-1])   # blue  (last item)
@@ -113,9 +122,12 @@ colors[1] = "teal"  # replace item 1
 print(colors)       # ['red', 'teal', 'blue']
 ```
 
-Two built-ins you'll use constantly: `len(list)` gives the number of items, and `list.append(x)` adds `x` to the end:
+Two tools you'll use all the time:
 
-```
+- `len(...)` gives the number of items.
+- `.append(...)` adds an item to the end. It's a **method**: an action that belongs to the list, written after a dot.
+
+```python
 print(len(nums))        # 5
 nums.append(9)
 print(nums)             # [3, 1, 4, 1, 5, 9]
@@ -123,57 +135,60 @@ print(nums)             # [3, 1, 4, 1, 5, 9]
 
 **Predict.**
 
-```quiz l1 20
+```quiz
 Given `nums = [10, 20, 30]`, what does `print(nums[1])` display?
-10|10
-20|20
-30|30
+- 10
+* 20
+- 30
+? Index 1 is the second item, because counting starts at 0.
 ```
 
-```quiz l2 30
+```quiz
 Given `nums = [10, 20, 30]`, what does `print(nums[-1])` display?
-10|10
-30|30
+- 10
+* 30
+? -1 means the last item.
 ```
 
-```quiz l3 4
+```quiz
 Start with `nums = [10, 20, 30]`. After `nums.append(40)`, what is `len(nums)`?
-3|3
-4|4
+* 4
+- 3
 ```
 
-## 4 · `for`: the loop that hands you each item
+## 4 · `for`: a loop that hands you each item
 
-Python's most common loop is `for`. It walks a list and hands you one item per pass — you never track an index yourself:
+Python's most common loop is `for`. It goes through a list and gives you one item per pass. You don't have to keep track of positions:
 
-```
+```python
 codes = ["ok", "warn", "ok", "crit"]
 for code in codes:
     print("event:", code)
 ```
 
-Output: `event: ok`, `event: warn`, `event: ok`, `event: crit`. The variable `code` takes on each value in turn. `for` is for "do this for *every* item"; `while` is for "do this *while some condition holds*". Today's scenario needs both.
+The output is `event: ok`, `event: warn`, `event: ok`, `event: crit`, each on its own line. On each pass, the name `code` points to the next item. Use `for` when you want to do something **for every item**. Use `while` when you want to repeat **while a condition holds**. Today's project needs both.
 
 **Trace it.**
 
-```quiz f1 6
-Set total to zero. For each n in `[1, 2, 3]` perform `total = total + n`. What is the final total?
-3|3
-6|6
-123|123
+```quiz
+Set total to zero. For each n in `[1, 2, 3]` do `total = total + n`. What is the final total?
+- 3
+- 123
+* 6
+? 0 + 1 = 1, then 1 + 2 = 3, then 3 + 3 = 6.
 ```
 
-```quiz f2 for
-Which loop header assigns each element of codes directly to code?
-`for code in codes:`|for
-`while codes:`|while
+```quiz
+Which loop line gives you each item of codes, one at a time, as `code`?
+* `for code in codes:`
+- `while codes:`
 ```
 
-## 5 · The while + list pattern: process items one at a time
+## 5 · Working through a list one item at a time
 
-Now the pattern that ties everything together. You have a list of items to **drain** — process every one, in order, and stop when the list is empty. The idiom: loop `while` the list is not empty, act on the first item, then remove it:
+Sometimes you want to **use up** a list: handle the first item, remove it, and repeat until nothing is left. Here's how:
 
-```
+```python
 queue = ["ok", "warn", "ok", "crit"]
 while queue:
     code = queue[0]          # look at the front item
@@ -181,62 +196,75 @@ while queue:
     print("processed:", code)
 ```
 
-Why does it stop? Because every pass makes the list shorter, and **an empty list is False** in a condition — so `while queue` means "while there is still something in the list". (That "empty things are False" rule: empty list, empty string, `0`, `None` are all falsy; anything else is truthy.) You met it in Week 2 when `if name:` checked a string; lists follow the same rule.
+Two new things here:
+
+- `queue[1:]` is a **slice**: everything from index 1 to the end. In other words, the list without its first item. `queue = queue[1:]` points `queue` at that shorter list.
+- `while queue:` uses the list itself as the condition. Python treats an **empty** list as `False` and a list with anything in it as `True`. So `while queue:` means "while there's still something in the list". The same goes for strings: `""` (empty) counts as `False`, and so do `0` and `None`.
+
+Each pass makes the list one item shorter, so it eventually becomes empty and the loop stops.
 
 **Trace it.**
 
-```quiz wl1 ab
-Start with `q = ["a", "b"]`. While q is nonempty, print its first item then set `q = q[1:]`. What prints?
-a then b|ab
-b then a|ba
-Nothing|none
+```quiz
+Start with `q = ["a", "b"]`. While q isn't empty, print its first item then set `q = q[1:]`. What prints?
+* a then b
+- b then a
+- Nothing
 ```
 
-```quiz wl2 none
+```quiz
 Set `q = []`. What does `while q: print("x")` display?
-One x|once
-Repeated x values|forever
-Nothing|none
+- One x
+* Nothing
+- x forever
+? An empty list counts as False, so the body never runs.
 ```
 
-## 6 · Build the Meridian log watcher
+## 6 · Build the log watcher
 
-The batch below is a synthetic minute of the utility's log — a timestamp and one code per line. Write a program that:
+Here's one minute of the utility's log, one code per item. Write a program that:
 
-1. Drains the list with a `while` loop (the Section 5 idiom).
-2. For each line: counts it; if the code is `"warn"` or `"crit"`, adds it to an `alerts` list; if it is `"crit"`, prints `PAGE on-call` right away.
-3. After the loop: prints how many lines it saw and how many alerts were logged.
+- works through the list with the Section 5 loop;
+- for each code: counts it, adds it to an `alerts` list if it's `"warn"` or `"crit"`, and prints `PAGE on-call` right away if it's `"crit"`;
+- after the loop, prints how many codes it saw and how many alerts it logged.
 
 ```runbox
-# Worked example — Meridian log watcher
-log = ["09:00 ok", "09:01 warn", "09:02 ok", "09:03 crit"]
+# Worked example: the log watcher
+log = ["ok", "warn", "ok", "crit"]
 alerts = []
 seen = 0
 
 while log:
-    line = log[0]
+    code = log[0]
     log = log[1:]
     seen = seen + 1
-    code = line.split(" ")[1]
     if code == "warn" or code == "crit":
         alerts.append(code)
     if code == "crit":
         print("PAGE on-call")
 
-print("lines seen:", seen)
+print("codes seen:", seen)
 print("alerts logged:", len(alerts))
 ```
 
-*Expected output: `PAGE on-call` on one line, then `lines seen: 4` and `alerts logged: 2`. (`str.split(" ")` — new in Week 3 — splits a string into a list of words; `[1]` picks the second word. If it feels like magic, that's fine: you'll have it properly next class.)*
+```output
+PAGE on-call
+codes seen: 4
+alerts logged: 2
+```
 
-**Independent practice** · Change the log to contain just two routine entries. Predict both totals, then write the loop again from memory without using the completed example.
+`alerts = []` starts an **empty list** that the loop fills up. `seen` is a counter, just like Section 2.
+
+**Independent practice** Change the log so it holds just two `"ok"` codes. Predict both totals, then write the loop again from memory without looking at the example.
 
 ## 7 · Exit ticket
 
-In two or three sentences: **How does a `while` loop that drains a list know when to stop, and why must every `while` loop have a "path to False"?** Save your answer to `submissions/lesson_007_exit.txt`.
+In two or three sentences: **How does a `while` loop that uses up a list know when to stop? Why does every `while` loop need something inside it that eventually makes the condition `False`?** Save your answer to `submissions/lesson_007_exit.txt`.
 
 ## 8 · Before next class
 
-**Reading** · Allow 10 minutes. Trace the `while` example in [First Steps Towards Programming](https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming) and review [Lists](https://docs.python.org/3/tutorial/introduction.html#lists). References checked Dec 17, 2026.
+**Reading** (free, official, about 10 minutes): trace the `while` example in [First Steps Towards Programming](https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming), then read [Lists](https://docs.python.org/3/tutorial/introduction.html#lists).
 
-**Schedule** · L008 meets Tue Dec 29 and L009 meets Wed Dec 30. HW-004 is due Mon Jan 4 by 11:59 p.m. CT. Take the lab on Sat Jan 9, 2027 and the quiz afterward. Leave Sunday clear.
+**Coming up:** On {date:class-L008}, continue with [Lesson 008: for loops, range() and string methods](class_008.html). HW-004 is due **{date:homework-HW-004}, 11:59 p.m. CT**. The Pack 3 lab and quiz are on {date:lab-Week-3}.
+
+Python Tutorial · Lists | https://docs.python.org/3/tutorial/introduction.html#lists

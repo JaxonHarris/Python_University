@@ -38,9 +38,9 @@ The fallback applies to **attribute** reads from outside, such as `desk.summary`
 
 ```quiz
 A module defines `helper` normally but leaves it out of `__all__`. What does `desk.helper` give?
+* The `helper` function: `__all__` only controls wildcard imports
 - `AttributeError`, because `helper` isn't exported
 - `None`
-* The `helper` function: `__all__` only controls wildcard imports
 ```
 
 ```quiz
@@ -83,14 +83,14 @@ Any other name, such as `desk.sumary`, reaches the first `if` and raises `Attrib
 ```quiz
 After the two reads, how many times has `missing` run?
 - Twice, once per read
-* Once: the second read finds the stored attribute
 - Never: `__dir__` already built it
+* Once: the second read finds the stored attribute
 ```
 
 ```quiz
 What does `desk.sumary`, with the typo, do?
-- Returns `"3 titles"`, because the hook handles missing names
 * Raises `AttributeError`
+- Returns `"3 titles"`, because the hook handles missing names
 - Returns `None`
 ```
 
@@ -144,8 +144,8 @@ Looking in `vars` and the explicit import of `status` build nothing. The wildcar
 
 ```quiz
 Which check tells you whether `summary` is cached, without building it?
-* `"summary" in vars(desk)`
 - `hasattr(desk, "summary")`
+* `"summary" in vars(desk)`
 - `"summary" in dir(desk)`
 ```
 
@@ -205,8 +205,8 @@ Who should invalidate? The code that **accepts** a delivery knows the data chang
 ```quiz
 In `make_branch`, why does `bay.summary` grow from `Bay/2` to `Bay/3` only after `del bay.summary`?
 - `len(set(codes))` was computed when `make_branch` ran
-* The hook reads `codes` again, but only runs once the stored attribute is gone
 - `codes.append` makes a new list that the hook can't see until it is deleted
+* The hook reads `codes` again, but only runs once the stored attribute is gone
 ```
 
 ## 5 · Module hooks on one card
@@ -215,9 +215,10 @@ In `make_branch`, why does `bay.summary` grow from `Bay/2` to `Bay/3` only after
 
 ```quiz
 A new record arrives after `summary` was built. Why does the next `desk.summary` still give the old value?
+* Ordinary lookup finds the stored attribute
 - `__getattr__` caches its last return value automatically
 - `__dir__` keeps a copy of every listed value
-* Ordinary lookup finds the stored attribute, so the hook never runs again
+? The hook never runs again.
 ```
 
 | Code | What it does |

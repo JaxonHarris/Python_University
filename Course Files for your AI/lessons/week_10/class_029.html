@@ -95,9 +95,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Which call makes Python run <code>cart.__len__()</code>?</p>
-      <span class="opt" data-correct="1"><code>len(cart)</code></span>
       <span class="opt"><code>cart.len()</code></span>
       <span class="opt"><code>print(cart)</code></span>
+      <span class="opt" data-correct="1"><code>len(cart)</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -123,16 +123,16 @@ print(cart, len(cart), bool(cart))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>After two more tags are appended, what does <code>print(cart)</code> show?</p>
-      <span class="opt" data-correct="1"><code>Cart count 3</code></span>
       <span class="opt"><code>Cart count 1</code></span>
+      <span class="opt" data-correct="1"><code>Cart count 3</code></span>
       <span class="opt"><code>['K4', ...]</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>Inside <code>__len__</code>, what would <code>return len(self)</code> do?</p>
-      <span class="opt" data-correct="1">Call <code>__len__</code> again and again, until Python raises <code>RecursionError</code></span>
       <span class="opt">Return the number of tags</span>
       <span class="opt">Return 0</span>
+      <span class="opt" data-correct="1">Call <code>__len__</code> again and again, until Python raises <code>RecursionError</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Empty or absent?</h2>
@@ -146,10 +146,10 @@ print(cart, len(cart), bool(cart))</pre>
       <span class="opt">Raises <code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="An empty cart isn&#x27;t the same as no cart.">
       <p><code>cart</code> holds an empty <code>Cart</code>. What is <code>cart is None</code>?</p>
-      <span class="opt" data-correct="1"><code>False</code>: an empty cart isn't the same as no cart</span>
       <span class="opt"><code>True</code></span>
+      <span class="opt" data-correct="1"><code>False</code></span>
       <span class="opt"><code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
@@ -185,9 +185,9 @@ print(len(cart), bool(cart))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Which method should a <code>Tray</code> class define so that <code>len(tray)</code> works?</p>
-      <span class="opt" data-correct="1"><code>__len__</code></span>
       <span class="opt"><code>len</code></span>
       <span class="opt"><code>__length__</code></span>
+      <span class="opt" data-correct="1"><code>__len__</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -303,6 +303,10 @@ print(len(cart), bool(cart))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -54,20 +54,20 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <li><code>namespace</code> is a dictionary of class attributes. Its values can be data, such as a branch name, or ordinary functions.</li>
   </ul>
   <p>A <code>class</code> statement does the same job for you: Python collects the body's names into a namespace, then builds the class from the name, the bases and that namespace. Lesson 048 shows where that step can be customized.</p>
-  <p>A function stored in a class's namespace becomes a method. When you look it up through an instance, Python <strong>binds</strong> that instance as the first argument, <code>self</code>. So a function written outside any class can still become a method.</p>
+  <p>A function stored in a class's namespace becomes a method. When you look it up through an instance, Python <strong>binds</strong> that instance to it: it passes the instance in automatically as the first argument, <code>self</code>. So a function written outside any class can still become a method.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What does <code>type("Label", (), {})</code> return?</p>
-      <span class="opt">A new class named <code>Label</code>, with <code>object</code> as its only base</span>
       <span class="opt">The string <code>"Label"</code></span>
+      <span class="opt">A new class named <code>Label</code>, with <code>object</code> as its only base</span>
       <span class="opt">An instance of a class named <code>Label</code></span>
       
     </div>
     <div class="q">
       <p><code>ticket</code> was made by calling a class. What does <code>type(ticket)</code> return?</p>
-      <span class="opt">That class</span>
       <span class="opt">A new copy of that class</span>
       <span class="opt">The class's name, as a string</span>
+      <span class="opt">That class</span>
       
     </div>
   <h2>2 · Make a branch label</h2>
@@ -89,15 +89,15 @@ print(EastLabel.branch)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>After <code>fields["branch"] = "West"</code>, what would <code>ticket.show()</code> return?</p>
-      <span class="opt"><code>East M7</code>: the class kept its own copy of the namespace</span>
+      <span class="opt"><code>East M7</code></span>
       <span class="opt"><code>West M7</code></span>
       <span class="opt">An <code>AttributeError</code></span>
       
     </div>
     <div class="q">
       <p>When <code>ticket.show()</code> runs, where does <code>render</code> find <code>self.branch</code>?</p>
-      <span class="opt">On the class: <code>ticket</code> has no <code>branch</code> of its own</span>
       <span class="opt">On the instance, set by <code>__init__</code></span>
+      <span class="opt">On the class</span>
       <span class="opt">In the <code>fields</code> dictionary, read again at each call</span>
       
     </div>
@@ -107,9 +107,9 @@ print(EastLabel.branch)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Without the comma, what is <code>(Label)</code>?</p>
-      <span class="opt">The class <code>Label</code> itself, inside grouping parentheses</span>
       <span class="opt">A tuple holding <code>Label</code></span>
       <span class="opt">An empty tuple</span>
+      <span class="opt">The class <code>Label</code> itself, inside grouping parentheses</span>
       
     </div>
     <div class="q">
@@ -150,8 +150,8 @@ print(made[0] is made[1], issubclass(made[2], Label))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Which call creates a class instead of reporting one?</p>
-      <span class="opt"><code>type("HillLabel", (Label,), {"branch": "Hill"})</code></span>
       <span class="opt"><code>type(ticket)</code></span>
+      <span class="opt"><code>type("HillLabel", (Label,), {"branch": "Hill"})</code></span>
       <span class="opt"><code>type(EastLabel)</code></span>
       
     </div>

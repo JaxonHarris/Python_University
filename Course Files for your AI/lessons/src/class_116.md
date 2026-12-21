@@ -24,7 +24,7 @@ Today you will compare matched requests, request by request, and decide whether 
 
 ## 1 · Limit exposure
 
-A **canary release** offers a change to a small group before widening exposure. The existing version is the **control**. A **candidate** is the proposed replacement. Here we rehearse the decision offline by replaying identical synthetic requests against both versions. No visitors or live readers participate.
+A **canary release** offers a change to a small group before widening exposure. The existing version is the **control**. A **candidate** is the proposed replacement. Here we rehearse the decision offline by replaying identical made-up requests against both versions. No visitors or live readers participate.
 
 Before comparing rates, check the request IDs and the independent expected results. The decision then follows a fixed priority:
 
@@ -40,9 +40,9 @@ For the ID check, `mapping.keys()` returns a **key view**. Key views behave like
 
 ```quiz
 What does `{"B": 1, "A": 2}.keys() == {"A": 0, "B": 0}.keys()` return?
-* `True`: key views compare like sets, so order and values don't matter
 - `False`, because the keys are in a different order
 - `False`, because the values differ
+* `True`: key views compare like sets, so order and values don't matter
 ```
 
 ```quiz
@@ -54,7 +54,7 @@ The candidate timed out on 4 of 20 matched requests, and its 16 successful repli
 
 ## 2 · Find a shared defect
 
-Each mapping gives a branch label per synthetic snapshot. Predict what comparing the readers directly would miss.
+Each mapping gives a branch label per made-up snapshot. Predict what comparing the readers directly would miss.
 
 ```python
 expected = {"A": "full", "B": "space", "C": "space"}
@@ -73,16 +73,16 @@ A candidate that agrees with a flawed control can still harm visitors. Agreement
 
 ```quiz
 What does `print(control == candidate)` show, and what does it miss?
-* `True`; it misses that both readers are wrong about B
 - `False`, because `control` lists its keys in a different order
+* `True`; it misses that both readers are wrong about B
 - `True`, which shows the candidate is correct
 ```
 
 ```quiz
 If `candidate` were missing the key `"C"`, what would the first `print` show?
-* `False`: the ID sets differ, so the evidence is incomplete and the decision is hold
 - `True`, because the two shared keys still match
 - A `KeyError` for `"C"`
+* `False`: the ID sets differ, so the evidence is incomplete and the decision is hold
 ```
 
 ## 3 · Define a latency guard
@@ -102,8 +102,8 @@ With a five-millisecond limit, which pair violates the rule?
 
 ```quiz
 A paired candidate takes 106 ms where the control took 100 ms. With a five-millisecond limit, should the trial widen?
-* No: the increase is 6 ms, which exceeds the limit
 - Yes: 6 percent is a small slowdown
+* No: the increase is 6 ms, which exceeds the limit
 - Yes, if the candidate is faster on average
 ```
 
@@ -149,9 +149,9 @@ Now change `after["B"]` to `106`, and predict both latency lines before you run 
 
 ```quiz
 `evidence({}, {})` returns three empty lists. What should the release decision be?
-* Hold: nothing was compared, so a minimum sample rule must fail
 - Widen: no problems were found
 - Stop: an empty result means the candidate failed
+* Hold: nothing was compared, so a minimum sample rule must fail
 ```
 
 | Check | Code or rule | Why |

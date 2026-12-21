@@ -52,7 +52,7 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <li><strong>Pickle</strong> can reconstruct arbitrary Python objects, and it may <strong>invoke code during loading</strong>. A malicious pickle can run its payload inside <code>pickle.loads</code> itself, so checking the resulting dictionary afterwards comes too late. Refuse untrusted pickle data before deserialization.</li>
     <li><strong>JSON</strong> decodes into ordinary data only: dicts, lists, strings, numbers, <code>True</code>, <code>False</code> and <code>None</code>. Decoding can still consume substantial time and memory on a huge input, so <strong>limit the message size before parsing</strong>, and apply a <strong>schema</strong> after parsing.</li>
   </ul>
-  <p>Meridian's schema for this lesson assumes a bounded synthetic message with unique field names:</p>
+  <p>Meridian's schema for this lesson assumes a bounded made-up message with unique field names:</p>
   <ul>
     <li>Exactly two fields, <code>branch</code> and <code>copies</code>. A missing field or an extra field fails.</li>
     <li><code>branch</code> must be one of the approved names.</li>
@@ -69,8 +69,8 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     </div>
     <div class="q">
       <p><code>value = json.loads("true")</code>. What does <code>isinstance(value, int)</code> return?</p>
-      <span class="opt"><code>False</code>, because <code>True</code> is a Boolean</span>
       <span class="opt"><code>True</code>, because <code>bool</code> is a subclass of <code>int</code></span>
+      <span class="opt"><code>False</code>, because <code>True</code> is a Boolean</span>
       <span class="opt"><code>TypeError</code></span>
       
     </div>
@@ -101,15 +101,15 @@ finally:
     <div class="q">
       <p>Why does the O'Hill record with <code>copies</code> equal to 0 pass <code>valid</code>?</p>
       <span class="opt">0 is falsy, so the range check is skipped</span>
-      <span class="opt">The apostrophe is removed by <code>json.loads</code></span>
       <span class="opt"><code>type(0) is int</code> is <code>True</code> and <code>0 &lt;= 0 &lt;= 9</code>, so every condition holds</span>
+      <span class="opt">The apostrophe is removed by <code>json.loads</code></span>
       
     </div>
     <div class="q">
       <p>Suppose <code>valid</code> used <code>isinstance(row["copies"], int)</code> instead of <code>type(...) is int</code>. What would the query print?</p>
       <span class="opt"><code>[("O'Hill", 0)]</code>, unchanged</span>
-      <span class="opt"><code>[('Bay', 1), ("O'Hill", 0)]</code>: <code>True</code> passes and SQLite stores it as 1</span>
       <span class="opt">A <code>TypeError</code> during the insert</span>
+      <span class="opt"><code>[('Bay', 1), ("O'Hill", 0)]</code></span>
       
     </div>
   <h2>3 · Identify each protection</h2>
@@ -122,15 +122,15 @@ finally:
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>A branch name contains an apostrophe. How should it enter the <code>INSERT</code>?</p>
+      <span class="opt">Bind it as a parameter with a <code>?</code> placeholder</span>
       <span class="opt">Build the SQL with an f-string and double the apostrophe</span>
       <span class="opt">Remove the apostrophe before inserting</span>
-      <span class="opt">Bind it as a parameter with a <code>?</code> placeholder</span>
       
     </div>
     <div class="q">
       <p>In <code>valid({"branch": "Bay"})</code>, why is there no <code>KeyError</code> for <code>copies</code>?</p>
-      <span class="opt"><code>and</code> stops at the first false condition, the field-set check, so <code>row["copies"]</code> is never read</span>
       <span class="opt"><code>type(row) is dict</code> catches the missing key</span>
+      <span class="opt"><code>and</code> stops at the first false condition, the field-set check</span>
       <span class="opt"><code>set(row)</code> adds the missing key with value <code>None</code></span>
       
     </div>

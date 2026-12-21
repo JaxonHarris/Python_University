@@ -102,16 +102,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>What type of control checks the branch before a notice is displayed?</p>
-      <span class="opt" data-correct="1">Preventive</span>
       <span class="opt">Detective</span>
       <span class="opt">Corrective</span>
+      <span class="opt" data-correct="1">Preventive</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>A weekly sample finds a wrong answer that visitors already saw. What kind of control found it?</p>
+      <span class="opt" data-correct="1">Detective</span>
       <span class="opt">Preventive</span>
       <span class="opt">Corrective</span>
-      <span class="opt" data-correct="1">Detective</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Find gaps in the map</h2>
@@ -143,13 +143,13 @@ print(sorted(mentioned - owners.keys()))</pre>
   <h2>3 · Turn a promise into a check</h2>
   <p>"We protect visitor data" is a promise, not a check. A checkable version names a behavior: <strong>only approved fields leave the service in the reporting export</strong>. Then a test supplies an extra field that must not leave, and verifies the result.</p>
   <p>Here is one way to write it. The approved fields are <code>APPROVED = {"topic", "branch", "route"}</code>, and the export keeps only those keys: <code>{k: request[k] for k in sorted(APPROVED) if k in request}</code>. The test request also carries an invented <code>"card_token": "T-0000"</code>. Two checks follow: <code>set(row) &lt;= APPROVED</code> asks whether every exported key is approved, and <code>"card_token" in row</code> asks whether the token leaked. Predict both values before you read on.</p>
-  <p>The first is <code>True</code> and the second is <code>False</code>: <code>&lt;=</code> between sets is a subset test, and the token was supplied but did not leave. In a scratch file, write the export and both checks, and run them to confirm. A test like this gives a reviewer something to inspect. The control record should still say <strong>who</strong> inspects failures (the data owner), <strong>what</strong> the reviewer sees (the test's name, input and result) and <strong>when</strong> a failure must stop any expansion of the trial (whenever it fails on the proposed version).</p>
+  <p>The first is <code>True</code> and the second is <code>False</code>: <code>&lt;=</code> between sets is a subset test, and the token was supplied but did not leave. In a scratch file, write the export and both checks, and run them to confirm. A test like this gives a reviewer something to inspect. The control record should still say three things: <strong>who</strong> inspects failures (the data owner), <strong>what</strong> the reviewer sees (the test's name, input and result) and <strong>when</strong> a failure must stop any expansion of the trial (whenever it fails on the proposed version).</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>In your scratch file, add <code>"card_token"</code> to <code>APPROVED</code>. What do the two checks print?</p>
+      <span class="opt" data-correct="1"><code>True True</code></span>
       <span class="opt"><code>True False</code></span>
       <span class="opt"><code>False True</code></span>
-      <span class="opt" data-correct="1"><code>True True</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: at least one, or all?</h2>
@@ -167,11 +167,11 @@ for controls in [{"scope_test", "date_test"}, {"date_test", "field_test"}, set()
   <p>Now add <code>"date_test": "desk"</code> to <code>owners</code>, and predict the first line again.</p>
   <h2>5 · Risks and controls on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="Correct scope can&#x27;t guarantee accurate source content.">
       <p>A notice passed every scope check, but the time printed on it is wrong. What does this illustrate?</p>
       <span class="opt">A missing preventive control</span>
+      <span class="opt" data-correct="1">Residual risk</span>
       <span class="opt">A control without an owner</span>
-      <span class="opt" data-correct="1">Residual risk: correct scope can't guarantee accurate source content</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -289,6 +289,10 @@ for controls in [{"scope_test", "date_test"}, {"date_test", "field_test"}, set()
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

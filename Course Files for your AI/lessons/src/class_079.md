@@ -43,13 +43,14 @@ Two more methods act on a paused generator:
 `g` was just created from a generator function that starts with `value = yield 0`. What does `g.send(4)` do?
 - Runs to the first `yield`, stores 4 in `value`, and returns 0
 - Returns 4
-* Raises `TypeError`: no `yield` is paused yet to receive the 4
+* Raises `TypeError`
+? No `yield` is paused yet to receive the 4.
 ```
 
 ```quiz
 A primed generator is paused at `amount = yield total`, with `total` equal to 5. The caller runs `g.send(2)`. What is assigned to `amount`, and when?
-- 5, as soon as `yield total` ran
 * 2, when `send` resumes the generator
+- 5, as soon as `yield total` ran
 - `None`, because `send` only works with `next`
 ```
 
@@ -100,15 +101,15 @@ Notice that `desk` never touches the integers. While delegation is active, `yiel
 ```quiz
 What does `g.throw(ValueError("reset"))` return in the trace above?
 - The `ValueError` object
-- `3`, the total before the reset
 * `0`, the value `counter` yields after handling the exception
+- `3`, the total before the reset
 ```
 
 ```quiz
 When `counter` executes `return total`, where does the `2` go?
-* It becomes the value of `yield from counter()`, so `final` is `2`
 - The caller's `send(None)` returns `2` directly
 - It's lost: a generator's return value is always ignored
+* It becomes the value of `yield from counter()`, so `final` is `2`
 ```
 
 ## 3 · Follow a different ending
@@ -123,16 +124,17 @@ Cleanup code must accept that ending. If a generator **yields** while it's being
 
 ```quiz
 A fresh `desk` is primed, sent `3`, then closed. Which of these appears?
-- `('final', 3)` and then `counter closed`
 * `counter closed` only
+- `('final', 3)` and then `counter closed`
 - Nothing: `close` skips `finally` blocks
 ```
 
 ```quiz
 A generator's `finally` block contains `yield "bye"`. What happens when the paused generator is closed?
 - `close()` returns `"bye"`
+* `close()` raises `RuntimeError`
 - The `yield` is skipped and the generator closes quietly
-* `close()` raises `RuntimeError`, because the generator ignored `GeneratorExit`
+? The generator ignored `GeneratorExit`.
 ```
 
 ## 4 · Worked example: one shift, two counts
@@ -188,8 +190,8 @@ Now change the list to `[3, None, None]` and predict every line before you run i
 ```quiz
 In the desk contract, why does `next(g)` on a primed generator finish the count?
 - `next` always closes a generator
-* `next(g)` is the same as `g.send(None)`, and `None` is this contract's finish signal
 - `next` skips the `yield` and runs `return`
+* `next(g)` is the same as `g.send(None)`, and `None` is this contract's finish signal
 ```
 
 | Call | What it does at the pause | What it returns |

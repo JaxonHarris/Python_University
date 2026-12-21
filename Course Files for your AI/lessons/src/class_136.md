@@ -37,15 +37,16 @@ Authority comes in three levels in this exercise:
 ```quiz
 A visitor accepted review two minutes ago and the case is in the queue. What does that establish?
 - A reviewer has confirmed the route
-* A request is waiting; nobody has examined the case yet
 - The routing rule will be changed
+* A request is waiting
+? Nobody has examined the case yet.
 ```
 
 ```quiz
 A desk reviewer finds that "where is Bay" should go to L, not H. What may they change?
+* This case's final page, from H to L
 - The routing rule, so future visitors get L
 - Nothing: only the service lead may change a route
-* This case's final page, from H to L
 ```
 
 ## 2 · Preserve the first choice

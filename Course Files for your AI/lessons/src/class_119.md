@@ -38,9 +38,9 @@ A rule that permits nothing is different from a missing rule. A defined purpose 
 
 ```quiz
 Staffing requires `{"branch", "visits"}` and permits those two plus `"shift"`. What is `required <= permitted`?
-* `True`: every required field is also permitted
 - `False`, because the permitted set is larger
 - `{"shift"}`, the field that differs
+* `True`: every required field is also permitted
 ```
 
 ```quiz
@@ -70,16 +70,17 @@ Removing shift from `observed` changes neither result: shift was never required,
 
 ```quiz
 With the same sets, what is `sorted(observed - required)`?
-* `['shift', 'token']`: it flags the permitted shift as well as the token
 - `['token']`
+* `['shift', 'token']`
 - `['visits']`
+? It flags the permitted shift as well as the token.
 ```
 
 ```quiz
 The copy carries the optional permitted field `"shift"`. Does it appear among the extra fields?
-* No: `observed - permitted` removes every permitted field, optional or not
 - Yes, because the task doesn't require it
 - Only when `"token"` is also present
+* No: `observed - permitted` removes every permitted field, optional or not
 ```
 
 ## 3 · Challenge a clean result
@@ -92,9 +93,10 @@ Then consider the consequences of silently dropping every unrecognized branch fr
 
 ```quiz
 A field named `branch` holds staff notes. Why does `observed - permitted` still come out empty?
-* It compares field names only; a separate value rule has to inspect the content
+* It compares field names only
 - Sets ignore strings longer than one word
 - `permitted` contains every possible field
+? A separate value rule has to inspect the content.
 ```
 
 ## 4 · Worked example: review several purposes
@@ -139,8 +141,8 @@ Now change the diagnosis rule so that it **requires** `"visits"` without permitt
 
 ```quiz
 A rule requires `{"branch", "visits"}` but permits only `{"branch"}`. What is the right response?
-* Pause and resolve the inconsistent rule with its owner; no transfer can satisfy it
 - Send visits anyway, because it is required
+* Pause and resolve the inconsistent rule with its owner; no transfer can satisfy it
 - Drop visits from the copy, because it isn't permitted
 ```
 

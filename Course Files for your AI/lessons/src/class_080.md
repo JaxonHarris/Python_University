@@ -42,16 +42,16 @@ To fix a setting ahead of time, you have three tools. A **closure** keeps a valu
 
 ```quiz
 What group keys does `groupby` produce for the consecutive records `E, E, W, E`, without sorting?
-- `E, W`
 * `E, W, E`
+- `E, W`
 - `E, E, W, E`
 ```
 
 ```quiz
 `f = partial(adjust, 0)`, where `adjust(offset, branch, count)` takes three arguments. `starmap(f, [("B", 3)])` makes which call?
 - `adjust(0, ("B", 3))`
-- `adjust("B", 3, 0)`
 * `adjust(0, "B", 3)`
+- `adjust("B", 3, 0)`
 ```
 
 ## 2 · Read the run report
@@ -85,15 +85,15 @@ The last line prints `[]`. `rows` is a `starmap` iterator, and `groupby` already
 
 ```quiz
 For the numbers `3, 1, 4`, what do `list(accumulate(nums))` and `reduce(add, nums, 0)` give?
-* `[3, 4, 8]` and `8`
 - `[3, 4, 8]` and `[0, 3, 4, 8]`
 - `8` and `[3, 4, 8]`
+* `[3, 4, 8]` and `8`
 ```
 
 ```quiz
 In the code above, why does `print(list(rows))` show `[]`?
-- `starmap` skips rows whose offset is 0
 * `rows` is a one-pass iterator, and `groupby` already consumed every row
+- `starmap` skips rows whose offset is 0
 - `groupby` deletes items from `first` and `second`
 ```
 
@@ -112,15 +112,17 @@ Now trace the same records after `sorted(rows, key=itemgetter(0))`. Sorting brin
 ```quiz
 `saved = list(groupby("AABA"))`. What does `[list(g) for k, g in saved]` give?
 - `[['A', 'A'], ['B'], ['A']]`
+* `[[], [], []]`
 - `[['A', 'A', 'A'], ['B']]`
-* `[[], [], []]`: the outer iterator moved past every group before it was read
+? The outer iterator moved past every group before it was read.
 ```
 
 ```quiz
 The supervisor needs chronological runs of deliveries. Why would sorting by branch be a mistake?
 - `groupby` raises an error on sorted input
-* Sorting merges separated runs of the same branch, so the run boundaries are lost
 - Sorting changes the copy counts
+* Sorting merges separated runs of the same branch
+? The run boundaries are lost.
 ```
 
 ## 4 · Worked example: runs, branch totals and a saved-group trap
@@ -173,9 +175,9 @@ Now move `("W", 5)` to the end of the list and predict the `runs` and `sorted` l
 
 ```quiz
 How many chronological groups and how many distinct branches are there in the keys `A, B, A`?
+* 3 groups and 2 branches
 - 2 groups and 2 branches
 - 3 groups and 3 branches
-* 3 groups and 2 branches
 ```
 
 | Tool | Gives you | Watch out for |

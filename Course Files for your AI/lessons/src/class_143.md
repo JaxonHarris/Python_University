@@ -37,16 +37,16 @@ That signed difference is the **headroom**. A positive number means spare minute
 
 ```quiz
 The desk makes 60 offers and one third are accepted. How many cases enter the workload estimate?
-- 60: every offer is a case
 * 20: offers times the acceptance fraction
+- 60: every offer is a case
 - 180: offers divided by the fraction
 ```
 
 ```quiz
 What does a headroom of exactly zero mean?
 - The plan has room for a few extra cases
-- The desk is short by one case
 * Every available minute is committed, with no margin for unexpected work
+- The desk is short by one case
 ```
 
 ## 2 · Change just one assumption
@@ -71,15 +71,16 @@ At half uptake, 40 cases need 200 minutes plus the fixed 40, so the first row is
 ```quiz
 What does `80 * Fraction(2, 3)` print?
 - `53`
-* `160/3`
 - `53.333333333333336`
+* `160/3`
 ```
 
 ```quiz
 Thirty cases take six minutes each, plus 20 fixed minutes, with 190 minutes available. What is the headroom?
-* -10 minutes: the plan needs 200
+* -10 minutes
 - 10 minutes spare
 - 170 minutes spare
+? The plan needs 200.
 ```
 
 ## 3 · Diagnose: find the boundary
@@ -93,15 +94,15 @@ Handling time matters as much as uptake. If the average case takes six minutes i
 ```quiz
 With 260 minutes for cases and six minutes per case, how many whole cases fit?
 - 52
-- 44
 * 43
+- 44
 ```
 
 ```quiz
 A colleague counts all 80 offers as cases at five minutes each. What headroom does that plan report?
 - 60
-* -140
 - 0
+* -140
 ```
 
 ## 4 · Worked example: a sensitivity table
@@ -145,8 +146,8 @@ Now add `Fraction(13, 20)` to the shares and predict its two rows before you run
 
 ```quiz
 The weekly headroom is positive. Why could visitors still wait?
-- Because `Fraction` rounds the minutes down
 * Because demand can arrive in bursts when fewer staff are on duty, and a weekly sum hides timing
+- Because `Fraction` rounds the minutes down
 - Because positive headroom means the plan is over capacity
 ```
 

@@ -45,10 +45,10 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   
   <h2>0 · The scenario: a subtotal at closing</h2>
   <p>A librarian wants the total number of books in the first two requests of a queue with quantities 3, 5 and 9. A <strong>prefix</strong> is the first part of a sequence. Which item sits at the end of a prefix of length two? What should an empty prefix contribute?</p>
-  <p>The prefix of length two is 3 and 5, so it ends at index <strong>1</strong>, one less than its length, and its total is 8. An empty prefix contributes 0. Today you'll trace a function that calls <strong>itself</strong>, show why it stops, and compare its memory use with a loop. Use only short lists for this exercise.</p>
+  <p>The prefix of length two is 3 and 5, so it ends at index <strong>1</strong>, one less than its length, and its total is 8. An empty prefix contributes 0. Today you'll trace a function that calls <strong>itself</strong>. That's called <strong>recursion</strong>, and such a function is a <strong>recursive function</strong>. You'll show why it stops, and compare its memory use with a loop. Use only short lists for this exercise.</p>
   <h2>1 · Make the question smaller</h2>
   <p>To total the first three quantities, ask for the total of the first two and add the third. To total the first two, ask for the first one and add the second. Eventually you ask for zero quantities, and their sum is zero. That directly solvable case is called the <strong>base case</strong>.</p>
-  <p>The second ingredient is <strong>progress</strong>: each recursive call must move closer to the base case. For this function the agreement is that <code>n</code> is an integer from 0 to the length of the list, inclusive. Every call uses the same list; only the number of entries under consideration changes.</p>
+  <p>The second ingredient is <strong>progress</strong>: each recursive call must move closer to the base case. For this function, <code>n</code> must be a whole number from 0 up to the length of the list (including both ends). Every call uses the same list; only the number of entries under consideration changes.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>A prefix of length 3 of <code>[3, 5, 9]</code> ends at which index?</p>
@@ -59,8 +59,8 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     </div>
     <div class="q">
       <p>What is the total of a prefix of length 0?</p>
-      <span class="opt">0, the base case</span>
       <span class="opt">3, the first value</span>
+      <span class="opt">0, the base case</span>
       <span class="opt">It can't be computed</span>
       
     </div>
@@ -78,9 +78,9 @@ print(prefix_total(books, 3))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>In <code>prefix_total(books, 3)</code>, which call returns first?</p>
-      <span class="opt">The call with <code>n</code> equal to 0</span>
       <span class="opt">The call with <code>n</code> equal to 3</span>
       <span class="opt">The call with <code>n</code> equal to 1</span>
+      <span class="opt">The call with <code>n</code> equal to 0</span>
       
     </div>
     <div class="q">
@@ -104,16 +104,16 @@ print(trace(2))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What would <code>print(trace(0))</code> show?</p>
-      <span class="opt"><code>enter 0</code>, then <code>0</code></span>
       <span class="opt">Nothing at all</span>
+      <span class="opt"><code>enter 0</code>, then <code>0</code></span>
       <span class="opt"><code>enter 0</code>, <code>leave 0</code>, then <code>0</code></span>
       
     </div>
     <div class="q">
       <p>What happens if the recursive line calls <code>trace(n)</code> instead of <code>trace(n - 1)</code>?</p>
-      <span class="opt">No call reaches the base case, so Python raises <code>RecursionError</code></span>
       <span class="opt">It prints <code>enter 2</code> once and stops</span>
       <span class="opt">It returns 0 at once</span>
+      <span class="opt">No call reaches the base case</span>
       
     </div>
   <h2>4 · Worked example: watch the chain grow and shrink</h2>

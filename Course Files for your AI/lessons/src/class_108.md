@@ -43,8 +43,8 @@ The breaker is closed. Three lookups in a row report failure, success, failure. 
 
 ```quiz
 A visitor arrives while the breaker is open and the call is skipped. How does the visitor indicator count that request?
-* As a bad request: the visitor asked and got no usable answer
 - It leaves the request out, because no call was made
+* As a bad request: the visitor asked and got no usable answer
 - As a good request, because the breaker protected the reader
 ```
 
@@ -83,16 +83,17 @@ This sequential simulation assumes callers cannot read the old state simultaneou
 
 ```quiz
 Why does the third arrival, also at tick 10, print `skip`?
-* The second arrival already changed the state to `HALF_OPEN`, reserving the probe
 - Tick 10 is still before the expiry
 - `admit` admits only one request per tick
+* The second arrival already changed the state to `HALF_OPEN`, reserving the probe
 ```
 
 ```quiz
 If the loop called `admit(State.OPEN, now, 10)` each time instead of passing the stored `state`, what would the two arrivals at 10 print?
-* `probe` both times: neither call sees the reservation
+* `probe` both times
 - `probe`, then `skip`
 - `skip` both times
+? Neither call sees the reservation.
 ```
 
 ## 3 · Trace the failure path
@@ -103,16 +104,16 @@ On paper the probe fails at time 12. Set the cooldown to five ticks. List the ne
 
 ```quiz
 A probe fails at tick 12 and the cooldown is five ticks. What happens to arrivals at 16 and 17?
-* 16 is skipped and 17 becomes the probe
 - Both are skipped, because the failure added a second cooldown
+* 16 is skipped and 17 becomes the probe
 - 16 becomes the probe, because four ticks have passed
 ```
 
 ```quiz
 The breaker opens at tick 4 for five ticks. An idle arrival at 8 is skipped. When is the earliest probe?
-* Tick 9: the skip leaves the original expiry in place
 - Tick 13: the skip restarts the five ticks
 - Tick 8: an idle reader may take the call
+* Tick 9: the skip leaves the original expiry in place
 ```
 
 ## 4 · Worked example: does a skip restart the timer?
@@ -160,9 +161,10 @@ Now change both calls to `range(10, 17, 6)`, which gives arrivals at 10 and 16 o
 
 ```quiz
 What prevents two arrivals in a row at the expiry from both becoming probes?
-* The first admission changes the state to half-open, so the second sees the outstanding probe
+* The first admission changes the state to half-open
 - The cooldown restarts after the first arrival
 - Probes are retried until one succeeds
+? The second sees the outstanding probe.
 ```
 
 | State | Arrival | Outcome of the call |

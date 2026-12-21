@@ -38,16 +38,17 @@ A good request gives the function's contract, the Python version, the approved e
 
 ```quiz
 You need to know which modules call the copy-count validator in a project you've never seen. Which tool fits best?
-* A read-only retrieval assistant, checked against the actual source
 - An agent with write access to the repository
+* A read-only retrieval assistant, checked against the actual source
 - No tool: guess from the file names
 ```
 
 ```quiz
 Which of these belongs in a prompt about Meridian's validator?
-* The contract: exact integers from 0 through 9
 - A patron's borrowing record, to make the example realistic
 - The repository's deploy credentials
+* The contract
+? Exact integers from 0 through 9.
 ```
 
 ## 2 · Check a proposed change
@@ -65,7 +66,7 @@ for value, expected in cases:
 
 The loop prints only disagreements, so two lines appear: `0 True` and `True False`. Zero fails because `0 < 0` is `False`: the proposal wrote `<` where the contract says "from zero." The boolean is the surprising one. `bool` is a **subclass** of `int`, so `isinstance(True, int)` is `True`, and `True` equals `1`, so `0 < True <= 9` is also `True`. The proposal accepts `True` as a copy count, and the contract says it shouldn't.
 
-A plausible explanation from the assistant can't outweigh either counterexample. Check the documented relationship between `bool` and `int` yourself, and use independent tests with exact expected results, including cases the assistant never tried.
+A believable explanation from the assistant can't outweigh either counterexample. Check the documented relationship between `bool` and `int` yourself, and use independent tests with exact expected results, including cases the assistant never tried.
 
 **Predict.**
 
@@ -78,8 +79,8 @@ What does `isinstance(False, int)` return?
 
 ```quiz
 What would `proposal(False)` return?
-* `False`, because `0 < False` is `False`
 - `True`, because `False` is an `int`
+* `False`, because `0 < False` is `False`
 - It raises `TypeError`
 ```
 
@@ -93,16 +94,17 @@ Then compare costs honestly. Time saved drafting has to be weighed against time 
 
 ```quiz
 A generated patch calls a function you've never seen, and it passes only the tests the assistant wrote. What should you check first?
-* That the function exists in the official documentation for the supported version
 - That the assistant sounded confident
 - That the patch is shorter than the original
+* That the function exists in the official documentation for the supported version
 ```
 
 ```quiz
 Why do tests written from the contract carry more weight than tests the assistant wrote?
-* They're independent: they can catch cases the assistant never considered
+* They're independent
 - They run faster
 - The assistant's tests can't use `assertEqual`
+? They can catch cases the assistant never considered.
 ```
 
 ## 4 · Worked example: one subTest per boundary
@@ -150,7 +152,7 @@ FixedCount tests run: 1 failures: 0
 
 One test method ran for each class, but the proposal produced **two** failures, one per failing `subTest`. Without `subTest`, the first failed assertion would end the method, and you'd never see the boolean case. `type(value) is int` rejects `True`, because the type of `True` is exactly `bool`. The extra cases, `-1`, `3.0` and `"3"`, came from the contract, not from the assistant, and both candidates handle them. `assertIs` insists on the actual objects `True` and `False`, so a function returning `1` would fail too.
 
-**Make a review record.** Write the tool and source provenance, the approved scope, the observed failures, the required correction, the retest plan and the human decision owner. Keep the rationale short, and don't copy sensitive inputs into it. Under Meridian policy, a maintainer must approve any commit and a release lead must approve deployment. Stop for review when the scope expands or licensing remains unresolved. The tool never owns the decision.
+**Make a review record.** Write the tool and source provenance, the approved scope, the observed failures, the required correction, the retest plan and the human decision owner. Keep the reason short, and don't copy sensitive inputs into it. Under Meridian policy, a maintainer must approve any commit and a release lead must approve deployment. Stop for review when the scope expands or licensing remains unresolved. The tool never owns the decision.
 
 ## 5 · AI-assisted review on one card
 
@@ -158,8 +160,8 @@ One test method ran for each class, but the proposal produced **two** failures, 
 
 ```quiz
 The corrected function passes every boundary test. Who is responsible for the change that gets committed?
-* The human maintainer who approves it
 - The AI tool that wrote it
+* The human maintainer who approves it
 - Nobody, because the tests passed
 ```
 

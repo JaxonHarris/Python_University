@@ -25,8 +25,8 @@ so the right side is skipped, no error. Both answers must name the operator that
 skips the right-hand side.
 **Q6** `n = -3` → "negative"; `n = 0` → "zero"; `n = 8` → "small positive";
 `n = 7` → "small positive". (One quarter point per case.)
-**Q7** Use `if len(password) >= 8:`. A single equals sign is invalid here.
-Equality alone excludes longer passwords, so give partial credit for that fix.
+**Q7** Use `if age >= 18:`. A single equals sign is invalid here.
+Equality alone excludes anyone older than 18, so give partial credit for that fix.
 **Q8** `"an" in "banana"` → `True` ("an" is a substring). `"z" not in "banana"` → `True`.
 `in` / `not in` are membership tests that return a **bool** (substring for strings,
 element for lists).

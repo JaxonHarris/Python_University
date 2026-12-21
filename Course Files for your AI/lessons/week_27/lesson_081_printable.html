@@ -58,15 +58,15 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <div class="q">
       <p>A function decorated with <code>@lru_cache(maxsize=2)</code> is called as <code>label(["A", "B"])</code>. What happens?</p>
       <span class="opt">The list is converted to a tuple and cached</span>
-      <span class="opt"><code>TypeError</code>: a list is unhashable, so it can't be part of the key</span>
       <span class="opt">The call works but is never cached</span>
+      <span class="opt"><code>TypeError</code></span>
       
     </div>
     <div class="q">
       <p><code>record_checkout(code)</code> writes one line to the desk log and is decorated with <code>@cache</code>. It is called twice with <code>"M7"</code>. How many log lines appear?</p>
+      <span class="opt">One: the second call is a hit, so the body doesn't run</span>
       <span class="opt">Two, one per call</span>
       <span class="opt">None: cached functions never run</span>
-      <span class="opt">One: the second call is a hit, so the body doesn't run</span>
       
     </div>
   <h2>2 · Follow two available slots</h2>
@@ -125,8 +125,8 @@ print(label.cache_info().currsize)</pre>
     <div class="q">
       <p>A branch keeps ID <code>A</code> but is renamed in a new catalog revision. Which cache key prevents a stale label?</p>
       <span class="opt"><code>(code,)</code>, with the cache made larger</span>
+      <span class="opt"><code>(code, revision)</code></span>
       <span class="opt"><code>(code,)</code>, with <code>@cache</code> instead of <code>@lru_cache</code></span>
-      <span class="opt"><code>(code, revision)</code>, so the new revision is a different key</span>
       
     </div>
   <h2>4 · Worked example: capacity, freshness and a cached iterator</h2>
@@ -170,7 +170,7 @@ except TypeError as err:
       <div> </div>
       
     </div>
-  <p>With one slot, every request replaces the previous key, so nothing is ever a hit. With no limit (<code>maxsize=None</code> behaves like <code>@cache</code>), the repeated A and B are both hits, but the cache keeps all three keys. After the rename, <code>stale("A")</code> is a hit that returns the <strong>old</strong> name, while <code>fresh("A", 2)</code> is a new key and reads the catalog again; the old revision's entry is still there, so the size is 2. The cached iterator is empty for its second reader. The list argument fails before the body runs.</p>
+  <p>With one slot, every request replaces the previous key, so nothing is ever a hit. With no limit (<code>maxsize=None</code> behaves like <code>@cache</code>), the repeated A and B are both hits, but the cache keeps all three keys. After the rename, <code>stale("A")</code> is a hit that returns the <strong>old</strong> name, while <code>fresh("A", 2)</code> is a new key and reads the catalog again. The old revision's entry is still there, so the size is 2. The cached iterator is empty for its second reader. The list argument fails before the body runs.</p>
   <p>Now change <code>maxsize</code> in <code>stale</code> to <code>0</code> and predict the second <code>stale("A")</code> before you run it.</p>
   <h2>5 · Caching on one card</h2>
   <p><strong>Predict.</strong></p>

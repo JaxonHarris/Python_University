@@ -44,7 +44,7 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   
   
   <h2>0 · The scenario: one branch, two readers</h2>
-  <p>Recall the Pack 31 sign: with a free count of zero, it shows <strong>full</strong>. Now Meridian adds a new reader that sends two fields, <code>capacity</code> and <code>held</code>, instead of <code>free</code>. Feed that record to the old sign code, and <code>row["free"]</code> raises <code>KeyError</code>; feed it to code that tests <code>row.get("free")</code>, and the missing count comes back as <code>None</code>, which is falsy just like zero, so a branch with free desks shows <em>full</em>.</p>
+  <p>Recall the Pack 31 sign: with a free count of zero, it shows <strong>full</strong>. Now Meridian adds a new reader that sends two fields, <code>capacity</code> and <code>held</code>, instead of <code>free</code>. Feed that record to the old sign code, and <code>row["free"]</code> raises <code>KeyError</code>; feed it to code that tests <code>row.get("free")</code>, and the missing count comes back as <code>None</code>. <code>None</code> is falsy just like zero, so a branch with free desks shows <em>full</em>.</p>
   <p>Today you'll route each record to the parser it was written for, and reject a record whose version you don't support, without guessing a count.</p>
   <h2>1 · Write down the agreement</h2>
   <p>A <strong>contract</strong> describes field names, allowed values, units and failure behaviour. Here are the two versions:</p>
@@ -102,8 +102,8 @@ for row in rows:
     <div class="q">
       <p>Why is <code>if row.get("free"):</code> insufficient for a required count?</p>
       <span class="opt"><code>get</code> raises <code>KeyError</code> for a missing field</span>
-      <span class="opt">Zero and absence both fail a truth test, so a full branch looks like a missing count</span>
       <span class="opt">It accepts <code>0</code> but rejects <code>None</code></span>
+      <span class="opt">Zero and absence both fail a truth test</span>
       
     </div>
   <h2>3 · Trace the failure path</h2>
@@ -117,9 +117,9 @@ for row in rows:
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What does <code>required({"version": 3, "free": 1})</code> do?</p>
+      <span class="opt">Raises <code>unsupported version</code></span>
       <span class="opt">Returns <code>("free",)</code>, because the row has <code>free</code></span>
       <span class="opt">Raises <code>missing or invalid tag</code></span>
-      <span class="opt">Raises <code>unsupported version</code></span>
       
     </div>
     <div class="q">

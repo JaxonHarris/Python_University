@@ -82,15 +82,15 @@ asyncio.run(main())</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What does <code>lookup("WEST")</code> do on its own, without <code>await</code> or <code>create_task</code>?</p>
+      <span class="opt">Returns a coroutine object</span>
       <span class="opt">Runs the body at once and returns <code>"west"</code></span>
-      <span class="opt">Returns a coroutine object; the body has not started</span>
       <span class="opt">Schedules the body to run on the next pass of the loop</span>
       
     </div>
     <div class="q">
       <p>One task runs a pure Python loop for two seconds with no <code>await</code> inside. What happens to the other tasks on the same loop?</p>
-      <span class="opt">They wait: the loop can switch only when the running task gives way</span>
       <span class="opt">They run in parallel on other cores</span>
+      <span class="opt">They wait</span>
       <span class="opt">The loop pauses the long task every few milliseconds to share time</span>
       
     </div>
@@ -114,15 +114,15 @@ asyncio.run(main())</pre>
     <div class="q">
       <p>Three tasks are passed to <code>gather</code> and finish in reverse order. How are the results arranged?</p>
       <span class="opt">In finishing order: the last argument's result first</span>
-      <span class="opt">In argument order, whatever order the tasks finished in</span>
       <span class="opt">In an arbitrary order, so sort them before use</span>
+      <span class="opt">In argument order, whatever order the tasks finished in</span>
       
     </div>
     <div class="q">
       <p>With <code>Semaphore(2)</code> and the three tasks above, how many tasks can be inside <code>async with gate:</code> at the same moment?</p>
+      <span class="opt">Two; the third waits at <code>async with</code> for a permit</span>
       <span class="opt">Three: the semaphore only limits how many tasks are created</span>
       <span class="opt">One: a semaphore is a lock</span>
-      <span class="opt">Two; the third waits at <code>async with</code> for a permit</span>
       
     </div>
   <h2>3 · Separate three limits</h2>
@@ -223,9 +223,9 @@ asyncio.run(main())</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>With <code>return_exceptions=True</code>, one of five branches raises <code>LookupError</code>. What does <code>gather</code> return?</p>
+      <span class="opt">A list of five items, with the exception object in the failing branch's position</span>
       <span class="opt">A list of the four successful results</span>
       <span class="opt">Nothing: it raises the <code>LookupError</code></span>
-      <span class="opt">A list of five items, with the exception object in the failing branch's position</span>
       
     </div>
   <table>

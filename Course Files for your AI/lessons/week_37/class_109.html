@@ -85,7 +85,7 @@
   <h2>0 · The scenario: a reply goes missing</h2>
   <p>A worker reserves a book for a visitor at the desk. The reply disappears before the desk receives it. The desk can't tell whether the reservation happened, so it sends the request again.</p>
   <p>In the last pack, a second branch lookup was acceptable because a lookup only reads: repeating it changes nothing in the catalog. A reservation is a <strong>write</strong>. It takes one copy out of stock. If the worker blindly repeated it, one visitor could hold two copies, and the next visitor could find the shelf empty for no reason.</p>
-  <p>Meridian Library is moving from read-only lookups to synthetic reservation commands. Today you'll classify each incoming command as <strong>new</strong>, <strong>replayed</strong> or <strong>conflicting</strong>, and decide what the worker should do with each.</p>
+  <p>Meridian Library is moving from read-only lookups to made-up reservation commands. Today you'll classify each incoming command as <strong>new</strong>, <strong>replayed</strong> or <strong>conflicting</strong>, and decide what the worker should do with each.</p>
   <h2>1 · Identify the intention</h2>
   <p>An operation is <strong>idempotent</strong> when repeating it has the same intended effect as applying it once. For a reservation, a second delivery of the same command should consume no additional stock. Meridian also wants the original result back on each replay, so the desk sees the same answer it would have seen the first time.</p>
   <p>To recognize a repeat, the worker needs something that names the <strong>intended action</strong>, not just its details. Give each intended action a new <strong>operation key</strong> before the first send, and reuse that key on every retry of that action.</p>
@@ -98,16 +98,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>A desk loses the reply to its request for Iris and sends the request again. Which key should the retry carry?</p>
-      <span class="opt" data-correct="1">The same key as the first attempt, so the worker can recognize the repeat</span>
       <span class="opt">A fresh key, because it is a new attempt</span>
+      <span class="opt" data-correct="1">The same key as the first attempt, so the worker can recognize the repeat</span>
       <span class="opt">A key built from the book code, so every Iris request matches</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Two visitors deliberately reserve Iris at the same branch, one minute apart. Should their requests share a key?</p>
-      <span class="opt" data-correct="1">No: they are two intended actions, even though the details match</span>
       <span class="opt">Yes: identical details mean an identical command</span>
       <span class="opt">Only if the first request succeeded</span>
+      <span class="opt" data-correct="1">No: they are two intended actions, even though the details match</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Trace a receipt lookup</h2>
@@ -137,8 +137,8 @@ for pair in [("R1", "Iris"), ("R2", "Iris"), ("R1", "Elm")]:
     </div>
     <div class="q" data-q="q=4">
       <p>After the loop runs, how many entries does <code>receipts</code> hold?</p>
-      <span class="opt" data-correct="1">One: classifying a request never writes to the ledger</span>
       <span class="opt">Two: R2 was added as new work</span>
+      <span class="opt" data-correct="1">One: classifying a request never writes to the ledger</span>
       <span class="opt">Three: one per request</span>
       <div class="feedback"></div>
     </div>
@@ -150,9 +150,9 @@ for pair in [("R1", "Iris"), ("R2", "Iris"), ("R1", "Elm")]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>A delayed copy of R3 arrives after Elm is restocked. What should the worker answer?</p>
-      <span class="opt" data-correct="1"><code>unavailable</code>, the stored outcome, with no change to stock</span>
       <span class="opt"><code>reserved</code>, because a copy is now available</span>
       <span class="opt"><code>conflict</code>, because the stock changed</span>
+      <span class="opt" data-correct="1"><code>unavailable</code>, the stored outcome, with no change to stock</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: classify first, then act</h2>
@@ -187,9 +187,9 @@ print(stock, len(receipts))</textarea>
   <p>The second R1 is a replay, so it returns <code>reserved</code> without taking another copy. R2 has the same details but a different key, so it is new work, and it finds Iris empty. R3 stores a refusal. Reusing R1 for Elm conflicts, and the conflict writes nothing. After restocking, the delayed R3 still returns <code>unavailable</code>, and both Elm copies stay on the shelf. Three receipts exist: R1, R2 and R3.</p>
   <p>Now add <code>("R4", "Elm")</code> as one more call after the restock, and predict its answer, the final stock and the receipt count before you run it.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="It is new work, and R1 already took the only Iris copy.">
       <p>In the worked example, why did R2 get <code>unavailable</code> even though its details match R1?</p>
-      <span class="opt" data-correct="1">It has a different key, so it is new work, and R1 already took the only Iris copy</span>
+      <span class="opt" data-correct="1">It has a different key</span>
       <span class="opt">It conflicts with R1</span>
       <span class="opt">The worker replays R1's outcome for any matching book</span>
       <div class="feedback"></div>
@@ -308,6 +308,10 @@ print(stock, len(receipts))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

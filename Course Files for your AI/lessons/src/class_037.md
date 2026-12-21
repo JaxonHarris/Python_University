@@ -39,8 +39,8 @@ What does `ord("B")` return?
 
 ```quiz
 How many bytes does UTF-8 use for a character whose code point is below 128?
-* 1
 - 2
+* 1
 - It depends on the font
 ```
 
@@ -61,9 +61,9 @@ The escape `\u0301` is a **combining** acute accent: it attaches to the `e` befo
 
 ```quiz
 What does `len("Ω".encode("utf-8"))` return?
-* `2`
 - `1`
 - `3`
+* `2`
 ```
 
 ```quiz
@@ -89,16 +89,16 @@ The original keeps its spaces, because strings are **immutable**: `.strip()` and
 
 ```quiz
 What does `"Bay-A".replace("-", "")` return, and what happens to the original string?
-* `'BayA'`, and the original is unchanged
 - `'BayA'`, and the original changes too
+* `'BayA'`, and the original is unchanged
 - `None`
 ```
 
 ```quiz
 What does `("Café".isalpha(), "Café".isascii())` give?
-* `(True, False)`
 - `(True, True)`
 - `(False, False)`
+* `(True, False)`
 ```
 
 ## 4 · Worked example: measure, and never cut

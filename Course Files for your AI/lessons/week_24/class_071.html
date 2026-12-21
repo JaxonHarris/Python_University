@@ -98,8 +98,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p>A traceback lists <code>import_rows</code>, then <code>parse</code>, then <code>convert</code>. In which function did the error arise?</p>
-      <span class="opt" data-correct="1"><code>convert</code>, the last frame listed</span>
       <span class="opt"><code>import_rows</code>, the first frame listed</span>
+      <span class="opt" data-correct="1"><code>convert</code>, the last frame listed</span>
       <span class="opt">Whichever function contains the <code>try</code> statement</span>
       <div class="feedback"></div>
     </div>
@@ -124,14 +124,14 @@ print(import_one({"copies": " 4 "}))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>Why doesn't <code>int</code> appear in the frame list?</p>
-      <span class="opt" data-correct="1">It's a built-in written in C, so it adds no Python function frame</span>
       <span class="opt"><code>extract_tb</code> hides functions from the standard library</span>
       <span class="opt"><code>int</code> succeeded, so it isn't part of the failure</span>
+      <span class="opt" data-correct="1">It's a built-in written in C, so it adds no Python function frame</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="It never reaches the top level, where Python prints unhandled tracebacks.">
       <p><code>import_one</code> catches the <code>ValueError</code> and returns <code>None</code>. Why would nobody see the usual traceback printout?</p>
-      <span class="opt" data-correct="1">The error was handled, so it never reaches the top level, where Python prints unhandled tracebacks</span>
+      <span class="opt" data-correct="1">The error was handled</span>
       <span class="opt"><code>extract_tb</code> deletes the traceback after reading it</span>
       <span class="opt"><code>ValueError</code> never produces a traceback</span>
       <div class="feedback"></div>
@@ -168,8 +168,8 @@ import_one({"copies": "  ", "patron": "P-1047"})</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>The last frame is <code>to_count</code>, but the fix goes in <code>parse_row</code>. What evidence supports that?</p>
-      <span class="opt" data-correct="1">The contract makes <code>parse_row</code> responsible for rejecting blank fields before it calls <code>to_count</code></span>
       <span class="opt">The last frame in a traceback is never the one to repair</span>
+      <span class="opt" data-correct="1">The contract makes <code>parse_row</code> responsible for rejecting blank fields before it calls <code>to_count</code></span>
       <span class="opt"><code>to_count</code> is too short to contain a bug</span>
       <div class="feedback"></div>
     </div>
@@ -203,9 +203,9 @@ for copies in ["  ", " 4x ", " 0 ", " 4 "]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=6">
       <p>After the guard, what frame list does a blank field produce?</p>
-      <span class="opt" data-correct="1"><code>['import_one', 'parse_row']</code></span>
       <span class="opt"><code>['import_one', 'parse_row', 'to_count']</code></span>
       <span class="opt"><code>['parse_row']</code></span>
+      <span class="opt" data-correct="1"><code>['import_one', 'parse_row']</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -322,6 +322,10 @@ for copies in ["  ", " 4x ", " 0 ", " 4 "]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

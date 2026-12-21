@@ -43,16 +43,16 @@ For a seven-item catalog, `low` is 0 and `high` is 6. Which index is probed firs
 
 ```quiz
 `low` is 0 and `high` is 5. Which index is probed next?
-* 2, the lower middle
 - 3
+* 2, the lower middle
 - 2.5
 ```
 
 ```quiz
 `low` and `high` are both 4. What does that mean?
-* Exactly one candidate remains, and it still needs a probe
 - The search has failed
 - Two candidates remain
+* Exactly one candidate remains, and it still needs a probe
 ```
 
 ## 2 · Follow both directions
@@ -95,8 +95,8 @@ What does `locate(catalog, 4)` return?
 
 ```quiz
 What does `locate(catalog, 28)` return?
-* `(6, 3)`
 - `(6, 7)`
+* `(6, 3)`
 - `(6, 1)`
 ```
 
@@ -110,9 +110,10 @@ The `+ 1` removes a position you already know can't match. The `- 1` on the othe
 
 ```quiz
 With `low = mid` instead of `low = mid + 1`, what happens when you seek 8 in `[4, 8]`?
-* The bounds never change, so the loop never ends
 - It returns `(1, 2)` as usual
 - `IndexError`
+* The bounds never change
+? The loop never ends.
 ```
 
 ```quiz

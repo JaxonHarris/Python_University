@@ -36,16 +36,16 @@ A metaclass that subclasses `type` can override `__new__` to check that namespac
 
 ```quiz
 What is the metaclass of an ordinary class such as `class Label:`?
-* `type`
 - `object`
+* `type`
 - It has none
 ```
 
 ```quiz
 Which class keyword does Python keep for itself, so that no hook receives it?
-* `metaclass=`
 - `edition=`
 - `branch=`
+* `metaclass=`
 ```
 
 ## 2 · Stamp the namespace
@@ -87,9 +87,10 @@ If `Card`'s body printed `"body end"` on a second line, where would it appear?
 
 ```quiz
 What happens if `Stamp` writes `namespace["stamp"] = edition` after its `super().__new__(...)` call instead of before it?
-* The hook fails with `AttributeError`: `Card` has no `stamp` yet when the hook runs
 - `hook 2` prints, slightly later
+* The hook fails with `AttributeError`
 - `hook None` prints
+? `Card` has no `stamp` yet when the hook runs.
 ```
 
 ## 3 · Break the contract
@@ -100,9 +101,9 @@ Add `stamp = 9` to `Card`'s body. Does the parent hook run? Restore the example,
 
 ```quiz
 With `stamp = 9` in the body, which lines print before the error?
-* `body` and `before Card`
 - `body`, `before Card` and `hook 9`
 - None
+* `body` and `before Card`
 ```
 
 ```quiz
@@ -161,8 +162,8 @@ Now delete `edition=3` from `Mini`'s header. Predict which layer complains, and 
 
 ```quiz
 Why does `Stamp.__new__` check the namespace before calling `super().__new__`?
-* So a bad class is rejected before `type` builds it and runs the parent hooks
 - Because `type.__new__` empties the namespace
+* So a bad class is rejected before `type` builds it and runs the parent hooks
 - Because `__new__` can't raise an error after delegating
 ```
 

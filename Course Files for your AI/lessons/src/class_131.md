@@ -37,15 +37,15 @@ With no predicted H, precision has no denominator. With no actual H, recall has 
 ```quiz
 There are three true positives and two false positives. What is precision?
 - 3/3, because every true positive counts
-* 3/5, because five cases were predicted H
 - 2/5, because two predictions were wrong
+* 3/5, because five cases were predicted H
 ```
 
 ```quiz
 Which count appears in the recall denominator but not in the precision denominator?
+* False negatives
 - True positives
 - False positives
-* False negatives
 ```
 
 ## 2 · Try both empty cases
@@ -68,8 +68,8 @@ The first row prints `0.75 0.5`: precision 3/4 and recall 3/6. The second row pr
 
 ```quiz
 There are four actual H cases, all routed L, and no H predictions. Which measure is undefined?
-* Precision: nothing was predicted H
 - Recall: no hours question was found
+* Precision: nothing was predicted H
 - Both of them
 ```
 
@@ -92,15 +92,15 @@ Two quick slips to avoid: writing `return part / total` without the condition cr
 
 ```quiz
 Four true H cases give two H, one L and one DESK. What is recall over the automatic decisions only?
+* 2/3
 - 2/4
 - 3/4
-* 2/3
 ```
 
 ```quiz
 What is wrong with replacing `None` with `0` when a denominator is zero?
-* It reports a measured failure where there was nothing to measure
 - Nothing, because zero and `None` print the same
+* It reports a measured failure where there was nothing to measure
 - It makes the division raise `ZeroDivisionError`
 ```
 

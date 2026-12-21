@@ -42,16 +42,16 @@ Give each control an **owner**, a **trigger**, a **checkable expectation** and a
 
 ```quiz
 What type of control checks the branch before a notice is displayed?
-* Preventive
 - Detective
 - Corrective
+* Preventive
 ```
 
 ```quiz
 A weekly sample finds a wrong answer that visitors already saw. What kind of control found it?
+* Detective
 - Preventive
 - Corrective
-* Detective
 ```
 
 ## 2 · Find gaps in the map
@@ -94,15 +94,15 @@ What would `sorted(risks - covered)` print if `links` also had `"no_review": set
 
 Here is one way to write it. The approved fields are `APPROVED = {"topic", "branch", "route"}`, and the export keeps only those keys: `{k: request[k] for k in sorted(APPROVED) if k in request}`. The test request also carries an invented `"card_token": "T-0000"`. Two checks follow: `set(row) <= APPROVED` asks whether every exported key is approved, and `"card_token" in row` asks whether the token leaked. Predict both values before you read on.
 
-The first is `True` and the second is `False`: `<=` between sets is a subset test, and the token was supplied but did not leave. In a scratch file, write the export and both checks, and run them to confirm. A test like this gives a reviewer something to inspect. The control record should still say **who** inspects failures (the data owner), **what** the reviewer sees (the test's name, input and result) and **when** a failure must stop any expansion of the trial (whenever it fails on the proposed version).
+The first is `True` and the second is `False`: `<=` between sets is a subset test, and the token was supplied but did not leave. In a scratch file, write the export and both checks, and run them to confirm. A test like this gives a reviewer something to inspect. The control record should still say three things: **who** inspects failures (the data owner), **what** the reviewer sees (the test's name, input and result) and **when** a failure must stop any expansion of the trial (whenever it fails on the proposed version).
 
 **Predict.**
 
 ```quiz
 In your scratch file, add `"card_token"` to `APPROVED`. What do the two checks print?
+* `True True`
 - `True False`
 - `False True`
-* `True True`
 ```
 
 ## 4 · Worked example: at least one, or all?
@@ -134,8 +134,9 @@ Now add `"date_test": "desk"` to `owners`, and predict the first line again.
 ```quiz
 A notice passed every scope check, but the time printed on it is wrong. What does this illustrate?
 - A missing preventive control
+* Residual risk
 - A control without an owner
-* Residual risk: correct scope can't guarantee accurate source content
+? Correct scope can't guarantee accurate source content.
 ```
 
 | Term | Meaning in Meridian's map |

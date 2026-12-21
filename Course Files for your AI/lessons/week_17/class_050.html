@@ -94,18 +94,18 @@
   </ul>
   <p>Group 0 is always the complete match. A named group can also be read by number, counting opening parentheses from the left: <code>site</code> is group 1, <code>row</code> is group 2 and <code>rev</code> is group 3.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="Zero or one revision letter.">
       <p>In <code>(?P&lt;rev&gt;[A-Z])?</code>, what does the final <code>?</code> do?</p>
-      <span class="opt" data-correct="1">Makes the whole group optional: zero or one revision letter</span>
       <span class="opt">Introduces the name <code>rev</code></span>
+      <span class="opt" data-correct="1">Makes the whole group optional</span>
       <span class="opt">Makes the brackets literal</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>For the text <code>[C-10]</code>, what type does <code>hit.group("row")</code> return?</p>
-      <span class="opt" data-correct="1">The string <code>"10"</code></span>
       <span class="opt">The integer <code>10</code></span>
       <span class="opt">A tuple of two digits</span>
+      <span class="opt" data-correct="1">The string <code>"10"</code></span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Trace the highlights</h2>
@@ -128,10 +128,10 @@ print(ref.fullmatch("[C-10]").groupdict())</pre>
       <span class="opt"><code>[B-07A</code> because the end index is excluded</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="row is the second group from the left.">
       <p>On the first hit, what is <code>hit.group(2)</code>?</p>
-      <span class="opt" data-correct="1"><code>"07"</code>, because <code>row</code> is the second group from the left</span>
       <span class="opt"><code>"B"</code></span>
+      <span class="opt" data-correct="1"><code>"07"</code></span>
       <span class="opt"><code>"A"</code></span>
       <div class="feedback"></div>
     </div>
@@ -146,9 +146,9 @@ print(ref.fullmatch("[C-10]").groupdict())</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>Which of these signals a bug in the program, not in the note?</p>
-      <span class="opt" data-correct="1"><code>IndexError</code> from <code>hit.group("Row")</code></span>
       <span class="opt"><code>None</code> from <code>ref.search(note)</code></span>
       <span class="opt"><code>None</code> from <code>hit.group("rev")</code></span>
+      <span class="opt" data-correct="1"><code>IndexError</code> from <code>hit.group("Row")</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -180,8 +180,8 @@ print(ref.search("no references here"))</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>You need each reference's position to highlight it. Which call should you use?</p>
-      <span class="opt" data-correct="1"><code>ref.finditer(note)</code></span>
       <span class="opt"><code>ref.findall(note)</code></span>
+      <span class="opt" data-correct="1"><code>ref.finditer(note)</code></span>
       <span class="opt"><code>ref.fullmatch(note)</code></span>
       <div class="feedback"></div>
     </div>
@@ -299,6 +299,10 @@ print(ref.search("no references here"))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -99,18 +99,18 @@
   <p>A fast general-purpose digest such as SHA-256 alone is unsuitable: it was designed to be fast, so guessing is fast too.</p>
   <p><strong>Recovery.</strong> For a report that authorized staff must read again, consider <strong>authenticated encryption</strong>. A high-level symmetric tool such as <strong>Fernet</strong> (from the <code>cryptography</code> package) uses one secret key both to protect and to recover the data, and it detects tampering. Anyone holding the key can decrypt, and can also create valid tokens, so the <strong>service owner</strong> must control key access, storage and rotation. Review metadata exposure and the applicable policy too: choosing a library alone cannot establish compliance.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=1">
+    <div class="q" data-q="q=1" data-why="A one-way, deliberately costly verifier avoids storing anything that a key could reveal.">
       <p>Why should a service that only verifies passwords prefer an adaptive password hash to reversible encryption?</p>
+      <span class="opt" data-correct="1">Verification never needs the original back</span>
       <span class="opt">Encryption is slower than hashing</span>
-      <span class="opt" data-correct="1">Verification never needs the original back, so a one-way, deliberately costly verifier avoids storing anything that a key could reveal</span>
       <span class="opt">Encrypted passwords cannot be compared at all</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Two staff members enroll with identical passwords. What does a separate random salt for each record achieve?</p>
       <span class="opt">It lets the service recover each password</span>
-      <span class="opt">It makes the two records identical, so they can be deduplicated</span>
       <span class="opt" data-correct="1">It makes the two records differ, so one precomputed guess table can't be reused across records</span>
+      <span class="opt">It makes the two records identical, so they can be deduplicated</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Compare a pair of public test values</h2>
@@ -132,9 +132,9 @@ for candidate in (b"sample-A", b"sample-B", b"other"):
       <span class="opt" data-correct="1"><code>wrong size</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="Not where either one came from.">
       <p><code>compare_digest(tag_a, tag_b)</code> returns <code>True</code>. What has that proved?</p>
-      <span class="opt" data-correct="1">Only that the two values are equal; not where either one came from</span>
+      <span class="opt" data-correct="1">Only that the two values are equal</span>
       <span class="opt">That Meridian created both tags</span>
       <span class="opt">That the whole request ran in constant time</span>
       <div class="feedback"></div>
@@ -151,15 +151,15 @@ for candidate in (b"sample-A", b"sample-B", b"other"):
     <div class="q" data-q="q=5">
       <p>Verification succeeds, and the library reports that the stored parameters are outdated. What's next?</p>
       <span class="opt">Deny access until an administrator resets the password</span>
-      <span class="opt">Keep the old record; parameters only matter at enrollment</span>
       <span class="opt" data-correct="1">Hash the verified candidate with the current settings and replace the record through the authorized update path</span>
+      <span class="opt">Keep the old record; parameters only matter at enrollment</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>Verification raises an error because the stored record is damaged. What should the service do?</p>
       <span class="opt">Allow access, because the user may well be genuine</span>
-      <span class="opt" data-correct="1">Deny access with a generic message, and record an internal operational category</span>
       <span class="opt">Replace the damaged record with a hash of the candidate</span>
+      <span class="opt" data-correct="1">Deny access with a generic message, and record an internal operational category</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: what a comparison shows, and a sign-in decision table</h2>
@@ -196,8 +196,8 @@ for outcome, outdated in cases:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>The archive owner must recover a report later. Which mechanism fits, and who must protect the key?</p>
-      <span class="opt">An adaptive password hash; nobody needs a key</span>
       <span class="opt" data-correct="1">Authenticated encryption such as Fernet; the service owner controls key access, storage and rotation</span>
+      <span class="opt">An adaptive password hash; nobody needs a key</span>
       <span class="opt"><code>compare_digest</code>; the reader keeps the key</span>
       <div class="feedback"></div>
     </div>
@@ -314,6 +314,10 @@ for outcome, outdated in cases:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

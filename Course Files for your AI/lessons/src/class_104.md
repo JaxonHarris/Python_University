@@ -34,9 +34,9 @@ Call that allowance the error budget. Subtract observed bad events to obtain a s
 
 ```quiz
 A complete window has 599 eligible requests. How many bad events does the 99.5 percent target allow?
-* 2, because `599 // 200` is 2
 - 3, because 599 is close to 600
 - 2.995, because 0.5 percent of 599 is 2.995
+* 2, because `599 // 200` is 2
 ```
 
 ```quiz
@@ -66,16 +66,16 @@ Here is that step written out. The target `bad / total <= 0.005` is the same as 
 
 ```quiz
 Why does the code test `200 * bad <= total` instead of comparing a rounded percentage with 99.5?
-* It is the same comparison multiplied by a positive number, and it uses only exact integers
 - It runs faster, but gives different answers near the boundary
+* It is the same comparison multiplied by a positive number, and it uses only exact integers
 - Python cannot divide two integers
 ```
 
 ```quiz
 What does the line for `(400, 3)` print?
-* `400 3 -1 False`
 - `400 3 1 True`
 - `400 3 -1 True`
+* `400 3 -1 False`
 ```
 
 ## 3 · Keep the window fixed
@@ -123,8 +123,8 @@ Now add `(800, 4)` and `(1000, 6)` to the list. Predict the displayed percentage
 
 ```quiz
 A complete window has 800 requests and four bad events. Which statement is accurate?
-* It meets the target, and its balance is 0, so no spare failure remains
 - It misses the target, because four failures is more than 0.5 percent
+* It meets the target, and its balance is 0, so no spare failure remains
 - It meets the target with four spare failures
 ```
 

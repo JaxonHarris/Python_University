@@ -34,16 +34,17 @@ Draw an arrow for each transfer. Label it with the fields that actually cross th
 
 ```quiz
 The desk writes to a diagnostic log, and a nightly job builds a report from that log. What is the report's immediate source?
-* The log: the desk is an earlier source in the chain
 - The desk, because the data began there
 - The nightly job, because it has no data of its own
+* The log: the desk is an earlier source in the chain
 ```
 
 ```quiz
 The report turns each exact timestamp into a day. What happens to the exact timestamps in the log?
-* Nothing: they stay in the log, so the log still needs its own entry
+* Nothing
 - They are reduced to days in the log as well
 - They are deleted once the report is built
+? They stay in the log, so the log still needs its own entry.
 ```
 
 ## 2 · Find the unexpected copy
@@ -73,16 +74,16 @@ The map is evidence about **documented** transfers. An undocumented export, such
 
 ```quiz
 On the first pass of the loop, what are `source`, `target` and `fields`?
-* `"desk"`, `"trace"` and the set `{"token", "branch", "status"}`
 - `("desk", "trace")`, the set of fields, and nothing for `fields`
+* `"desk"`, `"trace"` and the set `{"token", "branch", "status"}`
 - `"desk"`, `"trace"` and the string `"token"`
 ```
 
 ```quiz
 The report is checked and contains no token. What does that tell you about the snapshot?
-* Nothing: the snapshot is a separate copy with its own arrow, owner and retention
 - The snapshot is clean too, because both come from the trace
 - The snapshot must be deleted, because the report already covers it
+* Nothing: the snapshot is a separate copy with its own arrow, owner and retention
 ```
 
 ## 3 · Interview the owner
@@ -140,9 +141,10 @@ Now add a second arrow into the report, `("receipts", "report"): {"token"}`, and
 
 ```quiz
 A search of the flow map finds no arrow into `"archive"`. What can you conclude?
-* Only that no documented transfer reaches it; an undocumented export could still exist
 - No data ever enters the archive
+* Only that no documented transfer reaches it
 - The archive is out of scope and needs no owner
+? An undocumented export could still exist.
 ```
 
 | Code or term | What it gives you |

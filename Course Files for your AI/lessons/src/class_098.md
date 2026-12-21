@@ -70,9 +70,9 @@ Trace the six-slow case by position. Sorting puts the 94 fast waits at positions
 
 ```quiz
 A sample has 95 waits of 4 ms and five of 800 ms. What is the nearest-rank p95?
-* 4 ms: position 95 is the last fast wait
 - 800 ms, because five percent of the waits are slow
 - About 43.8 ms, the mean of the sample
+* 4 ms: position 95 is the last fast wait
 ```
 
 ```quiz
@@ -92,8 +92,8 @@ For 19 observations the product 95 × 19 / 100 is 18.05, so the rank rounds up t
 
 ```quiz
 For 19 sorted observations, which position is the nearest-rank p95?
-* 19, the largest observation, because 18.05 rounds up
 - 18, because 18.05 rounds to the nearest whole number
+* 19, the largest observation, because 18.05 rounds up
 - 17, after subtracting one for the index
 ```
 

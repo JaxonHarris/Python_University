@@ -97,9 +97,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>Staffing requires <code>{"branch", "visits"}</code> and permits those two plus <code>"shift"</code>. What is <code>required &lt;= permitted</code>?</p>
-      <span class="opt" data-correct="1"><code>True</code>: every required field is also permitted</span>
       <span class="opt"><code>False</code>, because the permitted set is larger</span>
       <span class="opt"><code>{"shift"}</code>, the field that differs</span>
+      <span class="opt" data-correct="1"><code>True</code>: every required field is also permitted</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -119,27 +119,27 @@ print(sorted(observed - permitted))</pre>
   <p>The output is <code>['visits']</code> and then <code>['token']</code>. Visits is missing. Token is extra. The first difference tests whether the analyst can do the task. The second checks whether the actual copy crosses the approved boundary. <code>required | {"shift"}</code> builds a <strong>new</strong> set, the union, so <code>required</code> itself is unchanged.</p>
   <p>Removing shift from <code>observed</code> changes neither result: shift was never required, and it is permitted. Replacing token with visits solves both set differences for this example.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="It flags the permitted shift as well as the token.">
       <p>With the same sets, what is <code>sorted(observed - required)</code>?</p>
-      <span class="opt" data-correct="1"><code>['shift', 'token']</code>: it flags the permitted shift as well as the token</span>
       <span class="opt"><code>['token']</code></span>
+      <span class="opt" data-correct="1"><code>['shift', 'token']</code></span>
       <span class="opt"><code>['visits']</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>The copy carries the optional permitted field <code>"shift"</code>. Does it appear among the extra fields?</p>
-      <span class="opt" data-correct="1">No: <code>observed - permitted</code> removes every permitted field, optional or not</span>
       <span class="opt">Yes, because the task doesn't require it</span>
       <span class="opt">Only when <code>"token"</code> is also present</span>
+      <span class="opt" data-correct="1">No: <code>observed - permitted</code> removes every permitted field, optional or not</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Challenge a clean result</h2>
   <p>A branch field contains a full free-text staff note. Its <strong>name</strong> still passes the field comparison, because the sets hold names and never look at values. Write down a value rule that could catch the problem, such as checking that every value belongs to an approved branch directory.</p>
   <p>Then consider the consequences of silently dropping every unrecognized branch from the counts. The totals would look clean and be wrong, and nobody would learn that notes were leaking into the field. Report the rows that fail the value rule instead of discarding them quietly.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="A separate value rule has to inspect the content.">
       <p>A field named <code>branch</code> holds staff notes. Why does <code>observed - permitted</code> still come out empty?</p>
-      <span class="opt" data-correct="1">It compares field names only; a separate value rule has to inspect the content</span>
+      <span class="opt" data-correct="1">It compares field names only</span>
       <span class="opt">Sets ignore strings longer than one word</span>
       <span class="opt"><code>permitted</code> contains every possible field</span>
       <div class="feedback"></div>
@@ -174,8 +174,8 @@ for purpose in ["staffing", "diagnosis", "survey", "marketing"]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=6">
       <p>A rule requires <code>{"branch", "visits"}</code> but permits only <code>{"branch"}</code>. What is the right response?</p>
-      <span class="opt" data-correct="1">Pause and resolve the inconsistent rule with its owner; no transfer can satisfy it</span>
       <span class="opt">Send visits anyway, because it is required</span>
+      <span class="opt" data-correct="1">Pause and resolve the inconsistent rule with its owner; no transfer can satisfy it</span>
       <span class="opt">Drop visits from the copy, because it isn't permitted</span>
       <div class="feedback"></div>
     </div>
@@ -294,6 +294,10 @@ for purpose in ["staffing", "diagnosis", "survey", "marketing"]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

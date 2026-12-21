@@ -97,16 +97,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>You need to know which modules call the copy-count validator in a project you've never seen. Which tool fits best?</p>
-      <span class="opt" data-correct="1">A read-only retrieval assistant, checked against the actual source</span>
       <span class="opt">An agent with write access to the repository</span>
+      <span class="opt" data-correct="1">A read-only retrieval assistant, checked against the actual source</span>
       <span class="opt">No tool: guess from the file names</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="Exact integers from 0 through 9.">
       <p>Which of these belongs in a prompt about Meridian's validator?</p>
-      <span class="opt" data-correct="1">The contract: exact integers from 0 through 9</span>
       <span class="opt">A patron's borrowing record, to make the example realistic</span>
       <span class="opt">The repository's deploy credentials</span>
+      <span class="opt" data-correct="1">The contract</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Check a proposed change</h2>
@@ -118,7 +118,7 @@ for value, expected in cases:
     if proposal(value) != expected:
         print(repr(value), expected)</pre>
   <p>The loop prints only disagreements, so two lines appear: <code>0 True</code> and <code>True False</code>. Zero fails because <code>0 &lt; 0</code> is <code>False</code>: the proposal wrote <code>&lt;</code> where the contract says "from zero." The boolean is the surprising one. <code>bool</code> is a <strong>subclass</strong> of <code>int</code>, so <code>isinstance(True, int)</code> is <code>True</code>, and <code>True</code> equals <code>1</code>, so <code>0 &lt; True &lt;= 9</code> is also <code>True</code>. The proposal accepts <code>True</code> as a copy count, and the contract says it shouldn't.</p>
-  <p>A plausible explanation from the assistant can't outweigh either counterexample. Check the documented relationship between <code>bool</code> and <code>int</code> yourself, and use independent tests with exact expected results, including cases the assistant never tried.</p>
+  <p>A believable explanation from the assistant can't outweigh either counterexample. Check the documented relationship between <code>bool</code> and <code>int</code> yourself, and use independent tests with exact expected results, including cases the assistant never tried.</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>isinstance(False, int)</code> return?</p>
@@ -129,8 +129,8 @@ for value, expected in cases:
     </div>
     <div class="q" data-q="q=4">
       <p>What would <code>proposal(False)</code> return?</p>
-      <span class="opt" data-correct="1"><code>False</code>, because <code>0 &lt; False</code> is <code>False</code></span>
       <span class="opt"><code>True</code>, because <code>False</code> is an <code>int</code></span>
+      <span class="opt" data-correct="1"><code>False</code>, because <code>0 &lt; False</code> is <code>False</code></span>
       <span class="opt">It raises <code>TypeError</code></span>
       <div class="feedback"></div>
     </div>
@@ -140,14 +140,14 @@ for value, expected in cases:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>A generated patch calls a function you've never seen, and it passes only the tests the assistant wrote. What should you check first?</p>
-      <span class="opt" data-correct="1">That the function exists in the official documentation for the supported version</span>
       <span class="opt">That the assistant sounded confident</span>
       <span class="opt">That the patch is shorter than the original</span>
+      <span class="opt" data-correct="1">That the function exists in the official documentation for the supported version</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="They can catch cases the assistant never considered.">
       <p>Why do tests written from the contract carry more weight than tests the assistant wrote?</p>
-      <span class="opt" data-correct="1">They're independent: they can catch cases the assistant never considered</span>
+      <span class="opt" data-correct="1">They're independent</span>
       <span class="opt">They run faster</span>
       <span class="opt">The assistant's tests can't use <code>assertEqual</code></span>
       <div class="feedback"></div>
@@ -188,13 +188,13 @@ for case in [CopyCount, FixedCount]:
       <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
     </div>
   <p>One test method ran for each class, but the proposal produced <strong>two</strong> failures, one per failing <code>subTest</code>. Without <code>subTest</code>, the first failed assertion would end the method, and you'd never see the boolean case. <code>type(value) is int</code> rejects <code>True</code>, because the type of <code>True</code> is exactly <code>bool</code>. The extra cases, <code>-1</code>, <code>3.0</code> and <code>"3"</code>, came from the contract, not from the assistant, and both candidates handle them. <code>assertIs</code> insists on the actual objects <code>True</code> and <code>False</code>, so a function returning <code>1</code> would fail too.</p>
-  <p><strong>Make a review record.</strong> Write the tool and source provenance, the approved scope, the observed failures, the required correction, the retest plan and the human decision owner. Keep the rationale short, and don't copy sensitive inputs into it. Under Meridian policy, a maintainer must approve any commit and a release lead must approve deployment. Stop for review when the scope expands or licensing remains unresolved. The tool never owns the decision.</p>
+  <p><strong>Make a review record.</strong> Write the tool and source provenance, the approved scope, the observed failures, the required correction, the retest plan and the human decision owner. Keep the reason short, and don't copy sensitive inputs into it. Under Meridian policy, a maintainer must approve any commit and a release lead must approve deployment. Stop for review when the scope expands or licensing remains unresolved. The tool never owns the decision.</p>
   <h2>5 · AI-assisted review on one card</h2>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>The corrected function passes every boundary test. Who is responsible for the change that gets committed?</p>
-      <span class="opt" data-correct="1">The human maintainer who approves it</span>
       <span class="opt">The AI tool that wrote it</span>
+      <span class="opt" data-correct="1">The human maintainer who approves it</span>
       <span class="opt">Nobody, because the tests passed</span>
       <div class="feedback"></div>
     </div>
@@ -312,6 +312,10 @@ for case in [CopyCount, FixedCount]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

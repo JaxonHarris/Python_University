@@ -31,7 +31,7 @@ An f-string evaluates the expression inside each pair of braces and inserts the 
 
 The width is only a minimum. If a value is longer and there's no precision, it simply takes more room, and pushes the next column over. Strings are left-aligned by default, and numbers are right-aligned.
 
-For numbers, `{copies:03d}` asks for a decimal integer padded with zeroes to at least three digits, and `{length:6.2f}` asks for fixed-point notation with exactly two digits after the point, padded with spaces on the left to at least six positions. For a float, the precision counts **decimal places**, not characters.
+For numbers, `{copies:03d}` asks for a decimal integer padded with zeroes to at least three digits, and `{length:6.2f}` asks for a decimal number with exactly two digits after the point. It's padded with spaces on the left to at least six positions. For a float, the precision counts **decimal places**, not characters.
 
 **Predict.**
 
@@ -44,8 +44,8 @@ With `name = "River"`, what does `print(f"|{name:<6.3}|")` display?
 
 ```quiz
 What does the `!r` in `{title!r}` do?
-* Inserts `repr(title)`, which shows quotes and hidden characters
 - Right-aligns the title
+* Inserts `repr(title)`, which shows quotes and hidden characters
 - Rounds the title to a precision
 ```
 
@@ -75,16 +75,18 @@ The final line prints `River Atlas 12.375`. Clipping the title and rounding the 
 
 ```quiz
 What does `print(f"{1082:03d}")` display?
-* `1082`: the width is a minimum, so four digits appear
 - `082`
 - `108`
+* `1082`
+? The width is a minimum, so four digits appear.
 ```
 
 ```quiz
 After `print(f"{3.5:.2f}")` shows `3.50`, what is the stored value?
-* Still the float `3.5`: formatting builds a new string
+* Still the float `3.5`
 - The string `"3.50"`
 - The float `3.50`, now with two decimal places
+? Formatting builds a new string.
 ```
 
 ## 3 · Compare two layouts
@@ -100,16 +102,17 @@ Two more traps to diagnose:
 
 ```quiz
 Which layout makes the trailing space in `"Map "` impossible to see?
-* `{title:^12}`, centered
 - `{title!r}`
+* `{title:^12}`, centered
 - `{title:>8}`, right-aligned
 ```
 
 ```quiz
 With no precision, what does `f"|{'River Atlas':>8}|"` display?
-* `|River Atlas|`: the width is only a minimum
 - `|River At|`
 - `|Atlas|`
+* `|River Atlas|`
+? The width is only a minimum.
 ```
 
 ## 4 · Worked example: four layouts, two titles, one record

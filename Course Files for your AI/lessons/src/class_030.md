@@ -24,7 +24,7 @@ A batch of quantities arrives as text: `"2"`, `"-1"`, `"two"` and `"0"`. Recall 
 
 ## 1 · Separate detection from recovery
 
-An **exception** interrupts the usual sequence of statements. A function can use `raise` to report a problem to whoever called it. Python then looks for a matching **handler**: first in the current function, then in its caller, and so on outward. With no match, the exception travels all the way out and ends the program with a **traceback**.
+An **exception** is Python's word for an error that happens while the program runs. It stops the usual line-by-line order. A function can use `raise` to report a problem to whoever called it. Python then looks for a matching **handler**: first in the current function, then in its caller, and so on outward. With no match, the exception travels all the way out and ends the program with a **traceback**.
 
 Put the operation that might fail inside `try`. Use `except` to name the failure you know how to handle. In the code below, two different things can go wrong: `int()` fails on `"two"` before your own rule even runs, and your rule raises on `-1`. For this row both mean the same thing, an unsuitable quantity, so one `except ValueError` handles both.
 
@@ -32,9 +32,9 @@ Put the operation that might fail inside `try`. Use `except` to name the failure
 
 ```quiz
 What does `raise ValueError("negative quantity")` do inside a function?
-* Stops the function and reports the problem to the caller
 - Prints the message and carries on
 - Returns the message as a string
+* Stops the function and reports the problem to the caller
 ```
 
 ```quiz
@@ -69,16 +69,18 @@ Now, on paper, move the `try` outside the loop, so the whole loop sits inside it
 
 ```quiz
 What does `quantity(" 7 ")` return?
-* `7`, because `int` ignores spaces around the digits
 - It raises `ValueError`
+* `7`
 - `" 7 "`
+? `int` ignores spaces around the digits.
 ```
 
 ```quiz
 With the `try` moved outside the loop, how many `accepted` lines print?
-* 1: the first rejection ends the whole loop
 - 2
 - 0
+* 1
+? The first rejection ends the whole loop.
 ```
 
 ## 3 · Handle a missing file
@@ -105,16 +107,18 @@ The `with` block closes the file even when `return` leaves it early. Other failu
 
 ```quiz
 The file exists but is empty. What does `read_batch` return?
-* `[]`, an empty list, so the program prints `Rows 0`
+* `[]`, an empty list
 - `None`
 - It raises `FileNotFoundError`
+? The program prints `Rows 0`.
 ```
 
 ```quiz
 Why test `rows is None` rather than `if not rows`?
-* `not rows` is also true for an empty list, so an empty file would look missing
 - `is None` runs faster
+* `not rows` is also true for an empty list
 - `not rows` raises an error when `rows` is `None`
+? An empty file would look missing.
 ```
 
 ## 4 · Worked example: where the handler sits
@@ -165,9 +169,10 @@ Now edit `rows` so that the only bad row is the last one, and predict both lines
 
 ```quiz
 What happens when the loop in Section 2 meets the row `"3.5"`?
-* `int` raises `ValueError`, so the row is rejected
 - `quantity` returns `3`
 - `quantity` returns `3.5`
+* `int` raises `ValueError`
+? The row is rejected.
 ```
 
 | Piece | Example | What it does |

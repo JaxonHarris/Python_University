@@ -93,9 +93,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>With <code>isolation_level=None</code>, when does a transaction start?</p>
-      <span class="opt" data-correct="1">Only when our code executes <code>BEGIN</code></span>
       <span class="opt">Automatically before every <code>UPDATE</code> or <code>INSERT</code></span>
       <span class="opt">When the connection opens</span>
+      <span class="opt" data-correct="1">Only when our code executes <code>BEGIN</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -127,16 +127,16 @@ db.close()</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does the <code>print</code> line show?</p>
-      <span class="opt" data-correct="1"><code>(2,)</code>: the rollback undid the decrement, and the original row was committed before <code>BEGIN</code></span>
       <span class="opt"><code>(1,)</code>: the decrement was already applied</span>
+      <span class="opt" data-correct="1"><code>(2,)</code>: the rollback undid the decrement, and the original row was committed before <code>BEGIN</code></span>
       <span class="opt"><code>None</code>: the rollback removed the row</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>Just after the duplicate <code>INSERT</code> raises, before the handler runs, what is <code>db.in_transaction</code>?</p>
-      <span class="opt" data-correct="1"><code>True</code>: the failed statement was cancelled, but the transaction is still open</span>
       <span class="opt"><code>False</code>: SQLite rolled everything back automatically</span>
       <span class="opt"><code>False</code>: the error committed the decrement</span>
+      <span class="opt" data-correct="1"><code>True</code>: the failed statement was cancelled, but the transaction is still open</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Trace a clean commit</h2>
@@ -187,8 +187,8 @@ for name, key, early in cases:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=6">
       <p>Which case would lead a retry to decrement stock a second time?</p>
-      <span class="opt" data-correct="1"><code>before</code>: stock changed but no receipt records it</span>
       <span class="opt"><code>inside</code>: the receipt insert failed</span>
+      <span class="opt" data-correct="1"><code>before</code>: stock changed but no receipt records it</span>
       <span class="opt"><code>clean</code>: it committed both writes</span>
       <div class="feedback"></div>
     </div>
@@ -204,11 +204,11 @@ for name, key, early in cases:
   </table>
   <p>The rule for the day: <strong>put the stock change and the receipt inside one <code>BEGIN</code> ... <code>COMMIT</code>, and roll back on failure. Anything that ran before <code>BEGIN</code>, or outside the database, is not undone.</strong></p>
   <p><strong>Independent practice</strong> Write an <code>UPDATE</code> with a bound book code that decrements only when the quantity is positive, for example <code>... SET qty = qty - 1 WHERE code = ? AND qty &gt; 0</code>. Use the returned cursor's <code>rowcount</code> to distinguish one updated row from zero. Test an empty bin. Assume known codes here. Then explain how an unknown code could otherwise resemble an empty one: both match no row, so both report a <code>rowcount</code> of 0.</p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="The bin was empty, or the code doesn&#x27;t exist.">
       <p>A conditional <code>UPDATE ... WHERE code = ? AND qty &gt; 0</code> reports <code>rowcount</code> 0. What do you know?</p>
-      <span class="opt" data-correct="1">No row matched: the bin was empty, or the code doesn't exist</span>
       <span class="opt">The update failed with an error</span>
       <span class="opt">The bin was decremented to zero</span>
+      <span class="opt" data-correct="1">No row matched</span>
       <div class="feedback"></div>
     </div>
   <h2>6 · Exit ticket</h2>
@@ -315,6 +315,10 @@ for name, key, early in cases:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

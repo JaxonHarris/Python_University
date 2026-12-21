@@ -18,7 +18,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: your final classroom review
 
-This is the last lesson of the weekday sequence. In the rehearsal, the director listens to your staffing brief from Lesson 144 and asks one question: **"What evidence would change your mind?"** Before you read on, write down the most consequential assumption in that brief.
+This is the last lesson of the weekday sequence. In the rehearsal, the director listens to your staffing brief from Lesson 144 and asks one question: **"What evidence would change your mind?"** Before you read on, write down the assumption in that brief that matters most.
 
 Today you'll defend a recommendation, revise it when the evidence changes and leave a clear record for a second reviewer. Everything is still a fictional rehearsal: no live system changes, and the director, not you, makes the decision.
 
@@ -41,15 +41,15 @@ Be careful with promises. A fallback that worked in rehearsal was checked under 
 ```quiz
 Which opening line best serves the director?
 - "We ran 20 version C examples across two interfaces and logged each route."
-* "Hold the kiosk trial and keep the current menu: two of 20 version C examples were routed wrongly."
 - "The results are mixed, so more analysis may be needed."
+* "Hold the kiosk trial and keep the current menu: two of 20 version C examples were routed wrongly."
 ```
 
 ```quiz
 Which statement about the fallback belongs in the briefing?
+* "In rehearsal, the static menu opened without the reader and reached the desk option; the desk lead rechecks it before any trial."
 - "The static menu will work under any future condition."
 - "The fallback is safe, so no owner is needed."
-* "In rehearsal, the static menu opened without the reader and reached the desk option; the desk lead rechecks it before any trial."
 ```
 
 ## 2 · Inspect a rehearsal brief
@@ -83,8 +83,8 @@ What would the loop print if `"owner"` were deleted from `brief` instead?
 ```quiz
 The checklist prints nothing for a new brief. Does that prove the recommendation is defensible?
 - Yes: every section has an answer
-* No: nonempty text can still be vague or inaccurate, so a reviewer must inspect the evidence and reasoning
 - Yes, as long as the owner signs it
+* No: nonempty text can still be vague or inaccurate, so a reviewer must inspect the evidence and reasoning
 ```
 
 ## 3 · Take a challenge
@@ -101,16 +101,17 @@ Sort the claims before you say anything:
 
 ```quiz
 Why aren't the two corrected examples enough to recommend D?
-* The change may only fix the known examples; fresh, independent cases test whether it generalizes
+* The change may only fix the known examples
 - Two examples are always too few for any claim
 - D must be tested on version C's records first
+? Fresh, independent cases test whether it generalizes.
 ```
 
 ```quiz
 What happens to the statement "two of 20 version C examples were routed wrongly" now that D exists?
 - It should be deleted, because C is no longer proposed
-- It should be rewritten to describe D
 * It stays in the record as a historical fact about C
+- It should be rewritten to describe D
 ```
 
 ## 4 · Worked example: a decision log
@@ -155,8 +156,8 @@ Now add a third entry for the day a fresh kiosk sample passes on D. Predict the 
 ```quiz
 A later report changes the recommendation. Why keep the earlier decision in the log?
 - So the director can choose whichever decision they prefer
-* It records what was known at each stage and explains the reason for the revision
 - Because deleting entries from a list raises an error
+* It records what was known at each stage and explains the reason for the revision
 ```
 
 | Part of the record | What it gives a second reviewer |

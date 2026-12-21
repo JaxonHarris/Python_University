@@ -1,12 +1,8 @@
-#!/usr/bin/env python3
-"""Lesson 000 practice file.
+# Lesson 000 practice file.
+# Run it in the dashboard. Then change "Ada" to your own name
+# (keep the quotes) and run it again.
 
-Run it from Terminal:
-    cd ~/Documents/Python_University
-    python3 lessons/lesson_000/hello.py
-"""
-
-name = "Jaxon"
+name = "Ada"
 year = 2026
 
 print("Hello from Python, " + name + "!")

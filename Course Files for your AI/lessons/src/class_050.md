@@ -36,16 +36,17 @@ Group 0 is always the complete match. A named group can also be read by number, 
 
 ```quiz
 In `(?P<rev>[A-Z])?`, what does the final `?` do?
-* Makes the whole group optional: zero or one revision letter
 - Introduces the name `rev`
+* Makes the whole group optional
 - Makes the brackets literal
+? Zero or one revision letter.
 ```
 
 ```quiz
 For the text `[C-10]`, what type does `hit.group("row")` return?
-* The string `"10"`
 - The integer `10`
 - A tuple of two digits
+* The string `"10"`
 ```
 
 ## 2 · Trace the highlights
@@ -78,9 +79,10 @@ What would `note[hit.start():hit.end()]` give for the first hit?
 
 ```quiz
 On the first hit, what is `hit.group(2)`?
-* `"07"`, because `row` is the second group from the left
 - `"B"`
+* `"07"`
 - `"A"`
+? `row` is the second group from the left.
 ```
 
 ## 3 · Compare three absences
@@ -97,9 +99,9 @@ Compare `findall` on the same pattern. With several groups, it returns a list of
 
 ```quiz
 Which of these signals a bug in the program, not in the note?
-* `IndexError` from `hit.group("Row")`
 - `None` from `ref.search(note)`
 - `None` from `hit.group("rev")`
+* `IndexError` from `hit.group("Row")`
 ```
 
 ```quiz
@@ -145,8 +147,8 @@ Now change `[C-1]` to `[c-10]`, with a lowercase branch. Predict the count, then
 
 ```quiz
 You need each reference's position to highlight it. Which call should you use?
-* `ref.finditer(note)`
 - `ref.findall(note)`
+* `ref.finditer(note)`
 - `ref.fullmatch(note)`
 ```
 

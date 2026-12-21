@@ -34,16 +34,17 @@ Draw the decision on paper. From `if copies >= 10:` draw one arrow labeled **tru
 
 ```quiz
 For `slots(12)` alone, how much of the scope is covered?
-* 4 of 4 lines, and 1 of 2 outcomes
 - 4 of 4 lines, and 2 of 2 outcomes
+* 4 of 4 lines, and 1 of 2 outcomes
 - 3 of 4 lines, and 1 of 2 outcomes
 ```
 
 ```quiz
 For `slots(5)` alone, which line is never reached?
-* `total += 1`: the false arrow goes straight to `return total`
 - `return total`
 - `if copies >= 10:`
+* `total += 1`
+? The false arrow goes straight to `return total`.
 ```
 
 ## 2 · Find a surviving mistake
@@ -81,9 +82,10 @@ Which test set reaches both outcomes of the `if` but still can't tell `slots` fr
 
 ```quiz
 Why should the expected value for ten be `3`, and not whatever `slots(10)` returns?
-* It comes from the written rule, so it can disagree with a wrong function
 - `slots(10)` raises an error
+* It comes from the written rule
 - `slots(10)` returns 2
+? It can disagree with a wrong function.
 ```
 
 ## 3 · Measure with `trace`
@@ -96,15 +98,15 @@ The program runs normally and prints its five lines. Then `--summary` prints a s
 
 The summary reports `100%` for `slots.py`, counting 11 lines. That scope is the **whole file**, including the headers, the test lines and `changed`, so it isn't the same scope as our four lines. And 100% doesn't mean "correct": `changed` is wrong, and every one of its lines ran. The mistake shows up only because the loop **compares** results with expected values.
 
-A count tells you that a line ran, not which arrow led to it. For this simple shape you can subtract (5 − 3 = 2 calls took the false arrow), but for a decision such as `if a or b`, line counts can't show which conditions were ever true. Branch coverage tools record the arrows themselves. When in doubt, annotate the listing by hand.
+A count tells you that a line ran, not which arrow led to it. For this simple shape you can subtract (5 − 3 = 2 calls took the false arrow). But for a decision such as `if a or b`, line counts can't show which conditions were ever true. Branch coverage tools record the arrows themselves. When in doubt, annotate the listing by hand.
 
 **Predict.**
 
 ```quiz
 In `slots.cover`, what count appears before `total += 1`?
-* `3`
 - `5`
 - `1`
+* `3`
 ```
 
 ```quiz
@@ -181,8 +183,8 @@ Coverage is still useful: a line that **never** ran certainly wasn't tested, so 
 
 ```quiz
 A suite reports 100% statement and branch coverage for `slots`. What do you know?
-* Every line ran and the `if` went both ways, nothing about whether results were checked
 - `slots` follows the rule for every count
+* Every line ran and the `if` went both ways, nothing about whether results were checked
 - The boundary at ten was tested
 ```
 

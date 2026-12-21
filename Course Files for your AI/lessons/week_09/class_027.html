@@ -91,16 +91,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>A class body contains <code>branch = "Bay"</code>. After making three devices, how many <code>branch</code> values exist?</p>
-      <span class="opt" data-correct="1">One, stored on the class and shared by all three</span>
       <span class="opt">Three, one per device</span>
+      <span class="opt" data-correct="1">One, stored on the class and shared by all three</span>
       <span class="opt">None until <code>__init__</code> runs</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p><code>a</code> has no <code>history</code> of its own, but its class does. What does <code>a.history</code> give?</p>
-      <span class="opt" data-correct="1">The class's list</span>
       <span class="opt"><code>AttributeError</code></span>
       <span class="opt">A new empty list for <code>a</code></span>
+      <span class="opt" data-correct="1">The class's list</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Reproduce the fault</h2>
@@ -114,17 +114,17 @@ print(b.branch, b.history)
 print(a.history is b.history)</pre>
   <p>The idle device B shows <code>Bay ['out']</code>: A's loan appears on B's record. The <code>is</code> operator tests whether two expressions refer to the <strong>very same object</strong>, and here it prints <code>True</code>: there is only one history list, and it lives on the class. Equality alone can't diagnose this, because two separate empty lists also compare equal with <code>==</code>.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="Equal contents, but two separate lists.">
       <p>What do <code>[] == []</code> and <code>[] is []</code> give?</p>
-      <span class="opt" data-correct="1"><code>True</code>, then <code>False</code>: equal contents, but two separate lists</span>
+      <span class="opt" data-correct="1"><code>True</code>, then <code>False</code></span>
       <span class="opt"><code>True</code>, then <code>True</code></span>
       <span class="opt"><code>False</code>, then <code>False</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>After the code above, what does <code>print(Device.history)</code> show?</p>
-      <span class="opt" data-correct="1"><code>['out']</code></span>
       <span class="opt"><code>[]</code></span>
+      <span class="opt" data-correct="1"><code>['out']</code></span>
       <span class="opt"><code>AttributeError</code></span>
       <div class="feedback"></div>
     </div>
@@ -145,9 +145,9 @@ print(a.history, b.history)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>After <code>b.branch = "Hill"</code>, what does <code>print(a.branch, Device.branch)</code> show?</p>
-      <span class="opt" data-correct="1"><code>Bay Bay</code></span>
       <span class="opt"><code>Hill Hill</code></span>
       <span class="opt"><code>Bay Hill</code></span>
+      <span class="opt" data-correct="1"><code>Bay Bay</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
@@ -194,8 +194,8 @@ print("fresh ", c.history, d.history, c.history == d.history)</textarea>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p>Which attribute should a device class make in <code>__init__</code>?</p>
-      <span class="opt" data-correct="1"><code>history</code>, a list that must be separate for every device</span>
       <span class="opt"><code>branch</code>, when every device is at the same branch</span>
+      <span class="opt" data-correct="1"><code>history</code>, a list that must be separate for every device</span>
       <span class="opt">Neither; both belong in the class body</span>
       <div class="feedback"></div>
     </div>
@@ -311,6 +311,10 @@ print("fresh ", c.history, d.history, c.history == d.history)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

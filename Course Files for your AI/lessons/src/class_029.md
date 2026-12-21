@@ -35,9 +35,9 @@ Decide what one unit means before you write the code. A cart holding three tags 
 
 ```quiz
 Which call makes Python run `cart.__len__()`?
-* `len(cart)`
 - `cart.len()`
 - `print(cart)`
+* `len(cart)`
 ```
 
 ```quiz
@@ -69,16 +69,16 @@ Expect `Cart count 0 0 False`, then `Cart count 1 1 True`. Printing asks for tex
 
 ```quiz
 After two more tags are appended, what does `print(cart)` show?
-* `Cart count 3`
 - `Cart count 1`
+* `Cart count 3`
 - `['K4', ...]`
 ```
 
 ```quiz
 Inside `__len__`, what would `return len(self)` do?
-* Call `__len__` again and again, until Python raises `RecursionError`
 - Return the number of tags
 - Return 0
+* Call `__len__` again and again, until Python raises `RecursionError`
 ```
 
 ## 3 · Empty or absent?
@@ -98,9 +98,10 @@ For an empty cart, what does `if cart: print("busy")` do?
 
 ```quiz
 `cart` holds an empty `Cart`. What is `cart is None`?
-* `False`: an empty cart isn't the same as no cart
 - `True`
+* `False`
 - `TypeError`
+? An empty cart isn't the same as no cart.
 ```
 
 ## 4 · Worked example: the calls behind the built-ins
@@ -151,9 +152,9 @@ Now add a `__bool__` method that prints `"  __bool__ runs"` and returns `True`, 
 
 ```quiz
 Which method should a `Tray` class define so that `len(tray)` works?
-* `__len__`
 - `len`
 - `__length__`
+* `__len__`
 ```
 
 | You write | Python calls | Must return |

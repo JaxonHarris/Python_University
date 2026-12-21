@@ -92,9 +92,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>A line with room for two is empty after service, and A, B and C arrive in that order. Under today's policy, what happens?</p>
-      <span class="opt" data-correct="1">A and B are admitted; C is rejected and the rejection is recorded</span>
       <span class="opt">B and C are admitted, because the newest requests are kept</span>
       <span class="opt">All three are admitted and the line holds three</span>
+      <span class="opt" data-correct="1">A and B are admitted; C is rejected and the rejection is recorded</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -123,25 +123,25 @@ print(events["admitted"], events["rejected"], events["completed"])</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>In this example, what does <code>events["completed"]</code> print, and why?</p>
-      <span class="opt" data-correct="1"><code>0</code>: a <code>Counter</code> reports zero for a key that was never counted</span>
       <span class="opt">Nothing: the line raises <code>KeyError</code></span>
+      <span class="opt" data-correct="1"><code>0</code>: a <code>Counter</code> reports zero for a key that was never counted</span>
       <span class="opt"><code>1</code>, because A is in the line</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>A line starts with one request, receives seven arrivals, completes four and rejects two. What is the ending depth?</p>
-      <span class="opt" data-correct="1">2, because 1 + 7 = 4 + 2 + ending depth</span>
       <span class="opt">3, because 7 - 4 = 3</span>
       <span class="opt">1, because 7 - 4 - 2 = 1</span>
+      <span class="opt" data-correct="1">2, because 1 + 7 = 4 + 2 + ending depth</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Compare two limits</h2>
   <p>Start empty with batches ABC followed by three empty ticks. Serve one before arrivals. Trace limits of one and three. For each limit, record rejected tokens and completed waits. A report of average completed wait alone rewards the smaller line for excluding two requests. Which outcome would a rejected visitor want reported?</p>
   <p>With a limit of one, A is admitted at tick 0 and B and C are rejected. A completes at tick 1 after one tick, so the average completed wait is 1. With a limit of three, all three are admitted, and they complete at ticks 1, 2 and 3 with waits 1, 2 and 3, an average of 2. The smaller line looks twice as fast while serving a third of the visitors. Report rejections and waits side by side.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="Their loss is missing from the average.">
       <p>Why can the average completed wait favor the smaller line unfairly?</p>
-      <span class="opt" data-correct="1">Rejected requests never complete, so their loss is missing from the average</span>
+      <span class="opt" data-correct="1">Rejected requests never complete</span>
       <span class="opt">A smaller line makes the worker faster</span>
       <span class="opt">The average includes rejected requests as zero waits</span>
       <div class="feedback"></div>
@@ -183,8 +183,8 @@ for limit in (1, 2):
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=6">
       <p>A trace passes the check <code>initial + arrivals == completed + rejected + ending</code>. Does that prove the departures were FIFO?</p>
-      <span class="opt" data-correct="1">No: the check counts requests but says nothing about their order</span>
       <span class="opt">Yes: any order violation would break the equality</span>
+      <span class="opt" data-correct="1">No: the check counts requests but says nothing about their order</span>
       <span class="opt">Yes, as long as the ending depth is zero</span>
       <div class="feedback"></div>
     </div>
@@ -303,6 +303,10 @@ for limit in (1, 2):
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -32,16 +32,18 @@ Use a new practice folder. Mode `"x"` creates a file only if that name is free. 
 
 ```quiz
 What does `Path("deliveries.csv")` do on its own?
-* Names a location; no file is created
+* Names a location
 - Creates an empty file
 - Opens the file for reading
+? No file is created.
 ```
 
 ```quiz
 A program opens `deliveries.csv` with mode `"x"`, and that file already exists. What happens?
-* `FileExistsError`: mode `"x"` refuses to replace a file
 - The file is overwritten
+* `FileExistsError`
 - The new rows are added to the end
+? Mode `"x"` refuses to replace a file.
 ```
 
 ## 2 · Round-trip two records
@@ -70,9 +72,9 @@ Opening the file with `newline=""` lets the `csv` module manage line endings its
 
 ```quiz
 What does `row[1]` hold for the Bay, East row?
-* The text `'4'`
 - The number `4`
 - `' East'`
+* The text `'4'`
 ```
 
 ```quiz
@@ -92,16 +94,17 @@ The call `next(reader, None)` takes **one** row from the reader: here, the heade
 
 ```quiz
 The file holds only the header line. What does the `for` loop print?
-* Nothing: `next` already took the only row
 - The header again
+* Nothing
 - `None`
+? `next` already took the only row.
 ```
 
 ```quiz
 The file is completely empty. What does `next(reader, None)` return?
-* `None`
 - `[]`
 - It raises an error
+* `None`
 ```
 
 ## 4 · Worked example: two ways to read one file

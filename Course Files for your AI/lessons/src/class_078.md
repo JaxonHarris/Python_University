@@ -85,8 +85,8 @@ Trace the keyword: `key="badge"` travels from the header into the parameter `key
 
 ```quiz
 When does `formats` first contain `"badge"`?
-- When `make("badge")` runs for the first time
 * When the `class Badge` statement finishes running its hook
+- When `make("badge")` runs for the first time
 - When `a.render("B7")` is called
 ```
 
@@ -238,9 +238,10 @@ The hook raises before it touches either dictionary, so the `class Rival` statem
 
 ```quiz
 In the shared registry, the East desk shows `B7`. Why does the West desk's history also contain `B7`?
-* Both requests returned the same stored object, so they share one `history` list
+* Both requests returned the same stored object
 - `history` is a class attribute shared by every `Badge`
 - `make_shared` copies the East formatter's history into each new instance
+? They share one `history` list.
 ```
 
 The two middle lines are the test that tells the registries apart. From the class registry, `east` and `west` are different objects, and a code shown by one stays out of the other's history. From the shared registry, both names point to **one** object, so the East desk's `B7` leaks into the West desk's history. A good test checks identity (`is`) **and** that a change to one result leaves the other unchanged.
@@ -254,8 +255,9 @@ Now add `class Bare(Formatter): pass` after `Badge`, and predict the error and w
 ```quiz
 `class Bare(Formatter): pass` gives no `key`. What happens?
 - `Bare` is registered under the key `None`
+* `TypeError` during the class statement
 - Nothing until `make("Bare")` is called
-* `TypeError` during the class statement: the hook's required keyword-only `key` is missing
+? The hook's required keyword-only `key` is missing.
 ```
 
 | Piece | Job | Runs |
@@ -268,7 +270,7 @@ Now add `class Bare(Formatter): pass` after `Badge`, and predict the error and w
 
 The rule for the day: **register classes when they are defined, construct a fresh instance when one is requested, and never let a later definition overwrite an approved key.**
 
-**Independent practice** Add a `Plain` formatter with its own key to the Section 2 code and check that both formats work. Attempt to define another class under `badge` inside a `try` block, catch `ValueError` and verify that `make("badge")` still builds a `Badge`. Predict what happens if you omit the key entirely, and what happens if you add `colour="red"` to a header. Then write a short test that distinguishes a class registry from a registry of shared instances, and explain in a comment how state could leak from one branch to another if the same mutable formatter were reused.
+**Independent practice** Add a `Plain` formatter with its own key to the Section 2 code and check that both formats work. Attempt to define another class under `badge` inside a `try` block, catch `ValueError` and verify that `make("badge")` still builds a `Badge`. Predict what happens if you omit the key entirely, and what happens if you add `colour="red"` to a header. Then write a short test that tells a class registry apart from a registry of shared instances. Explain in a comment how state could leak from one branch to another if the same mutable formatter were reused.
 
 ## 6 · Exit ticket
 

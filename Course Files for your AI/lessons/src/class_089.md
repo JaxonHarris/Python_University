@@ -24,7 +24,7 @@ Recall from Lesson 087 where an event loop can switch tasks: only at an `await` 
 
 ## 1 · Locate the boundary
 
-**Middleware** wraps an application. It receives the same call the server would make, so it can establish context **before** calling the app, look at or change response events **while** the app runs, and clean up **afterward**. A request identifier should be **opaque** (it means nothing on its own) and free of personal information: never a patron's name or card number. Our examples use fixed synthetic IDs from a trusted test harness.
+**Middleware** wraps an application. It receives the same call the server would make, so it can establish context **before** calling the app, look at or change response events **while** the app runs, and clean up **afterward**. A request identifier should be **opaque** (it means nothing on its own) and free of personal information: never a patron's name or card number. Our examples use fixed made-up IDs from a trusted test harness.
 
 Where should the middleware keep the ID so that code deep inside the handler, such as a logging helper, can read it without passing it through every call?
 
@@ -76,15 +76,16 @@ Prefer **immutable** values, such as a string ID. Copying a context copies the b
 ```quiz
 Two requests run as tasks on one event loop, and each stores its ID in a `threading.local()` object. Why can one log the other's ID?
 - Thread-local storage is cleared whenever a task awaits
-* Both tasks run on the same thread, so they share the same thread-local slot
 - `threading.local()` only works inside `asyncio.to_thread`
+* Both tasks run on the same thread
+? They share the same thread-local slot.
 ```
 
 ```quiz
 A task created by `asyncio.gather` calls `request_id.set("R1")`. What does the task that called `gather` see afterwards?
+* Its own earlier value: the child set the ID in its own copy of the context
 - `"R1"`, because all tasks share one context
 - Whichever ID was set last by any task
-* Its own earlier value: the child set the ID in its own copy of the context
 ```
 
 ## 2 · Restore an earlier value
@@ -171,8 +172,8 @@ A middleware layer sets the ID, then the application raises. Why keep the token 
 
 ```quiz
 A handler awaited directly calls `request_id.set("R3")` and returns without resetting. What does the caller's next `request_id.get()` return?
-- `"outside"`: the handler's context copy was thrown away
 * `"R3"`: a direct await runs in the caller's own context
+- `"outside"`: the handler's context copy was thrown away
 - It raises `LookupError` because the token was never used
 ```
 

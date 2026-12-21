@@ -61,15 +61,15 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <div class="q">
       <p>The presenter copies the whole row and then removes <code>note</code>. Tomorrow the supplier adds <code>audit_tag</code>. What happens?</p>
       <span class="opt">Nothing: <code>audit_tag</code> isn't a note, so the display ignores it</span>
-      <span class="opt">The presenter raises <code>KeyError</code> on the unknown field</span>
       <span class="opt"><code>audit_tag</code> is copied into the public reply too</span>
+      <span class="opt">The presenter raises <code>KeyError</code> on the unknown field</span>
       
     </div>
     <div class="q">
       <p>Which reply breaks the contract even though its keys are exactly <code>branch</code> and <code>state</code>?</p>
       <span class="opt"><code>{"branch": "Bay", "state": "closed"}</code></span>
-      <span class="opt"><code>{"branch": "Bay", "state": "open, staff at lunch"}</code></span>
       <span class="opt"><code>{"branch": "Hill", "state": "open"}</code></span>
+      <span class="opt"><code>{"branch": "Bay", "state": "open, staff at lunch"}</code></span>
       
     </div>
   <h2>2 · Predict the projection</h2>
@@ -92,16 +92,16 @@ print(raw["open"])</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What does <code>sign("Bay", {"open": 1})</code> do?</p>
-      <span class="opt">Returns <code>{"branch": "Bay", "state": "open"}</code>, because <code>1</code> is truthy</span>
       <span class="opt">Raises <code>ValueError("invalid flag")</code>: <code>type(1)</code> is <code>int</code>, not <code>bool</code></span>
+      <span class="opt">Returns <code>{"branch": "Bay", "state": "open"}</code>, because <code>1</code> is truthy</span>
       <span class="opt">Returns <code>{"branch": "Bay", "state": "closed"}</code></span>
       
     </div>
     <div class="q">
       <p><code>row = {"open": True, "hours": [9, 17]}</code> and <code>reply = {"hours": row["hours"]}</code>. After <code>reply["hours"].append(20)</code>, what is <code>row["hours"]</code>?</p>
       <span class="opt"><code>[9, 17]</code>: the reply is a new dictionary</span>
-      <span class="opt"><code>[9, 17, 20, 20]</code></span>
       <span class="opt"><code>[9, 17, 20]</code>: both dictionaries hold the same list</span>
+      <span class="opt"><code>[9, 17, 20, 20]</code></span>
       
     </div>
   <h2>3 · Break a weak test</h2>
@@ -177,8 +177,8 @@ except ValueError as error:
     <div class="q">
       <p>Which test catches both an extra key and a bad value in the reply?</p>
       <span class="opt"><code>assertIn("state", reply)</code></span>
-      <span class="opt"><code>assertEqual(set(reply), {"branch", "state"})</code></span>
       <span class="opt"><code>assertEqual(reply, {"branch": "Bay", "state": "open"})</code></span>
+      <span class="opt"><code>assertEqual(set(reply), {"branch", "state"})</code></span>
       
     </div>
   <table>

@@ -53,7 +53,7 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
     <li>A <strong>metric</strong> <strong>summarizes</strong> measurements: the number of requests, or how many failed, per minute.</li>
     <li>A <strong>trace</strong> <strong>connects</strong> the operations of one flow, such as one request passing from desk to catalog.</li>
   </ul>
-  <p>A trace is made of <strong>spans</strong>. Each span describes one operation, with its timing and its own <strong>span ID</strong>. Related spans share a <strong>trace ID</strong>. A child span also records its <strong>parent's span ID</strong>, and that field is what shows direct ancestry: two spans with the same trace ID belong to the same flow, but only <code>child.parent == parent.span</code> says one is the direct child of the other. A request label alone, like the ID from Lesson 089, need not encode any of those relationships.</p>
+  <p>A trace is made of <strong>spans</strong>. Each span describes one operation, with its timing and its own <strong>span ID</strong>. Related spans share a <strong>trace ID</strong>. A child span also records its <strong>parent's span ID</strong>, and that field shows which span is the direct parent. Two spans with the same trace ID belong to the same flow, but only <code>child.parent == parent.span</code> says one is the direct child of the other. A request label alone, like the ID from Lesson 089, need not encode any of those relationships.</p>
   <p>Here is one request as three invented span records. Each span's <strong>own</strong> time is its total minus its direct children's totals:</p>
     <div>
       <pre># Three spans from one desk request: who is whose parent, and where time went
@@ -193,8 +193,8 @@ for keep_header in (True, False):
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>The catalog receives a request whose trace header was dropped on the way. What does its lookup span look like?</p>
-      <span class="opt">It joins the desk's trace, because both are part of the same request</span>
       <span class="opt">It starts a new trace with no parent, so the desk trace shows a missing child</span>
+      <span class="opt">It joins the desk's trace, because both are part of the same request</span>
       <span class="opt">No span is recorded at all</span>
       
     </div>
@@ -225,13 +225,13 @@ print(&quot;failure counter:&quot;, failure_count)</pre>
     </div>
   <p>Head sampling kept exactly 100 traces: 300 spans and 180,000 bytes of raw retained volume. It kept <strong>one</strong> failure, request 560, because the decision was made before anyone knew which requests would fail. One in ten traces kept does <strong>not</strong> mean one in ten failures kept: here it was one in five, and with rare errors it could easily be none.</p>
   <p>The tail rule kept every failure for only 7,200 more bytes, but to do that it had to hold <strong>all 1,000</strong> traces until each finished. And the plain <strong>counter</strong> saw all five failures without storing a single span: plan a separate way, such as a metric, to count every failure, whatever the sampler keeps.</p>
-  <p>The 180,000 bytes also leave costs out. Indexing and storage overhead come on top; exporting spans uses CPU and network; tail sampling needs the buffer; and, on the <strong>request path</strong>, creating spans and writing logs add latency to every request, kept or not.</p>
+  <p>The 180,000 bytes also leave costs out. Indexing and storage cost extra on top. Exporting spans uses CPU and network, and tail sampling needs the buffer. On the <strong>request path</strong>, creating spans and writing logs slow down every request, kept or not.</p>
   <p>Now change the head rule to <code>r["n"] % 20 == 0</code>, and predict the first line before you run it.</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What does tail sampling need that head sampling does not?</p>
       <span class="opt">A trace ID on every span</span>
-      <span class="opt">A buffer that holds each trace until it completes, so the outcome can be judged</span>
+      <span class="opt">A buffer that holds each trace until it completes</span>
       <span class="opt">A collector that counts every failure</span>
       
     </div>

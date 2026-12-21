@@ -38,16 +38,16 @@ To use a pattern several times, compile it once with `re.compile`. The compiled 
 
 ```quiz
 How many characters of the text does `[0-9]` match?
-* Exactly one, chosen from the set
 - One or more digits
+* Exactly one, chosen from the set
 - The digits 0 and 9 only
 ```
 
 ```quiz
 Which text does `re.fullmatch(r"A\.7", text)` accept?
-* Only `A.7`
 - `A.7` and `Ax7`
 - Any three characters that start with `A`
+* Only `A.7`
 ```
 
 ## 2 · Compare three methods
@@ -82,8 +82,8 @@ What does `code.match("BK-0723")` return?
 
 ```quiz
 Which method should a scanner use to accept a complete code?
-* `fullmatch`
 - `search`
+* `fullmatch`
 - `match`
 ```
 
@@ -101,9 +101,9 @@ Keep the original text unchanged, and validate exactly what you'll store.
 
 ```quiz
 Which call accepts `"BK-072\n"`?
-* `re.match(r"^BK-[0-9]{3}$", "BK-072\n")`
 - `re.fullmatch(r"BK-[0-9]{3}", "BK-072\n")`
 - Neither: a newline always fails
+* `re.match(r"^BK-[0-9]{3}$", "BK-072\n")`
 ```
 
 ```quiz
@@ -153,8 +153,8 @@ Now change the `{2,4}` rule to `{2,}` and predict which column changes.
 
 ```quiz
 A note reads `Shelve BK-072 and BK-115.` Which method finds the first code without caring what surrounds it?
-* `search`
 - `match`
+* `search`
 - `fullmatch`
 ```
 

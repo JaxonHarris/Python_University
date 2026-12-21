@@ -134,15 +134,15 @@ print(follow(["request", "explain"]))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does <code>follow([])</code> return?</p>
-      <span class="opt"><code>('invalid', 'offered')</code></span>
       <span class="opt" data-correct="1"><code>('valid', 'offered')</code></span>
+      <span class="opt"><code>('invalid', 'offered')</code></span>
       <span class="opt"><code>None</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="The assignment and the decision are both missing.">
       <p>A case is queued. Can the next event be <code>explain</code> under this table?</p>
-      <span class="opt" data-correct="1">No: the assignment and the decision are both missing</span>
       <span class="opt">Yes, an explanation can be shown at any time</span>
+      <span class="opt" data-correct="1">No</span>
       <span class="opt">Only if the visitor asks twice</span>
       <div class="feedback"></div>
     </div>
@@ -157,9 +157,9 @@ print(follow(["request", "explain"]))</pre>
       <span class="opt" data-correct="1">To <code>decided</code>, through the lead's <code>lead_decide</code> event</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The record should show which step is still owed.">
       <p>Why are recording a decision and showing an explanation separate events?</p>
-      <span class="opt" data-correct="1">A decision can exist before the visitor has been told; the record should show which step is still owed</span>
+      <span class="opt" data-correct="1">A decision can exist before the visitor has been told</span>
       <span class="opt">So the table has more entries</span>
       <span class="opt">Because an explanation can replace a decision</span>
       <div class="feedback"></div>
@@ -206,8 +206,8 @@ for events in histories:
     <div class="q" data-q="q=7">
       <p>How does a valid unfinished history differ from an invalid one?</p>
       <span class="opt">An unfinished history is always shorter</span>
-      <span class="opt">They are the same: both stop before <code>closed</code></span>
       <span class="opt" data-correct="1">It follows permitted transitions but still awaits an action; an invalid one contains a forbidden transition</span>
+      <span class="opt">They are the same: both stop before <code>closed</code></span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -324,6 +324,10 @@ for events in histories:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

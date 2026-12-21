@@ -96,9 +96,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>In a PEP 517 build, which tool supplies the <code>build_wheel</code> hook?</p>
-      <span class="opt" data-correct="1">The backend, such as Hatchling</span>
       <span class="opt">The frontend, such as <code>build</code></span>
       <span class="opt">The lockfile</span>
+      <span class="opt" data-correct="1">The backend, such as Hatchling</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -125,16 +125,16 @@ for project in projects:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>Why does the code use <code>.discard("version")</code> instead of <code>.remove("version")</code>?</p>
-      <span class="opt" data-correct="1"><code>.discard()</code> does nothing when the item is absent, while <code>.remove()</code> would raise <code>KeyError</code></span>
       <span class="opt"><code>.remove()</code> only works on lists</span>
+      <span class="opt" data-correct="1"><code>.discard()</code> does nothing when the item is absent, while <code>.remove()</code> would raise <code>KeyError</code></span>
       <span class="opt"><code>.discard()</code> also deletes the key from the dictionary</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>What would the loop print for <code>{"name": "meridian_notice"}</code>?</p>
-      <span class="opt" data-correct="1"><code>['version']</code></span>
       <span class="opt"><code>[]</code></span>
       <span class="opt"><code>['name']</code></span>
+      <span class="opt" data-correct="1"><code>['version']</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Diagnose: a version with two sources</h2>
@@ -142,17 +142,17 @@ for project in projects:
   <p>Now suppose the release lead wants to derive the version from a source tag. <strong>Remove</strong> the static <code>version = "1.2"</code> line and add <code>dynamic = ["version"]</code>. The backend also needs a working source for that value, and after the build you compare the version in the built metadata with the reviewed release tag. A teammate who adds <code>dynamic = ["version"]</code> but forgets to delete the static line has created a version with <strong>two</strong> sources. The packaging specification treats that as an error, yet today's loop prints <code>[]</code> for it: the static key keeps <code>version</code> out of <code>missing</code>, and <code>.discard()</code> has nothing to remove.</p>
   <p>A legacy project may still configure its build in <code>setup.py</code>. Read its role before migrating it, and use a build frontend instead of asking anyone to run a project's setup script directly.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="The check misses the conflict.">
       <p>What does the Section 2 loop print for <code>{"name": "meridian_notice", "version": "1.2", "dynamic": ["version"]}</code>?</p>
-      <span class="opt" data-correct="1"><code>[]</code>: the check misses the conflict</span>
+      <span class="opt" data-correct="1"><code>[]</code></span>
       <span class="opt"><code>['version']</code></span>
       <span class="opt"><code>['name', 'version']</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>A project lists <code>version</code> in <code>dynamic</code>. What should you compare after the build?</p>
-      <span class="opt" data-correct="1">The version in the built metadata with the reviewed release tag</span>
       <span class="opt">The lockfile with the build requirements</span>
+      <span class="opt" data-correct="1">The version in the built metadata with the reviewed release tag</span>
       <span class="opt">Nothing: a dynamic version is always correct</span>
       <div class="feedback"></div>
     </div>
@@ -192,9 +192,9 @@ print(len(build_requires &amp; runtime), sorted(build_requires | runtime))</text
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=7">
       <p><code>issues(project)</code> returns <code>[]</code>. What has that established?</p>
-      <span class="opt" data-correct="1">Only that the name and exactly one version route are declared</span>
       <span class="opt">That the wheel builds and has the right version</span>
       <span class="opt">That every dependency is installed</span>
+      <span class="opt" data-correct="1">Only that the name and exactly one version route are declared</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -311,6 +311,10 @@ print(len(build_requires &amp; runtime), sorted(build_requires | runtime))</text
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

@@ -95,16 +95,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>In <code>python3 delivery.py Hill 3 --minimum 4</code>, which word is an option's flag?</p>
-      <span class="opt" data-correct="1"><code>--minimum</code></span>
       <span class="opt"><code>Hill</code></span>
+      <span class="opt" data-correct="1"><code>--minimum</code></span>
       <span class="opt"><code>3</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>How does a positional argument get its meaning?</p>
-      <span class="opt" data-correct="1">From its place among the words after the script name</span>
       <span class="opt">From a flag in front of it</span>
       <span class="opt">From its type</span>
+      <span class="opt" data-correct="1">From its place among the words after the script name</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Rehearse a command</h2>
@@ -135,8 +135,8 @@ if __name__ == "__main__":
     </div>
     <div class="q" data-q="q=4">
       <p>What type does <code>args.count</code> have after parsing?</p>
-      <span class="opt" data-correct="1"><code>int</code>, because of <code>type=int</code></span>
       <span class="opt"><code>str</code>, as it was typed</span>
+      <span class="opt" data-correct="1"><code>int</code>, because of <code>type=int</code></span>
       <span class="opt"><code>float</code></span>
       <div class="feedback"></div>
     </div>
@@ -146,14 +146,14 @@ if __name__ == "__main__":
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>What does <code>python3 delivery.py "Bay East" 2 --minimum 2</code> print?</p>
-      <span class="opt" data-correct="1"><code>Bay East True</code>, because 2 meets a minimum of 2</span>
       <span class="opt"><code>Bay East False</code></span>
       <span class="opt">An error, because the branch has a space in it</span>
+      <span class="opt" data-correct="1"><code>Bay East True</code>, because 2 meets a minimum of 2</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="The conversion fails and the run stops.">
       <p>Without the quotes, <code>python3 delivery.py Bay East 2</code> gives the parser three words. What happens?</p>
-      <span class="opt" data-correct="1"><code>East</code> lands in the count's place, so the conversion fails and the run stops</span>
+      <span class="opt" data-correct="1"><code>East</code> lands in the count's place</span>
       <span class="opt">It prints <code>Bay East False</code></span>
       <span class="opt">The parser joins <code>Bay</code> and <code>East</code> for you</span>
       <div class="feedback"></div>
@@ -179,10 +179,10 @@ for words in [["Bay East", "2"], ["--minimum", "1", "Oak", "4"], ["Lake", "-2"]]
   <p>Now add <code>["Pine", "many"]</code> as a fourth list, predict what happens, then run it. Which lines still print, and where does the error message come from?</p>
   <h2>5 · Command lines on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="It converts to an int, then breaks the rule.">
       <p>Which run reaches the program's own nonnegative rule: <code>delivery.py Hill many</code> or <code>delivery.py Hill -2</code>?</p>
-      <span class="opt" data-correct="1"><code>Hill -2</code>: it converts to an <code>int</code>, then breaks the rule</span>
       <span class="opt"><code>Hill many</code></span>
+      <span class="opt" data-correct="1"><code>Hill -2</code></span>
       <span class="opt">Both of them</span>
       <div class="feedback"></div>
     </div>
@@ -301,6 +301,10 @@ for words in [["Bay East", "2"], ["--minimum", "1", "Oak", "4"], ["Lake", "-2"]]
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

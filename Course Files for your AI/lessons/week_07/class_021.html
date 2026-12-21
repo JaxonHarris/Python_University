@@ -91,9 +91,9 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>A linear search looks for an ID that isn't in a list of 50 IDs. How many probes does it make?</p>
-      <span class="opt" data-correct="1">50, one for every position</span>
       <span class="opt">49</span>
       <span class="opt">6</span>
+      <span class="opt" data-correct="1">50, one for every position</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
@@ -116,20 +116,20 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>If the list of sizes also held 63, what extra line would the model print?</p>
-      <span class="opt" data-correct="1"><code>63 6</code></span>
       <span class="opt"><code>63 5</code></span>
+      <span class="opt" data-correct="1"><code>63 6</code></span>
       <span class="opt"><code>63 32</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>What would the model print for a size of <code>1</code>?</p>
-      <span class="opt" data-correct="1"><code>1 1</code></span>
       <span class="opt"><code>1 0</code></span>
       <span class="opt">Nothing; the loop doesn't run</span>
+      <span class="opt" data-correct="1"><code>1 1</code></span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Name the growth</h2>
-  <p><strong>Big O</strong> describes an upper bound on how the work grows as the input grows. We'll use the closest simple bound for each worst case.</p>
+  <p><strong>Big O</strong> is a short way to say how the work grows as the input grows, in the worst case. O(n) means "grows in step with n": twice the input, about twice the work. O(log n) means "grows very slowly": doubling the input adds only one more step. We'll use the simplest label that fits each worst case.</p>
   <ul>
     <li>Linear search takes <strong>O(n)</strong> probes: double the number of entries, and its worst-case work doubles.</li>
     <li>Binary search takes <strong>O(log n)</strong> probes, where log base two counts repeated halvings. Doubling a non-empty catalog adds just <strong>one</strong> probe to its worst case: 1,000 sorted IDs need at most 10, and 2,000 need at most 11.</li>
@@ -144,10 +144,10 @@
       <span class="opt">It stays at 10</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="Its worst case there is still 20 probes.">
       <p>Binary search finds an ID on its first probe in a catalog of a million IDs. What does that show?</p>
-      <span class="opt" data-correct="1">Only a best case; its worst case there is still 20 probes</span>
       <span class="opt">That binary search is O(1)</span>
+      <span class="opt" data-correct="1">Only a best case</span>
       <span class="opt">That a linear search would have needed a million probes</span>
       <div class="feedback"></div>
     </div>
@@ -196,11 +196,11 @@ for n in [0, 1, 2, 7, 8, 15, 16, 1000, 2000]:
   <p>Compare two situations. A volunteer needs <strong>one</strong> lookup in a short, unsorted donation list. A clerk makes <strong>hundreds</strong> of lookups against a catalog that arrives sorted and is checked once. Which search fits each? Count the cost of preparing the data, and ask whether the original positions matter.</p>
   <p>For the volunteer, linear search wins. Sorting has to look at every entry at least once, so it can't beat a single scan, and it moves the entries, so their original positions would be lost. For the clerk, the check is paid once, and every lookup after that is O(log n): binary search wins by a wide margin.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="Sorting first can&#x27;t beat one scan, and it moves the entries.">
       <p>A volunteer needs one lookup in a short, unsorted donation list, and the position in that list matters. Which search fits?</p>
-      <span class="opt" data-correct="1">Linear search: sorting first can't beat one scan, and it moves the entries</span>
       <span class="opt">Binary search, after sorting the list</span>
       <span class="opt">Binary search on the unsorted list</span>
+      <span class="opt" data-correct="1">Linear search</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=8">
@@ -324,6 +324,10 @@ for n in [0, 1, 2, 7, 8, 15, 16, 1000, 2000]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

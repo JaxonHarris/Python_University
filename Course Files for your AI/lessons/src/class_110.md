@@ -36,9 +36,9 @@ In Python 3.12's default legacy transaction mode, `isolation_level=None` disable
 
 ```quiz
 With `isolation_level=None`, when does a transaction start?
-* Only when our code executes `BEGIN`
 - Automatically before every `UPDATE` or `INSERT`
 - When the connection opens
+* Only when our code executes `BEGIN`
 ```
 
 ```quiz
@@ -79,16 +79,16 @@ The exception was deliberately induced to stand in for "the worker failed betwee
 
 ```quiz
 What does the `print` line show?
-* `(2,)`: the rollback undid the decrement, and the original row was committed before `BEGIN`
 - `(1,)`: the decrement was already applied
+* `(2,)`: the rollback undid the decrement, and the original row was committed before `BEGIN`
 - `None`: the rollback removed the row
 ```
 
 ```quiz
 Just after the duplicate `INSERT` raises, before the handler runs, what is `db.in_transaction`?
-* `True`: the failed statement was cancelled, but the transaction is still open
 - `False`: SQLite rolled everything back automatically
 - `False`: the error committed the decrement
+* `True`: the failed statement was cancelled, but the transaction is still open
 ```
 
 ## 3 · Trace a clean commit
@@ -153,8 +153,8 @@ Now change the first `INSERT INTO bins` to start A at quantity 0 and predict all
 
 ```quiz
 Which case would lead a retry to decrement stock a second time?
-* `before`: stock changed but no receipt records it
 - `inside`: the receipt insert failed
+* `before`: stock changed but no receipt records it
 - `clean`: it committed both writes
 ```
 
@@ -175,9 +175,10 @@ The rule for the day: **put the stock change and the receipt inside one `BEGIN` 
 
 ```quiz
 A conditional `UPDATE ... WHERE code = ? AND qty > 0` reports `rowcount` 0. What do you know?
-* No row matched: the bin was empty, or the code doesn't exist
 - The update failed with an error
 - The bin was decremented to zero
+* No row matched
+? The bin was empty, or the code doesn't exist.
 ```
 
 ## 6 · Exit ticket

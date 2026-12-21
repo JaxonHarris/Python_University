@@ -39,8 +39,8 @@ You're stopped in `convert`, which was called by `parse`. How do you look at `pa
 
 ```quiz
 A traceback lists `import_rows`, then `parse`, then `convert`. In which function did the error arise?
-* `convert`, the last frame listed
 - `import_rows`, the first frame listed
+* `convert`, the last frame listed
 - Whichever function contains the `try` statement
 ```
 
@@ -73,16 +73,17 @@ The first call prints the report and returns `None`. The second strips `" 4 "` t
 
 ```quiz
 Why doesn't `int` appear in the frame list?
-* It's a built-in written in C, so it adds no Python function frame
 - `extract_tb` hides functions from the standard library
 - `int` succeeded, so it isn't part of the failure
+* It's a built-in written in C, so it adds no Python function frame
 ```
 
 ```quiz
 `import_one` catches the `ValueError` and returns `None`. Why would nobody see the usual traceback printout?
-* The error was handled, so it never reaches the top level, where Python prints unhandled tracebacks
+* The error was handled
 - `extract_tb` deletes the traceback after reading it
 - `ValueError` never produces a traceback
+? It never reaches the top level, where Python prints unhandled tracebacks.
 ```
 
 ## 3 · Diagnose: read one value per frame
@@ -127,8 +128,8 @@ In Python 3.12, you could assign `tb = error.__traceback__` inside the handler a
 
 ```quiz
 The last frame is `to_count`, but the fix goes in `parse_row`. What evidence supports that?
-* The contract makes `parse_row` responsible for rejecting blank fields before it calls `to_count`
 - The last frame in a traceback is never the one to repair
+* The contract makes `parse_row` responsible for rejecting blank fields before it calls `to_count`
 - `to_count` is too short to contain a bug
 ```
 
@@ -176,9 +177,9 @@ Both bad inputs return `None`. A test that checks only for `None` can't tell whi
 
 ```quiz
 After the guard, what frame list does a blank field produce?
-* `['import_one', 'parse_row']`
 - `['import_one', 'parse_row', 'to_count']`
 - `['parse_row']`
+* `['import_one', 'parse_row']`
 ```
 
 | Term or tool | What it gives you | Watch out for |

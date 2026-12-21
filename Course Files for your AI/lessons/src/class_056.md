@@ -45,9 +45,10 @@ In `catalog.py:4 DOC1 missing docstring`, what is `DOC1`?
 
 ```quiz
 Which tool could decide that a blank branch should fall back to `Main`?
-* None of them: that is a design decision, recorded in a docstring and checked by a test
 - A formatter
+* None of them
 - A linter
+? That is a design decision, recorded in a docstring and checked by a test.
 ```
 
 ## 2 · Inspect the syntax tree
@@ -80,9 +81,10 @@ The only statements that **run** are the ones outside the string: the import, th
 
 ```quiz
 Does `ast.parse(source)` call `copies`?
-* No: it builds a tree that describes the code and runs none of it
 - Yes, once, to check that it works
 - Only if `copies` has no docstring
+* No
+? It builds a tree that describes the code and runs none of it.
 ```
 
 ```quiz
@@ -104,16 +106,17 @@ One more gap: a docstring that is present but unhelpful, such as `"""Do it."""`,
 
 ```quiz
 After adding a docstring to `copies`, the report is empty. What has that shown?
-* Every public top-level function has a docstring, nothing more
 - `copies` now runs without errors
+* Every public top-level function has a docstring, nothing more
 - The docstring is accurate
 ```
 
 ```quiz
 The sample gains `class Desk:` with an undocumented method `show`. Is `show` reported?
-* No: the loop only looks at `tree.body`, the top-level statements
 - Yes, as line 1 of the class
 - Yes, but only if `show` is public
+* No
+? The loop only looks at `tree.body`, the top-level statements.
 ```
 
 ## 4 · Worked example: findings as data

@@ -83,7 +83,7 @@
     JavaScript is off. The checks won't run. Read on; the content is complete without it.
   </div>
   <h2>0 · The scenario: your final classroom review</h2>
-  <p>This is the last lesson of the weekday sequence. In the rehearsal, the director listens to your staffing brief from Lesson 144 and asks one question: <strong>"What evidence would change your mind?"</strong> Before you read on, write down the most consequential assumption in that brief.</p>
+  <p>This is the last lesson of the weekday sequence. In the rehearsal, the director listens to your staffing brief from Lesson 144 and asks one question: <strong>"What evidence would change your mind?"</strong> Before you read on, write down the assumption in that brief that matters most.</p>
   <p>Today you'll defend a recommendation, revise it when the evidence changes and leave a clear record for a second reviewer. Everything is still a fictional rehearsal: no live system changes, and the director, not you, makes the decision.</p>
   <h2>1 · Prepare a decision someone else can inspect</h2>
   <p>Build the briefing in this order:</p>
@@ -100,15 +100,15 @@
     <div class="q" data-q="q=1">
       <p>Which opening line best serves the director?</p>
       <span class="opt">"We ran 20 version C examples across two interfaces and logged each route."</span>
-      <span class="opt" data-correct="1">"Hold the kiosk trial and keep the current menu: two of 20 version C examples were routed wrongly."</span>
       <span class="opt">"The results are mixed, so more analysis may be needed."</span>
+      <span class="opt" data-correct="1">"Hold the kiosk trial and keep the current menu: two of 20 version C examples were routed wrongly."</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>Which statement about the fallback belongs in the briefing?</p>
+      <span class="opt" data-correct="1">"In rehearsal, the static menu opened without the reader and reached the desk option; the desk lead rechecks it before any trial."</span>
       <span class="opt">"The static menu will work under any future condition."</span>
       <span class="opt">"The fallback is safe, so no owner is needed."</span>
-      <span class="opt" data-correct="1">"In rehearsal, the static menu opened without the reader and reached the desk option; the desk lead rechecks it before any trial."</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Inspect a rehearsal brief</h2>
@@ -134,8 +134,8 @@ for number, name in enumerate(sections, start=1):
     <div class="q" data-q="q=4">
       <p>The checklist prints nothing for a new brief. Does that prove the recommendation is defensible?</p>
       <span class="opt">Yes: every section has an answer</span>
-      <span class="opt" data-correct="1">No: nonempty text can still be vague or inaccurate, so a reviewer must inspect the evidence and reasoning</span>
       <span class="opt">Yes, as long as the owner signs it</span>
+      <span class="opt" data-correct="1">No: nonempty text can still be vague or inaccurate, so a reviewer must inspect the evidence and reasoning</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Take a challenge</h2>
@@ -147,9 +147,9 @@ for number, name in enumerate(sections, start=1):
     <li><strong>The unexpected field</strong> belongs to the privacy owner, who checks export fields. Nobody should widen the trial until that owner explains it.</li>
   </ul>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=5">
+    <div class="q" data-q="q=5" data-why="Fresh, independent cases test whether it generalizes.">
       <p>Why aren't the two corrected examples enough to recommend D?</p>
-      <span class="opt" data-correct="1">The change may only fix the known examples; fresh, independent cases test whether it generalizes</span>
+      <span class="opt" data-correct="1">The change may only fix the known examples</span>
       <span class="opt">Two examples are always too few for any claim</span>
       <span class="opt">D must be tested on version C's records first</span>
       <div class="feedback"></div>
@@ -157,8 +157,8 @@ for number, name in enumerate(sections, start=1):
     <div class="q" data-q="q=6">
       <p>What happens to the statement "two of 20 version C examples were routed wrongly" now that D exists?</p>
       <span class="opt">It should be deleted, because C is no longer proposed</span>
-      <span class="opt">It should be rewritten to describe D</span>
       <span class="opt" data-correct="1">It stays in the record as a historical fact about C</span>
+      <span class="opt">It should be rewritten to describe D</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: a decision log</h2>
@@ -191,8 +191,8 @@ print(len(log), log[0]["decision"])</textarea>
     <div class="q" data-q="q=7">
       <p>A later report changes the recommendation. Why keep the earlier decision in the log?</p>
       <span class="opt">So the director can choose whichever decision they prefer</span>
-      <span class="opt" data-correct="1">It records what was known at each stage and explains the reason for the revision</span>
       <span class="opt">Because deleting entries from a list raises an error</span>
+      <span class="opt" data-correct="1">It records what was known at each stage and explains the reason for the revision</span>
       <div class="feedback"></div>
     </div>
   <table>
@@ -310,6 +310,10 @@ print(len(log), log[0]["decision"])</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

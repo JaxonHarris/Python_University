@@ -38,15 +38,16 @@ Python's built-in `list.index` also finds the first match, but for a missing tar
 
 ```quiz
 What does `[10, 20].index(40)` do?
-* Raises `ValueError`, because 40 isn't in the list
+* Raises `ValueError`
 - Returns `-1`
 - Returns `None`
+? 40 isn't in the list.
 ```
 
 ```quiz
 A search returns `-1` and the program prints `ids[-1]` for `ids = [17, 23, 31]`. What prints?
-* `31`, the last element, which looks like a real result
 - An `IndexError`
+* `31`, the last element, which looks like a real result
 - `None`
 ```
 
@@ -74,9 +75,9 @@ Look at where `return -1, probes` sits: **after** the loop, not inside it. One u
 
 ```quiz
 What does `first_scan([7, 7, 7], 7)` return?
-* `(0, 1)`
 - `(2, 3)`
 - `(0, 3)`
+* `(0, 1)`
 ```
 
 ```quiz
@@ -88,9 +89,10 @@ What does `first_scan([3, 1, 4], 9)` return?
 
 ```quiz
 Someone indents `return -1, probes` into the loop, level with the `if`. What does `first_scan([10, 20], 20)` return?
-* `(-1, 1)`, because the first mismatch ends the call
 - `(1, 2)`, the same as before
+* `(-1, 1)`
 - `(-1, 2)`
+? The first mismatch ends the call.
 ```
 
 ## 3 · Use a result without losing index zero
@@ -112,9 +114,10 @@ Now consider the shorter test `if position:`. In a condition, `0` is **false** a
 
 ```quiz
 With `if position:` instead, and the pair `(0, 1)`, what prints?
-* `No match`, because 0 is false
 - `Found 17 after 1`
 - An error
+* `No match`
+? 0 is false.
 ```
 
 ```quiz

@@ -20,13 +20,13 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 A librarian wants the total number of books in the first two requests of a queue with quantities 3, 5 and 9. A **prefix** is the first part of a sequence. Which item sits at the end of a prefix of length two? What should an empty prefix contribute?
 
-The prefix of length two is 3 and 5, so it ends at index **1**, one less than its length, and its total is 8. An empty prefix contributes 0. Today you'll trace a function that calls **itself**, show why it stops, and compare its memory use with a loop. Use only short lists for this exercise.
+The prefix of length two is 3 and 5, so it ends at index **1**, one less than its length, and its total is 8. An empty prefix contributes 0. Today you'll trace a function that calls **itself**. That's called **recursion**, and such a function is a **recursive function**. You'll show why it stops, and compare its memory use with a loop. Use only short lists for this exercise.
 
 ## 1 · Make the question smaller
 
 To total the first three quantities, ask for the total of the first two and add the third. To total the first two, ask for the first one and add the second. Eventually you ask for zero quantities, and their sum is zero. That directly solvable case is called the **base case**.
 
-The second ingredient is **progress**: each recursive call must move closer to the base case. For this function the agreement is that `n` is an integer from 0 to the length of the list, inclusive. Every call uses the same list; only the number of entries under consideration changes.
+The second ingredient is **progress**: each recursive call must move closer to the base case. For this function, `n` must be a whole number from 0 up to the length of the list (including both ends). Every call uses the same list; only the number of entries under consideration changes.
 
 **Predict.**
 
@@ -39,8 +39,8 @@ A prefix of length 3 of `[3, 5, 9]` ends at which index?
 
 ```quiz
 What is the total of a prefix of length 0?
-* 0, the base case
 - 3, the first value
+* 0, the base case
 - It can't be computed
 ```
 
@@ -65,9 +65,9 @@ Each call has its **own** local `n`; the calls don't share one. Returning a valu
 
 ```quiz
 In `prefix_total(books, 3)`, which call returns first?
-* The call with `n` equal to 0
 - The call with `n` equal to 3
 - The call with `n` equal to 1
+* The call with `n` equal to 0
 ```
 
 ```quiz
@@ -98,16 +98,17 @@ On paper only, imagine passing `n` unchanged: `trace(n)` instead of `trace(n - 1
 
 ```quiz
 What would `print(trace(0))` show?
-* `enter 0`, then `0`
 - Nothing at all
+* `enter 0`, then `0`
 - `enter 0`, `leave 0`, then `0`
 ```
 
 ```quiz
 What happens if the recursive line calls `trace(n)` instead of `trace(n - 1)`?
-* No call reaches the base case, so Python raises `RecursionError`
 - It prints `enter 2` once and stops
 - It returns 0 at once
+* No call reaches the base case
+? Python raises `RecursionError`.
 ```
 
 ## 4 · Worked example: watch the chain grow and shrink

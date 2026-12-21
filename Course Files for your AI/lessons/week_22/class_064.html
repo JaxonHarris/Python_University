@@ -107,8 +107,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p>What does a new virtual environment contain by default?</p>
-      <span class="opt" data-correct="1">Its own Python executable and an empty place for third-party packages</span>
       <span class="opt">A full copy of the operating system</span>
+      <span class="opt" data-correct="1">Its own Python executable and an empty place for third-party packages</span>
       <span class="opt">Every package installed in the base Python</span>
       <div class="feedback"></div>
     </div>
@@ -126,9 +126,9 @@ for source, prefix, original, packages in runs:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What would the shell line print if its prefix were also <code>/runtime</code>?</p>
-      <span class="opt" data-correct="1"><code>shell False 2.1</code></span>
       <span class="opt"><code>shell True 2.1</code></span>
       <span class="opt"><code>shell False missing</code></span>
+      <span class="opt" data-correct="1"><code>shell False 2.1</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -145,16 +145,16 @@ for source, prefix, original, packages in runs:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>You run <code>/catalog/.venv/bin/python -m pip install chart</code>. Which interpreter's environment receives the package?</p>
-      <span class="opt" data-correct="1">The one at <code>/catalog/.venv</code>, because you named its interpreter</span>
       <span class="opt">Whichever Python the editor uses</span>
+      <span class="opt" data-correct="1">The one at <code>/catalog/.venv</code>, because you named its interpreter</span>
       <span class="opt">The base installation, because pip always installs there</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>The editor still points at <code>/runtime</code>. Which repair avoids changing a shared installation?</p>
-      <span class="opt" data-correct="1">Point the editor's interpreter setting at <code>/catalog/.venv</code></span>
       <span class="opt">Install chart into <code>/runtime</code> for everyone</span>
       <span class="opt">Activate the environment in another terminal</span>
+      <span class="opt" data-correct="1">Point the editor's interpreter setting at <code>/catalog/.venv</code></span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: absent or different?</h2>
@@ -192,9 +192,9 @@ print("blocked:", blocked)</textarea>
   <p>The two blocked launchers need different fixes. The editor needs to point at an environment that has chart. The scheduler's environment needs chart changed to 2.1, or the scheduler needs to point at an approved environment that already has it.</p>
   <h2>5 · Interpreters on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="You still need its inventory to know the versions.">
       <p>A launcher's <code>sys.prefix</code> differs from its <code>sys.base_prefix</code>. What can you conclude?</p>
-      <span class="opt" data-correct="1">It's probably running in a virtual environment; you still need its inventory to know the versions</span>
+      <span class="opt" data-correct="1">It's probably running in a virtual environment</span>
       <span class="opt">It has every package the report needs</span>
       <span class="opt">It's running a different Python version from the base</span>
       <div class="feedback"></div>
@@ -313,6 +313,10 @@ print("blocked:", blocked)</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

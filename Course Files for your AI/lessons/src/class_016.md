@@ -18,11 +18,11 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: which number did the manager ask for?
 
-Pack 6 turns Meridian Library's raw records into a report a manager can use. All branches and numbers are **synthetic**. Every day the branches send **batches of checkout slips**. Each batch is a pair: the branch name and the number of loans in it. North sends five slips in the morning and two in the afternoon. West sends three at noon.
+Pack 6 turns Meridian Library's raw records into a report a manager can use. All branches and numbers are **made up** for practice. Every day the branches send **batches of checkout slips**. Each batch is a pair: the branch name and the number of loans in it. North sends five slips in the morning and two in the afternoon. West sends three at noon.
 
 The manager asks two questions that sound alike: *How many deliveries arrived?* and *How many loans did each branch report?* Write down your two predictions now. The first answer is a **count of records**; the second is a **sum of quantities per branch**. By the end of class you'll build both from the same list of pairs, using a dictionary keyed by branch.
 
-Pack 3 introduced dictionaries as lookups: give a key, get its value. Today they become **accumulators**, a running total for each key that grows as the records arrive.
+Pack 3 introduced dictionaries as lookups: give a key, get its value. Today they become **accumulators**: a running total for each key that grows as the records arrive.
 
 ## 1 · What a key can hold
 
@@ -34,7 +34,7 @@ print(latest.get("East", 0))
 print("East" in latest)
 ```
 
-A dictionary stores **one value per key** at a time. The literal mentions North twice, and the second entry **replaces** the first before any loop runs. So `latest["North"]` is `2`, the dictionary has `2` keys, and the five morning slips can't be recovered from it. A dictionary is a summary, not a log.
+A dictionary stores **one value per key** at a time. The dictionary as written mentions North twice, and the second entry **replaces** the first before any loop runs. So `latest["North"]` is `2`, the dictionary has `2` keys, and the five morning slips can't be recovered from it. A dictionary is a summary, not a log.
 
 `.get("East", 0)` returns the default `0` because East is absent, and it **adds nothing**: the membership check `"East" in latest` is still `False`. Keep this distinction in mind all week. In a numeric summary, a branch that **reported zero** loans and a branch that **didn't report at all** can both print as `0`. Only `in` tells them apart.
 
@@ -43,14 +43,15 @@ A dictionary stores **one value per key** at a time. The literal mentions North 
 ```quiz
 `d = {"A": 1, "B": 2, "A": 9}`. What is `len(d)`?
 - `3`
-* `2`, because the second `"A"` replaces the first value
 - `1`
+* `2`
+? The second `"A"` replaces the first value.
 ```
 
 ```quiz
 `d = {"North": 2}`, then `x = d.get("East", 0)`. What is `"East" in d` now?
-- `True`, because `.get` added East with the default
 * `False`, because `.get` returns the default without adding a key
+- `True`, because `.get` added East with the default
 - An error, because East is missing
 ```
 
@@ -75,16 +76,18 @@ Here's a claim you can check at any point: **after every pass, each key holds th
 
 ```quiz
 `totals = {}`, then `totals["Bay"] = totals["Bay"] + 1`. What happens?
-* `KeyError`, because `"Bay"` isn't a key yet
 - `totals` becomes `{'Bay': 1}`
+* `KeyError`
 - `totals` becomes `{'Bay': 0}`
+? `"Bay"` isn't a key yet.
 ```
 
 ```quiz
 In the loop above, `totals = {}` is moved inside the loop. What does `totals` hold at the end?
 - `{'North': 7, 'West': 3}`
-* `{'North': 2}`, because each pass starts from an empty dictionary
 - `{'North': 5, 'West': 3}`
+* `{'North': 2}`
+? Each pass starts from an empty dictionary.
 ```
 
 ## 3 · Count instead of adding quantities
@@ -115,8 +118,8 @@ With the batches above, what is `deliveries["West"]` after the loop?
 
 ```quiz
 West is updated on the first and third passes. Where does West appear when you loop over `deliveries.items()`?
-* First, because a key keeps the position where it was first inserted
 - Last, because it was updated most recently
+* First, because a key keeps the position where it was first inserted
 - In a random position
 ```
 

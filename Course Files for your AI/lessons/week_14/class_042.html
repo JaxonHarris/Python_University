@@ -86,7 +86,7 @@
   <p>A partner library already has a renderer with exactly the right behavior. But its class belongs to another team, and it doesn't inherit from our <code>Report</code>. Must they change their inheritance tree for our desk to use it?</p>
   <p>No. Our desk only ever <strong>calls</strong> <code>render(count)</code> and uses the string it gets back, so any object that can do that will work. Today you'll write that requirement down as a small <strong>protocol</strong>, and test an independent implementation against the same expectations.</p>
   <h2>1 · Describe what the caller needs</h2>
-  <p>A <strong>protocol</strong> describes the operations a caller depends on. With <strong>structural typing</strong>, a type checker recognizes a compatible implementation by its members, even when the class never inherits from the protocol. The actual call at runtime uses ordinary method lookup, as always.</p>
+  <p>A <strong>protocol</strong> describes the operations a caller depends on. With <strong>structural typing</strong>, a type checker recognizes a compatible implementation by its members, even when the class never inherits from the protocol. When the program actually runs, the call uses ordinary method lookup, as always.</p>
   <p>Our desk needs exactly one operation: it supplies a count and expects a string. In the protocol below, the method's body is <code>...</code>, an ellipsis, which stands in for an implementation. The independent classes do the real work.</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
@@ -96,10 +96,10 @@
       <span class="opt">A particular way of formatting the count</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="It fits by having a compatible render method.">
       <p>Does <code>Compact</code> need to be written <code>class Compact(Renderer):</code> for <code>ticket</code> to accept it?</p>
-      <span class="opt" data-correct="1">No: it fits by having a compatible <code>render</code> method</span>
       <span class="opt">Yes, or Python raises <code>TypeError</code></span>
+      <span class="opt" data-correct="1">No</span>
       <span class="opt">Yes, or the protocol's <code>...</code> runs instead</span>
       <div class="feedback"></div>
     </div>
@@ -123,9 +123,9 @@ print(ticket(Partner(), 5))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What would <code>ticket(Partner(), 0)</code> return?</p>
-      <span class="opt" data-correct="1"><code>'[Total 0]'</code></span>
       <span class="opt"><code>'[0]'</code></span>
       <span class="opt"><code>'Total 0'</code></span>
+      <span class="opt" data-correct="1"><code>'[Total 0]'</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -141,16 +141,16 @@ print(ticket(Partner(), 5))</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p><code>Partner.render</code> now always returns <code>"Total 1"</code>. Which single test would still pass?</p>
-      <span class="opt" data-correct="1"><code>ticket(Partner(), 1) == "[Total 1]"</code></span>
       <span class="opt"><code>ticket(Partner(), 0) == "[Total 0]"</code></span>
+      <span class="opt" data-correct="1"><code>ticket(Partner(), 1) == "[Total 1]"</code></span>
       <span class="opt"><code>ticket(Partner(), 5) == "[Total 5]"</code></span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="Member names, parameters and types.">
       <p>What can a protocol describe, even with a type checker's help?</p>
-      <span class="opt" data-correct="1">The shape: member names, parameters and types</span>
       <span class="opt">That each result is correct</span>
       <span class="opt">That the class has been tested</span>
+      <span class="opt" data-correct="1">The shape</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: shape passes, behavior decides</h2>
@@ -319,6 +319,10 @@ for provider in [Compact(), Partner(), Stuck(), Shelf()]:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

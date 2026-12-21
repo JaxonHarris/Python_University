@@ -86,7 +86,7 @@
   <p>Meridian Library is weighing a new design for its FAQ service. The candidate costs fewer units per lookup than the current service, but it needs a one-time setup review before it can start. In Lesson 141, a passing control check sent the file to the director instead of approving anything. The director will now ask a plain question: is the candidate actually cheaper?</p>
   <p>The honest answer is "it depends on how long you look." A large setup charge makes the candidate expensive at first, and the smaller per-lookup cost wins it back slowly. Today you'll compare both options over the same period and the same workload, and find the week where the cheaper option changes.</p>
   <h2>1 · State what the numbers mean</h2>
-  <p>Meridian compares the two designs in invented <strong>resource units</strong>. These are synthetic assumptions for a planning exercise, not a real budget. Each charge has a shape:</p>
+  <p>Meridian compares the two designs in invented <strong>resource units</strong>. These are made-up assumptions for a planning exercise, not a real budget. Each charge has a shape:</p>
   <ul>
     <li>A <strong>one-time setup</strong> cost is counted once, at the start of the period.</li>
     <li>A <strong>recurring</strong> cost applies every week, whether or not anyone uses the service.</li>
@@ -102,11 +102,11 @@
       <span class="opt">100 units: setup plus one weekly charge</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=2">
+    <div class="q" data-q="q=2" data-why="It appears on both sides and cancels.">
       <p>Both options pay the same 20 units of monitoring every week. What does that charge do to the difference between their totals?</p>
       <span class="opt">It doubles the difference</span>
       <span class="opt">It flips which option is cheaper</span>
-      <span class="opt" data-correct="1">Nothing: it appears on both sides and cancels</span>
+      <span class="opt" data-correct="1">Nothing</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Compare two horizons</h2>
@@ -121,16 +121,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>What does the loop print for week 2, which it skips?</p>
-      <span class="opt"><code>2 640 640 0</code></span>
       <span class="opt" data-correct="1"><code>2 640 740 -100</code></span>
+      <span class="opt"><code>2 640 640 0</code></span>
       <span class="opt"><code>2 600 700 -100</code></span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
       <p>Suppose the setup were 400 units instead of 300. In which week would the candidate first be strictly cheaper?</p>
       <span class="opt">Week 4</span>
-      <span class="opt">Week 3</span>
       <span class="opt" data-correct="1">Week 5</span>
+      <span class="opt">Week 3</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Diagnose: two horizon mistakes</h2>
@@ -140,16 +140,16 @@
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>At 50 lookups a week for four weeks, what is <code>baseline - candidate</code>?</p>
-      <span class="opt" data-correct="1">-100: the baseline is 680 units and the candidate is 780</span>
       <span class="opt">100: the candidate is still cheaper</span>
       <span class="opt">0: the options tie</span>
+      <span class="opt" data-correct="1">-100: the baseline is 680 units and the candidate is 780</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="1,280 against 1,300.">
       <p>At 100 lookups a week, the candidate alone needs 30 more units of monitoring each week. Which option is cheaper over four weeks?</p>
+      <span class="opt" data-correct="1">The baseline, by 20 units</span>
       <span class="opt">The candidate, by 100 units</span>
       <span class="opt">They tie at 1,280 units</span>
-      <span class="opt" data-correct="1">The baseline, by 20 units: 1,280 against 1,300</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: one total for any period</h2>
@@ -182,10 +182,10 @@ except ValueError as err:
   <p>Now change the uneven plan's last week from 200 to 300, and predict the new difference before you run it.</p>
   <h2>5 · Cost horizons on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=7">
+    <div class="q" data-q="q=7" data-why="It handled less work.">
       <p>Why must both options be compared at the same request volume?</p>
       <span class="opt">Because <code>sum</code> only accepts lists of the same length</span>
-      <span class="opt" data-correct="1">Because a service can look cheaper simply because it handled less work</span>
+      <span class="opt" data-correct="1">Because a service can look cheaper simply</span>
       <span class="opt">Because per-request costs cancel at equal volumes</span>
       <div class="feedback"></div>
     </div>
@@ -302,6 +302,10 @@ except ValueError as err:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

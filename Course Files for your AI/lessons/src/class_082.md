@@ -29,7 +29,7 @@ The format you accept decides how much damage a hostile message can do before yo
 - **Pickle** can reconstruct arbitrary Python objects, and it may **invoke code during loading**. A malicious pickle can run its payload inside `pickle.loads` itself, so checking the resulting dictionary afterwards comes too late. Refuse untrusted pickle data before deserialization.
 - **JSON** decodes into ordinary data only: dicts, lists, strings, numbers, `True`, `False` and `None`. Decoding can still consume substantial time and memory on a huge input, so **limit the message size before parsing**, and apply a **schema** after parsing.
 
-Meridian's schema for this lesson assumes a bounded synthetic message with unique field names:
+Meridian's schema for this lesson assumes a bounded made-up message with unique field names:
 
 - Exactly two fields, `branch` and `copies`. A missing field or an extra field fails.
 - `branch` must be one of the approved names.
@@ -48,8 +48,8 @@ A program loads an unknown pickle file and then checks that the result is a dict
 
 ```quiz
 `value = json.loads("true")`. What does `isinstance(value, int)` return?
-- `False`, because `True` is a Boolean
 * `True`, because `bool` is a subclass of `int`
+- `False`, because `True` is a Boolean
 - `TypeError`
 ```
 
@@ -88,15 +88,16 @@ The apostrophe needs no escaping, because the `?` placeholder sends `O'Hill` to 
 ```quiz
 Why does the O'Hill record with `copies` equal to 0 pass `valid`?
 - 0 is falsy, so the range check is skipped
-- The apostrophe is removed by `json.loads`
 * `type(0) is int` is `True` and `0 <= 0 <= 9`, so every condition holds
+- The apostrophe is removed by `json.loads`
 ```
 
 ```quiz
 Suppose `valid` used `isinstance(row["copies"], int)` instead of `type(...) is int`. What would the query print?
 - `[("O'Hill", 0)]`, unchanged
-* `[('Bay', 1), ("O'Hill", 0)]`: `True` passes and SQLite stores it as 1
 - A `TypeError` during the insert
+* `[('Bay', 1), ("O'Hill", 0)]`
+? `True` passes and SQLite stores it as 1.
 ```
 
 ## 3 · Identify each protection
@@ -112,16 +113,17 @@ Now trace two more records on paper: one with a missing count, `{"branch": "Bay"
 
 ```quiz
 A branch name contains an apostrophe. How should it enter the `INSERT`?
+* Bind it as a parameter with a `?` placeholder
 - Build the SQL with an f-string and double the apostrophe
 - Remove the apostrophe before inserting
-* Bind it as a parameter with a `?` placeholder
 ```
 
 ```quiz
 In `valid({"branch": "Bay"})`, why is there no `KeyError` for `copies`?
-* `and` stops at the first false condition, the field-set check, so `row["copies"]` is never read
 - `type(row) is dict` catches the missing key
+* `and` stops at the first false condition, the field-set check
 - `set(row)` adds the missing key with value `None`
+? `row["copies"]` is never read.
 ```
 
 ## 4 · Worked example: one checked path from text to table

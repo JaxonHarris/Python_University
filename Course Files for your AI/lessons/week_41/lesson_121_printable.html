@@ -57,16 +57,16 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Thirty event rows, each with a branch and a token, become one visit count per branch. Which operation is that?</p>
-      <span class="opt">Aggregation: it combines many observations into one summary per group</span>
       <span class="opt">Projection: it selects the <code>branch</code> field</span>
+      <span class="opt">Aggregation: it combines many observations into one summary per group</span>
       <span class="opt">Neither: counting is only a reporting format</span>
       
     </div>
     <div class="q">
       <p>A daily summary row already holds <code>branch</code>, <code>visits</code> and <code>trace</code>. Keeping only <code>branch</code> and <code>visits</code> is which operation?</p>
-      <span class="opt">Projection: it selects fields from one row</span>
       <span class="opt">Aggregation: it reduces the size of the row</span>
       <span class="opt">Data minimization, which replaces both operations</span>
+      <span class="opt">Projection: it selects fields from one row</span>
       
     </div>
   <h2>2 · Select the permitted shape</h2>
@@ -90,15 +90,15 @@ print("trace" in source, "trace" in report)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>What does <code>staffing({"branch": "Bay", "visits": True})</code> do?</p>
-      <span class="opt">Raises <code>ValueError("visits")</code>, because <code>type(True)</code> is <code>bool</code>, not <code>int</code></span>
+      <span class="opt">Raises <code>ValueError("visits")</code></span>
       <span class="opt">Returns <code>{'branch': 'Bay', 'visits': True}</code></span>
       <span class="opt">Returns <code>{'branch': 'Bay', 'visits': 1}</code></span>
       
     </div>
     <div class="q">
       <p>The source team adds a <code>"phone"</code> field to every row. What does today's <code>staffing</code> return for such a row?</p>
-      <span class="opt">The same two fields: the comprehension selects only <code>branch</code> and <code>visits</code></span>
       <span class="opt">A row that also contains <code>phone</code></span>
+      <span class="opt">The same two fields: the comprehension selects only <code>branch</code> and <code>visits</code></span>
       <span class="opt">A <code>KeyError</code>, because <code>phone</code> is not expected</span>
       
     </div>
@@ -113,9 +113,9 @@ print("trace" in source, "trace" in report)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p><code>staffing({"branch": "Bay"})</code> runs. What happens?</p>
-      <span class="opt"><code>ValueError("visits")</code>: the missing count is unknown, not zero</span>
       <span class="opt">It returns <code>{'branch': 'Bay', 'visits': 0}</code></span>
       <span class="opt">A <code>KeyError</code> from the comprehension</span>
+      <span class="opt"><code>ValueError("visits")</code></span>
       
     </div>
     <div class="q">
@@ -159,8 +159,8 @@ print(len(cases[0]), &quot;fields still in the first source row&quot;)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
       <p>Why does a test that checks only <code>set(report) == {"branch", "visits"}</code> miss a branch whose value is a whole sentence?</p>
-      <span class="opt">It checks the key names, not the values, so a wrong value still passes</span>
       <span class="opt">It would catch it, because the sentence adds a new key</span>
+      <span class="opt">It checks the key names, not the values, so a wrong value still passes</span>
       <span class="opt">Sets cannot hold the key <code>branch</code></span>
       
     </div>

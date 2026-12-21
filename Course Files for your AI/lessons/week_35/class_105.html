@@ -85,22 +85,22 @@
   <h2>0 · The scenario: the missing outcome</h2>
   <p>A counter at entry shows 200 requests. The result ledger contains 199 verified successes. Did the last visitor see a timeout, a correct sign or something else? Today you will separate missing evidence from a known bad result and make a release decision under an explicit policy.</p>
   <h2>1 · Reconcile before calculating</h2>
-  <p>Two records serve different purposes. The entry ledger tells us which synthetic IDs were eligible. The result ledger tells us what happened. A recorded timeout is evidence of a bad outcome. An absent record gives no outcome. An explicit unknown response on the sign is itself an observed service failure.</p>
+  <p>Two records serve different purposes. The entry ledger tells us which made-up IDs were eligible. The result ledger tells us what happened. A recorded timeout is evidence of a bad outcome. An absent record gives no outcome. An explicit unknown response on the sign is itself an observed service failure.</p>
   <p>Compare the ID sets. Check for missing and unexpected IDs in both directions. If a source arrives as a list, detect duplicates before collapsing it to a set or dictionary. Otherwise a repeated ID can hide a conflict. Equal counts alone do not prove agreement.</p>
   <p>In Python, <code>expected - seen</code> gives the IDs that were expected but have no result, and <code>seen - expected</code> gives results nobody expected. A dictionary's <code>keys()</code> view supports the same set operators, so <code>expected - results.keys()</code> works without building a new set first. The comparison <code>expected == results.keys()</code> is true only when both contain exactly the same members.</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
       <p>The expected set is <code>{"A", "B"}</code> and the results cover <code>{"B", "C"}</code>. What is wrong?</p>
-      <span class="opt" data-correct="1">A is missing and C is unexpected, even though both sets have two members</span>
       <span class="opt">Nothing, because both sets have the same size</span>
+      <span class="opt" data-correct="1">A is missing and C is unexpected, even though both sets have two members</span>
       <span class="opt">Only C is wrong, because it is extra</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>The sign displayed "status unknown" for request R9. How should R9 be recorded?</p>
-      <span class="opt" data-correct="1">As an observed bad outcome</span>
       <span class="opt">As missing evidence</span>
       <span class="opt">As excluded from the window</span>
+      <span class="opt" data-correct="1">As an observed bad outcome</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Bound the uncertainty</h2>
@@ -124,8 +124,8 @@ print(known_bad, known_bad + len(missing), len(expected) // 200)</pre>
     </div>
     <div class="q" data-q="q=4">
       <p>Why not record the missing request as <code>"ok"</code> and move on?</p>
-      <span class="opt" data-correct="1">That would claim an outcome nobody observed, and it changes a possible miss into a pass</span>
       <span class="opt">A missing request is always a timeout, so it should be recorded as bad</span>
+      <span class="opt" data-correct="1">That would claim an outcome nobody observed, and it changes a possible miss into a pass</span>
       <span class="opt">Missing requests are excluded from eligible counts</span>
       <div class="feedback"></div>
     </div>
@@ -136,9 +136,9 @@ print(known_bad, known_bad + len(missing), len(expected) // 200)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>A complete window has 800 requests and four bad events. Can an elective change proceed?</p>
-      <span class="opt" data-correct="1">No: the target is met, but the balance is 0 and the policy needs at least one unused failure</span>
       <span class="opt">Yes: the window meets the 99.5 percent target</span>
       <span class="opt">No: the window misses the target</span>
+      <span class="opt" data-correct="1">No: the target is met, but the balance is 0 and the policy needs at least one unused failure</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: a preflight check</h2>
@@ -164,9 +164,9 @@ print(len(expected) == len(["B", "C"]))</textarea>
   <p>Now change the second call to <code>preflight(expected, ["A", "B", "B", "D"])</code>. Predict the result before you run it.</p>
   <h2>5 · Evidence on one card</h2>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=6">
+    <div class="q" data-q="q=6" data-why="With no eligible requests the denominator is zero, so the decision is deferred.">
       <p><code>preflight(set(), [])</code> returns three empty lists. What does that window establish about the good fraction?</p>
-      <span class="opt" data-correct="1">Nothing: with no eligible requests the denominator is zero, so the decision is deferred</span>
+      <span class="opt" data-correct="1">Nothing</span>
       <span class="opt">The service was 100 percent good</span>
       <span class="opt">The service was 0 percent good</span>
       <div class="feedback"></div>
@@ -286,6 +286,10 @@ print(len(expected) == len(["B", "C"]))</textarea>
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

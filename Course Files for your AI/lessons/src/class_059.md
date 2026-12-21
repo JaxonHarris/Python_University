@@ -30,7 +30,7 @@ Meridian's update endpoint accepts a small Unicode string that represents a JSON
 - valid JSON that violates the contract gets **422 Unprocessable Content**,
 - success updates one existing record and returns **204** with no body.
 
-`json.loads` decodes text into Python values: a JSON object becomes a `dict`, an array a `list`, a string a `str`, `true` and `false` become `True` and `False`, `null` becomes `None`, and a number becomes an `int` or, if it has a decimal point or an exponent, a `float`. So `json.loads("3.0")` is the float `3.0`, not the integer 3. The contract has to be checked **after** decoding, on these Python values.
+`json.loads` decodes text into Python values: a JSON object becomes a `dict`, an array a `list`, a string a `str`, `true` and `false` become `True` and `False`, and `null` becomes `None`. A number becomes an `int`, or a `float` if it has a decimal point or an exponent. So `json.loads("3.0")` is the float `3.0`, not the integer 3. The contract has to be checked **after** decoding, on these Python values.
 
 **Predict.**
 
@@ -43,8 +43,8 @@ Under this policy, what status does the text `[]` get?
 
 ```quiz
 What Python value does `json.loads('{"copies": 3.0}')` give for `copies`?
-* The float `3.0`, which the contract rejects
 - The integer `3`
+* The float `3.0`, which the contract rejects
 - The string `"3.0"`
 ```
 
@@ -82,16 +82,18 @@ The first three calls leave the count at 4, because `record["copies"] = count` r
 
 ```quiz
 Why does the listing use `type(count) is not int` instead of `not isinstance(count, int)`?
-* `bool` is a subclass of `int`, so `isinstance` would accept `True`
 - `isinstance` doesn't work on values from `json.loads`
 - `type` is faster, and the result is the same
+* `bool` is a subclass of `int`
+? `isinstance` would accept `True`.
 ```
 
 ```quiz
 A teammate replaces the range check with `if not count or count > 9:`. Which request now gets the wrong status?
-* `{"copies":0}`: zero is falsy, so it gets 422 instead of 204
+* `{"copies":0}`
 - `{"copies":9}`
 - `{"copies":10}`
+? Zero is falsy, so it gets 422 instead of 204.
 ```
 
 ## 3 · Challenge the boundary
@@ -104,16 +106,16 @@ One case gets through: `{"copies": 12, "copies": 3}`. The default decoder keeps 
 
 ```quiz
 What does `update('{"copies": 12, "copies": 3}', book)` return, and what is stored?
-* 204, and the count becomes 3
 - 422, because 12 is out of range
+* 204, and the count becomes 3
 - 400, because duplicate keys are invalid JSON for `json.loads`
 ```
 
 ```quiz
 Which text gets 400 rather than 422?
-* `{"copies": 3`
 - `{"copies": "3"}`
 - `{}`
+* `{"copies": 3`
 ```
 
 ## 4 · Worked example: a strict contract and a loose one

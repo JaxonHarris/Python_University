@@ -99,8 +99,8 @@
     </div>
     <div class="q" data-q="q=2">
       <p>A lookup for branch code <code>ZZ9</code> fails because the code is invalid. Should a timeout-only policy try again?</p>
-      <span class="opt" data-correct="1">No: the same request will fail the same way, so a retry only adds load</span>
       <span class="opt">Yes: every failure deserves one more attempt</span>
+      <span class="opt" data-correct="1">No: the same request will fail the same way, so a retry only adds load</span>
       <span class="opt">Yes, but only after a pause</span>
       <div class="feedback"></div>
     </div>
@@ -120,11 +120,11 @@ print(lookup(source), source.call_count)</pre>
   <p><code>Mock(side_effect=[...])</code> hands out the list items one per call: an exception instance is raised, and any other value is returned. The first <code>lookup</code> call meets <code>TimeoutError()</code>, so the <code>except</code> clause calls <code>read()</code> a second time and returns <code>0</code>. That zero is a valid answer: the branch is full. <code>call_count</code> is now <code>2</code>, so the first line is <code>0 2</code>. The next lookup succeeds immediately with <code>4</code>, and the second line is <code>4 3</code>, because <code>call_count</code> keeps counting across both lookups.</p>
   <p>A second timeout inside the handler would <strong>propagate</strong> to the caller: the <code>try</code> statement protects only its own <code>try</code> body, not the code inside the handler. There is no loop, so there is no way to call a third time. This example isolates the attempt limit. It does not constrain elapsed time; that is Lesson 107's job.</p>
   <p><strong>Predict.</strong></p>
-    <div class="q" data-q="q=3">
+    <div class="q" data-q="q=3" data-why="The branch has no free desks.">
       <p>The first lookup returns <code>0</code>. What does that zero mean?</p>
-      <span class="opt" data-correct="1">A successful answer: the branch has no free desks</span>
       <span class="opt">A failed lookup that should be retried</span>
       <span class="opt">The number of timeouts seen so far</span>
+      <span class="opt" data-correct="1">A successful answer</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=4">
@@ -140,16 +140,16 @@ print(lookup(source), source.call_count)</pre>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=5">
       <p>With 100 visitors, 15 first-attempt timeouts and 12 successful retries, how many calls reach the reader, and how many visitors get no answer?</p>
-      <span class="opt" data-correct="1">115 calls, and 3 visitors get no answer</span>
       <span class="opt">112 calls, and 3 visitors get no answer</span>
+      <span class="opt" data-correct="1">115 calls, and 3 visitors get no answer</span>
       <span class="opt">115 calls, and 15 visitors get no answer</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=6">
       <p>All 100 first attempts time out. With one retry each, what does the reader face?</p>
-      <span class="opt" data-correct="1">200 calls, double the normal demand, at the moment it is already failing</span>
       <span class="opt">100 calls, because retries replace the first attempts</span>
       <span class="opt">101 calls, because only one retry runs at a time</span>
+      <span class="opt" data-correct="1">200 calls, double the normal demand, at the moment it is already failing</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: four scripted visitors</h2>
@@ -303,6 +303,10 @@ for visitor in range(1, 5):
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

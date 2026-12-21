@@ -20,150 +20,177 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
 <div>
-  <p>Python University · Week 3 · Lesson 009 · <span>30 min</span> <span>class 3 of 3</span></p>
-  <h1>Lesson 009: <code>break</code>, <code>continue</code> &amp; Dictionaries</h1>
-  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_009_printable.html">Print lesson</a></p>
-    <p>Wed Dec 30, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 008 (<code>for</code> loops, <code>range()</code>, <code>range(len(x))</code>, string methods) and Week 2 (<code>if</code>/<code>elif</code>/<code>else</code>, <code>in</code>/<code>not in</code>). <strong>Open-book. Predict first and trace each example.</strong>
-
-<strong>What you'll be able to do after this lesson</strong>
-</p><ul><li>Use <code>break</code> to stop a loop the moment something important happens — and <code>continue</code> to skip one pass without stopping.</li><li>Trace a loop with <code>break</code>/<code>continue</code> by hand, pass by pass.</li><li>Build a <strong>dictionary</strong> and look up values with <code>d[key]</code>.</li><li>Test membership with <code>"key" in d</code>, and fetch safely with <code>d.get(key, default)</code>.</li><li>List a dictionary's keys and values with <code>.keys()</code> and <code>.values()</code>.</li><li>Combine everything: scan an incident log with <code>break</code>/<code>continue</code>, then look up user privileges in a dictionary.</li></ul>
-
-
+  <p>Python University · Pack 3 · Lesson 009 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 009: break, continue and dictionaries</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_009_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Dec 30, 2026, 8:30–9:00 p.m. CT. Prerequisites: Lesson 008 (<code>for</code> loops, <code>range()</code>, string methods) and Pack 2 (<code>if</code> / <code>elif</code> / <code>else</code>, <code>in</code> / <code>not in</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Use <code>break</code> to stop a loop early, and <code>continue</code> to skip just one pass.</li>
+    <li>Trace a loop with <code>break</code> and <code>continue</code> by hand.</li>
+    <li>Split a line of text into pieces with <code>.split()</code>, and test its start with <code>.startswith()</code>.</li>
+    <li>Make a <strong>dictionary</strong> and look up values by name with <code>d[key]</code>.</li>
+    <li>Look things up safely with <code>in</code> and <code>.get()</code>.</li>
+    <li>Loop over a dictionary's keys and values, together or separately.</li>
+  </ul>
   <div>
-    <p><label><strong>Recall · 2 minutes</strong> What does split return when given a line of text?</label></p>
+    <p><label><strong>Recall · 2 minutes</strong> What does <code>"  Hi ".strip()</code> give back?</label></p>
     <div class="write"></div>
     
     
     
-  </div><p>Use 20 minutes for the explanations, predictions and guided examples. Leave six minutes to practice on your own and two for the exit ticket.</p><p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  </div>
+  <p>Use 20 minutes for the explanations, predictions and examples. Leave six minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
   
-
-    <h2>0 · The scenario: the Meridian incident log</h2>
-  <p>Back at <strong>Meridian Utilities</strong> — the fictional civilian security team that watches a regional water and power utility. All names, numbers, and events in this course are <strong>synthetic</strong> — invented for practice, and not based on any real incident.</p>
-  <p>Today's task is the <strong>incident log</strong>: a queue of log lines, newest last. The team's rules of thumb:</p>
-    <ul>
-      <li>Scan lines in order, printing the routine ones (<code>info</code>).</li>
-      <li><strong>Stop the scan the moment a <code>crit</code> (critical) line appears</strong> — everything after it will be handled by the on-call engineer, so the report doesn't need it.</li>
-      <li><strong>Skip the <code>warn</code> lines</strong> without printing — they are noise for this report, but the scan keeps going.</li>
-    </ul>
-  <p>Then the team needs the <strong>privilege roster</strong>: a dictionary mapping each username to its access level (<code>"admin"</code>, <code>"operator"</code>, <code>"viewer"</code>). The report looks up each user's privilege, and for any name not in the dictionary it prints <code>no access</code> instead of crashing. That is the shape of a lot of real alerting and access-review tooling: <em>loop, filter, stop early, look up</em>.</p>
-  <h2>1 · <code>break</code> and <code>continue</code>: steering the loop</h2>
-  <p>You built <code>for</code> loops in Lesson 008. Today's two keywords live <strong>inside a loop's body</strong> and change what happens on the <em>current</em> pass:</p>
+  
+  <h2>0 · Today's project: an incident report</h2>
+  <p>Back at the made-up water utility. Today's job is the <strong>incident log</strong>: a list of log lines in time order. The rules:</p>
+  <ul>
+    <li>Print the routine lines (they start with <code>info</code>).</li>
+    <li>Skip the <code>warn</code> lines without printing them. They're noise for this report, but keep going.</li>
+    <li>The moment a <code>crit</code> (critical) line appears, <strong>stop</strong>. The engineer on duty takes over from there.</li>
+  </ul>
+  <p>Then there's a <strong>user list</strong> that matches each username to an access level (<code>"admin"</code>, <code>"operator"</code> or <code>"viewer"</code>). The report looks up each user, and prints <code>no access</code> for anyone who isn't on the list, instead of crashing.</p>
+  <h2>1 · <code>break</code> and <code>continue</code></h2>
+  <p>These two words go inside a loop's body and change what happens on the current pass:</p>
   <table>
-    <tr><th>Keyword</th><th>Does</th><th>After it runs</th></tr>
-    <tr><td><code>break</code></td><td>stops the loop <strong>immediately</strong></td><td>execution jumps to the line <em>after</em> the whole loop</td></tr>
-    <tr><td><code>continue</code></td><td>skips the <strong>rest of this pass</strong></td><td>the loop starts the <em>next</em> item, as if the body had ended</td></tr>
+    <tr><th>Word</th><th>What it does</th><th>What happens next</th></tr>
+    <tr><td><code>break</code></td><td>stops the loop right away</td><td>Python jumps to the first line after the loop</td></tr>
+    <tr><td><code>continue</code></td><td>skips the rest of this pass</td><td>the loop moves on to the next item</td></tr>
   </table>
-  <p>Two facts to hold onto: <strong>(a)</strong> <code>break</code> exits the <em>innermost</em> loop only — it does not stop outer loops; <strong>(b)</strong> <code>continue</code> never ends the loop, it just drops the remaining statements of one pass. The classic <code>break</code> pattern is <em>search</em>: keep going until you find the thing, then stop — you don't need to look at the rest.</p>
-  <p><strong>Trace it by hand first</strong> (which passes print, which are skipped, where the loop stops), then check:</p>
+  <p><code>break</code> is perfect for searching: keep going until you find what you want, then stop. <code>continue</code> is for skipping items you don't care about.</p>
+  <p><strong>Trace it by hand first</strong>, then check:</p>
     <div class="q">
-      <p><code>for i in range(6):</code> if <code>i == 4</code>: <code>break</code> else: <code>print(i)</code> — What prints, in order?</p>
+      <p><code>for i in range(6):</code> if <code>i == 4</code>: <code>break</code>, otherwise <code>print(i)</code>. What prints, in order?</p>
       <span class="opt">0 1 2 3 4</span>
-      <span class="opt">0 1 2 3 — the loop stops when <code>i == 4</code>, before printing it</span>
       <span class="opt">0 1 2 3 4 5</span>
+      <span class="opt">0 1 2 3</span>
       
     </div>
     <div class="q">
-      <p><code>for i in range(5):</code> if <code>i == 2</code>: <code>continue</code> then <code>print(i)</code> — What prints, in order?</p>
+      <p><code>for i in range(5):</code> if <code>i == 2</code>: <code>continue</code>, then <code>print(i)</code>. What prints, in order?</p>
       <span class="opt">0 1</span>
-      <span class="opt">0 1 3 4 — pass 2 is skipped, the loop keeps going</span>
+      <span class="opt">0 1 3 4</span>
       <span class="opt">0 1 2 3 4</span>
       
     </div>
-    <div class="q">
-      <p>An <code>if</code> with <code>break</code> inside a <code>while</code> inside a <code>for</code> — which loop does <code>break</code> exit?</p>
-      <span class="opt">The <code>for</code> loop</span>
-      <span class="opt">The <code>while</code> loop — only the innermost one</span>
-      <span class="opt">Both, at the same time</span>
-      
-    </div>
-  <h2>2 · Dictionaries: keys and values</h2>
-  <p>A <strong>dictionary</strong> (<code>dict</code>) stores <strong>key → value</strong> pairs. You build one with curly braces, and you fetch a value by its key:</p>
-  <pre>priv = {"alice": "operator", "bob": "viewer"}
-print(priv["alice"])   # operator</pre>
-  <p>Three facts: <strong>(a)</strong> keys are usually strings and must be <strong>unique</strong> — writing the same key twice keeps the <em>last</em> value; <strong>(b)</strong> <code>d[key]</code> for a key that <em>isn't there</em> raises a <strong><code>KeyError</code></strong> — that crash is the reason for <code>.get()</code> in Section 3; <strong>(c)</strong> a dictionary is addressed <em>by name</em>, never by position. (Lists are addressed by position; dictionaries by name. That difference is the whole reason dictionaries exist.)</p>
+  <h2>2 · Two more string methods: <code>.split()</code> and <code>.startswith()</code></h2>
+  <p>Log lines are text, and you often need just part of one.</p>
+  <ul>
+    <li><code>.split(sep)</code> cuts a string into a <strong>list</strong> of pieces wherever <code>sep</code> appears. With nothing in the brackets, it splits on spaces.</li>
+    <li><code>.startswith(text)</code> gives <code>True</code> if the string begins with <code>text</code>.</li>
+  </ul>
+<pre>line = "pump 11, sector 2"
+print(line.split(", "))         # ['pump 11', 'sector 2']
+print("info: all good".split()) # ['info:', 'all', 'good']
+print("crit: fire".startswith("crit"))   # True</pre>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p><code>d = {"a": 1, "b": 2}</code> <code>print(d["b"])</code> — What prints?</p>
+      <p>What does <code>"a,b,c".split(",")</code> give?</p>
+      <span class="opt"><code>"abc"</code></span>
+      <span class="opt"><code>['a', 'b', 'c']</code></span>
+      <span class="opt"><code>['a,b,c']</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>"warn: low".startswith("info")</code> give?</p>
+      <span class="opt">False</span>
+      <span class="opt">True</span>
+      
+    </div>
+  <h2>3 · Dictionaries: look things up by name</h2>
+  <p>A <strong>dictionary</strong> stores pairs: a <strong>key</strong> (the name you look up) and its <strong>value</strong> (what you get back). Make one with curly brackets <code>{ }</code>, writing <code>key: value</code> pairs separated by commas. Look up a value by putting its key in square brackets:</p>
+<pre>priv = {"alice": "operator", "bob": "viewer"}
+print(priv["alice"])   # operator</pre>
+  <p>Three facts:</p>
+  <ul>
+    <li>Keys are usually strings, and each key appears only once. If you write the same key twice, the last value wins.</li>
+    <li><code>d[key]</code> with a key that isn't there causes a <code>KeyError</code>. Section 4 shows how to avoid that.</li>
+    <li>A list finds items by <strong>position</strong> (0, 1, 2…). A dictionary finds them by <strong>name</strong>. That's the whole point of a dictionary.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>d = {"a": 1, "b": 2}</code> then <code>print(d["b"])</code>. What prints?</p>
       <span class="opt">b</span>
-      <span class="opt">2 — the value stored under the key <code>"b"</code></span>
+      <span class="opt">2</span>
       <span class="opt">{"b": 2}</span>
       
     </div>
     <div class="q">
-      <p><code>d = {"a": 1}</code> <code>print(d["z"])</code> — What happens?</p>
+      <p><code>d = {"a": 1}</code> then <code>print(d["z"])</code>. What happens?</p>
       <span class="opt">Prints <code>None</code></span>
-      <span class="opt">Raises <code>KeyError</code> — <code>"z"</code> is not a key of <code>d</code></span>
       <span class="opt">Prints nothing</span>
+      <span class="opt">A <code>KeyError</code></span>
       
     </div>
     <div class="q">
-      <p><code>d = {"x": 1}</code> then <code>d["x"] = 2</code> then <code>print(d["x"])</code> — What prints?</p>
+      <p><code>d = {"x": 1}</code>, then <code>d["x"] = 2</code>, then <code>print(d["x"])</code>. What prints?</p>
+      <span class="opt">2</span>
       <span class="opt">1</span>
-      <span class="opt">2 — assigning to an existing key <em>replaces</em> its value</span>
       <span class="opt">An error</span>
       
     </div>
-  <h2>3 · Safe lookups: <code>in</code> and <code>.get()</code></h2>
-  <p>Before you crash on a missing key, you have two tools. <strong><code>"key" in d</code></strong> tests whether the dictionary <em>has</em> that key (it checks <em>keys</em>, not values). <strong><code>d.get(key, default)</code></strong> returns the value if the key exists, or your <em>default</em> if it doesn't — no crash, no separate check:</p>
-  <pre>priv = {"alice": "operator"}
+  <h2>4 · Safe lookups: <code>in</code> and <code>.get()</code></h2>
+  <p>Two ways to avoid a <code>KeyError</code>:</p>
+  <ul>
+    <li><code>"key" in d</code> gives <code>True</code> if the dictionary has that key. (It checks keys, not values.)</li>
+    <li><code>d.get(key, default)</code> gives the value if the key exists, or your <code>default</code> if it doesn't. No crash.</li>
+  </ul>
+<pre>priv = {"alice": "operator"}
 print("bob" in priv)              # False
 print(priv.get("alice"))          # operator
 print(priv.get("bob", "no access"))   # no access</pre>
-  <p>The <code>if key in d</code> + <code>else</code> pattern and <code>d.get(key, default)</code> do the same job; <code>.get()</code> is the one-liner you'll reach for when the fallback is a fixed value. (In Lesson 008 you used <code>in</code> on lists and strings — on a dictionary it checks <em>keys</em> instead of items or characters.)</p>
   <p><strong>Predict.</strong></p>
     <div class="q">
-      <p><code>d = {"a": 1}</code> <code>print(d.get("a", 99))</code> — What prints?</p>
+      <p><code>d = {"a": 1}</code> then <code>print(d.get("a", 99))</code>. What prints?</p>
       <span class="opt">99</span>
-      <span class="opt">1 — the key exists, so the default is never used</span>
+      <span class="opt">1</span>
       <span class="opt">1 99</span>
       
     </div>
     <div class="q">
-      <p><code>d = {"a": 1}</code> <code>print(d.get("z", 99))</code> — What prints?</p>
+      <p><code>d = {"a": 1}</code> then <code>print(d.get("z", 99))</code>. What prints?</p>
       <span class="opt">An error</span>
-      <span class="opt">99 — the key is missing, so the default is returned</span>
       <span class="opt">None</span>
+      <span class="opt">99</span>
       
     </div>
     <div class="q">
-      <p><code>d = {"a": 1, "b": 2}</code> <code>print("b" in d)</code> — What prints?</p>
+      <p><code>d = {"a": 1, "b": 2}</code> then <code>print("b" in d)</code>. What prints?</p>
+      <span class="opt">True</span>
       <span class="opt">False</span>
-      <span class="opt">True — <code>in</code> checks keys, and <code>"b"</code> is a key</span>
       <span class="opt">2</span>
       
     </div>
-  <h2>4 · <code>.keys()</code> and <code>.values()</code></h2>
-  <p>Two methods hand you the two halves of a dictionary so you can loop over them:</p>
+  <h2>5 · Looping over a dictionary</h2>
+  <p>Two methods give you the two halves of a dictionary:</p>
   <table>
-    <tr><th>Method</th><th>Does</th><th>Example</th></tr>
-    <tr><td><code>d.keys()</code></td><td>all the keys</td><td><code>["alice", "bob"]</code> for <code>{"alice": 1, "bob": 2}</code></td></tr>
-    <tr><td><code>d.values()</code></td><td>all the values, in key order</td><td><code>[1, 2]</code> for the same dictionary</td></tr>
+    <tr><th>Method</th><th>Gives you</th><th>For <code>{"alice": 1, "bob": 2}</code></th></tr>
+    <tr><td><code>d.keys()</code></td><td>every key</td><td><code>alice</code>, <code>bob</code></td></tr>
+    <tr><td><code>d.values()</code></td><td>every value</td><td><code>1</code>, <code>2</code></td></tr>
+    <tr><td><code>d.items()</code></td><td>every key with its value</td><td><code>alice 1</code>, <code>bob 2</code></td></tr>
   </table>
-  <p>Both work inside a <code>for</code> loop, which is how you "do something for every entry". The pattern you'll use most with two variables unpacks each key/value pair: <code>for k, v in d.items():</code>.</p>
-  <p><strong>Predict.</strong></p>
+  <p>Use them in a <code>for</code> loop to do something with every entry. Items come out in the order they were added. With <code>.items()</code>, give the loop two names, one for the key and one for the value:</p>
+<pre>ages = {"alice": 30, "bob": 25}
+for name, age in ages.items():
+    print(name, age)</pre>
+  <p>This prints <code>alice 30</code> then <code>bob 25</code>. Each pass hands out one key and its value.</p>
     <div class="q">
-      <p><code>d = {"a": 1, "b": 2}</code> <code>for k in d.keys(): print(k)</code> — What prints, in order?</p>
-      <span class="opt">a then b</span>
+      <p><code>d = {"a": 1, "b": 2}</code> then <code>for k in d.keys(): print(k)</code>. What prints, in order?</p>
       <span class="opt">1 then 2</span>
-      <span class="opt">{"a", "b"}</span>
+      <span class="opt">a then b</span>
       
     </div>
-    <div class="q">
-      <p><code>d = {"a": 1, "b": 2}</code> <code>for v in d.values(): print(v)</code> — What prints, in order?</p>
-      <span class="opt">a then b</span>
-      <span class="opt">1 then 2</span>
-      <span class="opt">1 a 2 b</span>
-      
-    </div>
-  <h2>5 · The Meridian incident report</h2>
-  <p>The incident log below is a synthetic shift of activity. Write a program that:</p>
-    <ol>
-      <li>Scans the log with a <code>for</code> loop; if a line starts with <code>"crit"</code>, print <code>STOP:</code> plus the line and <code>break</code> — the scan ends there.</li>
-      <li>If a line starts with <code>"warn"</code>, <code>continue</code> — skip it without printing, keep scanning.</li>
-      <li>Otherwise print the line as-is.</li>
-      <li>Then look up each user in the <code>priv</code> dictionary with <code>priv.get(u, "no access")</code> — no crash on names that aren't in the roster.</li>
-    </ol>
+  <h2>6 · The incident report</h2>
+  <p>Write a program that:</p>
+  <ul>
+    <li>goes through the log with a <code>for</code> loop;</li>
+    <li>if a line starts with <code>"crit"</code>, prints <code>STOP:</code> and the line, then <code>break</code>s;</li>
+    <li>if a line starts with <code>"warn"</code>, <code>continue</code>s (skips it);</li>
+    <li>otherwise prints the line;</li>
+    <li>then looks up each user with <code>priv.get(u, "no access")</code>.</li>
+  </ul>
     <div>
       <pre># Worked example — Meridian incident report
 log = [
@@ -188,26 +215,19 @@ for u in users:
       <div> </div>
       
     </div>
-  <p><em>Expected output: <code>info: meter 42 back online</code>, <code>info: nightly backup finished</code>, then <code>STOP: crit: unauthorized admin login at gate 3</code> — the scan ends there, so <code>info: routine sweep complete</code> is never printed. Then the privilege lines: <code>alice operator</code>, <code>carol no access</code>, <code>bob viewer</code>, <code>eve no access</code>. The <code>continue</code> drops the <code>warn</code> line silently; the <code>break</code> drops everything after the <code>crit</code> line.</em></p>
-  <h2>6 · <code>break</code> and <code>continue</code>, one last time</h2>
-  <p>Two keywords, two jobs. <strong><code>break</code></strong>: the moment something important happens, stop the loop entirely — you found the thing, or the situation changed, and the rest of the items don't matter. Use it for <em>search</em> and <em>early exit</em>. <strong><code>continue</code></strong>: this one item is not worth the work (noise, invalid data, already handled) — skip it, and the loop keeps going with the next item. The classic pairing is exactly today's report: <em>print the routine lines, skip the noise (<code>continue</code>), stop at the emergency (<code>break</code>)</em>. When in doubt: <em>found it / situation changed</em> → <code>break</code>; <em>this item is noise</em> → <code>continue</code>.</p>
-  <p><strong>Independent practice</strong> Design a scan that skips two warnings and stops at a critical entry. Place a routine record after it and explain why that row stays unread.</p>
+  <p>A list can be written across several lines, as <code>log</code> is here. Python knows the list isn't finished until it reaches the closing <code>]</code>. Notice that <code>info: routine sweep complete</code> never prints: the <code>break</code> stopped the loop before it got there.</p>
+  <p><strong>Independent practice</strong> Write your own log of five lines: two <code>warn</code> lines, then a <code>crit</code> line, then an <code>info</code> line last. Predict exactly what your loop prints, then check. Explain in one sentence why the last line never prints.</p>
   <h2>7 · Exit ticket</h2>
-  <p>In two or three sentences: <strong>When would you use <code>break</code> instead of just letting the loop finish? And why is <code>d.get(key, default)</code> safer than <code>d[key]</code> when you're not sure the key exists?</strong> Save your answer to <code>submissions/lesson_009_exit.txt</code>.</p>
-
-    <h2>8 · Before next class</h2>
+  <p>In two or three sentences: <strong>When would you use <code>break</code> instead of letting the loop finish? Why is <code>d.get(key, default)</code> safer than <code>d[key]</code> when you aren't sure the key exists?</strong> Save your answer to <code>submissions/lesson_009_exit.txt</code>.</p>
   <div>
-  <p><strong>Reading</strong> (free, official, about 20–30 minutes): from the Python tutorial at <a href="https://docs.python.org/3/tutorial/">docs.python.org/3/tutorial/</a> —</p>
-    <ul>
-      <li><strong>Chapter 4, "More Control Flow Tools"</strong> — <a href="https://docs.python.org/3/tutorial/controlflow.html">controlflow.html</a>: section <strong>4.4</strong>, "break and continue Statements" (both keywords, with examples). Pairs with Section 1.</li>
-      <li><strong>Dictionary methods</strong> — <a href="https://docs.python.org/3/library/stdtypes.html#dict">stdtypes.html, "Dictionary Methods"</a>: the official list of <code>dict</code> methods — <code>.get()</code>, <code>.keys()</code>, <code>.values()</code>, and friends. Pairs with Sections 2–4.</li>
-    </ul>
-  <p><strong>Due dates:</strong> <strong>HW-004</strong> is due <strong>Mon Jan 4, 11:59 p.m. CT</strong>. On <strong>Sat Jan 9</strong>, complete the Week 3 lab and then take the Week 3 quiz. Next class (Thu Dec 31): Week 4 — the next topic is <code>while</code> loops revisited with file reading, plus your first real file I/O.</p>
     <div class="write"></div>
     
   </div>
+  <h2>8 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 20 minutes): from the Python tutorial, <strong>4.4 break and continue Statements</strong> at <a href="https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements">docs.python.org/3/tutorial/controlflow.html</a>, then <strong>5.5 Dictionaries</strong> at <a href="https://docs.python.org/3/tutorial/datastructures.html#dictionaries">docs.python.org/3/tutorial/datastructures.html</a>.</p>
+  <p><strong>Coming up:</strong> HW-004 is due <strong>Mon Jan 4, 11:59 p.m. CT</strong>. On Sat Jan 9, do the Pack 3 lab, then take the Pack 3 quiz. On Thu Dec 31, Pack 4 starts with <a href="../week_04/class_010.html">Lesson 010: reading files</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements">Python Tutorial · break and continue Statements</a></p>
 </div>
-
 
 
 </body></html>

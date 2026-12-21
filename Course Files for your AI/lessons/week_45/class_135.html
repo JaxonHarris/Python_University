@@ -98,15 +98,15 @@
     <div class="q" data-q="q=1">
       <p>A channel rises from one offer in twenty to three in twenty. Does the example rule trigger review?</p>
       <span class="opt">No: the rise is only two offers</span>
-      <span class="opt">No: twenty requests is sparse</span>
       <span class="opt" data-correct="1">Yes: both windows have twenty requests and the rise is exactly ten points</span>
+      <span class="opt">No: twenty requests is sparse</span>
       <div class="feedback"></div>
     </div>
     <div class="q" data-q="q=2">
       <p>DESK offers rose this week. What would show whether routing accuracy fell?</p>
       <span class="opt">The DESK count itself</span>
-      <span class="opt" data-correct="1">Independently labeled outcomes for matched cases</span>
       <span class="opt">A second week of predicted labels</span>
+      <span class="opt" data-correct="1">Independently labeled outcomes for matched cases</span>
       <div class="feedback"></div>
     </div>
   <h2>2 · Keep the last two windows</h2>
@@ -126,16 +126,16 @@ for offers, total in [(2, 20), (4, 20), (9, 40)]:
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=3">
       <p>After the third append, what does <code>recent</code> hold?</p>
-      <span class="opt">All three rates</span>
       <span class="opt" data-correct="1">The rates for the second and third weeks</span>
+      <span class="opt">All three rates</span>
       <span class="opt">Only the third week's rate</span>
       <div class="feedback"></div>
     </div>
-    <div class="q" data-q="q=4">
+    <div class="q" data-q="q=4" data-why="It compares whichever two weeks were appended last.">
       <p>Suppose a week's records were lost and the next week was appended instead. What does the deque do?</p>
       <span class="opt">It raises an error</span>
+      <span class="opt" data-correct="1">Nothing special</span>
       <span class="opt">It leaves a gap</span>
-      <span class="opt" data-correct="1">Nothing special: it compares whichever two weeks were appended last</span>
       <div class="feedback"></div>
     </div>
   <h2>3 · Test a traffic change</h2>
@@ -149,8 +149,8 @@ for offers, total in [(2, 20), (4, 20), (9, 40)]:
     <div class="q" data-q="q=5">
       <p>With both channel rates unchanged, kiosk at 40 percent and web at 10 percent, the volumes become 50 and 50. What is the pooled referral rate?</p>
       <span class="opt">50 percent</span>
-      <span class="opt" data-correct="1">25 percent</span>
       <span class="opt">40 percent</span>
+      <span class="opt" data-correct="1">25 percent</span>
       <div class="feedback"></div>
     </div>
   <h2>4 · Worked example: adjacent windows with labels</h2>
@@ -301,6 +301,10 @@ for week, offers, total in weeks:
     box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
   });
 })();
+document.querySelectorAll(".q[data-why]").forEach(q=>q.addEventListener("click",()=>{
+  const f=q.querySelector(".feedback");
+  if(f&&f.classList.contains("ok"))f.textContent="Correct. "+q.dataset.why;
+}));
 
 (() => {
   const card = document.getElementById("recallCard");

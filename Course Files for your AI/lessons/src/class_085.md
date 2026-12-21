@@ -46,7 +46,8 @@ On ordinary CPython 3.12, which job is most likely to finish sooner with four th
 Two threads share one dictionary, `record`. What does each thread see?
 - Its own private copy of `record`
 - Only the version of `record` that existed when the thread started
-* The same object: a change by one thread is visible to the other
+* The same object
+? A change by one thread is visible to the other.
 ```
 
 ## 2 · Lose an update, then protect it
@@ -84,9 +85,9 @@ Two locks bring a new risk. Suppose one worker holds lock A and waits for lock B
 
 ```quiz
 Both desks read 10. Desk A writes `10 + 2`, then Desk B writes `10 + 3`. What is the final total?
+* 13
 - 15
 - 12
-* 13
 ```
 
 ```quiz
@@ -140,16 +141,17 @@ The `Queue` hands out each item exactly once, even to several threads, so it coo
 
 ```quiz
 What does the example print after both workers finish?
-* `3 10`
 - `3 10` twice, once per worker
 - It depends on which worker took the first delivery
+* `3 10`
 ```
 
 ```quiz
 With two consumers, why is `if not jobs.empty(): amount = jobs.get()` unreliable?
+* Another worker can take the last item between the check and the `get`
 - `empty()` raises an exception when the queue is shared
 - `get()` returns `None` when the queue is empty
-* Another worker can take the last item between the check and the `get`, so this `get` may block forever
+? This `get` may block forever.
 ```
 
 ## 4 · Worked example: fresh state, two totals
