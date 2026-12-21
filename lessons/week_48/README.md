@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Mon Jul 12 | [L142 · Compare costs over one horizon](class_142.html) | [Print](lesson_142_printable.html) | [sum](https://docs.python.org/3.12/library/functions.html#sum) |
-| Tue Jul 13 | [L143 · Test a staffing assumption](class_143.html) | [Print](lesson_143_printable.html) | [Fraction objects](https://docs.python.org/3.12/library/fractions.html#fractions.Fraction) |
-| Wed Jul 14 | [L144 · Write a decision brief](class_144.html) | [Print](lesson_144_printable.html) | [Formatted string literals](https://docs.python.org/3.12/tutorial/inputoutput.html#formatted-string-literals) |
+| Tue Jul 13 | [L142 · Compare costs over one horizon](class_142.html) | [Print](lesson_142_printable.html) | [sum](https://docs.python.org/3.12/library/functions.html#sum) |
+| Wed Jul 14 | [L143 · Test a staffing assumption](class_143.html) | [Print](lesson_143_printable.html) | [Fraction objects](https://docs.python.org/3.12/library/fractions.html#fractions.Fraction) |
+| Thu Jul 15 | [L144 · Write a decision brief](class_144.html) | [Print](lesson_144_printable.html) | [Formatted string literals](https://docs.python.org/3.12/tutorial/inputoutput.html#formatted-string-literals) |
 
 ## Briefing record
 
@@ -24,7 +24,7 @@ Give the decision first. Compare the same period and volume. Keep staff minutes 
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu Jul 15 by 11:59 p.m. CT | [HW-051 · Staffing headroom](hw_051.py) | 30 minutes, open-book |
+| Fri Jul 16 by 11:59 p.m. CT | [HW-051 · Staffing headroom](hw_051.py) | 30 minutes, open-book |
 | Sat Nov 27 | [Lab · Meridian trial briefing](lab_week_48.py) | Flexible 60–90 minutes, open-book |
 | Sat Nov 27 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_48.html) ([paper copy](quiz_week_48.md)) | 30 minutes, timed, closed-book |
 

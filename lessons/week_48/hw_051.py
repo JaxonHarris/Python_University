@@ -1,5 +1,5 @@
 """HW-051 · Staffing headroom · 30 minutes, open-book
-Due Thu Jul 15, 2027 by 11:59 p.m. CT.
+Due Fri Jul 16, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_051/hw_051.py with tests and notes in comments.
 
 Use invented weekly staff minutes. Accepted is a count of actual cases

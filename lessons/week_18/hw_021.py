@@ -1,5 +1,5 @@
 """HW-021 · Inventory strips · 30 minutes, open-book
-Due Mon Mar 8, 2027 by 11:59 p.m. CT.
+Due Tue Mar 9, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_021/hw_021.py with test results in comments.
 Assume ordinary dictionaries with string keys. Use fictional data.
 """

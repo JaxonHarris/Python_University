@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Mar 24 | [L067 · Build roles and metadata](class_067.html) | [Print](lesson_067_printable.html) | [Set operations](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset) |
-| Thu Mar 25 | [L068 · Inspecting a wheel](class_068.html) | [Print](lesson_068_printable.html) | [str.rsplit](https://docs.python.org/3/library/stdtypes.html#str.rsplit) |
-| Fri Mar 26 | [L069 · Evidence for a release](class_069.html) | [Print](lesson_069_printable.html) | [hashlib usage](https://docs.python.org/3/library/hashlib.html#usage) |
+| Thu Mar 25 | [L067 · Build roles and metadata](class_067.html) | [Print](lesson_067_printable.html) | [Set operations](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset) |
+| Fri Mar 26 | [L068 · Inspecting a wheel](class_068.html) | [Print](lesson_068_printable.html) | [str.rsplit](https://docs.python.org/3/library/stdtypes.html#str.rsplit) |
+| Mon Mar 29 | [L069 · Evidence for a release](class_069.html) | [Print](lesson_069_printable.html) | [hashlib usage](https://docs.python.org/3/library/hashlib.html#usage) |
 
 ## L067 · Read a build request
 
@@ -49,7 +49,7 @@ Checked Dec 17, 2026. Use these sections for further study. Treat every command 
 
 | When | Task | Conditions |
 |---|---|---|
-| Mon Mar 29 by 11:59 p.m. CT | [HW-026 · Notice metadata review](hw_026.py) | 30 minutes, open-book |
+| Tue Mar 30 by 11:59 p.m. CT | [HW-026 · Notice metadata review](hw_026.py) | 30 minutes, open-book |
 | Sat May 29 | [Lab · Meridian release evidence](lab_week_23.py) | Flexible 60–90 minutes, open-book |
 | Sat May 29 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_23.html) ([paper copy](quiz_week_23.md)) | 30 minutes, timed, closed-book |
 

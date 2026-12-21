@@ -12,7 +12,8 @@ BREAKS = {date.fromisoformat(d) for d in
           ("2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15",
            "2027-05-31", "2027-06-18", "2027-06-19", "2027-07-05")}
 # Weekend make-up classes the student asked for (missed slots shift forward).
-MAKEUPS = {date.fromisoformat("2026-12-19")}
+# None are scheduled: L003 moved to Mon Dec 21, 2026 instead of Sat Dec 19.
+MAKEUPS = set()
 
 
 def read_schedule():

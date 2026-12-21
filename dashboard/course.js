@@ -21,18 +21,18 @@ const COURSE = {
    "path": "lessons/week_01/class_002.html"
   },
   {
-   "date": "2026-12-19",
-   "day": "Saturday",
+   "date": "2026-12-21",
+   "day": "Monday",
    "type": "class",
    "item": "L003 — Variables and assignment",
    "workload": "30 min",
-   "notes": "Saturday make-up class. Read 3.2 First Steps Towards Programming.",
+   "notes": "Read 3.2 First Steps Towards Programming.",
    "id": "class-L003",
    "path": "lessons/week_01/class_003.html"
   },
   {
-   "date": "2026-12-21",
-   "day": "Monday",
+   "date": "2026-12-22",
+   "day": "Tuesday",
    "type": "class",
    "item": "L004 — Decisions with if/elif/else",
    "workload": "30 min",
@@ -41,19 +41,19 @@ const COURSE = {
    "path": "lessons/week_02/class_004.html"
   },
   {
-   "date": "2026-12-21",
-   "day": "Monday",
+   "date": "2026-12-22",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-002 — Types, arithmetic and variables",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L003.",
    "id": "homework-HW-002",
    "path": "lessons/week_01/hw_002.py",
-   "deadline": "2026-12-21T23:59:00-06:00"
+   "deadline": "2026-12-22T23:59:00-06:00"
   },
   {
-   "date": "2026-12-22",
-   "day": "Tuesday",
+   "date": "2026-12-23",
+   "day": "Wednesday",
    "type": "class",
    "item": "L005 — Comparisons and boolean logic",
    "workload": "30 min",
@@ -62,24 +62,14 @@ const COURSE = {
    "path": "lessons/week_02/class_005.html"
   },
   {
-   "date": "2026-12-23",
-   "day": "Wednesday",
+   "date": "2026-12-24",
+   "day": "Thursday",
    "type": "class",
    "item": "L006 — Input validation",
    "workload": "30 min",
    "notes": "Read the while example in First Steps Towards Programming.",
    "id": "class-L006",
    "path": "lessons/week_02/class_006.html"
-  },
-  {
-   "date": "2026-12-24",
-   "day": "Thursday",
-   "type": "class",
-   "item": "L007 — while loops and lists",
-   "workload": "30 min",
-   "notes": "Review the while example in First Steps Towards Programming.",
-   "id": "class-L007",
-   "path": "lessons/week_03/class_007.html"
   },
   {
    "date": "2026-12-26",
@@ -105,6 +95,16 @@ const COURSE = {
    "date": "2026-12-28",
    "day": "Monday",
    "type": "class",
+   "item": "L007 — while loops and lists",
+   "workload": "30 min",
+   "notes": "Review the while example in First Steps Towards Programming.",
+   "id": "class-L007",
+   "path": "lessons/week_03/class_007.html"
+  },
+  {
+   "date": "2026-12-29",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L008 — for loops, range() and string methods",
    "workload": "30 min",
    "notes": "Read More Control Flow Tools 4.2–4.3 and Built-in Types — String Methods.",
@@ -112,19 +112,19 @@ const COURSE = {
    "path": "lessons/week_03/class_008.html"
   },
   {
-   "date": "2026-12-28",
-   "day": "Monday",
+   "date": "2026-12-29",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-003 — Conditions, boolean logic and validation",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L006.",
    "id": "homework-HW-003",
    "path": "lessons/week_02/hw_003.py",
-   "deadline": "2026-12-28T23:59:00-06:00"
+   "deadline": "2026-12-29T23:59:00-06:00"
   },
   {
-   "date": "2026-12-29",
-   "day": "Tuesday",
+   "date": "2026-12-30",
+   "day": "Wednesday",
    "type": "class",
    "item": "L009 — break, continue and dictionaries",
    "workload": "30 min",
@@ -133,35 +133,14 @@ const COURSE = {
    "path": "lessons/week_03/class_009.html"
   },
   {
-   "date": "2026-12-30",
-   "day": "Wednesday",
+   "date": "2026-12-31",
+   "day": "Thursday",
    "type": "class",
    "item": "L010 — Reading files with open()",
    "workload": "30 min",
    "notes": "Read 7.2 Reading and Writing Files.",
    "id": "class-L010",
    "path": "lessons/week_04/class_010.html"
-  },
-  {
-   "date": "2026-12-31",
-   "day": "Thursday",
-   "type": "class",
-   "item": "L011 — Writing and appending files with open(), .write() and with",
-   "workload": "30 min",
-   "notes": "Read 7.2 Reading and Writing Files on write and append modes.",
-   "id": "class-L011",
-   "path": "lessons/week_04/class_011.html"
-  },
-  {
-   "date": "2026-12-31",
-   "day": "Thursday",
-   "type": "homework",
-   "item": "HW-004 — Loops and dictionary lookups",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L009.",
-   "id": "homework-HW-004",
-   "path": "lessons/week_03/hw_004.py",
-   "deadline": "2026-12-31T23:59:00-06:00"
   },
   {
    "date": "2027-01-02",
@@ -187,6 +166,27 @@ const COURSE = {
    "date": "2027-01-04",
    "day": "Monday",
    "type": "class",
+   "item": "L011 — Writing and appending files with open(), .write() and with",
+   "workload": "30 min",
+   "notes": "Read 7.2 Reading and Writing Files on write and append modes.",
+   "id": "class-L011",
+   "path": "lessons/week_04/class_011.html"
+  },
+  {
+   "date": "2027-01-04",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-004 — Loops and dictionary lookups",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L009.",
+   "id": "homework-HW-004",
+   "path": "lessons/week_03/hw_004.py",
+   "deadline": "2027-01-04T23:59:00-06:00"
+  },
+  {
+   "date": "2027-01-05",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L012 — def, parameters, return vs print and the Meridian pipeline",
    "workload": "30 min",
    "notes": "Read More Control Flow Tools — Defining Functions.",
@@ -194,8 +194,8 @@ const COURSE = {
    "path": "lessons/week_04/class_012.html"
   },
   {
-   "date": "2027-01-05",
-   "day": "Tuesday",
+   "date": "2027-01-06",
+   "day": "Wednesday",
    "type": "class",
    "item": "L013 — List aliases and shallow copies",
    "workload": "30 min",
@@ -204,8 +204,8 @@ const COURSE = {
    "path": "lessons/week_05/class_013.html"
   },
   {
-   "date": "2027-01-06",
-   "day": "Wednesday",
+   "date": "2027-01-07",
+   "day": "Thursday",
    "type": "class",
    "item": "L014 — Tuples and unpacking",
    "workload": "30 min",
@@ -214,35 +214,14 @@ const COURSE = {
    "path": "lessons/week_05/class_014.html"
   },
   {
-   "date": "2027-01-07",
-   "day": "Thursday",
+   "date": "2027-01-08",
+   "day": "Friday",
    "type": "class",
    "item": "L015 — Sets and membership",
    "workload": "30 min",
    "notes": "Read Sets.",
    "id": "class-L015",
    "path": "lessons/week_05/class_015.html"
-  },
-  {
-   "date": "2027-01-08",
-   "day": "Friday",
-   "type": "class",
-   "item": "L016 — Totals by key",
-   "workload": "30 min",
-   "notes": "Read Dictionaries.",
-   "id": "class-L016",
-   "path": "lessons/week_06/class_016.html"
-  },
-  {
-   "date": "2027-01-08",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-008 — Branch returns",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L015.",
-   "id": "homework-HW-008",
-   "path": "lessons/week_05/hw_008.py",
-   "deadline": "2027-01-08T23:59:00-06:00"
   },
   {
    "date": "2027-01-09",
@@ -268,6 +247,27 @@ const COURSE = {
    "date": "2027-01-11",
    "day": "Monday",
    "type": "class",
+   "item": "L016 — Totals by key",
+   "workload": "30 min",
+   "notes": "Read Dictionaries.",
+   "id": "class-L016",
+   "path": "lessons/week_06/class_016.html"
+  },
+  {
+   "date": "2027-01-11",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-008 — Branch returns",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L015.",
+   "id": "homework-HW-008",
+   "path": "lessons/week_05/hw_008.py",
+   "deadline": "2027-01-11T23:59:00-06:00"
+  },
+  {
+   "date": "2027-01-12",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L017 — List and dictionary comprehensions",
    "workload": "30 min",
    "notes": "Read List Comprehensions and Dictionaries.",
@@ -275,19 +275,19 @@ const COURSE = {
    "path": "lessons/week_06/class_017.html"
   },
   {
-   "date": "2027-01-11",
-   "day": "Monday",
+   "date": "2027-01-12",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-007 — Functions and file I/O",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L012.",
    "id": "homework-HW-007",
    "path": "lessons/week_04/hw_007.py",
-   "deadline": "2027-01-11T23:59:00-06:00"
+   "deadline": "2027-01-12T23:59:00-06:00"
   },
   {
-   "date": "2027-01-12",
-   "day": "Tuesday",
+   "date": "2027-01-13",
+   "day": "Wednesday",
    "type": "class",
    "item": "L018 — Validated file reports",
    "workload": "30 min",
@@ -296,8 +296,8 @@ const COURSE = {
    "path": "lessons/week_06/class_018.html"
   },
   {
-   "date": "2027-01-13",
-   "day": "Wednesday",
+   "date": "2027-01-14",
+   "day": "Thursday",
    "type": "class",
    "item": "L019 — Linear search",
    "workload": "30 min",
@@ -306,35 +306,25 @@ const COURSE = {
    "path": "lessons/week_07/class_019.html"
   },
   {
-   "date": "2027-01-13",
-   "day": "Wednesday",
+   "date": "2027-01-14",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-009 — Busy branches",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L018.",
    "id": "homework-HW-009",
    "path": "lessons/week_06/hw_009.py",
-   "deadline": "2027-01-13T23:59:00-06:00"
+   "deadline": "2027-01-14T23:59:00-06:00"
   },
   {
-   "date": "2027-01-14",
-   "day": "Thursday",
+   "date": "2027-01-15",
+   "day": "Friday",
    "type": "class",
    "item": "L020 — Binary search",
    "workload": "30 min",
    "notes": "Read Searching Sorted Lists.",
    "id": "class-L020",
    "path": "lessons/week_07/class_020.html"
-  },
-  {
-   "date": "2027-01-15",
-   "day": "Friday",
-   "type": "class",
-   "item": "L021 — Probe counts and Big O",
-   "workload": "30 min",
-   "notes": "Read bisect Performance Notes.",
-   "id": "class-L021",
-   "path": "lessons/week_07/class_021.html"
   },
   {
    "date": "2027-01-16",
@@ -360,6 +350,16 @@ const COURSE = {
    "date": "2027-01-19",
    "day": "Tuesday",
    "type": "class",
+   "item": "L021 — Probe counts and Big O",
+   "workload": "30 min",
+   "notes": "Read bisect Performance Notes.",
+   "id": "class-L021",
+   "path": "lessons/week_07/class_021.html"
+  },
+  {
+   "date": "2027-01-20",
+   "day": "Wednesday",
+   "type": "class",
    "item": "L022 — Sorting without losing the log",
    "workload": "30 min",
    "notes": "Read Sorting Basics.",
@@ -367,19 +367,19 @@ const COURSE = {
    "path": "lessons/week_08/class_022.html"
   },
   {
-   "date": "2027-01-19",
-   "day": "Tuesday",
+   "date": "2027-01-20",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-010 — First and last scans",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L021.",
    "id": "homework-HW-010",
    "path": "lessons/week_07/hw_010.py",
-   "deadline": "2027-01-19T23:59:00-06:00"
+   "deadline": "2027-01-20T23:59:00-06:00"
   },
   {
-   "date": "2027-01-20",
-   "day": "Wednesday",
+   "date": "2027-01-21",
+   "day": "Thursday",
    "type": "class",
    "item": "L023 — Key functions and stable ties",
    "workload": "30 min",
@@ -388,35 +388,14 @@ const COURSE = {
    "path": "lessons/week_08/class_023.html"
   },
   {
-   "date": "2027-01-21",
-   "day": "Thursday",
+   "date": "2027-01-22",
+   "day": "Friday",
    "type": "class",
    "item": "L024 — Recursion and prefix totals",
    "workload": "30 min",
    "notes": "Read Defining Functions and RecursionError.",
    "id": "class-L024",
    "path": "lessons/week_08/class_024.html"
-  },
-  {
-   "date": "2027-01-22",
-   "day": "Friday",
-   "type": "class",
-   "item": "L025 — Classes and instances",
-   "workload": "30 min",
-   "notes": "Read Class Objects.",
-   "id": "class-L025",
-   "path": "lessons/week_09/class_025.html"
-  },
-  {
-   "date": "2027-01-22",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-011 — Two views of one queue",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L024.",
-   "id": "homework-HW-011",
-   "path": "lessons/week_08/hw_011.py",
-   "deadline": "2027-01-22T23:59:00-06:00"
   },
   {
    "date": "2027-01-23",
@@ -442,6 +421,27 @@ const COURSE = {
    "date": "2027-01-25",
    "day": "Monday",
    "type": "class",
+   "item": "L025 — Classes and instances",
+   "workload": "30 min",
+   "notes": "Read Class Objects.",
+   "id": "class-L025",
+   "path": "lessons/week_09/class_025.html"
+  },
+  {
+   "date": "2027-01-25",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-011 — Two views of one queue",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L024.",
+   "id": "homework-HW-011",
+   "path": "lessons/week_08/hw_011.py",
+   "deadline": "2027-01-25T23:59:00-06:00"
+  },
+  {
+   "date": "2027-01-26",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L026 — Methods and state changes",
    "workload": "30 min",
    "notes": "Read Method Objects.",
@@ -449,8 +449,8 @@ const COURSE = {
    "path": "lessons/week_09/class_026.html"
   },
   {
-   "date": "2027-01-26",
-   "day": "Tuesday",
+   "date": "2027-01-27",
+   "day": "Wednesday",
    "type": "class",
    "item": "L027 — Independent histories",
    "workload": "30 min",
@@ -459,8 +459,8 @@ const COURSE = {
    "path": "lessons/week_09/class_027.html"
   },
   {
-   "date": "2027-01-27",
-   "day": "Wednesday",
+   "date": "2027-01-28",
+   "day": "Thursday",
    "type": "class",
    "item": "L028 — Inheritance and overriding",
    "workload": "30 min",
@@ -469,35 +469,25 @@ const COURSE = {
    "path": "lessons/week_10/class_028.html"
   },
   {
-   "date": "2027-01-27",
-   "day": "Wednesday",
+   "date": "2027-01-28",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-012 — Room reservations",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L027.",
    "id": "homework-HW-012",
    "path": "lessons/week_09/hw_012.py",
-   "deadline": "2027-01-27T23:59:00-06:00"
+   "deadline": "2027-01-28T23:59:00-06:00"
   },
   {
-   "date": "2027-01-28",
-   "day": "Thursday",
+   "date": "2027-01-29",
+   "day": "Friday",
    "type": "class",
    "item": "L029 — Readable objects and length",
    "workload": "30 min",
    "notes": "Read object.__len__.",
    "id": "class-L029",
    "path": "lessons/week_10/class_029.html"
-  },
-  {
-   "date": "2027-01-29",
-   "day": "Friday",
-   "type": "class",
-   "item": "L030 — Raising and catching exceptions",
-   "workload": "30 min",
-   "notes": "Read Handling Exceptions.",
-   "id": "class-L030",
-   "path": "lessons/week_10/class_030.html"
   },
   {
    "date": "2027-01-30",
@@ -523,6 +513,16 @@ const COURSE = {
    "date": "2027-02-01",
    "day": "Monday",
    "type": "class",
+   "item": "L030 — Raising and catching exceptions",
+   "workload": "30 min",
+   "notes": "Read Handling Exceptions.",
+   "id": "class-L030",
+   "path": "lessons/week_10/class_030.html"
+  },
+  {
+   "date": "2027-02-02",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L031 — Importing a module",
    "workload": "30 min",
    "notes": "Read Executing modules as scripts.",
@@ -530,19 +530,19 @@ const COURSE = {
    "path": "lessons/week_11/class_031.html"
   },
   {
-   "date": "2027-02-01",
-   "day": "Monday",
+   "date": "2027-02-02",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-013 — Tagged bins",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L030.",
    "id": "homework-HW-013",
    "path": "lessons/week_10/hw_013.py",
-   "deadline": "2027-02-01T23:59:00-06:00"
+   "deadline": "2027-02-02T23:59:00-06:00"
   },
   {
-   "date": "2027-02-02",
-   "day": "Tuesday",
+   "date": "2027-02-03",
+   "day": "Wednesday",
    "type": "class",
    "item": "L032 — Paths and CSV records",
    "workload": "30 min",
@@ -551,8 +551,8 @@ const COURSE = {
    "path": "lessons/week_11/class_032.html"
   },
   {
-   "date": "2027-02-03",
-   "day": "Wednesday",
+   "date": "2027-02-04",
+   "day": "Thursday",
    "type": "class",
    "item": "L033 — Command-line arguments",
    "workload": "30 min",
@@ -561,8 +561,8 @@ const COURSE = {
    "path": "lessons/week_11/class_033.html"
   },
   {
-   "date": "2027-02-04",
-   "day": "Thursday",
+   "date": "2027-02-05",
+   "day": "Friday",
    "type": "class",
    "item": "L034 — Type hints and validation",
    "workload": "30 min",
@@ -571,25 +571,15 @@ const COURSE = {
    "path": "lessons/week_12/class_034.html"
   },
   {
-   "date": "2027-02-04",
-   "day": "Thursday",
+   "date": "2027-02-05",
+   "day": "Friday",
    "type": "homework",
    "item": "HW-014 — Crate counter",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L033.",
    "id": "homework-HW-014",
    "path": "lessons/week_11/hw_014.py",
-   "deadline": "2027-02-04T23:59:00-06:00"
-  },
-  {
-   "date": "2027-02-05",
-   "day": "Friday",
-   "type": "class",
-   "item": "L035 — Repeatable tests",
-   "workload": "30 min",
-   "notes": "Read Basic example in unittest.",
-   "id": "class-L035",
-   "path": "lessons/week_12/class_035.html"
+   "deadline": "2027-02-05T23:59:00-06:00"
   },
   {
    "date": "2027-02-06",
@@ -615,6 +605,16 @@ const COURSE = {
    "date": "2027-02-08",
    "day": "Monday",
    "type": "class",
+   "item": "L035 — Repeatable tests",
+   "workload": "30 min",
+   "notes": "Read Basic example in unittest.",
+   "id": "class-L035",
+   "path": "lessons/week_12/class_035.html"
+  },
+  {
+   "date": "2027-02-09",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L036 — Cumulative report review",
    "workload": "30 min",
    "notes": "Read Sort Stability and Complex Sorts.",
@@ -622,8 +622,8 @@ const COURSE = {
    "path": "lessons/week_12/class_036.html"
   },
   {
-   "date": "2027-02-09",
-   "day": "Tuesday",
+   "date": "2027-02-10",
+   "day": "Wednesday",
    "type": "class",
    "item": "L037 — Unicode and UTF-8 budgets",
    "workload": "30 min",
@@ -632,19 +632,19 @@ const COURSE = {
    "path": "lessons/week_13/class_037.html"
   },
   {
-   "date": "2027-02-09",
-   "day": "Tuesday",
+   "date": "2027-02-10",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-015 — Bounded quantities",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L036.",
    "id": "homework-HW-015",
    "path": "lessons/week_12/hw_015.py",
-   "deadline": "2027-02-09T23:59:00-06:00"
+   "deadline": "2027-02-10T23:59:00-06:00"
   },
   {
-   "date": "2027-02-10",
-   "day": "Wednesday",
+   "date": "2027-02-11",
+   "day": "Thursday",
    "type": "class",
    "item": "L038 — Exception order and cleanup",
    "workload": "30 min",
@@ -653,35 +653,14 @@ const COURSE = {
    "path": "lessons/week_13/class_038.html"
   },
   {
-   "date": "2027-02-11",
-   "day": "Thursday",
+   "date": "2027-02-12",
+   "day": "Friday",
    "type": "class",
    "item": "L039 — Multiple inheritance and method lookup",
    "workload": "30 min",
    "notes": "Read Multiple Inheritance.",
    "id": "class-L039",
    "path": "lessons/week_13/class_039.html"
-  },
-  {
-   "date": "2027-02-12",
-   "day": "Friday",
-   "type": "class",
-   "item": "L040 — Abstract base classes",
-   "workload": "30 min",
-   "notes": "Read abc.abstractmethod.",
-   "id": "class-L040",
-   "path": "lessons/week_14/class_040.html"
-  },
-  {
-   "date": "2027-02-12",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-016 — Shelf numbers",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L039.",
-   "id": "homework-HW-016",
-   "path": "lessons/week_13/hw_016.py",
-   "deadline": "2027-02-12T23:59:00-06:00"
   },
   {
    "date": "2027-02-13",
@@ -707,6 +686,27 @@ const COURSE = {
    "date": "2027-02-16",
    "day": "Tuesday",
    "type": "class",
+   "item": "L040 — Abstract base classes",
+   "workload": "30 min",
+   "notes": "Read abc.abstractmethod.",
+   "id": "class-L040",
+   "path": "lessons/week_14/class_040.html"
+  },
+  {
+   "date": "2027-02-16",
+   "day": "Tuesday",
+   "type": "homework",
+   "item": "HW-016 — Shelf numbers",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L039.",
+   "id": "homework-HW-016",
+   "path": "lessons/week_13/hw_016.py",
+   "deadline": "2027-02-16T23:59:00-06:00"
+  },
+  {
+   "date": "2027-02-17",
+   "day": "Wednesday",
+   "type": "class",
    "item": "L041 — Shared validation and template methods",
    "workload": "30 min",
    "notes": "Read typing.final.",
@@ -714,8 +714,8 @@ const COURSE = {
    "path": "lessons/week_14/class_041.html"
   },
   {
-   "date": "2027-02-17",
-   "day": "Wednesday",
+   "date": "2027-02-18",
+   "day": "Thursday",
    "type": "class",
    "item": "L042 — Structural interfaces",
    "workload": "30 min",
@@ -724,8 +724,8 @@ const COURSE = {
    "path": "lessons/week_14/class_042.html"
   },
   {
-   "date": "2027-02-18",
-   "day": "Thursday",
+   "date": "2027-02-19",
+   "day": "Friday",
    "type": "class",
    "item": "L043 — Higher-order functions and closures",
    "workload": "30 min",
@@ -734,25 +734,15 @@ const COURSE = {
    "path": "lessons/week_15/class_043.html"
   },
   {
-   "date": "2027-02-18",
-   "day": "Thursday",
+   "date": "2027-02-19",
+   "day": "Friday",
    "type": "homework",
    "item": "HW-017 — A shared label rule",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L042.",
    "id": "homework-HW-017",
    "path": "lessons/week_14/hw_017.py",
-   "deadline": "2027-02-18T23:59:00-06:00"
-  },
-  {
-   "date": "2027-02-19",
-   "day": "Friday",
-   "type": "class",
-   "item": "L044 — Decorators and argument forwarding",
-   "workload": "30 min",
-   "notes": "Read functools.wraps.",
-   "id": "class-L044",
-   "path": "lessons/week_15/class_044.html"
+   "deadline": "2027-02-19T23:59:00-06:00"
   },
   {
    "date": "2027-02-20",
@@ -778,6 +768,16 @@ const COURSE = {
    "date": "2027-02-22",
    "day": "Monday",
    "type": "class",
+   "item": "L044 — Decorators and argument forwarding",
+   "workload": "30 min",
+   "notes": "Read functools.wraps.",
+   "id": "class-L044",
+   "path": "lessons/week_15/class_044.html"
+  },
+  {
+   "date": "2027-02-23",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L045 — Decorator factories and stacking",
    "workload": "30 min",
    "notes": "Read Function definitions.",
@@ -785,8 +785,8 @@ const COURSE = {
    "path": "lessons/week_15/class_045.html"
   },
   {
-   "date": "2027-02-23",
-   "day": "Tuesday",
+   "date": "2027-02-24",
+   "day": "Wednesday",
    "type": "class",
    "item": "L046 — Building classes with type",
    "workload": "30 min",
@@ -795,19 +795,19 @@ const COURSE = {
    "path": "lessons/week_16/class_046.html"
   },
   {
-   "date": "2027-02-23",
-   "day": "Tuesday",
+   "date": "2027-02-24",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-018 — Independent ticket rolls",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L045.",
    "id": "homework-HW-018",
    "path": "lessons/week_15/hw_018.py",
-   "deadline": "2027-02-23T23:59:00-06:00"
+   "deadline": "2027-02-24T23:59:00-06:00"
   },
   {
-   "date": "2027-02-24",
-   "day": "Wednesday",
+   "date": "2027-02-25",
+   "day": "Thursday",
    "type": "class",
    "item": "L047 — Cooperative subclass hooks",
    "workload": "30 min",
@@ -816,35 +816,14 @@ const COURSE = {
    "path": "lessons/week_16/class_047.html"
   },
   {
-   "date": "2027-02-25",
-   "day": "Thursday",
+   "date": "2027-02-26",
+   "day": "Friday",
    "type": "class",
    "item": "L048 — Metaclasses and class keywords",
    "workload": "30 min",
    "notes": "Read Creating the class object.",
    "id": "class-L048",
    "path": "lessons/week_16/class_048.html"
-  },
-  {
-   "date": "2027-02-26",
-   "day": "Friday",
-   "type": "class",
-   "item": "L049 — Search, match and fullmatch",
-   "workload": "30 min",
-   "notes": "Read re.fullmatch.",
-   "id": "class-L049",
-   "path": "lessons/week_17/class_049.html"
-  },
-  {
-   "date": "2027-02-26",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-019 — Branch label factory",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L048.",
-   "id": "homework-HW-019",
-   "path": "lessons/week_16/hw_019.py",
-   "deadline": "2027-02-26T23:59:00-06:00"
   },
   {
    "date": "2027-02-27",
@@ -870,6 +849,27 @@ const COURSE = {
    "date": "2027-03-01",
    "day": "Monday",
    "type": "class",
+   "item": "L049 — Search, match and fullmatch",
+   "workload": "30 min",
+   "notes": "Read re.fullmatch.",
+   "id": "class-L049",
+   "path": "lessons/week_17/class_049.html"
+  },
+  {
+   "date": "2027-03-01",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-019 — Branch label factory",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L048.",
+   "id": "homework-HW-019",
+   "path": "lessons/week_16/hw_019.py",
+   "deadline": "2027-03-01T23:59:00-06:00"
+  },
+  {
+   "date": "2027-03-02",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L050 — Named groups and match positions",
    "workload": "30 min",
    "notes": "Read re.finditer.",
@@ -877,8 +877,8 @@ const COURSE = {
    "path": "lessons/week_17/class_050.html"
   },
   {
-   "date": "2027-03-02",
-   "day": "Tuesday",
+   "date": "2027-03-03",
+   "day": "Wednesday",
    "type": "class",
    "item": "L051 — Literal patterns and replacement callbacks",
    "workload": "30 min",
@@ -887,8 +887,8 @@ const COURSE = {
    "path": "lessons/week_17/class_051.html"
   },
   {
-   "date": "2027-03-03",
-   "day": "Wednesday",
+   "date": "2027-03-04",
+   "day": "Thursday",
    "type": "class",
    "item": "L052 — Field width and precision",
    "workload": "30 min",
@@ -897,35 +897,25 @@ const COURSE = {
    "path": "lessons/week_18/class_052.html"
   },
   {
-   "date": "2027-03-03",
-   "day": "Wednesday",
+   "date": "2027-03-04",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-020 — Catalog code checks",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L051.",
    "id": "homework-HW-020",
    "path": "lessons/week_17/hw_020.py",
-   "deadline": "2027-03-03T23:59:00-06:00"
+   "deadline": "2027-03-04T23:59:00-06:00"
   },
   {
-   "date": "2027-03-04",
-   "day": "Thursday",
+   "date": "2027-03-05",
+   "day": "Friday",
    "type": "class",
    "item": "L053 — Mappings and dollar templates",
    "workload": "30 min",
    "notes": "Read Template strings.",
    "id": "class-L053",
    "path": "lessons/week_18/class_053.html"
-  },
-  {
-   "date": "2027-03-05",
-   "day": "Friday",
-   "type": "class",
-   "item": "L054 — HTML text and JSON exports",
-   "workload": "30 min",
-   "notes": "Read html.escape.",
-   "id": "class-L054",
-   "path": "lessons/week_18/class_054.html"
   },
   {
    "date": "2027-03-06",
@@ -951,6 +941,16 @@ const COURSE = {
    "date": "2027-03-08",
    "day": "Monday",
    "type": "class",
+   "item": "L054 — HTML text and JSON exports",
+   "workload": "30 min",
+   "notes": "Read html.escape.",
+   "id": "class-L054",
+   "path": "lessons/week_18/class_054.html"
+  },
+  {
+   "date": "2027-03-09",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L055 — Style and useful docstrings",
    "workload": "30 min",
    "notes": "Read Documentation strings.",
@@ -958,19 +958,19 @@ const COURSE = {
    "path": "lessons/week_19/class_055.html"
   },
   {
-   "date": "2027-03-08",
-   "day": "Monday",
+   "date": "2027-03-09",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-021 — Inventory strips",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L054.",
    "id": "homework-HW-021",
    "path": "lessons/week_18/hw_021.py",
-   "deadline": "2027-03-08T23:59:00-06:00"
+   "deadline": "2027-03-09T23:59:00-06:00"
   },
   {
-   "date": "2027-03-09",
-   "day": "Tuesday",
+   "date": "2027-03-10",
+   "day": "Wednesday",
    "type": "class",
    "item": "L056 — Linting with syntax trees",
    "workload": "30 min",
@@ -979,8 +979,8 @@ const COURSE = {
    "path": "lessons/week_19/class_056.html"
   },
   {
-   "date": "2027-03-10",
-   "day": "Wednesday",
+   "date": "2027-03-11",
+   "day": "Thursday",
    "type": "class",
    "item": "L057 — Statement and branch coverage",
    "workload": "30 min",
@@ -989,8 +989,8 @@ const COURSE = {
    "path": "lessons/week_19/class_057.html"
   },
   {
-   "date": "2027-03-11",
-   "day": "Thursday",
+   "date": "2027-03-12",
+   "day": "Friday",
    "type": "class",
    "item": "L058 — HTTP methods and resources",
    "workload": "30 min",
@@ -999,25 +999,15 @@ const COURSE = {
    "path": "lessons/week_20/class_058.html"
   },
   {
-   "date": "2027-03-11",
-   "day": "Thursday",
+   "date": "2027-03-12",
+   "day": "Friday",
    "type": "homework",
    "item": "HW-022 — Routing slip review",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L057.",
    "id": "homework-HW-022",
    "path": "lessons/week_19/hw_022.py",
-   "deadline": "2027-03-11T23:59:00-06:00"
-  },
-  {
-   "date": "2027-03-12",
-   "day": "Friday",
-   "type": "class",
-   "item": "L059 — JSON contracts and state",
-   "workload": "30 min",
-   "notes": "Read json.loads.",
-   "id": "class-L059",
-   "path": "lessons/week_20/class_059.html"
+   "deadline": "2027-03-12T23:59:00-06:00"
   },
   {
    "date": "2027-03-13",
@@ -1043,6 +1033,16 @@ const COURSE = {
    "date": "2027-03-15",
    "day": "Monday",
    "type": "class",
+   "item": "L059 — JSON contracts and state",
+   "workload": "30 min",
+   "notes": "Read json.loads.",
+   "id": "class-L059",
+   "path": "lessons/week_20/class_059.html"
+  },
+  {
+   "date": "2027-03-16",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L060 — Log records and handlers",
    "workload": "30 min",
    "notes": "Read Logger propagation.",
@@ -1050,8 +1050,8 @@ const COURSE = {
    "path": "lessons/week_20/class_060.html"
   },
   {
-   "date": "2027-03-16",
-   "day": "Tuesday",
+   "date": "2027-03-17",
+   "day": "Wednesday",
    "type": "class",
    "item": "L061 — Branches and release history",
    "workload": "30 min",
@@ -1060,19 +1060,19 @@ const COURSE = {
    "path": "lessons/week_21/class_061.html"
   },
   {
-   "date": "2027-03-16",
-   "day": "Tuesday",
+   "date": "2027-03-17",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-023 — Read-only catalog",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L060.",
    "id": "homework-HW-023",
    "path": "lessons/week_20/hw_023.py",
-   "deadline": "2027-03-16T23:59:00-05:00"
+   "deadline": "2027-03-17T23:59:00-05:00"
   },
   {
-   "date": "2027-03-17",
-   "day": "Wednesday",
+   "date": "2027-03-18",
+   "day": "Thursday",
    "type": "class",
    "item": "L062 — Risk and decision records",
    "workload": "30 min",
@@ -1081,35 +1081,14 @@ const COURSE = {
    "path": "lessons/week_21/class_062.html"
   },
   {
-   "date": "2027-03-18",
-   "day": "Thursday",
+   "date": "2027-03-19",
+   "day": "Friday",
    "type": "class",
    "item": "L063 — Reviewing AI-assisted changes",
    "workload": "30 min",
    "notes": "Read unittest subTest.",
    "id": "class-L063",
    "path": "lessons/week_21/class_063.html"
-  },
-  {
-   "date": "2027-03-19",
-   "day": "Friday",
-   "type": "class",
-   "item": "L064 — Which interpreter runs the report?",
-   "workload": "30 min",
-   "notes": "Read How venvs work.",
-   "id": "class-L064",
-   "path": "lessons/week_22/class_064.html"
-  },
-  {
-   "date": "2027-03-19",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-024 — Backport review",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L063.",
-   "id": "homework-HW-024",
-   "path": "lessons/week_21/hw_024.py",
-   "deadline": "2027-03-19T23:59:00-05:00"
   },
   {
    "date": "2027-03-20",
@@ -1135,6 +1114,27 @@ const COURSE = {
    "date": "2027-03-22",
    "day": "Monday",
    "type": "class",
+   "item": "L064 — Which interpreter runs the report?",
+   "workload": "30 min",
+   "notes": "Read How venvs work.",
+   "id": "class-L064",
+   "path": "lessons/week_22/class_064.html"
+  },
+  {
+   "date": "2027-03-22",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-024 — Backport review",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L063.",
+   "id": "homework-HW-024",
+   "path": "lessons/week_21/hw_024.py",
+   "deadline": "2027-03-22T23:59:00-05:00"
+  },
+  {
+   "date": "2027-03-23",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L065 — Version ranges and compatible builds",
    "workload": "30 min",
    "notes": "Read Common sequence operations.",
@@ -1142,8 +1142,8 @@ const COURSE = {
    "path": "lessons/week_22/class_065.html"
   },
   {
-   "date": "2027-03-23",
-   "day": "Tuesday",
+   "date": "2027-03-24",
+   "day": "Wednesday",
    "type": "class",
    "item": "L066 — Detecting environment drift",
    "workload": "30 min",
@@ -1152,8 +1152,8 @@ const COURSE = {
    "path": "lessons/week_22/class_066.html"
   },
   {
-   "date": "2027-03-24",
-   "day": "Wednesday",
+   "date": "2027-03-25",
+   "day": "Thursday",
    "type": "class",
    "item": "L067 — Build roles and metadata",
    "workload": "30 min",
@@ -1162,35 +1162,25 @@ const COURSE = {
    "path": "lessons/week_23/class_067.html"
   },
   {
-   "date": "2027-03-24",
-   "day": "Wednesday",
+   "date": "2027-03-25",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-025 — Shared renderer choices",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L066.",
    "id": "homework-HW-025",
    "path": "lessons/week_22/hw_025.py",
-   "deadline": "2027-03-24T23:59:00-05:00"
+   "deadline": "2027-03-25T23:59:00-05:00"
   },
   {
-   "date": "2027-03-25",
-   "day": "Thursday",
+   "date": "2027-03-26",
+   "day": "Friday",
    "type": "class",
    "item": "L068 — Inspecting a wheel",
    "workload": "30 min",
    "notes": "Read str.rsplit.",
    "id": "class-L068",
    "path": "lessons/week_23/class_068.html"
-  },
-  {
-   "date": "2027-03-26",
-   "day": "Friday",
-   "type": "class",
-   "item": "L069 — Evidence for a release",
-   "workload": "30 min",
-   "notes": "Read hashlib usage.",
-   "id": "class-L069",
-   "path": "lessons/week_23/class_069.html"
   },
   {
    "date": "2027-03-27",
@@ -1216,6 +1206,16 @@ const COURSE = {
    "date": "2027-03-29",
    "day": "Monday",
    "type": "class",
+   "item": "L069 — Evidence for a release",
+   "workload": "30 min",
+   "notes": "Read hashlib usage.",
+   "id": "class-L069",
+   "path": "lessons/week_23/class_069.html"
+  },
+  {
+   "date": "2027-03-30",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L070 — Find the first wrong update",
    "workload": "30 min",
    "notes": "Read Debugger commands.",
@@ -1223,19 +1223,19 @@ const COURSE = {
    "path": "lessons/week_24/class_070.html"
   },
   {
-   "date": "2027-03-29",
-   "day": "Monday",
+   "date": "2027-03-30",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-026 — Notice metadata review",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L069.",
    "id": "homework-HW-026",
    "path": "lessons/week_23/hw_026.py",
-   "deadline": "2027-03-29T23:59:00-05:00"
+   "deadline": "2027-03-30T23:59:00-05:00"
   },
   {
-   "date": "2027-03-30",
-   "day": "Tuesday",
+   "date": "2027-03-31",
+   "day": "Wednesday",
    "type": "class",
    "item": "L071 — Read the failure path",
    "workload": "30 min",
@@ -1244,8 +1244,8 @@ const COURSE = {
    "path": "lessons/week_24/class_071.html"
   },
   {
-   "date": "2027-03-31",
-   "day": "Wednesday",
+   "date": "2027-04-01",
+   "day": "Thursday",
    "type": "class",
    "item": "L072 — Measure work and allocation",
    "workload": "30 min",
@@ -1254,8 +1254,8 @@ const COURSE = {
    "path": "lessons/week_24/class_072.html"
   },
   {
-   "date": "2027-04-01",
-   "day": "Thursday",
+   "date": "2027-04-02",
+   "day": "Friday",
    "type": "class",
    "item": "L073 — One record for print and scan",
    "workload": "30 min",
@@ -1264,25 +1264,15 @@ const COURSE = {
    "path": "lessons/week_25/class_073.html"
   },
   {
-   "date": "2027-04-01",
-   "day": "Thursday",
+   "date": "2027-04-02",
+   "day": "Friday",
    "type": "homework",
    "item": "HW-027 — First threshold crossing",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L072.",
    "id": "homework-HW-027",
    "path": "lessons/week_24/hw_027.py",
-   "deadline": "2027-04-01T23:59:00-05:00"
-  },
-  {
-   "date": "2027-04-02",
-   "day": "Friday",
-   "type": "class",
-   "item": "L074 — Follow a name through its scopes",
-   "workload": "30 min",
-   "notes": "Read Resolution of names.",
-   "id": "class-L074",
-   "path": "lessons/week_25/class_074.html"
+   "deadline": "2027-04-02T23:59:00-05:00"
   },
   {
    "date": "2027-04-03",
@@ -1308,6 +1298,16 @@ const COURSE = {
    "date": "2027-04-05",
    "day": "Monday",
    "type": "class",
+   "item": "L074 — Follow a name through its scopes",
+   "workload": "30 min",
+   "notes": "Read Resolution of names.",
+   "id": "class-L074",
+   "path": "lessons/week_25/class_074.html"
+  },
+  {
+   "date": "2027-04-06",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L075 — Design a lazy module interface",
    "workload": "30 min",
    "notes": "Read Customizing module attribute access.",
@@ -1315,8 +1315,8 @@ const COURSE = {
    "path": "lessons/week_25/class_075.html"
   },
   {
-   "date": "2027-04-06",
-   "day": "Tuesday",
+   "date": "2027-04-07",
+   "day": "Wednesday",
    "type": "class",
    "item": "L076 — Check an interface contract",
    "workload": "30 min",
@@ -1325,19 +1325,19 @@ const COURSE = {
    "path": "lessons/week_26/class_076.html"
   },
   {
-   "date": "2027-04-06",
-   "day": "Tuesday",
+   "date": "2027-04-07",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-028 — Shelf label protocol",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L075.",
    "id": "homework-HW-028",
    "path": "lessons/week_25/hw_028.py",
-   "deadline": "2027-04-06T23:59:00-05:00"
+   "deadline": "2027-04-07T23:59:00-05:00"
   },
   {
-   "date": "2027-04-07",
-   "day": "Wednesday",
+   "date": "2027-04-08",
+   "day": "Thursday",
    "type": "class",
    "item": "L077 — Trace cooperative methods",
    "workload": "30 min",
@@ -1346,35 +1346,14 @@ const COURSE = {
    "path": "lessons/week_26/class_077.html"
   },
   {
-   "date": "2027-04-08",
-   "day": "Thursday",
+   "date": "2027-04-09",
+   "day": "Friday",
    "type": "class",
    "item": "L078 — Register and build a formatter",
    "workload": "30 min",
    "notes": "Read Subclass hooks.",
    "id": "class-L078",
    "path": "lessons/week_26/class_078.html"
-  },
-  {
-   "date": "2027-04-09",
-   "day": "Friday",
-   "type": "class",
-   "item": "L079 — Send values through a generator",
-   "workload": "30 min",
-   "notes": "Read Generator methods.",
-   "id": "class-L079",
-   "path": "lessons/week_27/class_079.html"
-  },
-  {
-   "date": "2027-04-09",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-029 — Receipt chain",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L078.",
-   "id": "homework-HW-029",
-   "path": "lessons/week_26/hw_029.py",
-   "deadline": "2027-04-09T23:59:00-05:00"
   },
   {
    "date": "2027-04-10",
@@ -1400,6 +1379,27 @@ const COURSE = {
    "date": "2027-04-12",
    "day": "Monday",
    "type": "class",
+   "item": "L079 — Send values through a generator",
+   "workload": "30 min",
+   "notes": "Read Generator methods.",
+   "id": "class-L079",
+   "path": "lessons/week_27/class_079.html"
+  },
+  {
+   "date": "2027-04-12",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-029 — Receipt chain",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L078.",
+   "id": "homework-HW-029",
+   "path": "lessons/week_26/hw_029.py",
+   "deadline": "2027-04-12T23:59:00-05:00"
+  },
+  {
+   "date": "2027-04-13",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L080 — Group consecutive deliveries",
    "workload": "30 min",
    "notes": "Read itertools.groupby.",
@@ -1407,8 +1407,8 @@ const COURSE = {
    "path": "lessons/week_27/class_080.html"
   },
   {
-   "date": "2027-04-13",
-   "day": "Tuesday",
+   "date": "2027-04-14",
+   "day": "Wednesday",
    "type": "class",
    "item": "L081 — Measure reuse and eviction",
    "workload": "30 min",
@@ -1417,8 +1417,8 @@ const COURSE = {
    "path": "lessons/week_27/class_081.html"
   },
   {
-   "date": "2027-04-14",
-   "day": "Wednesday",
+   "date": "2027-04-15",
+   "day": "Thursday",
    "type": "class",
    "item": "L082 — Validate a record before storage",
    "workload": "30 min",
@@ -1427,35 +1427,25 @@ const COURSE = {
    "path": "lessons/week_28/class_082.html"
   },
   {
-   "date": "2027-04-14",
-   "day": "Wednesday",
+   "date": "2027-04-15",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-030 — Batch checkpoint generator",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L081.",
    "id": "homework-HW-030",
    "path": "lessons/week_27/hw_030.py",
-   "deadline": "2027-04-14T23:59:00-05:00"
+   "deadline": "2027-04-15T23:59:00-05:00"
   },
   {
-   "date": "2027-04-15",
-   "day": "Thursday",
+   "date": "2027-04-16",
+   "day": "Friday",
    "type": "class",
    "item": "L083 — Choose a verification mechanism",
    "workload": "30 min",
    "notes": "Read hmac.compare_digest.",
    "id": "class-L083",
    "path": "lessons/week_28/class_083.html"
-  },
-  {
-   "date": "2027-04-16",
-   "day": "Friday",
-   "type": "class",
-   "item": "L084 — Review source and dependency evidence",
-   "workload": "30 min",
-   "notes": "Read Set operations.",
-   "id": "class-L084",
-   "path": "lessons/week_28/class_084.html"
   },
   {
    "date": "2027-04-17",
@@ -1481,6 +1471,16 @@ const COURSE = {
    "date": "2027-04-19",
    "day": "Monday",
    "type": "class",
+   "item": "L084 — Review source and dependency evidence",
+   "workload": "30 min",
+   "notes": "Read Set operations.",
+   "id": "class-L084",
+   "path": "lessons/week_28/class_084.html"
+  },
+  {
+   "date": "2027-04-20",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L085 — Protect shared work",
    "workload": "30 min",
    "notes": "Read Queue operations.",
@@ -1488,19 +1488,19 @@ const COURSE = {
    "path": "lessons/week_29/class_085.html"
   },
   {
-   "date": "2027-04-19",
-   "day": "Monday",
+   "date": "2027-04-20",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-031 — Branch count validation",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L084.",
    "id": "homework-HW-031",
    "path": "lessons/week_28/hw_031.py",
-   "deadline": "2027-04-19T23:59:00-05:00"
+   "deadline": "2027-04-20T23:59:00-05:00"
   },
   {
-   "date": "2027-04-20",
-   "day": "Tuesday",
+   "date": "2027-04-21",
+   "day": "Wednesday",
    "type": "class",
    "item": "L086 — Move results between processes",
    "workload": "30 min",
@@ -1509,8 +1509,8 @@ const COURSE = {
    "path": "lessons/week_29/class_086.html"
   },
   {
-   "date": "2027-04-21",
-   "day": "Wednesday",
+   "date": "2027-04-22",
+   "day": "Thursday",
    "type": "class",
    "item": "L087 — Limit concurrent tasks",
    "workload": "30 min",
@@ -1519,8 +1519,8 @@ const COURSE = {
    "path": "lessons/week_29/class_087.html"
   },
   {
-   "date": "2027-04-22",
-   "day": "Thursday",
+   "date": "2027-04-23",
+   "day": "Friday",
    "type": "class",
    "item": "L088 — Trace two gateway contracts",
    "workload": "30 min",
@@ -1529,25 +1529,15 @@ const COURSE = {
    "path": "lessons/week_30/class_088.html"
   },
   {
-   "date": "2027-04-22",
-   "day": "Thursday",
+   "date": "2027-04-23",
+   "day": "Friday",
    "type": "homework",
    "item": "HW-032 — Batch result reconciliation",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L087.",
    "id": "homework-HW-032",
    "path": "lessons/week_29/hw_032.py",
-   "deadline": "2027-04-22T23:59:00-05:00"
-  },
-  {
-   "date": "2027-04-23",
-   "day": "Friday",
-   "type": "class",
-   "item": "L089 — Keep request context separate",
-   "workload": "30 min",
-   "notes": "Read ContextVar.reset.",
-   "id": "class-L089",
-   "path": "lessons/week_30/class_089.html"
+   "deadline": "2027-04-23T23:59:00-05:00"
   },
   {
    "date": "2027-04-24",
@@ -1573,6 +1563,16 @@ const COURSE = {
    "date": "2027-04-26",
    "day": "Monday",
    "type": "class",
+   "item": "L089 — Keep request context separate",
+   "workload": "30 min",
+   "notes": "Read ContextVar.reset.",
+   "id": "class-L089",
+   "path": "lessons/week_30/class_089.html"
+  },
+  {
+   "date": "2027-04-27",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L090 — Budget for service visibility",
    "workload": "30 min",
    "notes": "Read Logger.isEnabledFor.",
@@ -1580,8 +1580,8 @@ const COURSE = {
    "path": "lessons/week_30/class_090.html"
   },
   {
-   "date": "2027-04-27",
-   "day": "Tuesday",
+   "date": "2027-04-28",
+   "day": "Wednesday",
    "type": "class",
    "item": "L091 — Separate decisions from delivery",
    "workload": "30 min",
@@ -1590,19 +1590,19 @@ const COURSE = {
    "path": "lessons/week_31/class_091.html"
   },
   {
-   "date": "2027-04-27",
-   "day": "Tuesday",
+   "date": "2027-04-28",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-033 — Response envelope checks",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L090.",
    "id": "homework-HW-033",
    "path": "lessons/week_30/hw_033.py",
-   "deadline": "2027-04-27T23:59:00-05:00"
+   "deadline": "2027-04-28T23:59:00-05:00"
   },
   {
-   "date": "2027-04-28",
-   "day": "Wednesday",
+   "date": "2027-04-29",
+   "day": "Thursday",
    "type": "class",
    "item": "L092 — Inject a branch reader",
    "workload": "30 min",
@@ -1611,35 +1611,14 @@ const COURSE = {
    "path": "lessons/week_31/class_092.html"
   },
   {
-   "date": "2027-04-29",
-   "day": "Thursday",
+   "date": "2027-04-30",
+   "day": "Friday",
    "type": "class",
    "item": "L093 — Limit the public response",
    "workload": "30 min",
    "notes": "Read Dictionary operations.",
    "id": "class-L093",
    "path": "lessons/week_31/class_093.html"
-  },
-  {
-   "date": "2027-04-30",
-   "day": "Friday",
-   "type": "class",
-   "item": "L094 — Recognize a feed version",
-   "workload": "30 min",
-   "notes": "Read Dictionary get.",
-   "id": "class-L094",
-   "path": "lessons/week_32/class_094.html"
-  },
-  {
-   "date": "2027-04-30",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-034 — Room display policy",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L093.",
-   "id": "homework-HW-034",
-   "path": "lessons/week_31/hw_034.py",
-   "deadline": "2027-04-30T23:59:00-05:00"
   },
   {
    "date": "2027-05-01",
@@ -1665,6 +1644,27 @@ const COURSE = {
    "date": "2027-05-03",
    "day": "Monday",
    "type": "class",
+   "item": "L094 — Recognize a feed version",
+   "workload": "30 min",
+   "notes": "Read Dictionary get.",
+   "id": "class-L094",
+   "path": "lessons/week_32/class_094.html"
+  },
+  {
+   "date": "2027-05-03",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-034 — Room display policy",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L093.",
+   "id": "homework-HW-034",
+   "path": "lessons/week_31/hw_034.py",
+   "deadline": "2027-05-03T23:59:00-05:00"
+  },
+  {
+   "date": "2027-05-04",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L095 — Normalize equivalent records",
    "workload": "30 min",
    "notes": "Read Data classes.",
@@ -1672,8 +1672,8 @@ const COURSE = {
    "path": "lessons/week_32/class_095.html"
   },
   {
-   "date": "2027-05-04",
-   "day": "Tuesday",
+   "date": "2027-05-05",
+   "day": "Wednesday",
    "type": "class",
    "item": "L096 — Compare before switching",
    "workload": "30 min",
@@ -1682,8 +1682,8 @@ const COURSE = {
    "path": "lessons/week_32/class_096.html"
   },
   {
-   "date": "2027-05-05",
-   "day": "Wednesday",
+   "date": "2027-05-06",
+   "day": "Thursday",
    "type": "class",
    "item": "L097 — Define the timed operation",
    "workload": "30 min",
@@ -1692,35 +1692,25 @@ const COURSE = {
    "path": "lessons/week_33/class_097.html"
   },
   {
-   "date": "2027-05-05",
-   "day": "Wednesday",
+   "date": "2027-05-06",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-035 — Versioned shelf counts",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L096.",
    "id": "homework-HW-035",
    "path": "lessons/week_32/hw_035.py",
-   "deadline": "2027-05-05T23:59:00-05:00"
+   "deadline": "2027-05-06T23:59:00-05:00"
   },
   {
-   "date": "2027-05-06",
-   "day": "Thursday",
+   "date": "2027-05-07",
+   "day": "Friday",
    "type": "class",
    "item": "L098 — Read the slow end of a sample",
    "workload": "30 min",
    "notes": "Read ceil.",
    "id": "class-L098",
    "path": "lessons/week_33/class_098.html"
-  },
-  {
-   "date": "2027-05-07",
-   "day": "Friday",
-   "type": "class",
-   "item": "L099 — Compare the same workload",
-   "workload": "30 min",
-   "notes": "Read Arithmetic mean.",
-   "id": "class-L099",
-   "path": "lessons/week_33/class_099.html"
   },
   {
    "date": "2027-05-08",
@@ -1746,6 +1736,16 @@ const COURSE = {
    "date": "2027-05-10",
    "day": "Monday",
    "type": "class",
+   "item": "L099 — Compare the same workload",
+   "workload": "30 min",
+   "notes": "Read Arithmetic mean.",
+   "id": "class-L099",
+   "path": "lessons/week_33/class_099.html"
+  },
+  {
+   "date": "2027-05-11",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L100 — Compare demand with capacity",
    "workload": "30 min",
    "notes": "Read sum.",
@@ -1753,19 +1753,19 @@ const COURSE = {
    "path": "lessons/week_34/class_100.html"
   },
   {
-   "date": "2027-05-10",
-   "day": "Monday",
+   "date": "2027-05-11",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-036 — Time a reader call",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L099.",
    "id": "homework-HW-036",
    "path": "lessons/week_33/hw_036.py",
-   "deadline": "2027-05-10T23:59:00-05:00"
+   "deadline": "2027-05-11T23:59:00-05:00"
   },
   {
-   "date": "2027-05-11",
-   "day": "Tuesday",
+   "date": "2027-05-12",
+   "day": "Wednesday",
    "type": "class",
    "item": "L101 — Trace a waiting line",
    "workload": "30 min",
@@ -1774,8 +1774,8 @@ const COURSE = {
    "path": "lessons/week_34/class_101.html"
   },
   {
-   "date": "2027-05-12",
-   "day": "Wednesday",
+   "date": "2027-05-13",
+   "day": "Thursday",
    "type": "class",
    "item": "L102 — Choose an overflow policy",
    "workload": "30 min",
@@ -1784,8 +1784,8 @@ const COURSE = {
    "path": "lessons/week_34/class_102.html"
   },
   {
-   "date": "2027-05-13",
-   "day": "Thursday",
+   "date": "2027-05-14",
+   "day": "Friday",
    "type": "class",
    "item": "L103 — Count the right requests",
    "workload": "30 min",
@@ -1794,25 +1794,15 @@ const COURSE = {
    "path": "lessons/week_35/class_103.html"
   },
   {
-   "date": "2027-05-13",
-   "day": "Thursday",
+   "date": "2027-05-14",
+   "day": "Friday",
    "type": "homework",
    "item": "HW-037 — Backlog trace",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L102.",
    "id": "homework-HW-037",
    "path": "lessons/week_34/hw_037.py",
-   "deadline": "2027-05-13T23:59:00-05:00"
-  },
-  {
-   "date": "2027-05-14",
-   "day": "Friday",
-   "type": "class",
-   "item": "L104 — Compute an error budget",
-   "workload": "30 min",
-   "notes": "Read Floor division.",
-   "id": "class-L104",
-   "path": "lessons/week_35/class_104.html"
+   "deadline": "2027-05-14T23:59:00-05:00"
   },
   {
    "date": "2027-05-15",
@@ -1838,6 +1828,16 @@ const COURSE = {
    "date": "2027-05-17",
    "day": "Monday",
    "type": "class",
+   "item": "L104 — Compute an error budget",
+   "workload": "30 min",
+   "notes": "Read Floor division.",
+   "id": "class-L104",
+   "path": "lessons/week_35/class_104.html"
+  },
+  {
+   "date": "2027-05-18",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L105 — Decide with incomplete evidence",
    "workload": "30 min",
    "notes": "Read Set operations.",
@@ -1845,8 +1845,8 @@ const COURSE = {
    "path": "lessons/week_35/class_105.html"
   },
   {
-   "date": "2027-05-18",
-   "day": "Tuesday",
+   "date": "2027-05-19",
+   "day": "Wednesday",
    "type": "class",
    "item": "L106 — Choose when to retry",
    "workload": "30 min",
@@ -1855,19 +1855,19 @@ const COURSE = {
    "path": "lessons/week_36/class_106.html"
   },
   {
-   "date": "2027-05-18",
-   "day": "Tuesday",
+   "date": "2027-05-19",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-038 — Budget arithmetic",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L105.",
    "id": "homework-HW-038",
    "path": "lessons/week_35/hw_038.py",
-   "deadline": "2027-05-18T23:59:00-05:00"
+   "deadline": "2027-05-19T23:59:00-05:00"
   },
   {
-   "date": "2027-05-19",
-   "day": "Wednesday",
+   "date": "2027-05-20",
+   "day": "Thursday",
    "type": "class",
    "item": "L107 — Share a deadline across attempts",
    "workload": "30 min",
@@ -1876,35 +1876,14 @@ const COURSE = {
    "path": "lessons/week_36/class_107.html"
   },
   {
-   "date": "2027-05-20",
-   "day": "Thursday",
+   "date": "2027-05-21",
+   "day": "Friday",
    "type": "class",
    "item": "L108 — Probe after a pause",
    "workload": "30 min",
    "notes": "Read Enum members.",
    "id": "class-L108",
    "path": "lessons/week_36/class_108.html"
-  },
-  {
-   "date": "2027-05-21",
-   "day": "Friday",
-   "type": "class",
-   "item": "L109 — Identify a repeated command",
-   "workload": "30 min",
-   "notes": "Read Dictionary membership.",
-   "id": "class-L109",
-   "path": "lessons/week_37/class_109.html"
-  },
-  {
-   "date": "2027-05-21",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-039 — A second read",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L108.",
-   "id": "homework-HW-039",
-   "path": "lessons/week_36/hw_039.py",
-   "deadline": "2027-05-21T23:59:00-05:00"
   },
   {
    "date": "2027-05-22",
@@ -1930,6 +1909,27 @@ const COURSE = {
    "date": "2027-05-24",
    "day": "Monday",
    "type": "class",
+   "item": "L109 — Identify a repeated command",
+   "workload": "30 min",
+   "notes": "Read Dictionary membership.",
+   "id": "class-L109",
+   "path": "lessons/week_37/class_109.html"
+  },
+  {
+   "date": "2027-05-24",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-039 — A second read",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L108.",
+   "id": "homework-HW-039",
+   "path": "lessons/week_36/hw_039.py",
+   "deadline": "2027-05-24T23:59:00-05:00"
+  },
+  {
+   "date": "2027-05-25",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L110 — Commit related writes together",
    "workload": "30 min",
    "notes": "Read SQLite transaction control.",
@@ -1937,8 +1937,8 @@ const COURSE = {
    "path": "lessons/week_37/class_110.html"
   },
   {
-   "date": "2027-05-25",
-   "day": "Tuesday",
+   "date": "2027-05-26",
+   "day": "Wednesday",
    "type": "class",
    "item": "L111 — Recover after a lost reply",
    "workload": "30 min",
@@ -1947,8 +1947,8 @@ const COURSE = {
    "path": "lessons/week_37/class_111.html"
   },
   {
-   "date": "2027-05-26",
-   "day": "Wednesday",
+   "date": "2027-05-27",
+   "day": "Thursday",
    "type": "class",
    "item": "L112 — Detect a change in outcomes",
    "workload": "30 min",
@@ -1957,35 +1957,25 @@ const COURSE = {
    "path": "lessons/week_38/class_112.html"
   },
   {
-   "date": "2027-05-26",
-   "day": "Wednesday",
+   "date": "2027-05-27",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-040 — Replay a ticket request",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L111.",
    "id": "homework-HW-040",
    "path": "lessons/week_37/hw_040.py",
-   "deadline": "2027-05-26T23:59:00-05:00"
+   "deadline": "2027-05-27T23:59:00-05:00"
   },
   {
-   "date": "2027-05-27",
-   "day": "Thursday",
+   "date": "2027-05-28",
+   "day": "Friday",
    "type": "class",
    "item": "L113 — Build a timeline from events",
    "workload": "30 min",
    "notes": "Read Key functions.",
    "id": "class-L113",
    "path": "lessons/week_38/class_113.html"
-  },
-  {
-   "date": "2027-05-28",
-   "day": "Friday",
-   "type": "class",
-   "item": "L114 — Verify a mitigation",
-   "workload": "30 min",
-   "notes": "Read all.",
-   "id": "class-L114",
-   "path": "lessons/week_38/class_114.html"
   },
   {
    "date": "2027-05-29",
@@ -2011,6 +2001,16 @@ const COURSE = {
    "date": "2027-06-01",
    "day": "Tuesday",
    "type": "class",
+   "item": "L114 — Verify a mitigation",
+   "workload": "30 min",
+   "notes": "Read all.",
+   "id": "class-L114",
+   "path": "lessons/week_38/class_114.html"
+  },
+  {
+   "date": "2027-06-02",
+   "day": "Wednesday",
+   "type": "class",
    "item": "L115 — Inject a controlled failure",
    "workload": "30 min",
    "notes": "Read patch.object.",
@@ -2018,19 +2018,19 @@ const COURSE = {
    "path": "lessons/week_39/class_115.html"
   },
   {
-   "date": "2027-06-01",
-   "day": "Tuesday",
+   "date": "2027-06-02",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-041 — Reader outcome counts",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L114.",
    "id": "homework-HW-041",
    "path": "lessons/week_38/hw_041.py",
-   "deadline": "2027-06-01T23:59:00-05:00"
+   "deadline": "2027-06-02T23:59:00-05:00"
   },
   {
-   "date": "2027-06-02",
-   "day": "Wednesday",
+   "date": "2027-06-03",
+   "day": "Thursday",
    "type": "class",
    "item": "L116 — Compare a candidate with a control",
    "workload": "30 min",
@@ -2039,35 +2039,14 @@ const COURSE = {
    "path": "lessons/week_39/class_116.html"
   },
   {
-   "date": "2027-06-03",
-   "day": "Thursday",
+   "date": "2027-06-04",
+   "day": "Friday",
    "type": "class",
    "item": "L117 — Rehearse a reader rollback",
    "workload": "30 min",
    "notes": "Read JSON decoding.",
    "id": "class-L117",
    "path": "lessons/week_39/class_117.html"
-  },
-  {
-   "date": "2027-06-04",
-   "day": "Friday",
-   "type": "class",
-   "item": "L118 — Follow a field through copies",
-   "workload": "30 min",
-   "notes": "Read Dictionary items.",
-   "id": "class-L118",
-   "path": "lessons/week_40/class_118.html"
-  },
-  {
-   "date": "2027-06-04",
-   "day": "Friday",
-   "type": "homework",
-   "item": "HW-042 — Timeout rehearsal",
-   "workload": "30 min",
-   "notes": "Due 11:59 p.m. CT after L117.",
-   "id": "homework-HW-042",
-   "path": "lessons/week_39/hw_042.py",
-   "deadline": "2027-06-04T23:59:00-05:00"
   },
   {
    "date": "2027-06-05",
@@ -2093,6 +2072,27 @@ const COURSE = {
    "date": "2027-06-07",
    "day": "Monday",
    "type": "class",
+   "item": "L118 — Follow a field through copies",
+   "workload": "30 min",
+   "notes": "Read Dictionary items.",
+   "id": "class-L118",
+   "path": "lessons/week_40/class_118.html"
+  },
+  {
+   "date": "2027-06-07",
+   "day": "Monday",
+   "type": "homework",
+   "item": "HW-042 — Timeout rehearsal",
+   "workload": "30 min",
+   "notes": "Due 11:59 p.m. CT after L117.",
+   "id": "homework-HW-042",
+   "path": "lessons/week_39/hw_042.py",
+   "deadline": "2027-06-07T23:59:00-05:00"
+  },
+  {
+   "date": "2027-06-08",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L119 — Match fields to purposes",
    "workload": "30 min",
    "notes": "Read Set operations.",
@@ -2100,8 +2100,8 @@ const COURSE = {
    "path": "lessons/week_40/class_119.html"
   },
   {
-   "date": "2027-06-08",
-   "day": "Tuesday",
+   "date": "2027-06-09",
+   "day": "Wednesday",
    "type": "class",
    "item": "L120 — Test for distinctive combinations",
    "workload": "30 min",
@@ -2110,8 +2110,8 @@ const COURSE = {
    "path": "lessons/week_40/class_120.html"
   },
   {
-   "date": "2027-06-09",
-   "day": "Wednesday",
+   "date": "2027-06-10",
+   "day": "Thursday",
    "type": "class",
    "item": "L121 — Project a minimal report",
    "workload": "30 min",
@@ -2120,35 +2120,25 @@ const COURSE = {
    "path": "lessons/week_41/class_121.html"
   },
   {
-   "date": "2027-06-09",
-   "day": "Wednesday",
+   "date": "2027-06-10",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-043 — Copy inventory",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L120.",
    "id": "homework-HW-043",
    "path": "lessons/week_40/hw_043.py",
-   "deadline": "2027-06-09T23:59:00-05:00"
+   "deadline": "2027-06-10T23:59:00-05:00"
   },
   {
-   "date": "2027-06-10",
-   "day": "Thursday",
+   "date": "2027-06-11",
+   "day": "Friday",
    "type": "class",
    "item": "L122 — Calculate the review date",
    "workload": "30 min",
    "notes": "Read timedelta objects.",
    "id": "class-L122",
    "path": "lessons/week_41/class_122.html"
-  },
-  {
-   "date": "2027-06-11",
-   "day": "Friday",
-   "type": "class",
-   "item": "L123 — Verify the scope of a check",
-   "workload": "30 min",
-   "notes": "Read Set intersection.",
-   "id": "class-L123",
-   "path": "lessons/week_41/class_123.html"
   },
   {
    "date": "2027-06-12",
@@ -2174,6 +2164,16 @@ const COURSE = {
    "date": "2027-06-14",
    "day": "Monday",
    "type": "class",
+   "item": "L123 — Verify the scope of a check",
+   "workload": "30 min",
+   "notes": "Read Set intersection.",
+   "id": "class-L123",
+   "path": "lessons/week_41/class_123.html"
+  },
+  {
+   "date": "2027-06-15",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L124 — Define the routing boundary",
    "workload": "30 min",
    "notes": "Read Dictionary get.",
@@ -2181,19 +2181,19 @@ const COURSE = {
    "path": "lessons/week_42/class_124.html"
   },
   {
-   "date": "2027-06-14",
-   "day": "Monday",
+   "date": "2027-06-15",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-044 — Staffing projection",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L123.",
    "id": "homework-HW-044",
    "path": "lessons/week_41/hw_044.py",
-   "deadline": "2027-06-14T23:59:00-05:00"
+   "deadline": "2027-06-15T23:59:00-05:00"
   },
   {
-   "date": "2027-06-15",
-   "day": "Tuesday",
+   "date": "2027-06-16",
+   "day": "Wednesday",
    "type": "class",
    "item": "L125 — Build a repeatable baseline",
    "workload": "30 min",
@@ -2202,8 +2202,8 @@ const COURSE = {
    "path": "lessons/week_42/class_125.html"
   },
   {
-   "date": "2027-06-16",
-   "day": "Wednesday",
+   "date": "2027-06-17",
+   "day": "Thursday",
    "type": "class",
    "item": "L126 — Abstain and offer a next step",
    "workload": "30 min",
@@ -2212,8 +2212,8 @@ const COURSE = {
    "path": "lessons/week_42/class_126.html"
   },
   {
-   "date": "2027-06-17",
-   "day": "Thursday",
+   "date": "2027-06-21",
+   "day": "Monday",
    "type": "class",
    "item": "L127 — Retrieve candidate sources",
    "workload": "30 min",
@@ -2222,19 +2222,19 @@ const COURSE = {
    "path": "lessons/week_43/class_127.html"
   },
   {
-   "date": "2027-06-17",
-   "day": "Thursday",
+   "date": "2027-06-21",
+   "day": "Monday",
    "type": "homework",
    "item": "HW-045 — Normalize a menu choice",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L126.",
    "id": "homework-HW-045",
    "path": "lessons/week_42/hw_045.py",
-   "deadline": "2027-06-17T23:59:00-05:00"
+   "deadline": "2027-06-21T23:59:00-05:00"
   },
   {
-   "date": "2027-06-21",
-   "day": "Monday",
+   "date": "2027-06-22",
+   "day": "Tuesday",
    "type": "class",
    "item": "L128 — Check scope and effective dates",
    "workload": "30 min",
@@ -2243,8 +2243,8 @@ const COURSE = {
    "path": "lessons/week_43/class_128.html"
   },
   {
-   "date": "2027-06-22",
-   "day": "Tuesday",
+   "date": "2027-06-23",
+   "day": "Wednesday",
    "type": "class",
    "item": "L129 — Keep claims tied to evidence",
    "workload": "30 min",
@@ -2253,8 +2253,8 @@ const COURSE = {
    "path": "lessons/week_43/class_129.html"
   },
   {
-   "date": "2027-06-23",
-   "day": "Wednesday",
+   "date": "2027-06-24",
+   "day": "Thursday",
    "type": "class",
    "item": "L130 — Build a confusion matrix",
    "workload": "30 min",
@@ -2263,35 +2263,25 @@ const COURSE = {
    "path": "lessons/week_44/class_130.html"
   },
   {
-   "date": "2027-06-23",
-   "day": "Wednesday",
+   "date": "2027-06-24",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-046 — Effective source dates",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L129.",
    "id": "homework-HW-046",
    "path": "lessons/week_43/hw_046.py",
-   "deadline": "2027-06-23T23:59:00-05:00"
+   "deadline": "2027-06-24T23:59:00-05:00"
   },
   {
-   "date": "2027-06-24",
-   "day": "Thursday",
+   "date": "2027-06-25",
+   "day": "Friday",
    "type": "class",
    "item": "L131 — Check the denominators",
    "workload": "30 min",
    "notes": "Read Conditional expressions.",
    "id": "class-L131",
    "path": "lessons/week_44/class_131.html"
-  },
-  {
-   "date": "2027-06-25",
-   "day": "Friday",
-   "type": "class",
-   "item": "L132 — Compare costs and coverage",
-   "workload": "30 min",
-   "notes": "Read zip.",
-   "id": "class-L132",
-   "path": "lessons/week_44/class_132.html"
   },
   {
    "date": "2027-06-26",
@@ -2317,6 +2307,16 @@ const COURSE = {
    "date": "2027-06-28",
    "day": "Monday",
    "type": "class",
+   "item": "L132 — Compare costs and coverage",
+   "workload": "30 min",
+   "notes": "Read zip.",
+   "id": "class-L132",
+   "path": "lessons/week_44/class_132.html"
+  },
+  {
+   "date": "2027-06-29",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L133 — Compare outcomes by channel",
    "workload": "30 min",
    "notes": "Read Grouping with defaultdict.",
@@ -2324,19 +2324,19 @@ const COURSE = {
    "path": "lessons/week_45/class_133.html"
   },
   {
-   "date": "2027-06-28",
-   "day": "Monday",
+   "date": "2027-06-29",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-047 — Precision and recall",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L132.",
    "id": "homework-HW-047",
    "path": "lessons/week_44/hw_047.py",
-   "deadline": "2027-06-28T23:59:00-05:00"
+   "deadline": "2027-06-29T23:59:00-05:00"
   },
   {
-   "date": "2027-06-29",
-   "day": "Tuesday",
+   "date": "2027-06-30",
+   "day": "Wednesday",
    "type": "class",
    "item": "L134 — Stress-test a small sample",
    "workload": "30 min",
@@ -2345,8 +2345,8 @@ const COURSE = {
    "path": "lessons/week_45/class_134.html"
   },
   {
-   "date": "2027-06-30",
-   "day": "Wednesday",
+   "date": "2027-07-01",
+   "day": "Thursday",
    "type": "class",
    "item": "L135 — Investigate a change over time",
    "workload": "30 min",
@@ -2355,8 +2355,8 @@ const COURSE = {
    "path": "lessons/week_45/class_135.html"
   },
   {
-   "date": "2027-07-01",
-   "day": "Thursday",
+   "date": "2027-07-02",
+   "day": "Friday",
    "type": "class",
    "item": "L136 — Give reviewers authority to intervene",
    "workload": "30 min",
@@ -2365,25 +2365,15 @@ const COURSE = {
    "path": "lessons/week_46/class_136.html"
   },
   {
-   "date": "2027-07-01",
-   "day": "Thursday",
+   "date": "2027-07-02",
+   "day": "Friday",
    "type": "homework",
    "item": "HW-048 — Channel outcomes",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L135.",
    "id": "homework-HW-048",
    "path": "lessons/week_45/hw_048.py",
-   "deadline": "2027-07-01T23:59:00-05:00"
-  },
-  {
-   "date": "2027-07-02",
-   "day": "Friday",
-   "type": "class",
-   "item": "L137 — Trace a contested decision",
-   "workload": "30 min",
-   "notes": "Read Dictionary get.",
-   "id": "class-L137",
-   "path": "lessons/week_46/class_137.html"
+   "deadline": "2027-07-02T23:59:00-05:00"
   },
   {
    "date": "2027-07-03",
@@ -2409,6 +2399,16 @@ const COURSE = {
    "date": "2027-07-06",
    "day": "Tuesday",
    "type": "class",
+   "item": "L137 — Trace a contested decision",
+   "workload": "30 min",
+   "notes": "Read Dictionary get.",
+   "id": "class-L137",
+   "path": "lessons/week_46/class_137.html"
+  },
+  {
+   "date": "2027-07-07",
+   "day": "Wednesday",
+   "type": "class",
    "item": "L138 — Learn from reviewed cases",
    "workload": "30 min",
    "notes": "Read Counter objects.",
@@ -2416,8 +2416,8 @@ const COURSE = {
    "path": "lessons/week_46/class_138.html"
   },
   {
-   "date": "2027-07-07",
-   "day": "Wednesday",
+   "date": "2027-07-08",
+   "day": "Thursday",
    "type": "class",
    "item": "L139 — Define the governed system",
    "workload": "30 min",
@@ -2426,35 +2426,25 @@ const COURSE = {
    "path": "lessons/week_47/class_139.html"
   },
   {
-   "date": "2027-07-07",
-   "day": "Wednesday",
+   "date": "2027-07-08",
+   "day": "Thursday",
    "type": "homework",
    "item": "HW-049 — Review disposition",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L138.",
    "id": "homework-HW-049",
    "path": "lessons/week_46/hw_049.py",
-   "deadline": "2027-07-07T23:59:00-05:00"
+   "deadline": "2027-07-08T23:59:00-05:00"
   },
   {
-   "date": "2027-07-08",
-   "day": "Thursday",
+   "date": "2027-07-09",
+   "day": "Friday",
    "type": "class",
    "item": "L140 — Connect risks to controls",
    "workload": "30 min",
    "notes": "Read Set differences.",
    "id": "class-L140",
    "path": "lessons/week_47/class_140.html"
-  },
-  {
-   "date": "2027-07-09",
-   "day": "Friday",
-   "type": "class",
-   "item": "L141 — Check evidence before a decision",
-   "workload": "30 min",
-   "notes": "Read Dictionary items.",
-   "id": "class-L141",
-   "path": "lessons/week_47/class_141.html"
   },
   {
    "date": "2027-07-10",
@@ -2480,6 +2470,16 @@ const COURSE = {
    "date": "2027-07-12",
    "day": "Monday",
    "type": "class",
+   "item": "L141 — Check evidence before a decision",
+   "workload": "30 min",
+   "notes": "Read Dictionary items.",
+   "id": "class-L141",
+   "path": "lessons/week_47/class_141.html"
+  },
+  {
+   "date": "2027-07-13",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L142 — Compare costs over one horizon",
    "workload": "30 min",
    "notes": "Read sum.",
@@ -2487,19 +2487,19 @@ const COURSE = {
    "path": "lessons/week_48/class_142.html"
   },
   {
-   "date": "2027-07-12",
-   "day": "Monday",
+   "date": "2027-07-13",
+   "day": "Tuesday",
    "type": "homework",
    "item": "HW-050 — Risk coverage",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L141.",
    "id": "homework-HW-050",
    "path": "lessons/week_47/hw_050.py",
-   "deadline": "2027-07-12T23:59:00-05:00"
+   "deadline": "2027-07-13T23:59:00-05:00"
   },
   {
-   "date": "2027-07-13",
-   "day": "Tuesday",
+   "date": "2027-07-14",
+   "day": "Wednesday",
    "type": "class",
    "item": "L143 — Test a staffing assumption",
    "workload": "30 min",
@@ -2508,8 +2508,8 @@ const COURSE = {
    "path": "lessons/week_48/class_143.html"
   },
   {
-   "date": "2027-07-14",
-   "day": "Wednesday",
+   "date": "2027-07-15",
+   "day": "Thursday",
    "type": "class",
    "item": "L144 — Write a decision brief",
    "workload": "30 min",
@@ -2518,8 +2518,8 @@ const COURSE = {
    "path": "lessons/week_48/class_144.html"
   },
   {
-   "date": "2027-07-15",
-   "day": "Thursday",
+   "date": "2027-07-16",
+   "day": "Friday",
    "type": "class",
    "item": "L145 — Trace a claim to its evidence",
    "workload": "30 min",
@@ -2528,25 +2528,15 @@ const COURSE = {
    "path": "lessons/week_49/class_145.html"
   },
   {
-   "date": "2027-07-15",
-   "day": "Thursday",
+   "date": "2027-07-16",
+   "day": "Friday",
    "type": "homework",
    "item": "HW-051 — Staffing headroom",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L144.",
    "id": "homework-HW-051",
    "path": "lessons/week_48/hw_051.py",
-   "deadline": "2027-07-15T23:59:00-05:00"
-  },
-  {
-   "date": "2027-07-16",
-   "day": "Friday",
-   "type": "class",
-   "item": "L146 — Challenge a change of version",
-   "workload": "30 min",
-   "notes": "Read Set operations.",
-   "id": "class-L146",
-   "path": "lessons/week_49/class_146.html"
+   "deadline": "2027-07-16T23:59:00-05:00"
   },
   {
    "date": "2027-07-17",
@@ -2572,6 +2562,16 @@ const COURSE = {
    "date": "2027-07-19",
    "day": "Monday",
    "type": "class",
+   "item": "L146 — Challenge a change of version",
+   "workload": "30 min",
+   "notes": "Read Set operations.",
+   "id": "class-L146",
+   "path": "lessons/week_49/class_146.html"
+  },
+  {
+   "date": "2027-07-20",
+   "day": "Tuesday",
+   "type": "class",
    "item": "L147 — Defend a reversible decision",
    "workload": "30 min",
    "notes": "Read Enumerating a sequence.",
@@ -2579,15 +2579,15 @@ const COURSE = {
    "path": "lessons/week_49/class_147.html"
   },
   {
-   "date": "2027-07-20",
-   "day": "Tuesday",
+   "date": "2027-07-21",
+   "day": "Wednesday",
    "type": "homework",
    "item": "HW-052 — Evidence references",
    "workload": "30 min",
    "notes": "Due 11:59 p.m. CT after L147.",
    "id": "homework-HW-052",
    "path": "lessons/week_49/hw_052.py",
-   "deadline": "2027-07-20T23:59:00-05:00"
+   "deadline": "2027-07-21T23:59:00-05:00"
   },
   {
    "date": "2027-07-24",

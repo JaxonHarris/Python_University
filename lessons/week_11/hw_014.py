@@ -1,5 +1,5 @@
 """HW-014 · Crate counter · 30 minutes, open-book
-Due Thu Feb 4, 2027 by 11:59 p.m. CT. Work in a practice folder.
+Due Fri Feb 5, 2027 by 11:59 p.m. CT. Work in a practice folder.
 Submit as submissions/hw_014/hw_014.py with evidence in comments.
 """
 import argparse

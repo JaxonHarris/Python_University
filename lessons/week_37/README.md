@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Fri May 21 | [L109 · Identify a repeated command](class_109.html) | [Print](lesson_109_printable.html) | [Dictionary membership](https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict) |
-| Mon May 24 | [L110 · Commit related writes together](class_110.html) | [Print](lesson_110_printable.html) | [SQLite transaction control](https://docs.python.org/3.12/library/sqlite3.html#transaction-control) |
-| Tue May 25 | [L111 · Recover after a lost reply](class_111.html) | [Print](lesson_111_printable.html) | [SQLite parameter binding](https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries) |
+| Mon May 24 | [L109 · Identify a repeated command](class_109.html) | [Print](lesson_109_printable.html) | [Dictionary membership](https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict) |
+| Tue May 25 | [L110 · Commit related writes together](class_110.html) | [Print](lesson_110_printable.html) | [SQLite transaction control](https://docs.python.org/3.12/library/sqlite3.html#transaction-control) |
+| Wed May 26 | [L111 · Recover after a lost reply](class_111.html) | [Print](lesson_111_printable.html) | [SQLite parameter binding](https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries) |
 
 ## Model limits
 
@@ -24,7 +24,7 @@ A single worker processes commands in order. Keep one connection open throughout
 
 | When | Task | Conditions |
 |---|---|---|
-| Wed May 26 by 11:59 p.m. CT | [HW-040 · Replay a ticket request](hw_040.py) | 30 minutes, open-book |
+| Thu May 27 by 11:59 p.m. CT | [HW-040 · Replay a ticket request](hw_040.py) | 30 minutes, open-book |
 | Sat Sep 11 | [Lab · Meridian reservation ledger](lab_week_37.py) | Flexible 60–90 minutes, open-book |
 | Sat Sep 11 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_37.html) ([paper copy](quiz_week_37.md)) | 30 minutes, timed, closed-book |
 

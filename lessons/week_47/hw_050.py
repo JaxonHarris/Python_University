@@ -1,5 +1,5 @@
 """HW-050 · Risk coverage · 30 minutes, open-book
-Due Mon Jul 12, 2027 by 11:59 p.m. CT.
+Due Tue Jul 13, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_050/hw_050.py with tests and notes in comments.
 
 Use synthetic risk and control IDs. risks is a set. links maps risk IDs

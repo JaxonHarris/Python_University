@@ -29,14 +29,14 @@ class CalendarTests(unittest.TestCase):
     def test_dates(self):
         rows = read_schedule()
         days = [date.fromisoformat(row['date']) for row in rows if row['type']=='class']
-        self.assertEqual([d.day for d in days[:12]], [14,16,19,21,22,23,24,28,29,30,31,4])
-        current = date(2026,12,19)
+        self.assertEqual([d.day for d in days[:12]], [14,16,21,22,23,24,28,29,30,31,4,5])
+        current = date(2026,12,17)
         self.assertEqual([r['id'] for r in rows if r['type']=='class'],
                          [f'class-L{n:03}' for n in range(1,len(days)+1)])
         self.assertGreaterEqual(days[-1],date(2027,2,19))
-        self.assertEqual(days[-1],date(2027,7,19))
+        self.assertEqual(days[-1],date(2027,7,20))
         while current <= days[-1]:
-            expected = current == date(2026,12,19) or current.weekday() < 5 and current.isoformat() not in {
+            expected = current >= date(2026,12,21) and current.weekday() < 5 and current.isoformat() not in {
                 '2026-12-25','2027-01-01','2027-01-18','2027-02-15',
                 '2027-05-31','2027-06-18','2027-07-05'}
             self.assertEqual(current in days, expected, current)

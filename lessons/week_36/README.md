@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Tue May 18 | [L106 · Choose when to retry](class_106.html) | [Print](lesson_106_printable.html) | [Handling exceptions](https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions) |
-| Wed May 19 | [L107 · Share a deadline across attempts](class_107.html) | [Print](lesson_107_printable.html) | [monotonic_ns](https://docs.python.org/3.12/library/time.html#time.monotonic_ns) |
-| Thu May 20 | [L108 · Probe after a pause](class_108.html) | [Print](lesson_108_printable.html) | [Enum members](https://docs.python.org/3.12/library/enum.html#enum.Enum) |
+| Wed May 19 | [L106 · Choose when to retry](class_106.html) | [Print](lesson_106_printable.html) | [Handling exceptions](https://docs.python.org/3.12/tutorial/errors.html#handling-exceptions) |
+| Thu May 20 | [L107 · Share a deadline across attempts](class_107.html) | [Print](lesson_107_printable.html) | [monotonic_ns](https://docs.python.org/3.12/library/time.html#time.monotonic_ns) |
+| Fri May 21 | [L108 · Probe after a pause](class_108.html) | [Print](lesson_108_printable.html) | [Enum members](https://docs.python.org/3.12/library/enum.html#enum.Enum) |
 
 ## Rules for this simulation
 
@@ -24,7 +24,7 @@ One visitor lookup can lead to several internal attempts. Track both counts. Ass
 
 | When | Task | Conditions |
 |---|---|---|
-| Fri May 21 by 11:59 p.m. CT | [HW-039 · A second read](hw_039.py) | 30 minutes, open-book |
+| Mon May 24 by 11:59 p.m. CT | [HW-039 · A second read](hw_039.py) | 30 minutes, open-book |
 | Sat Sep 4 | [Lab · Meridian recovery probe](lab_week_36.py) | Flexible 60–90 minutes, open-book |
 | Sat Sep 4 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_36.html) ([paper copy](quiz_week_36.md)) | 30 minutes, timed, closed-book |
 

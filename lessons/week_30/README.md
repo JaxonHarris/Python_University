@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Thu Apr 22 | [L088 · Trace two gateway contracts](class_088.html) | [Print](lesson_088_printable.html) | [WSGI reference utilities](https://docs.python.org/3.12/library/wsgiref.html) |
-| Fri Apr 23 | [L089 · Keep request context separate](class_089.html) | [Print](lesson_089_printable.html) | [ContextVar.reset](https://docs.python.org/3.12/library/contextvars.html#contextvars.ContextVar.reset) |
-| Mon Apr 26 | [L090 · Budget for service visibility](class_090.html) | [Print](lesson_090_printable.html) | [Logger.isEnabledFor](https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor) |
+| Fri Apr 23 | [L088 · Trace two gateway contracts](class_088.html) | [Print](lesson_088_printable.html) | [WSGI reference utilities](https://docs.python.org/3.12/library/wsgiref.html) |
+| Mon Apr 26 | [L089 · Keep request context separate](class_089.html) | [Print](lesson_089_printable.html) | [ContextVar.reset](https://docs.python.org/3.12/library/contextvars.html#contextvars.ContextVar.reset) |
+| Tue Apr 27 | [L090 · Budget for service visibility](class_090.html) | [Print](lesson_090_printable.html) | [Logger.isEnabledFor](https://docs.python.org/3.12/library/logging.html#logging.Logger.isEnabledFor) |
 
 ## Two paper exercises
 
@@ -34,7 +34,7 @@ Checked Dec 17, 2026. The examples above are offline teaching models. These sect
 
 | When | Task | Conditions |
 |---|---|---|
-| Tue Apr 27 by 11:59 p.m. CT | [HW-033 · Response envelope checks](hw_033.py) | 30 minutes, open-book |
+| Wed Apr 28 by 11:59 p.m. CT | [HW-033 · Response envelope checks](hw_033.py) | 30 minutes, open-book |
 | Sat Jul 24 | [Lab · Meridian request context](lab_week_30.py) | Flexible 60–90 minutes, open-book |
 | Sat Jul 24 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_30.html) ([paper copy](quiz_week_30.md)) | 30 minutes, timed, closed-book |
 

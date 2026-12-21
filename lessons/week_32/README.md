@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Fri Apr 30 | [L094 · Recognize a feed version](class_094.html) | [Print](lesson_094_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
-| Mon May 3 | [L095 · Normalize equivalent records](class_095.html) | [Print](lesson_095_printable.html) | [Data classes](https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass) |
-| Tue May 4 | [L096 · Compare before switching](class_096.html) | [Print](lesson_096_printable.html) | [zip and strict mode](https://docs.python.org/3.12/library/functions.html#zip) |
+| Mon May 3 | [L094 · Recognize a feed version](class_094.html) | [Print](lesson_094_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
+| Tue May 4 | [L095 · Normalize equivalent records](class_095.html) | [Print](lesson_095_printable.html) | [Data classes](https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass) |
+| Wed May 5 | [L096 · Compare before switching](class_096.html) | [Print](lesson_096_printable.html) | [zip and strict mode](https://docs.python.org/3.12/library/functions.html#zip) |
 
 ## Evidence to keep
 
@@ -24,7 +24,7 @@ Draw a table with snapshot ID, expected count, old count, new count and disposit
 
 | When | Task | Conditions |
 |---|---|---|
-| Wed May 5 by 11:59 p.m. CT | [HW-035 · Versioned shelf counts](hw_035.py) | 30 minutes, open-book |
+| Thu May 6 by 11:59 p.m. CT | [HW-035 · Versioned shelf counts](hw_035.py) | 30 minutes, open-book |
 | Sat Aug 7 | [Lab · Desk feed migration](lab_week_32.py) | Flexible 60–90 minutes, open-book |
 | Sat Aug 7 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_32.html) ([paper copy](quiz_week_32.md)) | 30 minutes, timed, closed-book |
 

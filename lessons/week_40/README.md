@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Fri Jun 4 | [L118 · Follow a field through copies](class_118.html) | [Print](lesson_118_printable.html) | [Dictionary items](https://docs.python.org/3.12/library/stdtypes.html#dict.items) |
-| Mon Jun 7 | [L119 · Match fields to purposes](class_119.html) | [Print](lesson_119_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
-| Tue Jun 8 | [L120 · Test for distinctive combinations](class_120.html) | [Print](lesson_120_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
+| Mon Jun 7 | [L118 · Follow a field through copies](class_118.html) | [Print](lesson_118_printable.html) | [Dictionary items](https://docs.python.org/3.12/library/stdtypes.html#dict.items) |
+| Tue Jun 8 | [L119 · Match fields to purposes](class_119.html) | [Print](lesson_119_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
+| Wed Jun 9 | [L120 · Test for distinctive combinations](class_120.html) | [Print](lesson_120_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
 
 ## Inventory notes
 
@@ -24,7 +24,7 @@ Document the source, destination, purpose, owner and fields for each copy. Use f
 
 | When | Task | Conditions |
 |---|---|---|
-| Wed Jun 9 by 11:59 p.m. CT | [HW-043 · Copy inventory](hw_043.py) | 30 minutes, open-book |
+| Thu Jun 10 by 11:59 p.m. CT | [HW-043 · Copy inventory](hw_043.py) | 30 minutes, open-book |
 | Sat Oct 2 | [Lab · Meridian field review](lab_week_40.py) | Flexible 60–90 minutes, open-book |
 | Sat Oct 2 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_40.html) ([paper copy](quiz_week_40.md)) | 30 minutes, timed, closed-book |
 

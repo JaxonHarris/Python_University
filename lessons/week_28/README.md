@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Apr 14 | [L082 · Validate a record before storage](class_082.html) | [Print](lesson_082_printable.html) | [Bind values with placeholders](https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries) |
-| Thu Apr 15 | [L083 · Choose a verification mechanism](class_083.html) | [Print](lesson_083_printable.html) | [hmac.compare_digest](https://docs.python.org/3.12/library/hmac.html#hmac.compare_digest) |
-| Fri Apr 16 | [L084 · Review source and dependency evidence](class_084.html) | [Print](lesson_084_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
+| Thu Apr 15 | [L082 · Validate a record before storage](class_082.html) | [Print](lesson_082_printable.html) | [Bind values with placeholders](https://docs.python.org/3.12/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries) |
+| Fri Apr 16 | [L083 · Choose a verification mechanism](class_083.html) | [Print](lesson_083_printable.html) | [hmac.compare_digest](https://docs.python.org/3.12/library/hmac.html#hmac.compare_digest) |
+| Mon Apr 19 | [L084 · Review source and dependency evidence](class_084.html) | [Print](lesson_084_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
 
 ## L083 · Paper walkthrough
 
@@ -41,7 +41,7 @@ Checked Dec 17, 2026. Use these sections for further reading.
 
 | When | Task | Conditions |
 |---|---|---|
-| Mon Apr 19 by 11:59 p.m. CT | [HW-031 · Branch count validation](hw_031.py) | 30 minutes, open-book |
+| Tue Apr 20 by 11:59 p.m. CT | [HW-031 · Branch count validation](hw_031.py) | 30 minutes, open-book |
 | Sat Jul 10 | [Lab · Meridian release evidence review](lab_week_28.py) | Flexible 60–90 minutes, open-book |
 | Sat Jul 10 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_28.html) ([paper copy](quiz_week_28.md)) | 30 minutes, timed, closed-book |
 

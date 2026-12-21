@@ -16,9 +16,9 @@ you can reveal or save as a `.py` file.
 
 | January 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Tue Jan 19 | [L022 · Sorting without losing the log](class_022.html) | [Print](lesson_022_printable.html) | [Sorting Basics](https://docs.python.org/3/howto/sorting.html#sorting-basics) |
-| Wed Jan 20 | [L023 · Key functions and stable ties](class_023.html) | [Print](lesson_023_printable.html) | [Sort Stability and Complex Sorts](https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts) |
-| Thu Jan 21 | [L024 · Recursion and prefix totals](class_024.html) | [Print](lesson_024_printable.html) | [Defining Functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions) and [RecursionError](https://docs.python.org/3/library/exceptions.html#RecursionError) |
+| Wed Jan 20 | [L022 · Sorting without losing the log](class_022.html) | [Print](lesson_022_printable.html) | [Sorting Basics](https://docs.python.org/3/howto/sorting.html#sorting-basics) |
+| Thu Jan 21 | [L023 · Key functions and stable ties](class_023.html) | [Print](lesson_023_printable.html) | [Sort Stability and Complex Sorts](https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts) |
+| Fri Jan 22 | [L024 · Recursion and prefix totals](class_024.html) | [Print](lesson_024_printable.html) | [Defining Functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions) and [RecursionError](https://docs.python.org/3/library/exceptions.html#RecursionError) |
 
 Allow 5–10 minutes per reading outside class. References checked Dec 16, 2026.
 Focus on named key functions and local names inside calls. The Python examples
@@ -31,7 +31,7 @@ Compare length two with length three. Which entry is added on the final return?
 
 | When | Task | Conditions |
 |---|---|---|
-| Fri Jan 22 by 11:59 p.m. CT | [HW-011 · Two views of one queue](hw_011.py) | 30 minutes, open-book |
+| Mon Jan 25 by 11:59 p.m. CT | [HW-011 · Two views of one queue](hw_011.py) | 30 minutes, open-book |
 | Sat Feb 13 | [Lab · Reservation desk audit](lab_week_08.py) | Flexible 60–90 minutes, open-book |
 | Sat Feb 13 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_08.html) ([paper copy](quiz_week_08.md)) | 30 minutes, timed, closed-book |
 

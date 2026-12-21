@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Jun 9 | [L121 · Project a minimal report](class_121.html) | [Print](lesson_121_printable.html) | [Dictionary comprehensions](https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries) |
-| Thu Jun 10 | [L122 · Calculate the review date](class_122.html) | [Print](lesson_122_printable.html) | [timedelta objects](https://docs.python.org/3.12/library/datetime.html#timedelta-objects) |
-| Fri Jun 11 | [L123 · Verify the scope of a check](class_123.html) | [Print](lesson_123_printable.html) | [Set intersection](https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection) |
+| Thu Jun 10 | [L121 · Project a minimal report](class_121.html) | [Print](lesson_121_printable.html) | [Dictionary comprehensions](https://docs.python.org/3.12/tutorial/datastructures.html#dictionaries) |
+| Fri Jun 11 | [L122 · Calculate the review date](class_122.html) | [Print](lesson_122_printable.html) | [timedelta objects](https://docs.python.org/3.12/library/datetime.html#timedelta-objects) |
+| Mon Jun 14 | [L123 · Verify the scope of a check](class_123.html) | [Print](lesson_123_printable.html) | [Set intersection](https://docs.python.org/3.12/library/stdtypes.html#frozenset.intersection) |
 
 ## Audit scope
 
@@ -24,7 +24,7 @@ Use a dry run that reports findings and leaves every input unchanged. Never dele
 
 | When | Task | Conditions |
 |---|---|---|
-| Mon Jun 14 by 11:59 p.m. CT | [HW-044 · Staffing projection](hw_044.py) | 30 minutes, open-book |
+| Tue Jun 15 by 11:59 p.m. CT | [HW-044 · Staffing projection](hw_044.py) | 30 minutes, open-book |
 | Sat Oct 9 | [Lab · Meridian retention review](lab_week_41.py) | Flexible 60–90 minutes, open-book |
 | Sat Oct 9 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_41.html) ([paper copy](quiz_week_41.md)) | 30 minutes, timed, closed-book |
 

@@ -1,5 +1,5 @@
 # HW-008 | Meridian Library branch returns | 30 minutes, open-book
-# Due Fri Jan 8, 2027 by 11:59 p.m. CT. Use a copy and synthetic data.
+# Due Mon Jan 11, 2027 by 11:59 p.m. CT. Use a copy and synthetic data.
 #
 # A manager wants to preview a late scan before accepting it into the log.
 # Every record is a pair in the order (book ID, branch).

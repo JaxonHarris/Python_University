@@ -1,5 +1,5 @@
 """HW-040 · Replay a ticket request · 30 minutes, open-book
-Due Wed May 26, 2027 by 11:59 p.m. CT.
+Due Thu May 27, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_040/hw_040.py with tests and notes in comments.
 
 A fictional desk assigns one ticket number per intended request.

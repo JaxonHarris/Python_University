@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Tue Apr 27 | [L091 · Separate decisions from delivery](class_091.html) | [Print](lesson_091_printable.html) | [Defining functions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions) |
-| Wed Apr 28 | [L092 · Inject a branch reader](class_092.html) | [Print](lesson_092_printable.html) | [Mock and side_effect](https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock) |
-| Thu Apr 29 | [L093 · Limit the public response](class_093.html) | [Print](lesson_093_printable.html) | [Dictionary operations](https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict) |
+| Wed Apr 28 | [L091 · Separate decisions from delivery](class_091.html) | [Print](lesson_091_printable.html) | [Defining functions](https://docs.python.org/3.12/tutorial/controlflow.html#defining-functions) |
+| Thu Apr 29 | [L092 · Inject a branch reader](class_092.html) | [Print](lesson_092_printable.html) | [Mock and side_effect](https://docs.python.org/3.12/library/unittest.mock.html#unittest.mock.Mock) |
+| Fri Apr 30 | [L093 · Limit the public response](class_093.html) | [Print](lesson_093_printable.html) | [Dictionary operations](https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict) |
 
 ## Design notebook
 
@@ -24,7 +24,7 @@ Sketch three boxes for the reader, the availability rule and the display. Label 
 
 | When | Task | Conditions |
 |---|---|---|
-| Fri Apr 30 by 11:59 p.m. CT | [HW-034 · Room display policy](hw_034.py) | 30 minutes, open-book |
+| Mon May 3 by 11:59 p.m. CT | [HW-034 · Room display policy](hw_034.py) | 30 minutes, open-book |
 | Sat Jul 31 | [Lab · Branch availability service](lab_week_31.py) | Flexible 60–90 minutes, open-book |
 | Sat Jul 31 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_31.html) ([paper copy](quiz_week_31.md)) | 30 minutes, timed, closed-book |
 

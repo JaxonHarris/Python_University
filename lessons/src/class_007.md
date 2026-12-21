@@ -4,7 +4,7 @@ lesson: 007
 duration: 30
 meta: Python University · Week 3 · Lesson 007 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span>
 
-Thu Dec 24, 2026, 8:30–9:00 p.m. CT. Prerequisites: Week 2 (`if`/`elif`/`else`, `and`/`or`/`not`, the `while` retry loop, `int()`/`input()`) and Week 1 (variables, strings, numbers). **Open-book. Predict first and trace each example.**
+Mon Dec 28, 2026, 8:30–9:00 p.m. CT. Prerequisites: Week 2 (`if`/`elif`/`else`, `and`/`or`/`not`, the `while` retry loop, `int()`/`input()`) and Week 1 (variables, strings, numbers). **Open-book. Predict first and trace each example.**
 
 **What you'll be able to do after this lesson**
 
@@ -239,4 +239,4 @@ In two or three sentences: **How does a `while` loop that drains a list know whe
 
 **Reading** · Allow 10 minutes. Trace the `while` example in [First Steps Towards Programming](https://docs.python.org/3/tutorial/introduction.html#first-steps-towards-programming) and review [Lists](https://docs.python.org/3/tutorial/introduction.html#lists). References checked Dec 17, 2026.
 
-**Schedule** · L008 meets Mon Dec 28 and L009 meets Tue Dec 29. HW-004 is due Thu Dec 31 by 11:59 p.m. CT. Take the lab on Sat Jan 9, 2027 and the quiz afterward. Leave Sunday clear.
+**Schedule** · L008 meets Tue Dec 29 and L009 meets Wed Dec 30. HW-004 is due Mon Jan 4 by 11:59 p.m. CT. Take the lab on Sat Jan 9, 2027 and the quiz afterward. Leave Sunday clear.

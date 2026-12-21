@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Fri Feb 12 | [L040 · Abstract base classes](class_040.html) | [Print](lesson_040_printable.html) | [abc.abstractmethod](https://docs.python.org/3/library/abc.html#abc.abstractmethod) |
-| Tue Feb 16 | [L041 · Shared validation and template methods](class_041.html) | [Print](lesson_041_printable.html) | [typing.final](https://docs.python.org/3/library/typing.html#typing.final) |
-| Wed Feb 17 | [L042 · Structural interfaces](class_042.html) | [Print](lesson_042_printable.html) | [typing.Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol) |
+| Tue Feb 16 | [L040 · Abstract base classes](class_040.html) | [Print](lesson_040_printable.html) | [abc.abstractmethod](https://docs.python.org/3/library/abc.html#abc.abstractmethod) |
+| Wed Feb 17 | [L041 · Shared validation and template methods](class_041.html) | [Print](lesson_041_printable.html) | [typing.final](https://docs.python.org/3/library/typing.html#typing.final) |
+| Thu Feb 18 | [L042 · Structural interfaces](class_042.html) | [Print](lesson_042_printable.html) | [typing.Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol) |
 
 Monday Feb 15 is a holiday. Also read [runtime_checkable](https://docs.python.org/3/library/typing.html#typing.runtime_checkable). Trace the examples first. No external type checker is needed.
 
@@ -22,7 +22,7 @@ Monday Feb 15 is a holiday. Also read [runtime_checkable](https://docs.python.or
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu Feb 18 by 11:59 p.m. CT | [HW-017 · A shared label rule](hw_017.py) | 30 minutes, open-book |
+| Fri Feb 19 by 11:59 p.m. CT | [HW-017 · A shared label rule](hw_017.py) | 30 minutes, open-book |
 | Sat Mar 27 | [Lab · Checkout report providers](lab_week_14.py) | Flexible 60–90 minutes, open-book |
 | Sat Mar 27 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_14.html) ([paper copy](quiz_week_14.md)) | 30 minutes, timed, closed-book |
 

@@ -1,5 +1,5 @@
 # HW-002 | Types, arithmetic and variables | 30 minutes, open-book
-# Due Mon Dec 21, 2026 by 11:59 p.m. CT, after L003.
+# Due Tue Dec 22, 2026 by 11:59 p.m. CT, after L003.
 # Work in a copy. Complete each TODO with expressions using the supplied
 # variables. Predict each output first, then run the file and compare.
 # Each task earns one point for correct runnable work, half for a minor slip.

@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Mon Jun 14 | [L124 · Define the routing boundary](class_124.html) | [Print](lesson_124_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
-| Tue Jun 15 | [L125 · Build a repeatable baseline](class_125.html) | [Print](lesson_125_printable.html) | [String casefolding](https://docs.python.org/3.12/library/stdtypes.html#str.casefold) |
-| Wed Jun 16 | [L126 · Abstain and offer a next step](class_126.html) | [Print](lesson_126_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
+| Tue Jun 15 | [L124 · Define the routing boundary](class_124.html) | [Print](lesson_124_printable.html) | [Dictionary get](https://docs.python.org/3.12/library/stdtypes.html#dict.get) |
+| Wed Jun 16 | [L125 · Build a repeatable baseline](class_125.html) | [Print](lesson_125_printable.html) | [String casefolding](https://docs.python.org/3.12/library/stdtypes.html#str.casefold) |
+| Thu Jun 17 | [L126 · Abstain and offer a next step](class_126.html) | [Print](lesson_126_printable.html) | [Set operations](https://docs.python.org/3.12/library/stdtypes.html#set-types-set-frozenset) |
 
 ## Decision record
 
@@ -24,7 +24,7 @@ Keep a table of intended route, actual route and whether a desk referral was off
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu Jun 17 by 11:59 p.m. CT | [HW-045 · Normalize a menu choice](hw_045.py) | 30 minutes, open-book |
+| Mon Jun 21 by 11:59 p.m. CT | [HW-045 · Normalize a menu choice](hw_045.py) | 30 minutes, open-book |
 | Sat Oct 16 | [Lab · Meridian FAQ routing baseline](lab_week_42.py) | Flexible 60–90 minutes, open-book |
 | Sat Oct 16 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_42.html) ([paper copy](quiz_week_42.md)) | 30 minutes, timed, closed-book |
 

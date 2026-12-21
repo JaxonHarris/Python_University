@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Wed Jun 23 | [L130 · Build a confusion matrix](class_130.html) | [Print](lesson_130_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
-| Thu Jun 24 | [L131 · Check the denominators](class_131.html) | [Print](lesson_131_printable.html) | [Conditional expressions](https://docs.python.org/3.12/reference/expressions.html#conditional-expressions) |
-| Fri Jun 25 | [L132 · Compare costs and coverage](class_132.html) | [Print](lesson_132_printable.html) | [zip](https://docs.python.org/3.12/library/functions.html#zip) |
+| Thu Jun 24 | [L130 · Build a confusion matrix](class_130.html) | [Print](lesson_130_printable.html) | [Counter objects](https://docs.python.org/3.12/library/collections.html#collections.Counter) |
+| Fri Jun 25 | [L131 · Check the denominators](class_131.html) | [Print](lesson_131_printable.html) | [Conditional expressions](https://docs.python.org/3.12/reference/expressions.html#conditional-expressions) |
+| Mon Jun 28 | [L132 · Compare costs and coverage](class_132.html) | [Print](lesson_132_printable.html) | [zip](https://docs.python.org/3.12/library/functions.html#zip) |
 
 ## Evaluation record
 
@@ -24,7 +24,7 @@ Keep truth labels separate from predictions and use the same cases for both syst
 
 | When | Task | Conditions |
 |---|---|---|
-| Mon Jun 28 by 11:59 p.m. CT | [HW-047 · Precision and recall](hw_047.py) | 30 minutes, open-book |
+| Tue Jun 29 by 11:59 p.m. CT | [HW-047 · Precision and recall](hw_047.py) | 30 minutes, open-book |
 | Sat Oct 30 | [Lab · Meridian classifier comparison](lab_week_44.py) | Flexible 60–90 minutes, open-book |
 | Sat Oct 30 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_44.html) ([paper copy](quiz_week_44.md)) | 30 minutes, timed, closed-book |
 

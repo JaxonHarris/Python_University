@@ -1,7 +1,7 @@
 # Week 3 Pack — Loops & dictionaries
 
-**Pack dates** — Thu Dec 24, 2026 through Sat Jan 9, 2027. Classes meet weekdays
-from 8:30–9:00 p.m. CT, including Dec 24 and Dec 31. Dec 25, Jan 1 and Sundays are clear.
+**Pack dates** — Mon Dec 28, 2026 through Sat Jan 9, 2027. Classes meet weekdays
+from 8:30–9:00 p.m. CT. Fri Jan 1 and Sundays are clear.
 
 **Goal by Saturday** — write a working `for`/`while` loop with `break`/`continue`,
 build a dictionary and look values up safely with `in` and `.get()`, and trace
@@ -11,9 +11,9 @@ a loop by hand, pass by pass.
 
 | Class | Day | Lesson | File |
 |---|---|---|---|
-| 1 | Thu Dec 24 | Lesson 007 — `while` loops & lists | [`class_007.html`](class_007.html) |
-| 2 | Mon Dec 28 | Lesson 008 — `for` loops, `range()` & string methods | [`class_008.html`](class_008.html) |
-| 3 | Tue Dec 29 | Lesson 009 — `break`, `continue` & dictionaries | [`class_009.html`](class_009.html) |
+| 1 | Mon Dec 28 | Lesson 007 — `while` loops & lists | [`class_007.html`](class_007.html) |
+| 2 | Tue Dec 29 | Lesson 008 — `for` loops, `range()` & string methods | [`class_008.html`](class_008.html) |
+| 3 | Wed Dec 30 | Lesson 009 — `break`, `continue` & dictionaries | [`class_009.html`](class_009.html) |
 
 Each class is 30 minutes, timed, and ends with an exit ticket you save to
 `submissions/lesson_00X_exit.txt`.
@@ -42,7 +42,7 @@ their own; the links are for checking your understanding against the source.
 
 | Item | Due | Time | Notes |
 |---|---|---|---|
-| HW-004 | Thu Dec 31, 11:59 p.m. CT | 30 min | [`hw_004.py`](hw_004.py) — loops + dictionary lookups. |
+| HW-004 | Mon Jan 4, 11:59 p.m. CT | 30 min | [`hw_004.py`](hw_004.py) — loops + dictionary lookups. |
 | Weekend Lab | Sat Jan 9 | 60–90 min, flexible | [`lab_week_03.py`](lab_week_03.py) — Build a Meridian alert scanner with `break`/`continue` and a privilege dictionary. |
 | Week 3 Quiz | Sat Jan 9 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_03.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_03.md). |
 

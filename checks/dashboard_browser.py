@@ -18,7 +18,7 @@ def main():
         errors = []
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
-        page.clock.set_fixed_time('2026-12-19T06:00:00Z')
+        page.clock.set_fixed_time('2026-12-23T06:00:00Z')
         page.goto(URL)
         get = lambda name:page.locator('#'+name)
         click = lambda name:get(name).click()

@@ -1,5 +1,5 @@
 """HW-043 · Copy inventory · 30 minutes, open-book
-Due Wed Jun 9, 2027 by 11:59 p.m. CT.
+Due Thu Jun 10, 2027 by 11:59 p.m. CT.
 Submit submissions/hw_043/hw_043.py with tests and notes in comments.
 
 Use a list of synthetic transfers. Each tuple is (source, destination,

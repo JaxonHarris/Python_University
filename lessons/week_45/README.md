@@ -12,9 +12,9 @@ you can reveal or save as a `.py` file.
 
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
-| Mon Jun 28 | [L133 · Compare outcomes by channel](class_133.html) | [Print](lesson_133_printable.html) | [Grouping with defaultdict](https://docs.python.org/3.12/library/collections.html#collections.defaultdict) |
-| Tue Jun 29 | [L134 · Stress-test a small sample](class_134.html) | [Print](lesson_134_printable.html) | [Fraction objects](https://docs.python.org/3.12/library/fractions.html#fractions.Fraction) |
-| Wed Jun 30 | [L135 · Investigate a change over time](class_135.html) | [Print](lesson_135_printable.html) | [deque objects](https://docs.python.org/3.12/library/collections.html#collections.deque) |
+| Tue Jun 29 | [L133 · Compare outcomes by channel](class_133.html) | [Print](lesson_133_printable.html) | [Grouping with defaultdict](https://docs.python.org/3.12/library/collections.html#collections.defaultdict) |
+| Wed Jun 30 | [L134 · Stress-test a small sample](class_134.html) | [Print](lesson_134_printable.html) | [Fraction objects](https://docs.python.org/3.12/library/fractions.html#fractions.Fraction) |
+| Thu Jul 1 | [L135 · Investigate a change over time](class_135.html) | [Print](lesson_135_printable.html) | [deque objects](https://docs.python.org/3.12/library/collections.html#collections.deque) |
 
 ## Monitoring record
 
@@ -24,7 +24,7 @@ Report numerator, denominator, channel and window together. Keep sparse groups v
 
 | When | Task | Conditions |
 |---|---|---|
-| Thu Jul 1 by 11:59 p.m. CT | [HW-048 · Channel outcomes](hw_048.py) | 30 minutes, open-book |
+| Fri Jul 2 by 11:59 p.m. CT | [HW-048 · Channel outcomes](hw_048.py) | 30 minutes, open-book |
 | Sat Nov 6 | [Lab · Meridian monitoring review](lab_week_45.py) | Flexible 60–90 minutes, open-book |
 | Sat Nov 6 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_45.html) ([paper copy](quiz_week_45.md)) | 30 minutes, timed, closed-book |
 
