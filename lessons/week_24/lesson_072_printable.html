@@ -19,18 +19,53 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L072 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L072 · Measure work and allocation</h1>
-<p>Wednesday, Mar 31, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Measure a complaint</h2>
-<p>Meridian’s daily summary gets slower as the number of branches grows. The team suspects the display code. What measurement would distinguish frequent cheap calls from a single costly call? Today you will compare call counts, execution time and live allocation evidence before recommending one change.</p>
-<h2>3–9 min · Read a function profile</h2>
-<p>cProfile records call and return events during a run. pstats helps group and sort the measurements. In its report, ncalls counts calls. Internal time, labeled tottime, excludes time spent in called functions. Cumulative time, labeled cumtime, includes them. A caller can have a high cumulative time while doing little work itself. Adding every cumulative row can count the same time twice.</p>
-<p>Imagine a report with 18 milliseconds cumulative time, including 15 in a helper. If the helper is its only child, how much time remains in the report itself? Treat these as illustrative elapsed times. Default timing can include waiting. For a CPU-focused experiment, specify a process CPU timer such as time.process_time and describe what it excludes.</p>
-<h2>9–16 min · Count a repeated operation</h2>
-<p>This profile prints only stable observations. A lookup scans the same list once for every requested branch. Some requests repeat. Predict both the results and how often the Python helper is called.</p>
+<div>
+  <p>Python University · Pack 24 · Lesson 072 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 072: Measure work and allocation</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_072_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Mar 31, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 071 (reading the failure path), Lesson 021 (probe counts and Big O) and Lesson 016 (totals by key). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Read a function profile's <strong>ncalls</strong>, <strong>tottime</strong> and <strong>cumtime</strong> columns, and avoid counting the same time twice.</li>
+    <li>Count calls to a helper with <strong>cProfile</strong> and <strong>pstats</strong>.</li>
+    <li>Read a <strong>tracemalloc</strong> snapshot difference without calling every growth a leak.</li>
+    <li>Replace repeated scans with <strong>one pass and a dictionary</strong>, and check the results first.</li>
+    <li>Name the memory cost of that trade and design a fair comparison.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 071, after the guard moved into <code>parse_row</code>, what frame list did a blank field produce? Why did the repair belong in <code>parse_row</code> instead of <code>to_count</code>?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: measure a complaint</h2>
+  <p>Meridian's daily summary gets slower as the number of branches grows. The team suspects the display code. What measurement would tell <strong>many cheap calls</strong> apart from <strong>one costly call</strong>? A stopwatch around the whole summary can't. You need a count of calls and a split of time by function.</p>
+  <p>Today you'll compare call counts, execution time and live allocation evidence before recommending a single change. Every number is either produced by a tiny synthetic run or invented for the exercise.</p>
+  <h2>1 · Read a function profile</h2>
+  <p><strong>cProfile</strong> records call and return events during a run, and <strong>pstats</strong> groups and sorts the measurements. In its report, <code>ncalls</code> counts calls. Internal time, labeled <code>tottime</code>, is time spent in the function's own code and <strong>excludes</strong> time spent in the functions it calls. Cumulative time, labeled <code>cumtime</code>, <strong>includes</strong> them. A caller can have a high cumulative time while doing very little work itself. Adding up every cumulative row counts the same time twice, because a child's time appears again in each caller above it.</p>
+  <p>Imagine a report with 18 milliseconds of cumulative time, including 15 in a helper. If the helper is its only child, 3 milliseconds remain in the report itself. Treat these as illustrative elapsed times. The default timer measures wall-clock time, which can include waiting. For a CPU-focused experiment, choose a process CPU timer such as <code>time.process_time</code>, and say what it leaves out: time spent sleeping or waiting for other programs.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A caller has cumulative time 75 ms and internal time 15 ms. Its only child takes 60 ms. How much time does the profile attribute to the whole call?</p>
+      <span class="opt">75 ms, because cumulative time already includes the child</span>
+      <span class="opt">135 ms, the cumulative time plus the child</span>
+      <span class="opt">15 ms, the internal time</span>
+      
+    </div>
+    <div class="q">
+      <p>A helper has many calls, low internal time and high cumulative time. Where should you look next?</p>
+      <span class="opt">At the functions it calls, since most of its cumulative time is spent in them</span>
+      <span class="opt">At its own lines, since it does most of the work</span>
+      <span class="opt">Nowhere: high cumulative time is always harmless</span>
+      
+    </div>
+  <h2>2 · Count a repeated operation</h2>
+  <p>This profile prints only stable observations. A lookup scans the same list once for every requested branch, and some requests repeat. Predict both the results and how often the Python helper is called.</p>
 <pre>from cProfile import Profile
 from pstats import Stats
 def count_branch(rows, branch):
@@ -44,18 +79,106 @@ print(values)
 for key, record in stats.stats.items():
     if key[2] == "count_branch":
         print(record[1])</pre>
-<p>The counts are 2, 1, 2 and 0. There are four helper calls, including two for A. In this example the third part of the pstats function key is the function name. The second item of its statistics tuple counts total calls. For a human-readable report try <code>stats.sort_stats("cumtime")</code> followed by <code>stats.print_stats(5)</code> separately. Timings and row order can vary.</p>
-<h2>16–22 min · Compare allocation evidence</h2>
-<p>tracemalloc tracks traced Python memory allocations. Start tracing before the work of interest, take one snapshot, perform the work and take another. Comparing later to earlier by line gives signed differences in live traced bytes and block counts. A positive difference shows growth at that observation point. It could be a useful cache.</p>
-<p>A cache holds 40, 80 and 80 KiB after equal batches. A second holds 40, 80 and 120 KiB. Which deserves a closer look? Repeat with the same keys, examine references that keep data alive and measure again after cleanup. Temporary allocation churn can be large even if little survives at snapshot time.</p>
-<h2>22–28 min · Trade memory for work</h2>
-<p>Build a dictionary of counts in one pass, then answer each request with a lookup. Keep repeated requests in order and use zero for missing branches. Compare the outputs with the original for empty rows and multiple copies of one branch. State how many distinct keys the new structure retains.</p>
-<p>Design a fair comparison using equal inputs, repeated trials and separate memory observations. Profiling itself adds overhead. Verify results before measuring speed and avoid promising a fixed improvement from a tiny sample.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A helper has many calls, low internal time and high cumulative time. What would you inspect next? Give one reason that reducing repeated scans might increase memory use.</p>
-<p>Save your answer as <code>lesson_072_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is <code>[2, 1, 2, 0]</code> and then <code>4</code>. <code>profile.runcall(report, rows, requests)</code> calls <code>report</code> with those arguments while recording, and returns its result. There's one helper call per request, including two for <code>A</code>, so <code>count_branch</code> runs four times. Each call scans all three rows, so the program looks at 12 rows to answer four questions, and two of those answers are the same.</p>
+  <p><code>stats.stats</code> is a dictionary. Each key is a tuple of filename, line number and function name, so <code>key[2]</code> is the function name. Each value is a tuple of statistics whose second item, <code>record[1]</code>, counts total calls. For a human-readable report, try <code>stats.sort_stats("cumtime")</code> followed by <code>stats.print_stats(5)</code> separately. Timings and row order can vary from run to run, which is why this example prints only counts.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The requests change to <code>["A", "A", "A"]</code>. What does the loop print for the call count?</p>
+      <span class="opt"><code>3</code></span>
+      <span class="opt"><code>1</code></span>
+      <span class="opt"><code>9</code></span>
+      
+    </div>
+    <div class="q">
+      <p>In <code>stats.stats</code>, what does <code>record[1]</code> hold for a function?</p>
+      <span class="opt">The total number of calls to it</span>
+      <span class="opt">Its cumulative time</span>
+      <span class="opt">Its line number</span>
+      
+    </div>
+  <h2>3 · Diagnose: double counting and growth</h2>
+  <p>Two misreadings cause most bad recommendations: adding cumulative times as if they were separate, and treating any memory growth as a leak. Here is an invented profile of three nested functions, <code>report</code> calling <code>scan</code> and <code>scan</code> calling <code>format</code>, and two caches measured after three equal batches.</p>
+    <div>
+      <pre># Diagnosis: cumulative time already includes the children
+profile = [  # name, tottime ms, cumtime ms (invented numbers)
+    (&quot;report&quot;, 15, 75),
+    (&quot;scan&quot;, 48, 60),
+    (&quot;format&quot;, 12, 12),
+]
+print(sum(cum for _, _, cum in profile), sum(tot for _, tot, _ in profile))
+for name, tot, cum in profile:
+    print(name, &quot;in children:&quot;, cum - tot)
+caches = {&quot;A&quot;: [40, 80, 80], &quot;B&quot;: [40, 80, 120]}
+for label, kib in caches.items():
+    print(label, [later - earlier for earlier, later in zip(kib, kib[1:])])</pre>
+      <div> </div>
+      
+    </div>
+  <p>The cumulative column adds up to 147 ms, but the whole run took 75 ms: <code>format</code>'s 12 ms is counted three times and <code>scan</code>'s own work twice. The internal times are disjoint, so they add up to the true total. <code>cumtime - tottime</code> shows how much of each function's time was spent in its children. The largest <strong>own</strong> work is <code>scan</code> at 48 ms, so that's the place to look first.</p>
+  <p><strong>tracemalloc</strong> tracks memory allocated by Python. Start tracing before the work, take a snapshot, do the work and take another. <code>later.compare_to(earlier, "lineno")</code> lists <strong>signed differences</strong> in live traced bytes and blocks for each source line. A positive difference shows growth at that observation point, and it could be a perfectly useful cache. Cache A grew once and then leveled off: it filled up. Cache B keeps growing by 40 KiB per batch, so it deserves a closer look. Repeat with the same keys, examine which references keep the data alive, and measure again after cleanup. A line that allocates many blocks is where the objects were <strong>created</strong>. The reference keeping them alive can be somewhere else. Temporary allocations can be large even when little survives until the snapshot.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A later snapshot shows 6 KiB more live memory at one line. Does that establish a leak?</p>
+      <span class="opt">No: it could be intentional retention, so repeat equal batches after cleanup and inspect the references</span>
+      <span class="opt">Yes: any positive difference is a leak</span>
+      <span class="opt">No: tracemalloc can only measure temporary allocations</span>
+      
+    </div>
+  <h2>4 · Worked example: trade memory for work</h2>
+  <p>Build a dictionary of counts in one pass, then answer each request with a lookup. Keep repeated requests in order and use zero for missing branches. Check against the original on empty rows, many copies of one branch and no requests. Each line prints the new results, whether they match the original, the rows visited by repeated scans, the row visits plus lookups for the new version, and the number of distinct keys the dictionary keeps. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: one pass and a dictionary, checked against the original
+def report(rows, requests):
+    return [rows.count(name) for name in requests]
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers">Python 3.12 · Introduction to the profilers</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def report_indexed(rows, requests):
+    totals = {}
+    for branch in rows:
+        totals[branch] = totals.get(branch, 0) + 1
+    return [totals.get(name, 0) for name in requests]
+
+cases = [([&quot;A&quot;, &quot;B&quot;, &quot;A&quot;], [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;C&quot;]),
+         ([], [&quot;A&quot;]),
+         ([&quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;A&quot;], [&quot;A&quot;, &quot;A&quot;]),
+         ([&quot;B&quot;], [])]
+for rows, requests in cases:
+    old, new = report(rows, requests), report_indexed(rows, requests)
+    print(new, old == new, len(rows) * len(requests), len(rows) + len(requests), len(set(rows)))</pre>
+      <div> </div>
+      
+    </div>
+  <p>All four cases match, so the rewrite is safe to measure. <code>totals.get(branch, 0) + 1</code> counts each row once, and <code>totals.get(name, 0)</code> answers a missing branch with zero instead of raising <code>KeyError</code>. The repeated scans visit <code>rows × requests</code> rows, while the new version visits each row once and does one lookup per request: 12 against 7 here. The gap grows with both lists, but a visit count is not a timing promise.</p>
+  <p>The last column is the cost. The dictionary keeps one entry for every distinct branch, even ones nobody asked about, like <code>B</code> in the last case. For a fair speed comparison, verify identical results first, use equal inputs at representative sizes, repeat the timed runs, and measure memory separately. Profiling itself adds overhead, so don't promise a fixed improvement from a tiny sample.</p>
+  <h2>5 · Measurement on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>An index replaces repeated full scans. Which pair describes the trade?</p>
+      <span class="opt">Fewer row visits, in exchange for memory to keep one total per distinct branch</span>
+      <span class="opt">Less memory, in exchange for more row visits</span>
+      <span class="opt">Faster in every case, with no extra memory</span>
+      
+    </div>
+  <table>
+    <tr><th>Measurement</th><th>What it counts</th><th>Common misreading</th></tr>
+    <tr><td><code>ncalls</code></td><td>how often a function ran</td><td>many calls are always the problem</td></tr>
+    <tr><td><code>tottime</code></td><td>time in the function's own code</td><td>ignoring it and chasing a busy caller</td></tr>
+    <tr><td><code>cumtime</code></td><td>own time plus everything it called</td><td>adding the column across rows</td></tr>
+    <tr><td><code>compare_to(..., "lineno")</code></td><td>signed change in live bytes per line</td><td>treating any growth as a leak</td></tr>
+    <tr><td>visit count</td><td>rows touched by the algorithm</td><td>reading it as a fixed timing ratio</td></tr>
+  </table>
+  <p>The rule for the day: <strong>verify results before measuring speed, read own time and cumulative time for what each includes, and treat memory growth as a question to test, not a verdict.</strong></p>
+  <p><strong>Independent practice</strong> Profile <code>report</code> and <code>report_indexed</code> on the same synthetic rows and requests, and record only call counts. Then describe a fair timing comparison: equal inputs, several sizes, repeated trials and a separate memory observation. State how many distinct keys the dictionary keeps for your rows.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A helper has many calls, low internal time and high cumulative time. What would you inspect next? Give one reason that removing repeated scans might increase memory use.</strong> Save your answer to <code>submissions/lesson_072_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers">Introduction to the profilers</a>. Then read the column descriptions in the instant user's manual on the same page, and compare <code>tottime</code> with <code>cumtime</code>. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-027, the first threshold crossing, is due <strong>Thu Apr 1, 11:59 p.m. CT</strong>. The Pack 24 lab, Meridian summary diagnosis, and the Pack 24 quiz are on <strong>Sat Jun 5</strong>. Pack 25 starts on Thu Apr 1 with <a href="../week_25/class_073.html">Lesson 073: one record for print and scan</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers">Python 3.12 · Introduction to the profilers</a></p>
+</div>
+
+
+</body></html>

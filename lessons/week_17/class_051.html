@@ -1,30 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L051 · Literal patterns and replacement callbacks</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L051 · Literal patterns and replacement callbacks</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 17</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L051 · Literal patterns and replacement callbacks</h1>
-<p>Tuesday, Mar 02, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall literal text</h2>
-<p>What else could a pattern written as A.2 match besides A.2? Meridian needs to replace one exact branch alias immediately before a shelf separator. Today you will distinguish pattern syntax from replacement syntax and preserve empty fields for review.</p>
-<h2>3–8 min · Assign two roles</h2>
-<p>Use <code>re.escape</code> on a literal fragment before combining it with trusted pattern syntax. It escapes characters that have regex meaning. Replacement strings follow different rules. For instance, a backslash and a digit can refer to a captured group. A replacement function receives a match and returns text directly, so backslashes in its result stay literal. For a plain literal replacement without any pattern logic, consider <code>str.replace</code>.</p>
-<h2>8–16 min · Follow a replacement</h2>
-<p>A shelf uses either a colon or slash between branch and row. Predict which entries change and what happens to a final comma.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 17 · Lesson 051 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 051: Literal patterns and replacement callbacks</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_051_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Mar 2, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 050 (named groups and match positions), Lesson 049 (search, match and fullmatch) and Lesson 043 (higher-order functions and closures). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Use <code>re.escape</code> to turn a literal fragment, such as a branch alias, into safe pattern text.</li>
+    <li>Tell pattern syntax, replacement-string syntax and a callback's return value apart.</li>
+    <li>Write a replacement callback that keeps a captured separator.</li>
+    <li>Predict the empty strings that <code>re.split</code> leaves for doubled and trailing delimiters.</li>
+    <li>Explain why a replacement can hit an alias inside a longer name, and fix it with <code>fullmatch</code> on each field.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;None|none|nothing|null&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 050, a reference such as <code>[C-10]</code> has no revision letter. What does <code>hit.group("rev")</code> return for it, and what does <code>findall</code> show for the same field?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The match still succeeds, and <code>hit.group("rev")</code> returns <strong><code>None</code></strong>: the optional group took part in nothing. <code>findall</code> reports the same absent field as an <strong>empty string</strong>, <code>''</code>.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: rename one alias</h2>
+  <p>Meridian's East branch used to be called <code>A.2</code>. Shelf notes still say things like <code>A.2:07, Ax2:09,A.2/10,</code>, where a colon or a slash separates the branch from the row. The branch is now called <code>Bay</code>, and a clerk wants every <code>A.2</code> that sits right before a separator renamed, without touching <code>Ax2</code>, which is a different branch.</p>
+  <p>What else could a pattern written as <code>A.2</code> match besides <code>A.2</code>? From Lesson 049 you know the answer: the dot matches <strong>any</strong> character, so <code>Ax2</code> and <code>A-2</code> match too. Today you'll keep a literal fragment literal, see that a replacement has its own small grammar, and keep the empty fields that a reviewer needs to see.</p>
+  <h2>1 · Assign two roles</h2>
+  <p>Two different texts take part in a substitution, and each follows its own rules.</p>
+  <ul>
+    <li><strong>The pattern</strong> is regular expression syntax. A literal fragment that comes from data, such as an alias, must be passed through <code>re.escape</code> before you combine it with trusted pattern syntax. <code>re.escape("A.2")</code> returns <code>A\.2</code>, and <code>re.escape("B+")</code> returns <code>B\+</code>: every character with regex meaning gets a backslash.</li>
+    <li><strong>The replacement string</strong> has a smaller grammar of its own. In <code>re.sub(pattern, r"Bay\1", text)</code>, the <code>\1</code> means "insert group 1 here", and <code>\g&lt;sep&gt;</code> inserts the group named <code>sep</code>. A backslash followed by a digit is <strong>not</strong> literal text.</li>
+    <li><strong>A replacement function</strong>, or <strong>callback</strong>, avoids that grammar entirely. <code>re.sub</code> calls it with each match object and uses whatever string it returns, exactly as returned. Backslashes in its result stay literal.</li>
+  </ul>
+  <p>If no pattern logic is needed at all, <code>str.replace</code> is simpler: <code>"A.2 Ax2".replace("A.2", "Q")</code> gives <code>Q Ax2</code>, because <code>str.replace</code> never treats a dot as special.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Which text does <code>re.fullmatch(re.escape("B+"), value)</code> accept?</p>
+      <span class="opt" data-correct="1">Only <code>B+</code></span>
+      <span class="opt"><code>B</code>, <code>BB</code> and <code>BBB</code></span>
+      <span class="opt">Both <code>BB</code> and <code>B+</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>In <code>re.sub(pattern, r"Bay\1", text)</code>, what does the <code>\1</code> in the replacement string mean?</p>
+      <span class="opt" data-correct="1">Insert the text of group 1 from the match</span>
+      <span class="opt">A literal backslash followed by the digit 1</span>
+      <span class="opt">Replace only the first match</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Follow a replacement</h2>
+  <p>A shelf uses either a colon or a slash between branch and row. Predict which entries change, what the new text looks like and what happens to the final comma.</p>
 <pre>import re
 def rename(text, old, new):
     if len(text) &gt; 80 or not old:
@@ -37,41 +122,217 @@ note = "A.2:07, Ax2:09,A.2/10,"
 updated = rename(note, "A.2", r"Bay\1")
 print(updated)
 print(re.split(r", *", updated))</pre>
-<p>The literal dot excludes Ax2. The callback keeps each separator and writes the backslash and digit as supplied. The split consumes a comma and any following ordinary spaces. The trailing delimiter leaves an empty string. Keeping it lets a reviewer distinguish a missing field from a shorter record.</p>
-<h2>16–21 min · Find a boundary mistake</h2>
-<p>Try <code>XA.2:07</code>. The pattern can replace an alias inside a longer name. The length check limits the note size but cannot enforce field boundaries. Split first and use fullmatch on each entry when the alias must occupy the whole branch field. Keep patterns simple and place limits before scanning.</p>
-<h2>21–28 min · Design a strict version</h2>
-<p>Accept a comma-separated note up to 80 characters. Require each entry to contain the exact old alias, either separator and two ASCII digits. Reject the entire note if any entry fails. Keep the separator and digits during replacement. Test an alias containing a plus sign, a prefixed alias, an empty field and a literal backslash in the replacement.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain which input belongs in re.escape and which belongs in the callback. Give an example where keeping an empty field prevents a misleading report.</p>
-<p>Save your answer as <code>lesson_051_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.sub">Python Standard Library · re.sub</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_051_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The guard runs first: a note over 80 characters or an empty alias raises <code>ValueError</code> before any scanning happens. Then the escaped alias <code>A\.2</code> is joined to a named group that captures one separator. The literal dot excludes <code>Ax2</code>, so only the first and third entries change.</p>
+  <p>The callback <code>change</code> receives each match and returns <code>new</code> plus the captured separator. Because the result comes from a function, the backslash and digit in <code>r"Bay\1"</code> are written <strong>as supplied</strong>. The first line prints <code>Bay\1:07, Ax2:09,Bay\1/10,</code>: each separator survives, and so does the backslash.</p>
+  <p>The split pattern <code>, *</code> consumes a comma and any ordinary spaces after it. The second line prints the list <code>['Bay\\1:07', 'Ax2:09', 'Bay\\1/10', '']</code>. The doubled backslash is just how a list shows a string's <code>repr</code>; each string holds one backslash. The trailing comma leaves an <strong>empty string</strong> at the end. Keeping it lets a reviewer tell a missing field apart from a shorter record.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What would <code>re.sub(re.escape("A.2") + r"(?P&lt;sep&gt;[:/])", r"Bay\1", "A.2:07")</code> return, with a string instead of a callback?</p>
+      <span class="opt" data-correct="1"><code>Bay:07</code>: the replacement string reads <code>\1</code> as group 1, the colon</span>
+      <span class="opt"><code>Bay\1:07</code>, the same as the callback</span>
+      <span class="opt">It raises <code>re.error</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What list does <code>re.split(r", *", "A, B,,")</code> return?</p>
+      <span class="opt" data-correct="1"><code>['A', 'B', '', '']</code></span>
+      <span class="opt"><code>['A', 'B']</code></span>
+      <span class="opt"><code>['A', 'B', '']</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Find a boundary mistake</h2>
+  <p>A reviewer runs the same function on <code>XA.2:07</code>, the code for a different branch, and gets <code>XBay\1:07</code>. Trace why:</p>
+  <ul>
+    <li><code>re.sub</code> scans the way <code>search</code> does: it replaces a match <strong>anywhere</strong>, so it finds <code>A.2:</code> inside the longer name <code>XA.2</code>.</li>
+    <li>The length check limits the note size, which keeps the scan cheap, but it can't enforce <strong>field boundaries</strong>.</li>
+    <li><strong>Fix:</strong> split the note into entries first, then use <code>fullmatch</code> on each entry when the alias must occupy the whole branch field. Reject the entire note if any entry fails, instead of renaming the good entries and silently skipping the rest.</li>
+  </ul>
+  <p>Keep patterns simple, and put limits such as the length check <strong>before</strong> scanning. A short note with a plain pattern is easy to reason about; a clever pattern on unlimited input isn't.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>What does <code>rename("XA.2:07", "A.2", "Bay")</code> return?</p>
+      <span class="opt" data-correct="1"><code>XBay:07</code>: the alias inside the longer name is replaced</span>
+      <span class="opt"><code>XA.2:07</code>, unchanged</span>
+      <span class="opt">It raises <code>ValueError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Why is the empty last field from <code>re.split</code> worth keeping?</p>
+      <span class="opt" data-correct="1">It shows that the note ended with a delimiter, so a field may be missing</span>
+      <span class="opt">It makes the list the same length as the note</span>
+      <span class="opt"><code>re.split</code> can't remove it</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: escape, then check every field</h2>
+  <p>The note now holds a prefixed alias and a trailing comma. The example compares an unescaped pattern with an escaped one, a replacement string with a callback, then checks each field with <code>fullmatch</code>. Predict every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: escape the alias, then check every field
+import re
+note = "A.2:07, Ax2:09,XA.2:08, A.2/10,"
+alias = re.escape("A.2")
+print(alias)
+loose = re.compile("A.2" + r"(?P&lt;sep&gt;[:/])")
+safe = re.compile(alias + r"(?P&lt;sep&gt;[:/])")
+print(loose.sub(r"Q\g&lt;sep&gt;", note))
+print(safe.sub(r"Q\g&lt;sep&gt;", note))
+print(safe.sub(lambda hit: r"Q\1" + hit.group("sep"), note))
+entry = re.compile(alias + r"[:/][0-9]{2}")
+for field in re.split(r", *", note):
+    print(repr(field), bool(entry.fullmatch(field)))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The unescaped pattern renames <code>Ax2</code> as well, because its dot matches the <code>x</code>. The escaped pattern leaves <code>Ax2</code> alone, but <strong>both</strong> still change <code>XA.2</code> into <code>XQ</code>: escaping fixes the dot, not the boundary. In the replacement string, <code>\g&lt;sep&gt;</code> is a group reference, so the separators come back; in the callback, <code>r"Q\1"</code> is returned as plain text, backslash included.</p>
+  <p>The loop is the strict check. <code>fullmatch</code> rejects <code>Ax2:09</code> and the prefixed <code>XA.2:08</code>, and the empty last field fails too, so a strict function would reject this whole note. A reviewer sees exactly which fields are wrong.</p>
+  <p>Now change the note's ending from <code>A.2/10,</code> to <code>A.2/10</code>, with no trailing comma. Predict which line of the loop disappears.</p>
+  <h2>5 · Literal patterns and replacements on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A callback returns <code>r"X\1"</code> for each match. What does <code>re.sub(r"(A)", lambda m: r"X\1", "AA")</code> return?</p>
+      <span class="opt" data-correct="1"><code>X\1X\1</code>: a callback's result is used literally</span>
+      <span class="opt"><code>XAXA</code></span>
+      <span class="opt">It raises <code>re.error</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Piece</th><th>Grammar</th><th>Today's job</th></tr>
+    <tr><td><code>re.escape(old)</code></td><td>turns data into literal pattern text</td><td>keep <code>.</code> and <code>+</code> in an alias literal</td></tr>
+    <tr><td>pattern syntax</td><td><code>[:/]</code>, <code>(?P&lt;sep&gt;...)</code>, <code>[0-9]{2}</code></td><td>describe what may follow the alias</td></tr>
+    <tr><td>replacement string</td><td><code>\1</code> and <code>\g&lt;sep&gt;</code> insert groups</td><td>reuse captured text</td></tr>
+    <tr><td>callback</td><td>returns plain text, used as is</td><td>build the new text in Python</td></tr>
+    <tr><td><code>re.split(r", *", note)</code></td><td>keeps empty fields</td><td>show missing and trailing entries</td></tr>
+    <tr><td><code>fullmatch</code> on each field</td><td>the field must be the whole match</td><td>enforce field boundaries</td></tr>
+  </table>
+  <p>The rule for the day: <strong>escape data that goes into a pattern, return replacement text from a callback, and check each field's boundaries with <code>fullmatch</code> before you rename anything.</strong></p>
+  <p><strong>Independent practice</strong> Write a strict <code>rename_note(note, old, new)</code>. Accept a comma-separated note of at most 80 characters. Require every entry to be exactly the old alias, a colon or slash, and two ASCII digits; if any entry fails, raise <code>ValueError</code> for the whole note. Keep the separator and digits during the replacement. Predict and then test an alias containing a plus sign, a prefixed alias, an empty field and a new name containing a literal backslash.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain which input belongs in <code>re.escape</code> and which belongs in the callback. Give an example where keeping an empty field prevents a misleading report.</strong> Save your answer to <code>submissions/lesson_051_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/re.html#re.sub"><code>re.sub</code></a> in the <code>re</code> module documentation. Find the paragraph on backreferences such as <code>\g&lt;name&gt;</code> in the replacement string, and the sentence that says what happens when the replacement is a function. Then skim <a href="https://docs.python.org/3/library/re.html#re.escape"><code>re.escape</code></a>. Pairs with Sections 1, 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-020, catalog code checks, is due <strong>Wed Mar 3, 11:59 p.m. CT</strong>. The Pack 17 lab, Meridian shelf notes, and the Pack 17 quiz are on <strong>Sat Apr 17</strong>. Pack 18 starts on Wed Mar 3 with <a href="../week_18/class_052.html">Lesson 052: field width and precision</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/re.html#re.sub">Python Standard Library · re.sub</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "051";
+  const traces = ["A\\.2\nQ:07, Q:09,XQ:08, Q/10,\nQ:07, Ax2:09,XQ:08, Q/10,\nQ\\1:07, Ax2:09,XQ\\1:08, Q\\1/10,\n'A.2:07' True\n'Ax2:09' False\n'XA.2:08' False\n'A.2/10' True\n'' False\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L051", "at": 51, "total": 147, "pack": 17, "guide": "lessons/week_17/README.md", "prev": {"short": "L050", "title": "L050 · Named groups and match positions", "path": "lessons/week_17/class_050.html"}, "next": {"short": "L052", "title": "L052 · Field width and precision", "path": "lessons/week_18/class_052.html"}, "task": {"short": "Homework HW-020", "path": "lessons/week_17/hw_020.py"}} replaced by that lesson's place in the course. */

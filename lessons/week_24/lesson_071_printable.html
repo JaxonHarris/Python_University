@@ -19,18 +19,53 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L071 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L071 · Read the failure path</h1>
-<p>Tuesday, Mar 30, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Decide where to look</h2>
-<p>A branch sends a blank count. A conversion helper fails, but the caller was responsible for rejecting blank fields. Recall the difference between a bad result and a raised exception. Today you will reconstruct the path to a failure and identify which function owns the repair.</p>
-<h2>3–9 min · Read a stack in context</h2>
-<p>Each Python function call receives a frame. The caller waits while the callee runs. The active chain is the call stack. If an exception travels back through calls, its traceback records the locations along that path. A traceback can still be inspected after the failing call has ended.</p>
-<p>At a debugger stop, <code>where</code> or <code>bt</code> shows the stack. Move up to an older caller or down toward a newer call. The name count in one frame can have a different value in another. Changing the frame you inspect does not rerun the program.</p>
-<h2>9–16 min · Extract the path</h2>
-<p>The contract says parse_row must reject a blank field with a clear row error before calling to_count. The current program passes it down. Predict the sequence of function names. The outer handler reports just the exception type and frame names.</p>
+<div>
+  <p>Python University · Pack 24 · Lesson 071 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 071: Read the failure path</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_071_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Mar 30, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 070 (finding the first wrong update), Lesson 038 (exception order and cleanup) and Lesson 030 (raising and catching exceptions). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Describe a <strong>frame</strong>, the <strong>call stack</strong> and a <strong>traceback</strong>, and how they relate.</li>
+    <li>Read the path to a failure with <code>traceback.extract_tb</code>.</li>
+    <li>Move between frames at a debugger stop with <code>where</code>, <code>up</code> and <code>down</code>, without rerunning anything.</li>
+    <li>Tell the frame where an error <strong>surfaced</strong> from the function that <strong>owns the repair</strong>.</li>
+    <li>Keep a safe diagnostic: the exception type and function names, not the whole record.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 070, what was the smallest input that revealed the tie fault, what index should it return, and which assignment went wrong first?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: decide where to look</h2>
+  <p>A branch sends a blank count. A conversion helper fails, but the <strong>caller</strong> was responsible for rejecting blank fields. Yesterday's fault produced a wrong result with no exception. Today's fault does raise one, which gives you a record of where it happened. The record shows where the error <strong>surfaced</strong>, which isn't always where the repair belongs.</p>
+  <p>Today you'll reconstruct the path to a failure and decide which function owns the fix.</p>
+  <h2>1 · Read a stack in context</h2>
+  <p>Each Python function call gets a <strong>frame</strong> that holds its local names and its current line. The caller waits while the callee runs. The chain of active frames is the <strong>call stack</strong>. When an exception travels back through calls, its <strong>traceback</strong> records the location in each frame along that path. The exception keeps that traceback in its <code>__traceback__</code> attribute, so you can still inspect it after the failing call has ended.</p>
+  <p>At a debugger stop, <code>where</code> (or <code>bt</code>) prints the stack, newest frame last. <code>up</code> moves the inspection to an <strong>older</strong> caller, and <code>down</code> moves back toward a <strong>newer</strong> call. A name such as <code>count</code> in one frame can have a different value, or not exist at all, in another. Changing the frame you inspect doesn't rerun the program and doesn't resume it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>You're stopped in <code>convert</code>, which was called by <code>parse</code>. How do you look at <code>parse</code>'s locals and then come back, without resuming?</p>
+      <span class="opt"><code>up</code>, inspect, then <code>down</code></span>
+      <span class="opt"><code>step</code>, inspect, then <code>next</code></span>
+      <span class="opt"><code>return</code>, inspect, then <code>continue</code></span>
+      
+    </div>
+    <div class="q">
+      <p>A traceback lists <code>import_rows</code>, then <code>parse</code>, then <code>convert</code>. In which function did the error arise?</p>
+      <span class="opt"><code>convert</code>, the last frame listed</span>
+      <span class="opt"><code>import_rows</code>, the first frame listed</span>
+      <span class="opt">Whichever function contains the <code>try</code> statement</span>
+      
+    </div>
+  <h2>2 · Extract the path</h2>
+  <p>The contract says <code>parse_row</code> must reject a blank field with a clear row error <strong>before</strong> calling <code>to_count</code>. The current program passes it down. Predict the sequence of function names. The outer handler reports only the exception type and the frame names.</p>
 <pre>from traceback import extract_tb
 def to_count(text):
     return int(text)
@@ -45,17 +80,116 @@ def import_one(row):
         return None
 print(import_one({"copies": "  "}))
 print(import_one({"copies": " 4 "}))</pre>
-<p>The failure path starts at import_one and continues through parse_row to to_count. The built-in int conversion adds no Python function frame here. The first call returns None after reporting the error. The second returns 4. No module frame appears in the captured traceback because import_one handles the failure itself.</p>
-<h2>16–22 min · Trace the handoff</h2>
-<p>On paper pause at the conversion. Identify the value of text there and the original row one frame up. A local inspection can explain the transformation without copying a full record into logs. Suppose another caller invokes to_count directly. Which function should enforce the row-specific rule?</p>
-<p>In Python 3.12, assign <code>tb = error.__traceback__</code> inside the handler. Then <code>pdb.post_mortem(tb)</code> can inspect the failure. The shortcut <code>pdb.pm()</code> relies on the last traceback available to the interpreter. A caught error alone need not supply that interactive history. Work with the supplied trace instead of entering a live session.</p>
-<h2>22–28 min · Move the check</h2>
-<p>Add a guard in parse_row after stripping. Raise ValueError for blank text before conversion. Predict the new frame list and contrast it with the list for nonblank text containing letters. Check that zero remains a valid count. A test that expects only None cannot tell which validation ran. Record a second observation that can.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain why the last frame identifies where execution failed while the repair may belong in an earlier frame. Give one diagnostic field to retain and one field to exclude from a shared incident report.</p>
-<p>Save your answer as <code>lesson_071_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is <code>ValueError ['import_one', 'parse_row', 'to_count']</code>, then <code>None</code>, then <code>4</code>. <code>.strip()</code> turns <code>"  "</code> into the empty string, and <code>int("")</code> raises <code>ValueError</code>. <code>extract_tb</code> turns the traceback into a list of entries, oldest first, and each entry's <code>.name</code> is its function's name. The path starts at <code>import_one</code> and runs through <code>parse_row</code> to <code>to_count</code>. The built-in <code>int</code> conversion is written in C, so it adds no Python frame of its own.</p>
+  <p>The first call prints the report and returns <code>None</code>. The second strips <code>" 4 "</code> to <code>"4"</code> and returns <code>4</code>. No module-level frame appears in the captured traceback, because the traceback starts at the frame where the exception was caught: <code>import_one</code> handled the failure itself, so the error never travelled further up.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why doesn't <code>int</code> appear in the frame list?</p>
+      <span class="opt">It's a built-in written in C, so it adds no Python function frame</span>
+      <span class="opt"><code>extract_tb</code> hides functions from the standard library</span>
+      <span class="opt"><code>int</code> succeeded, so it isn't part of the failure</span>
+      
+    </div>
+    <div class="q">
+      <p><code>import_one</code> catches the <code>ValueError</code> and returns <code>None</code>. Why would nobody see the usual traceback printout?</p>
+      <span class="opt">The error was handled, so it never reaches the top level, where Python prints unhandled tracebacks</span>
+      <span class="opt"><code>extract_tb</code> deletes the traceback after reading it</span>
+      <span class="opt"><code>ValueError</code> never produces a traceback</span>
+      
+    </div>
+  <h2>3 · Diagnose: read one value per frame</h2>
+  <p>On paper, pause at the conversion. Identify the value of <code>text</code> there, then go <code>up</code> one frame and look at the original row. You can do the same thing in code: each traceback entry links to its frame through <code>tb_frame</code>, and <code>tb_next</code> leads to the next, newer entry. The handler below prints one small observation per frame. For the row it prints only the <strong>key names</strong>, so the patron number stays out of the report.</p>
+    <div>
+      <pre># Diagnosis: walk the traceback and read one value per frame
+def to_count(text):
+    return int(text)
+def parse_row(row):
+    return to_count(row[&quot;copies&quot;].strip())
+def import_one(row):
+    try:
+        return parse_row(row)
+    except ValueError as error:
+        tb = error.__traceback__
+        while tb is not None:
+            frame = tb.tb_frame
+            name = frame.f_code.co_name
+            if name == &quot;parse_row&quot;:
+                print(name, sorted(frame.f_locals[&quot;row&quot;]))
+            elif name == &quot;to_count&quot;:
+                print(name, repr(frame.f_locals[&quot;text&quot;]))
+            else:
+                print(name)
+            tb = tb.tb_next
+import_one({&quot;copies&quot;: &quot;  &quot;, &quot;patron&quot;: &quot;P-1047&quot;})</pre>
+      <div> </div>
+      
+    </div>
+  <p>In <code>to_count</code>, <code>text</code> is already the empty string: the transformation happened one frame up, where <code>parse_row</code> stripped the field and passed the result down. That frame had all the information needed to reject the row, and the contract gave it the job. Now suppose another caller, a stock tool, calls <code>to_count</code> directly. It has no rows, so a row-specific rule doesn't belong in <code>to_count</code>. The repair goes in <code>parse_row</code>.</p>
+  <p>In Python 3.12, you could assign <code>tb = error.__traceback__</code> inside the handler and pass it to <code>pdb.post_mortem(tb)</code> to inspect the failure interactively. The shortcut <code>pdb.pm()</code> relies on the last <strong>unhandled</strong> traceback the interpreter recorded, so a caught error doesn't supply it. Work with the supplied trace instead of entering a live session.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The last frame is <code>to_count</code>, but the fix goes in <code>parse_row</code>. What evidence supports that?</p>
+      <span class="opt">The contract makes <code>parse_row</code> responsible for rejecting blank fields before it calls <code>to_count</code></span>
+      <span class="opt">The last frame in a traceback is never the one to repair</span>
+      <span class="opt"><code>to_count</code> is too short to contain a bug</span>
+      
+    </div>
+  <h2>4 · Worked example: move the check</h2>
+  <p>Add a guard in <code>parse_row</code> after stripping: raise <code>ValueError</code> for blank text <strong>before</strong> conversion. The handler now prints the frame names and the error message. Run four inputs: blank, letters, zero and a normal count. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: the guard moves to the frame that owns the rule
+from traceback import extract_tb
+def to_count(text):
+    return int(text)
+def parse_row(row):
+    text = row[&quot;copies&quot;].strip()
+    if not text:
+        raise ValueError(&quot;blank copies field&quot;)
+    return to_count(text)
+def import_one(row):
+    try:
+        return parse_row(row)
+    except ValueError as error:
+        frames = extract_tb(error.__traceback__)
+        print(&quot; &quot;, [frame.name for frame in frames], error)
+        return None
+for copies in [&quot;  &quot;, &quot; 4x &quot;, &quot; 0 &quot;, &quot; 4 &quot;]:
+    print(repr(copies), import_one({&quot;copies&quot;: copies}))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Each handled error prints its indented report before the <code>repr</code> line, because <code>import_one</code> has to finish before the outer <code>print</code> can show its result. The blank field now stops in <code>parse_row</code> with a row-level message, and the frame list ends there. Letters still reach <code>to_count</code>, and <code>int</code> reports them. Zero is a valid count: <code>if not text</code> tests the <strong>string</strong> <code>"0"</code>, which isn't empty, so <code>0</code> comes back.</p>
+  <p>Both bad inputs return <code>None</code>. A test that checks only for <code>None</code> can't tell which validation ran. Record a second observation that can, such as the last frame name or the message. Now change <code>" 0 "</code> to <code>" -2 "</code> and predict the line, then decide whether a negative count belongs to <code>parse_row</code>'s contract.</p>
+  <h2>5 · Failure paths on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After the guard, what frame list does a blank field produce?</p>
+      <span class="opt"><code>['import_one', 'parse_row']</code></span>
+      <span class="opt"><code>['import_one', 'parse_row', 'to_count']</code></span>
+      <span class="opt"><code>['parse_row']</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Term or tool</th><th>What it gives you</th><th>Watch out for</th></tr>
+    <tr><td>frame</td><td>one call's locals and current line</td><td>the same name can differ between frames</td></tr>
+    <tr><td>traceback</td><td>the path an exception took, oldest first</td><td>it starts where the error was caught</td></tr>
+    <tr><td><code>extract_tb(tb)</code></td><td>entries with <code>.name</code> and <code>.lineno</code></td><td>C functions such as <code>int</code> add no entry</td></tr>
+    <tr><td><code>where</code>, <code>up</code>, <code>down</code></td><td>the stack, and which frame you inspect</td><td>moving frames doesn't resume or rerun</td></tr>
+    <tr><td><code>post_mortem(tb)</code> / <code>pm()</code></td><td>an interactive look after the failure</td><td><code>pm()</code> needs an unhandled traceback</td></tr>
+  </table>
+  <p>The rule for the day: <strong>the last frame shows where the error surfaced. The contract decides which frame owns the repair. Report types and function names, not whole records.</strong></p>
+  <p><strong>Independent practice</strong> Add a check in <code>parse_row</code> that rejects negative counts with its own message. Predict the frame list for blank text, letters, <code>" -2 "</code> and <code>" 0 "</code>, then run them. Write one test that can tell the blank-field error from the letters error without relying on <code>None</code> alone.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain why the last frame identifies where execution failed while the repair may belong in an earlier frame. Give one diagnostic field to keep and one field to leave out of a shared incident report.</strong> Save your answer to <code>submissions/lesson_071_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3.12/library/traceback.html#traceback.extract_tb"><code>traceback.extract_tb</code></a> and the <code>FrameSummary</code> attributes just below it. Then skim the pdb entries for <code>where</code>, <code>up</code> and <code>down</code>. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-027, the first threshold crossing, is due <strong>Thu Apr 1, 11:59 p.m. CT</strong>. On Wed Mar 31, finish the pack with <a href="class_072.html">Lesson 072: measure work and allocation</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/traceback.html#traceback.extract_tb">Python 3.12 · traceback.extract_tb</a></p>
+</div>
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/traceback.html#traceback.extract_tb">Python 3.12 · traceback.extract_tb</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+
+</body></html>

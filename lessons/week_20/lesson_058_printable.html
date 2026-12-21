@@ -19,18 +19,62 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L058 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L058 · HTTP methods and resources</h1>
-<p>Thursday, Mar 11, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the catalog</h2>
-<p>A desk needs one book's title. Another desk wants to change it. Why might they use the same path with different methods? Today you will model a request, select the right operation and read the status before using the response body.</p>
-<h2>3–9 min · Map a resource</h2>
-<p>A client sends an HTTP request to a server. A URL can specify a scheme, host, port and path. Our simulation keeps only the method and path. A resource is the thing being addressed. A representation is the data sent about it. REST is an architectural style with constraints including a uniform interface, separate client and server responsibilities, stateless requests, cacheability and layers. Each request should carry the context needed to process it. The server can still store books.</p>
-<p>Use GET to retrieve a representation. POST asks a resource to process supplied content, often creating a member of a collection. PUT creates or replaces the state at a chosen target. PATCH applies a partial change. DELETE removes the association with the target. Repeating an identical PUT has the same intended effect as applying it once. Repeating a POST may create another entry.</p>
-<h2>9–17 min · Read three responses</h2>
-<p>This function simulates a read-only endpoint in memory. Predict the status, headers and body for each request.</p>
+<div>
+  <p>Python University · Pack 20 · Lesson 058 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 058: HTTP methods and resources</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_058_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Mar 11, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 057 (statement and branch coverage), Lesson 054 (HTML text and JSON exports), Lesson 016 (totals by key) and Lesson 014 (tuples and unpacking). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Name the parts of an HTTP request and response, and tell a resource from a representation.</li>
+    <li>Choose among GET, POST, PUT, PATCH and DELETE, and say which ones are idempotent.</li>
+    <li>Read a status code by its first digit, and explain 200, 201, 204, 404 and 405.</li>
+    <li>Simulate a small endpoint in memory that returns a status, headers and a body.</li>
+    <li>Check the status before you use a response body.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 057, which test set reaches both outcomes of <code>slots</code> but misses the <code>&gt;</code> mistake, and which input would you add to catch it?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: one title, two desks</h2>
+  <p>Meridian Library is planning a small catalog service. The front desk needs one book's title so that it can print a slip. The cataloging desk wants to <strong>change</strong> that title after a correction. Both desks talk about the same book, so they should use the same address, <code>/books/7</code>. What tells the service whether a desk wants to read the title or replace it?</p>
+  <p>Today you'll model a request as a <strong>method</strong> and a <strong>path</strong>, pick the right method for each job and read the <strong>status</strong> before you touch the response body. Everything runs in memory: no network, no server, no packets.</p>
+  <h2>1 · Map a resource</h2>
+  <p>On the web, a <strong>client</strong> sends an HTTP <strong>request</strong> to a <strong>server</strong>, and the server sends back a <strong>response</strong>. A URL such as <code>https://catalog.example/books/7</code> names a scheme, a host, an optional port and a <strong>path</strong>. Our simulation keeps only the method and the path.</p>
+  <p>A <strong>resource</strong> is the thing being addressed, such as book 7. A <strong>representation</strong> is the data sent about it, such as <code>{"title": "Atlas"}</code>. <strong>REST</strong> is an architectural style built on a few constraints: a uniform interface, separate client and server responsibilities, stateless requests, cacheable responses and layers. <em>Stateless</em> means that each request carries everything needed to process it. The server can still store books; it just doesn't remember a conversation between requests.</p>
+  <p>The method says what the client wants done to the resource:</p>
+  <ul>
+    <li><strong>GET</strong> retrieves a representation, and changes nothing.</li>
+    <li><strong>POST</strong> asks a resource to process the supplied content, often to create a new member of a collection such as <code>/books</code>.</li>
+    <li><strong>PUT</strong> creates or replaces the whole state at a target the client chose.</li>
+    <li><strong>PATCH</strong> applies a partial change.</li>
+    <li><strong>DELETE</strong> removes the association between the target and its current state.</li>
+  </ul>
+  <p>A method is <strong>idempotent</strong> when repeating an identical request has the same intended effect as sending it once. GET, PUT and DELETE are idempotent. POST is not: sending the same POST twice may create two entries.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>The cataloging desk knows the path <code>/books/7</code> and wants to replace the book's whole record. Which method fits?</p>
+      <span class="opt">PUT</span>
+      <span class="opt">POST</span>
+      <span class="opt">GET</span>
+      
+    </div>
+    <div class="q">
+      <p>A network error hides the reply, so a client resends the same request. Which repeat could create a second book?</p>
+      <span class="opt"><code>POST /books</code></span>
+      <span class="opt"><code>PUT /books/7</code></span>
+      <span class="opt"><code>GET /books/7</code></span>
+      
+    </div>
+  <h2>2 · Read three responses</h2>
+  <p>This function simulates a read-only endpoint in memory. It returns a tuple of three parts: a status, a dictionary of headers and a body. Predict the status, headers and body for each request.</p>
 <pre>from http import HTTPStatus
 books = {"/books/7": "Atlas"}
 def dispatch(method, path):
@@ -42,16 +86,126 @@ def dispatch(method, path):
 for request in [("GET", "/books/7"), ("GET", "/books/9"), ("PUT", "/books/7")]:
     status, headers, body = dispatch(*request)
     print(status.value, headers, body)</pre>
-<p>The existing book returns 200. The missing path returns 404. The unsupported operation on the known book returns 405 with an Allow field. No packets are sent.</p>
-<h2>17–22 min · Choose the next step</h2>
-<p>The first digit groups responses. A 1xx is informational, 2xx successful, 3xx redirection, 4xx a client error and 5xx a server error. A 201 can point to a created resource with Location. A 204 carries no content. Explain why a client should avoid decoding a 204 as JSON.</p>
-<h2>22–28 min · Trace an update</h2>
-<p>On paper draw a POST to a collection followed by a GET of the new path. Supply a 201 response, a Location and a representation for the second response. Compare retrying the creation with retrying a read. Add an assertion for the simulated Allow header.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Explain the difference between 404 and 405. Which part of the example would you inspect before displaying a title?</p>
-<p>Save your answer as <code>lesson_058_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>It prints <code>200 {} Atlas</code>, then <code>404 {} None</code>, then <code>405 {'Allow': 'GET'} None</code>. The existing book returns <strong>200 OK</strong> with its title as the body. The missing path returns <strong>404 Not Found</strong>. The PUT asks for an operation that this resource doesn't support, so it gets <strong>405 Method Not Allowed</strong>, and the <code>Allow</code> header lists the methods it does support. HTTP requires a 405 response to include <code>Allow</code>, so that the client knows what it may try instead.</p>
+  <p><code>dispatch(*request)</code> unpacks each pair into the <code>method</code> and <code>path</code> parameters, and the loop unpacks the returned tuple into three names. <code>HTTPStatus</code> members are integers with names, so <code>HTTPStatus.OK == 200</code> is <code>True</code>. The example prints <code>status.value</code> because <code>print(status)</code> shows <code>HTTPStatus.OK</code> on Python 3.9 and 3.10, but <code>200</code> on 3.11 and later. Asking for <code>.value</code> gives the same output everywhere.</p>
+  <p>The order of the checks matters. The path is checked first, so a PUT to a book that doesn't exist gets 404, not 405.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>dispatch("DELETE", "/books/7")</code> return?</p>
+      <span class="opt">405, <code>{'Allow': 'GET'}</code> and <code>None</code></span>
+      <span class="opt">404, <code>{}</code> and <code>None</code></span>
+      <span class="opt">200, <code>{}</code> and <code>'Atlas'</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>dispatch("PUT", "/books/9")</code> return?</p>
+      <span class="opt">404, because the path check comes first</span>
+      <span class="opt">405, because PUT isn't allowed</span>
+      <span class="opt">200, because PUT creates the book</span>
+      
+    </div>
+  <h2>3 · Choose the next step</h2>
+  <p>The first digit of a status code groups the responses:</p>
+  <ul>
+    <li><strong>1xx</strong> informational, such as 100 Continue,</li>
+    <li><strong>2xx</strong> success, such as 200 OK, 201 Created and 204 No Content,</li>
+    <li><strong>3xx</strong> redirection, such as 301 Moved Permanently,</li>
+    <li><strong>4xx</strong> a client error, such as 404 and 405,</li>
+    <li><strong>5xx</strong> a server error, such as 500 Internal Server Error.</li>
+  </ul>
+  <p>A client should read the status <strong>before</strong> it uses the body. <strong>201 Created</strong> means that a new resource exists, and its <code>Location</code> header can give the new resource's path. <strong>204 No Content</strong> means that the request worked and there is deliberately no body.</p>
+  <p>Here is a common bug. A client always calls <code>json.loads(body)</code> on the reply. After a successful PUT the service answers 204 with no body, and the client crashes: <code>json.loads("")</code> raises <code>json.JSONDecodeError</code>, and <code>json.loads(None)</code> raises <code>TypeError</code>. The request succeeded, but the client reports a failure. To diagnose it, print the status and the body's <code>repr</code> before decoding. The fix is to decode only when the status says there is a representation, such as 200.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>A client receives <code>204 No Content</code> after an update. What should it do with the body?</p>
+      <span class="opt">Skip decoding: there is no content to decode</span>
+      <span class="opt">Decode it with <code>json.loads</code> to read the new title</span>
+      <span class="opt">Treat 204 as an error, because there is no body</span>
+      
+    </div>
+    <div class="q">
+      <p>Which status would you expect after a POST that created <code>/books/8</code>?</p>
+      <span class="opt">201, with <code>Location: /books/8</code></span>
+      <span class="opt">200, with the path in the body</span>
+      <span class="opt">204, with no headers</span>
+      
+    </div>
+  <h2>4 · Worked example: create, read, replace and refuse</h2>
+  <p>This endpoint supports a little more: POST to the <code>/books</code> collection creates a book and returns 201 with a <code>Location</code>, GET returns a JSON representation and PUT replaces a book and returns 204. The <code>client</code> function decodes the body <strong>only</strong> for 200. Predict all eight lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: create, read, replace and refuse
+import json
+from http import HTTPStatus
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/http.html#http.HTTPStatus">Python Standard Library · HTTPStatus</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+books = {&quot;/books/7&quot;: {&quot;title&quot;: &quot;Atlas&quot;}}
+
+def dispatch(method, path, body=None):
+    if path == &quot;/books&quot; and method == &quot;POST&quot;:
+        new_path = f&quot;/books/{7 + len(books)}&quot;
+        books[new_path] = json.loads(body)
+        return HTTPStatus.CREATED, {&quot;Location&quot;: new_path}, None
+    if path not in books:
+        return HTTPStatus.NOT_FOUND, {}, None
+    if method == &quot;GET&quot;:
+        return HTTPStatus.OK, {}, json.dumps(books[path])
+    if method == &quot;PUT&quot;:
+        books[path] = json.loads(body)
+        return HTTPStatus.NO_CONTENT, {}, None
+    return HTTPStatus.METHOD_NOT_ALLOWED, {&quot;Allow&quot;: &quot;GET, PUT&quot;}, None
+
+def client(method, path, body=None):
+    status, headers, text = dispatch(method, path, body)
+    data = json.loads(text) if status == HTTPStatus.OK else None
+    print(method, path, status.value, status.phrase, headers, data)
+    return headers
+
+where = client(&quot;POST&quot;, &quot;/books&quot;, &#x27;{&quot;title&quot;: &quot;Bay&quot;}&#x27;)[&quot;Location&quot;]
+client(&quot;GET&quot;, where)
+client(&quot;POST&quot;, &quot;/books&quot;, &#x27;{&quot;title&quot;: &quot;Bay&quot;}&#x27;)
+client(&quot;PUT&quot;, where, &#x27;{&quot;title&quot;: &quot;Bay Guide&quot;}&#x27;)
+client(&quot;PUT&quot;, where, &#x27;{&quot;title&quot;: &quot;Bay Guide&quot;}&#x27;)
+client(&quot;GET&quot;, where)
+allowed = client(&quot;DELETE&quot;, &quot;/books/7&quot;)
+assert allowed == {&quot;Allow&quot;: &quot;GET, PUT&quot;}
+print(len(books), sorted(books))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The client never guesses the new path: it reads <code>Location</code> from the 201 and uses it for the GET. Resending the identical POST created a <strong>second</strong> book, <code>/books/9</code>, which is why retrying a creation needs care. Sending the identical PUT twice left the same state as sending it once, and the final GET shows it. The two 204 responses carry no body, and the client didn't try to decode one. The DELETE gets 405 with an <code>Allow</code> header, which the <code>assert</code> checks.</p>
+  <p><code>status.phrase</code> gives the standard reason phrase, such as <code>Created</code>. Now change the client so that it calls <code>json.loads(text)</code> for <strong>every</strong> response, and predict which line fails first and with which exception.</p>
+  <h2>5 · Methods and statuses on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What is the difference between 404 and 405 in today's examples?</p>
+      <span class="opt">404: the path names no resource; 405: the resource exists but doesn't support that method</span>
+      <span class="opt">404: the method is wrong; 405: the path is wrong</span>
+      <span class="opt">They mean the same thing, and 405 is just newer</span>
+      
+    </div>
+  <table>
+    <tr><th>Status or method</th><th>Meaning</th><th>What the client does next</th></tr>
+    <tr><td>GET</td><td>read a representation</td><td>safe to repeat</td></tr>
+    <tr><td>POST to a collection</td><td>create a member</td><td>a repeat may create another</td></tr>
+    <tr><td>PUT to a known path</td><td>replace the whole state</td><td>a repeat leaves the same state</td></tr>
+    <tr><td>200 OK</td><td>success with a body</td><td>decode the body</td></tr>
+    <tr><td>201 Created</td><td>a new resource exists</td><td>follow <code>Location</code></td></tr>
+    <tr><td>204 No Content</td><td>success with no body</td><td>don't decode anything</td></tr>
+    <tr><td>404 Not Found</td><td>no resource at that path</td><td>check the path</td></tr>
+    <tr><td>405 Method Not Allowed</td><td>wrong method for a real resource</td><td>read <code>Allow</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>the path names the resource and the method says what to do with it. Read the status, and the headers it promises, before you use the body.</strong></p>
+  <p><strong>Independent practice</strong> On paper, draw a POST to <code>/books</code> followed by a GET of the new path. Write the 201 response with its <code>Location</code>, and a representation for the second response. Then compare retrying the creation with retrying the read. Finally, in a scratch copy of the Section 2 listing, add an assertion that checks the <code>Allow</code> header of the 405 response, and a second one that checks that a PUT to a missing book still gets 404.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Explain the difference between 404 and 405. Which part of the response would you inspect before displaying a title, and why?</strong> Save your answer to <code>submissions/lesson_058_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the <a href="https://docs.python.org/3/library/http.html#http.HTTPStatus"><code>HTTPStatus</code></a> entry in the <code>http</code> documentation. Find the table of codes, and the <code>value</code>, <code>phrase</code> and <code>description</code> attributes. Then read the short section on <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.6">405 Method Not Allowed</a> in HTTP Semantics (RFC 9110), and find what it says about <code>Allow</code>. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-023, the read-only catalog, is due <strong>Tue Mar 16, 11:59 p.m. CT</strong>. On Fri Mar 12, continue with <a href="class_059.html">Lesson 059: JSON contracts and state</a>, where a request body must pass a contract before it changes anything.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/http.html#http.HTTPStatus">Python Standard Library · HTTPStatus</a></p>
+</div>
+
+
+</body></html>

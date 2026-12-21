@@ -19,34 +19,164 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L066 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L066 · Detecting environment drift</h1>
-<p>Tuesday, Mar 23, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Predict tomorrow’s rebuild</h2>
-<p>The library approves renderer 2.11. Next week a newer compatible build appears. If the team keeps only broad version ranges, must a fresh resolution pick the same versions? Today you will compare a reviewed selection with an observed environment and write a reproducibility decision.</p>
-<h2>3–9 min · Separate intent from evidence</h2>
-<p>A project can declare allowed dependencies in pyproject.toml. A resolver selects a compatible graph, including dependencies of dependencies. A lockfile can record resolved choices and artifact information. Some locks describe several targets using conditions. Select the applicable entries before comparing a running environment. An inventory describes what was observed.</p>
-<p>The same version label can have several files. Record target, interpreter, tool version, approved sources and artifact identifiers alongside the selection. A version comparison helps diagnose drift. It cannot prove file identity or safe behavior.</p>
-<h2>9–16 min · Compare the records</h2>
-<p>These dictionaries model one approved target after any conditions have been applied. Both map package names to exact version labels. The reporting policy asks for missing, different and unexpected entries. Predict the names in output order.</p>
+<div>
+  <p>Python University · Pack 22 · Lesson 066 · <span>30 min</span> <span>class 3 of 3</span></p>
+  <h1>Lesson 066: Detecting environment drift</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_066_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Mar 23, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 065 (version ranges and compatible builds), Lesson 015 (sets and set operations) and Lesson 009 (dictionaries and <code>.get()</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Separate declared requirements, a resolved selection (a lockfile) and an observed inventory, and say what each one is evidence of.</li>
+    <li>Compare two inventories with the union of their keys, so no name is skipped.</li>
+    <li>Report missing, different and unexpected packages, and explain why an audit of approved names alone misses additions.</li>
+    <li>Give a reason to choose between venv with pip, Poetry, uv and Conda for a given team.</li>
+    <li>Write a decision rule that holds a rebuild when anything differs, and add an independent requirement it can't miss.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 065, <code>eligible</code> returned an empty list both when 2.11 lost its <code>arm</code> file and when <code>receipts</code> required 3.x. Name the cause of each empty result.</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: tomorrow's rebuild</h2>
+  <p>The library approved renderer 2.11. Next week, a newer compatible build appears. If the team keeps only broad version ranges, must a fresh resolution pick the same versions? No: a resolver picks from whatever is available <strong>when it runs</strong>, so the same ranges can produce a different selection next week.</p>
+  <p>Today you'll compare a reviewed selection with an observed environment, report the differences, and write a reproducibility decision. As before, every record is invented.</p>
+  <h2>1 · Intent, selection and evidence</h2>
+  <p>Three kinds of record are easy to mix up:</p>
+  <ul>
+    <li><strong>Declared requirements.</strong> A project can declare the dependencies it allows, as ranges, in <code>pyproject.toml</code>. That's <strong>intent</strong>: what the project permits.</li>
+    <li><strong>A resolved selection.</strong> A resolver picks one compatible version of every package, including dependencies of dependencies. A <strong>lockfile</strong> can record those choices and information about the files. Some lockfiles describe several targets using conditions, such as "only on Windows"; select the entries that apply to your target before comparing.</li>
+    <li><strong>An observed inventory.</strong> A list of what is actually installed where a launcher runs. That's <strong>evidence</strong> about one environment at one moment.</li>
+  </ul>
+  <p>The same version label can have several files, for different platforms or rebuilt artifacts. So record the target, the interpreter, the tool version, the approved sources and the artifact identifiers, such as file hashes, alongside the selection. A version comparison helps you diagnose drift. It can't prove that two files are identical, and it can't prove that the service behaves correctly.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>pyproject.toml</code> says <code>renderer&gt;=2.10,&lt;2.12</code>. What does that record tell you?</p>
+      <span class="opt">Which versions the project allows, not which one is installed</span>
+      <span class="opt">That renderer 2.11 is installed</span>
+      <span class="opt">That every machine will get the same version</span>
+      
+    </div>
+    <div class="q">
+      <p>Two environments both report renderer 2.11. What does that prove on its own?</p>
+      <span class="opt">Only that the labels match; the files and the behavior still need checks</span>
+      <span class="opt">That the installed files are byte-for-byte identical</span>
+      <span class="opt">That the report prints correctly</span>
+      
+    </div>
+  <h2>2 · Compare the records</h2>
+  <p>These dictionaries model one approved target after any conditions have been applied. Both map package names to exact version labels. Meridian's reporting policy asks for <strong>missing</strong>, <strong>different</strong> and <strong>unexpected</strong> entries. Predict the names in output order, with the values on each line.</p>
 <pre>approved = {"catalog": "4.0", "renderer": "2.11", "font": "1.0"}
 observed = {"catalog": "4.0", "renderer": "2.10", "preview": "1.0"}
 for name in sorted(approved.keys() | observed.keys()):
     if approved.get(name) != observed.get(name):
         print(name, approved.get(name, "-"), observed.get(name, "-"))</pre>
-<p>The union includes font and preview even though each appears in only one mapping. Renderer appears once, with two values. We use None for missing lookups because every actual value is a string. Sorting keeps the report stable across insertion orders.</p>
-<h2>16–22 min · Choose a tool for a reason</h2>
-<p>venv provides isolation. pip installs Python packages and can resolve dependencies. Poetry manages Python projects and records selections in poetry.lock. uv offers project and environment workflows with uv.lock. Conda can manage a runtime and native libraries alongside Python packages. An environment.yml may specify broad requirements. Inspect its contents before claiming exact reproduction.</p>
-<p>For a Python-only team already reviewing Poetry lock changes, give one benefit of staying with its current workflow. For a second service that needs a native library, describe what evidence would justify Conda. Compare available builds, team support and the cost of maintaining separate toolchains.</p>
-<h2>22–28 min · Write the decision rule</h2>
-<p>Adapt the loop to return a list of changed names instead of printing. Compare identical mappings, empty mappings and an unexpected package. Under a strict policy, any difference holds the rebuild for review. What happens when both mappings are empty but the application must include catalog? Add that independent requirement.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A colleague copies the virtual environment folder to a different machine. Recommend a repeatable alternative. Include one check for the selected versions and one check that the service actually works.</p>
-<p>Save your answer as <code>lesson_066_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>Dictionary key views support set operations, so <code>approved.keys() | observed.keys()</code> is the <strong>union</strong>: every name in either mapping. That's why <code>font</code> and <code>preview</code> are checked even though each appears in only one mapping. <code>sorted</code> puts the names in alphabetical order, which keeps the report stable however the dictionaries were built. <code>catalog</code> matches, so it's skipped. Three lines print: <code>font 1.0 -</code>, <code>preview - 1.0</code> and <code>renderer 2.11 2.10</code>.</p>
+  <p>In the comparison, <code>.get(name)</code> with no default returns <code>None</code> for a missing name. Every real value here is a string, so <code>None</code> can't be confused with an installed version, and a missing name always counts as a difference. In the <code>print</code>, the default <code>"-"</code> makes the gap visible in the report. Renderer appears once, with both values side by side.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which entry in the output is <strong>unexpected</strong>: installed but never approved?</p>
+      <span class="opt"><code>preview</code></span>
+      <span class="opt"><code>font</code></span>
+      <span class="opt"><code>renderer</code></span>
+      
+    </div>
+    <div class="q">
+      <p>If the loop used <code>for name in sorted(approved):</code> instead, which line would disappear?</p>
+      <span class="opt"><code>preview - 1.0</code></span>
+      <span class="opt"><code>font 1.0 -</code></span>
+      <span class="opt"><code>renderer 2.11 2.10</code></span>
+      
+    </div>
+  <h2>3 · Choose a tool for a reason</h2>
+  <p>Several tools cover different parts of the job:</p>
+  <ul>
+    <li><strong>venv</strong> provides isolation: a separate place for packages.</li>
+    <li><strong>pip</strong> installs Python packages and resolves their dependencies. A fully pinned requirements list with hashes, installed with hash checking, can repeat a reviewed selection.</li>
+    <li><strong>Poetry</strong> manages Python projects and records its selections in <code>poetry.lock</code>.</li>
+    <li><strong>uv</strong> offers project and environment workflows, and records selections in <code>uv.lock</code>.</li>
+    <li><strong>Conda</strong> can manage a Python runtime and native libraries alongside Python packages. An <code>environment.yml</code> may list only broad requirements, so inspect its contents before you claim it reproduces anything exactly.</li>
+  </ul>
+  <p>Choose for a reason, not by habit. A Python-only team that already reviews Poetry lock changes gains from staying with that workflow: its reviewers already know how to read the diffs, and nothing new has to be supported. For a second service that needs a native library, Conda might be justified. The evidence would be: are approved builds of that library available for your targets, can the team support Conda, and is that worth the cost of maintaining two toolchains?</p>
+  <p>Here's the diagnosis Meridian faces. A colleague copies the <code>.venv</code> folder from a laptop to the server. It may contain absolute paths to the laptop's base Python, and compiled files built for the laptop's platform. Even if it starts, nobody can tell which reviewed selection it represents. Rebuild it on the server from the lock or pinned list instead, then check it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Why is copying a virtual environment folder to another machine a poor way to reproduce it?</p>
+      <span class="opt">It can point at the old machine's base Python and hold files built for another platform</span>
+      <span class="opt">Virtual environments can't contain more than one package</span>
+      <span class="opt">Copying deletes the lockfile</span>
+      
+    </div>
+    <div class="q">
+      <p>A Python-only team already reviews <code>poetry.lock</code> changes in every pull request. What's one benefit of staying with Poetry?</p>
+      <span class="opt">Reviewers already know how to read the lock diffs, and no new toolchain is needed</span>
+      <span class="opt">Poetry can install native C libraries that pip can't</span>
+      <span class="opt">A lockfile makes service tests unnecessary</span>
+      
+    </div>
+  <h2>4 · Worked example: a drift check that returns evidence</h2>
+  <p>A report that only prints can't feed a decision. <code>changed</code> returns the list of names that differ, and <code>hold</code> turns it into a decision: under a strict policy, <strong>any</strong> difference holds the rebuild for review. <code>hold</code> also checks an <strong>independent</strong> requirement: the approved record itself must include <code>catalog</code>. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a drift check that returns evidence
+approved = {&quot;catalog&quot;: &quot;4.0&quot;, &quot;renderer&quot;: &quot;2.11&quot;, &quot;font&quot;: &quot;1.0&quot;}
+observed = {&quot;catalog&quot;: &quot;4.0&quot;, &quot;renderer&quot;: &quot;2.10&quot;, &quot;preview&quot;: &quot;1.0&quot;}
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python Standard Library · Mapping types and dict.get</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def changed(approved, observed):
+    names = sorted(approved.keys() | observed.keys())
+    return [name for name in names if approved.get(name) != observed.get(name)]
+
+def hold(approved, observed, required=(&quot;catalog&quot;,)):
+    absent = [name for name in required if name not in approved]
+    return bool(changed(approved, observed) or absent)
+
+print(changed(approved, observed))
+print(&quot;missing:&quot;, sorted(approved.keys() - observed.keys()))
+print(&quot;unexpected:&quot;, sorted(observed.keys() - approved.keys()))
+print(&quot;identical:&quot;, changed(approved, dict(approved)), hold(approved, dict(approved)))
+print(&quot;both empty:&quot;, changed({}, {}), hold({}, {}))
+print(&quot;approved names only:&quot;, [name for name in approved
+                                if approved[name] != observed.get(name)])</pre>
+      <div> </div>
+      
+    </div>
+  <p>The set differences split the categories: <code>approved.keys() - observed.keys()</code> is what's <strong>missing</strong>, and the reverse is what's <strong>unexpected</strong>. Identical mappings produce no changes and no hold.</p>
+  <p>The <code>both empty</code> line is the trap. Two empty mappings have no differences, so <code>changed</code> alone would approve them, yet the application can't run without <code>catalog</code>. The independent requirement catches it: <code>hold</code> returns <code>True</code>. The last line shows the other trap. An audit that loops over only the approved names finds <code>renderer</code> and <code>font</code>, in the approved mapping's order, but never sees <code>preview</code>. Unexpected additions are invisible unless you include the observed names, through the union or a separate difference.</p>
+  <h2>5 · Drift on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Every version label matches the approved record. What should still happen before the service update?</p>
+      <span class="opt">Check the artifacts against the approved identifiers, and run a service test with a known result</span>
+      <span class="opt">Nothing: matching labels prove the environment is correct</span>
+      <span class="opt">Copy the environment folder to the server</span>
+      
+    </div>
+  <table>
+    <tr><th>Record</th><th>What it says</th><th>Python check today</th></tr>
+    <tr><td><code>pyproject.toml</code> ranges</td><td>what the project allows</td><td>ranges, as in Lesson 065</td></tr>
+    <tr><td>lockfile selection</td><td>what was resolved and reviewed</td><td>the <code>approved</code> mapping</td></tr>
+    <tr><td>observed inventory</td><td>what one launcher has now</td><td>the <code>observed</code> mapping</td></tr>
+    <tr><td>union of keys</td><td>every name on either side</td><td>the union of the two <code>.keys()</code> views</td></tr>
+    <tr><td>missing / unexpected</td><td>absent or extra names</td><td><code>a.keys() - b.keys()</code>, <code>b.keys() - a.keys()</code></td></tr>
+    <tr><td>independent requirement</td><td>what must exist regardless</td><td><code>"catalog" in approved</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>compare the union of names, hold the rebuild on any difference, and treat matching labels as a reason to run the service check, not a substitute for it.</strong></p>
+  <p><strong>Independent practice</strong> Change <code>changed</code> so it returns <code>(name, reason)</code> pairs, where the reason is <code>"missing"</code>, <code>"unexpected"</code> or <code>"changed"</code>, still sorted by name. Predict its result for today's records, then check it, and confirm that neither input dictionary changes. Test it with identical mappings and with one empty mapping. Finally, write one sentence on why <code>hold</code> should check <code>catalog</code> in the approved record and not only in the observed one.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A colleague copies the virtual environment folder to a different machine. Recommend a repeatable alternative. Include one check for the selected versions and one check that the service actually works.</strong> Save your answer to <code>submissions/lesson_066_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Mapping types: dict</a> in the Python standard library. Find <code>get</code> and its default, and the section on dictionary view objects, which says that key views are set-like. Pairs with Sections 2 and 4. For the tool comparison, the README links short excerpts on pip, Poetry, uv and Conda.</p>
+  <p><strong>Coming up:</strong> HW-025, shared renderer choices, is due <strong>Wed Mar 24, 11:59 p.m. CT</strong>. The Pack 22 lab, a two-branch rebuild audit, and the Pack 22 quiz are on <strong>Sat May 22</strong>. Pack 23 starts on Wed Mar 24 with <a href="../week_23/class_067.html">Lesson 067: build roles and metadata</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/stdtypes.html#mapping-types-dict">Python Standard Library · Mapping types and dict.get</a></p>
+</div>
+
+
+</body></html>

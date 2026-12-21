@@ -1,73 +1,335 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L069 · Evidence for a release</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L069 · Evidence for a release</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 23</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L069 · Evidence for a release</h1>
-<p>Friday, Mar 26, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Two files with the same name</h2>
-<p>A branch tested a wheel on Wednesday. On Thursday a colleague rebuilt it from the same tag and proposed uploading the new file. Would the old test report cover it? Today you will compare artifact bytes, trace a release claim to its source and defend a hold or a recommendation for review.</p>
-<h2>3–9 min · Identify the object under review</h2>
-<p>An artifact is the actual file produced by the build. A SHA-256 digest is a fixed-length fingerprint of its bytes. Anyone with the file can compute a digest. To check a received copy, compare the entire result with an independently trusted record for that exact artifact.</p>
-<p>Provenance describes where the artifact came from. For Meridian it includes the source revision, build workflow and output digest. A signed attestation can link a statement about that output to a verified identity. Reviewers must check the signature and whether the identity, workflow and source satisfy policy. A valid signature on an unrelated file cannot establish approval for this one.</p>
-<h2>9–16 min · Find the untested rebuild</h2>
-<p>Use two tiny byte strings in place of files. The trusted test log in this exercise belongs to the first byte string. Predict the effect of adding one newline. Here both candidate labels refer to the same fictional release number.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 23 · Lesson 069 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 069: Evidence for a release</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_069_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Fri Mar 26, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 068 (inspecting a wheel), Lesson 037 (Unicode and UTF-8 budgets) and Lesson 035 (repeatable tests). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Say what a <strong>SHA-256 digest</strong> identifies, and what it can't tell you.</li>
+    <li>Compare a received file's digest with a <strong>trusted record</strong> for that exact artifact.</li>
+    <li>Explain how <strong>provenance</strong> and a signed <strong>attestation</strong> connect an artifact to a source and a build.</li>
+    <li>Separate the <strong>evidence</strong> for a release from the <strong>authority</strong> to distribute it.</li>
+    <li>Report every failed check by name, instead of stopping at the first one.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;3\\.13|13|requires-python|minimum|newer|python version&quot;, &quot;true&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 068, the tags of <code>notice-1.3-py3-none-any.whl</code> were accepted, yet the worked example still rejected the file. Why? And what does <code>"3.9" &gt;= "3.12"</code> return?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> Its tags were accepted, but its <strong><code>Requires-Python</code> minimum is 3.13</strong> while the receiver runs 3.12, so <code>running &gt;= minimum</code> was <code>False</code>. The string comparison <code>"3.9" &gt;= "3.12"</code> returns <strong><code>True</code></strong>, which is wrong, because strings compare character by character. Integer pairs such as <code>(3, 9) &gt;= (3, 12)</code> give the right answer.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: two files with the same name</h2>
+  <p>A branch tested a wheel on Wednesday. On Thursday a colleague rebuilt it from the same tag and proposed uploading the new file. It has the same project name, the same version and the same tags. Would Wednesday's test report cover it? Not automatically. The report covers the bytes that were tested, and nobody has shown yet that Thursday's file holds the same bytes.</p>
+  <p>Today you'll compare artifact bytes, trace a release claim back to its source, and defend a hold or a recommendation for review. Everything stays on paper or in small byte strings. You won't sign, upload or publish anything.</p>
+  <h2>1 · Identify the object under review</h2>
+  <p>An <strong>artifact</strong> is the actual file produced by the build. A <strong>SHA-256 digest</strong> is a fixed-length fingerprint of its bytes: change a single byte and the digest changes completely. Anyone with the file can compute a digest, so a digest on its own proves nothing about who made the file. To check a received copy, compare the <strong>entire</strong> digest with an independently trusted record for that exact artifact, such as the digest written into the test log when the file was tested.</p>
+  <p><strong>Provenance</strong> describes where the artifact came from. For Meridian it includes the source revision, the build workflow and the output digest. A signed <strong>attestation</strong> can link a statement about that output to a verified identity. A reviewer still has to check two things: that the signature is valid, and that the identity, workflow and source satisfy Meridian's policy. A valid signature on an unrelated file can't establish approval for this one.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>Thursday's rebuild has the same name, version and tags as Wednesday's tested wheel. What would show that the test report covers it?</p>
+      <span class="opt" data-correct="1">Its full SHA-256 digest equals the digest recorded for the tested file</span>
+      <span class="opt">Its filename matches the tested filename</span>
+      <span class="opt">Its version number matches the release tag</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>An attacker could compute a SHA-256 digest for any file. What does a signed attestation add?</p>
+      <span class="opt" data-correct="1">It links a statement about that digest to a verified identity and build, which a reviewer checks against policy</span>
+      <span class="opt">It makes the digest shorter and easier to compare</span>
+      <span class="opt">It proves the code inside the file is correct</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Find the untested rebuild</h2>
+  <p>Use two tiny byte strings in place of files. The trusted test log in this exercise belongs to the first byte string. Predict the effect of adding one newline. Here both candidate labels refer to the same fictional release number.</p>
 <pre>from hashlib import sha256
 tested = b"notice 1.2"
 recorded = sha256(tested).hexdigest()
 for label, blob in [("copy", tested), ("rebuild", tested + b"\n")]:
     observed = sha256(blob).hexdigest()
     print(label, observed == recorded, len(observed))</pre>
-<p>The copy matches and the rebuild differs. Both hexadecimal outputs have 64 characters. The digest alone cannot tell you who made a change, why it happened or whether the software is correct. The operation above compares bytes using hashes. It performs no signature verification.</p>
-<h2>16–22 min · Trace the release decision</h2>
-<p>On paper follow a frontend calling Hatchling, a test job inspecting the produced wheel and a trusted workflow signing a statement for that file. A release lead checks the expected identity, source revision, digest, manifest, tests and destination. An uploader such as Twine would transfer approved distributions to a selected index. Treat every upload as a paper step.</p>
-<p>Meridian authorizes an internal index only. If a configuration selects a public destination, stop even if the artifact matches. A public release would need separate rights review, approval and destination checks. Never insert credentials into a report.</p>
-<h2>22–28 min · Separate evidence from authority</h2>
-<p>Draft a function that takes three Boolean inputs for matching bytes, verified provenance and passing tests. Return the names of every failed check. Test an unverified rebuild and a copy with a failed test. Add a fourth flag for the approved destination and keep the previous tests meaningful. Assume the flags come from separate reviewers.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write a two-sentence update to the release lead about Thursday’s rebuild. Include what can be concluded from the comparison, the next piece of evidence needed and who may authorize distribution.</p>
-<p>Save your answer as <code>lesson_069_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/hashlib.html#usage">Python Standard Library · hashlib usage</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
+  <p>The output is <code>copy True 64</code> and <code>rebuild False 64</code>. <code>sha256(...)</code> takes <strong>bytes</strong>, which is why the literals start with <code>b</code>, and <code>.hexdigest()</code> returns the digest as a string of hexadecimal characters. SHA-256 produces 256 bits, and each hexadecimal character carries 4 of them, so every digest has 64 characters no matter how big the input is. The copy holds identical bytes, so its digest equals the recorded one. The rebuild differs by a single newline at the end, and its digest is completely different.</p>
+  <p>The digest alone can't tell you who made the change, why it happened or whether the software is correct. The loop compares bytes using hashes. It performs no signature verification, and it has no idea whether the newline matters to anyone. All it settles is that the rebuild is <strong>not</strong> the file that was tested.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What is <code>len(sha256(b"").hexdigest())</code>?</p>
+      <span class="opt" data-correct="1"><code>64</code></span>
+      <span class="opt"><code>0</code></span>
+      <span class="opt"><code>32</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>The rebuild's digest differs from the recorded one. What can you conclude?</p>
+      <span class="opt" data-correct="1">The bytes differ from the tested file, so the earlier test report doesn't cover it</span>
+      <span class="opt">The rebuild contains a bug</span>
+      <span class="opt">Someone tampered with the rebuild on purpose</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose: a log keyed by name</h2>
+  <p>A helpful teammate keeps the test log as a dictionary from filename to recorded digest. When the rebuild arrives, they look up its name, find it, and mark it as tested. Run the same check, then compare the bytes as well.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Diagnosis: the log is keyed by name, but the review is about bytes
+from hashlib import sha256
+tested_log = {"meridian_notice-1.2-py3-none-any.whl": sha256(b"notice 1.2").hexdigest()}
+name = "meridian_notice-1.2-py3-none-any.whl"
+rebuild = b"notice 1.2\n"
+print(name in tested_log)
+print(sha256(rebuild).hexdigest() == tested_log[name])
+print(tested_log[name][:12], sha256(rebuild).hexdigest()[:12])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The name check says <code>True</code>, because the rebuild carries the same name. The byte check says <code>False</code>. The last line shows the first 12 characters of each digest only so you can see they differ: a real comparison always uses the whole string. The teammate's mistake was to answer a question about <strong>bytes</strong> with a fact about <strong>names</strong>. The repair is to look up the name and then compare the full digest of the candidate's bytes with the recorded one.</p>
+  <p>Now trace the release path on paper. A frontend calls Hatchling. A test job inspects the produced wheel and records its digest. A trusted workflow signs a statement about that file. A release lead checks the expected identity, source revision, digest, manifest, tests and destination. An uploader such as Twine would then transfer the approved distributions to a selected index. Treat every upload as a paper step.</p>
+  <p>Meridian authorizes an <strong>internal index</strong> only. If a configuration selects a public destination, stop, even if the artifact matches. A public release would need a separate rights review, a separate approval and its own destination checks. Never paste credentials into a report.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>The name lookup succeeds but the digests differ. What should the review record?</p>
+      <span class="opt" data-correct="1">A hold: these bytes weren't tested, so they need fresh tests and provenance</span>
+      <span class="opt">A pass, because the log already contains this filename</span>
+      <span class="opt">A pass, because only a newline changed</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>The artifact matches its tested digest, but the upload configuration points to a public index. What follows?</p>
+      <span class="opt" data-correct="1">Stop the upload: the destination isn't approved, and only the release lead can authorize a change of scope</span>
+      <span class="opt">Upload it, because the bytes are verified</span>
+      <span class="opt">Remove the credentials from the configuration and upload anyway</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: name every failed check</h2>
+  <p>Each reviewer reports one flag: matching bytes, verified provenance, passing tests and an approved destination. Assume the flags come from separate reviewers. The function below returns the <strong>names</strong> of every failed check, so a rebuild with two problems reports both. It accepts only the value <code>True</code>: a missing flag or a stray <code>1</code> counts as a failure. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox2">
+      <textarea spellcheck="false"># Worked example: name every failed check
+def failed_checks(evidence):
+    required = ["bytes", "provenance", "tests", "destination"]
+    return [check for check in required if evidence.get(check) is not True]
+
+copy = {"bytes": True, "provenance": True, "tests": True, "destination": True}
+cases = {
+    "copy": copy,
+    "rebuild": dict(copy, bytes=False, provenance=False),
+    "failed test": dict(copy, tests=False),
+    "public index": dict(copy, destination=False),
+    "half filled": {"bytes": True, "tests": 1},
 }
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_069_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+for label, evidence in cases.items():
+    print(label, failed_checks(evidence) or "ready for the release lead")</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>dict(copy, bytes=False, provenance=False)</code> makes a new dictionary from <code>copy</code> with two values replaced, so <code>copy</code> itself never changes. An empty list is falsy, so <code>or</code> prints the message only when nothing failed. The rebuild fails on bytes and provenance together, and a report that stopped at the first failure would hide the second. The <code>half filled</code> case is the trap: <code>.get()</code> returns <code>None</code> for the missing keys, and <code>1 is not True</code> is <code>True</code>, so <code>1</code> doesn't count as a pass. A reviewer who meant "yes" should record <code>True</code>.</p>
+  <p>Notice the wording of the success message. Even a clean result means <strong>ready for the release lead</strong>, not "approved". The checks collect evidence. Authority to distribute stays with the person who owns the decision. Now add a fifth flag, <code>license</code>, to <code>required</code>, and predict which of the five cases change.</p>
+  <h2>5 · Release evidence on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p><code>failed_checks</code> returns an empty list for a candidate. What has that established?</p>
+      <span class="opt" data-correct="1">The four recorded checks passed, so the candidate can go to the release lead for a decision</span>
+      <span class="opt">The candidate is approved for public release</span>
+      <span class="opt">The software inside is free of bugs</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Evidence</th><th>Who provides it</th><th>What it settles</th></tr>
+    <tr><td>SHA-256 digest of the candidate</td><td>anyone with the file</td><td>which bytes are under review</td></tr>
+    <tr><td>recorded digest in the test log</td><td>the test job</td><td>which bytes were tested</td></tr>
+    <tr><td>signed attestation</td><td>a trusted build workflow</td><td>which identity, source and workflow produced the file</td></tr>
+    <tr><td>test results</td><td>the test reviewer</td><td>whether the tested file behaved as expected</td></tr>
+    <tr><td>approved destination</td><td>the release lead</td><td>where the file may go</td></tr>
+  </table>
+  <p>The rule for the day: <strong>compare the whole digest with a trusted record for those exact bytes, report every failed check by name, and leave the decision to distribute with the person who owns it.</strong></p>
+  <p><strong>Independent practice</strong> Write a function that takes three Boolean inputs for matching bytes, verified provenance and passing tests, and returns the names of every failed check. Test an unverified rebuild and a copy with a failed test. Then add a fourth flag for the approved destination, and keep the earlier tests meaningful by passing <code>True</code> for it. Explain in one sentence why a passing result is a recommendation for review, not an approval.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two sentences: <strong>Write an update to the release lead about Thursday's rebuild. Include what the comparison lets you conclude, the next piece of evidence you need, and who may authorize distribution.</strong> Save your answer to <code>submissions/lesson_069_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the <a href="https://docs.python.org/3/library/hashlib.html#usage">hashlib usage</a> section of the standard library. Find <code>update()</code>, <code>digest()</code> and <code>hexdigest()</code>, and note what <code>update()</code> does when called twice. Then skim <a href="https://docs.pypi.org/attestations/">PyPI digital attestations</a> for what an attestation binds together. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-026, the notice metadata review, is due <strong>Mon Mar 29, 11:59 p.m. CT</strong>. The Pack 23 lab, Meridian release evidence, and the Pack 23 quiz are on <strong>Sat May 29</strong>. Pack 24 starts on Mon Mar 29 with <a href="../week_24/class_070.html">Lesson 070: find the first wrong update</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/hashlib.html#usage">Python Standard Library · hashlib usage</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "069";
+  const traces = ["True\nFalse\n12f301dbc3ae 9c486863e0e7\n", "copy ready for the release lead\nrebuild ['bytes', 'provenance']\nfailed test ['tests']\npublic index ['destination']\nhalf filled ['provenance', 'tests', 'destination']\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L069", "at": 69, "total": 147, "pack": 23, "guide": "lessons/week_23/README.md", "prev": {"short": "L068", "title": "L068 · Inspecting a wheel", "path": "lessons/week_23/class_068.html"}, "next": {"short": "L070", "title": "L070 · Find the first wrong update", "path": "lessons/week_24/class_070.html"}, "task": {"short": "Week 14 lab", "path": "lessons/week_14/lab_week_14.py"}} replaced by that lesson's place in the course. */

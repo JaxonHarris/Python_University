@@ -6,6 +6,10 @@ Meridian Library must reproduce a catalog service at two branches. Bring tuple c
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Fri Mar 19 | [L064 · Which interpreter runs the report?](class_064.html) | [Print](lesson_064_printable.html) | [How venvs work](https://docs.python.org/3/library/venv.html#how-venvs-work) |
@@ -22,6 +26,6 @@ A dependency range expresses what a component permits. A build must also fit the
 |---|---|---|
 | Wed Mar 24 by 11:59 p.m. CT | [HW-025 · Shared renderer choices](hw_025.py) | 30 minutes, open-book |
 | Sat May 22 | [Lab · Two-branch rebuild audit](lab_week_22.py) | Flexible 60–90 minutes, open-book |
-| Sat May 22 after the lab | [Quiz · 10 questions](quiz_week_22.md) | 30 minutes, timed, closed-book |
+| Sat May 22 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_22.html) ([paper copy](quiz_week_22.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Recall the difference between declared requirements, selected releases and observed installations before the lab. Use the [12-card deck](flashcards_week_22.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

@@ -19,18 +19,65 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L061 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L061 · Branches and release history</h1>
-<p>Tuesday, Mar 16, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a shared change</h2>
-<p>Meridian Library has a stable catalog and an unfinished search feature. Both teams edit the display label. How could you find out which change introduced a bad label? Today you will draw commit histories on paper and choose an integration strategy. Leave your real repository untouched.</p>
-<h2>3–9 min · Select a branch strategy</h2>
-<p>A commit identifies a snapshot and records its parent or parents. A branch points to a tip. Draw A followed by B on main. From A draw C followed by D on feature. A merge that joins these diverged histories records a new commit M with parents B and D. If main had stayed at A, a fast-forward could simply advance its pointer to D.</p>
-<p>Trunk-based teams integrate small changes frequently and need fast checks. Short feature branches offer review space. A long-lived branch can protect an older release but accumulates differences that complicate later integration. A feature flag can keep integrated code dormant until launch. Test both flag settings and assign someone to remove the flag.</p>
-<h2>9–16 min · Locate review hotspots</h2>
-<p>The example tracks changed paths on each side since A. Predict which paths deserve joint review and which changed only on the feature.</p>
+<div>
+  <p>Python University · Pack 21 · Lesson 061 · <span>30 min</span> <span>class 1 of 3</span></p>
+  <h1>Lesson 061: Branches and release history</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_061_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Tue Mar 16, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 060 (log records and handlers), Lesson 015 (sets and set operations) and Lesson 009 (dictionaries and tuples as values). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Draw a commit history as snapshots that point to their parents, with branch names that point to tips.</li>
+    <li>Tell a merge commit, a fast-forward, a rebase and a cherry-pick apart, and say which ones create new commit identities.</li>
+    <li>Use set operations to find the files that both sides changed, and explain why that overlap is only a starting point for review.</li>
+    <li>Compare trunk-based work, short feature branches, long-lived branches and feature flags.</li>
+    <li>Plan a backport whose fix depends on an earlier helper.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 060, why can an <code>INFO</code> event pass the logger and still be absent from the stream? Name one field to include in a routine log and one to leave out.</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: two teams, one label</h2>
+  <p>Meridian Library has a stable catalog and an unfinished search feature. The stable team and the search team have both edited the code that builds the display label, and now a label prints wrong. How could you find out which change introduced it?</p>
+  <p>You need a picture of the history: which commits exist, which ones came before which, and where each branch stands. Today you'll draw commit histories on paper, use Python sets to find the files both teams touched, and choose an integration strategy for a release. Leave your real repository untouched; everything today is paper and synthetic data.</p>
+  <h2>1 · Commits, parents and branch tips</h2>
+  <p>A <strong>commit</strong> identifies a snapshot of the project and records its <strong>parent</strong> or parents: the commit or commits it was built on. A <strong>branch</strong> is just a name that points to one commit, its <strong>tip</strong>. When you commit on a branch, the new commit's parent is the old tip, and the name moves forward.</p>
+  <p>Draw this on paper:</p>
+  <ul>
+    <li><code>A</code> followed by <code>B</code> on <code>main</code>.</li>
+    <li>From <code>A</code>, draw <code>C</code> followed by <code>D</code> on <code>feature</code>.</li>
+  </ul>
+  <p>The two histories have <strong>diverged</strong>: each side has a commit the other lacks. A <strong>merge</strong> that joins them records a new commit <code>M</code> with <strong>two</strong> parents, <code>B</code> and <code>D</code>. Nothing already in the history changes; <code>M</code> is added on top. If <code>main</code> had stayed at <code>A</code>, there would be nothing to join: a <strong>fast-forward</strong> could simply move the <code>main</code> name forward to <code>D</code>, and no new commit would be needed.</p>
+  <p>How often you integrate is a team choice:</p>
+  <ul>
+    <li><strong>Trunk-based</strong> teams integrate small changes into the main line frequently. That needs fast, reliable checks.</li>
+    <li><strong>Short feature branches</strong> give a change a little review space before it joins the main line.</li>
+    <li>A <strong>long-lived branch</strong> can protect an older release, but the differences pile up, and each later integration gets harder.</li>
+    <li>A <strong>feature flag</strong> lets integrated code stay dormant until launch. Test the code with the flag both on and off, and assign someone to remove the flag once it has done its job.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>main</code> went <code>A → B</code> and <code>feature</code> went <code>A → C → D</code>. How many parents does the merge commit <code>M</code> record?</p>
+      <span class="opt">Two: <code>B</code> and <code>D</code></span>
+      <span class="opt">One: <code>D</code></span>
+      <span class="opt">Four: <code>A</code>, <code>B</code>, <code>C</code> and <code>D</code></span>
+      
+    </div>
+    <div class="q">
+      <p><code>main</code> is still at <code>A</code> when <code>feature</code> reaches <code>D</code>. What can a fast-forward do?</p>
+      <span class="opt">Move the <code>main</code> name to <code>D</code>, with no new commit</span>
+      <span class="opt">Create a merge commit with parents <code>A</code> and <code>D</code></span>
+      <span class="opt">Copy <code>C</code> and <code>D</code> into new commits on <code>main</code></span>
+      
+    </div>
+  <h2>2 · Locate review hotspots</h2>
+  <p>The example tracks the paths that changed on each side since <code>A</code>. Predict which paths deserve joint review, which ones changed only on the feature, and what the last line shows.</p>
 <pre>main = {"labels.py", "hours.py"}
 feature = {"labels.py", "search.py"}
 print(sorted(main &amp; feature))
@@ -38,16 +85,104 @@ print(sorted(feature.difference(main)))
 parents = {"A": (), "B": ("A",), "C": ("A",), "D": ("C",)}
 parents["M"] = ("B", "D")
 print(parents["M"])</pre>
-<p>The intersection flags labels.py. Different lines in that file might merge cleanly. Separate files can also interact badly. Compare both intended behaviors, resolve incompatible edits and run tests for both before accepting the result.</p>
-<h2>16–22 min · Redraw the history</h2>
-<p>On a second sheet replay private C and D on B. Label the results C2 and D2. This rebase gives the replayed commits new identities. Coordinate before rewriting history others use. Cherry-picking instead applies a selected change to a target branch. Verify its dependencies before taking a single fix to a maintenance release.</p>
-<h2>22–28 min · Plan a release</h2>
-<p>A fix in D depends on C's helper. The stable release needs the fix but cannot ship the new search screen. Propose a backport and a regression test. Mark the reviewed release commit with a version tag on paper. Record the earlier tag, artifact and data compatibility checks needed for rollback.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>When would you prefer a merge over replaying shared commits? Explain why a clean merge still needs behavior tests.</p>
-<p>Save your answer as <code>lesson_061_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The intersection, <code>main &amp; feature</code>, keeps the paths in <strong>both</strong> sets, so the first line is <code>['labels.py']</code>. The difference keeps the paths in <code>feature</code> that are not in <code>main</code>, so the second line is <code>['search.py']</code>. <code>sorted</code> turns each set into a list in a fixed order, because sets themselves promise no order. The <code>parents</code> dictionary is the drawing on your paper: each commit maps to a tuple of its parents, <code>A</code> has none, and adding <code>M</code> with <code>("B", "D")</code> records the merge. The last line prints <code>('B', 'D')</code>.</p>
+  <p>The intersection flags <code>labels.py</code> as the hotspot, but it doesn't prove a conflict. Edits to different lines of that file might merge cleanly. Separate files can also interact badly: a change to <code>hours.py</code> could break an assumption the search code makes. Compare what both sides <strong>intended</strong> the label to do, resolve edits that can't both be true, and run the tests for both behaviors before you accept the result.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What would <code>sorted(main.difference(feature))</code> print?</p>
+      <span class="opt"><code>['hours.py']</code></span>
+      <span class="opt"><code>['search.py']</code></span>
+      <span class="opt"><code>['hours.py', 'search.py']</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Git merges <code>labels.py</code> with no conflict markers. What does that tell you about the label?</p>
+      <span class="opt">Only that the text combined; you still need tests for both intended behaviors</span>
+      <span class="opt">That the label is correct, because Git checked it</span>
+      <span class="opt">That only one side really changed the file</span>
+      
+    </div>
+  <h2>3 · Redraw the history</h2>
+  <p>On a second sheet, <strong>replay</strong> the private commits <code>C</code> and <code>D</code> on top of <code>B</code>. Label the results <code>C2</code> and <code>D2</code>: <code>C2</code>'s parent is <code>B</code>, and <code>D2</code>'s parent is <code>C2</code>. This is a <strong>rebase</strong>. The changes are the same, but the replayed commits have different parents, so they are <strong>new commits with new identities</strong>. The originals, <code>C</code> and <code>D</code>, still exist for anyone who already has them. That's why you coordinate before rewriting history that other people use: their work is still built on <code>D</code>, not <code>D2</code>.</p>
+  <p>A <strong>cherry-pick</strong> is narrower: it applies the change from one selected commit to a target branch, as a new commit. That's tempting for taking a single fix to a maintenance release. But a change can depend on earlier commits. Check its dependencies before you pick it.</p>
+  <p>Here is the diagnosis Meridian faces. <code>D</code> fixes a routing error, but it calls a helper that <code>C</code> added. Cherry-pick only <code>D</code> onto <code>B</code>, and the patch may well apply cleanly, because <code>D</code> doesn't edit the lines where the helper lives. The stable release then fails when it runs, because the helper isn't there. Applying text cleanly cannot establish that the code works.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After you rebase <code>C</code> and <code>D</code> onto <code>B</code>, what is true of <code>C2</code> and <code>D2</code>?</p>
+      <span class="opt">They are new commits with new identities; <code>C</code> and <code>D</code> are unchanged</span>
+      <span class="opt">They are <code>C</code> and <code>D</code> with their parents edited in place</span>
+      <span class="opt">They replace <code>B</code> on <code>main</code></span>
+      
+    </div>
+    <div class="q">
+      <p>You cherry-pick <code>D</code> alone onto <code>B</code>, and it applies without conflicts. Why might the release still fail?</p>
+      <span class="opt"><code>D</code> calls a helper from <code>C</code>, which <code>B</code> doesn't have</span>
+      <span class="opt">Cherry-picks always drop the last line of a change</span>
+      <span class="opt">A cherry-pick can't be tested</span>
+      
+    </div>
+  <h2>4 · Worked example: what does the fix bring along?</h2>
+  <p>The same <code>parents</code> drawing can answer release questions. <code>ancestors</code> collects a commit and everything it was built on, by following parent links until there are none left. Predict all six lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: follow parent links to plan a backport
+parents = {&quot;A&quot;: (), &quot;B&quot;: (&quot;A&quot;,), &quot;C&quot;: (&quot;A&quot;,), &quot;D&quot;: (&quot;C&quot;,)}
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python Standard Library · Set operations</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+def ancestors(commit):
+    seen = set()
+    todo = [commit]
+    while todo:
+        current = todo.pop()
+        if current not in seen:
+            seen.add(current)
+            todo.extend(parents[current])
+    return seen
+
+print(&quot;D needs&quot;, sorted(ancestors(&quot;D&quot;)))
+print(&quot;common&quot;, sorted(ancestors(&quot;B&quot;) &amp; ancestors(&quot;D&quot;)))
+print(&quot;missing on main&quot;, sorted(ancestors(&quot;D&quot;) - ancestors(&quot;B&quot;)))
+
+parents[&quot;C2&quot;] = (&quot;B&quot;,)
+parents[&quot;D2&quot;] = (&quot;C2&quot;,)
+print(&quot;D2 needs&quot;, sorted(ancestors(&quot;D2&quot;)))
+print(&quot;D unchanged&quot;, parents[&quot;D&quot;])
+
+parents[&quot;F&quot;] = (&quot;B&quot;,)
+print(&quot;F includes C?&quot;, &quot;C&quot; in ancestors(&quot;F&quot;))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The intersection of the two ancestor sets is <code>['A']</code>: that's the common starting point the merge in Section 1 joined from. The difference, <code>['C', 'D']</code>, lists what <code>main</code> would receive from a full merge, including <code>C</code>'s unfinished search screen. The rebase adds <code>C2</code> and <code>D2</code> as new entries, and <code>D</code> is still there with its old parent. <code>F</code> stands for a cherry-pick of <code>D</code> onto <code>B</code>: a new commit whose history doesn't contain <code>C</code>, which is exactly why the helper is missing.</p>
+  <p>Now plan the release. The stable release needs <code>D</code>'s fix but must not ship the new search screen. Propose a backport: extract the helper into its own reviewed change on a branch from <code>B</code>, then apply the fix, and add a regression test for the old failing route. On paper, mark the reviewed release commit with a version tag. Then record the earlier tag, its artifact and the data-compatibility check you would need if you had to roll back.</p>
+  <h2>5 · Integration on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which of these creates a commit with two parents?</p>
+      <span class="opt">A merge of diverged histories</span>
+      <span class="opt">A fast-forward</span>
+      <span class="opt">A cherry-pick</span>
+      
+    </div>
+  <table>
+    <tr><th>Operation</th><th>What it adds</th><th>Identities of existing commits</th></tr>
+    <tr><td>merge (diverged)</td><td>one new commit with two parents</td><td>unchanged</td></tr>
+    <tr><td>fast-forward</td><td>nothing; the branch name moves</td><td>unchanged</td></tr>
+    <tr><td>rebase</td><td>new copies (<code>C2</code>, <code>D2</code>) with new parents</td><td>originals unchanged, but no longer on the branch</td></tr>
+    <tr><td>cherry-pick</td><td>one new commit carrying one change</td><td>unchanged</td></tr>
+    <tr><td><code>a &amp; b</code>, <code>a - b</code></td><td>the paths both sides changed, the paths only <code>a</code> changed</td><td>review starting points, not verdicts</td></tr>
+  </table>
+  <p>The rule for the day: <strong>a merge adds history, and a rebase or cherry-pick makes new commits. Whichever you choose, check what a change depends on, and let behavior tests, not a clean merge, decide that it works.</strong></p>
+  <p><strong>Independent practice</strong> Add a commit <code>E</code> on <code>main</code> after <code>B</code> that edits <code>hours.py</code>, and add <code>E</code> to the drawing. Predict the new <code>ancestors("E") &amp; ancestors("D")</code>, then check it. Write a function <code>hotspots(main, feature)</code> that returns the sorted paths both sides changed and doesn't change either input set. Test it with disjoint sets and with an empty set. Finally, explain in one sentence why a feature flag would let the search team integrate <code>C</code> daily without shipping the screen.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>When would you prefer a merge over replaying shared commits? Explain why a clean merge still needs behavior tests.</strong> Save your answer to <code>submissions/lesson_061_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Set types: set and frozenset</a> in the Python standard library. Find the operator form and the method form of intersection and difference, and the note on which form accepts any iterable. Pairs with Sections 2 and 4. For history operations, skim the Git references for <a href="https://git-scm.com/docs/git-merge">merge</a>, <a href="https://git-scm.com/docs/git-rebase">rebase</a> and <a href="https://git-scm.com/docs/git-cherry-pick">cherry-pick</a>.</p>
+  <p><strong>Coming up:</strong> HW-024, the backport review, is due <strong>Fri Mar 19, 11:59 p.m. CT</strong>; its <code>shared_paths</code> builds on today's intersection. On Wed Mar 17, continue with <a href="class_062.html">Lesson 062: risk and decision records</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset">Python Standard Library · Set operations</a></p>
+</div>
+
+
+</body></html>

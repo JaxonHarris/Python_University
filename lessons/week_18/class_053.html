@@ -1,30 +1,116 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L053 · Mappings and dollar templates</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L053 · Mappings and dollar templates</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 18</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L053 · Mappings and dollar templates</h1>
-<p>Thursday, Mar 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a missing field</h2>
-<p>A preview card has a title and no shelf yet. A final card needs both. What should the clerk see in each case? Today you will choose between strict formatting and a preview that keeps missing information visible.</p>
-<h2>3–8 min · Compare the layouts</h2>
-<p>With <code>"{title}".format(title="Map")</code> the keyword supplies a named field. Passing <code>**record</code> supplies keywords from a dictionary. With <code>format_map(record)</code> Python uses the supplied mapping directly. A dictionary subclass can define <code>__missing__</code> to provide a fallback on lookup. A dollar template uses another grammar. Write <code>$title</code> for a field, <code>${title}s</code> to separate the name from a suffix and <code>$$</code> for one literal dollar sign. Keep the layout under your control.</p>
-<h2>8–17 min · Trace three lookups</h2>
-<p>Predict which lines display a placeholder, which display a fallback and which trigger an exception. Compare the mapping used at each step.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 18 · Lesson 053 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 053: Mappings and dollar templates</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_053_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Mar 4, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 052 (field width and precision), Lesson 016 (dictionaries keyed by name), Lesson 028 (inheritance and overriding) and Lesson 030 (raising and catching exceptions). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Fill named fields with <code>str.format</code>, with <code>**record</code> and with <code>format_map</code>, and say which mapping each one reads.</li>
+    <li>Write a <code>dict</code> subclass with <code>__missing__</code> that supplies a visible fallback.</li>
+    <li>Write <code>$title</code>, <code>${title}s</code> and <code>$$</code> in a <code>string.Template</code>.</li>
+    <li>Choose between <code>substitute</code> and <code>safe_substitute</code> for a final card and a preview.</li>
+    <li>Explain why a successful preview can't prove that a card is complete.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;repr|!r|quote&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 052, which f-string output revealed the trailing space in the title <code>"Map "</code>, and how did it show it?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The <strong><code>!r</code> conversion</strong>, as in <code>f"{title!r}"</code>. It inserts the <code>repr</code>, so the title appears in quotes as <code>'Map '</code> and the trailing space is visible before the closing quote. A left-aligned or centered column hides it in the padding.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: preview or final card?</h2>
+  <p>Meridian prints a card for each new book: a title and the shelf where it lives. A <strong>preview</strong> card goes to a clerk while the record is still being entered, and a <strong>final</strong> card goes on the shelf. A new record has a title and no shelf yet.</p>
+  <p>What should the clerk see in each case? On the preview, a missing shelf should be <strong>visible</strong>, so the clerk knows what to finish. On the final card, a missing shelf must <strong>stop</strong> the printing: a card that says <code>Map at</code> with nothing after it is worse than no card. Today you'll choose between strict formatting and a preview that keeps missing information in plain sight.</p>
+  <h2>1 · Compare the layouts</h2>
+  <p>A layout is a fixed string with named fields; the values come from a record. Python offers several ways to fill it, and they don't all look up names the same way.</p>
+  <ul>
+    <li><code>"{title}".format(title="Map")</code> supplies a named field as a keyword argument.</li>
+    <li><code>"{title}".format(**record)</code> unpacks a dictionary into keyword arguments. Python builds a <strong>new</strong>, plain set of keywords from the stored entries only.</li>
+    <li><code>"{title}".format_map(record)</code> uses the supplied mapping <strong>directly</strong>: each field is looked up with <code>record[name]</code>.</li>
+  </ul>
+  <p>A <code>dict</code> subclass can define <code>__missing__(self, key)</code>. Python calls it when <code>record[key]</code> finds no such key, and returns its result instead of raising <code>KeyError</code>. It doesn't add the key; the dictionary stays as it was.</p>
+  <p>A <strong>dollar template</strong>, <code>string.Template</code>, uses another, simpler grammar. Write <code>$title</code> for a field, <code>${title}s</code> to separate the name from a suffix, and <code>$$</code> for one literal dollar sign. <code>substitute</code> requires every field, and <code>safe_substitute</code> leaves an unresolved field in the text as it was written. Either way, the layout stays under your control: values are inserted once, and a <code>$</code> inside a value is never treated as a new field.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>What does <code>Template("$$ $cost").substitute(cost=7)</code> return?</p>
+      <span class="opt" data-correct="1"><code>$ 7</code></span>
+      <span class="opt"><code>$$ 7</code></span>
+      <span class="opt"><code>7 7</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which call reads the fields with <code>record[name]</code>, so that <code>__missing__</code> can answer?</p>
+      <span class="opt" data-correct="1"><code>layout.format_map(record)</code></span>
+      <span class="opt"><code>layout.format(**record)</code></span>
+      <span class="opt">Both of them</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace three lookups</h2>
+  <p>Predict which lines display a placeholder, which display a fallback and which trigger an exception. Compare the mapping used at each step.</p>
 <pre>from string import Template
 class Preview(dict):
     def __missing__(self, key):
@@ -40,41 +126,223 @@ card = Template("$title at $shelf")
 print(card.safe_substitute(dict(record)))
 record["shelf"] = "B4"
 print(card.substitute(record))</pre>
-<p>The direct lookup reaches the fallback. Keyword expansion supplies only stored entries, leaving shelf unavailable. Converting to a plain dictionary for the preview also removes the custom lookup behavior. The template keeps the unresolved dollar field visible. The last call has all required values.</p>
-<h2>17–22 min · Test a strict card</h2>
-<p>Move the last substitution before the shelf assignment and use a plain dictionary. Catch KeyError. Try the same call with the Preview object. Its fallback can hide a missing field even from substitute. For final output, explicitly check required keys and values. The method name safe_substitute describes tolerance of missing fields. It provides no HTML escaping.</p>
-<h2>22–28 min · Build a review queue</h2>
-<p>Write two functions for ordinary dictionaries. One previews title and branch with visible unresolved fields. The other raises ValueError for a missing or blank string before making the final card. Try an empty dictionary, a blank branch and a title containing dollar signs. Confirm that a supplied value is inserted once.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>When does direct mapping lookup produce a different answer from keyword expansion? Explain why a successful preview alone cannot prove a card is complete.</p>
-<p>Save your answer as <code>lesson_053_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/string.html#template-strings">Python Standard Library · Template strings</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_053_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The four lines are:</p>
+  <ul>
+    <li><code>Map at [shelf pending]</code>. <code>format_map</code> looks up <code>shelf</code> in <code>record</code> itself, so the lookup reaches the fallback in <code>Preview.__missing__</code>.</li>
+    <li><code>missing shelf</code>. Keyword expansion supplies only the stored entry, <code>title</code>. The new keywords have no <code>__missing__</code>, so <code>format</code> raises <code>KeyError</code>, and <code>error.args[0]</code> is the missing name.</li>
+    <li><code>Map at $shelf</code>. <code>dict(record)</code> makes a <strong>plain</strong> dictionary, which drops the custom lookup behavior. <code>safe_substitute</code> keeps the unresolved dollar field visible.</li>
+    <li><code>Map at B4</code>. The last call has all the required values, so strict substitution succeeds.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>After <code>layout.format_map(record)</code> prints the fallback, is <code>"shelf" in record</code> true?</p>
+      <span class="opt" data-correct="1">No: <code>__missing__</code> returns a value but doesn't store the key</span>
+      <span class="opt">Yes: <code>__missing__</code> adds the key</span>
+      <span class="opt">It raises <code>KeyError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>What does <code>Template("${title}s").substitute(title="Map")</code> return?</p>
+      <span class="opt" data-correct="1"><code>Maps</code></span>
+      <span class="opt"><code>${Map}s</code></span>
+      <span class="opt">It raises <code>KeyError</code> for <code>titles</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Test a strict card</h2>
+  <p>Move the last substitution before the shelf assignment and use a plain dictionary: <code>card.substitute(dict(record))</code> raises <code>KeyError: 'shelf'</code>. Catch it and print a message. Good: a strict call stops a card with a missing field.</p>
+  <p>Now try the same call with the <code>Preview</code> object itself. It prints <code>Map at [shelf pending]</code> with <strong>no error</strong>. <code>substitute</code> looks fields up in the mapping it's given, so a <code>__missing__</code> fallback hides the missing field even from the strict method. Diagnose two more traps:</p>
+  <ul>
+    <li><strong>A blank value.</strong> <code>{"title": "Map", "shelf": " "}</code> has both keys, so <code>substitute</code> succeeds and prints <code>Map at  </code>. Having the key isn't the same as having a usable value.</li>
+    <li><strong>A misleading name.</strong> <code>safe_substitute</code> describes tolerance of missing fields only. It provides <strong>no HTML escaping</strong>, or any other kind of protection.</li>
+  </ul>
+  <p>For a final card, check the required keys and values <strong>explicitly</strong> before you format anything, and raise <code>ValueError</code> with the field's name.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p><code>data</code> is a <code>Preview</code> with only a title. What does <code>card.substitute(data)</code> do?</p>
+      <span class="opt" data-correct="1">Returns the card with <code>[shelf pending]</code>: the fallback answers the lookup</span>
+      <span class="opt">Raises <code>KeyError</code> for <code>shelf</code></span>
+      <span class="opt">Returns <code>Map at $shelf</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>Which call raises an error when <code>shelf</code> is missing from a plain dictionary?</p>
+      <span class="opt" data-correct="1"><code>card.substitute(record)</code></span>
+      <span class="opt"><code>card.safe_substitute(record)</code></span>
+      <span class="opt">Neither of them</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: which call notices a missing shelf?</h2>
+  <p>Four records go through the preview and the strict card: an empty dictionary, a title only, a <code>Preview</code> object and a complete record whose title contains a dollar sign. Predict each pair of results, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: which call notices a missing shelf?
+from string import Template
+class Preview(dict):
+    def __missing__(self, key):
+        return f"[{key} pending]"
+card = Template("$title at $shelf")
+def strict(mapping):
+    try:
+        return card.substitute(mapping)
+    except KeyError as error:
+        return "KeyError " + repr(error.args[0])
+records = [{}, {"title": "Map"}, Preview(title="Map"), {"title": "$5 Atlas", "shelf": "B4"}]
+for record in records:
+    print(type(record).__name__, "|", card.safe_substitute(record), "|", strict(record))
+print(Template("$$${cost} each, ${title}s").substitute(cost=5, title="Map"))
+print(records[2], "shelf" in records[2])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>For plain dictionaries, the preview shows every unresolved field, and the strict card names the <strong>first</strong> missing one: <code>title</code> for the empty record. The <code>Preview</code> row is the warning: both calls succeed, so neither one tells you the shelf is missing.</p>
+  <p>The complete record shows that <code>$5</code> inside a value is inserted once, as text; it isn't read as a field. In the template line, <code>$$</code> gives one dollar sign and <code>${cost}</code> is the field right after it, and the braces separate <code>title</code> from the <code>s</code>. The last line confirms that the fallback stored nothing.</p>
+  <p>Now add a fifth record, <code>{"title": "Map", "shelf": ""}</code>. Predict both results, and decide which check would stop it.</p>
+  <h2>5 · Mappings and templates on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>With a <code>Preview</code> object that has only a title, what does <code>layout.format(**data)</code> do?</p>
+      <span class="opt" data-correct="1">Raises <code>KeyError</code>: keyword expansion copies only stored entries</span>
+      <span class="opt">Uses the <code>__missing__</code> fallback</span>
+      <span class="opt">Prints the layout with <code>{shelf}</code> left in place</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Call</th><th>Looks up fields in</th><th>Missing field</th></tr>
+    <tr><td><code>layout.format(**record)</code></td><td>new keywords, stored entries only</td><td><code>KeyError</code></td></tr>
+    <tr><td><code>layout.format_map(record)</code></td><td>the mapping itself</td><td><code>__missing__</code> if defined, else <code>KeyError</code></td></tr>
+    <tr><td><code>card.substitute(record)</code></td><td>the mapping itself</td><td><code>__missing__</code> if defined, else <code>KeyError</code></td></tr>
+    <tr><td><code>card.safe_substitute(record)</code></td><td>the mapping itself</td><td><code>$name</code> stays visible</td></tr>
+    <tr><td>explicit check</td><td>your own code</td><td><code>ValueError</code> with the field's name</td></tr>
+  </table>
+  <p>The rule for the day: <strong>preview with visible gaps, finish with explicit checks. A fallback is for display, never proof that a record is complete.</strong></p>
+  <p><strong>Independent practice</strong> Write two functions for ordinary dictionaries. <code>preview_card(record)</code> shows the title and branch, leaving unresolved fields visible. <code>final_card(record)</code> raises <code>ValueError</code> for a missing or blank string before it makes the card. Predict and then test an empty dictionary, a blank branch and a title containing dollar signs, and confirm that a supplied value is inserted exactly once.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>When does direct mapping lookup produce a different answer from keyword expansion? Explain why a successful preview alone can't prove that a card is complete.</strong> Save your answer to <code>submissions/lesson_053_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/string.html#template-strings">Template strings</a> in the <code>string</code> module documentation. Find the rules for <code>$$</code> and <code>${identifier}</code>, and what <code>safe_substitute</code> does with a placeholder it can't fill. Then read <a href="https://docs.python.org/3/library/stdtypes.html#str.format_map"><code>str.format_map</code></a> and its <code>__missing__</code> example. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-021, inventory strips, is due <strong>Mon Mar 8, 11:59 p.m. CT</strong>. On Fri Mar 5, finish the pack with <a href="class_054.html">Lesson 054: HTML text and JSON exports</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/string.html#template-strings">Python Standard Library · Template strings</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "053";
+  const traces = ["dict | $title at $shelf | KeyError 'title'\ndict | Map at $shelf | KeyError 'shelf'\nPreview | Map at [shelf pending] | Map at [shelf pending]\ndict | $5 Atlas at B4 | $5 Atlas at B4\n$5 each, Maps\n{'title': 'Map'} False\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L053", "at": 53, "total": 147, "pack": 18, "guide": "lessons/week_18/README.md", "prev": {"short": "L052", "title": "L052 · Field width and precision", "path": "lessons/week_18/class_052.html"}, "next": {"short": "L054", "title": "L054 · HTML text and JSON exports", "path": "lessons/week_18/class_054.html"}, "task": null} replaced by that lesson's place in the course. */

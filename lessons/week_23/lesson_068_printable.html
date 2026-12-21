@@ -19,18 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L068 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L068 · Inspecting a wheel</h1>
-<p>Thursday, Mar 25, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Decide what arrives</h2>
-<p>Yesterday the backend prepared a release. One branch received a .tar.gz file and the other a .whl file. Which branch may need to build before installation? Today you will read a wheel’s three compatibility fields, compare them with a target and distinguish compatibility from installation layout.</p>
-<h2>3–9 min · Compare two distributions</h2>
-<p>A source distribution, or sdist, carries source and packaging information for building. A wheel is a built distribution that an installer can unpack without running the project’s source build at installation time. A wheel may contain Python code alone or compiled extensions. Either kind still depends on compatible requirements.</p>
-<p>Read <code>meridian_notice-1.2-cp312-cp312-win_amd64.whl</code> from the right. The platform is 64-bit Windows on x86-64. The middle tag states the CPython 3.12 application binary interface, or ABI. This is the compiled interface code depends on. The left tag selects CPython 3.12. Compare <code>py3-none-any</code> for a generic Python 3 build without a specific ABI or platform requirement. Metadata such as Requires-Python can narrow eligibility further.</p>
-<h2>9–16 min · Check the tags as a unit</h2>
-<p>The receiving branch supplies a tiny list of accepted tag triples. We assume well-formed filenames with one value per field. Predict whether each file qualifies using this list alone.</p>
+<div>
+  <p>Python University · Pack 23 · Lesson 068 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 068: Inspecting a wheel</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_068_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Mar 25, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 067 (build roles and metadata), Lesson 065 (version ranges and compatible builds) and Lesson 014 (tuples and unpacking). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a <strong>source distribution</strong> from a <strong>wheel</strong>, and say which one may need a build on arrival.</li>
+    <li>Split a wheel filename from the right into its <strong>Python</strong>, <strong>ABI</strong> and <strong>platform</strong> tags.</li>
+    <li>Check the three tags <strong>as one unit</strong> against a target's accepted list.</li>
+    <li>Compare <code>Requires-Python</code> with integer version pairs, not strings.</li>
+    <li>Separate a compatibility claim from the installation layout and the release contents.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 067, a project supplies <code>version = "1.2"</code> and also lists <code>version</code> in <code>dynamic</code>. What is wrong with that, and what did the Section 2 loop print for it?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: decide what arrives</h2>
+  <p>Yesterday the backend prepared a release. One branch received a <code>.tar.gz</code> file and the other a <code>.whl</code> file. Which branch may need to <strong>build</strong> before it can install anything? The branch with the <code>.tar.gz</code>: it holds source, so an installer must run the build backend on that machine first.</p>
+  <p>Today you'll read a wheel's three compatibility fields, compare them with what a target accepts, and keep compatibility apart from installation layout and from the release review.</p>
+  <h2>1 · Compare two distributions</h2>
+  <p>A <strong>source distribution</strong>, or sdist, carries source and packaging information for building. A <strong>wheel</strong> is a built distribution that an installer can unpack without running the project's source build at installation time. A wheel may contain Python code alone or compiled extensions. Either kind still depends on compatible requirements.</p>
+  <p>Read <code>meridian_notice-1.2-cp312-cp312-win_amd64.whl</code> <strong>from the right</strong>:</p>
+  <ul>
+    <li><code>win_amd64</code> is the <strong>platform</strong> tag: 64-bit Windows on x86-64.</li>
+    <li>The middle <code>cp312</code> is the <strong>ABI</strong> tag. An application binary interface is the compiled interface that extension code depends on, here CPython 3.12's.</li>
+    <li>The left <code>cp312</code> is the <strong>Python</strong> tag: CPython 3.12.</li>
+  </ul>
+  <p>Compare <code>py3-none-any</code>: a generic Python 3 build with no specific ABI or platform requirement. Metadata such as <code>Requires-Python</code> can narrow eligibility further, even when the tags fit.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In <code>cp312-cp312-win_amd64</code>, which field names the platform?</p>
+      <span class="opt"><code>win_amd64</code>, the last one</span>
+      <span class="opt">The first <code>cp312</code></span>
+      <span class="opt">The second <code>cp312</code></span>
+      
+    </div>
+    <div class="q">
+      <p>A managed desktop has no build tools. Which file should its branch prefer?</p>
+      <span class="opt">A wheel whose tags and requirements fit the desktop</span>
+      <span class="opt">The <code>.tar.gz</code> source distribution</span>
+      <span class="opt">Either one, since both contain the same code</span>
+      
+    </div>
+  <h2>2 · Check the tags as a unit</h2>
+  <p>The receiving branch supplies a tiny list of accepted tag triples. We assume well-formed filenames with one value per field. Predict whether each file qualifies, using this list alone.</p>
 <pre>accepted = {("py3", "none", "any"), ("cp312", "cp312", "win_amd64")}
 files = ["notice-1.2-py3-none-any.whl",
          "notice-1.2-cp312-cp312-win_amd64.whl",
@@ -39,17 +80,110 @@ for filename in files:
     stem = filename.removesuffix(".whl")
     label, python, abi, platform = stem.rsplit("-", 3)
     print(python, abi, platform, (python, abi, platform) in accepted)</pre>
-<p>The first two triples are listed. Every individual word in the third occurs somewhere in the accepted set, yet that combination is absent. The result describes this toy policy only. Real tags can encode several choices and a target may accept many triples.</p>
-<h2>16–22 min · Check the contents separately</h2>
-<p>A wheel’s .dist-info directory includes METADATA for the project, WHEEL for the distribution format and RECORD for installed file information. The Root-Is-Purelib field in WHEEL controls which installation scheme receives the archive root. True selects purelib and false selects platlib. These are installation destinations. The filename’s platform tag is a separate compatibility claim.</p>
-<p>Compare an expected manifest containing the formatter, its metadata, documentation and a required license file with a build missing that file. The target may accept the tags while the release review still fails. Record the missing evidence and ask the assigned reviewer to check redistribution terms.</p>
-<h2>22–28 min · Build a counterexample</h2>
-<p>Add a correctly tagged file whose project metadata requires Python 3.13 or newer. The receiver runs 3.12. Write a second condition using integer version pairs to reject it. Then change only the minimum version to 3.12. Explain why a passing result does not prove a compiled extension works.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Write the three tag fields in filename order. Give one reason to distribute a wheel and one reason to retain a source distribution. Name the record you would inspect for the root installation destination.</p>
-<p>Save your answer as <code>lesson_068_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The output is <code>py3 none any True</code>, <code>cp312 cp312 win_amd64 True</code> and <code>cp312 none win_amd64 False</code>. <code>.removesuffix(".whl")</code> drops the extension, and <code>.rsplit("-", 3)</code> splits at most three times, <strong>counting from the right</strong>, so exactly four pieces come back. Splitting from the right matters: a wheel name can carry an optional build number before the tags, and the leftover pieces all stay together in <code>label</code>.</p>
+  <p>The first two triples are listed. Every individual word in the third, <code>cp312</code>, <code>none</code> and <code>win_amd64</code>, occurs somewhere in the accepted set, yet that <strong>combination</strong> is absent, so the tuple test says <code>False</code>. The result describes this toy policy only. Real tags can encode several choices in one field, and a real target may accept many triples.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>"a-b-c-d-e".rsplit("-", 3)</code> return?</p>
+      <span class="opt"><code>['a-b', 'c', 'd', 'e']</code></span>
+      <span class="opt"><code>['a', 'b', 'c', 'd-e']</code></span>
+      <span class="opt"><code>['a', 'b', 'c', 'd', 'e']</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Why is the third file rejected even though each of its words appears in <code>accepted</code>?</p>
+      <span class="opt">The test checks the whole triple, and that triple isn't in the set</span>
+      <span class="opt"><code>none</code> is not a valid ABI tag</span>
+      <span class="opt"><code>rsplit</code> puts <code>cp312</code> in the wrong variable</span>
+      
+    </div>
+  <h2>3 · Diagnose: the tags fit, but the review fails</h2>
+  <p>A wheel's <code>.dist-info</code> directory includes <strong>METADATA</strong> for the project, <strong>WHEEL</strong> for the distribution format and <strong>RECORD</strong> for installed file information. The <code>Root-Is-Purelib</code> field in WHEEL controls which installation scheme receives the archive root: <code>true</code> selects <strong>purelib</strong>, and <code>false</code> selects <strong>platlib</strong>. Those are installation destinations. The filename's platform tag is a separate compatibility claim.</p>
+  <p>Compare an expected manifest that holds the formatter, its metadata and a required license file with a build that is missing the license. A set difference shows the gap in each direction.</p>
+    <div>
+      <pre># Manifest check: what the release review expected to ship
+expected = {
+    &quot;meridian_notice/format.py&quot;,
+    &quot;meridian_notice-1.2.dist-info/METADATA&quot;,
+    &quot;meridian_notice-1.2.dist-info/WHEEL&quot;,
+    &quot;meridian_notice-1.2.dist-info/RECORD&quot;,
+    &quot;meridian_notice-1.2.dist-info/licenses/LICENSE&quot;,
+}
+shipped = expected - {&quot;meridian_notice-1.2.dist-info/licenses/LICENSE&quot;}
+print(sorted(expected - shipped))
+print(sorted(shipped - expected))</pre>
+      <div> </div>
+      
+    </div>
+  <p>The first line lists what is missing, and the second lists anything unexpected. The target may accept the tags while the release review still fails. Record the missing evidence, and ask the assigned reviewer to check the redistribution terms: a filename alone can't tell you what the license allows.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>Root-Is-Purelib</code> is <code>false</code>. Where does the archive root go?</p>
+      <span class="opt">platlib</span>
+      <span class="opt">purelib</span>
+      <span class="opt">The platform named in the tag</span>
+      
+    </div>
+    <div class="q">
+      <p>The tags match the target, but the license file is missing. What follows?</p>
+      <span class="opt">The review records the gap and holds the release for the assigned reviewer</span>
+      <span class="opt">The wheel is approved, because the tags fit</span>
+      <span class="opt">The tags must be changed to <code>none</code></span>
+      
+    </div>
+  <h2>4 · Worked example: tags and Requires-Python</h2>
+  <p>The receiver runs Python 3.12. One file is correctly tagged, but its metadata requires 3.13 or newer. A second condition compares <strong>integer version pairs</strong>: tuples compare item by item, so <code>(3, 12) &gt;= (3, 13)</code> is <code>False</code>. One name also carries a build number. Predict all five lines, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: tags and Requires-Python, checked separately
+accepted = {(&quot;py3&quot;, &quot;none&quot;, &quot;any&quot;), (&quot;cp312&quot;, &quot;cp312&quot;, &quot;win_amd64&quot;)}
+running = (3, 12)
+files = [
+    (&quot;notice-1.2-py3-none-any.whl&quot;, (3, 12)),
+    (&quot;notice-1.3-py3-none-any.whl&quot;, (3, 13)),
+    (&quot;notice-1.2-1-cp312-cp312-win_amd64.whl&quot;, (3, 8)),
+    (&quot;notice-1.2-cp312-none-win_amd64.whl&quot;, (3, 8)),
+]
+for filename, minimum in files:
+    label, *tags = filename.removesuffix(&quot;.whl&quot;).rsplit(&quot;-&quot;, 3)
+    fits_tags = tuple(tags) in accepted
+    fits_python = running &gt;= minimum
+    print(label, &quot;-&quot;.join(tags), fits_tags, fits_python)
+print(&quot;3.9&quot; &gt;= &quot;3.12&quot;, (3, 9) &gt;= (3, 12))</pre>
+      <div> </div>
+      
+    </div>
+  <p>Only the first and third files pass both checks. Version 1.3 has fine tags but needs 3.13, and the last file fails on tags alone. The build number <code>1</code> stays in <code>label</code>, because <code>rsplit</code> worked from the right. The final line is the trap: as <strong>strings</strong>, <code>"3.9"</code> sorts after <code>"3.12"</code> because <code>"9"</code> comes after <code>"1"</code>, while the integer pairs give the right answer.</p>
+  <p>Now change only the minimum for version 1.3 to <code>(3, 12)</code>, and predict its line. A passing result still doesn't prove that a compiled extension works on the target: only running it there can show that.</p>
+  <h2>5 · Wheels on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which check would wrongly accept a wheel that needs Python 3.12 on a 3.9 machine?</p>
+      <span class="opt">Comparing the strings <code>"3.9" &gt;= "3.12"</code></span>
+      <span class="opt">Comparing the tuples <code>(3, 9) &gt;= (3, 12)</code></span>
+      <span class="opt">Checking the tag triple</span>
+      
+    </div>
+  <table>
+    <tr><th>Evidence</th><th>Where it lives</th><th>What it settles</th></tr>
+    <tr><td>Python, ABI and platform tags</td><td>the filename, read from the right</td><td>whether the target accepts this build</td></tr>
+    <tr><td><code>Requires-Python</code></td><td>METADATA</td><td>which interpreters may install it</td></tr>
+    <tr><td><code>Root-Is-Purelib</code></td><td>WHEEL</td><td>purelib or platlib, an installation destination</td></tr>
+    <tr><td>file list</td><td>the archive and RECORD</td><td>whether the reviewed contents are present</td></tr>
+    <tr><td>license terms</td><td>the reviewer's decision</td><td>whether distribution is allowed</td></tr>
+  </table>
+  <p>The rule for the day: <strong>compare the tag triple as one unit, compare versions as numbers, and treat layout and contents as separate questions from compatibility.</strong></p>
+  <p><strong>Independent practice</strong> Write a function <code>eligible(filename, minimum, accepted, running)</code> that returns <code>True</code> only when the triple is accepted and the running version meets the minimum. Test a correctly tagged file that requires 3.13 on a 3.12 receiver, then change only the minimum to 3.12. Explain in one sentence why a passing result doesn't prove a compiled extension works.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Write the three tag fields in filename order. Give one reason to distribute a wheel and one reason to keep a source distribution. Name the record you would inspect for the root installation destination.</strong> Save your answer to <code>submissions/lesson_068_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the entry for <a href="https://docs.python.org/3/library/stdtypes.html#str.rsplit"><code>str.rsplit</code></a> in the standard library. Compare it with <code>str.split</code> when <code>maxsplit</code> is given. Then skim the <a href="https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/">compatibility tag fields</a> in the packaging specifications. Pairs with Sections 2 and 4.</p>
+  <p><strong>Coming up:</strong> HW-026, the notice metadata review, is due <strong>Mon Mar 29, 11:59 p.m. CT</strong>. On Fri Mar 26, finish the pack with <a href="class_069.html">Lesson 069: evidence for a release</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#str.rsplit">Python Standard Library · str.rsplit</a></p>
+</div>
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/stdtypes.html#str.rsplit">Python Standard Library · str.rsplit</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+
+</body></html>

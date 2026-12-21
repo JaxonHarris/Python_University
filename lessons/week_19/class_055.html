@@ -1,30 +1,120 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L055 · Style and useful docstrings</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L055 · Style and useful docstrings</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 19</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L055 · Style and useful docstrings</h1>
-<p>Monday, Mar 08, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a public function</h2>
-<p>Meridian Library prints a routing slip for each book. A coworker asks whether a blank branch gets a default or raises an error. Which information should be available without reading every line? Today you will make a function easier to read and verify that a cleanup preserves its public behavior.</p>
-<h2>3–8 min · Distinguish a convention from a rule</h2>
-<p>PEP 8 recommends four spaces per indentation level, lowercase function and variable names separated by underscores, CapWords for classes and uppercase names for constants. Aim for 79 characters per code line and 72 for flowing comments and docstrings. Wrap long expressions inside parentheses. Keep related imports together. Follow established project conventions and consider existing callers before renaming a public API. A style warning alone does not make valid syntax fail.</p>
-<h2>8–16 min · Read a small contract</h2>
-<p>PEP 257 recommends triple double quotes for docstrings. A string literal in the first statement of a function becomes its docstring. For a short operation start with an action verb. For longer documentation add a blank line after the summary and explain decisions a caller needs to know.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 19 · Lesson 055 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
+  <h1>Lesson 055: Style and useful docstrings</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_055_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Mar 8, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 054 (HTML text and JSON exports), Lesson 012 (<code>def</code>, parameters and <code>return</code>) and Lesson 035 (repeatable tests with <code>unittest</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Tell a PEP 8 convention apart from a rule that Python enforces.</li>
+    <li>Write a docstring in the position Python actually reads, and check it with <code>__doc__</code>.</li>
+    <li>Explain why renaming a public parameter can break a caller who passes it by keyword.</li>
+    <li>Refactor a short function and use the same assertions to show its behavior didn't change.</li>
+    <li>Say what <code>__doc__</code> can prove and what only a behavior test can prove.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;amp;amp|double|twice|two times|second&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 054, what does <code>html.escape(html.escape("A &amp; B"))</code> return, and what would a browser show for it?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> The inner call turns <code>&amp;</code> into <code>&amp;amp;</code>, and the outer call escapes that new ampersand again, so the result is <strong><code>A &amp;amp;amp; B</code></strong>. A browser would show the literal text <code>A &amp;amp; B</code>: the title was <strong>escaped twice</strong>. Escape once, at the HTML boundary.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a routing slip question</h2>
+  <p>Meridian Library prints a routing slip for each book: the destination branch, a slash and the book's code. A coworker asks you a simple question about the helper that builds it: if the branch is blank, does the slip get a default branch, or does the function raise an error?</p>
+  <p>You shouldn't have to read every line of the function to answer that. A good name, a clear signature and a useful docstring should tell you. Today you'll make a function easier to read, and then check that a cleanup kept its public behavior exactly the same.</p>
+  <h2>1 · Conventions and rules</h2>
+  <p><strong>PEP 8</strong> is the style guide for Python code. It recommends:</p>
+  <ul>
+    <li>four spaces per indentation level,</li>
+    <li>lowercase names with underscores for functions and variables, such as <code>route_label</code>,</li>
+    <li>CapWords for classes, such as <code>RoutingSlip</code>, and uppercase names for constants, such as <code>DEFAULT_BRANCH</code>,</li>
+    <li>at most 79 characters per code line, and 72 for flowing text in comments and docstrings,</li>
+    <li>wrapping long expressions inside parentheses instead of using backslashes,</li>
+    <li>keeping related imports together at the top of the module.</li>
+  </ul>
+  <p>These are <strong>conventions</strong>, not rules of the language. A line with 82 characters still runs; only a style checker would complain about it. PEP 8 itself says that consistency within a project matters more than consistency with the guide, so follow a project's established conventions.</p>
+  <p>One kind of change needs extra care: renaming something <strong>public</strong>. A function's name and its parameter names are part of how other code calls it. Before you rename either one, think about the existing callers.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A teammate's statement is 82 characters long. What happens when Python runs it?</p>
+      <span class="opt" data-correct="1">It runs normally: the 79-character limit is a PEP 8 recommendation, not a syntax rule</span>
+      <span class="opt">Python raises <code>SyntaxError</code></span>
+      <span class="opt">Python prints a warning and then runs it</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>Which name follows PEP 8 for a module-level constant?</p>
+      <span class="opt" data-correct="1"><code>DEFAULT_BRANCH</code></span>
+      <span class="opt"><code>defaultBranch</code></span>
+      <span class="opt"><code>Default_Branch</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Read a small contract</h2>
+  <p><strong>PEP 257</strong> describes docstrings. Use triple double quotes. A string literal that is the <strong>first statement</strong> in a function body becomes its docstring, stored in the function's <code>__doc__</code> attribute. For a short operation, start the summary with a verb, such as "Return". For longer documentation, leave a blank line after the summary, then explain what a caller needs to know.</p>
+  <p>Read the function below as a caller would. Predict all three printed lines before you run it.</p>
 <pre>DEFAULT_BRANCH = "Main"
 def route_label(code, branch=DEFAULT_BRANCH):
     """Return a routing label for a book.
@@ -36,41 +126,231 @@ def route_label(code, branch=DEFAULT_BRANCH):
 print(route_label.__doc__.splitlines()[0])
 print(route_label("A7"), route_label("B4", branch=" Hill "))
 print(route_label("C1", "  "))</pre>
-<p>The call with a keyword shows why renaming branch could break an existing caller. The last case checks a value the summary alone leaves open. A normal comment would help a reader of the source but would never supply the function's docstring.</p>
-<h2>16–21 min · Review the layout</h2>
-<p>The compact listing above saves vertical space. In a working module separate the top-level function from surrounding definitions and statements with two blank lines. Try moving the docstring below the assignment. Inspect <code>route_label.__doc__</code> directly before calling splitlines. Restore the string to its original position.</p>
-<h2>21–28 min · Refactor with evidence</h2>
-<p>In a scratch copy replace the short-circuit expression with a clear if statement. Preserve the signature and original strings. Write three assertions covering an omitted branch, a padded name and whitespace alone. Check both implementations. Add one sentence describing how the code argument is used.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Give one change that affects readability only and one that could break callers. Explain what an inspection of __doc__ can establish and what requires a behavior test.</p>
-<p>Save your answer as <code>lesson_055_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#documentation-strings">Python Tutorial · Documentation strings</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_055_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first line prints the docstring's summary: <code>Return a routing label for a book.</code> The second line shows two calls. <code>route_label("A7")</code> leaves out the branch, so the default <code>"Main"</code> is used and the result is <code>Main/A7</code>. The call <code>route_label("B4", branch=" Hill ")</code> passes the branch <strong>by keyword</strong>; <code>strip()</code> removes the spaces, so it returns <code>Hill/B4</code>.</p>
+  <p>The third line answers your coworker. A branch of <code>"  "</code> strips down to the empty string <code>""</code>, which is falsy, so <code>or</code> falls back to <code>DEFAULT_BRANCH</code> and the result is <code>Main/C1</code>. The docstring's second paragraph promises this. The summary line alone leaves it open, which is why the longer docstring is worth writing.</p>
+  <p>Notice the keyword call. If someone renamed <code>branch</code> to <code>site</code>, that call would stop working, even though every positional call would still work. A <code>#</code> comment would help a reader of the source, but it never becomes <code>__doc__</code>, so <code>help(route_label)</code> would not show it.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What does <code>route_label("D2", "")</code> return?</p>
+      <span class="opt" data-correct="1"><code>Main/D2</code></span>
+      <span class="opt"><code>/D2</code></span>
+      <span class="opt">It raises <code>ValueError</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>The parameter <code>branch</code> is renamed to <code>site</code>, and nothing else changes. Which call breaks?</p>
+      <span class="opt" data-correct="1"><code>route_label("B4", branch=" Hill ")</code>, with <code>TypeError</code></span>
+      <span class="opt"><code>route_label("A7")</code></span>
+      <span class="opt"><code>route_label("C1", "  ")</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose a misplaced docstring</h2>
+  <p>The listing above is compact to save space. In a working module, PEP 8 puts <strong>two blank lines</strong> around top-level functions and classes, so that each definition stands apart.</p>
+  <p>In a scratch copy, move the docstring <strong>below</strong> the <code>destination = ...</code> line, and predict before you run it. The string is no longer the first statement, so Python treats it as an ordinary expression that does nothing. <code>route_label.__doc__</code> is now <code>None</code>, and <code>None.splitlines()</code> raises <code>AttributeError</code> on the first <code>print</code> line. When you're diagnosing, print <code>route_label.__doc__</code> directly before calling a string method on it: that shows <code>None</code> immediately.</p>
+  <p>The labels the function returns are still correct. Moving the string changed the documentation, not the behavior, which is a good reason to check each one separately. Restore the docstring to its original position.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>With the docstring below the assignment, what is <code>route_label.__doc__</code>?</p>
+      <span class="opt" data-correct="1"><code>None</code></span>
+      <span class="opt">The same string as before</span>
+      <span class="opt">The empty string <code>""</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>What if the first line of the body is the comment <code># Return a routing label</code>, followed by the docstring?</p>
+      <span class="opt" data-correct="1">The docstring still works: a comment is not a statement, so the string is still the first statement</span>
+      <span class="opt"><code>__doc__</code> becomes the comment text</span>
+      <span class="opt"><code>__doc__</code> becomes <code>None</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: refactor with evidence</h2>
+  <p>A reviewer prefers an explicit <code>if</code> statement to the short-circuit <code>or</code>. Here are three versions: the original, the <code>if</code> refactor and a version where someone also renamed <code>branch</code> to <code>site</code>. One <code>check</code> function holds three assertions: an omitted branch, whitespace alone and a padded name passed by keyword. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: one set of assertions, three versions
+DEFAULT_BRANCH = "Main"
+
+def route_label(code, branch=DEFAULT_BRANCH):
+    """Return a routing label for a book."""
+    destination = branch.strip() or DEFAULT_BRANCH
+    return f"{destination}/{code}"
+
+def route_label_if(code, branch=DEFAULT_BRANCH):
+    """Return a routing label for a book."""
+    destination = branch.strip()
+    if destination == "":
+        destination = DEFAULT_BRANCH
+    return f"{destination}/{code}"
+
+def route_label_site(code, site=DEFAULT_BRANCH):
+    """Return a routing label for a book."""
+    destination = site.strip() or DEFAULT_BRANCH
+    return f"{destination}/{code}"
+
+def check(version):
+    assert version("A7") == "Main/A7"
+    assert version("C1", "  ") == "Main/C1"
+    assert version("B4", branch=" Hill ") == "Hill/B4"
+
+for version in [route_label, route_label_if, route_label_site]:
+    try:
+        check(version)
+        print(version.__name__, "keeps the contract")
+    except TypeError:
+        print(version.__name__, "rejects branch=")
+print(route_label_site("B4", " Hill "))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The <code>if</code> refactor passes the same three assertions as the original, and that's the evidence that the cleanup kept the behavior. The renamed version still produces correct labels for positional calls, as the last line shows, but the keyword assertion raises <code>TypeError</code>: Python reports an unexpected keyword argument named <code>branch</code>. A rename that looks harmless inside the function breaks every caller who wrote <code>branch=</code>.</p>
+  <p>The assertions are written once and run against every version. If you had written separate tests for each version, they could disagree about what the contract is.</p>
+  <p>Now add a fourth assertion: <code>version("E5", "\t")</code> should return <code>Main/E5</code>. Predict whether each version passes, then run it.</p>
+  <h2>5 · Style and docstrings on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>What can <code>route_label.__doc__</code> tell you on its own?</p>
+      <span class="opt" data-correct="1">What the docstring says, not whether the function does it</span>
+      <span class="opt">That the function returns <code>Main</code> for a blank branch</span>
+      <span class="opt">That the function follows PEP 8</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Change</th><th>Effect</th></tr>
+    <tr><td>line over 79 characters</td><td>a style warning only; the code still runs</td></tr>
+    <tr><td>string literal as the first statement</td><td>becomes <code>__doc__</code></td></tr>
+    <tr><td>string literal after another statement</td><td>does nothing; <code>__doc__</code> is <code>None</code></td></tr>
+    <tr><td><code>or</code> rewritten as an <code>if</code> statement</td><td>readability only, if the same assertions still pass</td></tr>
+    <tr><td>public parameter renamed</td><td>breaks callers who pass it by keyword</td></tr>
+  </table>
+  <p>The rule for the day: <strong>style changes how code reads, not what it does. Prove that a cleanup kept the behavior by running the same assertions before and after, and leave public names alone unless every caller can change too.</strong></p>
+  <p><strong>Independent practice</strong> In a scratch file, write a <code>unittest.TestCase</code> with three tests: an omitted branch, whitespace alone and a padded name passed by keyword. Run it against <code>route_label</code> and against your own <code>if</code> version. Then add one sentence to the docstring describing how <code>code</code> is used, and confirm with <code>__doc__</code> that the summary line didn't change.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Give one change to <code>route_label</code> that affects readability only and one that could break callers. Explain what inspecting <code>__doc__</code> can establish and what requires a behavior test.</strong> Save your answer to <code>submissions/lesson_055_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/tutorial/controlflow.html#documentation-strings">Documentation strings</a> in the Python tutorial, then skim the naming section of <a href="https://peps.python.org/pep-0008/">PEP 8</a> and the one-line docstring section of <a href="https://peps.python.org/pep-0257/">PEP 257</a>. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-022, the routing slip review, is due <strong>Thu Mar 11, 11:59 p.m. CT</strong>. On Tue Mar 9, continue with <a href="class_056.html">Lesson 056: linting with syntax trees</a>, where a program finds missing docstrings for you.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/tutorial/controlflow.html#documentation-strings">Python Tutorial · Documentation strings</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "055";
+  const traces = ["route_label keeps the contract\nroute_label_if keeps the contract\nroute_label_site rejects branch=\nHill/B4\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L055", "at": 55, "total": 147, "pack": 19, "guide": "lessons/week_19/README.md", "prev": {"short": "L054", "title": "L054 · HTML text and JSON exports", "path": "lessons/week_18/class_054.html"}, "next": {"short": "L056", "title": "L056 · Linting with syntax trees", "path": "lessons/week_19/class_056.html"}, "task": {"short": "Homework HW-021", "path": "lessons/week_18/hw_021.py"}} replaced by that lesson's place in the course. */

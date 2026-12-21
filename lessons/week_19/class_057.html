@@ -1,30 +1,111 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L057 · Statement and branch coverage</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L057 · Statement and branch coverage</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 19</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L057 · Statement and branch coverage</h1>
-<p>Wednesday, Mar 10, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall an unchecked claim</h2>
-<p>A library offers one extra loan slot when a branch has at least ten copies. A test checks a branch with twelve. What could still go wrong for ten? Today you will distinguish three kinds of evidence. Track which statements ran, which decisions went each way and which results were verified.</p>
-<h2>3–8 min · Draw the paths</h2>
-<p>Statement coverage counts executed statements against the statements in scope. Branch coverage asks which possible transfers of control occurred. For this lesson count only the four executable lines inside slots and the two possible outcomes of its single if. Draw arrows from that decision to the increment and directly to the return. These hand counts exclude the function header and test code.</p>
-<h2>8–16 min · Find a surviving mistake</h2>
-<p>Cover the last five lines beginning with the second print. Trace only the first call. Then uncover the rest. Predict the two booleans in each row before you run the example.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 19 · Lesson 057 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 057: Statement and branch coverage</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_057_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Mar 10, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 056 (linting with syntax trees), Lesson 035 (repeatable tests with <code>unittest</code>) and Lesson 004 (decisions with <code>if</code>, <code>elif</code> and <code>else</code>). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Count statement coverage and branch coverage for a small function by hand.</li>
+    <li>Draw both arrows out of an <code>if</code> and say which inputs take each one.</li>
+    <li>Explain why a test set can reach every line and both outcomes and still miss a mistake.</li>
+    <li>Read the counts that <code>python3 -m trace --count</code> writes, and say what they leave out.</li>
+    <li>Choose boundary inputs, with expected values taken from the written rule, that expose a changed comparison.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;no|not|nameerror|name error|only|never|doesn.?t&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 056, you added a docstring to <code>copies</code> and the DOC1 report came back empty. Does that show that <code>copies</code> works?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <strong>No.</strong> An empty report only shows that every public top-level function in scope <strong>has</strong> a docstring. <code>copies</code> still reads <code>missing_count</code>, so calling it would raise <strong><code>NameError</code></strong>. Only a behavior test that calls the function can catch that.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: a threshold at ten</h2>
+  <p>Meridian Library's loan rule says: a branch gets <strong>two</strong> loan slots for a title, plus <strong>one extra slot</strong> when it has <strong>at least ten copies</strong>. A teammate wrote a test that checks a branch with twelve copies, and it passes.</p>
+  <p>What could still go wrong for a branch with exactly ten? Lesson 056 showed that a clean lint report doesn't prove that code works. Today you'll see that running every line doesn't prove it either. You'll separate three kinds of evidence: <strong>which statements ran</strong>, <strong>which way each decision went</strong> and <strong>which results were checked</strong> against the rule.</p>
+  <h2>1 · Count lines and outcomes</h2>
+  <p><strong>Statement coverage</strong> compares the statements that ran with the statements in scope. <strong>Branch coverage</strong> asks a different question: at each decision, which of the possible transfers of control actually happened?</p>
+  <p>For this lesson, the scope is the four executable lines inside <code>slots</code> (<code>total = 2</code>, the <code>if</code>, the increment and the <code>return</code>) and the two possible outcomes of its single <code>if</code>. The <code>def</code> header and the test code don't count. Real tools choose their own scope, which is one reason their percentages differ from hand counts.</p>
+  <p>Draw the decision on paper. From <code>if copies &gt;= 10:</code> draw one arrow labeled <strong>true</strong> to <code>total += 1</code>, and one labeled <strong>false</strong> straight down to <code>return total</code>. The false arrow skips a line, so a test that only ever takes the true arrow still reaches all four lines. That's why branch coverage can be lower than statement coverage.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>For <code>slots(12)</code> alone, how much of the scope is covered?</p>
+      <span class="opt" data-correct="1">4 of 4 lines, and 1 of 2 outcomes</span>
+      <span class="opt">4 of 4 lines, and 2 of 2 outcomes</span>
+      <span class="opt">3 of 4 lines, and 1 of 2 outcomes</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>For <code>slots(5)</code> alone, which line is never reached?</p>
+      <span class="opt" data-correct="1"><code>total += 1</code>: the false arrow goes straight to <code>return total</code></span>
+      <span class="opt"><code>return total</code></span>
+      <span class="opt"><code>if copies &gt;= 10:</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Find a surviving mistake</h2>
+  <p>Cover the last five lines, starting with the second <code>print</code>. Trace only the first call. Then uncover the rest. <code>changed</code> is a teammate's "simplified" version. Predict the two booleans in each row before you run the example.</p>
 <pre>def slots(copies):
     total = 2
     if copies &gt;= 10:
@@ -36,41 +117,241 @@ def changed(copies):
     return 2 + int(copies &gt; 10)
 for count, expected in [(12, 3), (5, 2), (10, 3)]:
     print(count, slots(count) == expected, changed(count) == expected)</pre>
-<p>The first call visits four of four lines but just one decision outcome. Five exercises the other outcome. Both cases agree with the altered comparison. Only ten exposes it. The expected result comes from the written rule. Comparing the function to itself would provide no independent check.</p>
-<h2>16–21 min · Measure and interpret</h2>
-<p>Save the worked example as <code>slots.py</code> in a scratch folder. Run <code>python3 -m trace --count --summary -C . slots.py</code> there or annotate the listing by hand. The standard library trace command executes that example and writes annotated counts. Inspect slots in the cover file. Its increment runs fewer times than its return. The whole-file percentage uses a different scope from our four lines. Counts alone do not show every branch transition.</p>
-<h2>21–28 min · Strengthen a test suite</h2>
-<p>Write unittest assertions for nine, ten and eleven copies. Run them on slots. In a separate scratch version change the comparison to strict greater-than and predict the failure. Restore the original. Write down which assertion detected the change and which two passed. Would testing only zero and a hundred detect it?</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>State the difference between reaching a line and checking an outcome. Give a test set that visits both branches yet misses the threshold mistake.</p>
-<p>Save your answer as <code>lesson_057_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/trace.html">Python Standard Library · trace</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_057_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The first two lines print <code>3</code> and <code>2</code>. <code>slots(12)</code> runs all four lines but takes only the true outcome. <code>slots(5)</code> takes the false outcome, so together the two calls give full statement <strong>and</strong> branch coverage.</p>
+  <p>The table prints <code>12 True True</code>, <code>5 True True</code> and <code>10 True False</code>. <code>changed</code> uses <code>&gt;</code> instead of <code>&gt;=</code>, and it agrees with the rule for 12 and for 5, because the two comparisons only disagree <strong>at</strong> ten. <code>int(True)</code> is <code>1</code> and <code>int(False)</code> is <code>0</code>, so for ten <code>changed</code> returns <code>2 + 0</code>, which is 2. Only the boundary case exposes it.</p>
+  <p>Look at where each <code>expected</code> value comes from: the written rule, "at least ten copies earns an extra slot." Writing <code>expected = slots(10)</code> would compare the function with itself, so it could never disagree with it. An independent expected value is what turns a line that <strong>ran</strong> into a result that was <strong>checked</strong>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>Which test set reaches both outcomes of the <code>if</code> but still can't tell <code>slots</code> from <code>changed</code>?</p>
+      <span class="opt" data-correct="1">5 and 12</span>
+      <span class="opt">9, 10 and 11</span>
+      <span class="opt">10 alone</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>Why should the expected value for ten be <code>3</code>, and not whatever <code>slots(10)</code> returns?</p>
+      <span class="opt" data-correct="1">It comes from the written rule, so it can disagree with a wrong function</span>
+      <span class="opt"><code>slots(10)</code> raises an error</span>
+      <span class="opt"><code>slots(10)</code> returns 2</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Measure with <code>trace</code></h2>
+  <p>The standard library can count lines for you. Save the listing from Section 2 as <code>slots.py</code> in a scratch folder, and run this command there:</p>
+  <p><code>python3 -m trace --count --summary -C . slots.py</code></p>
+  <p>The program runs normally and prints its five lines. Then <code>--summary</code> prints a small table, and <code>--count</code> with <code>-C .</code> writes <code>slots.cover</code> into the current folder: a copy of the source with a run count before each line. Inside <code>slots</code>, <code>total = 2</code>, the <code>if</code> and the <code>return</code> each show <strong>5</strong>, and <code>total += 1</code> shows <strong>3</strong>. <code>slots</code> was called five times: twice by the <code>print</code> lines and three times by the loop. The increment ran for 12, 12 again and 10.</p>
+  <p>The summary reports <code>100%</code> for <code>slots.py</code>, counting 11 lines. That scope is the <strong>whole file</strong>, including the headers, the test lines and <code>changed</code>, so it isn't the same scope as our four lines. And 100% doesn't mean "correct": <code>changed</code> is wrong, and every one of its lines ran. The mistake shows up only because the loop <strong>compares</strong> results with expected values.</p>
+  <p>A count tells you that a line ran, not which arrow led to it. For this simple shape you can subtract (5 − 3 = 2 calls took the false arrow), but for a decision such as <code>if a or b</code>, line counts can't show which conditions were ever true. Branch coverage tools record the arrows themselves. When in doubt, annotate the listing by hand.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>In <code>slots.cover</code>, what count appears before <code>total += 1</code>?</p>
+      <span class="opt" data-correct="1"><code>3</code></span>
+      <span class="opt"><code>5</code></span>
+      <span class="opt"><code>1</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>The summary says <code>100%</code> for <code>slots.py</code>. What does that establish?</p>
+      <span class="opt" data-correct="1">Every counted line in the file ran at least once</span>
+      <span class="opt">Every decision went both ways</span>
+      <span class="opt">Both functions follow the rule</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: lines, outcomes and checks</h2>
+  <p>This example measures all three kinds of evidence for five test sets. <code>lines_reached</code> uses <code>sys.settrace</code>, the hook that tools such as <code>trace</code> are built on, to record which lines of <code>slots</code> run. <code>outcomes</code> counts the distinct values of the decision, <code>pass</code> means <code>slots</code> matched every expected value and <code>caught</code> means <code>changed</code> failed at least one. Predict each row, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: lines reached, outcomes taken, results checked
+import sys
+
+def slots(copies):
+    total = 2
+    if copies &gt;= 10:
+        total += 1
+    return total
+
+def changed(copies):
+    return 2 + int(copies &gt; 10)
+
+def lines_reached(cases):
+    seen = set()
+    def watch(frame, event, arg):
+        if frame.f_code is slots.__code__:
+            if event == "line":
+                seen.add(frame.f_lineno)
+            return watch
+        return None
+    sys.settrace(watch)
+    try:
+        for count, expected in cases:
+            slots(count)
+    finally:
+        sys.settrace(None)
+    return len(seen)
+
+def report(name, cases):
+    outcomes = len({count &gt;= 10 for count, expected in cases})
+    passed = all(slots(c) == e for c, e in cases)
+    caught = not all(changed(c) == e for c, e in cases)
+    print(f"{name:&lt;10} lines {lines_reached(cases)}/4",
+          f"outcomes {outcomes}/2",
+          "pass" if passed else "FAIL",
+          "caught" if caught else "missed")
+
+report("12", [(12, 3)])
+report("5", [(5, 2)])
+report("5, 12", [(5, 2), (12, 3)])
+report("0, 100", [(0, 2), (100, 3)])
+report("9, 10, 11", [(9, 2), (10, 3), (11, 3)])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>Read the rows from top to bottom. <code>12</code> alone reaches every line, which is full statement coverage, but takes one outcome. <code>5</code> alone misses the increment. <code>5, 12</code> and <code>0, 100</code> both reach every line and both outcomes, the best score a coverage report can give, and both still miss the changed comparison. Only <code>9, 10, 11</code> catches it, because it includes the boundary itself, with an expected value from the rule.</p>
+  <p>Coverage is still useful: a line that <strong>never</strong> ran certainly wasn't tested, so low coverage points you to missing tests. High coverage just can't tell you that the tests you have are good ones. Now add the set <code>[(10, 3)]</code> alone. Predict its three columns, then run it.</p>
+  <h2>5 · Coverage on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>A suite reports 100% statement and branch coverage for <code>slots</code>. What do you know?</p>
+      <span class="opt" data-correct="1">Every line ran and the <code>if</code> went both ways, nothing about whether results were checked</span>
+      <span class="opt"><code>slots</code> follows the rule for every count</span>
+      <span class="opt">The boundary at ten was tested</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Evidence</th><th>Question it answers</th><th>Today's example</th></tr>
+    <tr><td>statement coverage</td><td>Did each line run?</td><td><code>12</code> alone: 4/4</td></tr>
+    <tr><td>branch coverage</td><td>Did each decision go each way?</td><td><code>5, 12</code>: 2/2 outcomes</td></tr>
+    <tr><td><code>trace</code> counts</td><td>How many times did each line run?</td><td>increment 3, <code>return</code> 5</td></tr>
+    <tr><td>a checked result</td><td>Does the result match the written rule?</td><td><code>10</code> → 3 catches <code>&gt;</code></td></tr>
+  </table>
+  <p>The rule for the day: <strong>coverage shows where tests went, not what they proved. Test at the boundary, and take each expected value from the written rule, never from the function under test.</strong></p>
+  <p><strong>Independent practice</strong> Write a <code>unittest.TestCase</code> with assertions for nine, ten and eleven copies, taking the expected values from the rule. Run it against <code>slots</code>. In a separate scratch copy, change the comparison to <code>&gt;</code> and predict which assertion fails. Record which one detected the change and which two still passed, then restore the original. Would testing only zero and a hundred detect the change? Explain using the two arrows you drew in Section 1.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>State the difference between reaching a line and checking an outcome. Give a test set that visits both branches of <code>slots</code> yet misses the threshold mistake, and say what to add.</strong> Save your answer to <code>submissions/lesson_057_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): the <a href="https://docs.python.org/3/library/trace.html"><code>trace</code></a> module documentation. Find the command-line options <code>--count</code>, <code>--summary</code> and <code>--coverdir</code>, and what the <code>.cover</code> files contain. If you have time, read the short <a href="https://coverage.readthedocs.io/en/latest/branch.html">branch coverage example</a> from the coverage.py documentation; no installation is needed. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-022, the routing slip review, is due <strong>Thu Mar 11, 11:59 p.m. CT</strong>. The Pack 19 lab, a shelf helper review with fixed source strings and boundary tests, and the Pack 19 quiz are on <strong>Sat May 1</strong>. Pack 20 starts on Thu Mar 11 with <a href="../week_20/class_058.html">Lesson 058: HTTP methods and resources</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/trace.html">Python Standard Library · trace</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "057";
+  const traces = ["12         lines 4/4 outcomes 1/2 pass missed\n5          lines 3/4 outcomes 1/2 pass missed\n5, 12      lines 4/4 outcomes 2/2 pass missed\n0, 100     lines 4/4 outcomes 2/2 pass missed\n9, 10, 11  lines 4/4 outcomes 2/2 pass caught\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L057", "at": 57, "total": 147, "pack": 19, "guide": "lessons/week_19/README.md", "prev": {"short": "L056", "title": "L056 · Linting with syntax trees", "path": "lessons/week_19/class_056.html"}, "next": {"short": "L058", "title": "L058 · HTTP methods and resources", "path": "lessons/week_20/class_058.html"}, "task": {"short": "Homework HW-022", "path": "lessons/week_19/hw_022.py"}} replaced by that lesson's place in the course. */

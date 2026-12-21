@@ -1,31 +1,110 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L072 · Measure work and allocation</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L072 · Measure work and allocation</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 24</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L072 · Measure work and allocation</h1>
-<p>Wednesday, Mar 31, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Measure a complaint</h2>
-<p>Meridian’s daily summary gets slower as the number of branches grows. The team suspects the display code. What measurement would distinguish frequent cheap calls from a single costly call? Today you will compare call counts, execution time and live allocation evidence before recommending one change.</p>
-<h2>3–9 min · Read a function profile</h2>
-<p>cProfile records call and return events during a run. pstats helps group and sort the measurements. In its report, ncalls counts calls. Internal time, labeled tottime, excludes time spent in called functions. Cumulative time, labeled cumtime, includes them. A caller can have a high cumulative time while doing little work itself. Adding every cumulative row can count the same time twice.</p>
-<p>Imagine a report with 18 milliseconds cumulative time, including 15 in a helper. If the helper is its only child, how much time remains in the report itself? Treat these as illustrative elapsed times. Default timing can include waiting. For a CPU-focused experiment, specify a process CPU timer such as time.process_time and describe what it excludes.</p>
-<h2>9–16 min · Count a repeated operation</h2>
-<p>This profile prints only stable observations. A lookup scans the same list once for every requested branch. Some requests repeat. Predict both the results and how often the Python helper is called.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 24 · Lesson 072 · <span class="badge">30 min</span> <span class="badge">class 3 of 3</span></p>
+  <h1>Lesson 072: Measure work and allocation</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_072_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Wed Mar 31, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 071 (reading the failure path), Lesson 021 (probe counts and Big O) and Lesson 016 (totals by key). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Read a function profile's <strong>ncalls</strong>, <strong>tottime</strong> and <strong>cumtime</strong> columns, and avoid counting the same time twice.</li>
+    <li>Count calls to a helper with <strong>cProfile</strong> and <strong>pstats</strong>.</li>
+    <li>Read a <strong>tracemalloc</strong> snapshot difference without calling every growth a leak.</li>
+    <li>Replace repeated scans with <strong>one pass and a dictionary</strong>, and check the results first.</li>
+    <li>Name the memory cost of that trade and design a fair comparison.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;parse_row&quot;, &quot;contract|responsib|own|rule|other caller|before|row&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 071, after the guard moved into <code>parse_row</code>, what frame list did a blank field produce? Why did the repair belong in <code>parse_row</code> instead of <code>to_count</code>?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> It produced <strong><code>['import_one', 'parse_row']</code></strong>: the guard raised in <code>parse_row</code>, so <code>to_count</code> was never called. The repair belonged in <code>parse_row</code> because the <strong>contract</strong> made it responsible for rejecting blank fields, and other callers use <code>to_count</code> without any rows.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: measure a complaint</h2>
+  <p>Meridian's daily summary gets slower as the number of branches grows. The team suspects the display code. What measurement would tell <strong>many cheap calls</strong> apart from <strong>one costly call</strong>? A stopwatch around the whole summary can't. You need a count of calls and a split of time by function.</p>
+  <p>Today you'll compare call counts, execution time and live allocation evidence before recommending a single change. Every number is either produced by a tiny synthetic run or invented for the exercise.</p>
+  <h2>1 · Read a function profile</h2>
+  <p><strong>cProfile</strong> records call and return events during a run, and <strong>pstats</strong> groups and sorts the measurements. In its report, <code>ncalls</code> counts calls. Internal time, labeled <code>tottime</code>, is time spent in the function's own code and <strong>excludes</strong> time spent in the functions it calls. Cumulative time, labeled <code>cumtime</code>, <strong>includes</strong> them. A caller can have a high cumulative time while doing very little work itself. Adding up every cumulative row counts the same time twice, because a child's time appears again in each caller above it.</p>
+  <p>Imagine a report with 18 milliseconds of cumulative time, including 15 in a helper. If the helper is its only child, 3 milliseconds remain in the report itself. Treat these as illustrative elapsed times. The default timer measures wall-clock time, which can include waiting. For a CPU-focused experiment, choose a process CPU timer such as <code>time.process_time</code>, and say what it leaves out: time spent sleeping or waiting for other programs.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>A caller has cumulative time 75 ms and internal time 15 ms. Its only child takes 60 ms. How much time does the profile attribute to the whole call?</p>
+      <span class="opt" data-correct="1">75 ms, because cumulative time already includes the child</span>
+      <span class="opt">135 ms, the cumulative time plus the child</span>
+      <span class="opt">15 ms, the internal time</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>A helper has many calls, low internal time and high cumulative time. Where should you look next?</p>
+      <span class="opt" data-correct="1">At the functions it calls, since most of its cumulative time is spent in them</span>
+      <span class="opt">At its own lines, since it does most of the work</span>
+      <span class="opt">Nowhere: high cumulative time is always harmless</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Count a repeated operation</h2>
+  <p>This profile prints only stable observations. A lookup scans the same list once for every requested branch, and some requests repeat. Predict both the results and how often the Python helper is called.</p>
 <pre>from cProfile import Profile
 from pstats import Stats
 def count_branch(rows, branch):
@@ -39,43 +118,223 @@ print(values)
 for key, record in stats.stats.items():
     if key[2] == "count_branch":
         print(record[1])</pre>
-<p>The counts are 2, 1, 2 and 0. There are four helper calls, including two for A. In this example the third part of the pstats function key is the function name. The second item of its statistics tuple counts total calls. For a human-readable report try <code>stats.sort_stats("cumtime")</code> followed by <code>stats.print_stats(5)</code> separately. Timings and row order can vary.</p>
-<h2>16–22 min · Compare allocation evidence</h2>
-<p>tracemalloc tracks traced Python memory allocations. Start tracing before the work of interest, take one snapshot, perform the work and take another. Comparing later to earlier by line gives signed differences in live traced bytes and block counts. A positive difference shows growth at that observation point. It could be a useful cache.</p>
-<p>A cache holds 40, 80 and 80 KiB after equal batches. A second holds 40, 80 and 120 KiB. Which deserves a closer look? Repeat with the same keys, examine references that keep data alive and measure again after cleanup. Temporary allocation churn can be large even if little survives at snapshot time.</p>
-<h2>22–28 min · Trade memory for work</h2>
-<p>Build a dictionary of counts in one pass, then answer each request with a lookup. Keep repeated requests in order and use zero for missing branches. Compare the outputs with the original for empty rows and multiple copies of one branch. State how many distinct keys the new structure retains.</p>
-<p>Design a fair comparison using equal inputs, repeated trials and separate memory observations. Profiling itself adds overhead. Verify results before measuring speed and avoid promising a fixed improvement from a tiny sample.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>A helper has many calls, low internal time and high cumulative time. What would you inspect next? Give one reason that reducing repeated scans might increase memory use.</p>
-<p>Save your answer as <code>lesson_072_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers">Python 3.12 · Introduction to the profilers</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_072_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p>The output is <code>[2, 1, 2, 0]</code> and then <code>4</code>. <code>profile.runcall(report, rows, requests)</code> calls <code>report</code> with those arguments while recording, and returns its result. There's one helper call per request, including two for <code>A</code>, so <code>count_branch</code> runs four times. Each call scans all three rows, so the program looks at 12 rows to answer four questions, and two of those answers are the same.</p>
+  <p><code>stats.stats</code> is a dictionary. Each key is a tuple of filename, line number and function name, so <code>key[2]</code> is the function name. Each value is a tuple of statistics whose second item, <code>record[1]</code>, counts total calls. For a human-readable report, try <code>stats.sort_stats("cumtime")</code> followed by <code>stats.print_stats(5)</code> separately. Timings and row order can vary from run to run, which is why this example prints only counts.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>The requests change to <code>["A", "A", "A"]</code>. What does the loop print for the call count?</p>
+      <span class="opt" data-correct="1"><code>3</code></span>
+      <span class="opt"><code>1</code></span>
+      <span class="opt"><code>9</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>In <code>stats.stats</code>, what does <code>record[1]</code> hold for a function?</p>
+      <span class="opt" data-correct="1">The total number of calls to it</span>
+      <span class="opt">Its cumulative time</span>
+      <span class="opt">Its line number</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Diagnose: double counting and growth</h2>
+  <p>Two misreadings cause most bad recommendations: adding cumulative times as if they were separate, and treating any memory growth as a leak. Here is an invented profile of three nested functions, <code>report</code> calling <code>scan</code> and <code>scan</code> calling <code>format</code>, and two caches measured after three equal batches.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Diagnosis: cumulative time already includes the children
+profile = [  # name, tottime ms, cumtime ms (invented numbers)
+    ("report", 15, 75),
+    ("scan", 48, 60),
+    ("format", 12, 12),
+]
+print(sum(cum for _, _, cum in profile), sum(tot for _, tot, _ in profile))
+for name, tot, cum in profile:
+    print(name, "in children:", cum - tot)
+caches = {"A": [40, 80, 80], "B": [40, 80, 120]}
+for label, kib in caches.items():
+    print(label, [later - earlier for earlier, later in zip(kib, kib[1:])])</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>The cumulative column adds up to 147 ms, but the whole run took 75 ms: <code>format</code>'s 12 ms is counted three times and <code>scan</code>'s own work twice. The internal times are disjoint, so they add up to the true total. <code>cumtime - tottime</code> shows how much of each function's time was spent in its children. The largest <strong>own</strong> work is <code>scan</code> at 48 ms, so that's the place to look first.</p>
+  <p><strong>tracemalloc</strong> tracks memory allocated by Python. Start tracing before the work, take a snapshot, do the work and take another. <code>later.compare_to(earlier, "lineno")</code> lists <strong>signed differences</strong> in live traced bytes and blocks for each source line. A positive difference shows growth at that observation point, and it could be a perfectly useful cache. Cache A grew once and then leveled off: it filled up. Cache B keeps growing by 40 KiB per batch, so it deserves a closer look. Repeat with the same keys, examine which references keep the data alive, and measure again after cleanup. A line that allocates many blocks is where the objects were <strong>created</strong>. The reference keeping them alive can be somewhere else. Temporary allocations can be large even when little survives until the snapshot.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>A later snapshot shows 6 KiB more live memory at one line. Does that establish a leak?</p>
+      <span class="opt" data-correct="1">No: it could be intentional retention, so repeat equal batches after cleanup and inspect the references</span>
+      <span class="opt">Yes: any positive difference is a leak</span>
+      <span class="opt">No: tracemalloc can only measure temporary allocations</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: trade memory for work</h2>
+  <p>Build a dictionary of counts in one pass, then answer each request with a lookup. Keep repeated requests in order and use zero for missing branches. Check against the original on empty rows, many copies of one branch and no requests. Each line prints the new results, whether they match the original, the rows visited by repeated scans, the row visits plus lookups for the new version, and the number of distinct keys the dictionary keeps. Predict all four lines, then press <strong>Show example output</strong>.</p>
+    <div id="runbox2">
+      <textarea spellcheck="false"># Worked example: one pass and a dictionary, checked against the original
+def report(rows, requests):
+    return [rows.count(name) for name in requests]
+
+def report_indexed(rows, requests):
+    totals = {}
+    for branch in rows:
+        totals[branch] = totals.get(branch, 0) + 1
+    return [totals.get(name, 0) for name in requests]
+
+cases = [(["A", "B", "A"], ["A", "B", "A", "C"]),
+         ([], ["A"]),
+         (["A", "A", "A", "A"], ["A", "A"]),
+         (["B"], [])]
+for rows, requests in cases:
+    old, new = report(rows, requests), report_indexed(rows, requests)
+    print(new, old == new, len(rows) * len(requests), len(rows) + len(requests), len(set(rows)))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout2" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p>All four cases match, so the rewrite is safe to measure. <code>totals.get(branch, 0) + 1</code> counts each row once, and <code>totals.get(name, 0)</code> answers a missing branch with zero instead of raising <code>KeyError</code>. The repeated scans visit <code>rows × requests</code> rows, while the new version visits each row once and does one lookup per request: 12 against 7 here. The gap grows with both lists, but a visit count is not a timing promise.</p>
+  <p>The last column is the cost. The dictionary keeps one entry for every distinct branch, even ones nobody asked about, like <code>B</code> in the last case. For a fair speed comparison, verify identical results first, use equal inputs at representative sizes, repeat the timed runs, and measure memory separately. Profiling itself adds overhead, so don't promise a fixed improvement from a tiny sample.</p>
+  <h2>5 · Measurement on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=6">
+      <p>An index replaces repeated full scans. Which pair describes the trade?</p>
+      <span class="opt" data-correct="1">Fewer row visits, in exchange for memory to keep one total per distinct branch</span>
+      <span class="opt">Less memory, in exchange for more row visits</span>
+      <span class="opt">Faster in every case, with no extra memory</span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Measurement</th><th>What it counts</th><th>Common misreading</th></tr>
+    <tr><td><code>ncalls</code></td><td>how often a function ran</td><td>many calls are always the problem</td></tr>
+    <tr><td><code>tottime</code></td><td>time in the function's own code</td><td>ignoring it and chasing a busy caller</td></tr>
+    <tr><td><code>cumtime</code></td><td>own time plus everything it called</td><td>adding the column across rows</td></tr>
+    <tr><td><code>compare_to(..., "lineno")</code></td><td>signed change in live bytes per line</td><td>treating any growth as a leak</td></tr>
+    <tr><td>visit count</td><td>rows touched by the algorithm</td><td>reading it as a fixed timing ratio</td></tr>
+  </table>
+  <p>The rule for the day: <strong>verify results before measuring speed, read own time and cumulative time for what each includes, and treat memory growth as a question to test, not a verdict.</strong></p>
+  <p><strong>Independent practice</strong> Profile <code>report</code> and <code>report_indexed</code> on the same synthetic rows and requests, and record only call counts. Then describe a fair timing comparison: equal inputs, several sizes, repeated trials and a separate memory observation. State how many distinct keys the dictionary keeps for your rows.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>A helper has many calls, low internal time and high cumulative time. What would you inspect next? Give one reason that removing repeated scans might increase memory use.</strong> Save your answer to <code>submissions/lesson_072_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers">Introduction to the profilers</a>. Then read the column descriptions in the instant user's manual on the same page, and compare <code>tottime</code> with <code>cumtime</code>. Pairs with Sections 1 and 3.</p>
+  <p><strong>Coming up:</strong> HW-027, the first threshold crossing, is due <strong>Thu Apr 1, 11:59 p.m. CT</strong>. The Pack 24 lab, Meridian summary diagnosis, and the Pack 24 quiz are on <strong>Sat Jun 5</strong>. Pack 25 starts on Thu Apr 1 with <a href="../week_25/class_073.html">Lesson 073: one record for print and scan</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/profile.html#introduction-to-the-profilers">Python 3.12 · Introduction to the profilers</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "072";
+  const traces = ["147 75\nreport in children: 60\nscan in children: 12\nformat in children: 0\nA [40, 0]\nB [40, 40]\n", "[2, 1, 2, 0] True 12 7 2\n[0] True 0 1 0\n[4, 4] True 8 6 1\n[] True 0 1 1\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L072", "at": 72, "total": 147, "pack": 24, "guide": "lessons/week_24/README.md", "prev": {"short": "L071", "title": "L071 · Read the failure path", "path": "lessons/week_24/class_071.html"}, "next": {"short": "L073", "title": "L073 · One record for print and scan", "path": "lessons/week_25/class_073.html"}, "task": {"short": "Homework HW-027", "path": "lessons/week_24/hw_027.py"}} replaced by that lesson's place in the course. */

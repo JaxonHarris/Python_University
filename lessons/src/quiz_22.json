@@ -1,0 +1,272 @@
+{
+ "pack": 22,
+ "title": "Repeatable environments",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Isolation": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Compatibility": [
+   "Q4",
+   "Q5",
+   "Q6",
+   "Q7"
+  ],
+  "Reproducibility": [
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Which interpreter runs it?",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "Same version, different environment",
+     "prompt": "Two launchers show the same Python version. What evidence could reveal different virtual environments?",
+     "parts": [
+      {
+       "label": "Evidence",
+       "check": "patterns",
+       "patterns": [
+        "executable|prefix|path|site.?packages|inventory|installed packages"
+       ],
+       "sample": "Compare sys.executable paths and sys.prefix"
+      },
+      {
+       "label": "Why the version isn't enough",
+       "explain": true
+      }
+     ],
+     "model": "Compare the executable paths (`sys.executable`) and the environment prefixes (`sys.prefix` against `sys.base_prefix`). The Python version alone doesn't identify one installation."
+    },
+    {
+     "id": "Q2",
+     "title": "Activated terminal, failing editor",
+     "prompt": "Why might activating a terminal environment leave an editor unable to import a dependency?",
+     "parts": [
+      {
+       "label": "What activation changes",
+       "check": "patterns",
+       "patterns": [
+        "shell|terminal|path"
+       ],
+       "sample": "Only the current shell's command lookup"
+      },
+      {
+       "label": "Why the editor is unaffected",
+       "explain": true
+      }
+     ],
+     "model": "Activation changes the current shell's environment, mainly its command search path. The editor is a separate program and keeps its own configured interpreter, which may lack the dependency."
+    },
+    {
+     "id": "Q3",
+     "title": "python -m pip",
+     "prompt": "Which interpreter runs pip when an explicit interpreter path is followed by `-m pip`? Assume pip is present.",
+     "parts": [
+      {
+       "label": "Interpreter",
+       "check": "patterns",
+       "patterns": [
+        "named|explicit|that (interpreter|path|python)|the one|given|specified|path|same"
+       ],
+       "sample": "The interpreter named by that path"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "The named interpreter runs its own `pip` module, so packages go to that interpreter's environment. The shell doesn't need to look up a separate `pip` executable, which might belong to another Python."
+    }
+   ]
+  },
+  {
+   "title": "Version ranges and compatible builds",
+   "questions": [
+    {
+     "id": "Q4",
+     "title": "Two ranges",
+     "prompt": "Catalog needs renderer at least 1.8 but below 2.0. Desk needs at least 1.10 but below 1.12. Which of 1.9, 1.10 and 1.12 meet both?",
+     "parts": [
+      {
+       "label": "Versions that meet both (versions only)",
+       "check": "set",
+       "accept": [
+        "1.10"
+       ]
+      },
+      {
+       "label": "Why the others fail",
+       "explain": true
+      }
+     ],
+     "model": "Only 1.10. The overlap runs from 1.10 up to but excluding 1.12: 1.9 is below Desk's lower bound, and 1.12 equals Desk's exclusive upper bound."
+    },
+    {
+     "id": "Q5",
+     "title": "Sorting version text",
+     "prompt": "Why is ordering the strings '3.9' and '3.10' unreliable for Python version selection?",
+     "parts": [
+      {
+       "label": "Which string sorts first?",
+       "check": "exact",
+       "accept": [
+        "3.10",
+        "'3.10'"
+       ]
+      },
+      {
+       "label": "What to compare instead",
+       "check": "patterns",
+       "patterns": [
+        "tuple|integer|\\bint|numeric|number|pair"
+       ],
+       "sample": "Integer tuples such as (3, 10)"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`'3.10'` sorts first, because strings compare character by character and `1` comes before `9`. Compare numeric pairs instead, such as `(3, 9) < (3, 10)`, for these two-part versions."
+    },
+    {
+     "id": "Q6",
+     "title": "No approved binary",
+     "prompt": "A release fits both components but lacks an approved binary for the destination. Under a prebuilt-only policy, what should the team do?",
+     "parts": [
+      {
+       "label": "What to do",
+       "check": "patterns",
+       "patterns": [
+        "hold|wait|block|stop|don'?t|do not|approved (build|file|artifact|binary)|supported|alternative|another target|different target"
+       ],
+       "sample": "Hold until an approved build for the target exists"
+      },
+      {
+       "label": "Why a version match isn't enough",
+       "explain": true
+      }
+     ],
+     "model": "Hold until a compatible approved file exists, or choose a validated, supported alternative target. A version match alone is insufficient when no usable build exists for the destination."
+    },
+    {
+     "id": "Q7",
+     "title": "Revisiting a choice",
+     "prompt": "A resolver revisits an earlier choice after discovering another requirement. What is it doing and why?",
+     "parts": [
+      {
+       "label": "What it's doing",
+       "check": "patterns",
+       "patterns": [
+        "backtrack"
+       ],
+       "sample": "Backtracking"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Backtracking: it revisits a previous candidate to try to satisfy the combined constraints, because the later requirement rules out the earlier choice."
+    }
+   ]
+  },
+  {
+   "title": "Detecting drift",
+   "questions": [
+    {
+     "id": "Q8",
+     "title": "Range or lock",
+     "prompt": "How does a project's allowed dependency range differ from a lockfile selection?",
+     "parts": [
+      {
+       "label": "A range",
+       "check": "patterns",
+       "patterns": [
+        "allow|permit|accept|constraint|range|possible|several|many"
+       ],
+       "sample": "Permits a range of versions"
+      },
+      {
+       "label": "A lockfile",
+       "check": "patterns",
+       "patterns": [
+        "resolved|exact|select|pin|specific|record|chos"
+       ],
+       "sample": "Records the exact resolved versions"
+      },
+      {
+       "label": "Why the difference matters",
+       "explain": true
+      }
+     ],
+     "model": "A range permits choices; a lockfile records the resolved choices, possibly for several targets under conditions. A fresh resolution from ranges alone can pick different versions later."
+    },
+    {
+     "id": "Q9",
+     "title": "Approved names only",
+     "prompt": "An audit checks only names in the approved inventory. Which type of drift can it miss? How would you fix it?",
+     "parts": [
+      {
+       "label": "Drift it can miss",
+       "check": "patterns",
+       "patterns": [
+        "unexpected|extra|added|addition|new package|unapproved|additional"
+       ],
+       "sample": "Unexpected extra packages"
+      },
+      {
+       "label": "Fix",
+       "check": "patterns",
+       "patterns": [
+        "union|observed|both|\\||difference|subtract|minus|extra|all names|every name"
+       ],
+       "sample": "Loop over the union of both key sets"
+      },
+      {
+       "label": "Why it misses them",
+       "explain": true
+      }
+     ],
+     "model": "Unexpected additions are invisible, because the loop never sees names that are only in the observed inventory. Compare the union of names, or compute the extra names separately with `observed.keys() - approved.keys()`."
+    },
+    {
+     "id": "Q10",
+     "title": "Labels all match",
+     "prompt": "Every version label matches. Name two additional checks before authorizing a service update and explain what each establishes.",
+     "parts": [
+      {
+       "label": "Check on the files",
+       "check": "patterns",
+       "patterns": [
+        "hash|digest|artifact|file|checksum|identit|manifest|source|platform|target|interpreter|runtime"
+       ],
+       "sample": "Artifact hashes against the approved manifest"
+      },
+      {
+       "label": "Check on behavior",
+       "check": "patterns",
+       "patterns": [
+        "test|run|report|service|smoke|behav|output|receipt|sample"
+       ],
+       "sample": "A service test that produces a known report"
+      },
+      {
+       "label": "What each check establishes",
+       "explain": true
+      }
+     ],
+     "model": "Accept distinct, justified checks, such as artifact digests against an approved manifest, which establishes that the files are the reviewed ones, and a service test against a known report, which establishes that the service actually works."
+    }
+   ]
+  }
+ ]
+}

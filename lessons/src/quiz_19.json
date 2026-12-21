@@ -1,0 +1,304 @@
+{
+ "pack": 19,
+ "title": "Code review and coverage",
+ "notes": [],
+ "setup": "",
+ "groups": {
+  "Style and docstrings": [
+   "Q1",
+   "Q2",
+   "Q3"
+  ],
+  "Static diagnostics": [
+   "Q4",
+   "Q5",
+   "Q6"
+  ],
+  "Coverage and boundaries": [
+   "Q7",
+   "Q8",
+   "Q9",
+   "Q10"
+  ]
+ },
+ "sections": [
+  {
+   "title": "Style and public names",
+   "questions": [
+    {
+     "id": "Q1",
+     "title": "An 82-character statement",
+     "prompt": "Is an 82-character Python statement automatically invalid? Explain the PEP 8 recommendation.",
+     "parts": [
+      {
+       "label": "Automatically invalid?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|nope|false|neither|not\\s+necessarily)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "PEP 8's default limit for code lines",
+       "check": "patterns",
+       "patterns": [
+        "^\\D*\\b79\\b\\D*$"
+       ],
+       "sample": "79 characters"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. PEP 8 recommends a limit of 79 characters for code lines by default, but it is a style convention: an 82-character statement runs normally, and only a style checker would complain."
+    },
+    {
+     "id": "Q2",
+     "title": "Renaming a public parameter",
+     "prompt": "Why could renaming a public parameter break a caller even when the positional behavior stays the same?",
+     "parts": [
+      {
+       "label": "How the broken caller passes the argument",
+       "check": "patterns",
+       "patterns": [
+        "keyword|by name|name\\s*=|named"
+       ],
+       "sample": "By keyword, using the old name"
+      },
+      {
+       "label": "Exception the call raises",
+       "check": "patterns",
+       "patterns": [
+        "typeerror|type error"
+       ],
+       "sample": "TypeError"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "A caller may still pass the argument by keyword, using the old name. The new signature has no parameter with that name, so the call raises `TypeError` for an unexpected keyword argument, even though positional calls still work."
+    }
+   ]
+  },
+  {
+   "title": "Reading a fixed sample",
+   "questions": [
+    {
+     "id": "Q3",
+     "title": "A misplaced docstring",
+     "prompt": "Use this fixed sample for Q3–6. Count the first `def` as line 1. What is `total.__doc__` under ordinary execution?",
+     "code": "def total():\n    count = 2\n    \"\"\"Return the count.\"\"\"\n    return count\ndef _draft():\n    pass\nclass Desk:\n    def show(self):\n        return label",
+     "parts": [
+      {
+       "label": "total.__doc__",
+       "check": "exact",
+       "accept": [
+        "None"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`None`. The first statement of the body is the assignment `count = 2`, so the later string literal is not in the docstring position; it is an ordinary expression that does nothing."
+    },
+    {
+     "id": "Q4",
+     "title": "What the rule flags",
+     "prompt": "Same sample. Which line numbers would a rule flag if it checks only public top-level ordinary functions for missing docstrings? Ignore names beginning with an underscore.",
+     "parts": [
+      {
+       "label": "Line numbers flagged",
+       "check": "patterns",
+       "patterns": [
+        "^\\D*\\b1\\b\\D*$"
+       ],
+       "sample": "Line 1"
+      },
+      {
+       "label": "Why the other definitions aren't flagged",
+       "explain": true
+      }
+     ],
+     "model": "Line 1 alone (`total`). `_draft` is private, and `show` is a method nested inside `Desk`, so both are outside the stated scope."
+    },
+    {
+     "id": "Q5",
+     "title": "Parsing runs nothing",
+     "prompt": "Same sample. Does `ast.parse` call `show` or resolve `label`? What does it produce for this sample?",
+     "parts": [
+      {
+       "label": "Calls show or resolves label?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|nope|false|neither|not\\s+necessarily)\\b"
+       ],
+       "sample": "Neither"
+      },
+      {
+       "label": "What ast.parse produces",
+       "check": "patterns",
+       "patterns": [
+        "module|tree|\\bast\\b"
+       ],
+       "sample": "An ast.Module syntax tree"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Neither. `ast.parse` returns an `ast.Module` syntax tree that describes the structure of the code; it doesn't run, call or look up anything in it."
+    },
+    {
+     "id": "Q6",
+     "title": "A missing name",
+     "prompt": "Same sample. What could happen if `Desk().show()` is later called with no `label` binding? Would the rule from Q4 detect that?",
+     "parts": [
+      {
+       "label": "What happens",
+       "check": "patterns",
+       "patterns": [
+        "nameerror|name error"
+       ],
+       "sample": "NameError"
+      },
+      {
+       "label": "Would the Q4 rule detect it?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|nope|false|neither|not\\s+necessarily)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "`NameError` when `label` is read. The Q4 rule checks only docstrings of top-level functions; it checks neither method bodies nor whether names resolve."
+    }
+   ]
+  },
+  {
+   "title": "Coverage and boundaries",
+   "questions": [
+    {
+     "id": "Q7",
+     "title": "One call",
+     "prompt": "Use this function for Q7–10. The rule promises an extra day for a count of at least four. Count only the four executable lines inside the function and the two possible outcomes of the `if`. For `days(8)` alone, how many of the four lines execute, and how many decision outcomes occur?",
+     "code": "def days(count):\n    result = 1\n    if count >= 4:\n        result += 1\n    return result",
+     "parts": [
+      {
+       "label": "Lines executed",
+       "check": "exact",
+       "accept": [
+        "4",
+        "4 of 4",
+        "4/4",
+        "four",
+        "all 4",
+        "all four"
+       ]
+      },
+      {
+       "label": "Decision outcomes",
+       "check": "exact",
+       "accept": [
+        "1",
+        "1 of 2",
+        "1/2",
+        "one"
+       ]
+      },
+      {
+       "label": "Which path is skipped",
+       "explain": true
+      }
+     ],
+     "model": "Four lines and one outcome. The increment runs, so every line executes, but the false arrow, straight from the decision to `return`, is never taken."
+    },
+    {
+     "id": "Q8",
+     "title": "The other outcome",
+     "prompt": "Same function. Name one extra input that completes decision coverage after `days(8)`. Give the expected return value.",
+     "parts": [
+      {
+       "label": "Input",
+       "check": "patterns",
+       "patterns": [
+        "^\\s*(days\\s*\\(\\s*)?(-\\s*\\d+(\\.\\d+)?|[0-3](\\.\\d+)?)\\s*\\)?\\s*$"
+       ],
+       "sample": "0"
+      },
+      {
+       "label": "Expected return value",
+       "check": "exact",
+       "accept": [
+        "1"
+       ]
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "Any count below four, such as `0`, which returns 1: the false outcome skips the increment."
+    },
+    {
+     "id": "Q9",
+     "title": "Far from the boundary",
+     "prompt": "Same function. Would checking only counts 1 and 8 catch a change from `>=` to `>`? Explain.",
+     "parts": [
+      {
+       "label": "Caught?",
+       "check": "patterns",
+       "patterns": [
+        "^\\W*(no|nope|false|neither|not\\s+necessarily)\\b"
+       ],
+       "sample": "No"
+      },
+      {
+       "label": "Why",
+       "explain": true
+      }
+     ],
+     "model": "No. `>=` and `>` agree everywhere except at four itself, so counts 1 and 8 give the same results with both comparisons, even though they cover every line and both outcomes."
+    },
+    {
+     "id": "Q10",
+     "title": "An assert at the boundary",
+     "prompt": "Same function. Write a plain `assert` that would catch that change. Where does its expected result come from?",
+     "parts": [
+      {
+       "label": "Your assert",
+       "code": true,
+       "check": "patterns",
+       "patterns": [
+        "assert\\s*\\(?\\s*(days\\s*\\(\\s*4\\s*\\)\\s*==\\s*2|2\\s*==\\s*days\\s*\\(\\s*4\\s*\\))"
+       ],
+       "sample": "assert days(4) == 2"
+      },
+      {
+       "label": "Where the expected result comes from",
+       "check": "patterns",
+       "patterns": [
+        "rule|polic|spec|promise|requirement|written|at least|document"
+       ],
+       "sample": "The written rule: at least four earns an extra day"
+      },
+      {
+       "label": "Why it catches the change",
+       "explain": true
+      }
+     ],
+     "model": "`assert days(4) == 2`. The expected value comes from the written rule, which awards an extra day at four itself; with `>`, `days(4)` returns 1 and the assert fails."
+    }
+   ]
+  }
+ ]
+}

@@ -6,6 +6,10 @@ Meridian Library must explain unreliable queue decisions and a slow summary. Bri
 
 Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
+Each class page opens with a recall question you can type and check, has prediction
+questions with instant feedback, and includes a worked example whose checked output
+you can reveal or save as a `.py` file.
+
 | 2027 | Lesson | Paper copy | Official reading |
 |---|---|---|---|
 | Mon Mar 29 | [L070 · Find the first wrong update](class_070.html) | [Print](lesson_070_printable.html) | [Debugger commands](https://docs.python.org/3.12/library/pdb.html#debugger-commands) |
@@ -26,6 +30,6 @@ For a synthetic memory experiment, read [tracemalloc · Compute differences](htt
 |---|---|---|
 | Thu Apr 1 by 11:59 p.m. CT | [HW-027 · First threshold crossing](hw_027.py) | 30 minutes, open-book |
 | Sat Jun 5 | [Lab · Meridian summary diagnosis](lab_week_24.py) | Flexible 60–90 minutes, open-book |
-| Sat Jun 5 after the lab | [Quiz · 10 questions](quiz_week_24.md) | 30 minutes, timed, closed-book |
+| Sat Jun 5 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_24.html) ([paper copy](quiz_week_24.md)) | 30 minutes, timed, closed-book |
 
 Sundays are clear. Before the lab, rehearse the distinction between a caller’s total time and its own work. Use the [12-card deck](flashcards_week_24.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).

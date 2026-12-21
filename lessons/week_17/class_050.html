@@ -1,30 +1,115 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>L050 · Named groups and match positions</title><style>
-*{box-sizing:border-box}body{background:#f8f8f3;color:#173935;font:17px/1.6 system-ui,sans-serif;margin:0}
-main,header{max-width:840px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:#f8f8f3;border-bottom:1px solid #c8d8d2;padding:14px 22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header b{margin-right:auto;font:600 15px monospace}button{font:600 15px system-ui;cursor:pointer;border:1px solid #26594e;padding:9px 14px;border-radius:8px;background:#17433b;color:white}
-button+button{background:white;color:#17433b}button:disabled{opacity:.5}button:focus-visible,a:focus-visible{outline:3px solid #d46735}
-h1,h2{font:700 2.4em/1.1 Georgia,serif;letter-spacing:-.025em}h2{font-size:1.52em;margin-top:1.65em}
-p{margin:14px 0}a{color:#205c51}small{color:#525f5c}pre,code{font: .94em/1.6 ui-monospace,monospace}
-code{background:#e1ede3;padding:2px 4px}pre{background:#153e38;color:#f9f7ed;border-radius:12px;padding:20px;overflow:auto}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid #79988d;border-radius:8px}footer{margin:32px 0 60px}
-@media(max-width:540px){header b{width:100%}h1{font-size:1.9em}}
-@media print{header,button,textarea{display:none}body,pre{background:white;color:black}pre{white-space:pre-wrap}}
-</style></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L050 · Named groups and match positions</title>
+<style>  :root{--ink:#1a1a2e;--paper:#fbfaf7;--accent:#2f6df6;--ok:#1a7f5a;--warn:#b3541e;--line:#e3e0d8;}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--paper);margin:0;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:1.7rem;line-height:1.2}
+  h2{font-size:1.25rem;margin-top:1.6em;border-bottom:2px solid var(--line);padding-bottom:.25em}
+  .meta{color:#666;font-size:.9rem;font-family:system-ui,sans-serif}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  code,pre{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.92rem}
+  pre{background:#10131a;color:#e6e8ef;padding:14px;border-radius:8px;overflow:auto}
+  .prompt{color:#7fd1a0}
+  .err{color:#f28b82}
+  .hint{font-family:system-ui,sans-serif;font-size:.85rem;color:var(--warn)}
+  .btn{font-family:system-ui,sans-serif;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-size:1rem;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .timer{font-family:system-ui,sans-serif;font-size:1.1rem;font-weight:600;letter-spacing:.5px}
+  .q{margin:12px 0}
+  .opt{display:block;font-family:system-ui,sans-serif;padding:8px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;background:#fff}
+  .opt:hover{border-color:var(--accent)}
+  .opt.right{border-color:var(--ok);background:#eafaf1}
+  .opt.wrong{border-color:var(--warn);background:#fdeee4}
+  .feedback{font-family:system-ui,sans-serif;font-size:.85rem;margin-top:6px}
+  .ok{color:var(--ok)} .bad{color:var(--warn)}
+  #runbox textarea{width:100%;min-height:90px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .badge{font-family:system-ui,sans-serif;font-size:.75rem;padding:2px 8px;border-radius:999px;background:#eef;color:#2f6df6}
+  .nojs{background:#fdeee4;border:1px solid var(--warn);padding:14px;border-radius:8px}
+  a{color:var(--accent)}
+  table{border-collapse:collapse;font-size:.92rem}
+  td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{background:#f4f2ec;font-family:system-ui,sans-serif}
+  .wrap{overflow-wrap:anywhere}
+  .wrap *{box-sizing:border-box;min-width:0}
+  .wrap table{display:block;overflow:auto;max-width:100%}
+  [id^="runbox"] textarea{width:100%;font:1rem/1.45 monospace;padding:10px;min-height:8rem}
+  .opt:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #995200;outline-offset:3px}
+  .btn,.opt{white-space:normal;max-width:100%}
+  .btn{background:#174c43;color:white}
+  .btn.ghost{background:white;color:#174c43;border:1px solid}
+  .hint,.meta{color:#424b52}
+  .badge{color:#193b68}
+  .feedback.ok{color:#165629}.feedback.bad{color:#922812}
+  @media(max-width:480px){.wrap{padding:16px 12px}.card{padding:12px}}
+</style>
+</head>
 <body>
-<header id="timerCard"><b>PYTHON UNIVERSITY / 17</b><strong id="clock">30:00</strong><button id="start">Start</button><button id="reset">Reset</button></header>
-<main>
-<h1>L050 · Named groups and match positions</h1>
-<p>Monday, Mar 1, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the scanner</h2>
-<p>A shelf note can mention several books. Why would fullmatch on the entire sentence miss a useful code? Today you will extract repeated references in order and keep the original positions so a clerk can highlight them.</p>
-<h2>3–8 min · Capture fields</h2>
-<p>Meridian marks a shelf reference with square brackets. Inside is a branch letter, a hyphen, two digits and an optional revision letter. A backslash makes each bracket literal in the pattern. The syntax <code>(?P&lt;row&gt;[0-9]{2})</code> names a captured field row. The question mark in the opening syntax introduces the group extension. A question mark after a closing parenthesis makes the entire group optional.</p>
-<h2>8–16 min · Trace the highlights</h2>
-<p>Write the index above each character in the note. Predict what the second match will contain in rev. Compare each reported span with a Python slice.</p>
+<div class="wrap">
+  <p class="meta">Python University · Pack 17 · Lesson 050 · <span class="badge">30 min</span> <span class="badge">class 2 of 3</span></p>
+  <h1>Lesson 050: Named groups and match positions</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_050_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Mar 1, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 049 (search, match and fullmatch) and Lesson 016 (dictionaries keyed by name). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Escape brackets and capture named fields with <code>(?P&lt;name&gt;...)</code>.</li>
+    <li>Make a group optional, and predict the <code>None</code> it gives when absent.</li>
+    <li>Loop over every match with <code>finditer</code>, and read <code>span()</code>, <code>group()</code> and <code>groupdict()</code>.</li>
+    <li>Check a reported span against a slice of the original note.</li>
+    <li>Tell a failed search, an absent optional field and a misspelled group name apart.</li>
+  </ul>
+  <div class="card" id="recallCard" data-keys="[&quot;fullmatch|full match|whole|entire|complete&quot;]">
+    <p><label for="recallAnswer"><strong>Recall · 2 minutes</strong> In Lesson 049, which method should a scanner use to accept a complete code, and why isn't <code>search</code> enough?</label></p>
+    <textarea id="recallAnswer" rows="3" style="width:100%;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px" placeholder="Type your answer before checking..."></textarea>
+    <button class="btn" id="checkRecall">Check my answer</button>
+    <div class="feedback" id="recallFeedback" role="status"></div>
+    <p id="recallKey" hidden><strong>Model answer:</strong> <strong><code>fullmatch</code></strong>: it succeeds only when the pattern covers the <strong>whole</strong> string. <code>search</code> accepts a code found anywhere, so <code>see BK-072</code> or <code>BK-072!</code> would pass it.</p>
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  <div class="card" id="timerCard">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="timer" id="timer">00:00</span>
+      <button class="btn" id="startBtn">Start 30-minute timer</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+      <span class="hint" id="timerNote">Not started.</span>
+    </div>
+  </div>
+  <div class="nojs" id="nojs" style="display:none">
+    JavaScript is off. The checks won't run. Read on; the content is complete without it.
+  </div>
+  <h2>0 · The scenario: highlight every reference</h2>
+  <p>A shelf note can mention several books: <code>At [B-07A] or [C-10].</code> If you call <code>fullmatch</code> on that whole sentence, it fails, because the sentence is not a single reference. Yet the note holds two useful ones.</p>
+  <p>Meridian wants a clerk's screen to <strong>highlight</strong> each reference in place. That needs three things for every hit: the fields inside it, its order in the note and its exact position. Today you'll extract repeated references from left to right, and keep their positions so the original note never has to change.</p>
+  <h2>1 · Capture fields</h2>
+  <p>Meridian marks a shelf reference with square brackets. Inside is a branch letter, a hyphen, two digits and an optional revision letter. Build the pattern in pieces:</p>
+  <ul>
+    <li><code>\[</code> and <code>\]</code> are <strong>literal</strong> brackets. Without the backslash, <code>[</code> would start a character class.</li>
+    <li><code>(?P&lt;row&gt;[0-9]{2})</code> is a <strong>named group</strong>. It matches two digits and remembers them under the name <code>row</code>. The <code>?</code> right after the opening parenthesis introduces this group <strong>extension</strong>; it doesn't mean "optional" here.</li>
+    <li><code>(?P&lt;rev&gt;[A-Z])?</code> ends with a <code>?</code> <strong>after</strong> the closing parenthesis, which makes the whole group optional.</li>
+  </ul>
+  <p>Group 0 is always the complete match. A named group can also be read by number, counting opening parentheses from the left: <code>site</code> is group 1, <code>row</code> is group 2 and <code>rev</code> is group 3.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=1">
+      <p>In <code>(?P&lt;rev&gt;[A-Z])?</code>, what does the final <code>?</code> do?</p>
+      <span class="opt" data-correct="1">Makes the whole group optional: zero or one revision letter</span>
+      <span class="opt">Introduces the name <code>rev</code></span>
+      <span class="opt">Makes the brackets literal</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=2">
+      <p>For the text <code>[C-10]</code>, what type does <code>hit.group("row")</code> return?</p>
+      <span class="opt" data-correct="1">The string <code>"10"</code></span>
+      <span class="opt">The integer <code>10</code></span>
+      <span class="opt">A tuple of two digits</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>2 · Trace the highlights</h2>
+  <p>Write the index above each character in the note: <code>A</code> is 0, the first <code>[</code> is 3 and the second <code>[</code> is 14. Predict what the second match holds in <code>rev</code>, then compare each reported span with a slice.</p>
 <pre>import re
 ref = re.compile(r"\[(?P&lt;site&gt;[A-Z])-(?P&lt;row&gt;[0-9]{2})(?P&lt;rev&gt;[A-Z])?\]")
 note = "At [B-07A] or [C-10]."
@@ -33,41 +118,211 @@ for hit in ref.finditer(note):
     print(start, stop, hit.group(0), note[start:stop])
     print(hit.group("site"), hit.group("row"), hit.group("rev"))
 print(ref.fullmatch("[C-10]").groupdict())</pre>
-<p>The iterator yields non-overlapping matches from left to right. The span starts at the opening bracket and ends just past the closing bracket. Group zero contains the complete match. The row remains text, preserving its leading zero. The second revision is None. A request for a nonexistent group name would raise IndexError instead. The final dictionary includes every named field.</p>
-<h2>16–21 min · Compare two absences</h2>
-<p>Add <code>[C-1]</code> and another <code>[B-07A]</code> to the note. Count the matches. The malformed token produces no match at all. A missing optional revision still permits a match. Compare findall on this same pattern with finditer. With several captures, findall gives tuples of captured strings and omits span information.</p>
-<h2>21–28 min · Make a highlight list</h2>
-<p>Write a function returning a list of pairs containing the row text and the span of just that row. Try <code>hit.span("row")</code>. Include duplicates. Test adjacent references, a note with none and a malformed token between two good ones. Check each pair by slicing the original note.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe how to distinguish a failed search, an absent optional field and a misspelled group name. Which of these signals a programming mistake?</p>
-<p>Save your answer as <code>lesson_050_exit.txt</code>. Keep a copy before leaving this page.</p>
-<textarea id="exit" aria-label="Exit ticket answer" rows="4"></textarea>
-<button id="save">Download exit ticket</button>
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.finditer">Python Standard Library · re.finditer</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main><script>
-const start=document.getElementById('start'), reset=document.getElementById('reset'), clock=document.getElementById('clock');
-let left=30*60*1000,deadline=null;
-function show(){
-  const seconds=Math.ceil(left/1000);
-  clock.textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'Time up';
-  start.disabled=!left;
-  start.textContent=deadline?'Pause':left===1800000?'Start':'Resume';
-}
-function tick(){
-  if(deadline){left=Math.max(0,deadline-Date.now());if(!left)deadline=null;show();}
-}
-start.onclick=()=>{if(deadline){tick();deadline=null;}else{deadline=Date.now()+left;}show();};
-reset.onclick=()=>{deadline=null;left=1800000;show();};
-setInterval(tick,250);
-document.getElementById('save').onclick=()=>{
-  const answer=document.getElementById('exit').value;
-  if(!answer.trim()){document.getElementById('exit').focus();return;}
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([answer],{type:'text/plain'}));
-  a.download='lesson_050_exit.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-};
-</script><!-- course-bar --><script>
+  <p><code>finditer</code> yields <strong>match objects</strong>, one per non-overlapping match, from left to right. The first span is <code>(3, 10)</code>: it starts at the opening bracket and stops <strong>just past</strong> the closing bracket at index 9, exactly like a slice, so <code>note[3:10]</code> prints the same <code>[B-07A]</code> as group 0. The fields are <code>B</code>, <code>07</code> and <code>A</code>. The row stays <strong>text</strong>, so its leading zero survives.</p>
+  <p>The second hit is <code>(14, 20)</code> with <code>[C-10]</code>, and its <code>rev</code> is <code>None</code>: the optional group took part in nothing. The last line asks for all the named fields at once with <code>groupdict()</code>, which includes <code>rev</code> with the value <code>None</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=3">
+      <p>What would <code>note[hit.start():hit.end()]</code> give for the first hit?</p>
+      <span class="opt" data-correct="1"><code>[B-07A]</code>, the same text as group 0</span>
+      <span class="opt"><code>B-07A</code>, without the brackets</span>
+      <span class="opt"><code>[B-07A</code> because the end index is excluded</span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=4">
+      <p>On the first hit, what is <code>hit.group(2)</code>?</p>
+      <span class="opt" data-correct="1"><code>"07"</code>, because <code>row</code> is the second group from the left</span>
+      <span class="opt"><code>"B"</code></span>
+      <span class="opt"><code>"A"</code></span>
+      <div class="feedback"></div>
+    </div>
+  <h2>3 · Compare three absences</h2>
+  <p>Add <code>[C-1]</code> and a second <code>[B-07A]</code> to the note, and count the matches. <code>[C-1]</code> has one digit, so it produces <strong>no match at all</strong>: <code>finditer</code> skips past it. The repeated <code>[B-07A]</code> is found again, with its own span. Now separate three different signals:</p>
+  <ul>
+    <li><strong>A failed search.</strong> <code>ref.search("no references")</code> returns <code>None</code>. Nothing in the text matched. That is normal data, and your code should handle it.</li>
+    <li><strong>An absent optional field.</strong> The match succeeded, and <code>hit.group("rev")</code> is <code>None</code>. The reference is fine; it just has no revision.</li>
+    <li><strong>A misspelled group name.</strong> <code>hit.group("Row")</code> raises <code>IndexError: no such group</code>. That is a <strong>programming mistake</strong>: the pattern never defined that name, whatever the text says.</li>
+  </ul>
+  <p>Compare <code>findall</code> on the same pattern. With several groups, it returns a list of <strong>tuples of strings</strong>, one per match. It drops the spans, and it reports an absent group as an <strong>empty string</strong>, not <code>None</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=5">
+      <p>Which of these signals a bug in the program, not in the note?</p>
+      <span class="opt" data-correct="1"><code>IndexError</code> from <code>hit.group("Row")</code></span>
+      <span class="opt"><code>None</code> from <code>ref.search(note)</code></span>
+      <span class="opt"><code>None</code> from <code>hit.group("rev")</code></span>
+      <div class="feedback"></div>
+    </div>
+    <div class="q" data-q="q=6">
+      <p>With <code>[C-1]</code> added between the two references, how many matches does <code>finditer</code> yield?</p>
+      <span class="opt" data-correct="1">2: the malformed token is skipped</span>
+      <span class="opt">3, with <code>row</code> set to <code>"1"</code></span>
+      <span class="opt">1: the scan stops at the first malformed token</span>
+      <div class="feedback"></div>
+    </div>
+  <h2>4 · Worked example: two kinds of missing</h2>
+  <p>This note holds two good references, a malformed one and a repeat. The loop prints the whole span, the span of just the row and all named fields. Predict the count and every line, then press <strong>Show example output</strong>.</p>
+    <div id="runbox">
+      <textarea spellcheck="false"># Worked example: a malformed token, an absent field and a repeat
+import re
+ref = re.compile(r"\[(?P&lt;site&gt;[A-Z])-(?P&lt;row&gt;[0-9]{2})(?P&lt;rev&gt;[A-Z])?\]")
+note = "At [B-07A] or [C-10], not [C-1]; again [B-07A]."
+hits = list(ref.finditer(note))
+print(len(hits), "matches")
+for hit in hits:
+    print(hit.span(), hit.span("row"), hit.groupdict())
+print(ref.findall(note))
+print(ref.search("no references here"))</textarea>
+      <div style="margin:8px 0"><button class="btn trace">Show example output</button> <button class="btn ghost saveCode">Save .py</button></div>
+      <pre id="runout" style="background:#0d1117">Predict the output first.</pre>
+    </div>
+  <p><code>[C-1]</code> simply never appears. The repeated <code>[B-07A]</code> gets its own span, <code>(39, 46)</code>, so a clerk can highlight both copies. <code>hit.span("row")</code> gives the position of just the row: <code>(6, 8)</code> selects <code>07</code> inside the first reference. The <code>findall</code> line has the same three references, but no positions, and the missing revision shows up as <code>''</code>, while <code>groupdict()</code> said <code>None</code>. The last line is a failed search: no match object at all.</p>
+  <p>Now change <code>[C-1]</code> to <code>[c-10]</code>, with a lowercase branch. Predict the count, then check it.</p>
+  <h2>5 · Named groups and positions on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q" data-q="q=7">
+      <p>You need each reference's position to highlight it. Which call should you use?</p>
+      <span class="opt" data-correct="1"><code>ref.finditer(note)</code></span>
+      <span class="opt"><code>ref.findall(note)</code></span>
+      <span class="opt"><code>ref.fullmatch(note)</code></span>
+      <div class="feedback"></div>
+    </div>
+  <table>
+    <tr><th>Tool</th><th>Gives</th><th>Missing optional group</th></tr>
+    <tr><td><code>finditer</code></td><td>match objects, left to right</td><td><code>None</code> from <code>group</code></td></tr>
+    <tr><td><code>findall</code> (several groups)</td><td>tuples of strings, no spans</td><td><code>''</code></td></tr>
+    <tr><td><code>hit.span()</code>, <code>hit.span("row")</code></td><td>start and stop, like a slice</td><td><code>(-1, -1)</code></td></tr>
+    <tr><td><code>hit.groupdict()</code></td><td>all named fields</td><td><code>None</code></td></tr>
+    <tr><td><code>hit.group("typo")</code></td><td><code>IndexError</code></td><td>a programming mistake</td></tr>
+  </table>
+  <p>The rule for the day: <strong>use <code>finditer</code> when positions matter, keep captured fields as text, and treat <code>None</code> as data but <code>IndexError</code> as a bug.</strong></p>
+  <p><strong>Independent practice</strong> Write a function <code>row_highlights(note)</code> that returns a list of pairs: the row text and <code>hit.span("row")</code>. Include duplicates. Test adjacent references such as <code>[B-07][C-10]</code>, a note with none, and a malformed token between two good ones. For every pair, assert that slicing the original note with the span gives back the row text.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe how to tell a failed search, an absent optional field and a misspelled group name apart. Which of the three signals a programming mistake?</strong> Save your answer to <code>submissions/lesson_050_exit.txt</code>.</p>
+  <div class="card">
+    <textarea id="exit" style="width:100%;min-height:70px;font-family:monospace;border:1px solid var(--line);border-radius:8px;padding:10px"
+      placeholder="My answer..."></textarea>
+    <button class="btn" id="saveExit">Save exit ticket</button>
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/re.html#re.finditer"><code>re.finditer</code></a> in the <code>re</code> module documentation. Then read the <a href="https://docs.python.org/3/library/re.html#match-objects">match objects</a> section, and find what <code>Match.span</code> returns for a group that didn't take part in the match. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-020, catalog code checks, is due <strong>Wed Mar 3, 11:59 p.m. CT</strong>. On Tue Mar 2, finish the pack with <a href="class_051.html">Lesson 051: literal patterns and replacement callbacks</a>.</p>
+  <p class="meta">Further reading · <a href="https://docs.python.org/3/library/re.html#re.finditer">Python Standard Library · re.finditer</a></p>
+</div>
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const lesson = "050";
+  const traces = ["3 matches\n(3, 10) (6, 8) {'site': 'B', 'row': '07', 'rev': 'A'}\n(14, 20) (17, 19) {'site': 'C', 'row': '10', 'rev': None}\n(39, 46) (42, 44) {'site': 'B', 'row': '07', 'rev': 'A'}\n[('B', '07', 'A'), ('C', '10', ''), ('B', '07', 'A')]\nNone\n"];
+  const start = byId("startBtn"), note = byId("timerNote");
+  let elapsed = 0, since = 0, interval = null;
+  const total = 30*60;
+  function tick() {
+    const ms = elapsed + (interval === null ? 0 : Date.now() - since);
+    const s = Math.max(0, Math.min(total, Math.floor(ms / 1000)));
+    byId("timer").textContent = [Math.floor(s/60), s%60].map(v=>String(v).padStart(2,"0")).join(":");
+    if (s === total) {
+      clearInterval(interval);
+      interval = null;
+      start.disabled = true;
+      start.textContent = "Finished";
+      note.textContent = "Time is up. Save your exit ticket.";
+    }
+  }
+  start.onclick = () => {
+    if (interval === null) {
+      since = Date.now();
+      interval = setInterval(tick, 250);
+      start.textContent = "Pause";
+      note.textContent = "Running";
+    } else {
+      elapsed += Date.now() - since;
+      clearInterval(interval);
+      interval = null;
+      start.textContent = "Resume";
+      note.textContent = "Paused";
+      tick();
+    }
+  };
+  byId("resetBtn").onclick = () => {
+    clearInterval(interval);
+    interval = null;
+    elapsed = 0;
+    start.disabled = false;
+    start.textContent = "Start 30-minute timer";
+    note.textContent = "Reset";
+    tick();
+  };
+  function download(name, value) {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([value], {type:"text/plain;charset=utf-8"}));
+    link.download = name;
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href), 1500);
+  }
+  const exit = byId("exit");
+  exit.setAttribute("aria-label","Exit ticket");
+  byId("saveExit").onclick = () => download("lesson_"+lesson+"_exit.txt", exit.value);
+  document.querySelectorAll(".q").forEach(q=>{
+    const feedback = q.querySelector(".feedback");
+    const options = q.querySelectorAll(".opt");
+    if (feedback) feedback.setAttribute("role","status");
+    options.forEach(option=>{
+      option.setAttribute("role","button");
+      option.tabIndex=0;
+      option.setAttribute("aria-pressed","false");
+      option.onkeydown=e=>{
+        if(e.key==="Enter" || e.key===" "){e.preventDefault();option.click();}
+      };
+      option.addEventListener("click",()=>{
+        options.forEach(x=>{
+          x.classList.remove("right","wrong");
+          x.setAttribute("aria-pressed",String(x===option));
+        });
+        if(!feedback) return;
+        const correct = option.dataset.correct==="1";
+        option.classList.add(correct?"right":"wrong");
+        feedback.textContent=correct?"Correct. Explain why in your own words.":"Try again. Trace one step at a time.";
+        feedback.className="feedback "+(correct?"ok":"bad");
+      });
+    });
+  });
+  document.querySelectorAll('[id^="runbox"]').forEach((box,i)=>{
+    const editor=box.querySelector("textarea"), out=box.querySelector("pre");
+    const original=editor.defaultValue;
+    editor.setAttribute("aria-label","Python example "+(i+1));
+    editor.rows=Math.min(16, Math.max(4,original.split("\n").length+1));
+    out.setAttribute("role","status");
+    box.querySelector(".trace").onclick=()=>{
+      out.textContent=editor.value===original?traces[i]:"This draft differs from the example. Save the .py file to check your edits in Python, or undo your changes to see the original trace.";
+    };
+    editor.oninput=()=>out.textContent="Edited draft. Save your work before leaving.";
+    box.querySelector(".saveCode").onclick=()=>download("lesson_"+lesson+"_"+(i+1)+".py",editor.value);
+  });
+})();
+
+(() => {
+  const card = document.getElementById("recallCard");
+  if (!card) return;
+  const box = document.getElementById("recallAnswer"), feedback = document.getElementById("recallFeedback");
+  const key = document.getElementById("recallKey"), checks = JSON.parse(card.dataset.keys);
+  document.getElementById("checkRecall").addEventListener("click", () => {
+    const answer = box.value.trim();
+    if (!answer) {
+      feedback.textContent = "Type your answer first, then check it.";
+      feedback.className = "feedback bad";
+      box.focus();
+      return;
+    }
+    const correct = checks.every(pattern => new RegExp(pattern, "i").test(answer));
+    feedback.textContent = correct
+      ? "Correct. Compare your wording with the model answer below."
+      : "Not quite. Read the model answer below and reread the previous lesson if it surprises you.";
+    feedback.className = "feedback " + (correct ? "ok" : "bad");
+    key.hidden = false;
+  });
+})();
+</script>
+<!-- course-bar --><script>
 /* Course bar for lesson pages. tools/add_lesson_nav.py inlines this script into
    each class page (lessons stay self-contained: no external script files), with
    {"id": "class-L050", "at": 50, "total": 147, "pack": 17, "guide": "lessons/week_17/README.md", "prev": {"short": "L049", "title": "L049 · Search, match and fullmatch", "path": "lessons/week_17/class_049.html"}, "next": {"short": "L051", "title": "L051 · Literal patterns and replacement callbacks", "path": "lessons/week_17/class_051.html"}, "task": null} replaced by that lesson's place in the course. */

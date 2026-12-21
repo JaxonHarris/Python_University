@@ -19,17 +19,58 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L050 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L050 · Named groups and match positions</h1>
-<p>Monday, Mar 1, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall the scanner</h2>
-<p>A shelf note can mention several books. Why would fullmatch on the entire sentence miss a useful code? Today you will extract repeated references in order and keep the original positions so a clerk can highlight them.</p>
-<h2>3–8 min · Capture fields</h2>
-<p>Meridian marks a shelf reference with square brackets. Inside is a branch letter, a hyphen, two digits and an optional revision letter. A backslash makes each bracket literal in the pattern. The syntax <code>(?P&lt;row&gt;[0-9]{2})</code> names a captured field row. The question mark in the opening syntax introduces the group extension. A question mark after a closing parenthesis makes the entire group optional.</p>
-<h2>8–16 min · Trace the highlights</h2>
-<p>Write the index above each character in the note. Predict what the second match will contain in rev. Compare each reported span with a Python slice.</p>
+<div>
+  <p>Python University · Pack 17 · Lesson 050 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 050: Named groups and match positions</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_050_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Mon Mar 1, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 049 (search, match and fullmatch) and Lesson 016 (dictionaries keyed by name). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Escape brackets and capture named fields with <code>(?P&lt;name&gt;...)</code>.</li>
+    <li>Make a group optional, and predict the <code>None</code> it gives when absent.</li>
+    <li>Loop over every match with <code>finditer</code>, and read <code>span()</code>, <code>group()</code> and <code>groupdict()</code>.</li>
+    <li>Check a reported span against a slice of the original note.</li>
+    <li>Tell a failed search, an absent optional field and a misspelled group name apart.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 049, which method should a scanner use to accept a complete code, and why isn't <code>search</code> enough?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: highlight every reference</h2>
+  <p>A shelf note can mention several books: <code>At [B-07A] or [C-10].</code> If you call <code>fullmatch</code> on that whole sentence, it fails, because the sentence is not a single reference. Yet the note holds two useful ones.</p>
+  <p>Meridian wants a clerk's screen to <strong>highlight</strong> each reference in place. That needs three things for every hit: the fields inside it, its order in the note and its exact position. Today you'll extract repeated references from left to right, and keep their positions so the original note never has to change.</p>
+  <h2>1 · Capture fields</h2>
+  <p>Meridian marks a shelf reference with square brackets. Inside is a branch letter, a hyphen, two digits and an optional revision letter. Build the pattern in pieces:</p>
+  <ul>
+    <li><code>\[</code> and <code>\]</code> are <strong>literal</strong> brackets. Without the backslash, <code>[</code> would start a character class.</li>
+    <li><code>(?P&lt;row&gt;[0-9]{2})</code> is a <strong>named group</strong>. It matches two digits and remembers them under the name <code>row</code>. The <code>?</code> right after the opening parenthesis introduces this group <strong>extension</strong>; it doesn't mean "optional" here.</li>
+    <li><code>(?P&lt;rev&gt;[A-Z])?</code> ends with a <code>?</code> <strong>after</strong> the closing parenthesis, which makes the whole group optional.</li>
+  </ul>
+  <p>Group 0 is always the complete match. A named group can also be read by number, counting opening parentheses from the left: <code>site</code> is group 1, <code>row</code> is group 2 and <code>rev</code> is group 3.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>In <code>(?P&lt;rev&gt;[A-Z])?</code>, what does the final <code>?</code> do?</p>
+      <span class="opt">Makes the whole group optional: zero or one revision letter</span>
+      <span class="opt">Introduces the name <code>rev</code></span>
+      <span class="opt">Makes the brackets literal</span>
+      
+    </div>
+    <div class="q">
+      <p>For the text <code>[C-10]</code>, what type does <code>hit.group("row")</code> return?</p>
+      <span class="opt">The string <code>"10"</code></span>
+      <span class="opt">The integer <code>10</code></span>
+      <span class="opt">A tuple of two digits</span>
+      
+    </div>
+  <h2>2 · Trace the highlights</h2>
+  <p>Write the index above each character in the note: <code>A</code> is 0, the first <code>[</code> is 3 and the second <code>[</code> is 14. Predict what the second match holds in <code>rev</code>, then compare each reported span with a slice.</p>
 <pre>import re
 ref = re.compile(r"\[(?P&lt;site&gt;[A-Z])-(?P&lt;row&gt;[0-9]{2})(?P&lt;rev&gt;[A-Z])?\]")
 note = "At [B-07A] or [C-10]."
@@ -38,16 +79,94 @@ for hit in ref.finditer(note):
     print(start, stop, hit.group(0), note[start:stop])
     print(hit.group("site"), hit.group("row"), hit.group("rev"))
 print(ref.fullmatch("[C-10]").groupdict())</pre>
-<p>The iterator yields non-overlapping matches from left to right. The span starts at the opening bracket and ends just past the closing bracket. Group zero contains the complete match. The row remains text, preserving its leading zero. The second revision is None. A request for a nonexistent group name would raise IndexError instead. The final dictionary includes every named field.</p>
-<h2>16–21 min · Compare two absences</h2>
-<p>Add <code>[C-1]</code> and another <code>[B-07A]</code> to the note. Count the matches. The malformed token produces no match at all. A missing optional revision still permits a match. Compare findall on this same pattern with finditer. With several captures, findall gives tuples of captured strings and omits span information.</p>
-<h2>21–28 min · Make a highlight list</h2>
-<p>Write a function returning a list of pairs containing the row text and the span of just that row. Try <code>hit.span("row")</code>. Include duplicates. Test adjacent references, a note with none and a malformed token between two good ones. Check each pair by slicing the original note.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>Describe how to distinguish a failed search, an absent optional field and a misspelled group name. Which of these signals a programming mistake?</p>
-<p>Save your answer as <code>lesson_050_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p><code>finditer</code> yields <strong>match objects</strong>, one per non-overlapping match, from left to right. The first span is <code>(3, 10)</code>: it starts at the opening bracket and stops <strong>just past</strong> the closing bracket at index 9, exactly like a slice, so <code>note[3:10]</code> prints the same <code>[B-07A]</code> as group 0. The fields are <code>B</code>, <code>07</code> and <code>A</code>. The row stays <strong>text</strong>, so its leading zero survives.</p>
+  <p>The second hit is <code>(14, 20)</code> with <code>[C-10]</code>, and its <code>rev</code> is <code>None</code>: the optional group took part in nothing. The last line asks for all the named fields at once with <code>groupdict()</code>, which includes <code>rev</code> with the value <code>None</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What would <code>note[hit.start():hit.end()]</code> give for the first hit?</p>
+      <span class="opt"><code>[B-07A]</code>, the same text as group 0</span>
+      <span class="opt"><code>B-07A</code>, without the brackets</span>
+      <span class="opt"><code>[B-07A</code> because the end index is excluded</span>
+      
+    </div>
+    <div class="q">
+      <p>On the first hit, what is <code>hit.group(2)</code>?</p>
+      <span class="opt"><code>"07"</code>, because <code>row</code> is the second group from the left</span>
+      <span class="opt"><code>"B"</code></span>
+      <span class="opt"><code>"A"</code></span>
+      
+    </div>
+  <h2>3 · Compare three absences</h2>
+  <p>Add <code>[C-1]</code> and a second <code>[B-07A]</code> to the note, and count the matches. <code>[C-1]</code> has one digit, so it produces <strong>no match at all</strong>: <code>finditer</code> skips past it. The repeated <code>[B-07A]</code> is found again, with its own span. Now separate three different signals:</p>
+  <ul>
+    <li><strong>A failed search.</strong> <code>ref.search("no references")</code> returns <code>None</code>. Nothing in the text matched. That is normal data, and your code should handle it.</li>
+    <li><strong>An absent optional field.</strong> The match succeeded, and <code>hit.group("rev")</code> is <code>None</code>. The reference is fine; it just has no revision.</li>
+    <li><strong>A misspelled group name.</strong> <code>hit.group("Row")</code> raises <code>IndexError: no such group</code>. That is a <strong>programming mistake</strong>: the pattern never defined that name, whatever the text says.</li>
+  </ul>
+  <p>Compare <code>findall</code> on the same pattern. With several groups, it returns a list of <strong>tuples of strings</strong>, one per match. It drops the spans, and it reports an absent group as an <strong>empty string</strong>, not <code>None</code>.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>Which of these signals a bug in the program, not in the note?</p>
+      <span class="opt"><code>IndexError</code> from <code>hit.group("Row")</code></span>
+      <span class="opt"><code>None</code> from <code>ref.search(note)</code></span>
+      <span class="opt"><code>None</code> from <code>hit.group("rev")</code></span>
+      
+    </div>
+    <div class="q">
+      <p>With <code>[C-1]</code> added between the two references, how many matches does <code>finditer</code> yield?</p>
+      <span class="opt">2: the malformed token is skipped</span>
+      <span class="opt">3, with <code>row</code> set to <code>"1"</code></span>
+      <span class="opt">1: the scan stops at the first malformed token</span>
+      
+    </div>
+  <h2>4 · Worked example: two kinds of missing</h2>
+  <p>This note holds two good references, a malformed one and a repeat. The loop prints the whole span, the span of just the row and all named fields. Predict the count and every line, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: a malformed token, an absent field and a repeat
+import re
+ref = re.compile(r&quot;\[(?P&lt;site&gt;[A-Z])-(?P&lt;row&gt;[0-9]{2})(?P&lt;rev&gt;[A-Z])?\]&quot;)
+note = &quot;At [B-07A] or [C-10], not [C-1]; again [B-07A].&quot;
+hits = list(ref.finditer(note))
+print(len(hits), &quot;matches&quot;)
+for hit in hits:
+    print(hit.span(), hit.span(&quot;row&quot;), hit.groupdict())
+print(ref.findall(note))
+print(ref.search(&quot;no references here&quot;))</pre>
+      <div> </div>
+      
+    </div>
+  <p><code>[C-1]</code> simply never appears. The repeated <code>[B-07A]</code> gets its own span, <code>(39, 46)</code>, so a clerk can highlight both copies. <code>hit.span("row")</code> gives the position of just the row: <code>(6, 8)</code> selects <code>07</code> inside the first reference. The <code>findall</code> line has the same three references, but no positions, and the missing revision shows up as <code>''</code>, while <code>groupdict()</code> said <code>None</code>. The last line is a failed search: no match object at all.</p>
+  <p>Now change <code>[C-1]</code> to <code>[c-10]</code>, with a lowercase branch. Predict the count, then check it.</p>
+  <h2>5 · Named groups and positions on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>You need each reference's position to highlight it. Which call should you use?</p>
+      <span class="opt"><code>ref.finditer(note)</code></span>
+      <span class="opt"><code>ref.findall(note)</code></span>
+      <span class="opt"><code>ref.fullmatch(note)</code></span>
+      
+    </div>
+  <table>
+    <tr><th>Tool</th><th>Gives</th><th>Missing optional group</th></tr>
+    <tr><td><code>finditer</code></td><td>match objects, left to right</td><td><code>None</code> from <code>group</code></td></tr>
+    <tr><td><code>findall</code> (several groups)</td><td>tuples of strings, no spans</td><td><code>''</code></td></tr>
+    <tr><td><code>hit.span()</code>, <code>hit.span("row")</code></td><td>start and stop, like a slice</td><td><code>(-1, -1)</code></td></tr>
+    <tr><td><code>hit.groupdict()</code></td><td>all named fields</td><td><code>None</code></td></tr>
+    <tr><td><code>hit.group("typo")</code></td><td><code>IndexError</code></td><td>a programming mistake</td></tr>
+  </table>
+  <p>The rule for the day: <strong>use <code>finditer</code> when positions matter, keep captured fields as text, and treat <code>None</code> as data but <code>IndexError</code> as a bug.</strong></p>
+  <p><strong>Independent practice</strong> Write a function <code>row_highlights(note)</code> that returns a list of pairs: the row text and <code>hit.span("row")</code>. Include duplicates. Test adjacent references such as <code>[B-07][C-10]</code>, a note with none, and a malformed token between two good ones. For every pair, assert that slicing the original note with the span gives back the row text.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>Describe how to tell a failed search, an absent optional field and a misspelled group name apart. Which of the three signals a programming mistake?</strong> Save your answer to <code>submissions/lesson_050_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3/library/re.html#re.finditer"><code>re.finditer</code></a> in the <code>re</code> module documentation. Then read the <a href="https://docs.python.org/3/library/re.html#match-objects">match objects</a> section, and find what <code>Match.span</code> returns for a group that didn't take part in the match. Pairs with Sections 2 and 3.</p>
+  <p><strong>Coming up:</strong> HW-020, catalog code checks, is due <strong>Wed Mar 3, 11:59 p.m. CT</strong>. On Tue Mar 2, finish the pack with <a href="class_051.html">Lesson 051: literal patterns and replacement callbacks</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.finditer">Python Standard Library · re.finditer</a></p>
+</div>
 
-<footer><p>Further reading · <a href="https://docs.python.org/3/library/re.html#re.finditer">Python Standard Library · re.finditer</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+
+</body></html>

@@ -19,17 +19,59 @@ tr,.q,.write{break-inside:avoid}.opt{display:block;padding:.18em}
 <body><header>PYTHON UNIVERSITY &nbsp; / &nbsp; L053 &nbsp; / &nbsp; 30 minutes</header>
 <p><small>Set a timer. Circle predictions and trace code on paper wherever the lesson asks you to run it. Use a separate sheet for longer answers.</small></p>
 
-
-<main>
-<h1>L053 · Mappings and dollar templates</h1>
-<p>Thursday, Mar 04, 2027 · 8:30–9:00 p.m. CT · 30 minutes</p>
-<p><small>Work offline. Set a 30-minute timer. Predict each result before running the example in a local Python file or tracing it on paper. All examples use fictional data.</small></p>
-<h2>0–3 min · Recall a missing field</h2>
-<p>A preview card has a title and no shelf yet. A final card needs both. What should the clerk see in each case? Today you will choose between strict formatting and a preview that keeps missing information visible.</p>
-<h2>3–8 min · Compare the layouts</h2>
-<p>With <code>"{title}".format(title="Map")</code> the keyword supplies a named field. Passing <code>**record</code> supplies keywords from a dictionary. With <code>format_map(record)</code> Python uses the supplied mapping directly. A dictionary subclass can define <code>__missing__</code> to provide a fallback on lookup. A dollar template uses another grammar. Write <code>$title</code> for a field, <code>${title}s</code> to separate the name from a suffix and <code>$$</code> for one literal dollar sign. Keep the layout under your control.</p>
-<h2>8–17 min · Trace three lookups</h2>
-<p>Predict which lines display a placeholder, which display a fallback and which trigger an exception. Compare the mapping used at each step.</p>
+<div>
+  <p>Python University · Pack 18 · Lesson 053 · <span>30 min</span> <span>class 2 of 3</span></p>
+  <h1>Lesson 053: Mappings and dollar templates</h1>
+  <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_053_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
+  <p>Thu Mar 4, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 052 (field width and precision), Lesson 016 (dictionaries keyed by name), Lesson 028 (inheritance and overriding) and Lesson 030 (raising and catching exceptions). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><strong>What you'll be able to do after this lesson</strong></p>
+  <ul>
+    <li>Fill named fields with <code>str.format</code>, with <code>**record</code> and with <code>format_map</code>, and say which mapping each one reads.</li>
+    <li>Write a <code>dict</code> subclass with <code>__missing__</code> that supplies a visible fallback.</li>
+    <li>Write <code>$title</code>, <code>${title}s</code> and <code>$$</code> in a <code>string.Template</code>.</li>
+    <li>Choose between <code>substitute</code> and <code>safe_substitute</code> for a final card and a preview.</li>
+    <li>Explain why a successful preview can't prove that a card is complete.</li>
+  </ul>
+  <div>
+    <p><label><strong>Recall · 2 minutes</strong> In Lesson 052, which f-string output revealed the trailing space in the title <code>"Map "</code>, and how did it show it?</label></p>
+    <div class="write"></div>
+    
+    
+    
+  </div>
+  <p>Use 19 minutes for the explanations, predictions and guided examples. Leave seven minutes to practice on your own and two for the exit ticket.</p>
+  <p>Show example output reveals a checked trace of the original code. To try changes, save your .py copy and run it with local Python or trace it on paper. Save drafts and your exit ticket before leaving. Nothing is submitted automatically.</p>
+  
+  
+  <h2>0 · The scenario: preview or final card?</h2>
+  <p>Meridian prints a card for each new book: a title and the shelf where it lives. A <strong>preview</strong> card goes to a clerk while the record is still being entered, and a <strong>final</strong> card goes on the shelf. A new record has a title and no shelf yet.</p>
+  <p>What should the clerk see in each case? On the preview, a missing shelf should be <strong>visible</strong>, so the clerk knows what to finish. On the final card, a missing shelf must <strong>stop</strong> the printing: a card that says <code>Map at</code> with nothing after it is worse than no card. Today you'll choose between strict formatting and a preview that keeps missing information in plain sight.</p>
+  <h2>1 · Compare the layouts</h2>
+  <p>A layout is a fixed string with named fields; the values come from a record. Python offers several ways to fill it, and they don't all look up names the same way.</p>
+  <ul>
+    <li><code>"{title}".format(title="Map")</code> supplies a named field as a keyword argument.</li>
+    <li><code>"{title}".format(**record)</code> unpacks a dictionary into keyword arguments. Python builds a <strong>new</strong>, plain set of keywords from the stored entries only.</li>
+    <li><code>"{title}".format_map(record)</code> uses the supplied mapping <strong>directly</strong>: each field is looked up with <code>record[name]</code>.</li>
+  </ul>
+  <p>A <code>dict</code> subclass can define <code>__missing__(self, key)</code>. Python calls it when <code>record[key]</code> finds no such key, and returns its result instead of raising <code>KeyError</code>. It doesn't add the key; the dictionary stays as it was.</p>
+  <p>A <strong>dollar template</strong>, <code>string.Template</code>, uses another, simpler grammar. Write <code>$title</code> for a field, <code>${title}s</code> to separate the name from a suffix, and <code>$$</code> for one literal dollar sign. <code>substitute</code> requires every field, and <code>safe_substitute</code> leaves an unresolved field in the text as it was written. Either way, the layout stays under your control: values are inserted once, and a <code>$</code> inside a value is never treated as a new field.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>What does <code>Template("$$ $cost").substitute(cost=7)</code> return?</p>
+      <span class="opt"><code>$ 7</code></span>
+      <span class="opt"><code>$$ 7</code></span>
+      <span class="opt"><code>7 7</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Which call reads the fields with <code>record[name]</code>, so that <code>__missing__</code> can answer?</p>
+      <span class="opt"><code>layout.format_map(record)</code></span>
+      <span class="opt"><code>layout.format(**record)</code></span>
+      <span class="opt">Both of them</span>
+      
+    </div>
+  <h2>2 · Trace three lookups</h2>
+  <p>Predict which lines display a placeholder, which display a fallback and which trigger an exception. Compare the mapping used at each step.</p>
 <pre>from string import Template
 class Preview(dict):
     def __missing__(self, key):
@@ -45,16 +87,106 @@ card = Template("$title at $shelf")
 print(card.safe_substitute(dict(record)))
 record["shelf"] = "B4"
 print(card.substitute(record))</pre>
-<p>The direct lookup reaches the fallback. Keyword expansion supplies only stored entries, leaving shelf unavailable. Converting to a plain dictionary for the preview also removes the custom lookup behavior. The template keeps the unresolved dollar field visible. The last call has all required values.</p>
-<h2>17–22 min · Test a strict card</h2>
-<p>Move the last substitution before the shelf assignment and use a plain dictionary. Catch KeyError. Try the same call with the Preview object. Its fallback can hide a missing field even from substitute. For final output, explicitly check required keys and values. The method name safe_substitute describes tolerance of missing fields. It provides no HTML escaping.</p>
-<h2>22–28 min · Build a review queue</h2>
-<p>Write two functions for ordinary dictionaries. One previews title and branch with visible unresolved fields. The other raises ValueError for a missing or blank string before making the final card. Try an empty dictionary, a blank branch and a title containing dollar signs. Confirm that a supplied value is inserted once.</p>
-<h2>28–30 min · Exit ticket</h2>
-<p>When does direct mapping lookup produce a different answer from keyword expansion? Explain why a successful preview alone cannot prove a card is complete.</p>
-<p>Save your answer as <code>lesson_053_exit.txt</code>. Keep a copy before leaving this page.</p>
-<div class="write"></div>
+  <p>The four lines are:</p>
+  <ul>
+    <li><code>Map at [shelf pending]</code>. <code>format_map</code> looks up <code>shelf</code> in <code>record</code> itself, so the lookup reaches the fallback in <code>Preview.__missing__</code>.</li>
+    <li><code>missing shelf</code>. Keyword expansion supplies only the stored entry, <code>title</code>. The new keywords have no <code>__missing__</code>, so <code>format</code> raises <code>KeyError</code>, and <code>error.args[0]</code> is the missing name.</li>
+    <li><code>Map at $shelf</code>. <code>dict(record)</code> makes a <strong>plain</strong> dictionary, which drops the custom lookup behavior. <code>safe_substitute</code> keeps the unresolved dollar field visible.</li>
+    <li><code>Map at B4</code>. The last call has all the required values, so strict substitution succeeds.</li>
+  </ul>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>After <code>layout.format_map(record)</code> prints the fallback, is <code>"shelf" in record</code> true?</p>
+      <span class="opt">No: <code>__missing__</code> returns a value but doesn't store the key</span>
+      <span class="opt">Yes: <code>__missing__</code> adds the key</span>
+      <span class="opt">It raises <code>KeyError</code></span>
+      
+    </div>
+    <div class="q">
+      <p>What does <code>Template("${title}s").substitute(title="Map")</code> return?</p>
+      <span class="opt"><code>Maps</code></span>
+      <span class="opt"><code>${Map}s</code></span>
+      <span class="opt">It raises <code>KeyError</code> for <code>titles</code></span>
+      
+    </div>
+  <h2>3 · Test a strict card</h2>
+  <p>Move the last substitution before the shelf assignment and use a plain dictionary: <code>card.substitute(dict(record))</code> raises <code>KeyError: 'shelf'</code>. Catch it and print a message. Good: a strict call stops a card with a missing field.</p>
+  <p>Now try the same call with the <code>Preview</code> object itself. It prints <code>Map at [shelf pending]</code> with <strong>no error</strong>. <code>substitute</code> looks fields up in the mapping it's given, so a <code>__missing__</code> fallback hides the missing field even from the strict method. Diagnose two more traps:</p>
+  <ul>
+    <li><strong>A blank value.</strong> <code>{"title": "Map", "shelf": " "}</code> has both keys, so <code>substitute</code> succeeds and prints <code>Map at  </code>. Having the key isn't the same as having a usable value.</li>
+    <li><strong>A misleading name.</strong> <code>safe_substitute</code> describes tolerance of missing fields only. It provides <strong>no HTML escaping</strong>, or any other kind of protection.</li>
+  </ul>
+  <p>For a final card, check the required keys and values <strong>explicitly</strong> before you format anything, and raise <code>ValueError</code> with the field's name.</p>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p><code>data</code> is a <code>Preview</code> with only a title. What does <code>card.substitute(data)</code> do?</p>
+      <span class="opt">Returns the card with <code>[shelf pending]</code>: the fallback answers the lookup</span>
+      <span class="opt">Raises <code>KeyError</code> for <code>shelf</code></span>
+      <span class="opt">Returns <code>Map at $shelf</code></span>
+      
+    </div>
+    <div class="q">
+      <p>Which call raises an error when <code>shelf</code> is missing from a plain dictionary?</p>
+      <span class="opt"><code>card.substitute(record)</code></span>
+      <span class="opt"><code>card.safe_substitute(record)</code></span>
+      <span class="opt">Neither of them</span>
+      
+    </div>
+  <h2>4 · Worked example: which call notices a missing shelf?</h2>
+  <p>Four records go through the preview and the strict card: an empty dictionary, a title only, a <code>Preview</code> object and a complete record whose title contains a dollar sign. Predict each pair of results, then press <strong>Show example output</strong>.</p>
+    <div>
+      <pre># Worked example: which call notices a missing shelf?
+from string import Template
+class Preview(dict):
+    def __missing__(self, key):
+        return f&quot;[{key} pending]&quot;
+card = Template(&quot;$title at $shelf&quot;)
+def strict(mapping):
+    try:
+        return card.substitute(mapping)
+    except KeyError as error:
+        return &quot;KeyError &quot; + repr(error.args[0])
+records = [{}, {&quot;title&quot;: &quot;Map&quot;}, Preview(title=&quot;Map&quot;), {&quot;title&quot;: &quot;$5 Atlas&quot;, &quot;shelf&quot;: &quot;B4&quot;}]
+for record in records:
+    print(type(record).__name__, &quot;|&quot;, card.safe_substitute(record), &quot;|&quot;, strict(record))
+print(Template(&quot;$$${cost} each, ${title}s&quot;).substitute(cost=5, title=&quot;Map&quot;))
+print(records[2], &quot;shelf&quot; in records[2])</pre>
+      <div> </div>
+      
+    </div>
+  <p>For plain dictionaries, the preview shows every unresolved field, and the strict card names the <strong>first</strong> missing one: <code>title</code> for the empty record. The <code>Preview</code> row is the warning: both calls succeed, so neither one tells you the shelf is missing.</p>
+  <p>The complete record shows that <code>$5</code> inside a value is inserted once, as text; it isn't read as a field. In the template line, <code>$$</code> gives one dollar sign and <code>${cost}</code> is the field right after it, and the braces separate <code>title</code> from the <code>s</code>. The last line confirms that the fallback stored nothing.</p>
+  <p>Now add a fifth record, <code>{"title": "Map", "shelf": ""}</code>. Predict both results, and decide which check would stop it.</p>
+  <h2>5 · Mappings and templates on one card</h2>
+  <p><strong>Predict.</strong></p>
+    <div class="q">
+      <p>With a <code>Preview</code> object that has only a title, what does <code>layout.format(**data)</code> do?</p>
+      <span class="opt">Raises <code>KeyError</code>: keyword expansion copies only stored entries</span>
+      <span class="opt">Uses the <code>__missing__</code> fallback</span>
+      <span class="opt">Prints the layout with <code>{shelf}</code> left in place</span>
+      
+    </div>
+  <table>
+    <tr><th>Call</th><th>Looks up fields in</th><th>Missing field</th></tr>
+    <tr><td><code>layout.format(**record)</code></td><td>new keywords, stored entries only</td><td><code>KeyError</code></td></tr>
+    <tr><td><code>layout.format_map(record)</code></td><td>the mapping itself</td><td><code>__missing__</code> if defined, else <code>KeyError</code></td></tr>
+    <tr><td><code>card.substitute(record)</code></td><td>the mapping itself</td><td><code>__missing__</code> if defined, else <code>KeyError</code></td></tr>
+    <tr><td><code>card.safe_substitute(record)</code></td><td>the mapping itself</td><td><code>$name</code> stays visible</td></tr>
+    <tr><td>explicit check</td><td>your own code</td><td><code>ValueError</code> with the field's name</td></tr>
+  </table>
+  <p>The rule for the day: <strong>preview with visible gaps, finish with explicit checks. A fallback is for display, never proof that a record is complete.</strong></p>
+  <p><strong>Independent practice</strong> Write two functions for ordinary dictionaries. <code>preview_card(record)</code> shows the title and branch, leaving unresolved fields visible. <code>final_card(record)</code> raises <code>ValueError</code> for a missing or blank string before it makes the card. Predict and then test an empty dictionary, a blank branch and a title containing dollar signs, and confirm that a supplied value is inserted exactly once.</p>
+  <h2>6 · Exit ticket</h2>
+  <p>In two or three sentences: <strong>When does direct mapping lookup produce a different answer from keyword expansion? Explain why a successful preview alone can't prove that a card is complete.</strong> Save your answer to <code>submissions/lesson_053_exit.txt</code>.</p>
+  <div>
+    <div class="write"></div>
+    
+  </div>
+  <h2>7 · Before next class</h2>
+  <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/string.html#template-strings">Template strings</a> in the <code>string</code> module documentation. Find the rules for <code>$$</code> and <code>${identifier}</code>, and what <code>safe_substitute</code> does with a placeholder it can't fill. Then read <a href="https://docs.python.org/3/library/stdtypes.html#str.format_map"><code>str.format_map</code></a> and its <code>__missing__</code> example. Pairs with Sections 1 and 2.</p>
+  <p><strong>Coming up:</strong> HW-021, inventory strips, is due <strong>Mon Mar 8, 11:59 p.m. CT</strong>. On Fri Mar 5, finish the pack with <a href="class_054.html">Lesson 054: HTML text and JSON exports</a>.</p>
+  <p>Further reading · <a href="https://docs.python.org/3.12/library/string.html#template-strings">Python Standard Library · Template strings</a></p>
+</div>
 
-<footer><p>Further reading · <a href="https://docs.python.org/3.12/library/string.html#template-strings">Python Standard Library · Template strings</a></p>
-<a href="README.md">Pack guide</a> · <a href="../../dashboard/index.html">Study desk</a></footer>
-</main></body></html>
+
+</body></html>
