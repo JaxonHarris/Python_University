@@ -1,0 +1,548 @@
+{
+  "id": "PCPP1-C",
+  "title": "PCPP1 practice · Form C",
+  "minutes": 65,
+  "scope": "Original course practice for PCPP1-32-102. Use Python 3.12 behavior unless a version is specified and a fresh environment for each question. Choose one letter A–D unless asked to select TWO. For two, enter both letters together. Each exact response earns one course point. No partial credit. Allow about 86 seconds per item. This simulation uses text responses and course scoring.",
+  "questions": [
+    {
+      "id": "PCPP1-C-01",
+      "title": "Comparing specimens",
+      "prompt": "What does this print?",
+      "code": "class Plant:\n    def __eq__(self, other):\n        return NotImplemented\n\na = Plant()\nb = Plant()\nprint(a == b, a == a)",
+      "options": [
+        "False True",
+        "True True",
+        "False False",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "PCPP1-C-02",
+      "title": "A public label",
+      "prompt": "What does this print?",
+      "code": "from functools import wraps\n\ndef label(f):\n    @wraps(f)\n    def tag():\n        return '[' + f() + ']'\n    return tag\n\n@label\ndef fern():\n    return 'F'\n\nprint(fern.__name__, fern.__wrapped__())",
+      "options": [
+        "tag F",
+        "fern [F]",
+        "fern F",
+        "tag [F]"
+      ]
+    },
+    {
+      "id": "PCPP1-C-03",
+      "title": "A growing border",
+      "prompt": "What does this print?",
+      "code": "def border(chars):\n    def decorate(f):\n        def draw():\n            return ''.join(chars) + f()\n        return draw\n    return decorate\n\nmarks = ['+']\n@border(marks)\ndef bed():\n    return '3'\n\nmarks.append('*')\nmarks = ['!']\nprint(bed())",
+      "options": [
+        "!3",
+        "+3",
+        "3",
+        "+*3"
+      ]
+    },
+    {
+      "id": "PCPP1-C-04",
+      "title": "A bound factory",
+      "prompt": "Select TWO true statements after these assignments.",
+      "code": "class Seed:\n    @classmethod\n    def sprout(cls):\n        return cls()\n\nclass Oak(Seed):\n    pass\n\nfactory = Oak().sprout\ntree = factory()",
+      "options": [
+        "factory.__self__ is Oak",
+        "tree is an instance of Seed",
+        "type(tree) is Seed",
+        "factory needs an explicit instance argument"
+      ]
+    },
+    {
+      "id": "PCPP1-C-05",
+      "title": "Deleting a reading",
+      "prompt": "What does this print?",
+      "code": "class Reading:\n    def __get__(self, obj, owner):\n        return obj.__dict__.get('raw', 0)\n    def __delete__(self, obj):\n        obj.__dict__.pop('raw')\n\nclass Pot:\n    level = Reading()\n\np = Pot()\nvars(p).update(raw=8, level=5)\ndel p.level\nprint(p.level, vars(p)['level'])",
+      "options": [
+        "5 5",
+        "0 5",
+        "8 5",
+        "KeyError"
+      ]
+    },
+    {
+      "id": "PCPP1-C-06",
+      "title": "Shadowing a method",
+      "prompt": "What does this print?",
+      "code": "class Guide:\n    def zone(self):\n        return 'north'\n\ng = Guide()\ng.zone = lambda: 'south'\nprint(g.zone(), Guide.zone(g))",
+      "options": [
+        "north north",
+        "TypeError",
+        "south south",
+        "south north"
+      ]
+    },
+    {
+      "id": "PCPP1-C-07",
+      "title": "Building a tag",
+      "prompt": "What does this print?",
+      "code": "class Tag(str):\n    def __new__(cls, text):\n        return super().__new__(cls, text.strip().upper())\n\nt = Tag(' ivy ')\nprint(t, type(t.lower()).__name__)",
+      "options": [
+        "IVY Tag",
+        "IVY str",
+        "ivy str",
+        "ivy Tag"
+      ]
+    },
+    {
+      "id": "PCPP1-C-08",
+      "title": "A shared procedure",
+      "prompt": "What does this print?",
+      "code": "from abc import ABC, abstractmethod\n\nclass Tour(ABC):\n    @abstractmethod\n    def start(self):\n        return 'gate'\n\nclass Walk(Tour):\n    def start(self):\n        return super().start() + '-pond'\n\nprint(Walk().start())",
+      "options": [
+        "gate-pond",
+        "gate",
+        "TypeError",
+        "NotImplementedError"
+      ]
+    },
+    {
+      "id": "PCPP1-C-09",
+      "title": "A class namespace",
+      "prompt": "What does this print?",
+      "code": "class Meta(type):\n    def __new__(m, name, bases, ns):\n        ns['own'] = 'badge' in ns\n        return super().__new__(m, name, bases, ns)\n\nclass Herb(metaclass=Meta):\n    badge = 1\n\nclass Mint(Herb):\n    pass\n\nprint(Herb.own, Mint.own)",
+      "options": [
+        "True True",
+        "False True",
+        "True False",
+        "False False"
+      ]
+    },
+    {
+      "id": "PCPP1-C-10",
+      "title": "Following a failure",
+      "prompt": "What does this print?",
+      "code": "def scan():\n    return int('fern')\n\ntry:\n    scan()\nexcept ValueError as err:\n    tb = err.__traceback__\n    print(tb.tb_next.tb_frame.f_code.co_name)",
+      "options": [
+        "<module>",
+        "scan",
+        "int",
+        "ValueError"
+      ]
+    },
+    {
+      "id": "PCPP1-C-11",
+      "title": "Translating a bad label",
+      "prompt": "Select TWO true statements about the captured error.",
+      "code": "try:\n    try:\n        int('oak')\n    except ValueError as err:\n        err.add_note('bed 4')\n        raise RuntimeError('bad tag') from err\nexcept RuntimeError as failure:\n    saved = failure",
+      "options": [
+        "saved.__context__ is None",
+        "str(saved) contains bed 4",
+        "saved.__cause__ is saved.__context__",
+        "saved.__cause__.__notes__ equals ['bed 4']"
+      ]
+    },
+    {
+      "id": "PCPP1-C-12",
+      "title": "Partitioning errors",
+      "prompt": "What does this print?",
+      "code": "group = ExceptionGroup('plot', [\n    KeyError('x'), TypeError(), IndexError(), ValueError()\n])\nhit, rest = group.split(LookupError)\nprint(len(hit.exceptions), type(rest.exceptions[0]).__name__)",
+      "options": [
+        "2 TypeError",
+        "1 TypeError",
+        "2 ValueError",
+        "1 KeyError"
+      ]
+    },
+    {
+      "id": "PCPP1-C-13",
+      "title": "A circular collection",
+      "prompt": "What does this print?",
+      "code": "from copy import copy, deepcopy\nbeds = []\nbeds.append(beds)\ns = copy(beds)\nd = deepcopy(beds)\nprint(s[0] is s, d[0] is d)",
+      "options": [
+        "True True",
+        "True False",
+        "False False",
+        "False True"
+      ]
+    },
+    {
+      "id": "PCPP1-C-14",
+      "title": "A plant register",
+      "prompt": "A trusted local shelf stores a plain list under 'ids' with writeback=False. Which action durably adds 9 when followed by a successful close?",
+      "code": "",
+      "options": [
+        "Call db['ids'].append(9)",
+        "Assign db['ids'] = db['ids'] + [9]",
+        "Append to db['ids'] and call db.sync()",
+        "Append to a local copy and delete the local name"
+      ]
+    },
+    {
+      "id": "PCPP1-C-15",
+      "title": "Two delimiters",
+      "prompt": "What does this print?",
+      "code": "import csv\nrow = next(csv.reader(['A;\"fern;ivy\";3'], delimiter=';'))\nprint(len(row), row[1], type(row[-1]).__name__)",
+      "options": [
+        "3 fern;ivy str",
+        "4 fern int",
+        "3 fern;ivy int",
+        "3 \"fern;ivy\" str"
+      ]
+    },
+    {
+      "id": "PCPP1-C-16",
+      "title": "A broken payload",
+      "prompt": "What does this print?",
+      "code": "import json\ntry:\n    json.loads('{\"id\": 2,}')\nexcept json.JSONDecodeError as err:\n    print(isinstance(err, ValueError), err.lineno)\nelse:\n    print('ok')",
+      "options": [
+        "ok",
+        "False 0",
+        "True 1",
+        "False 1"
+      ]
+    },
+    {
+      "id": "PCPP1-C-17",
+      "title": "Reading mixed content",
+      "prompt": "What does this print?",
+      "code": "from xml.etree import ElementTree as ET\nroot = ET.fromstring('<bed>A<name>ivy</name>B</bed>')\nprint(root.text, root[0].tail, ''.join(root.itertext()))",
+      "options": [
+        "A ivy AB",
+        "A B AivyB",
+        "A None Aivy",
+        "A B ABivy"
+      ]
+    },
+    {
+      "id": "PCPP1-C-18",
+      "title": "A nullable input",
+      "prompt": "Select TWO true statements about this definition.",
+      "code": "def lookup(code: str | None) -> str:\n    return code or 'unknown'",
+      "options": [
+        "lookup() returns 'unknown'",
+        "Python rejects lookup(4) before entering the body",
+        "A static checker can flag lookup(4)",
+        "lookup(None) returns 'unknown'"
+      ]
+    },
+    {
+      "id": "PCPP1-C-19",
+      "title": "Sharing a default",
+      "prompt": "What does this print?",
+      "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Bed:\n    tags: list[str] = field(default_factory=list)\n\na = Bed()\nb = Bed(a.tags)\nc = Bed()\na.tags.append('dry')\nprint(len(b.tags), len(c.tags))",
+      "options": [
+        "1 0",
+        "0 0",
+        "1 1",
+        "0 1"
+      ]
+    },
+    {
+      "id": "PCPP1-C-20",
+      "title": "Frozen containers",
+      "prompt": "Select TWO operations that succeed independently on this object.",
+      "code": "from dataclasses import dataclass\n\n@dataclass(frozen=True, slots=True)\nclass Plot:\n    names: list[str]\n\np = Plot(['ash'])",
+      "options": [
+        "p.names = []",
+        "p.names.append('elm')",
+        "hash(p)",
+        "p.names[0] = 'oak'"
+      ]
+    },
+    {
+      "id": "PCPP1-C-21",
+      "title": "A failed entrance",
+      "prompt": "What does this print?",
+      "code": "events = []\nclass Visit:\n    def __enter__(self):\n        events.append('in')\n        raise ValueError()\n    def __exit__(self, *args):\n        events.append('out')\n        return True\n\ntry:\n    with Visit():\n        events.append('body')\nexcept ValueError:\n    events.append('error')\nprint(*events)",
+      "options": [
+        "in out",
+        "in out error",
+        "in body out",
+        "in error"
+      ]
+    },
+    {
+      "id": "PCPP1-C-22",
+      "title": "An index key",
+      "prompt": "Which value is a valid dictionary key?",
+      "code": "",
+      "options": [
+        "('A', ['ivy'])",
+        "({'bed': 1},)",
+        "('A', frozenset({'ivy'}))",
+        "('A', {'ivy'})"
+      ]
+    },
+    {
+      "id": "PCPP1-C-23",
+      "title": "Two identical labels",
+      "prompt": "What does this print?",
+      "code": "import re\npattern = r'(?P<tag>[A-Z]+)-(?P=tag)'\nprint([s for s in ['AB-A', 'A-A', 'AB-AB', 'A-AA']\n       if re.fullmatch(pattern, s)])",
+      "options": [
+        "['A-A', 'AB-AB']",
+        "['A-A', 'AB-AB', 'A-AA']",
+        "['AB-AB']",
+        "[]"
+      ]
+    },
+    {
+      "id": "PCPP1-C-24",
+      "title": "Limiting a match",
+      "prompt": "What does this print?",
+      "code": "import re\ntext = '<a><b>'\nprint(re.findall(r'<.*?>', text), re.findall(r'<.*>', text))",
+      "options": [
+        "['<a><b>'] ['<a>', '<b>']",
+        "['a', 'b'] ['ab']",
+        "['<a>'] ['<b>']",
+        "['<a>', '<b>'] ['<a><b>']"
+      ]
+    },
+    {
+      "id": "PCPP1-C-25",
+      "title": "A format hook",
+      "prompt": "What does this print?",
+      "code": "class Label:\n    def __str__(self):\n        return 'ivy'\n    def __format__(self, spec):\n        return 'bed-' + spec\n\nx = Label()\nprint(f'{x:3} {x!s:*>5}')",
+      "options": [
+        "ivy **ivy",
+        "bed-3 **ivy",
+        "bed-3 bed-*>5",
+        "TypeError"
+      ]
+    },
+    {
+      "id": "PCPP1-C-26",
+      "title": "Template processing",
+      "prompt": "A Python 3.14 t-string interpolates a plant name for an HTML text node. Select TWO true statements.",
+      "code": "",
+      "options": [
+        "Evaluating the t-string creates a Template object",
+        "Interpolation automatically escapes HTML characters",
+        "A renderer can distinguish literal pieces from interpolations",
+        "The interpolation expression runs only when the page is displayed"
+      ]
+    },
+    {
+      "id": "PCPP1-C-27",
+      "title": "A failed import",
+      "prompt": "A parser returns an empty inventory on every exception without reporting the error. Which PEP 20 principle most directly addresses silent failure?",
+      "code": "",
+      "options": [
+        "Prefer flat structures",
+        "Prefer sparse layouts",
+        "Errors should never pass silently unless explicitly silenced",
+        "Prefer one obvious way"
+      ]
+    },
+    {
+      "id": "PCPP1-C-28",
+      "title": "Default arguments",
+      "prompt": "Which signature follows PEP 8 spacing for annotated and unannotated defaults?",
+      "code": "",
+      "options": [
+        "def grow(n: int = 1, dry=False):",
+        "def grow(n:int=1, dry = False):",
+        "def grow(n: int=1, dry=False):",
+        "def grow(n: int = 1, dry = False):"
+      ]
+    },
+    {
+      "id": "PCPP1-C-29",
+      "title": "Naming a module",
+      "prompt": "Select TWO names that follow the usual PEP 8 convention for the indicated role.",
+      "code": "",
+      "options": [
+        "plantLabel for a new public function",
+        "PlantLabel for a class",
+        "MAX_ROWS for a module constant",
+        "PlantLabel for a module"
+      ]
+    },
+    {
+      "id": "PCPP1-C-30",
+      "title": "Documenting a helper",
+      "prompt": "Which layout best follows PEP 257 for a multiline function docstring?",
+      "code": "",
+      "options": [
+        "Repeat the signature and omit a summary",
+        "Begin with a blank line and end inside the last paragraph",
+        "Use inline comments between the parameters",
+        "Give a one-line imperative summary, a blank line and details, with closing quotes on their own line"
+      ]
+    },
+    {
+      "id": "PCPP1-C-31",
+      "title": "One deliberate exception",
+      "prompt": "A Ruff check flags a re-export with F401. The public API must stay unchanged and the team requires a local suppression for just this rule. Which suffix meets that policy?",
+      "code": "",
+      "options": [
+        "# noqa: F401",
+        "# noqa",
+        "# type: ignore",
+        "# pylint: disable=unused-import"
+      ]
+    },
+    {
+      "id": "PCPP1-C-32",
+      "title": "Separating checks",
+      "prompt": "A file is formatted consistently but passes a string to a function expecting an integer. Which review step directly checks this contract without running the program?",
+      "code": "",
+      "options": [
+        "Measure line coverage",
+        "Sort imports",
+        "Run a static type checker on the annotated code",
+        "Reformat with Black"
+      ]
+    },
+    {
+      "id": "PCPP1-C-33",
+      "title": "A missing path",
+      "prompt": "A test calls rate(2) only. All executable lines in rate run. Which additional call takes the untested branch?",
+      "code": "def rate(n):\n    fee = 1\n    if n > 0:\n        fee += 2\n    return fee",
+      "options": [
+        "rate(1)",
+        "rate(0)",
+        "rate(3)",
+        "rate(2) again"
+      ]
+    },
+    {
+      "id": "PCPP1-C-34",
+      "title": "Splitting a message",
+      "prompt": "A TCP sender makes two successful writes. Select TWO outcomes a receiver with a large buffer must allow for in one recv call.",
+      "code": "",
+      "options": [
+        "The call is guaranteed to receive a whole write",
+        "Bytes within one connection can arrive at the application in reverse order",
+        "Only part of the first write is returned",
+        "Bytes from both writes are returned"
+      ]
+    },
+    {
+      "id": "PCPP1-C-35",
+      "title": "A protocol upgrade",
+      "prompt": "Which HTTP version first introduced binary framing with multiplexed streams on a single TCP connection?",
+      "code": "",
+      "options": [
+        "HTTP/1.1",
+        "HTTP/2",
+        "HTTP/3",
+        "HTTP/1.0"
+      ]
+    },
+    {
+      "id": "PCPP1-C-36",
+      "title": "Finding a new plant",
+      "prompt": "POST /plants returns 201 with an empty body. Which response header conventionally identifies the newly created plant resource?",
+      "code": "",
+      "options": [
+        "Location",
+        "Accept",
+        "Content-Type",
+        "If-Match"
+      ]
+    },
+    {
+      "id": "PCPP1-C-37",
+      "title": "A batch insert",
+      "prompt": "What does this print?",
+      "code": "import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.execute('CREATE TABLE pot (zone TEXT, n INTEGER)')\ndb.executemany('INSERT INTO pot VALUES (?, ?)',\n               [('A', 2), ('B', 3), ('A', 4)])\nrow = db.execute('SELECT COUNT(*), SUM(n) FROM pot WHERE zone = ?',\n                 ('A',)).fetchone()\nprint(*row)\ndb.close()",
+      "options": [
+        "3 9",
+        "2 4",
+        "1 6",
+        "2 6"
+      ]
+    },
+    {
+      "id": "PCPP1-C-38",
+      "title": "A rejected batch",
+      "prompt": "What does this print with the default sqlite3 connection settings?",
+      "code": "import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.execute('CREATE TABLE tag (id INTEGER PRIMARY KEY)')\ndb.execute('INSERT INTO tag VALUES (1)')\ndb.commit()\ntry:\n    with db:\n        db.execute('INSERT INTO tag VALUES (2)')\n        db.execute('INSERT INTO tag VALUES (1)')\nexcept sqlite3.IntegrityError:\n    pass\nprint(db.execute('SELECT COUNT(*) FROM tag').fetchone()[0])\ndb.close()",
+      "options": [
+        "0",
+        "2",
+        "1",
+        "3"
+      ]
+    },
+    {
+      "id": "PCPP1-C-39",
+      "title": "Filtering a record",
+      "prompt": "A logger at INFO has propagation disabled and two attached handlers. One starts at DEBUG and one at ERROR. With no other filters, which handlers receive a WARNING for emission?",
+      "code": "",
+      "options": [
+        "Neither",
+        "Only the DEBUG handler",
+        "Only the ERROR handler",
+        "Both handlers"
+      ]
+    },
+    {
+      "id": "PCPP1-C-40",
+      "title": "Tracing a request",
+      "prompt": "Select TWO practices that let reviewers correlate several JSON log events for one operation while minimizing private data.",
+      "code": "",
+      "options": [
+        "Generate an opaque request ID at entry",
+        "Generate an unrelated request ID for every event",
+        "Use an email address as the request ID",
+        "Bind the request ID to the operation and clear it on exit"
+      ]
+    },
+    {
+      "id": "PCPP1-C-41",
+      "title": "An unfinished feature",
+      "prompt": "A team integrates small changes daily. The exhibit search must remain unavailable to visitors while its implementation lands. What best supports both needs?",
+      "code": "",
+      "options": [
+        "Keep all changes on a long-lived branch",
+        "Publish the unfinished route without navigation links",
+        "Merge small reviewed increments behind a default-off feature flag and test both states",
+        "Revert the integration branch each night"
+      ]
+    },
+    {
+      "id": "PCPP1-C-42",
+      "title": "An escalation threshold",
+      "prompt": "A rehearsal reveals that a planned migration may drop exhibit labels. The agreed escalation threshold is any potential data loss. What should the lead do first?",
+      "code": "",
+      "options": [
+        "Wait for a confirmed production loss",
+        "Postpone discussion until the retrospective",
+        "Proceed because the failure was in rehearsal",
+        "Pause rollout and notify the decision owner with evidence, impact and recovery options"
+      ]
+    },
+    {
+      "id": "PCPP1-C-43",
+      "title": "Scoping generated tests",
+      "prompt": "Which request gives a coding assistant a testable goal with a narrow change boundary?",
+      "code": "",
+      "options": [
+        "Using the synthetic fixture and stated limits, propose tests only for minimum, maximum and invalid counts. Leave production code unchanged.",
+        "Improve the inventory repository until all checks are green.",
+        "Rewrite validation and generate tests that match the rewrite.",
+        "Infer all missing requirements from current outputs."
+      ]
+    },
+    {
+      "id": "PCPP1-C-44",
+      "title": "Reviewing an oracle",
+      "prompt": "An assistant wrote a test that calculates its expected fee by calling the same function it tests. Select TWO useful checks.",
+      "code": "",
+      "options": [
+        "Run the unchanged comparison many times",
+        "Derive expected fees from approved examples independently",
+        "Ask the same assistant to declare its test correct",
+        "Confirm the revised test catches a deliberate boundary error in an isolated copy"
+      ]
+    },
+    {
+      "id": "PCPP1-C-45",
+      "title": "A contribution record",
+      "prompt": "An AI-assisted change includes a substantial snippet with uncertain licensing. Team policy requires provenance review. Which action satisfies it?",
+      "code": "",
+      "options": [
+        "Rename identifiers and omit the source",
+        "Hold the snippet for source and license review, record the decision and obtain accountable approval before use",
+        "Accept the tool's confidence score as permission",
+        "Merge if two reviewers agree that the tests pass"
+      ]
+    }
+  ]
+}

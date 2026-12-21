@@ -144,6 +144,9 @@ def digest(data):
 def links(files):
     for name,data in files.items():
         if not name.endswith(('.html','.md')):continue
+        # Lesson sources link the way their rendered pages do (class_014.html
+        # from lessons/week_05/), so their links are checked on those pages.
+        if name.startswith('lessons/src/'):continue
         text=data.decode()
         if name.endswith('.md'):
             # Ignore link-like text inside single-line Markdown code spans.

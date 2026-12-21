@@ -1,0 +1,80 @@
+{
+  "id": "S5-M1",
+  "title": "Stage 5 cumulative midterm",
+  "minutes": 45,
+  "scope": "Take after Pack 40 including the lab and quiz. Covers Packs 1–40 with emphasis on Packs 31–40. Use the stated classroom rules for the fictional library. Assume CPython 3.12 and a fresh program for each item. Each question earns five points. Write code and explanations as text without running them.",
+  "questions": [
+    {
+      "id": "S5-M1-01",
+      "title": "A snapshot changes",
+      "prompt": "Give both output lines. Explain why they differ. Replace the snapshot assignment so later appends to the source list leave the saved list unchanged.",
+      "code": "row = {\"counts\": [3]}\nsaved = row.copy()\nrow[\"counts\"].append(5)\nprint(saved[\"counts\"])\nrow[\"counts\"] = [7]\nprint(row[\"counts\"])"
+    },
+    {
+      "id": "S5-M1-02",
+      "title": "A tagged record",
+      "prompt": "Write free(row) for a dict with a required v tag. Exact integer 1 uses free. Exact integer 2 uses total minus held. Counts must be exact nonnegative integers with held at most total. Ignore unrelated fields. Raise ValueError on missing or invalid inputs. Leave row unchanged.",
+      "code": ""
+    },
+    {
+      "id": "S5-M1-03",
+      "title": "A reader with a fault",
+      "prompt": "Give both lines. Why does the second lookup have a different meaning from the first? Name an exception that would escape this handler and give one reason to let it escape.",
+      "code": "from unittest.mock import Mock\nread = Mock(side_effect=[TimeoutError(), 0])\nfor code in [\"Bay\", \"Hill\"]:\n    try:\n        print(read(code))\n    except TimeoutError:\n        print(\"unknown\")"
+    },
+    {
+      "id": "S5-M1-04",
+      "title": "A misleading speedup",
+      "prompt": "One sample has 38 waits of 8 ms and two of 400 ms. Another has 37 waits of 7 ms and three of 300 ms. Find the nearest-rank p95 for both. Which has the lower maximum? Explain the opposing signals using positions.",
+      "code": ""
+    },
+    {
+      "id": "S5-M1-05",
+      "title": "Waiting room",
+      "prompt": "Give the output. Identify who was refused and explain why one more empty tick changes the final line contents. What would go wrong if you simply appended to a full deque with maxlen 2?",
+      "code": "from collections import deque\nq = deque()\ndone = []\nfor batch in (\"ABC\", \"D\", \"\"):\n    if q:\n        done.append(q.popleft())\n    for token in batch:\n        if len(q) < 2:\n            q.append(token)\nprint(done, list(q))"
+    },
+    {
+      "id": "S5-M1-06",
+      "title": "Two clocks",
+      "prompt": "A lookup begins at 1,000 ms with a total budget of 200 ms. A read times out at 1,130. The worker waits 25 ms. What limit remains for one retry? Is a correct reply at 1,200 usable under an inclusive deadline? Explain why checking after return alone cannot enforce that deadline and name a suitable Python interval clock.",
+      "code": ""
+    },
+    {
+      "id": "S5-M1-07",
+      "title": "The unfinished ledger",
+      "prompt": "At least 99.5 percent of 600 eligible lookups must be good. There are 596 known good results and two confirmed timeouts. The remaining outcomes are missing. Give the whole failure allowance, the range of possible bad counts and signed balances, and a release recommendation if complete evidence and one spare failure are required.",
+      "code": ""
+    },
+    {
+      "id": "S5-M1-08",
+      "title": "One recovery probe",
+      "prompt": "Two consecutive failures open a reader breaker for four ticks from the second failure at tick 6. Two arrivals occur in order at tick 10 before either finishes. A single probe is permitted at expiry. The probe fails at 13. Give the decisions at 9, both arrivals at 10 and the next possible probe tick. Explain the state update that protects the trial.",
+      "code": ""
+    },
+    {
+      "id": "S5-M1-09",
+      "title": "The second delivery",
+      "prompt": "A single worker storing book holds in SQLite commits a stock decrement. It crashes before recording the operation key. A duplicate command arrives. Explain the defect and specify a corrected transaction boundary, the reply for an identical retry after a successful commit and the treatment of the same key with another book. Assume a persistent store.",
+      "code": ""
+    },
+    {
+      "id": "S5-M1-10",
+      "title": "Interleaved events",
+      "prompt": "Give the output. Why would filtering on ticks alone be misleading? Give one competing explanation to investigate before blaming a reader update recorded at tick 3.",
+      "code": "events = [(6, \"X\", \"timeout\"), (4, \"X\", \"start\"),\n          (5, \"Y\", \"ok\"), (4, \"Y\", \"start\")]\nprint([event for tick, key, event in sorted(events)\n       if key == \"X\"])"
+    },
+    {
+      "id": "S5-M1-11",
+      "title": "Restored service",
+      "prompt": "Two consecutive complete five-minute windows after a change each need 50 or more lookups and at most 2 percent bad. The first has 50 entries, 50 outcomes and one bad. The second has 100 entries, 99 outcomes and zero known bad. Do they establish recovery? Give the strongest conclusion for each, an owner action and a reason an empty window list passed to all could mislead.",
+      "code": ""
+    },
+    {
+      "id": "S5-M1-12",
+      "title": "A reporting copy",
+      "prompt": "Give both lines of output. A snapshot also stores every field in sent. Explain why changing tomorrow’s report alone leaves a privacy concern. Give a verification step that reports no individual values.",
+      "code": "required = {\"visits\", \"branch\"}\nallowed = required | {\"shift\"}\nsent = {\"shift\", \"token\", \"branch\"}\nprint(sorted(required - sent))\nprint(sorted(sent - allowed))"
+    }
+  ]
+}

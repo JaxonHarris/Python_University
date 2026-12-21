@@ -286,7 +286,7 @@ assert below_target(totals,7)=={"B":7}
             self.assertEqual(run(code),'')
 
     def test_search(self):
-        source=reviewed(ROOT/'instructor/keys/week_07_keys.md','3afdfcbc0e43a2c030e4095ce7a25785df72425d2a516d5982767a71bc2d700b')[0]
+        source=reviewed(ROOT/'instructor/keys/week_07_keys.md','61126d8cab5cdb72057ac569630dd14fa863b8ba845145e939a5b8c69cfc7e14')[0]
         code=source+'''
 for n in range(65):
     ids=list(range(0,n*2,2))

@@ -1,9 +1,9 @@
 """Skip checks that need private course material when it is not in this checkout.
 
-Instructor material such as answer keys (instructor/) and lesson sources
-(lessons/src/) ship only in
-the private release ZIP (see tools/RELEASE.md). A public or student checkout
-does not have them, so checks that read them are skipped there with a reason.
+The repository includes instructor material such as answer keys (instructor/)
+and lesson sources (lessons/src/), so every check runs on a full checkout. The
+student release ZIP (see tools/RELEASE.md) leaves them out, so in a student copy
+checks that read them are skipped with a reason.
 
 A check is skipped only when the whole private folder is absent. If the folder
 exists and a file inside it is missing, the check still fails as before.

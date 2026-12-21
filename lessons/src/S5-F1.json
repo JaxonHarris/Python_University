@@ -1,0 +1,104 @@
+{
+  "id": "S5-F1",
+  "title": "Python University · Cumulative final",
+  "minutes": 90,
+  "scope": "Take after the Stage 5 capstone and all preceding assessments. This internal final covers Packs 1–49. The fictional civic museum is considering an FAQ assistant. Items are independent. Show your calculations. Short answers suffice except where a function, test or briefing is requested. Assume CPython 3.12 and a fresh program for each item. Each question earns five points. Write code and explanations as text without running them.",
+  "questions": [
+    {
+      "id": "S5-F1-01",
+      "title": "Offsets at the museum",
+      "prompt": "Write utc_event(text) for ISO timestamps. Parse with datetime.fromisoformat, reject a missing offset with ValueError and return an aware UTC datetime. Give the UTC date and time corresponding to 2027-07-16T23:30:00-05:00. Explain why assigning a UTC label without converting the time would be wrong.",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-02",
+      "title": "The late filter",
+      "prompt": "Give both output lines. Explain when the threshold is read and when the iterator is exhausted. Replace the generator assignment with one line that materializes the qualifying values at the original threshold and allows two full passes.",
+      "code": "limit = 4\nwaits = [3, 4, 7, 8]\nchosen = (w for w in waits if w >= limit)\nlimit = 7\nprint(list(chosen))\nprint(sum(chosen))"
+    },
+    {
+      "id": "S5-F1-03",
+      "title": "An interrupted batch",
+      "prompt": "Give the output. Explain the effect of the exception leaving the transaction context. What changes if the database exception is caught and suppressed inside the with block around executemany instead? Why would returning success in that case be misleading?",
+      "code": "import sqlite3\ndb = sqlite3.connect(\":memory:\", isolation_level=None)\ndb.execute(\"CREATE TABLE entry(k TEXT PRIMARY KEY)\")\ntry:\n    with db:\n        db.execute(\"BEGIN\")\n        db.executemany(\"INSERT INTO entry VALUES (?)\", [(\"A\",), (\"A\",)])\nexcept sqlite3.IntegrityError:\n    pass\nprint(db.execute(\"SELECT count(*) FROM entry\").fetchone())\ndb.close()"
+    },
+    {
+      "id": "S5-F1-04",
+      "title": "Verify an adapter",
+      "prompt": "Write a unittest test method using Mock with side_effect to check that show(reader) returns unknown after one TimeoutError and calls the reader once with East. Add a second test proving that a ValueError still escapes. Explain why mocking show itself would undermine these checks. Assume unittest and Mock are imported.",
+      "code": "def show(reader):\n    try:\n        return reader(\"East\")\n    except TimeoutError:\n        return \"unknown\""
+    },
+    {
+      "id": "S5-F1-05",
+      "title": "A cached notice",
+      "prompt": "Give the output and the cache hit and miss counts after the print. A new notice version is available. Describe one way to keep an earlier answer from being silently reused and one cost of that approach.",
+      "code": "from functools import lru_cache\ncalls = []\n\n@lru_cache(maxsize=2)\ndef notice(key):\n    calls.append(key)\n    return key.lower()\n\nfor key in \"ABACB\":\n    notice(key)\nprint(calls)"
+    },
+    {
+      "id": "S5-F1-06",
+      "title": "A crowded entrance",
+      "prompt": "At each tick serve one oldest waiting request if possible, then admit the new batch from left to right up to two waiting places. Reject the excess. Start empty. Batches at ticks 0 through 3 are AB, CD, E and the empty string. Give completed tokens with waits, rejected and pending tokens, and reconcile all arrivals. What would a mean over only completed waits omit?",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-07",
+      "title": "A budget under pressure",
+      "prompt": "The museum requires at least 99.5 percent of 800 requests to be correct within 200 ms. Of 800 outcomes, three are incorrect and two are late. One late result is also incorrect. Calculate bad events, whole allowance and balance. A trial expansion needs one spare failure. Give a recommendation and state how it changes if the overlap was a reporting mistake and no failures overlap.",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-08",
+      "title": "One retry or two layers",
+      "prompt": "Two layers each allow one retry on timeout. What is the maximum reader calls per visitor? For a single shared 200 ms deadline, the first call consumes 155 ms and a pause takes 25. Give the remaining allowance. Explain why a lost reply after a write needs more than a timer. Specify a mechanism to keep a repeated write from consuming inventory twice.",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-09",
+      "title": "A narrow export",
+      "prompt": "Write export(row) returning a fresh dictionary with exactly room and visits. The room must be East or West. Visits must be an exact nonnegative integer. Raise ValueError for missing or invalid fields. Explain why an unexpected staff_note field should not reach the output and give a boundary input that a truthiness test mishandles.",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-10",
+      "title": "What survives a restore?",
+      "prompt": "A record created February 27, 2028 is due for review after two calendar days, creation day zero. A copy was made February 28. Give the due date under the original-date rule. After separate approval for removal, primary and cache show no match but the snapshot report is absent. State what can be claimed, specify two controls before restoring that snapshot and name one claim these checks cannot establish.",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-11",
+      "title": "A disputed closing time",
+      "prompt": "A visitor asks about East on July 10. All notices start July 1 and use an exclusive end. A is approved East 18:00 ending July 10. B is approved East 17:00 ending July 12. C is approved West 18:00 ending July 12. D is draft East 18:00 ending July 12. Give the supported closing time and citation, explaining each exclusion. What if another approved East record covering July 10 says 16:00?",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-12",
+      "title": "Selective performance",
+      "prompt": "H means hours, L means location and D is a desk offer. For the supplied pairs, give the automatic-only counts TP, FP, FN and TN with H positive. Calculate automatic precision, automatic recall, coverage over all cases and the fraction of all true H requests automatically routed correctly. State which H metric is undefined if every prediction is L and there are true H cases.",
+      "code": "# (reference, prediction)\npairs = [(\"H\",\"H\"), (\"H\",\"D\"), (\"H\",\"L\"), (\"L\",\"H\"),\n         (\"L\",\"L\"), (\"L\",\"D\"), (\"H\",\"H\"), (\"L\",\"L\")]"
+    },
+    {
+      "id": "S5-F1-13",
+      "title": "A group-level alert",
+      "prompt": "In week one, web records 9 desk offers in 90 cases and kiosk records 5 in 10. Week two has 3 in 30 and 35 in 70 respectively. Calculate both pooled rates and both channel rates. Explain the pooled change. For a channel increase of at least ten percentage points and at least twenty cases per week, state the finding for each channel. What independent check would help assess route correctness?",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-14",
+      "title": "A blocked challenge",
+      "prompt": "A visitor contests an automatic location page. A history records request, assign, escalate, correct. Only a lead may decide after escalation, using lead_correct or lead_confirm. Identify the invalid step and give a valid corrected sequence followed by an explanation. Specify one piece of independent evidence for the reviewer, one minimal audit field and why the correction rate among appeals cannot establish overall accuracy.",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-15",
+      "title": "A failed rehearsal",
+      "prompt": "Mandatory tests for version R cover scope, privacy and fallback. Scope failed on R, privacy passed on Q only and fallback passed on R. Identify failures and gaps, give the proposed-trial decision and name the next owner action. In a separate active incident, the fallback pass turns out to cover Q. What immediate recommendation changes and what must be checked before relying on the earlier reader?",
+      "code": ""
+    },
+    {
+      "id": "S5-F1-16",
+      "title": "The director’s decision",
+      "prompt": "Write at most 100 words advising the museum director. Over three weeks at 100 requests per week, the menu costs four units per request. The trial has setup of 210 units and costs three per request. Each week the desk has 120 minutes including 20 minutes of fixed review. Expect 16 accepted cases at five minutes each, or 24 in a busy week. Assume mandatory checks pass. Compare totals and both staff margins. Recommend a bounded action, give a trigger and owner, and name a visitor outcome to monitor.",
+      "code": ""
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "S3-M1",
+  "title": "Stage 3 cumulative midterm",
+  "minutes": 45,
+  "scope": "Take after the Pack 17 lab and quiz and Stage 3 workshops 1 and 2. Covers Packs 1–17 with emphasis on Packs 14–17. Assume Python 3.11 and a fresh program for each question. Each item earns 5 points. Give exact output when requested and explain your reasoning. Write code as text without executing it.",
+  "questions": [
+    {
+      "id": "S3-M1-01",
+      "title": "Two desks",
+      "prompt": "Give both printed lines. Which names share a list after the reassignment? Explain why the append and the reassignment affect different branches.",
+      "code": "desk = {\"A\": [\"map\"]}\ndesk[\"B\"] = desk[\"A\"]\ncopy = desk.copy()\ndesk[\"A\"].append(\"ink\")\ncopy[\"B\"] = [\"pen\"]\nprint(desk[\"B\"], copy[\"B\"])\nprint(copy[\"A\"] is desk[\"B\"])"
+    },
+    {
+      "id": "S3-M1-02",
+      "title": "A boundary in a list subclass",
+      "prompt": "Predict the two printed values. Write a replacement for tail that always returns a new instance of the calling object's class for this class and subclasses that inherit its constructor. Explain the empty case.",
+      "code": "class Queue(list):\n    def tail(self):\n        return self[1:]\n\nq = Queue([\"A\", \"B\", \"C\"])\nprint(type(q.tail()).__name__, q.tail())"
+    },
+    {
+      "id": "S3-M1-03",
+      "title": "An alternate constructor",
+      "prompt": "State the output. Explain which object supplies cls and which method receives no implicit argument. What would change if build returned Code(text.strip())?",
+      "code": "class Code:\n    def __init__(self, text):\n        self.text = text\n\n    @staticmethod\n    def clean(text):\n        return text.strip().upper()\n\n    @classmethod\n    def build(cls, text):\n        return cls(cls.clean(text))\n\nclass Rare(Code):\n    pass\n\nitem = Rare.build(\" ab \")\nprint(type(item).__name__, item.text)"
+    },
+    {
+      "id": "S3-M1-04",
+      "title": "The unfinished reader",
+      "prompt": "Select exactly two true statements. Explain both choices and give one behavior that an abstract method cannot ensure by itself.",
+      "code": "from abc import ABC, abstractmethod\n\nclass Reader(ABC):\n    @abstractmethod\n    def read(self, code):\n        pass\n\nclass Draft(Reader):\n    pass\n\nclass Final(Draft):\n    def read(self, code):\n        return code.lower()",
+      "options": [
+        "Draft cannot be defined until it has a read method.",
+        "Constructing Draft raises TypeError.",
+        "Final().read('AB') returns 'ab'.",
+        "Reader enforces that each implementation returns a string."
+      ]
+    },
+    {
+      "id": "S3-M1-05",
+      "title": "Two attributes with the same spelling",
+      "prompt": "Write the output. Explain how Python selects the value of each attribute. Predict the result of deleting only the instance dictionary entry for note and reading b.note again.",
+      "code": "class Field:\n    def __get__(self, obj, owner):\n        return 4\n\n    def __set__(self, obj, value):\n        raise AttributeError(\"fixed\")\n\nclass Note:\n    def __get__(self, obj, owner):\n        return \"shelf\"\n\nclass Bin:\n    count = Field()\n    note = Note()\n\nb = Bin()\nb.__dict__.update(count=9, note=\"desk\")\nprint(b.count, b.note)"
+    },
+    {
+      "id": "S3-M1-06",
+      "title": "Class creation order",
+      "prompt": "Give all three output lines in order. Name the operation that triggers the hook and explain why making two instances does not double the hook output.",
+      "code": "class Stamp(type):\n    def __new__(mcls, name, bases, ns, **kw):\n        ns[\"tag\"] = name.lower()\n        print(\"start\", name)\n        obj = super().__new__(mcls, name, bases, ns, **kw)\n        print(\"end\", name)\n        return obj\n\nclass Base:\n    def __init_subclass__(cls, *, zone, **kw):\n        super().__init_subclass__(**kw)\n        print(cls.tag, zone)\n\nclass East(Base, metaclass=Stamp, zone=2):\n    pass\n\nfirst, second = East(), East()"
+    },
+    {
+      "id": "S3-M1-07",
+      "title": "A shared counter",
+      "prompt": "Trace the four numbers in order. Explain the difference between assigning b and creating c. What exception would the first call raise if the nonlocal declaration were deleted?",
+      "code": "def counter():\n    n = 0\n    def next_code(step=1):\n        nonlocal n\n        n += step\n        return n\n    return next_code\n\na = counter()\nb = a\nc = counter()\nprint(a(2), b(), c(), a())"
+    },
+    {
+      "id": "S3-M1-08",
+      "title": "Stacked labels",
+      "prompt": "Write the exact output. Express the two decorators as one nested assignment using original for the undecorated function. Explain how the name and the keyword-only argument survive.",
+      "code": "from functools import wraps\n\ndef mark(text):\n    def decorate(fn):\n        @wraps(fn)\n        def call(*a, **kw):\n            return text + fn(*a, **kw)\n        return call\n    return decorate\n\n@mark(\"X\")\n@mark(\"Y\")\ndef label(*, code):\n    return code.upper()\n\nprint(label.__name__, label(code=\"ab\"))"
+    },
+    {
+      "id": "S3-M1-09",
+      "title": "A missing return",
+      "prompt": "The caller expects a result from any function wrapped by audit. What gets printed? Replace only the faulty line, then state what happens when the original function raises ValueError. Explain why.",
+      "code": "def audit(fn):\n    def call(*args, **kwargs):\n        fn(*args, **kwargs)\n    return call\n\n@audit\ndef copies(n):\n    return n + 1\n\nprint(copies(4))"
+    },
+    {
+      "id": "S3-M1-10",
+      "title": "Evidence in a failure",
+      "prompt": "Give both output lines. Describe what would change in the first printed line if the final raise in parse used from None instead of from source. Would the original error still be accessible?",
+      "code": "class BadRow(Exception):\n    pass\n\ndef parse():\n    try:\n        int(\"x\")\n    except ValueError as source:\n        error = BadRow(\"digits\")\n        error.add_note(\"row 3\")\n        raise error from source\n\ntry:\n    parse()\nexcept BadRow as exc:\n    print(type(exc.__cause__).__name__, exc.__context__ is exc.__cause__)\n    print(exc.__notes__[0], exc.__traceback__ is not None)"
+    },
+    {
+      "id": "S3-M1-11",
+      "title": "Partial handling",
+      "prompt": "Give both output lines. Why does the outer handler run? What would escape if the outer try and handler were removed, leaving only the inner try and handler?",
+      "code": "try:\n    try:\n        raise ExceptionGroup(\"shelf\", [\n            ValueError(\"a\"), TypeError(\"b\"), ValueError(\"c\")\n        ])\n    except* ValueError as group:\n        print([str(e) for e in group.exceptions])\nexcept* TypeError as group:\n    print(group.message, len(group.exceptions))"
+    },
+    {
+      "id": "S3-M1-12",
+      "title": "Find versus validate",
+      "prompt": "Give both output lines, including the type of the absent captured value. Explain why the final embedded code appears in the search. Write one Boolean expression using p that accepts a whole token named text and rejects a trailing newline.",
+      "code": "import re\n\np = re.compile(r\"(?:BK|CD)-(?P<num>[0-9]{2})([A-Z])?\")\nnote = \"BK-07 CD-12A XBK-03\"\nprint(p.findall(note))\nprint(p.search(note).group(2))"
+    }
+  ]
+}
