@@ -323,7 +323,13 @@
     return {
       files: () => { files[active] = ta.value; return files; },
       active: () => active,
-      reload: next => { Object.keys(files).forEach(k => delete files[k]); Object.assign(files, next); if (files[active] == null) active = Object.keys(files)[0]; load(); },
+      reload: next => {
+        const all = Object.assign({}, next);   // next can be this editor's own file list
+        Object.keys(files).forEach(k => delete files[k]);
+        Object.assign(files, all);
+        if (files[active] == null) active = Object.keys(files)[0];
+        load();
+      },
       jump: line => {
         const lines = ta.value.split('\n');
         const pos = lines.slice(0, line - 1).join('\n').length + (line > 1 ? 1 : 0);

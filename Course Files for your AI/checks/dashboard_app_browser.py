@@ -7,8 +7,9 @@ every worked lab passes its checker inside the browser, that every homework key
 passes its own hidden checks while the blank starter does not (except refactor
 tasks whose starter already behaves correctly), that every quiz sample answer is
 accepted, that every assignment can be submitted, that every link opens a
-dashboard screen, that finishing a lesson saves without downloads, and that the
-schedule dates every item in order for several setups.
+dashboard screen, that finishing a lesson saves without downloads, that a program
+which writes a file leaves the code in place, and that the schedule dates every
+item in order for several setups.
 """
 from pathlib import Path
 import re
@@ -29,15 +30,37 @@ def frame_pages():
             if not re.search(r"quiz_week|printable", path.name) and "src" not in path.parts]
 
 
-def lesson_end(browser):
-    """The exit ticket and "Finish lesson": progress updates and nothing is downloaded."""
-    failures, downloads = [], []
+def student(browser):
+    """A page for someone who has set up the course and done nothing yet."""
     page = browser.new_page(offline=True)
-    page.on("download", lambda d: downloads.append(d.suggested_filename))
     page.add_init_script("""if (window.top === window && !localStorage.getItem('pythonUniversity.dashboard.v1'))
         localStorage.setItem('pythonUniversity.dashboard.v1', JSON.stringify({version: 1, welcomed: true, saved: '2027-01-04T00:00:00.000Z',
             setup: {start: '2027-01-04', studyDays: [1, 2, 3, 4, 5], perDay: 1, labDays: [6], labsPerDay: 2, holidays: 'us', customHolidays: [],
                     breaks: [], latePolicy: false, gradeMode: 'self', replans: [], lockedDue: {}, pausedFrom: null, classTime: ''}}))""")
+    return page
+
+
+def created_files(browser):
+    """A program that writes a file: the file opens as a tab and the student's code stays."""
+    failures = []
+    page = student(browser)
+    page.goto(URL + "#item/HW-001")
+    code = 'with open("notes.txt", "w") as out:\n    out.write("kept")\nprint("done")\n'
+    page.locator("#ed textarea").fill(code)
+    page.locator("#run").click()
+    page.locator("#out", has_text="done").wait_for(timeout=120000)
+    files = page.evaluate("PU.store.get().drafts['HW-001'].files")
+    if files != {"hw_001.py": code, "notes.txt": "kept"} or page.locator("#ed textarea").input_value() != code:
+        failures.append("running a program that writes a file changes the student's files: %r" % files)
+    page.close()
+    return failures
+
+
+def lesson_end(browser):
+    """The exit ticket and "Finish lesson": progress updates and nothing is downloaded."""
+    failures, downloads = [], []
+    page = student(browser)
+    page.on("download", lambda d: downloads.append(d.suggested_filename))
     page.goto(URL + "#item/L001")
     lesson = page.frame_locator("iframe.frame")
     lesson.locator("#exit").fill("Quotes make text, so + glues.")
@@ -209,6 +232,7 @@ def main():
         failures += ["page error: " + e for e in errors]
         page.close()
         failures += lesson_end(browser)
+        failures += created_files(browser)
         browser.close()
     for f in failures:
         print("FAIL", f)
