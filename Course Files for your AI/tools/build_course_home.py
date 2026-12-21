@@ -28,6 +28,7 @@ def course_files():
     for path in sorted(ROOT.rglob('*')):
         rel = path.relative_to(ROOT)
         if (path.is_file() and not SKIP.intersection(rel.parts) and path.suffix in LISTED
+                and not any(part.startswith('.') for part in rel.parts)
                 and rel.as_posix() not in PRIVATE and rel.parts[0] not in {'tools', 'checks'}):
             yield rel.as_posix()
 
