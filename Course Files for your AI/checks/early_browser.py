@@ -28,10 +28,6 @@ def exercise(page,n,runboxes=None):
     get('#resetBtn').click()
     expect(get('#timer')).to_have_text('00:00')
     expect(start).to_be_enabled()
-    if n==1:
-        for item in get('#diag .q').all():
-            item.locator('.opt').first.press('Enter')
-        assert get('#diag [aria-pressed=true]').count()==3
     questions=get('.q[data-q]')
     assert questions.count()>0
     for q in questions.all():

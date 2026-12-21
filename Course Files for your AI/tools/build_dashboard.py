@@ -57,6 +57,16 @@ STAGE_WORK = [
     dict(id="FINAL", kind="final", source="S5-F1", after=49, periods=3, minutes=90, stage=5),
 ]
 
+# Lesson 1's homework. It was done before the calendar began, so it has no calendar row.
+FIRST_HOMEWORK = dict(id="HW-001", kind="hw", title="Hello in five years", pack=1, after="L001",
+                      file="hw_001.py", folder="hw_001", points=6, minutes=30)
+# Homework that is one small program: what the student types and the line it must print.
+PROGRAM_CHECKS = {
+    "HW-001": [[["Ada", "36"], "Hello, Ada. In 5 years you will be 41."],
+               [["Kofi", "0"], "Hello, Kofi. In 5 years you will be 5."],
+               [["Mary Ann", "95"], "Hello, Mary Ann. In 5 years you will be 100."]],
+}
+
 # Grade weights and bands from POLICIES.md.
 WEIGHTS = {"hw": 15, "quiz": 10, "lab": 20, "midterm": 15, "project": 15, "final": 15, "capstone": 10}
 BANDS = [["A", 93], ["A-", 90], ["B+", 87], ["B", 83], ["B-", 80], ["C", 70], ["D", 60], ["F", 0]]
@@ -106,12 +116,14 @@ def split_key(md):
     return head, out
 
 
-def week_key(pack, kind):
+def week_key(pack, kind, uid=""):
     path = KEYS / ("week_%02d_keys.md" % pack)
     if not path.is_file():
         return ""
     head, parts = split_key(text(path))
-    body = "".join(parts[kind]) or ""
+    # Pack 1 has two homework sections. Show only the submitted one.
+    own = [part for part in parts[kind] if uid and uid in part.splitlines()[0]]
+    body = "".join(own or parts[kind])
     if kind == "lab" and pack <= 3 and (KEYS / "opening_practicals.md").is_file():
         body += "\n\n" + text(KEYS / "opening_practicals.md")
     return (head + body + "".join(parts["other"])).strip() + "\n"
@@ -126,6 +138,16 @@ def hw_tests(pack):
         if "TestCase" in block:
             return block
     return ""
+
+
+def homework_key(uid, pack, name):
+    key = dict(md=week_key(pack, "hw", uid), files={}, tests=hw_tests(pack))
+    if uid in PROGRAM_CHECKS:
+        key["runs"] = PROGRAM_CHECKS[uid]
+    solution = ROOT / "instructor" / name[:-3] / name
+    if solution.is_file():
+        key["files"][name] = text(solution)
+    return key
 
 
 def words(s):
@@ -173,6 +195,10 @@ def build():
     for row in rows:
         kind = row["type"]
         uid = row["id"].split("-", 1)[1]
+        if uid == "L002":
+            path = LESSONS / "week_01" / FIRST_HOMEWORK["file"]
+            items.append(dict(FIRST_HOMEWORK, files={path.name: text(path)}))
+            keys["HW-001"] = homework_key("HW-001", 1, path.name)
         if kind == "class":
             n = int(uid[1:])
             page = LESSONS / ("lesson_001/index.html" if n == 1 else
@@ -193,10 +219,7 @@ def build():
             items.append(dict(id=uid, kind="hw", title=lesson_title(row["item"]), pack=pack, after=after,
                               file=name, folder=name[:-3], files={name: starter}, points=points("hw", pack),
                               minutes=30))
-            keys[uid] = dict(md=week_key(pack, "hw"), files={}, tests=hw_tests(pack))
-            sol = ROOT / "instructor" / name[:-3] / name
-            if sol.is_file():
-                keys[uid]["files"][name] = text(sol)
+            keys[uid] = homework_key(uid, pack, name)
         elif kind == "lab":
             pack = int(uid.split("-")[1])
             folder = LESSONS / ("week_%02d" % pack)

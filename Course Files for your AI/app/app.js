@@ -124,45 +124,144 @@
   }
   PU.paintChips = paintChips;
 
+  // ---------------------------------------------- the course folder and saving
   async function connectFolder() {
-    try {
-      const ok = await PU.folder.connect();
-      if (ok) {
-        toast('Course folder connected. Your work now saves into it.');
-        await PU.ai.loadGradesFile();
-        PU.store.save('folder');
-        route();
-      }
-    } catch (e) { modal('<h2>That folder did not work</h2><p>' + esc(e.message) + '</p><button class="btn" onclick="this.closest(\'.modal\').remove()">OK</button>'); }
+    let ok = false;
+    try { ok = await PU.folder.connect(); }
+    catch (e) {
+      const m = modal('<h2>That folder did not work</h2><p>' + esc(e.message) + '</p><button class="btn">OK</button>');
+      $('button', m).onclick = () => m.remove();
+      return false;
+    }
+    if (ok) await afterConnect();
+    else if (PU.folder.status() !== 'unsupported') toast('The course folder is not connected yet. Click the folder button at the top to try again.', 5000);
+    return ok;
   }
   PU.connectFolder = connectFolder;
 
-  // Save and load progress files in the course folder ("Course Files for your AI/progress").
-  // Only when Chrome cannot reach the folder does a save fall back to a download.
-  async function folderReady() {
-    if (PU.folder.status() === 'connected') return true;
-    if (PU.folder.status() === 'unsupported') return false;
-    try { await PU.folder.connect(); } catch (e) { toast(e.message); }
-    return PU.folder.status() === 'connected';
+  // Bring the folder and this browser in line, then write everything that was waiting for the folder.
+  async function afterConnect(quiet) {
+    const loaded = await settleProgress();
+    await PU.ai.loadGradesFile();
+    const n = await PU.work.fileWaiting();
+    PU.store.save('folder');
+    if (loaded) { toast('Progress loaded from your course folder.'); location.hash = 'today'; route(); return; }
+    if (!quiet) {
+      toast('Course folder connected. ' + (n ? 'Your earlier work is saved in it now.' : 'Your work now saves into it.'), 4500);
+      const view = location.hash.slice(1).split('/')[0];
+      if (['settings', 'grading', 'grades', 'results', 'help'].includes(view)) route();
+      else PU.work.folderChanged();
+    }
   }
 
-  async function saveProgressFile() {
-    st().saved = new Date().toISOString();
-    const text = JSON.stringify(st(), null, 1);
+  /* The folder may hold progress this browser has not seen: a new computer, a cleared
+     browser, or a folder used on two computers. Ask before one copy replaces the other
+     and keep the replaced copy in progress/backups. Returns true when the folder's copy
+     was loaded. */
+  async function settleProgress() {
+    let used = false;
+    try {
+      const text = await PU.folder.read('progress/progress.json');
+      let other = null;
+      try { other = text ? Object.assign(PU.store.blank(), JSON.parse(text)) : null; }
+      catch (e) { await PU.folder.write('progress/backups/unreadable-' + D.today() + '.json', text); }
+      const mine = st();
+      const plain = s => JSON.stringify(Object.assign({}, s, {saved: null}));
+      const news = s => {   // work in the folder's copy that this browser does not have
+        const have = new Set(Object.values(mine.subs).flatMap(x => x.attempts.map(a => a.at)));
+        return Object.keys(s.done).filter(id => !mine.done[id]).length + Object.values(s.subs).flatMap(x => x.attempts).filter(a => !have.has(a.at)).length;
+      };
+      if (other && other.setup && plain(other) !== plain(mine) && (!mine.setup || news(other) || (other.saved || '') > (mine.saved || ''))) {
+        used = await chooseProgress(mine, other);
+        const old = used ? mine : other;
+        if (old.setup) await PU.folder.write('progress/backups/progress-' + (old.saved || D.today()).replace(/[:.]/g, '-') + '.json', JSON.stringify(old, null, 1));
+        if (used) PU.store.replace(other);
+      }
+    } catch (e) { console.warn(e); }
+    PU.folder.hold(false);
+    return used;
+  }
+
+  function chooseProgress(mine, other) {
+    const about = s => {
+      const work = Object.values(s.subs).filter(x => x.attempts.length).length;
+      const lessons = Object.keys(s.done).length;
+      return lessons + ' lesson' + (lessons === 1 ? '' : 's') + ' finished, ' + work + ' assignment' + (work === 1 ? '' : 's') + ' submitted, saved ' +
+        esc(s.saved ? new Date(s.saved).toLocaleString() : 'on an unknown date');
+    };
+    return new Promise(res => {
+      const m = modal('<h2>Your course folder has saved progress</h2>' +
+        '<p><b>In the course folder:</b> ' + about(other) + '.</p>' +
+        '<p><b>In this browser:</b> ' + (mine.setup ? about(mine) + '.' : 'nothing yet.') + '</p>' +
+        '<p class="muted small">The copy you do not choose stays in <b>Course Files for your AI → progress → backups</b>.</p>' +
+        '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-mine>' + (mine.setup ? 'Keep this browser\'s progress' : 'Start over from the beginning') + '</button>' +
+        '<button class="btn" data-other>Continue from the course folder</button></div>', {sticky: true});
+      $('[data-mine]', m).onclick = () => { m.remove(); res(false); };
+      $('[data-other]', m).onclick = () => { m.remove(); res(true); };
+    });
+  }
+
+  /* Get the folder ready to write. Call it from a click, because Chrome only shows its
+     permission question then. Without a remembered folder it opens the setup steps, and
+     whatever is being saved waits until they are done. */
+  let shownSteps = false;
+  async function folderReady(always) {
+    const f = PU.folder.status();
+    if (f === 'connected') return true;
+    if (f === 'needs-permission' && await PU.folder.connect().catch(() => false)) { await afterConnect(true); return true; }
+    if (PU.folder.status() === 'none' && (always || !shownSteps)) { shownSteps = true; welcome(true); }
+    return PU.folder.status() === 'connected';
+  }
+  // The quiet version, for submissions and exams: ask Chrome for permission but never open the setup steps.
+  PU.askFolder = async () => {
+    if (PU.folder.status() === 'needs-permission' && await PU.folder.connect().catch(() => false)) await afterConnect(true);
+  };
+
+  function download(name, text) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  /* Save one file in the course folder. Nothing goes to the Downloads folder unless this
+     browser cannot use folders at all. Until the folder is connected the file waits in
+     saved progress (outbox) and is written as soon as it is. */
+  PU.saveFile = async (path, text, opts) => {
+    const shown = p => 'Course Files for your AI → ' + p.split('/').join(' → ');
     if (await folderReady()) {
+      try {
+        if (opts && opts.keepOld) path = await PU.folder.freeName(path, text);
+        await PU.folder.write(path, text);
+        delete st().outbox[path];
+        return {ok: true, text: 'Saved in your course folder: ' + shown(path)};
+      } catch (e) { toast(e.message, 6000); }
+    }
+    if (PU.folder.status() === 'unsupported') {
+      download(path.split('/').pop(), text);
+      return {ok: false, text: 'This browser cannot save into your course folder, so the file went to your Downloads folder. Use Google Chrome.'};
+    }
+    st().outbox[path] = text;
+    PU.store.save('outbox');
+    return {ok: false, text: 'Kept safe in the dashboard. It moves to ' + shown(path) + ' as soon as you connect your course folder.'};
+  };
+
+  async function saveProgressFile() {
+    PU.store.save('manual');
+    const text = JSON.stringify(st(), null, 1);
+    if (await folderReady(true)) {
       try {
         await PU.folder.write('progress/progress.json', text);
         await PU.folder.write('progress/backups/progress-' + D.today() + '.json', text);
         toast('Progress saved in your course folder: Course Files for your AI → progress.', 5000);
-        return;
-      } catch (e) { toast('Could not save in the course folder: ' + e.message); }
+      } catch (e) { toast('Could not save in the course folder: ' + e.message, 6000); }
+    } else if (PU.folder.status() === 'unsupported') {
+      download('python-university-progress-' + D.today() + '.json', text);
+      toast('This browser cannot save into your course folder, so the progress file went to your Downloads folder. Use Google Chrome.', 7000);
+    } else {
+      toast('Your progress is saved in Chrome. Connect your course folder to keep a copy there too.', 6000);
     }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
-    a.download = 'python-university-progress-' + D.today() + '.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast('The course folder is not connected, so the progress file went to your Downloads folder.', 6000);
   }
 
   async function useProgress(data, where) {
@@ -175,15 +274,10 @@
   }
 
   async function loadProgressFile() {
-    if (await folderReady()) {
-      const text = await PU.folder.read('progress/progress.json');
-      if (text) {
-        try { await useProgress(JSON.parse(text), 'in your course folder'); } catch (e) { toast(e.message || 'That file could not be read.'); }
-        return;
-      }
-      toast('No saved progress in your course folder yet. Choose a progress file instead.');
-    }
-    chooseProgressFile();
+    if (!await folderReady(true)) return;
+    const text = await PU.folder.read('progress/progress.json');
+    if (!text) { toast('No saved progress in your course folder yet. Choose a progress file instead.'); chooseProgressFile(); return; }
+    try { await useProgress(JSON.parse(text), 'in your course folder'); } catch (e) { toast(e.message || 'That file could not be read.'); }
   }
 
   function chooseProgressFile() {
@@ -521,8 +615,11 @@
     $('#setLoad', view).onclick = loadProgressFile;
     $('#setPick', view).onclick = chooseProgressFile;
     $('#setReset', view).onclick = async () => {
-      if (!await ask('Erase all progress?', 'This removes your lessons, submissions, grades and schedule from this browser. Click Save progress first if you might want it back.', 'Erase everything', true)) return;
+      if (!await ask('Erase all progress?', 'This removes your lessons, submissions, grades and schedule from this browser. If your course folder is connected, a copy stays in progress → backups.', 'Erase everything', true)) return;
       if (!await ask('Are you sure?', 'This cannot be undone.', 'Yes, erase', true)) return;
+      if (PU.folder.status() === 'connected') {
+        await PU.folder.write('progress/backups/before-erase-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json', JSON.stringify(st(), null, 1)).catch(e => console.warn(e));
+      }
       PU.store.reset();
       location.hash = 'today';
       route();
@@ -533,6 +630,7 @@
     view.innerHTML = '<h1>Help</h1><div class="card"><h2>How the course works</h2><ul>' +
       '<li><b>Today</b> shows what is next. Click <b>Start</b> or <b>Open</b> on any item.</li>' +
       '<li>Lessons open right here. Code examples have a <b>Run in Python</b> button. Python runs inside this page, with no internet.</li>' +
+      '<li>At the bottom of each lesson, write your exit ticket and click <b>Finish lesson</b>. Your answer saves in the course folder and your progress updates.</li>' +
       '<li>Homework, labs and projects open in an editor. Use <b>Run</b> to try your code and <b>Check</b> to see what still needs work, then <b>Submit</b>.</li>' +
       '<li>Quizzes and exams are timed. You get one try. When time runs out, your answers are submitted automatically.</li>' +
       '<li>After you submit, you see your score and the answer key for that item.</li>' +
@@ -578,9 +676,12 @@
     $('[data-skip]', m).onclick = finish;
     const c = $('[data-connect]', m);
     if (c) c.onclick = async () => {
-      try {
-        if (await PU.folder.connect()) { toast('Course folder connected.'); await PU.ai.loadGradesFile(); finish(); }
-      } catch (e) { toast(e.message, 6000); }
+      let ok = false;
+      try { ok = await PU.folder.connect(); } catch (e) { toast(e.message, 6000); }
+      if (!ok) return;
+      m.remove();
+      await afterConnect();
+      finish();
     };
   }
   PU.welcome = welcome;
@@ -750,13 +851,20 @@
   }
 
   // ----------------------------------------------------------------- start
+  PU.otherTab = () => {
+    const m = modal('<h2>The dashboard is open in another tab</h2><p>Your latest work is in the other tab. Use one tab at a time, so nothing gets overwritten.</p>' +
+      '<div class="row" style="justify-content:flex-end"><button class="btn">Continue in this tab</button></div>', {sticky: true});
+    $('button', m).onclick = () => location.reload();
+  };
+
   PU.start = async function () {
-    PU.store.load();
+    await PU.store.load();
     applyComfort();
     shell();
     await PU.folder.init();
-    try { await PU.ai.loadGradesFile(); } catch (e) { console.warn(e); }
     window.addEventListener('hashchange', route);
+    if (PU.folder.status() === 'connected') await afterConnect(true).catch(e => console.warn(e));
+    else await PU.ai.loadGradesFile().catch(e => console.warn(e));
     route();
     if (!st().welcomed) welcome(false);
     else if (PU.folder.status() === 'needs-permission') toast('Click "Reconnect folder" at the top so your work saves into the course folder.', 6000);

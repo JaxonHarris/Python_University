@@ -21,7 +21,9 @@ the student asks you to grade or regrade.
    - `result_attempt_N.json`: what was submitted, when, and every part the dashboard
      already scored (`kind: "auto"`) or left for grading (`kind: "written"`, `score: null`)
    - `answers_attempt_N.md` for quizzes and exams: each question with the student's answer
-3. `progress/progress.json` holds the dashboard's full saved state (schedule, all
+3. `submissions/lesson_NNN_exit.txt` files are the student's exit tickets: short answers written at the
+   end of each lesson. They are not graded. Read them to see what the student understands.
+4. `progress/progress.json` holds the dashboard's full saved state (schedule, all
    attempts, grades so far). Read it for context. Never edit it.
 
 ## 2. Item ids, folders and keys

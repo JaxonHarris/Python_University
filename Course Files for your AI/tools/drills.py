@@ -101,7 +101,7 @@ def render(stage=2):
         page=page.replace('href="exam.md">Timed practice guide','href="final.html">Cumulative final')
         guide='<p>Each objective pairs a section number with a lesson number. For example, 1.091 reviews L091. These exercises are independent of the timed papers.</p>'
         values.update(RULES=' Imagine you support a community arts center. Work with synthetic fixtures offline. All policies and costs are hypothetical.')
-    page=page.replace('@@GUIDE@@',guide)
+    page=page.replace('@@GUIDE@@',guide).replace('@@BRIDGE@@',(ROOT/'tools/frame_bridge.js').read_text())
     for key,value in values.items():
         page=page.replace('@@'+key+'@@',str(value))
     return page

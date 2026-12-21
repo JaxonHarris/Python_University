@@ -23,22 +23,28 @@
       open.onerror = () => reject(open.error);
     });
   }
-  async function remember(handle) {
+  // Small key-value store: the folder handle, and the full copy of saved progress.
+  async function put(key, value) {
     const d = await db();
     await new Promise((res, rej) => {
       const tx = d.transaction('handles', 'readwrite');
-      tx.objectStore('handles').put(handle, 'course');
-      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+      tx.objectStore('handles').put(value, key);
+      tx.oncomplete = res; tx.onerror = tx.onabort = () => rej(tx.error);
     });
+    d.close();
   }
-  async function recall() {
+  async function get(key) {
     const d = await db();
     return new Promise(res => {
-      const tx = d.transaction('handles', 'readonly');
-      const get = tx.objectStore('handles').get('course');
-      get.onsuccess = () => res(get.result || null);
-      get.onerror = () => res(null);
+      const req = d.transaction('handles', 'readonly').objectStore('handles').get(key);
+      req.onsuccess = () => { d.close(); res(req.result == null ? null : req.result); };
+      req.onerror = () => { d.close(); res(null); };
     });
+  }
+
+  // The remembered folder can be moved, renamed or deleted between visits.
+  async function alive(handle) {
+    try { await handle.getDirectoryHandle('app'); return true; } catch (e) { return false; }
   }
 
   function set(next) {
@@ -49,11 +55,12 @@
   async function init() {
     if (!window.showDirectoryPicker) { set('unsupported'); return status; }
     try {
-      const h = await recall();
+      const h = await get('course');
       if (!h) { set('none'); return status; }
       root = h;
       const p = await h.queryPermission({mode: 'readwrite'});
-      set(p === 'granted' ? 'connected' : 'needs-permission');
+      if (p !== 'granted') set('needs-permission');
+      else set(await alive(h) ? 'connected' : 'none');
     } catch (e) { set('none'); }
     return status;
   }
@@ -62,8 +69,11 @@
   async function connect() {
     if (!window.showDirectoryPicker) { set('unsupported'); return false; }
     if (root && status === 'needs-permission') {
-      const p = await root.requestPermission({mode: 'readwrite'});
-      if (p === 'granted') { set('connected'); return true; }
+      let p = 'denied';
+      try { p = await root.requestPermission({mode: 'readwrite'}); } catch (e) { return false; }   // not from a click
+      if (p !== 'granted') return false;
+      if (await alive(root)) { hold = true; set('connected'); return true; }
+      set('none');   // the folder moved: choose it again
     }
     let picked;
     try {
@@ -80,7 +90,8 @@
     try { await course.getDirectoryHandle('app'); }
     catch (e) { throw new Error('That "' + FOLDER_NAME + '" folder is missing its app folder. Pick the one from your Python University course.'); }
     root = course;
-    await remember(course);
+    await put('course', course);
+    hold = true;
     set('connected');
     return true;
   }
@@ -95,11 +106,17 @@
     if (status !== 'connected') throw new Error('The course folder is not connected.');
     const parts = path.split('/');
     const name = parts.pop();
-    const d = await dir(parts.join('/'), true);
-    const f = await d.getFileHandle(name, {create: true});
-    const w = await f.createWritable();
-    await w.write(text);
-    await w.close();
+    try {
+      const d = await dir(parts.join('/'), true);
+      const f = await d.getFileHandle(name, {create: true});
+      const w = await f.createWritable();
+      await w.write(text);
+      await w.close();
+    } catch (e) {
+      if (await alive(root)) throw e;
+      set('none');
+      throw new Error('The course folder was moved or renamed. Connect it again.');
+    }
   }
 
   async function read(path) {
@@ -113,6 +130,16 @@
     } catch (e) { return null; }
   }
 
+  // A name that does not replace a different file already there: notes.txt, notes-2.txt, ...
+  async function freeName(path, text) {
+    const [, stem, ext] = path.match(/^(.*?)(\.[^./]*)?$/);
+    for (let n = 1; ; n++) {
+      const name = n === 1 ? path : stem + '-' + n + (ext || '');
+      const old = await read(name);
+      if (old == null || old === text) return name;
+    }
+  }
+
   async function list(path) {
     if (status !== 'connected') return [];
     try {
@@ -123,16 +150,20 @@
     } catch (e) { return []; }
   }
 
-  let pending = null;
+  /* progress/progress.json follows every change. It stays on hold after the folder
+     connects until app.js has compared the folder's copy with this browser's, so a
+     new or cleared browser never overwrites real progress. */
+  let pending = null, hold = true;
   async function saveProgress(state) {
-    if (status !== 'connected') return;
+    if (status !== 'connected' || hold) return;
     // Coalesce quick saves.
     clearTimeout(pending);
     pending = setTimeout(() => {
+      if (hold) return;
       write('progress/progress.json', JSON.stringify(state, null, 1)).catch(e => console.warn(e));
     }, 400);
   }
 
-  PU.folder = {init, connect, write, read, list, saveProgress, status: () => status,
-               onChange: f => listeners.push(f), FOLDER_NAME};
+  PU.folder = {init, connect, write, read, freeName, list, saveProgress, status: () => status,
+               hold: on => { hold = on; }, onChange: f => listeners.push(f), FOLDER_NAME, db: {get, put}};
 })();

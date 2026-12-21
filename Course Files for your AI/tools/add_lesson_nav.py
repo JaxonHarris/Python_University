@@ -15,6 +15,8 @@ START, END = '<!-- course-bar -->', '<!-- /course-bar -->'
 BLOCK = re.compile(re.escape(START) + r'.*?' + re.escape(END), re.S)
 QUIZ_START, QUIZ_END = '<!-- quiz-recorder -->', '<!-- /quiz-recorder -->'
 QUIZ_BLOCK = re.compile(re.escape(QUIZ_START) + r'.*?' + re.escape(QUIZ_END), re.S)
+# Interactive pages that lessons link to. They only need links to open in the dashboard.
+EXTRA_PAGES = ('lessons/week_07/search.html', 'lessons/week_08/trace.html')
 
 
 def course_rows():
@@ -49,17 +51,27 @@ def data_for(rows, lessons, i):
     return data
 
 
+def warm_up(first):
+    """Lesson 000 comes before the calendar starts, so it has no row of its own."""
+    short, title = split(first['item'])
+    return dict(id='class-L000', at=0, total=147, pack=1, guide='lessons/week_01/README.md', prev=None,
+                next=dict(short=short, title=title, path=first['path']), task=None)
+
+
 def main():
     rows = course_rows()
     lessons = [r for r in rows if r['type'] == 'class' and r['path']]
-    script = (ROOT / 'tools' / 'lesson_nav.js').read_text(encoding='utf-8')
+    bridge = (ROOT / 'tools' / 'frame_bridge.js').read_text(encoding='utf-8')
+    script = bridge + (ROOT / 'tools' / 'lesson_nav.js').read_text(encoding='utf-8')
     changed = 0
-    for i, row in enumerate(lessons):
-        page = ROOT / row['path']
+    pages = [(warm_up(lessons[0]), 'lessons/lesson_000/index.html')]
+    pages += [(data_for(rows, lessons, i), row['path']) for i, row in enumerate(lessons)]
+    for data, path in pages:
+        page = ROOT / path
         if not page.exists() or not page.name.endswith('.html'):
             continue
         text = BLOCK.sub('', page.read_text(encoding='utf-8'))
-        payload = json.dumps(data_for(rows, lessons, i), ensure_ascii=False).replace('</', '<\\/')
+        payload = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
         block = f"{START}<script>\n{script.replace('__DATA__', payload)}</script>{END}"
         if '</body>' not in text:
             continue
@@ -69,6 +81,14 @@ def main():
             page.write_text(new, encoding='utf-8')
             changed += 1
     print(f'Updated the course bar on {changed} lesson pages.')
+    for path in EXTRA_PAGES:
+        page = ROOT / path
+        old = page.read_text(encoding='utf-8')
+        text = BLOCK.sub('', old)
+        cut = text.rindex('</body>')
+        new = text[:cut] + f"{START}<script>\n{bridge}</script>{END}" + text[cut:]
+        if new != old:
+            page.write_text(new, encoding='utf-8')
     add_quiz_recorders(rows)
 
 

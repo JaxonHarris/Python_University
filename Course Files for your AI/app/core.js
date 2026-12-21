@@ -16,6 +16,8 @@
       done: {},                  // lesson id -> ISO time marked done
       subs: {},                  // item id -> {attempts:[...]}
       drafts: {},                // item id -> {files, answers, started}
+      exits: {},                 // lesson id -> {text, at}: exit tickets, saved as the student types
+      outbox: {},                // path -> text: files waiting for the course folder to be connected
       ai: {},                    // item id -> grade from the student's own AI (mirrors grades/ai_grades.js)
       log: [],                   // short history of re-plans, pauses and start-date moves
       saved: null,
@@ -24,18 +26,43 @@
 
   let state = blank();
   const listeners = [];
+  /* Progress is kept twice in Chrome. localStorage is written at once but holds only
+     about 5 MB, which a finished course with many retries can outgrow. IndexedDB has
+     room to spare. The newer copy wins when the page opens. */
+  let writing = false, latest = null;
+  async function keep(text) {
+    latest = text;
+    if (writing || !PU.folder) return;
+    writing = true;
+    try {
+      while (latest != null) { const next = latest; latest = null; await PU.folder.db.put('progress', next); }
+    } catch (e) { console.warn('progress copy not saved', e); }
+    writing = false;
+  }
   const store = {
     get: () => state,
-    load() {
-      try {
-        const raw = localStorage.getItem(KEY);
-        if (raw) state = Object.assign(blank(), JSON.parse(raw));
-      } catch (e) { console.warn('progress not readable', e); }
+    blank,
+    async load() {
+      const copies = [];
+      try { copies.push(localStorage.getItem(KEY)); } catch (e) { console.warn(e); }
+      try { copies.push(await PU.folder.db.get('progress')); } catch (e) { console.warn(e); }
+      let best = null;
+      for (const raw of copies) {
+        if (!raw) continue;
+        try {
+          const found = JSON.parse(raw);
+          if (!best || (found.saved || '') > (best.saved || '')) best = found;
+        } catch (e) { console.warn('progress not readable', e); }
+      }
+      if (best) state = Object.assign(blank(), best);
       return state;
     },
     save(reason) {
+      if (elsewhere) return;
       state.saved = new Date().toISOString();
-      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn(e); }
+      const text = JSON.stringify(state);
+      try { localStorage.setItem(KEY, text); } catch (e) { console.warn('localStorage is full; IndexedDB holds the progress', e); }
+      keep(text);
       PU.folder && PU.folder.saveProgress(state).catch(() => {});
       listeners.forEach(f => f(reason));
     },
@@ -47,6 +74,15 @@
     onChange(f) { listeners.push(f); },
   };
   PU.store = store;
+
+  // Two open tabs would overwrite each other's progress. The tab that did not make the
+  // last change stops saving and asks to be reloaded.
+  let elsewhere = false;
+  window.addEventListener('storage', e => {
+    if (e.key !== KEY || !e.newValue || elsewhere) return;
+    elsewhere = true;
+    if (PU.otherTab) PU.otherTab();
+  });
 
   // ------------------------------------------------------------------ dates
   const iso = d => {
