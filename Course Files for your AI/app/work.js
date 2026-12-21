@@ -20,7 +20,7 @@
   const GLOSSARY = window.PU_COURSE.glossary || [];
 
   // ------------------------------------------------------------ helpers
-  function pathDoc(path) { return (window.DOCS && DOCS.docs && DOCS.docs[path]) || null; }
+  function pathDoc(path) { return (typeof DOCS !== 'undefined' && DOCS.docs && DOCS.docs[path]) || null; }
   function docLinks(root) {
     $$('a[data-open]', root).forEach(a => a.onclick = e => { e.preventDefault(); openPath(a.dataset.open); });
   }

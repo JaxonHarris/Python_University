@@ -106,6 +106,23 @@ def main():
             return bad.slice(0, 20);
         }""")
         failures += sched
+
+        # Every guide the dashboard links to (course guide, pack guides, practice guides,
+        # project briefs) opens with its text, not "not in this copy of the course".
+        docs = page.evaluate("""() => {
+            const C = window.PU_COURSE;
+            const paths = ['SYLLABUS.md', 'POLICIES.md', 'START_HERE.md'];
+            C.packs.forEach((_, i) => paths.push('lessons/week_' + String(i + 1).padStart(2, '0') + '/README.md'));
+            C.practice.forEach(p => { if (p.doc) paths.push(p.doc); });
+            PU.items.forEach(it => { if (it.doc) paths.push(it.doc); });
+            const have = typeof DOCS !== 'undefined' ? DOCS.docs : {};
+            return paths.filter(p => !have[p]);
+        }""")
+        failures += ["guide missing from docs.js: " + d for d in docs]
+        text = page.evaluate("""() => { const v = document.createElement('div');
+            PU.views.doc(v, 'SYLLABUS.md'); return v.innerText || v.textContent; }""")
+        if "not in this copy" in text or len(text) < 200:
+            failures.append("the syllabus does not open in the dashboard: " + text[:150])
         failures += ["page error: " + e for e in errors]
         browser.close()
     for f in failures:

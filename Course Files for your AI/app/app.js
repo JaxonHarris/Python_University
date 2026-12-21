@@ -92,7 +92,7 @@
       '<header class="top"><button class="brand" data-go="today"><span class="logo">Py</span>Python University</button>' +
       '<span id="gradeChip" class="chip" title="Your running course grade"></span>' +
       '<span id="folderChip" class="chip"></span>' +
-      '<button id="saveChip" class="chip" title="Download a backup of your progress">Save progress file</button></header>' +
+      '<button id="saveChip" class="chip" title="Save your progress in the course folder">Save progress</button></header>' +
       '<div class="shell"><nav class="side" aria-label="Dashboard">' +
       '<button data-go="today">🏠 Today</button><button data-go="schedule">📅 Schedule</button>' +
       '<button data-go="grades">📊 Grades</button><button data-go="review">🔁 Daily review</button><button data-go="practice">🧩 Practice</button>' +
@@ -137,30 +137,62 @@
   }
   PU.connectFolder = connectFolder;
 
-  function saveProgressFile() {
-    const blob = new Blob([JSON.stringify(st(), null, 1)], {type: 'application/json'});
+  // Save and load progress files in the course folder ("Course Files for your AI/progress").
+  // Only when Chrome cannot reach the folder does a save fall back to a download.
+  async function folderReady() {
+    if (PU.folder.status() === 'connected') return true;
+    if (PU.folder.status() === 'unsupported') return false;
+    try { await PU.folder.connect(); } catch (e) { toast(e.message); }
+    return PU.folder.status() === 'connected';
+  }
+
+  async function saveProgressFile() {
+    st().saved = new Date().toISOString();
+    const text = JSON.stringify(st(), null, 1);
+    if (await folderReady()) {
+      try {
+        await PU.folder.write('progress/progress.json', text);
+        await PU.folder.write('progress/backups/progress-' + D.today() + '.json', text);
+        toast('Progress saved in your course folder: Course Files for your AI → progress.', 5000);
+        return;
+      } catch (e) { toast('Could not save in the course folder: ' + e.message); }
+    }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = URL.createObjectURL(new Blob([text], {type: 'application/json'}));
     a.download = 'python-university-progress-' + D.today() + '.json';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    toast('Progress file saved to your Downloads folder.');
+    toast('The course folder is not connected, so the progress file went to your Downloads folder.', 6000);
   }
 
-  function loadProgressFile() {
+  async function useProgress(data, where) {
+    if (!data || data.version !== 1 || !('subs' in data)) throw new Error('This is not a Python University progress file.');
+    if (!await ask('Load this progress?', 'Your current progress in this browser will be replaced by the progress ' + where + ', saved ' +
+      esc(data.saved ? new Date(data.saved).toLocaleString() : 'on an unknown date') + '.', 'Load it')) return;
+    PU.store.replace(data);
+    toast('Progress loaded.');
+    route();
+  }
+
+  async function loadProgressFile() {
+    if (await folderReady()) {
+      const text = await PU.folder.read('progress/progress.json');
+      if (text) {
+        try { await useProgress(JSON.parse(text), 'in your course folder'); } catch (e) { toast(e.message || 'That file could not be read.'); }
+        return;
+      }
+      toast('No saved progress in your course folder yet. Choose a progress file instead.');
+    }
+    chooseProgressFile();
+  }
+
+  function chooseProgressFile() {
     const input = h('<input type="file" accept=".json,application/json">');
     input.onchange = async () => {
       const file = input.files[0];
       if (!file) return;
-      try {
-        const data = JSON.parse(await file.text());
-        if (!data || data.version !== 1 || !('subs' in data)) throw new Error('This is not a Python University progress file.');
-        if (!await ask('Load this progress file?', 'Your current progress in this browser will be replaced by the file from ' +
-          esc(data.saved ? new Date(data.saved).toLocaleString() : 'an unknown date') + '.', 'Load it')) return;
-        PU.store.replace(data);
-        toast('Progress loaded.');
-        route();
-      } catch (e) { toast(e.message || 'That file could not be read.'); }
+      try { await useProgress(JSON.parse(await file.text()), 'from ' + esc(file.name)); }
+      catch (e) { toast(e.message || 'That file could not be read.'); }
     };
     input.click();
   }
@@ -471,8 +503,9 @@
     html += '<div class="card"><h2>Grades from your own AI</h2><p class="muted small">If your AI gave you a grades block (it starts with ' + PU.ai.BEGIN + '), paste it on the grading page.</p>' +
       '<a class="btn ghost" href="#grading">Open the grading page</a></div>';
     html += '<div class="card"><h2>Backup</h2><p class="muted small">Progress saves automatically in Chrome' + (f === 'connected' ? ' and in your course folder' : '') +
-      '. A progress file is an extra copy you can keep anywhere, or load on another computer.</p><div class="row"><button class="btn ghost" id="setSave">Save progress file</button>' +
-      '<button class="btn ghost" id="setLoad">Load progress file</button></div></div>';
+      '. <b>Save progress</b> also writes a dated copy into <b>Course Files for your AI → progress</b>. <b>Load progress</b> reads it back, for example on another computer or after clearing Chrome.</p>' +
+      '<div class="row"><button class="btn ghost" id="setSave">Save progress</button><button class="btn ghost" id="setLoad">Load progress</button>' +
+      '<button class="btn ghost" id="setPick">Load a progress file from somewhere else</button></div></div>';
     html += '<div class="card"><h2>Start over</h2><p class="muted small">Erase all progress in this browser and set up the course again. Files already in your course folder are not deleted.</p>' +
       '<button class="btn danger" id="setReset">Erase my progress</button></div>';
     view.innerHTML = html;
@@ -486,8 +519,9 @@
     if (s) $('#setEdit', view).onclick = () => setupWizard(true);
     $('#setSave', view).onclick = saveProgressFile;
     $('#setLoad', view).onclick = loadProgressFile;
+    $('#setPick', view).onclick = chooseProgressFile;
     $('#setReset', view).onclick = async () => {
-      if (!await ask('Erase all progress?', 'This removes your lessons, submissions, grades and schedule from this browser. Save a progress file first if you might want it back.', 'Erase everything', true)) return;
+      if (!await ask('Erase all progress?', 'This removes your lessons, submissions, grades and schedule from this browser. Click Save progress first if you might want it back.', 'Erase everything', true)) return;
       if (!await ask('Are you sure?', 'This cannot be undone.', 'Yes, erase', true)) return;
       PU.store.reset();
       location.hash = 'today';
@@ -504,7 +538,7 @@
       '<li>After you submit, you see your score and the answer key for that item.</li>' +
       '<li>Labs and homework can be resubmitted as often as you like. Your best score counts.</li></ul></div>' +
       '<div class="card"><h2>Saving</h2><p>Your progress saves by itself. Connect your course folder (top right) so submissions are saved as files too. ' +
-      'Use <b>Save progress file</b> for an extra backup.</p><button class="btn ghost" id="hlpSetup">Show the Chrome setup steps</button></div>' +
+      'Use <b>Save progress</b> for an extra dated copy in the course folder.</p><button class="btn ghost" id="hlpSetup">Show the Chrome setup steps</button></div>' +
       '<div class="card"><h2>Your own AI</h2><p>This whole folder is made to be shared with an AI assistant (Claude, ChatGPT, Gemini and others). ' +
       'The file <b>Course Files for your AI/AI_GRADING_GUIDE.md</b> tells any AI how to grade your work and record grades that this dashboard reads.</p></div>';
     $('#hlpSetup', view).onclick = () => welcome(true);
