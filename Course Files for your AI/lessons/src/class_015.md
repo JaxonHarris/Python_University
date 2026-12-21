@@ -81,7 +81,7 @@ print(observed - expected)
 
 `&` is **intersection**: values in **both** sets. `B2` and `B7` match, so the length is `2`. `-` is **difference**: start with the **left** set and remove anything that appears on the right. `expected - observed` is `{'B5'}`, a book that was expected but never scanned, which is the one to chase. `observed - expected` is `{'Z1'}`, a book that turned up without being expected, perhaps one from another branch.
 
-Read the difference aloud as "**in the left, not in the right**". Swapping the operands changes the question, so decide which question you're asking *before* you type.
+Read the difference aloud as "**in the left, not in the right**". Swapping the two sets around changes the question, so decide which question you're asking *before* you type.
 
 | Code | Reads as | Tonight it means |
 |---|---|---|
@@ -193,7 +193,7 @@ Now break it. Change `observed.add(book)` to `observed = {book}` and predict aga
 | compare two groups | `&`, `-` on sets | reads like the question |
 | show distinct values in arrival order | list **and** set together | set checks, list remembers order |
 
-The pack in one line: **lists remember, tuples bind, sets decide.** Keep the original list even after you build a set from it. Questions like "how many scans?", "what came first?" and "which book was scanned twice?" need the events, and a set has already thrown that information away.
+The pack in one line: **lists keep order, tuples keep a record together, sets answer "is it in there?"** Keep the original list even after you build a set from it. Questions like "how many scans?", "what came first?" and "which book was scanned twice?" need the events, and a set has already thrown that information away.
 
 **Independent practice** Write `missing(expected, scans)` that takes a set of expected IDs and a list of scan events and returns the set of expected IDs never scanned. Leave both inputs unchanged. Test it with no scans, with a repeated valid scan, and with a scan of an unexpected ID. Then write one more line that counts **unexpected distinct** books without counting the same book twice.
 

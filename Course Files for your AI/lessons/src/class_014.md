@@ -53,7 +53,7 @@ The order of the fields is an **agreement**. Whoever records a scan writes `(boo
 
 ## 2 · Immutable: the slots can't change
 
-A tuple is **immutable**. Once built, its slots can't be replaced, added or removed:
+A tuple is **immutable**, which means it can't be changed after it's made. Once built, its slots can't be replaced, added or removed:
 
 ```python
 scan = ("T4", "West")

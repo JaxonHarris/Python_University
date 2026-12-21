@@ -64,7 +64,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-Run `python3 test_quantity.py -v`. Expect two tests and `OK`. The first method compares the result with zero using `assertEqual`. The second passes only when the indented call inside `with self.assertRaises(ValueError):` raises `ValueError`. If `quantity` returned a sentinel such as `-1` instead of raising, that check would **fail**.
+Run `python3 test_quantity.py -v`. Expect two tests and `OK`. The first method compares the result with zero using `assertEqual`. The second passes only when the indented call inside `with self.assertRaises(ValueError):` raises `ValueError`. If `quantity` returned a **sentinel** (a special stand-in value that means "something went wrong") such as `-1` instead of raising an error, that check would **fail**.
 
 The guard at the bottom works as in Lesson 031: running the file directly starts the runner, but importing it doesn't.
 

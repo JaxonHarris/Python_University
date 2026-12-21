@@ -24,7 +24,7 @@ Neither, as they stand: both are **text**, and `"12"` needs `int()` first. Someo
 
 ## 1 · Read a signature
 
-A **type hint**, also called an annotation, describes what a function expects and what it returns. In Python 3.9 or newer:
+A function's **signature** is its first line: its name, its parameters and what it returns. A **type hint**, also called an annotation, describes what a function expects and what it returns. In Python 3.9 or newer:
 
 - `list[str]` describes a list of strings.
 - `dict[str, int]` describes a dictionary with string keys and integer values.

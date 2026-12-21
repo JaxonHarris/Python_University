@@ -78,7 +78,7 @@ What would the model print for a size of `1`?
 
 ## 3 · Name the growth
 
-**Big O** describes an upper bound on how the work grows as the input grows. We'll use the closest simple bound for each worst case.
+**Big O** is a short way to say how the work grows as the input grows, in the worst case. O(n) means "grows in step with n": twice the input, about twice the work. O(log n) means "grows very slowly": doubling the input adds only one more step. We'll use the simplest label that fits each worst case.
 
 - Linear search takes **O(n)** probes: double the number of entries, and its worst-case work doubles.
 - Binary search takes **O(log n)** probes, where log base two counts repeated halvings. Doubling a non-empty catalog adds just **one** probe to its worst case: 1,000 sorted IDs need at most 10, and 2,000 need at most 11.

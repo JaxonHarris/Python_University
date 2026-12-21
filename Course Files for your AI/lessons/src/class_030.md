@@ -24,7 +24,7 @@ A batch of quantities arrives as text: `"2"`, `"-1"`, `"two"` and `"0"`. Recall 
 
 ## 1 · Separate detection from recovery
 
-An **exception** interrupts the usual sequence of statements. A function can use `raise` to report a problem to whoever called it. Python then looks for a matching **handler**: first in the current function, then in its caller, and so on outward. With no match, the exception travels all the way out and ends the program with a **traceback**.
+An **exception** is Python's word for an error that happens while the program runs. It stops the usual line-by-line order. A function can use `raise` to report a problem to whoever called it. Python then looks for a matching **handler**: first in the current function, then in its caller, and so on outward. With no match, the exception travels all the way out and ends the program with a **traceback**.
 
 Put the operation that might fail inside `try`. Use `except` to name the failure you know how to handle. In the code below, two different things can go wrong: `int()` fails on `"two"` before your own rule even runs, and your rule raises on `-1`. For this row both mean the same thing, an unsuitable quantity, so one `except ValueError` handles both.
 

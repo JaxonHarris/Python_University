@@ -2,12 +2,12 @@
 format: deep
 recall-answer: `None`. A function with no `return` line still hands back a value, and that value is `None`, so `x = f()` stores `None`.
 recall-check: ["none"]
-prereq: Lesson 012 (`def`, parameters, `return` vs `print`, functions feeding functions) and Lesson 003 (assignment binds a name to a value).
+prereq: Lesson 012 (`def`, parameters, `return` vs `print`, functions feeding functions) and Lesson 003 (assignment points a name at a value).
 ---
 **What you'll be able to do after this lesson**
 
-- Draw a **name → object** diagram for any short list program and use it to predict output.
-- Tell **rebinding** a name (`working = [...]`) apart from **mutating** a list (`working.append(...)`).
+- Draw a **name → object** diagram (names on the left, values on the right, arrows between) and use it to predict output.
+- Tell **rebinding** a name (pointing it at a different list: `working = [...]`) apart from **mutating** a list (changing the list itself: `working.append(...)`).
 - Keep an unchanged snapshot of a flat list with `.copy()` and explain why `=` does not copy.
 - Explain the limit of a **shallow** copy: inner lists are still shared.
 - Write a function that returns a new list and leaves the caller's list alone.
@@ -18,7 +18,7 @@ Use 19 minutes for the explanations, predictions and guided examples. Leave seve
 
 ## 0 · The scenario: one bin, two clipboards
 
-Pack 5 moves to **Meridian Library**, a fictional branch network. All IDs, branches and events in this course are **synthetic**. Every evening the return desk scans each book dropped in the bin. The scans arrive as a list of book IDs, in order, and a repeated ID matters: it means a book was **scanned twice**, which the desk counts as a separate event.
+Pack 5 moves to **Meridian Library**, a fictional branch network. All IDs, branches and events in this course are **made up** for practice. Every evening the return desk scans each book dropped in the bin. The scans arrive as a list of book IDs, in order, and a repeated ID matters: it means a book was **scanned twice**, which the desk counts as a separate event.
 
 Tonight a second shift arrives at 8 p.m. The supervisor wants two things: a **working list** the new shift can add to, and an **unchanged snapshot** of what the first shift recorded. You'll try the obvious approach first, watch it fail, and learn why.
 
@@ -36,7 +36,7 @@ print(start)
 print(working)
 ```
 
-`working = start` does **not** build a new list. Assignment binds a name to an object that already exists. After that line there is **one rectangle** with **two arrows** pointing at it. The two names are **aliases**. `.append` changes the contents of that one rectangle, so both prints show `['B7', 'B2', 'B5']`. The first shift's record has been changed, even though no line mentions `start` after the assignment.
+`working = start` does **not** build a new list. Assignment just points a name at an **object** (a value stored in memory) that already exists. After that line there is **one rectangle** with **two arrows** pointing at it. The two names are **aliases**. `.append` changes the contents of that one rectangle, so both prints show `['B7', 'B2', 'B5']`. The first shift's record has been changed, even though no line mentions `start` after the assignment.
 
 This is the same rule you used with numbers in Pack 1. `x = 5` then `y = x` gives two arrows to one `5`. Numbers can't change in place, so it never mattered. Lists **can** change in place, so now it matters a great deal.
 
@@ -58,7 +58,7 @@ How many list objects exist after `a = ["P"]` and `b = a`?
 
 ## 2 · Rebinding moves an arrow; mutating changes a box
 
-Now change one line. Replace the append with a new assignment:
+Two new words for two different moves. **Rebinding** means pointing a name at a different object; Lesson 003 called it reassigning. **Mutating** means changing the object itself, so every name pointing to it sees the change. Now change one line. Replace the append with a new assignment:
 
 ```python
 start = ["B7", "B2"]

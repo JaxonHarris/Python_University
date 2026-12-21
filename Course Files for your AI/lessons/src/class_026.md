@@ -24,7 +24,7 @@ They aren't: after the first request, the answers are "yes" and "no". Today you'
 
 ## 1 · Ask a device to act
 
-A **method** is a function defined inside the class, which you call through an instance. `reader.check_out` gives you the method **bound** to `reader`; add parentheses to call it, and Python supplies `reader` as `self`. For this class, `reader.check_out()` has the same effect as `Device.check_out(reader)`. Use the first form: it reads as a request to this device.
+A **method** is a function defined inside the class, which you call through an instance. `reader.check_out` gives you the method tied to `reader` (Python calls this a **bound method**); add parentheses to call it, and Python supplies `reader` as `self`. For this class, `reader.check_out()` has the same effect as `Device.check_out(reader)`. Use the first form: it reads as a request to this device.
 
 Write the desk worker's two questions at the top of two columns: *succeeded?* and *available now?*. The method's **return value** answers the first. The **attribute** answers the second.
 
@@ -81,7 +81,7 @@ On the second call, which lines of `check_out` run?
 
 ## 3 · Catch a misleading observation
 
-Start fresh, and replace the loop with `request = reader.check_out`. That line only **names** the bound method; nothing happens yet, and `reader.available` is still `True`. It changes when you call `request()`: the parentheses do the work.
+Start fresh, and replace the loop with `request = reader.check_out`. That line only **names** the method; nothing happens yet, and `reader.available` is still `True`. It changes when you call `request()`: the parentheses do the work.
 
 Every call is a new request. Store the result with `accepted = reader.check_out()` and print `accepted`, and you report the request that really happened. Print `reader.check_out()` instead, and you make a **second** request. Its `False` would tell a visitor that their successful loan had failed.
 

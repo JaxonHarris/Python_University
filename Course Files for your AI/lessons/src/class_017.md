@@ -63,7 +63,7 @@ print(large)
 print([count * 2 for site, count in rows])
 ```
 
-A **list comprehension** builds a new list in one expression. Read it in the order Python runs it, not left to right:
+A **list comprehension** builds a new list in one **expression** (a piece of code that works out to a value, like `2 + 3` or `name.upper()`). Read it in the order Python runs it, not left to right:
 
 1. The **`for` clause**, `for site, count in rows`: what one pass gives you. It's the same as the loop's header.
 2. The optional **`if` clause**, `if count >= 6`: the filter. Rows that fail it are skipped.

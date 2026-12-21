@@ -27,7 +27,7 @@ Twelve books fill exactly 2 crates. Thirteen need a third crate for the one book
 A **module** gives code its own collection of names, called a **namespace**. Any Python source file can be a module, and the standard library supplies many more.
 
 - After `import math`, the name `math` refers to the module, and you reach its functions with a dot: `math.ceil(13 / 6)` rounds up to 3.
-- After `from math import ceil`, the name `ceil` is available directly. That form alone does **not** bind the name `math`.
+- After `from math import ceil`, the name `ceil` is available directly. That form alone does **not** create the name `math`.
 
 Make a fresh practice folder for today. Don't name a file after a module you mean to import, such as `csv.py` or `random.py`: a local file with that name can hide the real module.
 

@@ -32,7 +32,7 @@ With **one** argument, `type(value)` reports the object's class: `type("M7")` is
 
 A `class` statement does the same job for you: Python collects the body's names into a namespace, then builds the class from the name, the bases and that namespace. Lesson 048 shows where that step can be customized.
 
-A function stored in a class's namespace becomes a method. When you look it up through an instance, Python **binds** that instance as the first argument, `self`. So a function written outside any class can still become a method.
+A function stored in a class's namespace becomes a method. When you look it up through an instance, Python **binds** that instance to it: it passes the instance in automatically as the first argument, `self`. So a function written outside any class can still become a method.
 
 **Predict.**
 

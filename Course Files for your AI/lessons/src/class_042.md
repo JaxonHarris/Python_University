@@ -24,7 +24,7 @@ No. Our desk only ever **calls** `render(count)` and uses the string it gets bac
 
 ## 1 · Describe what the caller needs
 
-A **protocol** describes the operations a caller depends on. With **structural typing**, a type checker recognizes a compatible implementation by its members, even when the class never inherits from the protocol. The actual call at runtime uses ordinary method lookup, as always.
+A **protocol** describes the operations a caller depends on. With **structural typing**, a type checker recognizes a compatible implementation by its members, even when the class never inherits from the protocol. When the program actually runs, the call uses ordinary method lookup, as always.
 
 Our desk needs exactly one operation: it supplies a count and expects a string. In the protocol below, the method's body is `...`, an ellipsis, which stands in for an implementation. The independent classes do the real work.
 

@@ -191,7 +191,7 @@ In two or three sentences: **Why would overriding `render` in each subclass make
 
 ## 7 · Before next class
 
-**Reading** (free, official, about 10 minutes): the entry for [`typing.final`](https://docs.python.org/3/library/typing.html#typing.final). The `@final` marker asks a type checker to warn when a subclass overrides a method such as `render`. Python itself still allows the override at runtime, as `Rogue` showed. Pairs with Sections 1 and 4.
+**Reading** (free, official, about 10 minutes): the entry for [`typing.final`](https://docs.python.org/3/library/typing.html#typing.final). The `@final` marker asks a type checker to warn when a subclass overrides a method such as `render`. Python itself still allows the override when the program runs, as `Rogue` showed. Pairs with Sections 1 and 4.
 
 **Coming up:** HW-017 is due **{date:homework-HW-017}, 11:59 p.m. CT**; its `show` method is a template method like today's `render`. On {date:class-L042}, finish the pack with [Lesson 042: structural interfaces](class_042.html).
 

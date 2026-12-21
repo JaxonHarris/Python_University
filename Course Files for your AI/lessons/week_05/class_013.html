@@ -53,11 +53,11 @@
   <p class="meta">Python University · Pack 5 · Lesson 013 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
   <h1>Lesson 013: List aliases and shallow copies</h1>
   <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_013_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
-  <p>Wed Jan 6, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 012 (<code>def</code>, parameters, <code>return</code> vs <code>print</code>, functions feeding functions) and Lesson 003 (assignment binds a name to a value). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p>Wed Jan 6, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 012 (<code>def</code>, parameters, <code>return</code> vs <code>print</code>, functions feeding functions) and Lesson 003 (assignment points a name at a value). <strong>Open-book. Predict first and trace each example.</strong></p>
   <p><strong>What you'll be able to do after this lesson</strong></p>
   <ul>
-    <li>Draw a <strong>name → object</strong> diagram for any short list program and use it to predict output.</li>
-    <li>Tell <strong>rebinding</strong> a name (<code>working = [...]</code>) apart from <strong>mutating</strong> a list (<code>working.append(...)</code>).</li>
+    <li>Draw a <strong>name → object</strong> diagram (names on the left, values on the right, arrows between) and use it to predict output.</li>
+    <li>Tell <strong>rebinding</strong> a name (pointing it at a different list: <code>working = [...]</code>) apart from <strong>mutating</strong> a list (changing the list itself: <code>working.append(...)</code>).</li>
     <li>Keep an unchanged snapshot of a flat list with <code>.copy()</code> and explain why <code>=</code> does not copy.</li>
     <li>Explain the limit of a <strong>shallow</strong> copy: inner lists are still shared.</li>
     <li>Write a function that returns a new list and leaves the caller's list alone.</li>
@@ -83,7 +83,7 @@
     JavaScript is off. The checks won't run. Read on; the content is complete without it.
   </div>
   <h2>0 · The scenario: one bin, two clipboards</h2>
-  <p>Pack 5 moves to <strong>Meridian Library</strong>, a fictional branch network. All IDs, branches and events in this course are <strong>synthetic</strong>. Every evening the return desk scans each book dropped in the bin. The scans arrive as a list of book IDs, in order, and a repeated ID matters: it means a book was <strong>scanned twice</strong>, which the desk counts as a separate event.</p>
+  <p>Pack 5 moves to <strong>Meridian Library</strong>, a fictional branch network. All IDs, branches and events in this course are <strong>made up</strong> for practice. Every evening the return desk scans each book dropped in the bin. The scans arrive as a list of book IDs, in order, and a repeated ID matters: it means a book was <strong>scanned twice</strong>, which the desk counts as a separate event.</p>
   <p>Tonight a second shift arrives at 8 p.m. The supervisor wants two things: a <strong>working list</strong> the new shift can add to, and an <strong>unchanged snapshot</strong> of what the first shift recorded. You'll try the obvious approach first, watch it fail, and learn why.</p>
   <p>The tool for the whole lesson is a diagram. Write each <strong>name</strong> on the left. Draw each <strong>list object</strong> as a rectangle on the right. Draw an <strong>arrow</strong> from a name to the object it refers to. Every question tonight is answered by asking: <em>which rectangle does this arrow point to, and did the rectangle change or did the arrow move?</em></p>
   <h2>1 · Two names for one list</h2>
@@ -93,7 +93,7 @@ working = start
 working.append("B5")
 print(start)
 print(working)</pre>
-  <p><code>working = start</code> does <strong>not</strong> build a new list. Assignment binds a name to an object that already exists. After that line there is <strong>one rectangle</strong> with <strong>two arrows</strong> pointing at it. The two names are <strong>aliases</strong>. <code>.append</code> changes the contents of that one rectangle, so both prints show <code>['B7', 'B2', 'B5']</code>. The first shift's record has been changed, even though no line mentions <code>start</code> after the assignment.</p>
+  <p><code>working = start</code> does <strong>not</strong> build a new list. Assignment just points a name at an <strong>object</strong> (a value stored in memory) that already exists. After that line there is <strong>one rectangle</strong> with <strong>two arrows</strong> pointing at it. The two names are <strong>aliases</strong>. <code>.append</code> changes the contents of that one rectangle, so both prints show <code>['B7', 'B2', 'B5']</code>. The first shift's record has been changed, even though no line mentions <code>start</code> after the assignment.</p>
   <p>This is the same rule you used with numbers in Pack 1. <code>x = 5</code> then <code>y = x</code> gives two arrows to one <code>5</code>. Numbers can't change in place, so it never mattered. Lists <strong>can</strong> change in place, so now it matters a great deal.</p>
   <p><strong>Predict.</strong></p>
     <div class="q" data-q="q=1">
@@ -111,7 +111,7 @@ print(working)</pre>
       <div class="feedback"></div>
     </div>
   <h2>2 · Rebinding moves an arrow; mutating changes a box</h2>
-  <p>Now change one line. Replace the append with a new assignment:</p>
+  <p>Two new words for two different moves. <strong>Rebinding</strong> means pointing a name at a different object; Lesson 003 called it reassigning. <strong>Mutating</strong> means changing the object itself, so every name pointing to it sees the change. Now change one line. Replace the append with a new assignment:</p>
 <pre>start = ["B7", "B2"]
 working = start
 working = ["B5"]
