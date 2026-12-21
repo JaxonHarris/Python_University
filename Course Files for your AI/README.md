@@ -7,6 +7,11 @@ Python 3 interpreter. No server or account is needed.
 
 ## Run it
 
+After changing lessons, quizzes, labs, homework, exams or keys, rebuild in this order:
+`python3 -B tools/add_lesson_nav.py`, `python3 -B tools/build_course_home.py`, `python3 -B tools/build_dashboard.py`.
+Browser check for the dashboard: `python3 checks/dashboard_app_browser.py` (needs Playwright).
+
+
 Students open `Python University Dashboard.html` (one folder up) in Google Chrome and
 do the whole course there. This folder holds what the dashboard needs, and is meant
 to be read by the student's AI assistant and by course maintainers.
@@ -23,7 +28,10 @@ python3 lessons/week_01/check_lab_week_01.py
 
 | Folder | What it holds |
 |---|---|
-| `index.html`, `read.html`, `code.html`, `dashboard/` | Course home, document reader, code viewer and study desk |
+| `AI_GRADING_GUIDE.md` | How any AI assistant grades the student's work and records grades |
+| `app/` | The dashboard's code, course data (`tools/build_dashboard.py`) and bundled offline Python (`tools/vendor_python.py`) |
+| `submissions/`, `progress/`, `grading/`, `grades/` | Written by the dashboard and the student's AI (learner data; not committed except the empty `grades/ai_grades.js`) |
+| `index.html`, `read.html`, `code.html`, `dashboard/` | The older course home, reader and study desk (the lesson pages still link to them when opened on their own) |
 | `lessons/` | Lesson pages, homework, labs and checkers, quizzes, flashcards, stage projects and exams |
 | `lessons/src/` | Lesson, quiz, exam and drill sources the pages are built from |
 | `calendar/` | Class, homework, lab and quiz dates (CSV and ICS) |
