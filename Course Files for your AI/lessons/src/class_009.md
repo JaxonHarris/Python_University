@@ -11,7 +11,7 @@ prereq: Lesson 008 (`for` loops, `range()`, string methods) and Pack 2 (`if` / `
 - Split a line of text into pieces with `.split()`, and test its start with `.startswith()`.
 - Make a **dictionary** and look up values by name with `d[key]`.
 - Look things up safely with `in` and `.get()`.
-- Loop over a dictionary's keys and values.
+- Loop over a dictionary's keys and values, together or separately.
 
 **Recall · 2 minutes** What does `"  Hi ".strip()` give back?
 
@@ -175,8 +175,17 @@ Two methods give you the two halves of a dictionary:
 |---|---|---|
 | `d.keys()` | every key | `alice`, `bob` |
 | `d.values()` | every value | `1`, `2` |
+| `d.items()` | every key with its value | `alice 1`, `bob 2` |
 
-Use them in a `for` loop to do something with every entry. Items come out in the order they were added.
+Use them in a `for` loop to do something with every entry. Items come out in the order they were added. With `.items()`, give the loop two names, one for the key and one for the value:
+
+```python
+ages = {"alice": 30, "bob": 25}
+for name, age in ages.items():
+    print(name, age)
+```
+
+This prints `alice 30` then `bob 25`. Each pass hands out one key and its value.
 
 ```quiz
 `d = {"a": 1, "b": 2}` then `for k in d.keys(): print(k)`. What prints, in order?

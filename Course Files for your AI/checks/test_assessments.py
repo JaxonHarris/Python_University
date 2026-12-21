@@ -44,7 +44,7 @@ class AssessmentTests(unittest.TestCase):
         with self.assertRaises(SyntaxError):compile(src,'Q3','exec')
         key=(KEYS/'week_02_keys.md').read_text()
         self.assertIn('Nothing prints',key.split('**Q3**')[1].split('**Q4**')[0])
-        self.assertIn('len(password) >= 8',key.split('**Q7**')[1].split('**Q8**')[0])
+        self.assertIn('age >= 18',key.split('**Q7**')[1].split('**Q8**')[0])
 
     def run_reference(self,name,source,target,cases):
         program=(KEYS/(name+'_keys.md')).read_text().split('```python\n')[1].split('```')[0]

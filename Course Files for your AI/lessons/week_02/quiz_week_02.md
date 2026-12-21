@@ -44,9 +44,9 @@ else:
     print("big")
 ```
 
-**Q7.** A colleague writes this to check a password length of 8 or more:
+**Q7.** A classmate writes this to print "ok" for anyone aged 18 or more:
 ```python
-if len(password) = 8:
+if age = 18:
     print("ok")
 ```
 What is wrong with it, and what is the corrected line?
