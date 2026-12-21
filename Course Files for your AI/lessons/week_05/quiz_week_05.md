@@ -1,17 +1,13 @@
-# Pack 5 Quiz · Lists, tuples and sets
+# Pack 5 quiz · Lists, tuples and sets
 
-**Saturday, Jan 23, 2027 · After the Pack 5 lab**  
-**10 questions · 30 minutes · Timed · Closed-book**
+**After the Pack 5 lab · 10 questions · Timed · Closed-book**
 
-Copy this quiz into `submissions/quiz_week_05_answers.md` and leave the original
-unchanged. Close your notes, lesson files, lab and browser tabs. Use no internet,
-AI or Python interpreter. You may use scratch paper for name → object diagrams.
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
-Set a 30-minute timer and start it before reading Q1. Answer all ten questions
-in your copy. Expand the answer spaces as needed. Trace code by hand and show
-your reasoning briefly. Each snippet starts fresh. Each question earns one point
-for the result and one for the explanation. Stop writing when the timer ends and
-submit the complete answer sheet as one attempt.
+Each snippet starts fresh. You may use scratch paper for name → object diagrams.
 
 ## Lists, aliases and copies · 9 minutes
 

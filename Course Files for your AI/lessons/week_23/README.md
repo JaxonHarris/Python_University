@@ -1,20 +1,20 @@
 # Pack 23 · From source to a reviewed release
 
-Meridian Library is packaging a notice formatter for two branches. Bring Pack 22’s distinction between requirements and observed artifacts, set operations, byte strings and unittest. Use Python 3.12 or trace on paper. All examples use synthetic data. No real builds, signing, uploads, credentials or installations are needed.
+Meridian Library is packaging a notice formatter for two branches. Bring Pack 22’s distinction between requirements and observed artifacts, set operations, byte strings and unittest. Use Python or trace on paper. All examples use synthetic data. No real builds, signing, uploads, credentials or installations are needed.
 
 ## Classes
 
-Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
+Each lesson takes about 30 minutes. Predict results on paper, use the lesson timer and finish with your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
 Each class page opens with a recall question you can type and check, has prediction
 questions with instant feedback, and includes a worked example whose checked output
-you can reveal or save as a `.py` file.
+you can reveal, then change and run yourself.
 
-| 2027 | Lesson | Paper copy | Official reading |
-|---|---|---|---|
-| Thu Mar 25 | [L067 · Build roles and metadata](class_067.html) | [Print](lesson_067_printable.html) | [Set operations](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset) |
-| Fri Mar 26 | [L068 · Inspecting a wheel](class_068.html) | [Print](lesson_068_printable.html) | [str.rsplit](https://docs.python.org/3/library/stdtypes.html#str.rsplit) |
-| Mon Mar 29 | [L069 · Evidence for a release](class_069.html) | [Print](lesson_069_printable.html) | [hashlib usage](https://docs.python.org/3/library/hashlib.html#usage) |
+| Lesson | Paper copy | Official reading |
+|---|---|---|
+| [L067 · Build roles and metadata](class_067.html) | [Print](lesson_067_printable.html) | [Set operations](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset) |
+| [L068 · Inspecting a wheel](class_068.html) | [Print](lesson_068_printable.html) | [str.rsplit](https://docs.python.org/3/library/stdtypes.html#str.rsplit) |
+| [L069 · Evidence for a release](class_069.html) | [Print](lesson_069_printable.html) | [hashlib usage](https://docs.python.org/3/library/hashlib.html#usage) |
 
 ## L067 · Read a build request
 
@@ -47,10 +47,10 @@ Checked Dec 17, 2026. Use these sections for further study. Treat every command 
 
 ## Work to submit
 
-| When | Task | Conditions |
-|---|---|---|
-| Tue Mar 30 by 11:59 p.m. CT | [HW-026 · Notice metadata review](hw_026.py) | 30 minutes, open-book |
-| Sat May 29 | [Lab · Meridian release evidence](lab_week_23.py) | Flexible 60–90 minutes, open-book |
-| Sat May 29 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_23.html) ([paper copy](quiz_week_23.md)) | 30 minutes, timed, closed-book |
+| Task | Conditions |
+|---|---|
+| [HW-026 · Notice metadata review](hw_026.py) | 30 minutes, open-book |
+| [Lab · Meridian release evidence](lab_week_23.py) | 60–90 minutes, open-book |
+| [Quiz · 10 questions, timed and auto-checked](quiz_week_23.html) | Timed, closed-book, one try. Take it after the lab. |
 
-Sundays are clear. Before the lab, sketch how evidence follows a single file through testing and review. Use the [12-card deck](flashcards_week_23.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).
+Before the lab, sketch how evidence follows a single file through testing and review. Review with the [12-card deck](flashcards_week_23.tsv). See [course policies](../../POLICIES.md).

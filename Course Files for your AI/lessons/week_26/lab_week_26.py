@@ -1,6 +1,5 @@
 """Pack 26 lab · Meridian formatter factory
-Saturday Jun 26, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_26.py with tests, results and design notes in comments.
+Flexible 60–90 minutes, open-book
 
 Only use local synthetic classes. No dynamic imports, file operations
 or outside plugins. Keys are strings. Matching is case sensitive.
@@ -8,16 +7,13 @@ Each call to new_family must create an independent registry and return
 a pair (Formatter, make). The caller supplies the concrete classes.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_26/lab_week_26.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 3 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 3 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_26/check_lab_week_26.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 
@@ -58,7 +54,7 @@ class RegistryTests(unittest.TestCase):
     # Check two fresh instances, invalid and duplicate definitions, the
     # original after a duplicate, unknown keys and two isolated
     # families.
-    # Run them with:  python3 lab_week_26.py -v
+    # Click Run tests to run them.
     def test_pending(self):
         self.fail("Replace with independent tests")
 
@@ -67,7 +63,7 @@ class RegistryTests(unittest.TestCase):
 # PART 3 · INTERFACE NOTES (15 min)
 
 
-# TODO ANSWER: run python3 lab_week_26.py -v and record what you saw.
+# TODO ANSWER: click Run tests and record what you saw.
 TESTS_RUN = ...   # the number in "Ran N tests"
 
 # TODO ANSWER: fill in each space below.

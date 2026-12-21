@@ -3,7 +3,7 @@
 Keep all answers private until an appropriate submission. Inspect student work
 without running it. The reference below uses only synthetic data.
 
-## Reference functions for HW-010 and the lab
+## HW-010 · 20 points
 
 ```python
 def first_scan(ids, target):
@@ -23,8 +23,17 @@ def last_scan(ids, target):
         if ids[i] == target:
             found = i
     return found, probes
+```
 
+For 42 expect (0, 1) and (2, 5).
+For 23 both return (4, 5). For 99 both return (-1, 5). Empty gives
+(-1, 0). Award 2 per correct index rule, probe count and miss handling
+for each method. Award 1 per comparison case. Award 2 for explaining why
+a later duplicate matters and 2 for both worst-case counts of n.
 
+## Lab · 40 points
+
+```python
 def binary(ids, target):
     low = 0
     high = len(ids) - 1
@@ -53,17 +62,7 @@ def compare():
                 print("Check indexes")
 ```
 
-## HW-010 · 20 points
-
-Use first_scan and last_scan above. For 42 expect (0, 1) and (2, 5).
-For 23 both return (4, 5). For 99 both return (-1, 5). Empty gives
-(-1, 0). Award 2 per correct index rule, probe count and miss handling
-for each method. Award 1 per comparison case. Award 2 for explaining why
-a later duplicate matters and 2 for both worst-case counts of n.
-
-## Lab · 40 points
-
-The lab's linear function has the first_scan behavior. For each size, both
+The lab's linear function has the first_scan behavior of HW-010. For each size, both
 indexes in order are 0, (n-1)//2, n-1 and -1.
 
 | Size | Linear probes in target order | Binary probes in target order |

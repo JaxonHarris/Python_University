@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 17 lab · Meridian shelf notes
-Saturday Apr 17, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_17.py as the Pack 17 lab with test evidence in comments.
+Flexible 60–90 minutes, open-book
 Use synthetic strings only. Do not read or write files.
 
 A note contains zero or more bracketed references in ordinary prose.
@@ -12,16 +11,13 @@ excluding brackets and colon. Dots, plus signs and backslashes are legal.
 Only references with the specified old alias are in scope.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_17/lab_week_17.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_17/check_lab_week_17.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import re
 import unittest
@@ -81,7 +77,7 @@ class NoteTests(unittest.TestCase):
     # misleading punctuation, malformed fields, no matches, a literal
     # backslash in new, leading zeroes and 120 vs 121 for both
     # functions. Verify spans by slicing.
-    # Run them with:  python3 lab_week_17.py -v
+    # Click Run tests to run them.
     def test_positions(self):
         text = "x[A+:07][A+:01R][A+:07]!"
         hits = highlights(text, "A+")
@@ -112,7 +108,7 @@ class NoteTests(unittest.TestCase):
 # PART 5 · EVIDENCE AND EXPLANATION (5–10 min)
 
 
-# ANSWER: run python3 lab_week_17.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 5   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

@@ -75,6 +75,9 @@ main{padding:24px 28px 60px;min-width:0}
 .items .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .items .t small{color:var(--muted)}
 .items li.done .t b{color:var(--muted);text-decoration:line-through}
+.items li.locked .t b{color:var(--muted);font-weight:500}
+.lock{flex:none;min-width:34px;text-align:center;text-decoration:none;border-radius:8px;padding:4px 0}
+.lock:hover{background:#e7eee9}
 .check{width:22px;height:22px;border-radius:50%;border:2px solid #b8c2bd;flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
 .check.on{background:var(--ok);border-color:var(--ok)}
 .day{margin:0 0 6px}
@@ -115,6 +118,7 @@ textarea{width:100%}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:0}
 .tabs button{border:1px solid var(--line);border-bottom:0;background:#ece9e1;border-radius:9px 9px 0 0;padding:6px 12px;font:600 14px var(--mono);cursor:pointer}
 .tabs button.on{background:#1e2522;color:#fff;border-color:#1e2522}
+.tabs button.on:has(+.del){border-radius:9px 0 0 0;padding-right:4px}.tabs button.del{border-radius:0 9px 0 0;margin-left:-5px;padding:6px 10px 6px 4px;color:#cfd8d3}.tabs button.del:hover{color:#fff}
 .editor{display:flex;background:#1e2522;border-radius:0 10px 10px 10px;overflow:hidden}
 .editor .nums{padding:12px 8px 12px 12px;color:#6d7d77;font:14px/1.5 var(--mono);text-align:right;user-select:none;white-space:pre;min-width:44px}
 .editor textarea{flex:1;border:0;border-radius:0;background:#1e2522;color:#e9f1ec;font:14px/1.5 var(--mono);padding:12px;resize:vertical;min-height:420px;white-space:pre;overflow:auto;tab-size:4;outline:none}
@@ -125,11 +129,20 @@ textarea{width:100%}
 .split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
 @media(max-width:1100px){.split{grid-template-columns:1fr}}
 .doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;overflow:auto}
-.doc pre{background:#f1efe8;border-radius:8px;padding:10px 12px;overflow:auto;font-size:14px}
-.doc code{background:#f1efe8;border-radius:4px;padding:0 4px;font-size:.92em}
-.doc pre code{background:none;padding:0}
+.doc pre,.hint pre{background:#f1efe8;border-radius:8px;padding:10px 12px;overflow:auto;font-size:14px}
+.doc code,.hint code{background:#f1efe8;border-radius:4px;padding:0 4px;font-size:.92em}
+.doc pre code,.hint pre code{background:none;padding:0}.doc .try{margin:-4px 0 14px}
 .doc table{margin:10px 0}
 .doc.tall{max-height:calc(100vh - 220px)}
+/* Beside the editor, the instructions stay in view while the code scrolls. */
+@media(min-width:1101px){.doc.tall{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 88px)}}
+
+/* Hints */
+.hintset{border-top:1px solid var(--line);padding:10px 0}
+.hintset:first-of-type{margin-top:12px}
+.hint{display:flex;gap:10px;margin:10px 0 0;font-size:15px}
+.hint>b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--warnbg);text-align:center;line-height:24px;font-size:13px}
+.hint>div{min-width:0;flex:1}.hint p{margin:0 0 6px}.hint pre{margin:6px 0}
 
 /* Quizzes and exams */
 .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
@@ -156,8 +169,9 @@ html[data-theme=dark]{--ink:#e7eeea;--muted:#a9b8b2;--line:#34413d;--paper:#141a
   --okbg:#17362a;--badbg:#3d1d19;--warnbg:#3a3014;--infobg:#172b40;--ok:#7fd3a0;--bad:#ff9d8f;--warn:#f2c14e;--info:#9cc4ef}
 html[data-theme=dark] nav.side{background:#1a211f}html[data-theme=dark] nav.side button{color:#d4dfda}html[data-theme=dark] nav.side button:hover{background:#26302d}
 html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea:not(.editor textarea){background:#232c29;border-color:#3b4945}
-html[data-theme=dark] .tag{background:#2a3431;color:#cfe0d9}html[data-theme=dark] .doc pre,html[data-theme=dark] .doc code,html[data-theme=dark] .q pre:not(.console){background:#232c29}
+html[data-theme=dark] .tag{background:#2a3431;color:#cfe0d9}html[data-theme=dark] :is(.doc,.hint) :is(pre,code),html[data-theme=dark] .q pre:not(.console){background:#232c29}html[data-theme=dark] :is(.doc,.hint) pre code{background:none}
 html[data-theme=dark] .days label,html[data-theme=dark] .choice,html[data-theme=dark] .q .opts label{background:#232c29}
+html[data-theme=dark] .lock:hover{background:#26302d}
 html[data-theme=dark] .feedback{background:#232c29;color:#d4dfda}html[data-theme=dark] .bar{background:#2b3532}
 html[data-theme=contrast]{--ink:#000;--muted:#222;--line:#000;--paper:#fff;--card:#fff;--brand:#003d33;--ok:#005a1e;--bad:#9e0000}
 html[data-theme=contrast] .btn,html[data-theme=contrast] .card,html[data-theme=contrast] .stat{border-width:2px}

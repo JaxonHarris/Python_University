@@ -1,21 +1,17 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 19 lab · Shelf helper review
-Saturday May 1, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_19.py as the Pack 19 lab with review notes, coverage
-table and test evidence in comments. Use only small fixed samples.
-Never execute or import the source strings below.
+Flexible 60–90 minutes, open-book
+Use only small fixed samples. Never execute or import the source strings
+below.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_19/lab_week_19.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_19/check_lab_week_19.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import ast
 import unittest
@@ -81,7 +77,7 @@ class ReviewTests(unittest.TestCase):
     # docstrings, class methods, nested functions, empty source and
     # malformed syntax. Check shelf_size below zero, at zero and
     # immediately below, on and above each size threshold.
-    # Run them with:  python3 lab_week_19.py -v
+    # Click Run tests to run them.
     def test_missing(self):
         text = (
             'def first(): pass\n'
@@ -125,7 +121,7 @@ class ReviewTests(unittest.TestCase):
 # PART 4 · REVIEW NOTES (15 min)
 
 
-# ANSWER: run python3 lab_week_19.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 5   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.
@@ -145,8 +141,8 @@ DECISION_TABLE = {
     11: (False, True, True, "large"),
 }
 
-# In a scratch copy, change >= 10 to > 10 and run your tests. Which
-# count's assertion failed? Restore the original afterwards.
+# Change >= 10 to > 10 for a moment and run your tests. Which count's
+# assertion failed? Put the original back afterwards.
 CHANGED_FAILS_AT = 10
 
 # Which of your tests failed with the changed comparison, and what did

@@ -1,6 +1,5 @@
 """HW-027 · First threshold crossing · 30 minutes, open-book
-Due Fri Apr 2, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_027/hw_027.py including test evidence and a short
+Write your test evidence and a short
 paper debugger trace in comments. Use only synthetic data.
 
 Return the first zero-based index at which a queue reaches or exceeds

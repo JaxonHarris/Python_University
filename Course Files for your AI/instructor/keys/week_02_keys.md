@@ -36,8 +36,8 @@ element for lists).
 then `"10"` is digits → condition False → loop ends). `n` is `10` at the end.
 
 ### Grading (10 pts, 1 each)
-Raw score /10. Check each essential skill separately against 85% before progression. Below 85% → remediation path below.
-Mastery is tracked **raw** (no late penalty applies to a timed quiz; it follows the lab on Sat Dec 26).
+Raw score /10. Check each essential skill separately against 85% before progression. Below 85%, review the skill before moving on.
+Mastery is tracked **raw** (no late penalty applies to a timed quiz).
 
 ---
 
@@ -69,7 +69,7 @@ Raw /6. Late: −5 per started 24 h, cap −30, floor 0 (per POLICIES.md).
 - Award 1 per band for correct boundaries. Ages 0 and 12 give Family, 13 and 17 give Teen, 18 and 120 give Adult.
 - Award 1 each for comparison notes and a 3–5 sentence explanation.
 
-Total /10. Flexible on Saturday, Dec 26, before the quiz. No late penalty for a flexible lab.
+Total /10. Do it before the quiz. No late penalty for a flexible lab.
 
 ---
 

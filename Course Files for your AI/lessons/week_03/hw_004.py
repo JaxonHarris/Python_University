@@ -1,8 +1,7 @@
 # HW-004 | Meridian Utilities shift desk | 30 minutes, open-book
-# Due Monday, Jan 4, 2027 at 11:59 p.m. CT
 #
 # A dispatcher needs one response per shift request, in arrival order.
-# All names and shifts are fictional. Work in a copy of this file.
+# All names and shifts are fictional.
 
 employee_roster = {
     "Alice": "Morning",
@@ -40,5 +39,3 @@ skipped = 0
 # Try an empty list, then ["Frank", "Bob", "Bob"]. Does the loop finish?
 # Does a missing name prevent later requests from being processed?
 # Restore the original data. Add a comment explaining your observations.
-#
-# Submit your finished copy as submissions/hw_004/hw_004.py.

@@ -1,6 +1,5 @@
 """HW-037 · Backlog trace · 30 minutes, open-book
-Due Fri May 14, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_037/hw_037.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 Model an unlimited waiting line starting empty. Each tick serves up to
 rate older requests before admitting all arrivals. No extra drain ticks.

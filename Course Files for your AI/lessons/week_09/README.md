@@ -4,24 +4,24 @@ Meridian Library lends devices. Can the desk reject a duplicate checkout without
 
 ## Classes
 
-Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict the output on paper, use the timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python Tutorial references checked Dec 16, 2026.
+Each lesson takes about 30 minutes. Predict the output on paper, use the lesson timer and finish with your exit ticket. Allow 5–10 minutes per reading outside class. Python Tutorial references checked Dec 16, 2026.
 
 Each class page opens with a recall question you can type and check, has prediction
 questions with instant feedback, and includes a worked example whose checked output
-you can reveal or save as a `.py` file.
+you can reveal, then change and run yourself.
 
-| January 2027 | Lesson | Paper copy | Official reading |
-|---|---|---|---|
-| Mon Jan 25 | [L025 · Classes and instances](class_025.html) | [Print](lesson_025_printable.html) | [Class Objects](https://docs.python.org/3/tutorial/classes.html#class-objects) |
-| Tue Jan 26 | [L026 · Methods and state changes](class_026.html) | [Print](lesson_026_printable.html) | [Method Objects](https://docs.python.org/3/tutorial/classes.html#method-objects) |
-| Wed Jan 27 | [L027 · Independent histories](class_027.html) | [Print](lesson_027_printable.html) | [Class and Instance Variables](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables) |
+| Lesson | Paper copy | Official reading |
+|---|---|---|
+| [L025 · Classes and instances](class_025.html) | [Print](lesson_025_printable.html) | [Class Objects](https://docs.python.org/3/tutorial/classes.html#class-objects) |
+| [L026 · Methods and state changes](class_026.html) | [Print](lesson_026_printable.html) | [Method Objects](https://docs.python.org/3/tutorial/classes.html#method-objects) |
+| [L027 · Independent histories](class_027.html) | [Print](lesson_027_printable.html) | [Class and Instance Variables](https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables) |
 
 ## Work to submit
 
-| When | Task | Conditions |
-|---|---|---|
-| Thu Jan 28 by 11:59 p.m. CT | [HW-012 · Room reservations](hw_012.py) | 30 minutes, open-book |
-| Sat Feb 20 | [Lab · Device desk](lab_week_09.py) | Flexible 60–90 minutes, open-book |
-| Sat Feb 20 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_09.html) ([paper copy](quiz_week_09.md)) | 30 minutes, timed, closed-book |
+| Task | Conditions |
+|---|---|
+| [HW-012 · Room reservations](hw_012.py) | 30 minutes, open-book |
+| [Lab · Device desk](lab_week_09.py) | 60–90 minutes, open-book |
+| [Quiz · 10 questions, timed and auto-checked](quiz_week_09.html) | Timed, closed-book, one try. Take it after the lab. |
 
-Sundays are clear. Before the lab, trace one denied request from memory. Review with the [12-card deck](flashcards_week_09.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).
+Before the lab, trace one denied request from memory. Review with the [12-card deck](flashcards_week_09.tsv). See [course policies](../../POLICIES.md).

@@ -1,10 +1,11 @@
 # Pack 7 quiz · Searching a catalog
 
-**Sat Feb 6, 2027 after the lab · 30 minutes · Closed-book**
+**After the Pack 7 lab · 10 questions · Timed · Closed-book**
 
-Use a blank sheet or `quiz_week_07_answers.md`. Close the search desk, lessons
-and notes. No interpreter, internet or AI. Set a timer and show your reasoning.
-Each question awards one point for the result and one for the explanation.
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 Use zero-based indexes and count one probe for each list position inspected.
 Linear search scans forward to the first hit. Binary search uses inclusive

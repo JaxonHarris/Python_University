@@ -25,7 +25,8 @@ DEEP_EARLY = [n for n in range(13) if (ROOT/f'lessons/src/class_{n:03}.md').exis
 
 PINS = [
     [
-        "83e4f039f1065b53b4aed95a0705864a8583a76cdf3c0f44faa35e42df537b5d"
+        "83e4f039f1065b53b4aed95a0705864a8583a76cdf3c0f44faa35e42df537b5d",
+        "621ebbd83055406e4c3097350a43082f0d2de835ced867374f1c61b0cc807bae"
     ],
     [
         "50e48f1f63d3b4d1cee647b71b0488a48bd0a6b42abed58ea1881d77f7810df8",
@@ -88,7 +89,7 @@ class CoursePacks(TestCase):
                 self.assertEqual(study_lesson.render(src.read_text(),rows[f'class-L{n:03}']),COURSE_BAR.sub('',classroom(n).read_text()))
         for n,pins in enumerate(PINS):
             page = classroom(n).read_text()
-            examples = re.findall(r'<textarea(?! id="(?:exit|recallAnswer)")[^>]*>(.*?)</textarea>',page,re.S)
+            examples = re.findall(r'<textarea(?! id="(?:exit|recallAnswer|practice)")[^>]*>(.*?)</textarea>',page,re.S)
             traces = json.loads(re.search(r'const traces = (.*);',page)[1])
             self.assertEqual(len(examples),len(pins))
             self.assertEqual(len(traces),len(pins))
@@ -157,11 +158,11 @@ class CoursePacks(TestCase):
                     body=files[folder+filename].decode()
                     self.assertRegex(body.lower(),'open.book')
                     self.assertIn('TODO',body)
-                    self.assertIn('submit',body.lower())
                 quiz=files[folder+f'quiz_week_{n:02}.md'].decode()
                 self.assertIn('closed-book',quiz.lower())
-                self.assertRegex(quiz.lower(),r'30[ -]min')
-                self.assertIn('submit',(guide+quiz).lower())
+                self.assertIn('timed',quiz.lower())
+                self.assertIn('in the dashboard',quiz.lower())
+                self.assertIn('| Task | Conditions |',guide)
                 key=(ROOT/f'instructor/keys/week_{n:02}_keys.md').read_text()
                 self.assertRegex(key.lower(),'recovery|remediation')
                 if n>=5:
@@ -179,7 +180,7 @@ class CoursePacks(TestCase):
     def test_opening_practicals(self):
         from checks.test_packs import reviewed, run
         convert,band,assign,scan=reviewed(ROOT/'instructor/keys/opening_practicals.md',
-            '7e3dbefc0e6dc236976503c618049d3e6fdd795a243cc566365dc0f309ddc23a')
+            'f7a78f2ee1efcc997a85203b2544ac3e9a0efc881f8f7b237ff28298a7dcb69d')
         for entries,result in [
             (['c','36.5'],'36.5 c'),(['k','0'],'273.15 k'),(['f','0'],'32.0 f'),
             (['f','100'],'212.0 f'),(['f','-40'],'-40.0 f'),(['x'],'Unknown choice'),
@@ -199,23 +200,20 @@ class CoursePacks(TestCase):
                            (['warn ana','ok kai','ok cy'],'kai no access\ncy supervisor\nScanned: 3\nSkipped: 1')]:
             self.assertEqual(run(base+f'log={log!r}\n'+scan),result)
 
-    def test_handout_calendar_dates(self):
-        from datetime import date
-        from tools.course_calendar import read_schedule
-        dates={row['id']:date.fromisoformat(row['date']) for row in read_schedule()}
+    def test_handouts_have_no_fixed_dates(self):
+        """The dashboard works out each student's own dates, so handouts must not carry any."""
+        month='(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*'
+        fixed=re.compile(r'(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,? '+month+r' \d|p\.m\. CT|by 11:59')
         files=payload('student')
         for w,(hw,_) in enumerate(PACKS,1):
             folder=f'lessons/week_{w:02}/'
-            tasks={f'class-L{i:03}':None for i in range(3*w-2,3*w+1)}
-            tasks.update({f'homework-HW-{hw:03}':f'hw_{hw:03}.py',
-                          f'lab-Week-{w}':f'lab_week_{w:02}.py',
-                          f'quiz-Week-{w}':f'quiz_week_{w:02}.md'})
-            for item,filename in tasks.items():
-                d=dates[item]
-                pattern=d.strftime('%a')+r'[a-z]*,?\s+'+d.strftime('%b')+r'[a-z]* 0?'+str(d.day)+r'\b'
-                self.assertRegex(files[folder+'README.md'].decode(),pattern,item)
-                if filename:
-                    self.assertRegex(files[folder+filename].decode(),pattern,item)
+            for name in ['README.md',f'hw_{hw:03}.py',f'lab_week_{w:02}.py',f'quiz_week_{w:02}.md',f'quiz_week_{w:02}.html']:
+                with self.subTest(handout=folder+name):
+                    self.assertNotRegex(files[folder+name].decode(),fixed)
+                    self.assertNotIn('submissions/',files[folder+name].decode())  # the dashboard files the work
+        for name in ['START_HERE.md','SYLLABUS.md','POLICIES.md']+[f'lessons/stage_{n:02}/{doc}.md' for n in range(1,5) for doc in ('README','project')]+['lessons/stage_05/project.md','lessons/week_12/review.md']:
+            with self.subTest(handout=name):
+                self.assertNotRegex(files[name].decode(),fixed)
 
     def test_student_html_fragments(self):
         from urllib.parse import urlsplit

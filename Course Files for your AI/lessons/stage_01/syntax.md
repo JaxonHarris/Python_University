@@ -18,7 +18,7 @@ Use four spaces per block level. Missing indentation or inconsistent dedents can
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder.
+Trace this example on paper, then click **Try this code** to run it.
 
 ```python
 pot_count = 0b101  # five pots

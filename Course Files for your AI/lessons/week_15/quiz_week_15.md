@@ -1,6 +1,11 @@
 # Pack 15 quiz · Callables and decoration
 
-Saturday Apr 3, 2027 after lab · 30 minutes, timed and closed-book. Work independently without notes, Python, internet or AI. Start a timer. Give a conclusion and a reason for each question, one point each. Submit all ten responses together as the Pack 15 quiz.
+**After the Pack 15 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 Use this setup for Q1–4. Reset it for each question.
 

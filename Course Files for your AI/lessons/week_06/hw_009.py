@@ -1,5 +1,4 @@
 # HW-009 | Meridian Library busy branches | 30 minutes, open-book
-# Due Thu Jan 14, 2027 by 11:59 p.m. CT. Work in a copy.
 # A batch can contain zero loans. Preserve every branch that reported.
 batches = [("Oak", 4), ("Lake", 0), ("Oak", 3), ("Elm", 7), ("Lake", 1)]
 
@@ -29,4 +28,4 @@ def below_target(totals, minimum):
 # dictionary comprehension over the original pairs could lose loans.
 #
 # Credit /20: totals 6, list filter 4, shortfalls 4, linked calls and
-# checks 4, explanation 2. Submit your copy as submissions/hw_009/hw_009.py.
+# checks 4, explanation 2.

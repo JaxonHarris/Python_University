@@ -1,6 +1,11 @@
-# Week 9 quiz · Device records
+# Pack 9 quiz · Device records
 
-Sat Feb 20, 2027 after lab · 30 minutes · closed-book. Work alone without a Python interpreter, notes or AI. Use a timer. Each question earns 2 points for a correct answer with reasoning. Submit all responses together as `submissions/quiz_week_09/quiz_week_09.md`.
+**After the Pack 9 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 Use a fresh copy of this setup for each question unless instructed otherwise.
 

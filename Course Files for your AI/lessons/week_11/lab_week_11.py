@@ -1,7 +1,6 @@
-"""Meridian branch delivery report · Sat Mar 6, 2027 before quiz
-Open-book, flexible 60–90 minutes. Submit lab_week_11.py as Pack 11 lab
-with your test table in the answer spaces. Keep input files in a practice folder.
-Create deliveries.csv as UTF-8 text using only these synthetic records.
+"""Meridian branch delivery report · open-book, 60–90 min
+Put your test table in the answer spaces. Click ＋ file above the editor,
+name the new file deliveries.csv and copy only these synthetic records into it.
 
 branch,count
 "Bay, East",4
@@ -13,19 +12,16 @@ Hill,-1
 Short
 "Bay, East",3
 
-Try python3 lab_week_11.py deliveries.csv --branch "Bay, East"
+To try your program, type this in the Arguments box and click Run:
+deliveries.csv --branch "Bay, East"
 The selected quantity should be 7. Work out the three row counts first.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_11/lab_week_11.py and work
-#      only in that copy. Create deliveries.csv (above) in the same folder.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_11/check_lab_week_11.py
-#      It runs your copy on its own sample files and lists each part as
-#      done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program on
+#      its own sample files and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import argparse
 import csv
@@ -76,7 +72,7 @@ def main(argv):
 # =====================================================================
 # PART 4 · TEST TABLE (15–25 min)
 # Run your program on deliveries.csv with no filter, then with each
-# branch below. Show that selected + filtered + rejected equals the
+# branch below (use the Arguments box). Show that selected + filtered + rejected equals the
 # number of data rows every time.
 # TODO ANSWER: record the four numbers each run printed, as a tuple,
 # for example (1, 2, 3, 4).

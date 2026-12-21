@@ -1,6 +1,6 @@
 # Stage 3 · Professional practice exams
 
-After Pack 21, its lab and quiz, the [ten workshops](README.md) and the [portfolio](project.md), choose a study day with 65 uninterrupted minutes. No fixed exam deadline has been assigned. Keep Sundays and holidays clear.
+After Pack 21, its lab and quiz, the [ten workshops](README.md) and the [portfolio](project.md), choose a study day with 65 uninterrupted minutes.
 
 - [PCPP1-A · Start or print Form A](pcpp1_a.html)
 - [PCPP1-B · Start or print Form B](pcpp1_b.html)
@@ -26,7 +26,7 @@ Keep the tab open. The clock continues while you switch tabs. Reloading loses yo
 
 For a missed item, find its timed position in the [subpoint checks](verification.md) and choose a related demonstration. Ask for feedback before the next timed attempt.
 
-Each exact response earns one point. Divide the number correct by 45 and multiply by 100. Use the unrounded result to check readiness. After review, record the percentage under PCPP1 timed practice on the [Study Desk](../../dashboard/index.html#results) with the exact form ID. The course target is 41/45 or higher on each of three distinct timed forms. A repeat of one form counts once. An individual practice score cannot establish readiness on its own. Revisit missed concepts with new examples under [course policy](../../POLICIES.md).
+Each exact response earns one point. Divide the number correct by 45 and multiply by 100. Use the unrounded result to check readiness. Write down the percentage and the form ID. The course target is 41/45 or higher on each of three distinct timed forms. A repeat of one form counts once. An individual practice score cannot establish readiness on its own. Revisit missed concepts with new examples under [course policy](../../POLICIES.md).
 
 | Items | Review area | Practice |
 |---|---|---|

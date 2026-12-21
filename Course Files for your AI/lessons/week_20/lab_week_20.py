@@ -1,6 +1,5 @@
 """Pack 20 lab · Meridian stock updates
-Saturday May 8, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_20.py as the Pack 20 lab with test results in comments.
+Flexible 60–90 minutes, open-book
 Use an in-memory simulation of PUT /stock/7. No network or real records.
 
 Assume text is a small synthetic string accepted or rejected by the
@@ -9,16 +8,13 @@ dictionary holding one current count under "available". log is a Python
 logger supplied by the caller. Use no file handlers or global configuration.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_20/lab_week_20.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_20/check_lab_week_20.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import json
 import logging
@@ -64,7 +60,7 @@ class StockTests(unittest.TestCase):
     # Test 0, 50, repeated updates, malformed JSON, wrong shape, extra
     # keys, negatives, 51, true, a float and a quoted number. Verify an
     # invalid update preserves a preceding success.
-    # Run them with:  python3 lab_week_20.py -v
+    # Click Run tests to run them.
     def test_pending(self):
         self.fail("Write stock tests")
 
@@ -73,7 +69,7 @@ class StockTests(unittest.TestCase):
 # PART 4 · EVIDENCE AND EXPLANATION (5–10 min)
 
 
-# TODO ANSWER: run python3 lab_week_20.py -v and record what you saw.
+# TODO ANSWER: click Run tests and record what you saw.
 TESTS_RUN = ...   # the number in "Ran N tests"
 
 # TODO ANSWER: fill in each space below.

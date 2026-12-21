@@ -1,6 +1,5 @@
 """HW-044 · Staffing projection · 30 minutes, open-book
-Due Tue Jun 15, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_044/hw_044.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 Project a synthetic daily summary. Each input dict may have extra fields.
 Only the branch code and visit count belong in the staffing report.

@@ -1,6 +1,6 @@
 # Opening practicals · Instructor reference
 
-Withhold until a genuine attempt. Use the pack rubrics for scoring. These examples use the original synthetic inputs and illustrate one implementation. Review submitted work as text only. The first two homework references are in [HW-002](../hw_002/hw_002.py) and [HW-003](../hw_003/hw_003.py). For the Week 4 pipeline use the [combined reference](week_04_keys.md).
+Withhold until a genuine attempt. Use the pack rubrics for scoring. These examples use the original synthetic inputs and illustrate one implementation. Review submitted work as text only. The first two homework references are in [HW-002](../hw_002/hw_002.py) and [HW-003](../hw_003/hw_003.py). For the Week 4 pipeline use [its key](week_04_keys.md). See [Week 1](week_01_keys.md), [Week 2](week_02_keys.md) and [Week 3](week_03_keys.md) for scoring, expected evidence and recovery prompts.
 
 ## Week 1 lab · Temperature converter
 
@@ -80,5 +80,3 @@ for entry in log:
 print("Scanned:", scanned)
 print("Skipped:", skipped)
 ```
-
-See [Week 1](week_01_keys.md), [Week 2](week_02_keys.md) and [Week 3](week_03_keys.md) for scoring, expected evidence and recovery prompts.

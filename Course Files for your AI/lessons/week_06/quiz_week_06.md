@@ -1,11 +1,13 @@
 # Pack 6 quiz · Branch reporting
 
-**Saturday, Jan 30, 2027 after the lab · 30 minutes · Closed-book**
+**After the Pack 6 lab · 10 questions · Timed · Closed-book**
 
-Use a blank sheet or `quiz_week_06_answers.md`. Close the lesson, notes
-and browser. No interpreter, internet or AI. Set a 30-minute timer and
-answer every question independently. Give the result or code and explain
-your reasoning for one point each. Each snippet starts fresh.
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
+
+Each snippet starts fresh.
 
 ### Q1. Missing or zero
 

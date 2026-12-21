@@ -79,7 +79,7 @@ elif lab.loaded(run):
 
 lab.part("Part 4 · Report before and after")
 full = lab.run(calls=["log", "expected"])
-if lab.loaded(full, "running your copy"):
+if lab.loaded(full, "running your lab"):
     text = full.out.lower()
     if not full.lines:
         lab.todo("reports: nothing printed yet", "Print one labeled report before and one after.")

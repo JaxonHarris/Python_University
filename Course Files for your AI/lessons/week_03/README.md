@@ -1,22 +1,18 @@
-# Week 3 Pack — Loops & dictionaries
+# Pack 3 · Loops & dictionaries
 
-**Pack dates** — Mon Dec 28, 2026 through Sat Jan 9, 2027. Classes meet weekdays
-from 8:30–9:00 p.m. CT. Fri Jan 1 and Sundays are clear.
-
-**Goal by Saturday** — write a working `for`/`while` loop with `break`/`continue`,
+**Goal for this pack** — write a working `for`/`while` loop with `break`/`continue`,
 build a dictionary and look values up safely with `in` and `.get()`, and trace
 a loop by hand, pass by pass.
 
-## The three classes
+## The lessons
 
-| Class | Day | Lesson | File |
-|---|---|---|---|
-| 1 | Mon Dec 28 | Lesson 007 — `while` loops & lists | [`class_007.html`](class_007.html) |
-| 2 | Tue Dec 29 | Lesson 008 — `for` loops, `range()` & string methods | [`class_008.html`](class_008.html) |
-| 3 | Wed Dec 30 | Lesson 009 — `break`, `continue` & dictionaries | [`class_009.html`](class_009.html) |
+| Lesson | Paper copy |
+|---|---|
+| [L007 · `while` loops & lists](class_007.html) | [Print](lesson_007_printable.html) |
+| [L008 · `for` loops, `range()` & string methods](class_008.html) | [Print](lesson_008_printable.html) |
+| [L009 · `break`, `continue` & dictionaries](class_009.html) | [Print](lesson_009_printable.html) |
 
-Each class is 30 minutes, timed, and ends with an exit ticket you save to
-`submissions/lesson_00X_exit.txt`.
+Each lesson takes about 30 minutes, has a timer and ends with an exit ticket.
 
 ## Assigned reading (free, official)
 
@@ -35,25 +31,24 @@ From the Python documentation, [docs.python.org/3/](https://docs.python.org/3/):
   friends. Pairs with Lesson 009. (The string-methods section on the same page
   pairs with Lesson 008.)
 
-Allow about 30–40 minutes across the pack. If you are offline, the lessons above are complete on
+Allow about 30–40 minutes across the pack. The lessons above are complete on
 their own; the links are for checking your understanding against the source.
 
-## This week's homework & assessments
+## Homework, lab and quiz
 
-| Item | Due | Time | Notes |
-|---|---|---|---|
-| HW-004 | Mon Jan 4, 11:59 p.m. CT | 30 min | [`hw_004.py`](hw_004.py) — loops + dictionary lookups. |
-| Weekend Lab | Sat Jan 9 | 60–90 min, flexible | [`lab_week_03.py`](lab_week_03.py) — Build a Meridian alert scanner with `break`/`continue` and a privilege dictionary. |
-| Week 3 Quiz | Sat Jan 9 after the lab | 30 min, timed, closed-book | [Timed quiz page](quiz_week_03.html) — 10 questions, checked when you finish. No notes, no other tabs. [Paper copy](quiz_week_03.md). |
+| Task | Conditions |
+|---|---|
+| [HW-004](hw_004.py) · Loops + dictionary lookups. | 30 minutes, open-book |
+| [Lab](lab_week_03.py) · Build a Meridian alert scanner with `break`/`continue` and a privilege dictionary. | 60–90 minutes, open-book |
+| [Quiz · 10 questions, timed and auto-checked](quiz_week_03.html) | Timed, closed-book, one try. Take it after the lab. |
 
-Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit all ten quiz responses together after the timer stops.
+Homework and labs are open-book. Read the [scoring criteria and mastery rules](../../POLICIES.md) before starting. Submit your ten quiz answers before the timer runs out.
 
 ## Flashcards
 
-[`flashcards_week_03.tsv`](flashcards_week_03.tsv) — Anki-compatible UTF-8 TSV (two columns: front, back).
-Import via **File → Import** in Anki. Twelve cards, all from this week's material.
+[Twelve flashcards](flashcards_week_03.tsv), all from this pack.
 
-## Instructor materials
+## Answer keys
 
-Instructor keys, rubrics, and the remediation path are in
-`../../instructor/keys/week_03_keys.md` (private — not part of the student pack).
+The dashboard shows the answer key for each homework, lab and quiz after you
+submit it.

@@ -1,6 +1,5 @@
 """Pack 18 lab · Meridian display and export
-Saturday Apr 24, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_18.py as the Pack 18 lab with test evidence in comments.
+Flexible 60–90 minutes, open-book
 Use fictional records only. Work entirely with strings in memory.
 
 Input is a list of ordinary dictionaries, each with exactly two keys.
@@ -11,16 +10,13 @@ Example for [{"title": "Maps & Art", "branch": "Bay"}] gives markup
 that decodes to the original list. No files, browser or network needed.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_18/lab_week_18.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_18/check_lab_week_18.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import html
 import json
@@ -72,7 +68,7 @@ class ExportTests(unittest.TestCase):
     # "&amp;", angle brackets, whitespace, bad types, missing/extra
     # keys, both length limits and an invalid second entry. Verify no
     # mutation.
-    # Run them with:  python3 lab_week_18.py -v
+    # Click Run tests to run them.
     def test_pending(self):
         self.fail("Write export tests")
 
@@ -81,7 +77,7 @@ class ExportTests(unittest.TestCase):
 # PART 5 · EVIDENCE AND EXPLANATION (5–10 min)
 
 
-# TODO ANSWER: run python3 lab_week_18.py -v and record what you saw.
+# TODO ANSWER: click Run tests and record what you saw.
 TESTS_RUN = ...   # the number in "Ran N tests"
 
 # TODO ANSWER: fill in each space below.

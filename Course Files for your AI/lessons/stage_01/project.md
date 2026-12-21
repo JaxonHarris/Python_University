@@ -1,16 +1,16 @@
 # Portfolio 1 | The chair's workload report
 
-**Open-book · 90 minutes, flexible · After the Stage 1 practice lesson**
+**Open-book · about 90 minutes · After the [Stage 1 practice](README.md)**
 
 The chair of Meridian College's fictional Computational Arts department has
 one hour to review next term's staffing. Which assignments need a conversation
 first? Produce a short report the chair can read without opening your program.
 All records and planning rules are synthetic.
 
-## 1. Prepare a working folder · 10 minutes
+## 1. Set up the input file · 10 minutes
 
-Create a copy of [workload.py](workload.py) and a plain text file named
-`workload_data.txt` alongside it. Copy these five rows exactly.
+`workload.py` is open in the editor. Click **＋ file**, name the new file
+`workload_data.txt` and put these five rows in it exactly.
 
 ```text
 F01, 3, 9
@@ -32,7 +32,7 @@ as REVIEW only when estimated hours exceed 15. Use OK otherwise.
 
 Write one function that returns estimated hours and another that returns
 the label. Before processing the file, compare expected and actual labels
-for 14, 15 and 16 hours. Record each prediction and result in `checks.txt`.
+for 14, 15 and 16 hours. Add a file named `checks.txt` and record each prediction and result in it.
 Explain which check would catch an accidental change from > to >=.
 
 ## 3. Produce the report · 30 minutes
@@ -52,13 +52,14 @@ Estimated hours: 11
 Review: 0
 ```
 
-Re-run the same input and check for duplicates. Try an empty input file.
-Keep the title and all three totals in that case. Restore the original data
-and regenerate your report.
+`workload_report.txt` appears as a tab after your first run. Run the same input
+again and check for duplicates. Then empty `workload_data.txt` and run once more.
+Keep the title and all three totals in that case. Put the five rows back and run
+it a last time.
 
 ## 4. Brief the chair · 15 minutes
 
-In `brief.txt`, write 60–100 words. Identify the records you would review
+In a new file named `brief.txt`, write 60–100 words. Identify the records you would review
 first, cite two numbers from the report and propose one follow-up question.
 Explain one limitation of using scheduled hours to measure workload. Use
 only synthetic IDs. A review flag alone cannot establish unfairness or poor
@@ -66,9 +67,9 @@ performance.
 
 ## 5. Package your work · 10 minutes
 
-Submit your program, original synthetic input, regenerated report, checks
-and brief together as Portfolio 1. Keep the five filenames above. Leave
-private student or staff records out of the project.
+Check that all five tabs are there: your program, the input, the report, your
+checks and the brief. Leave private student or staff records out. **Submit**
+sends all five files together.
 
 | Criterion | Points |
 |---|---:|

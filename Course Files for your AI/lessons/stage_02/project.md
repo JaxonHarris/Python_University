@@ -2,17 +2,19 @@
 
 **Decision to support.** Three fictional branches need an inventory report before moving stock between sites. Several deliveries may share an item code. A zero is evidence that someone counted a shelf. A malformed quantity gives no reliable count. Produce a summary a manager can interpret without seeing the rejected records.
 
-**Conditions.** Open-book, individual work after Pack 13 and the [associate workshops](README.md). Allow four 45–60 minute work periods on study days. No fixed due date has been assigned. Use Python 3.9+ and the standard library. Keep all work local. Use only synthetic files. This project practices secure development, privacy and executive communication for independent study.
+**Conditions.** Open-book, individual work after Pack 13 and the [associate workshops](README.md). Allow four work periods of 45–60 minutes. Use only the standard library and synthetic files. This project practices secure development, privacy and executive communication for independent study.
 
 ## Set up
 
-Make a fresh practice folder inside the project. Copy [meridian_lib.py](meridian_lib.py), [test_meridian_lib.py](test_meridian_lib.py) and [inventory.csv](inventory.csv) into it. Keep the originals intact. Run commands from your practice folder. The starter tests intentionally fail until you replace the TODOs.
+`meridian_lib.py`, `test_meridian_lib.py` and `inventory.csv` are open as tabs. The starter tests fail on purpose until you replace the TODOs.
 
-```sh
-python3 meridian_lib.py --help
-python3 meridian_lib.py --input inventory.csv --output summary.csv
-python3 -m unittest -v test_meridian_lib
-```
+| To do this | In the dashboard |
+|---|---|
+| Show the command's help | Type `--help` in **Arguments**, then **Run** |
+| Summarize the batch | Type `--input inventory.csv --output summary.csv` in **Arguments**, then **Run** |
+| Run the unit tests | **Run tests** |
+
+Run always runs the Python file whose tab is open. A file your program creates, such as `summary.csv`, shows up as a new tab. Click the ✕ on that tab to delete the file.
 
 ## 1 · Decide which rows count
 
@@ -48,11 +50,11 @@ Write at least eight independent unittest methods. Include a quoted branch, repe
 
 For file tests the starter supplies TemporaryDirectory. Treat its path as a scratch folder that exists only during the with block. Write only new fictional fixtures there. Use `self.assertRaises(SystemExit)` when testing parser errors and inspect the exception's code. Do not point cleanup routines at other folders.
 
-Run the supplied 50-record batch twice to different filenames. Compare the output bytes and verify that reusing a destination fails without changing it. Record actual run commands, results, test count and one defect your checks caught. On paper trace the first five rows to explain your key choice. A paper trace can guide development, but the final portfolio requires runnable code and tests.
+Run the supplied 50-record batch twice to different filenames. Compare the output bytes and verify that reusing a destination fails without changing it. Record the arguments you ran with, the results, the test count and one defect your checks caught. On paper trace the first five rows to explain your key choice. A paper trace can guide development, but the final portfolio requires runnable code and tests.
 
 ## Submission and scoring
 
-Submit your two completed Python files, one synthetic summary and a short README as the Stage 2 portfolio. The README should include reproduction steps, evidence above, any assistance used and a 100–150 word note to the manager. State the quantity counted, how many rows were rejected, what uncertainty remains and the next verification step before a transfer. Keep local paths and raw rejected data out of the note.
+Submit your two completed Python files, one synthetic summary and a short README. Add the README with **＋ file** and name it `README.md`. It should include reproduction steps, evidence above, any assistance used and a 100–150 word note to the manager. State the quantity counted, how many rows were rejected, what uncertainty remains and the next verification step before a transfer. Keep local paths and raw rejected data out of the note.
 
 | Essential skill | Points | Evidence |
 |---|---:|---|

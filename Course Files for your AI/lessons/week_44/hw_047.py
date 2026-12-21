@@ -1,6 +1,5 @@
 """HW-047 · Precision and recall · 30 minutes, open-book
-Due Tue Jun 29, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_047/hw_047.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 The positive class is hours (H). Use counts from automatic decisions
 only. Arguments are true positives, false positives and false negatives.

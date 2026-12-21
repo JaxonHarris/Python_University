@@ -2,7 +2,7 @@
 
 These 62 open-book tasks cover 105 numbered parts of the [PCPP2-32-202 v2.3 blueprint](https://pythoninstitute.org/pcpp2-exam-syllabus), checked December 17, 2026. Each heading identifies one objective. The part numbers refer to the list inside that objective. A timed question samples the objective. Use the tasks to check the details that a single question may miss.
 
-Choose a weak area after the linked [workshops](README.md). Allow 15–30 minutes per task on a study day. Keep Sundays and holidays clear. These checks are ungraded. They do not replace a timed attempt.
+Choose a weak area after the linked [workshops](README.md). Allow 15–30 minutes per task on a study day. These checks are ungraded. They do not replace a timed attempt.
 
 ## Evidence to bring
 

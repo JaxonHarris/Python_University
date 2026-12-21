@@ -206,7 +206,7 @@ Batches B1 to B4 are expected, and four messages arrive: B1, B2, B2 and B3. What
 
 The rule for the day: **a process boundary copies; it never shares by accident. Send compact, labelled results, guard startup with the main check, and prove success with the exit code and the expected IDs.**
 
-**Independent practice** Copy `branch_worker.py` from the pack guide into a standalone file and run it. Then make `subtotal` raise `ValueError` before it sends anything. Predict what `poll`, `recv` and `child.exitcode` do now, run it, and write down which line of `main` reports the failure. Finally, explain why `reconcile` should reject a duplicate batch even when both copies carry the same subtotal.
+**Independent practice** Copy `branch_worker.py` from the pack guide into a standalone file and run it. Then make `subtotal` raise `ValueError` before it sends anything. Predict what `poll`, `recv` and `child.exitcode` do now, run it, and write down which line of `main` reports the failure. Finally, explain why `reconcile` should reject a duplicate batch even when both copies carry the same subtotal. (The Python inside the dashboard cannot start extra processes. There, change the code and trace by hand what each side sends and receives. If Python 3.12 is installed on your computer, you can also run it.)
 
 ## 6 · Exit ticket
 

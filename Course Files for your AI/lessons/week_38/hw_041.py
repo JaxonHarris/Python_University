@@ -1,6 +1,5 @@
 """HW-041 · Reader outcome counts · 30 minutes, open-book
-Due Wed Jun 2, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_041/hw_041.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 Use a synthetic list of (version, outcome) tuples with versions "old"
 and "new". Outcomes are "ok", "timeout" or "rejected". Each row is one

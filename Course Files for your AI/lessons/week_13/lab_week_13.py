@@ -1,17 +1,12 @@
-"""Label printer audit · Sat Mar 20, 2027 before quiz
-Open-book, flexible 60–90 minutes. Submit lab_week_13.py as Pack 13 lab.
+"""Label printer audit · open-book, 60–90 min
 Use only these fictional, UTF-8 encodable strings. No files or devices.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_13/lab_week_13.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_13/check_lab_week_13.py
-#      It runs your copy and your tests and lists each part as done,
-#      fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and your tests and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 
@@ -82,8 +77,7 @@ class PrinterTests(unittest.TestCase):
     # sample result, empty input, each exception, an exact four-byte
     # boundary and unchanged source. Check the two accented strings
     # separately. Confirm attempts equals accepted length + both
-    # failures. " ABCD\n" must fit. Run them with:
-    #     python3 lab_week_13.py -v
+    # failures. " ABCD\n" must fit. Click Run tests to run them.
     pass
 
 
@@ -97,8 +91,9 @@ TRACE = """
 
 """
 
-# In a temporary copy, swap the bases to Printer(Limit, Clean). Predict,
-# then verify, what process(SAMPLE) returns. Write the four-tuple.
+# Swap the bases to Printer(Limit, Clean) for a moment. Predict, then
+# verify, what process(SAMPLE) returns. Write the four-tuple, then put
+# the bases back.
 SWAPPED_RESULT = ...
 
 # Why must the printer count encoded bytes, not characters? 1 to 3 sentences.

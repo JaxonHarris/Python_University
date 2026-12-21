@@ -132,10 +132,10 @@ elif not ran:
 else:
     lab.check(count >= 5, "your file runs %d tests" % count, "Write at least five test methods.")
     lab.check(tests.code in (0, None) and "OK" in tests.stderr, "all of your tests pass",
-              "Run python3 lab_week_13.py -v and read the failures.")
+              "Click Run tests and read the failures.")
 lab.text("TRACE", "trace \" ABCD\\n\" through each class", low=2, high=5)
 lab.matches("SWAPPED_RESULT", process(SAMPLE, ("limit", "clean")), "the result with the bases swapped",
-            "With Limit first, the size is checked before stripping. Run it in a temporary copy.")
+            "With Limit first, the size is checked before stripping. Swap the bases, run it, then put them back.")
 lab.text("BYTES_REASON", "explain why the printer counts bytes", low=1, high=3)
 if ran:
     lab.matches("TESTS_RUN", count, "record how many tests ran", "Copy N from the line Ran N tests.")

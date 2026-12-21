@@ -1,6 +1,6 @@
 # Stage 2 · Associate practice exams
 
-Take a form on a study day after Pack 13, its lab and quiz, the [eight workshops](README.md) and [portfolio](project.md). Reserve an uninterrupted 65 minutes. There is no fixed exam date. Leave Sundays and holidays clear.
+Take a form on a study day after Pack 13, its lab and quiz, the [eight workshops](README.md) and [portfolio](project.md). Reserve an uninterrupted 65 minutes.
 
 - [PCAP-A · Start or print Form A](pcap_a.html)
 - [PCAP-B · Start or print Form B](pcap_b.html)
@@ -16,7 +16,7 @@ Answer all 42 items. Type one letter or both requested letters, such as AC, in t
 
 For follow-up, use the [verification checks](verification.md) to work through the details behind each missed objective.
 
-The course awards one point per exact response, with no partial credit. Record the percentage in the [Study Desk](../../dashboard/index.html#results) under PCAP timed practice using the exact form ID. A result of 38/42 or higher clears the 90% study target for one form. You need three **different** timed forms at that level. Repeating one form counts once. Review each missed skill on fresh examples under the [mastery policy](../../POLICIES.md).
+The course awards one point per exact response, with no partial credit. Write down the percentage and the form ID. A result of 38/42 or higher clears the 90% study target for one form. You need three **different** timed forms at that level. Repeating one form counts once. Review each missed skill on fresh examples under the [mastery policy](../../POLICIES.md).
 
 The [Python Institute PCAP-31-04 overview](https://pythoninstitute.org/pcap) lists 42 questions, 65 minutes and a 72% passing score. It recommends PCEP knowledge and lists no formal prerequisite. Its scoring weights differ from raw item proportions. This independent course simulation uses original questions and a text entry format. It does not predict an official result or grant a credential.
 

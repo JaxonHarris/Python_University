@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 39 lab · Meridian release review
-Saturday Sep 25, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_39.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 Simulate a release review entirely in memory. expected maps unique
 snapshot IDs to correct labels. control and candidate map the same kind
@@ -11,16 +10,13 @@ uses label "unknown", never an expected label. receipts is a list of
 check. Assume expected keys and results are strings.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_39/lab_week_39.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_39/check_lab_week_39.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import json
 import unittest
@@ -82,7 +78,7 @@ class ReleaseTests(unittest.TestCase):
     # methods. Test an exact 5 ms increase and a 6 ms increase, bad
     # labels, shared errors, missing evidence, empty and malformed
     # receipts, benign extra fields and a valid but changed result.
-    # Run them with:  python3 lab_week_39.py -v
+    # Click Run tests to run them.
     def setUp(self):
         self.e = dict(A="full", B="space", C="full")
         self.a = {k:(v,100) for k,v in self.e.items()}
@@ -123,7 +119,7 @@ class ReleaseTests(unittest.TestCase):
 # PART 4 · RESULTS AND ADVICE (10–15 min)
 
 
-# ANSWER: run python3 lab_week_39.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 3   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

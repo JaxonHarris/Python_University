@@ -16,7 +16,7 @@ A nested loop runs its inner steps anew for each outer value. A break ends the n
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder.
+Trace this example on paper, then click **Try this code** to run it.
 
 ```python
 left = 2

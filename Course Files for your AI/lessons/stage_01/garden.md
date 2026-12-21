@@ -1,10 +1,10 @@
 # Garden desk · Stage 1 workshops
 
-[Stage 1 home](README.md) · [Course dashboard](../../dashboard/index.html)
+[Stage 1 guide](README.md)
 
-After L012 and the management report, use ten 30-minute blocks to prepare for PCEP. Allow five hours total plus extra practice where needed. Work in order or use the table to revisit a skill. These flexible blocks have no fixed dates. Leave Sundays and course holidays clear.
+After the Stage 1 project, use ten 30-minute blocks to prepare for PCEP. Allow five hours total plus extra practice where needed. Work in order or use the table to revisit a skill.
 
-You help a fictional community garden track plots, supplies and volunteers. Use Python 3.12 in an empty scratch folder or trace everything on paper. Each workshop includes a prediction, a worked example and a change to test. For each independent task, record its G identifier, your result, why it follows and one check. Request review after trying the task. If stuck, draw one row per step with the current names and output, then change one input and trace again.
+You help a fictional community garden track plots, supplies and volunteers. Click **Try this code** under an example to run and change it, or trace everything on paper. Each workshop includes a prediction, a worked example and a change to test. For each independent task, record its G identifier, your result, why it follows and one check. Request review after trying the task. If stuck, draw one row per step with the current names and output, then change one input and trace again.
 
 ## Coverage map
 

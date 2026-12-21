@@ -1,19 +1,16 @@
 # Pack 8 | Meridian Library reservation desk audit
-# Sat Feb 13, 2027 before the quiz | Flexible 60–90 minutes, open-book
+# 60–90 minutes, flexible, open-book
 #
 # The desk serves the longest wait first. Equal waits follow arrival
 # order. Each row is (ticket, waiting days, number of books).
 # All data is synthetic. Keep the original queue intact for audit.
 #
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_08/lab_week_08.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_08/check_lab_week_08.py
-#      It runs your copy and lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 arrivals = [("R8", 4, 2), ("Z1", 7, 3), ("A3", 7, 1),
             ("F5", 0, 4), ("C6", 4, 2)]
@@ -57,8 +54,8 @@ def books_loop(rows, n):
 # both totals and whether they agree, one row per line, for example
 #   2 4 4 True
 # Then verify that the original list equals its snapshot and print the
-# result with a label such as Preserved:. When it works, save the
-# printed output as table.txt next to your copy.
+# result with a label such as Preserved:. When it works, click ＋ file,
+# name the new file table.txt and paste the printed output into it.
 # TODO YOUR CODE: write the table and the snapshot check below.
 
 # A shared mistake can pass an agreement check, so check the first two
@@ -92,4 +89,4 @@ LONG_QUEUE_REASON = """
 # Credit /40: correct stable ordering and snapshot 10, recursive 8,
 # independent loop 6, complete comparison table and hand checks 8,
 # edge evidence and recommendation 8.
-# Submit your completed copy and the printed table (table.txt) as Pack 8 lab.
+# When you submit, table.txt is saved with your lab.

@@ -1,6 +1,6 @@
 """HW-016 · Shelf numbers · 30 minutes, open-book
-Due Tue Feb 16, 2027 at 11:59 p.m. CT. Use fictional codes only.
-Submit submissions/hw_016/hw_016.py with test observations in comments.
+Use fictional codes only.
+Write your test observations in comments.
 """
 import unittest
 

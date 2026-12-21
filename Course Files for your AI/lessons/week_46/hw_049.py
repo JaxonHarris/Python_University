@@ -1,6 +1,5 @@
 """HW-049 · Review disposition · 30 minutes, open-book
-Due Thu Jul 8, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_049/hw_049.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 Use only invented page labels and reason codes. Original page is H or L.
 A reviewer supplies a final H or L, or None for unresolved evidence.

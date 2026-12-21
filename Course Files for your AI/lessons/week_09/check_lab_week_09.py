@@ -124,7 +124,7 @@ if isinstance(prediction, dict):
             lab.check(ok, "PREDICTION for %s: %s" % (key, value),
                       "Write (available, history). Rejected requests add nothing to history.")
 full = lab.run()
-if lab.loaded(full, "running your copy"):
+if lab.loaded(full, "running your lab"):
     lines = [line.lower() for line in full.lines]
     if not lines:
         lab.todo("the sample report is not printed yet")

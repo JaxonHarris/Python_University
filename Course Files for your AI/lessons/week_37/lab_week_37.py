@@ -1,22 +1,18 @@
 """Pack 37 lab · Meridian reservation ledger
-Saturday Sep 11, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_37.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 Use the supplied single in-memory SQLite connection per test. No disk,
 threads, external services or real people. Keys and books are strings.
 Assume known books only. Store both successful and unavailable outcomes.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_37/lab_week_37.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 3 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 3 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_37/check_lab_week_37.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import sqlite3
 import unittest
@@ -57,7 +53,7 @@ class LedgerTests(unittest.TestCase):
     # counts. Exercise distinct keys, conflict, unavailable replay after
     # restock, rollback at the interruption and recovery with the same
     # key.
-    # Run them with:  python3 lab_week_37.py -v
+    # Click Run tests to run them.
     def test_ledger(self):
         self.fail("Check state on both sides of the commit")
 
@@ -66,7 +62,7 @@ class LedgerTests(unittest.TestCase):
 # PART 3 · RESULTS AND RECOVERY NOTE (10–15 min)
 
 
-# TODO ANSWER: run python3 lab_week_37.py -v and record what you saw.
+# TODO ANSWER: click Run tests and record what you saw.
 TESTS_RUN = ...   # the number in "Ran N tests"
 
 # TODO ANSWER: fill in each space below.

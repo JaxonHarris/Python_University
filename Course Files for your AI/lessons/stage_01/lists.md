@@ -16,7 +16,7 @@ Read nested indexes from left to right. In `weeks[day][row][cell]` each access s
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder.
+Trace this example on paper, then click **Try this code** to run it.
 
 ```python
 counts = [3, 1]

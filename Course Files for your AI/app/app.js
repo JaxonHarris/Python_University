@@ -50,40 +50,66 @@
   }
   PU.os = os;
 
+  /* Two dates per item: the day it is planned for, which moves up when the student works
+     ahead (dueOf), and the day it is due, which is the one that counts (deadline). */
   function sched() { return PU.schedule.get(); }
   function dueOf(id) { const s = sched(); return s && s.items[id] ? s.items[id].due : null; }
   PU.dueOf = dueOf;
+  const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
+  PU.plural = plural;
 
   function statusOf(it) {
-    const done = PU.schedule.isFinished(it.id);
-    const due = dueOf(it.id);
     const t = D.today();
-    if (done) {
-      if (it.kind === 'class') return {key: 'done', label: 'Done', cls: 'ok'};
+    if (PU.schedule.isFinished(it.id)) {
+      if (it.kind === 'class') return st().done[it.id] ? {key: 'done', label: 'Done', cls: 'ok'} : {key: 'optional', label: 'Optional', cls: 'info'};
       const g = PU.grades.item(it.id);
       if (g && g.score != null && g.final) return {key: 'graded', label: Math.round(g.score) + '%', cls: g.score >= 85 ? 'ok' : g.score >= 70 ? 'warn' : 'bad'};
       return {key: 'waiting', label: g && g.score != null ? Math.round(g.score) + '% so far' : 'Submitted', cls: 'info'};
     }
-    if (due && due < t) return {key: 'late', label: 'Overdue', cls: 'bad'};
-    if (due === t) return {key: 'today', label: 'Due today', cls: 'warn'};
+    const planned = dueOf(it.id), due = PU.schedule.deadline(it.id);
+    if (planned && due < t) return {key: 'late', label: planned < t ? 'Overdue' : 'Was due ' + D.fmt(due, {month: 'short', day: 'numeric'}), cls: 'bad'};
+    if (planned === t) return due > t ? {key: 'today', label: 'Planned today', cls: 'info'} : {key: 'today', label: 'Due today', cls: 'warn'};
     return {key: 'open', label: '', cls: ''};
   }
   PU.statusOf = statusOf;
 
+  /* The date to show with an item: "Due Mon, Jan 4", or "Planned Mon, Jan 4" when it moved.
+     On the item's own page (full), the date that counts follows. */
+  function dateLine(id, full) {
+    const lesson = PU.item(id).kind === 'class', planned = dueOf(id), due = PU.schedule.deadline(id), done = PU.schedule.finishedOn(id);
+    if (done && (lesson || !full)) return 'Finished ' + D.fmt(done);
+    if (!planned || (done && !due)) return '';
+    if (done || planned === due) return (lesson ? '' : 'Due ') + D.fmt(due);
+    return 'Planned ' + D.fmt(planned) + (full ? ' (' + (lesson ? 'first planned for ' : planned < due ? 'due ' : 'was due ') + D.fmt(due) + ')' : '');
+  }
+  PU.dateLine = dateLine;
+
+  const nameOf = it => (it.kind === 'class' || it.kind === 'hw' ? it.id + ' · ' : '') + it.title;
   function itemRow(it, opts) {
     const s = statusOf(it);
-    const due = dueOf(it.id);
-    const sub = [KIND[it.kind] + (it.pack && it.kind !== 'class' ? ' · Pack ' + it.pack : it.kind === 'class' ? ' · Pack ' + it.pack : '')];
-    if (due && !(opts && opts.noDate)) sub.push((it.kind === 'class' ? '' : 'Due ') + D.fmt(due));
+    const done = PU.schedule.isFinished(it.id), open = PU.schedule.isOpen(it.id);
+    const sub = [KIND[it.kind] + (it.pack ? ' · Pack ' + it.pack : '')];
+    if (!(opts && opts.noDate) && dueOf(it.id)) sub.push(dateLine(it.id));
     if (it.minutes) sub.push(it.minutes >= 60 ? (it.minutes / 60) + ' h' : it.minutes + ' min');
-    const done = s.key === 'done' || s.key === 'graded' || s.key === 'waiting';
-    return '<li class="' + (done ? 'done' : '') + '"><span class="check' + (done ? ' on' : '') + '">' + (done ? '✓' : '') + '</span>' +
+    const checked = done && s.key !== 'optional';
+    return '<li class="' + (checked ? 'done' : open ? '' : 'locked') + '"><span class="check' + (checked ? ' on' : '') + '">' + (checked ? '✓' : '') + '</span>' +
       '<span class="tag ' + it.kind + '">' + KIND[it.kind] + '</span>' +
-      '<span class="t"><b>' + esc((it.kind === 'class' || it.kind === 'hw' ? it.id + ' · ' : '') + it.title) + '</b><small>' + esc(sub.join(' · ')) + '</small></span>' +
+      '<span class="t"><b>' + esc(nameOf(it)) + '</b><small>' + esc(sub.join(' · ')) + '</small></span>' +
       (s.label ? '<span class="pill ' + s.cls + '">' + esc(s.label) + '</span>' : '') +
-      '<a class="btn small' + (done ? ' ghost' : '') + '" href="#item/' + it.id + '">' + (done ? 'Open' : it.kind === 'class' ? 'Start' : 'Open') + '</a></li>';
+      (open ? '<a class="btn small' + (done ? ' ghost' : '') + '" href="#item/' + it.id + '">' + (done || it.kind !== 'class' ? 'Open' : 'Start') + '</a>' :
+        '<a class="lock" href="#item/' + it.id + '" title="Locked. Click to see what comes first." aria-label="' + esc(nameOf(it)) + ' is locked. See what comes first.">🔒</a>') + '</li>';
   }
   PU.itemRow = itemRow;
+
+  // An item's line on one day. A project shows a work period on each day before it is due.
+  function dayRow(id, day) {
+    const it = PU.item(id), e = sched().items[id];
+    if (!e || !e.periods || e.due === day) return itemRow(it, {noDate: true});
+    const open = PU.schedule.isOpen(id);
+    return '<li class="' + (open ? '' : 'locked') + '"><span class="check"></span><span class="tag ' + it.kind + '">' + KIND[it.kind] + '</span><span class="t"><b>Work period: ' + esc(it.title) +
+      '</b><small>Period ' + (e.periods.indexOf(day) + 1) + ' of ' + e.periods.length + '</small></span>' +
+      (open ? '<a class="btn small ghost" href="#item/' + id + '">Open</a>' : '<a class="lock" href="#item/' + id + '" title="Locked. Click to see what comes first." aria-label="' + esc(it.title) + ' is locked. See what comes first.">🔒</a>') + '</li>';
+  }
 
   // ------------------------------------------------------------- the shell
   function shell() {
@@ -314,12 +340,14 @@
     const t = D.today();
     const sch = sched();
     const late = PU.schedule.overdue();
-    const items = C.items;
-    const open = items.filter(it => !PU.schedule.isFinished(it.id)).sort((a, b) => (dueOf(a.id) || '').localeCompare(dueOf(b.id) || '') || a.order - b.order);
-    const todays = items.filter(it => dueOf(it.id) === t);
-    const lessonsDone = items.filter(it => it.kind === 'class' && st().done[it.id]).length;
-    const graded = items.filter(it => it.kind !== 'class' && PU.schedule.isFinished(it.id)).length;
-    const work = items.filter(it => it.kind !== 'class').length;
+    const ahead = PU.schedule.daysAhead();
+    const next = PU.schedule.upNext().slice(0, 6);
+    // Today's items, plus anything else finished today.
+    const todays = (sch.days[t] || []).concat(C.items.filter(it => PU.schedule.finishedOn(it.id) === t && !(sch.days[t] || []).includes(it.id)).map(it => it.id));
+    const lessons = PU.schedule.lessons();
+    const lessonsDone = lessons.filter(it => st().done[it.id]).length;
+    const work = C.items.filter(it => it.kind !== 'class');
+    const graded = work.filter(it => PU.schedule.isFinished(it.id)).length;
     const g = PU.grades.course();
     const waiting = PU.work.waitingForAI();
     let html = '';
@@ -335,6 +363,9 @@
         (s.latePolicy ? 'The late policy takes 5 points per late day (up to 30) from late work, even after a re-plan.' :
           'There is no late penalty, but re-planning keeps your dates realistic.') +
         '</div><button class="btn warn" id="replan">Re-plan remaining dates</button></div>';
+    } else if (ahead) {
+      html += '<div class="banner ok"><div class="grow"><b>You are ' + plural(ahead, 'study day') + ' ahead.</b> Your dates moved up to match. ' +
+        'Nothing is late until its original due date, so you can slow down whenever you like.</div></div>';
     }
     if (waiting.length && s.gradeMode === 'own') {
       html += '<div class="banner warn"><div class="grow"><b>' + waiting.length + ' submission' + (waiting.length > 1 ? 's are' : ' is') +
@@ -346,14 +377,13 @@
     const name = s.name ? ', ' + esc(s.name) : '';
     html += '<div class="spread"><h1>Welcome back' + name + '</h1><span class="muted">' + esc(D.fmt(t, {weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'})) + '</span></div>';
     html += '<div class="grid3" style="margin:6px 0 18px">' +
-      '<div class="stat"><b>' + lessonsDone + ' / 147</b><span>Lessons done</span><div class="bar"><i style="width:' + (lessonsDone / 1.47) + '%"></i></div></div>' +
-      '<div class="stat"><b>' + graded + ' / ' + work + '</b><span>Assignments submitted</span><div class="bar"><i style="width:' + (100 * graded / work) + '%"></i></div></div>' +
+      '<div class="stat"><b>' + lessonsDone + ' / ' + lessons.length + '</b><span>Lessons done</span><div class="bar"><i style="width:' + (100 * lessonsDone / lessons.length) + '%"></i></div></div>' +
+      '<div class="stat"><b>' + graded + ' / ' + work.length + '</b><span>Assignments submitted</span><div class="bar"><i style="width:' + (100 * graded / work.length) + '%"></i></div></div>' +
       '<div class="stat"><b>' + (g.pct == null ? '—' : g.pct.toFixed(1) + '%') + '</b><span>Running grade ' + esc(g.letter || '') + '</span></div>' +
-      '<div class="stat"><b>' + esc(D.fmt(sch.finish, {month: 'short', day: 'numeric', year: 'numeric'})) + '</b><span>Projected finish</span></div></div>';
-    const next = open.slice(0, 6);
+      '<div class="stat"><b>' + (s.pausedFrom ? '—' : esc(D.fmt(sch.finish, {month: 'short', day: 'numeric', year: 'numeric'}))) + '</b><span>Projected finish' + (s.pausedFrom ? ' (paused)' : '') + '</span></div></div>';
     html += '<div class="grid2"><div class="card"><h2>Up next</h2>' + (next.length ? '<ul class="items">' + next.map(it => itemRow(it)).join('') + '</ul>' :
       '<p>Everything is finished. Congratulations!</p><a class="btn" href="#grades">See your report card</a>') + '</div>';
-    html += '<div class="card"><h2>Today</h2>' + (todays.length ? '<ul class="items">' + todays.map(it => itemRow(it, {noDate: true})).join('') + '</ul>' :
+    html += '<div class="card"><h2>Today</h2>' + (todays.length ? '<ul class="items">' + todays.map(id => dayRow(id, t)).join('') + '</ul>' :
       '<p class="muted">Nothing is scheduled for today' + (D.offDay(s, t) ? ' (' + esc(D.offDay(s, t)) + ')' : '') + '.</p>') +
       '<h3 style="margin-top:16px">This week</h3>' + weekStrip(t) + '</div></div>';
     const rc = PU.work.reviewCount();
@@ -368,6 +398,14 @@
     const res = $('#resume', view); if (res) res.onclick = resume;
   };
 
+  // L004, HW-003, Lab 2, Quiz 2, Stage 1 midterm.
+  function shortName(id) {
+    const {kind, pack, stage} = PU.item(id);
+    if (kind === 'class' || kind === 'hw') return id;
+    if (kind === 'lab' || kind === 'quiz') return KIND[kind] + ' ' + pack;
+    return stage && (kind === 'midterm' || kind === 'project') ? 'Stage ' + stage + ' ' + kind : KIND[kind];
+  }
+
   function weekStrip(t) {
     const sch = sched();
     let out = '<ul class="items">';
@@ -376,7 +414,7 @@
       const ids = (sch.days[d] || []);
       const off = D.offDay(st().setup, d);
       out += '<li><span class="t"><b>' + esc(D.fmt(d, {weekday: 'short', month: 'short', day: 'numeric'})) + '</b><small>' +
-        esc(ids.length ? ids.map(id => PU.item(id).kind === 'class' ? id : KIND[PU.item(id).kind] + (PU.item(id).pack ? ' ' + PU.item(id).pack : '')).join(', ') : off || 'Free day') +
+        esc(ids.length ? ids.map(shortName).join(', ') : off || 'Free day') +
         '</small></span></li>';
     }
     return out + '</ul>';
@@ -387,15 +425,18 @@
     const s = st().setup;
     const sch = sched();
     const t = D.today();
+    const ahead = PU.schedule.daysAhead();
     const filter = sessionStorage.getItem('pu.filter') || 'upcoming';
     let html = '<div class="spread"><h1>Schedule</h1><div class="row">' +
       '<button class="btn ghost small" id="replan">Re-plan remaining dates</button>' +
       '<button class="btn ghost small" id="pause">' + (s.pausedFrom ? 'Resume course' : 'Pause course') + '</button>' +
       '<button class="btn ghost small" id="move">Move start date</button>' +
       '<a class="btn ghost small" href="#settings">Change schedule options</a></div></div>' +
-      '<p class="muted">Lessons start ' + esc(D.fmt(s.start)) + ' · projected finish ' + esc(D.fmt(sch.finish)) + ' · ' +
+      '<p class="muted">Lessons start ' + esc(D.fmt(s.start)) + (s.pausedFrom ? '' : ' · projected finish ' + esc(D.fmt(sch.finish))) + ' · ' +
       s.studyDays.map(d => D.WEEKDAYS[d].slice(0, 3)).join(', ') + ' · ' + s.perDay + ' lesson' + (s.perDay > 1 ? 's' : '') + ' a day' +
       (s.labDays.length ? ' · labs on ' + s.labDays.map(d => D.WEEKDAYS[d]).join(' and ') : ' · labs on study days') + '</p>' +
+      (s.pausedFrom ? '<div class="banner info"><div class="grow"><b>The course is paused.</b> Unfinished work gets new dates when you resume.</div></div>' :
+        ahead ? '<div class="banner ok"><div class="grow"><b>You are ' + plural(ahead, 'study day') + ' ahead, so your dates moved up.</b> Nothing is late until its original due date.</div></div>' : '') +
       '<div class="row" style="margin:8px 0 4px">' + ['upcoming', 'all', 'late', 'graded work'].map(f =>
         '<button class="btn small ' + (f === filter ? '' : 'ghost') + '" data-filter="' + f + '">' + f[0].toUpperCase() + f.slice(1) + '</button>').join('') + '</div>';
     const dates = Object.keys(sch.days).sort();
@@ -410,12 +451,7 @@
       const m = D.fmt(d, {month: 'long', year: 'numeric'});
       if (m !== month) { html += '<div class="month">' + esc(m) + '</div>'; month = m; }
       html += '<div class="day"><h3 class="' + (d === t ? 'today' : '') + '">' + esc(D.fmt(d, {weekday: 'long', month: 'short', day: 'numeric'})) + (d === t ? ' · Today' : '') + '</h3><ul class="items">' +
-        ids.map(id => {
-          const it = PU.item(id), e = sch.items[id];
-          if (e && e.periods && e.due !== d) return '<li><span class="tag ' + it.kind + '">' + KIND[it.kind] + '</span><span class="t"><b>Work period: ' + esc(it.title) + '</b><small>Period ' +
-            (e.periods.indexOf(d) + 1) + ' of ' + e.periods.length + '</small></span><a class="btn small ghost" href="#item/' + id + '">Open</a></li>';
-          return itemRow(it, {noDate: true});
-        }).join('') + '</ul></div>';
+        ids.map(id => dayRow(id, d)).join('') + '</ul></div>';
       if (++shown > 400) break;
     }
     if (!shown) html += '<p class="muted">Nothing to show here.</p>';
@@ -429,17 +465,19 @@
   function replanDialog() {
     const s = st().setup;
     const late = PU.schedule.overdue();
-    let first = D.today();
+    const first = D.today();
     const m = modal('<h2>Re-plan the remaining dates</h2><p>Everything you have not finished moves so the next lesson is on the date you choose. ' +
       'Finished work keeps its dates.' + (s.latePolicy && late.length ? ' <b>Your late policy is on:</b> the ' + late.length +
         ' item' + (late.length > 1 ? 's' : '') + ' already late keep' + (late.length > 1 ? '' : 's') + ' their old due date for the penalty.' : '') + '</p>' +
       '<label class="field"><span>Next lesson on</span><input type="date" id="rpDate" value="' + first + '" min="' + first + '"></label>' +
       '<p class="muted small" id="rpOut"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-no>Cancel</button><button class="btn" data-yes>Re-plan</button></div>');
+    const lesson = PU.schedule.upNext().find(it => it.kind === 'class');
     const preview = () => {
-      const copy = JSON.parse(JSON.stringify(s));
-      copy.replans = (copy.replans || []).filter(r => r.slot < PU.schedule.firstOpenSlot());
-      copy.replans.push({slot: PU.schedule.firstOpenSlot(), date: $('#rpDate', m).value});
-      $('#rpOut', m).textContent = 'New projected finish: ' + D.fmt(PU.schedule.build(copy).finish);
+      const date = $('#rpDate', m).value;
+      $('[data-yes]', m).disabled = !date || date < first;
+      if (!date || date < first) { $('#rpOut', m).textContent = 'Choose today or a later day.'; return; }
+      const next = PU.schedule.build(PU.schedule.anchored(s, date));
+      $('#rpOut', m).textContent = (lesson && next.items[lesson.id].due ? 'Next lesson: ' + lesson.id + ' on ' + D.fmt(next.items[lesson.id].due) + '. ' : '') + 'New projected finish: ' + D.fmt(next.finish) + '.';
     };
     $('#rpDate', m).oninput = preview; preview();
     $('[data-no]', m).onclick = () => m.remove();
@@ -455,23 +493,19 @@
   async function pause() {
     if (!await ask('Pause the course?', 'Nothing new will be due while the course is paused. When you resume, every remaining date moves forward to start from that day.', 'Pause')) return;
     st().setup.pausedFrom = D.today();
-    st().log.push({at: new Date().toISOString(), what: 'Paused'});
+    st().log.push({at: D.stamp(), what: 'Paused'});
     PU.store.save('pause');
     route();
   }
   function resume() {
-    const s = st().setup;
     const from = D.today();
-    s.pausedFrom = null;
-    st().log.push({at: new Date().toISOString(), what: 'Resumed'});
     PU.schedule.replan(from, 'Resumed and re-planned from ' + from);
     toast('Welcome back. Your remaining dates start today.');
     route();
   }
 
   function moveStart() {
-    const started = Object.keys(st().done).length || Object.keys(st().subs).length;
-    if (started) {
+    if (PU.schedule.started()) {
       modal('<h2>Move the start date</h2><p>You have already started, so the start date stays. Use <b>Re-plan remaining dates</b> instead: it moves everything you have not finished.</p>' +
         '<div class="row" style="justify-content:flex-end"><button class="btn ghost" onclick="this.closest(\'.modal\').remove()">Close</button><button class="btn" id="goRp">Re-plan</button></div>');
       $('#goRp').onclick = () => { $('.modal').remove(); replanDialog(); };
@@ -483,9 +517,10 @@
       '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-no>Cancel</button><button class="btn" data-yes>Move</button></div>');
     $('[data-no]', m).onclick = () => m.remove();
     $('[data-yes]', m).onclick = () => {
-      s.start = $('#msDate', m).value;
-      s.replans = [];
-      st().log.push({at: new Date().toISOString(), what: 'Start moved to ' + s.start});
+      const start = $('#msDate', m).value;
+      if (!start) return;
+      st().setup = PU.schedule.withChoices(Object.assign({}, s, {start}));
+      st().log.push({at: D.stamp(), what: 'Start moved to ' + start});
       PU.store.save('start');
       m.remove();
       route();
@@ -497,7 +532,7 @@
     const g = PU.grades.course();
     const names = PU.grades.CATEGORY_NAME;
     const all = C.items.filter(it => it.kind !== 'class');
-    const finished = all.every(it => PU.schedule.isFinished(it.id)) && C.items.every(it => it.kind !== 'class' || st().done[it.id]);
+    const finished = C.items.every(it => PU.schedule.isFinished(it.id));
     let html = '<div class="spread"><h1>' + (finished ? 'Report card · Course complete 🎓' : 'Grades') + '</h1>' +
       '<div class="score">' + (g.pct == null ? '—' : g.pct.toFixed(1) + '% · ' + esc(g.letter)) + '</div></div>' +
       '<p class="muted">Weights and letter bands come from the course policies. ' +
@@ -519,7 +554,7 @@
     for (const it of all) {
       const gr = PU.grades.item(it.id);
       const s = statusOf(it);
-      html += '<tr><td><a href="#item/' + it.id + '">' + esc(KIND[it.kind] + ' · ' + it.title) + '</a></td><td>' + esc(dueOf(it.id) ? D.fmt(dueOf(it.id), {month: 'short', day: 'numeric', year: 'numeric'}) : '') +
+      html += '<tr><td><a href="#item/' + it.id + '">' + esc(KIND[it.kind] + ' · ' + it.title) + '</a></td><td>' + esc(PU.schedule.deadline(it.id) ? D.fmt(PU.schedule.deadline(it.id), {month: 'short', day: 'numeric', year: 'numeric'}) : '') +
         '</td><td>' + (gr && gr.score != null ? gr.score.toFixed(1) + '%' + (gr.penalty ? ' <span class="muted small">(−' + gr.penalty + ' late)</span>' : '') : '—') + '</td><td>' +
         (s.label ? '<span class="pill ' + s.cls + '">' + esc(s.label) + '</span>' : '') + '</td></tr>';
     }
@@ -529,7 +564,8 @@
   // -------------------------------------------------------------- Practice
   views.practice = (view, arg) => {
     if (arg && arg.startsWith('cards')) return flashcards(view, +arg.split('-')[1] || 1);
-    let html = '<h1>Practice</h1><p class="muted">Ungraded practice: workshops, practice banks and timed certification practice forms. Use them whenever you like.</p>';
+    let html = '<h1>Practice</h1><p class="muted">Ungraded practice: workshops, practice banks and timed certification practice forms. Use them whenever you like.</p>' +
+      '<div class="card"><div class="spread"><div><h2 style="margin:0">Practice pad</h2><span class="muted small">An empty editor for your own code, with files, arguments and step-through.</span></div><a class="btn" href="#item/PAD">Open</a></div></div>';
     for (let stage = 1; stage <= 5; stage++) {
       const list = C.practice.filter(p => p.stage === stage);
       if (!list.length) continue;
@@ -629,6 +665,8 @@
   views.help = view => {
     view.innerHTML = '<h1>Help</h1><div class="card"><h2>How the course works</h2><ul>' +
       '<li><b>Today</b> shows what is next. Click <b>Start</b> or <b>Open</b> on any item.</li>' +
+      '<li>The course goes in order: a lesson, its homework, then the next lesson. A lock 🔒 marks what is not open yet. Click it to see what comes first.</li>' +
+      '<li>Finish early and your dates move up, so you finish the course sooner. Work is never late before its original due date.</li>' +
       '<li>Lessons open right here. Code examples have a <b>Run in Python</b> button. Python runs inside this page, with no internet.</li>' +
       '<li>At the bottom of each lesson, write your exit ticket and click <b>Finish lesson</b>. Your answer saves in the course folder and your progress updates.</li>' +
       '<li>Homework, labs and projects open in an editor. Use <b>Run</b> to try your code and <b>Check</b> to see what still needs work, then <b>Submit</b>.</li>' +
@@ -703,7 +741,7 @@
       (String(current) === String(value) ? ' checked' : '') + '><b>' + title + '</b><br><span class="muted small">' + text + '</span></label>';
 
     function workload(copy) {
-      const sch = PU.schedule.build(copy);
+      const sch = PU.schedule.build(PU.schedule.withChoices(copy));
       const weeks = Math.max(1, D.diff(copy.start, sch.finish) / 7);
       const perWeek = copy.studyDays.length * copy.perDay * 30;
       let maxLab = 0;
@@ -720,7 +758,7 @@
       let body = '';
       if (step === 0) {
         body = '<h2>When do you want to start?</h2><p>Lesson 1 is on this date. Every other due date is worked out from it.</p>' +
-          (old && (Object.keys(st().done).length || Object.keys(st().subs).length) ? '<p class="muted small">You have already started, so the start date is fixed. Use Re-plan on the Schedule page to move unfinished work.</p>' :
+          (old && PU.schedule.started() ? '<p class="muted small">You have already started, so the start date is fixed. Use Re-plan on the Schedule page to move unfinished work.</p>' :
             '<label class="field"><span>Start date</span><input type="date" id="wStart" value="' + s.start + '"></label>') +
           '<label class="field"><span>Your first name (optional)</span><input type="text" id="wName" value="' + esc(s.name || '') + '" placeholder="For your report card"></label>' +
           '<label class="field"><span>Usual class time (optional)</span><input type="text" id="wTime" value="' + esc(s.classTime || '') + '" placeholder="For example 7:30 p.m."></label>';
@@ -728,7 +766,7 @@
         body = '<h2>Which days will you study?</h2><p class="muted">Each lesson takes about 30 minutes. The course has 147 lessons.</p>' +
           '<label class="field"><span>Lesson days</span>' + dayPicker('study', s.studyDays) + '</label>' +
           '<label class="field"><span>Lessons per study day</span><select id="wPer">' + [1, 2, 3].map(n => '<option value="' + n + '"' + (s.perDay === n ? ' selected' : '') + '>' + n + ' (' + n * 30 + ' min)</option>').join('') + '</select></label>' +
-          '<label class="field"><span>Lab days</span><span class="muted small" style="font-weight:400">Each pack ends with a lab (60–90 min) and a 30-minute quiz. Pick the day(s) for them, or none to do them on your lesson days.</span>' + dayPicker('lab', s.labDays) + '</label>' +
+          '<label class="field"><span>Lab days</span><span class="muted small" style="font-weight:400">Each pack ends with a lab (60–90 min) and a timed quiz (30–55 min). Pick the day(s) for them, or none to do them on your lesson days.</span>' + dayPicker('lab', s.labDays) + '</label>' +
           '<label class="field"><span>Most packs on one lab day</span><select id="wLpd">' + [1, 2, 3].map(n => '<option value="' + n + '"' + (s.labsPerDay === n ? ' selected' : '') + '>' + n + ' (about ' + n * 2 + ' hours)</option>').join('') + '</select></label>';
       } else if (step === 2) {
         const yr = +s.start.slice(0, 4);
@@ -778,7 +816,7 @@
         s.classTime = (v('wTime') || '').trim().slice(0, 30);
       } else if (step === 1) {
         s.studyDays = $$('input[name=study]:checked', box).map(e => +e.value);
-        s.labDays = $$('input[name=lab]:checked', box).map(e => +e.value).filter(d => !s.studyDays.includes(d) || true);
+        s.labDays = $$('input[name=lab]:checked', box).map(e => +e.value);
         s.perDay = +v('wPer');
         s.labsPerDay = +v('wLpd');
       } else if (step === 2) {
@@ -800,8 +838,8 @@
         if (step === 1 && !s.studyDays.length) { toast('Pick at least one lesson day.'); return; }
         if (step < steps.length - 1) { step++; paint(); return; }
         if (old && !editing) return;
-        st().setup = s;
-        st().log.push({at: new Date().toISOString(), what: editing ? 'Changed schedule options' : 'Started the course'});
+        st().setup = PU.schedule.withChoices(s);
+        st().log.push({at: D.stamp(), what: editing ? 'Changed schedule options' : 'Started the course'});
         PU.store.save('setup');
         m.remove();
         toast(editing ? 'Saved. Your schedule has been updated.' : 'You are all set. Lesson 1 is ' + D.fmt(s.start) + '.');

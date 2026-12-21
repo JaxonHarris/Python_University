@@ -2,18 +2,13 @@
 
 **Decision for the library director.** Can a desk pilot trust the availability counts when two clerks try to lend the last copy? Build a local API that rejects inconsistent requests, keeps its change history in step with inventory and lets a reviewer explain what happened without reading private records.
 
-This is an individual, open-book project after [Pack 21](../week_21/README.md) and the [Stage 3 workshops](README.md). Allow five 45–60 minute study periods on non-Sundays. No fixed deadline is assigned. Use Python 3.11+ and the standard library. Keep the simulation offline, in one process with sequential requests. Use only the two fictional titles below. No credentials, real people, files containing records or listening service are needed.
+This is an individual, open-book project after [Pack 21](../week_21/README.md) and the [Stage 3 workshops](README.md). Allow five study periods of 45–60 minutes. Use only the standard library. Keep the simulation offline, in one process with sequential requests. Use only the two fictional titles below. No credentials, real people, files containing records or listening service are needed.
 
-This independent exercise supports the [syllabus mapping](../../SYLLABUS.md) to secure development, privacy and executive communication for Tulane’s MS in Cyber Technology. It carries no university credit.
+This independent exercise practices secure development, privacy and executive communication. The [syllabus](../../SYLLABUS.md) shows how it connects to graduate study. It carries no university credit.
 
 ## 1 · Prepare the desk
 
-Copy [circulation.py](circulation.py) and [test_circulation.py](test_circulation.py) to a fresh practice folder. Keep the originals intact. Start with the contract tests, which will fail until you implement the starter. From the practice folder run the following commands.
-
-```sh
-python3 -m unittest -v test_circulation
-python3 circulation.py
-```
+`circulation.py` and `test_circulation.py` are open as tabs. Start with the contract tests: click **Run tests**. They fail until you implement the starter. To see the demonstration, open the `circulation.py` tab and click **Run**.
 
 Keep imports free of database creation, log configuration and demonstration output. The starter supplies the schema, seed rows, in-memory logger destination and a demonstration driver. Inspect them before coding. Use a separate execute call per SQL statement. A single open connection holds the current state across requests. A fresh connection starts a new simulation.
 
@@ -55,11 +50,11 @@ The starter uses explicit BEGIN with SQLite legacy transaction control as in [Wo
 
 Using [Pack 20](../week_20/README.md), implement EventFormatter and one event per request after its outcome is known. Use the logger supplied by the caller. The event is one JSON line containing exactly `event` with value `circulation`, `status` as an integer and `level` as the uppercase level name. Use INFO for success, WARNING for all 4xx responses and ERROR for 500. The order of JSON fields is immaterial. Pass the status as a LogRecord extra field named status. Do not log request text, roles, book identifiers, counts, exception details, headers or stack traces. Do not add handlers in handle.
 
-Trace the six calls in the supplied demo by hand. Then compare the status sequence, final counts and ordered history with the observed output. Repeat from a fresh process and compare the two runs. The terminal status summary and a caller's returned data are separate from the event stream.
+Trace the six calls in the supplied demo by hand. Then compare the status sequence, final counts and ordered history with the observed output. Run the demo again and compare the two runs. The terminal status summary and a caller's returned data are separate from the event stream.
 
 ## 5 · Submit evidence and a decision
 
-Submit the two Python files and a README as the Stage 3 portfolio. Include reproduction commands, interpreter version, observed test count, one regression you caught, and a short decision record. Name the trusted inputs, protected data, rejected design alternative, assistance used and one independent check on any generated suggestion. Explain why a new connection on every request would invalidate a double-lend test.
+Submit the two Python files and a README. Add the README with **＋ file** and name it `README.md`. Include reproduction steps, the Python version, observed test count, one regression you caught, and a short decision record. Name the trusted inputs, protected data, rejected design alternative, assistance used and one independent check on any generated suggestion. Explain why a new connection on every request would invalidate a double-lend test.
 
 Keep the supplied tests. Add at least eight independent test methods. Cover both permission levels, validation order, duplicate keys, a 160/161-character boundary, Unicode digits, wrong field types, both inventory edges, repeat requests, cross-book isolation, rollback of the first write and exact log fields for all status families. Include a check that an unexpected programming error is not silently converted into an input rejection. Use fresh in-memory fixtures. Assert state as well as status.
 

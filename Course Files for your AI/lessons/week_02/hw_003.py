@@ -1,7 +1,6 @@
 # HW-003 | Decisions and validation | 30 minutes, open-book
-# Due Tue Dec 29, 2026 by 11:59 p.m. CT after L006.
-# Work in a copy. Each task earns one point for correct runnable work,
-# half for a minor slip. Use ordinary keyboard digits for numeric inputs.
+# Each task earns one point for correct runnable work, half for a minor
+# slip. Use ordinary keyboard digits for numeric inputs.
 
 # T1 — Print A for scores at least 90, B for 80 through 89 and C otherwise.
 # Test 82 and 95 separately by changing score and running your chain again.
@@ -37,4 +36,4 @@ name = ""
 # and the converted integer on separate lines. Try abc followed by 10.
 # TODO
 
-# Restore the starting values. Submit as submissions/hw_003/hw_003.py.
+# Restore the starting values before you submit.

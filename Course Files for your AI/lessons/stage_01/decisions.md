@@ -14,7 +14,7 @@ Write the boundaries before the branches. A test for at least one placed before 
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder.
+Trace this example on paper, then click **Try this code** to run it.
 
 ```python
 plots = 4

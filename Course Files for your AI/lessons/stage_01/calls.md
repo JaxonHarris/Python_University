@@ -16,7 +16,7 @@ A namespace associates names with objects. Look for names locally, then in enclo
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder.
+Trace this example on paper, then click **Try this code** to run it.
 
 ```python
 rate = 9

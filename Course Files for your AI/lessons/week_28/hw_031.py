@@ -1,6 +1,5 @@
 """HW-031 · Branch count validation · 30 minutes, open-book
-Due Tue Apr 20, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_031/hw_031.py with tests and reasoning in comments.
+Include tests, with your reasoning in comments.
 Use only the small synthetic strings described below. No files or database.
 
 The input is a Python str. Assume unique JSON object keys. Meridian's

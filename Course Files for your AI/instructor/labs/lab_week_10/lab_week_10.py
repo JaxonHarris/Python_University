@@ -1,27 +1,21 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
-"""Meridian archive · Sat Feb 27, 2027 before quiz · open-book, 60–90 min
-Submit lab_week_10.py as Pack 10 lab with observations in comments.
-Use a fresh practice folder. Read only synthetic files you create there.
+"""Meridian archive · open-book, 60–90 min
+Read only the synthetic files you create for this lab.
 Do not include raw entries or file paths in summaries or error messages.
 
-Make archive.txt with the three lines below. Include the blank middle line.
+Click ＋ file above the editor and name the new file archive.txt. Copy the
+three lines below into it. Include the blank middle line.
 M4
 
 K9
-Also make empty.txt with zero characters. Leave absent.txt missing.
+Then add a file named empty.txt and leave it empty. Do not make absent.txt.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_10/lab_week_10.py and work
-#      only in that copy. Create archive.txt and empty.txt (described
-#      above) in the same folder. Your observations go in the ANSWER
-#      spaces near the end.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_10/check_lab_week_10.py
-#      It runs your copy on its own sample files and lists each part as
-#      done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program on
+#      its own sample files and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 
 class Archive:

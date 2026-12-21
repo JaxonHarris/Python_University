@@ -1,6 +1,5 @@
 """HW-012 · Room reservations · 30 minutes, open-book
-Due Thu Jan 28, 2027 by 11:59 p.m. CT. Use fictional room labels only.
-Submit one file as submissions/hw_012/hw_012.py.
+Use fictional room labels only.
 """
 
 

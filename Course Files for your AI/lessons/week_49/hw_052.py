@@ -1,6 +1,5 @@
 """HW-052 · Evidence references · 30 minutes, open-book
-Due Wed Jul 21, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_052/hw_052.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 Use invented claim IDs mapped to sets of required evidence IDs.
 available is a set of IDs in the evidence index. Never open any records.

@@ -109,7 +109,7 @@ lab.part("Part 5 · Desk report and evidence")
 full = lab.run(files=FILES)
 expected = ["Bay | 2 entries", "rejected", "found", "found", "rejected",
             "Bay | empty", "rejected", "rejected", "rejected", "rejected", "Unavailable"]
-if lab.loaded(full, "running your copy"):
+if lab.loaded(full, "running your lab"):
     lines = [" ".join(line.split()) for line in full.lines]
     if not lines:
         lab.todo("the desk report is not printed yet")

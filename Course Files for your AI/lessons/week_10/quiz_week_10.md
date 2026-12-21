@@ -1,6 +1,11 @@
 # Pack 10 quiz · Inheritance and exceptions
 
-Saturday Feb 27, 2027 after lab · 30 minutes, timed and closed-book. Work independently on paper or in a blank answer file. No interpreter, internet, AI or notes. Each item earns one point for the answer and one for the explanation. Submit all ten responses together as the Pack 10 quiz.
+**After the Pack 10 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 Use a fresh setup each time for Q1–6.
 

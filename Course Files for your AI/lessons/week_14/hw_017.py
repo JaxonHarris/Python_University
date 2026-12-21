@@ -1,6 +1,6 @@
 """HW-017 · A shared label rule · 30 minutes, open-book
-Due Fri Feb 19, 2027 at 11:59 p.m. CT. Use fictional branch names.
-Submit submissions/hw_017/hw_017.py including test evidence in comments.
+Use fictional branch names.
+Write your test evidence in comments.
 """
 from abc import ABC, abstractmethod
 import unittest
@@ -35,7 +35,7 @@ class LabelTests(unittest.TestCase):
     pass
 
 
-# TODO (3 min) Run python3 hw_017.py -v. Record how many tests ran.
+# TODO (3 min) Click Run tests. Record how many tests ran.
 # Explain which method would change to reject names over 20 characters.
 # Credit /20: abstract hook 4, shared rule 5, subclasses 4,
 # independent checks 5, evidence and reasoning 2.

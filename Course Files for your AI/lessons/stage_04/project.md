@@ -2,11 +2,13 @@
 
 **Decision for the director.** Should the library use three workers for the next archive rehearsal? A fast report is useful only if it accounts for every item. Prove that a rejected item, a failed operation and a missing reply lead to three different decisions.
 
-Complete this individual, open-book project after [Pack 30](../week_30/README.md), including its lab and quiz, and the [ten workshops](README.md). Allow six 45–60 minute study periods on non-Sundays. There is no separate deadline. Use CPython 3.12 and the standard library. The distributed system is simulated with separate processes on one computer. Work offline with the supplied synthetic data only.
+Complete this individual, open-book project after [Pack 30](../week_30/README.md), including its lab and quiz, and the [ten workshops](README.md). Allow six study periods of 45–60 minutes. Use only the standard library. The distributed system is simulated with separate processes on one computer. Work offline with the supplied synthetic data only.
+
+**What runs where.** The Python inside the dashboard cannot start processes. There you can write everything and test parts 2 and 3 (`process`, `reconcile` and `summary`). Your AI runs part 4, the full test file and the benchmark when it grades your submission. If you have Python 3.12 or later on your computer, you can also run them yourself: submit once, then find your files in `Course Files for your AI/submissions/project_stage_4`.
 
 ## 1 · Read the contract and predict outcomes
 
-Copy [pipeline.py](pipeline.py) and [test_pipeline.py](test_pipeline.py) into a fresh practice folder. Preserve the supplied records, archive simulator, benchmark and five contract tests. The starter has five unfinished functions. Work in a standalone file so spawned Python interpreters can import the worker. Keep imports free of process creation, benchmarking and output.
+`pipeline.py` and `test_pipeline.py` are open as tabs. Preserve the supplied records, archive simulator, benchmark and five contract tests. The starter has five unfinished functions. Work in a standalone file so spawned Python interpreters can import the worker. Keep imports free of process creation, benchmarking and output.
 
 Draw a diagram showing the parent’s manifest, each worker’s assigned slice and the return queue. On paper, predict one terminal reply for each sample item before coding.
 
@@ -55,7 +57,7 @@ For testing, use small, deterministic faults such as a worker returning without 
 
 ## 5 · Demonstrate correctness and measure
 
-Run from the practice folder after implementing the functions. The contract checks are expected to fail on the untouched starter.
+These are the three commands that run everything on a full Python installation. The contract checks fail on the untouched starter.
 
 ```sh
 python3 -m unittest -v test_pipeline
@@ -63,13 +65,15 @@ python3 pipeline.py
 python3 -c "import pipeline; pipeline.benchmark()"
 ```
 
+In the dashboard, **Run tests** runs the checks that need no extra process. The others stop with a message that processes cannot start. That message is expected and costs no points.
+
 Keep the five supplied checks. Add at least eight independent test methods covering boundary page counts, booleans, retry call counts, unexpected exceptions, duplicate input before launch, fabricated replies, a missing or duplicated worker response, clean shutdown and equality between one and three workers. Test a failure after a plausible result as well. Use module-level test workers with spawn. Check that a new run after failure uses fresh resources.
 
 The benchmark compares three runs per worker count on 1,000 reproducible jobs. It includes startup, messaging, reconciliation and cleanup. It checks every result against the sequential baseline. Report median elapsed seconds and records per second for each configuration. Use the original full precision for rates. Check the summary of the large fixture separately. Explain one reason changing the job mix might change the recommendation.
 
 ## 6 · Submit the decision
 
-Submit your two Python files and a README containing the diagram, predictions, observed counts, benchmark table, interpreter version, reproduction commands, test count, one fault detected and the fix. Record sources, assistance and one independent check of any generated suggestion. Include the limits of the trust boundary and a proposed method to handle ambiguous remote acknowledgments.
+Submit your two Python files and a README containing the diagram, predictions, observed counts, Python version, reproduction steps, test count, one fault detected and the fix. Include a benchmark table if you ran the benchmark. If not, ask your AI for its benchmark numbers when it grades, then add them and submit again. Add the README with **＋ file** and name it `README.md`. Record sources, assistance and one independent check of any generated suggestion. Include the limits of the trust boundary and a proposed method to handle ambiguous remote acknowledgments.
 
 End the README with a **120–180 word memo** for the library director. Recommend a worker count for the next rehearsal. Cite measured evidence, distinguish a failed item from a missing result, name one operating risk and identify a decision owner and a condition for expanding the trial. Keep individual identifiers and raw messages out of the memo.
 

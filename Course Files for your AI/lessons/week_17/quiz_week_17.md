@@ -1,6 +1,11 @@
 # Pack 17 quiz · Reading patterns
 
-Saturday Apr 17, 2027 after lab · 30 minutes, timed and closed-book. Set a timer. Work independently without notes, Python, internet or AI. Give a conclusion and a reason for each question, one point each. Submit all answers together as the Pack 17 quiz.
+**After the Pack 17 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 Assume `import re`. Use this setup for Q1–7.
 

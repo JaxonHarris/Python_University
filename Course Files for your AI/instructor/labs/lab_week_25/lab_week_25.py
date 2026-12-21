@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 25 lab · Meridian branch modules
-Saturday Jun 12, 2027 before the quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_25.py with tests, observed results and design notes.
+Flexible 60–90 minutes, open-book
 Use synthetic data only. Work entirely in memory. No package imports
 from files you create, module registration or external services.
 
@@ -12,16 +11,13 @@ Assume a nonempty branch string, a list of strings and an initially
 empty events list for each branch. No concurrent access.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_25/lab_week_25.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_25/check_lab_week_25.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 from types import ModuleType
 import unittest
@@ -77,7 +73,7 @@ class BranchTests(unittest.TestCase):
     # before and after reading, and two independent modules. Check
     # events as well as outputs. Prove that the original codes were
     # preserved.
-    # Run them with:  python3 lab_week_25.py -v
+    # Click Run tests to run them.
     def setUp(self):
         self.events = []
         self.codes = ["A", "B", "A"]
@@ -133,7 +129,7 @@ class BranchTests(unittest.TestCase):
 # PART 4 · DESIGN NOTES (15 min)
 
 
-# ANSWER: run python3 lab_week_25.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 5   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

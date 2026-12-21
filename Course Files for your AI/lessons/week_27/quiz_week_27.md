@@ -1,6 +1,11 @@
 # Pack 27 quiz · Generators and caching
 
-Saturday Jul 3, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 27 quiz. Each question earns one point for the conclusion and one for the reason.
+**After the Pack 27 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 ### Q1. A fresh generator begins with value = yield 0. Why does sending 4 immediately fail, and how can the caller prepare it?
 

@@ -15,7 +15,7 @@
 
 `read()` consumes the remaining data, `readline()` reads one line and `readlines()` collects remaining lines. A with block closes the stream even if a later step fails. The position advances as data is read. A new open starts a new read.
 
-**10–19 min · Make one change.** Use a new empty practice folder. This demonstration creates a directory and two files. To repeat, choose another empty practice folder.
+**10–19 min · Make one change.** This demonstration creates a directory and two files. The dashboard starts every run in a clean folder, so you can run it again.
 
 ```python
 from pathlib import Path
@@ -37,7 +37,7 @@ The write reports 3. Only the new file has 7 at index one. Bytes are immutable. 
 
 **19–23 min · Protect prior work.** The convenient methods `read_text(encoding="utf-8")` and `read_bytes()` return a string and bytes respectively. Their write counterparts write_text and write_bytes can replace existing content. A separate exists check leaves a gap before writing. Exclusive creation checks at open time. A repeated directory creation can fail before the file opens.
 
-**23–28 min · Independent practice.** On paper read the first two bytes, then read the remainder from the same stream. Predict each result. In a fresh practice folder adapt the example to change only the last byte to 0. Try opening the new file again with xb and catch FileExistsError. Verify the earlier bytes remain. Explain why decoding the original as UTF-8 would fail.
+**23–28 min · Independent practice.** On paper read the first two bytes, then read the remainder from the same stream. Predict each result. In the practice pad, adapt the example to change only the last byte to 0. Try opening the new file again with xb and catch FileExistsError. Verify the earlier bytes remain. Explain why decoding the original as UTF-8 would fail.
 
 **28–30 min · Exit.** Name the object that changed in memory and the operation that persisted the change. Why does editing that object leave the original intact?
 

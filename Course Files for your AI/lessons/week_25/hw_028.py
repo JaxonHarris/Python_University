@@ -1,6 +1,5 @@
 """HW-028 · Shelf label protocol · 30 minutes, open-book
-Due Wed Apr 7, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_028/hw_028.py with tests and design notes in comments.
+Include tests, with design notes in comments.
 Use only synthetic shelf data. Assume an uppercase ASCII letter for aisle
 and an integer from 0 through 99 for bay. No input validation is required.
 """

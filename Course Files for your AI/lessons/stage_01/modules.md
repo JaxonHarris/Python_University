@@ -18,7 +18,7 @@ The random module simulates draws. `random.random()` returns a float from zero i
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder.
+Trace this example on paper, then click **Try this code** to run it.
 
 ```python
 import csv

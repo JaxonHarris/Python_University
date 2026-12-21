@@ -16,7 +16,7 @@ A dictionary maps unique hashable keys to values. Assigning a new key adds an en
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder.
+Trace this example on paper, then click **Try this code** to run it.
 
 ```python
 plot = ("north", (4, 7))

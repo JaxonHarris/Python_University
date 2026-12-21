@@ -16,7 +16,7 @@ Compare with `==`, `!=`, `<`, `<=`, `>` and `>=`. After comparisons, evaluate `n
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder. Type 9 and press Return when the program waits for input.
+Trace this example on paper, then click **Try this code** to run it. When the program asks for input, type 9.
 
 ```python
 raw = input()

@@ -143,7 +143,7 @@ else:
     lab.check("test_pending" not in tests.stderr, "test_pending has been replaced")
     lab.check(count >= 5, "your file runs %d tests" % count, "Write at least five test methods.")
     lab.check(tests.code in (0, None) and "OK" in tests.stderr, "all of your tests pass",
-              "Run python3 lab_week_15.py -v and read the failures.")
+              "Click Run tests and read the failures.")
 if ran:
     lab.matches("TESTS_RUN", count, "record how many tests ran", "Copy N from the line Ran N tests.")
 else:

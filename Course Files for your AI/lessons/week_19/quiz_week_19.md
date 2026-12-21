@@ -1,6 +1,11 @@
 # Pack 19 quiz · Code review and coverage
 
-Saturday May 1, 2027 after the lab · 30 minutes, timed and closed-book. Set a timer. Work independently without notes, Python, internet or AI. Give an answer and a reason for each item, one point each. Submit all responses together as the Pack 19 quiz.
+**After the Pack 19 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 ### Q1. Is an 82-character Python statement automatically invalid? Explain the PEP 8 recommendation.
 

@@ -57,6 +57,10 @@ STAGE_WORK = [
     dict(id="FINAL", kind="final", source="S5-F1", after=49, periods=3, minutes=90, stage=5),
 ]
 
+# The warm-up before Lesson 1. It has no calendar row either.
+WARM_UP = dict(id="L000", kind="class", n=0, title="Your first Python program", pack=1,
+               page="lessons/lesson_000/index.html", guide="lessons/week_01/README.md",
+               notes="A warm-up: how to run Python in this course.", minutes=30)
 # Lesson 1's homework. It was done before the calendar began, so it has no calendar row.
 FIRST_HOMEWORK = dict(id="HW-001", kind="hw", title="Hello in five years", pack=1, after="L001",
                       file="hw_001.py", folder="hw_001", points=6, minutes=30)
@@ -98,35 +102,42 @@ def points(kind, pack):
     return table[kind].get(pack, {"hw": 20, "lab": 40, "quiz": 20}[kind])
 
 
+def sections(md, heading="##"):
+    """The sections of a key file. What comes before the first heading is a note to teachers."""
+    return re.split(r"(?m)^(?=%s )" % heading, md)[1:]
+
+
+def for_student(md):
+    """A key as the student sees it after submitting: without the notes on teaching and retesting."""
+    return "".join(part for part in sections(md, "##+")
+                   if not re.match(r"## .*(recovery|remediation)", part, re.I)).strip() + "\n"
+
+
 def split_key(md):
-    """Split a week's key file into hw / lab / quiz / other sections."""
-    out = {"hw": [], "lab": [], "quiz": [], "other": []}
-    parts = re.split(r"(?m)^(?=## )", md)
-    head = parts[0]
-    for part in parts[1:]:
+    """The homework, lab and quiz sections of a week's key file."""
+    out = {"hw": [], "lab": [], "quiz": []}
+    for part in sections(md):
         title = part.splitlines()[0].lower()
-        if "hw-" in title or "homework" in title:
-            out["hw"].append(part)
-        elif "lab" in title:
-            out["lab"].append(part)
-        elif "quiz" in title:
-            out["quiz"].append(part)
-        else:
-            out["other"].append(part)
-    return head, out
+        kind = "hw" if "hw-" in title else "lab" if "lab" in title else "quiz" if "quiz" in title else None
+        if kind:
+            out[kind].append(part)
+    return out
 
 
 def week_key(pack, kind, uid=""):
+    """The key of one homework, lab or quiz and nothing else, so it gives away no other work."""
     path = KEYS / ("week_%02d_keys.md" % pack)
     if not path.is_file():
         return ""
-    head, parts = split_key(text(path))
+    parts = split_key(text(path))[kind]
     # Pack 1 has two homework sections. Show only the submitted one.
-    own = [part for part in parts[kind] if uid and uid in part.splitlines()[0]]
-    body = "".join(own or parts[kind])
-    if kind == "lab" and pack <= 3 and (KEYS / "opening_practicals.md").is_file():
-        body += "\n\n" + text(KEYS / "opening_practicals.md")
-    return (head + body + "".join(parts["other"])).strip() + "\n"
+    own = [part for part in parts if uid and uid in part.splitlines()[0]]
+    body = "".join(own or parts)
+    # The worked answers of the first practicals are together in one file.
+    if pack <= 3 and (KEYS / "opening_practicals.md").is_file():
+        title = "## Week %d %s ·" % (pack, {"hw": "homework", "lab": "lab"}.get(kind))
+        body += "".join("\n" + part for part in sections(text(KEYS / "opening_practicals.md")) if part.startswith(title))
+    return body.strip() + "\n"
 
 
 def hw_tests(pack):
@@ -134,7 +145,7 @@ def hw_tests(pack):
     path = KEYS / ("week_%02d_keys.md" % pack)
     if not path.is_file():
         return ""
-    for block in re.findall(r"```python\n(.*?)```", "".join(split_key(text(path))[1]["hw"]), re.S):
+    for block in re.findall(r"```python\n(.*?)```", "".join(split_key(text(path))["hw"]), re.S):
         if "TestCase" in block:
             return block
     return ""
@@ -186,9 +197,21 @@ def lesson_title(item):
     return item.split("—", 1)[-1].strip()
 
 
+def read_hints():
+    """lessons/src/hints.md as {item id: {exercise: [three hints]}}. The format is at the top of that file."""
+    out = {}
+    for item in re.split(r"(?m)^# ", text(LESSONS / "src" / "hints.md"))[1:]:
+        uid, _, body = item.partition("\n")
+        out[uid.strip()] = exercises = {}
+        for exercise in re.split(r"(?m)^## ", body)[1:]:
+            label, _, lines = exercise.partition("\n")
+            exercises[label.strip()] = [re.sub(r"(?m)^  ", "", hint).strip() for hint in re.split(r"(?m)^- ", lines)[1:]]
+    return out
+
+
 def build():
     rows = read_schedule()
-    items = []
+    items = [dict(WARM_UP)]
     keys = {}
     lesson_index = {}
     labs_after = {}
@@ -252,7 +275,7 @@ def build():
                         officialMinutes=work["minutes"],
                         folder=work["id"].lower().replace("-", "_") if work["kind"] == "midterm" else "final")
             keyfile = KEYS / (work.get("source", work["id"]) + ".md")
-            keys[work["id"]] = dict(md=text(keyfile) if keyfile.is_file() else "", files={})
+            keys[work["id"]] = dict(md=for_student(text(keyfile)) if keyfile.is_file() else "", files={})
         else:
             folder = LESSONS / work["folder"]
             item.update(title=work["title"], doc=rel(folder / "project.md"),
@@ -263,7 +286,7 @@ def build():
             for name in work["key"]:
                 path = KEYS / name
                 if path.suffix == ".md":
-                    md += text(path) + "\n\n"
+                    md += for_student(text(path)) + "\n"
                 else:
                     files[name] = text(path)
             keys[work["id"]] = dict(md=md, files=files)
@@ -292,10 +315,6 @@ def build():
         cards = [line.split("\t", 1) for line in text(path).splitlines()[1:] if "\t" in line]
         decks[int(path.parent.name[-2:])] = cards
 
-    extras = {}
-    for name in ("hints", "glossary"):
-        path = LESSONS / "src" / (name + ".json")
-        extras[name] = json.loads(text(path)) if path.is_file() else ({} if name == "hints" else [])
     fun = []
     manifest = LESSONS / "src" / "fun_projects.json"
     if manifest.is_file():
@@ -304,7 +323,7 @@ def build():
             fun.append(dict(entry, kind="fun", file=path.name, files={path.name: text(path)}))
     data = dict(
         built=1, fun=fun,
-        hints=extras["hints"], glossary=extras["glossary"],
+        hints=read_hints(), glossary=json.loads(text(LESSONS / "src" / "glossary.json")),
         packs=[name for _, name in PACKS],
         weights=WEIGHTS, bands=BANDS,
         items=items, practice=practice, decks=decks,

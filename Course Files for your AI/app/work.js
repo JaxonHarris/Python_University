@@ -92,11 +92,14 @@
     [/EOFError/, 'The program asked for input() but no answer was given. Type your answers in the Input box, one per line.'],
     [/stopped: the program ran longer/, 'The program kept running for too long, so it was stopped. Look for a while loop whose condition never becomes False.'],
     [/UnboundLocalError: .*'(\w+)'/, 'Inside a function, "$1" is used before it gets a value there. Assign it first, or pass it in as an argument.'],
+    [/can't start new thread|_multiprocessing|_posixshmem|does not support processes/, 'The Python inside this dashboard cannot start threads or extra processes, so this part cannot run here. In a lesson, "Show example output" shows what it prints. In the Stage 4 project, your AI runs it when it grades.'],
+    [/FileExistsError/, 'The program tried to create a file or folder that already exists. Choose another name, or delete the old file first: open its tab and click ✕.'],
     [/ModuleNotFoundError: No module named '([^']+)'/, 'The module "$1" is not available here. This course uses only Python\'s built-in modules.'],
   ];
   function explainError(text) {
     if (!text) return '';
-    const lineMatch = [...text.matchAll(/File "([^"]+)", line (\d+)/g)].pop() || text.match(/line (\d+)/);
+    // The last line that is in the student's files, not inside Python itself.
+    const lineMatch = [...text.matchAll(/File "([^"]+)", line (\d+)/g)].filter(m => !/^(\/lib\/|<frozen)/.test(m[1])).pop() || text.match(/line (\d+)/);
     const where = lineMatch ? (lineMatch[2] ? 'Line ' + lineMatch[2] + (lineMatch[1] ? ' of ' + lineMatch[1].split('/').pop() : '') : 'Line ' + lineMatch[1]) : '';
     for (const [re, say] of EXPLAIN) {
       const m = text.match(re);
@@ -105,6 +108,12 @@
     return where ? where + ': read the last line of the error above; it names the problem.' : '';
   }
   PU.explainError = explainError;
+  // The same help for unit tests, about the first test that did not pass.
+  function explainTests(text) {
+    const first = text.split(/^={70}$/m)[1] || '';
+    const help = explainError(first.split(/^-{70}\nRan /m)[0]);
+    return help && 'First problem, in ' + (first.match(/(?:ERROR|FAIL): (\w+)/) || [0, 'your tests'])[1] + '. ' + help;
+  }
 
   function consoleHtml(result) {
     let html = '';
@@ -162,6 +171,11 @@
         if (!m.save) return;
         const r = await PU.saveFile(exitPath(it), String(m.text));
         post({type: 'saved', ref: m.ref, ok: r.ok, text: r.text});
+      } else if (it && m.type === 'code') {
+        st().practice[it.id] = String(m.text || '').slice(0, 50000);
+        PU.store.save('practice');
+      } else if (m.type === 'pad') {
+        openPad();
       } else if (it && m.type === 'finish') {
         keepExit(it, m.text);
         await finishLesson(it);
@@ -179,7 +193,7 @@
   function keepExit(it, text) {
     text = String(text == null ? '' : text).slice(0, 20000);
     if (text === exitText(it)) return;
-    st().exits[it.id] = {text, at: new Date().toISOString()};
+    st().exits[it.id] = {text, at: D.stamp()};
     PU.store.save('exit');
   }
   // An answer that is only in the folder (saved on another computer, or put there by hand).
@@ -189,25 +203,36 @@
     if (text && text.trim()) keepExit(it, text);
   }
 
-  function openWork() {
-    return C.items.filter(x => !PU.schedule.isFinished(x.id))
-      .sort((a, b) => (PU.dueOf(a.id) || '').localeCompare(PU.dueOf(b.id) || '') || a.order - b.order);
-  }
-  PU.work.openWork = openWork;
   function stepLabel(x) {
     return x.kind === 'class' ? 'Next lesson: ' + x.id + ' · ' + x.title : 'Next: ' + KIND()[x.kind] + ' · ' + (x.kind === 'hw' ? x.id + ' · ' : '') + x.title;
   }
 
+  /* The dates a lesson mentions, in the student's own schedule: the day a lesson is planned
+     for or was finished, and the day other work is due. */
+  function lessonDates() {
+    const out = {};
+    for (const x of C.items) {
+      const day = x.kind !== 'class' && PU.schedule.isFinished(x.id) ? PU.schedule.deadline(x.id) : PU.dueOf(x.id);
+      out[x.id] = day ? D.fmt(day, {weekday: 'short', month: 'short', day: 'numeric'}) : 'a day you get when you resume the course';
+    }
+    return out;
+  }
+
   const exitNotes = {};     // lesson id -> where its exit ticket went, shown after finishing
   function lessonState(it) {
-    const lessons = C.items.filter(i => i.kind === 'class');
-    return {type: 'lesson', done: !!st().done[it.id], count: lessons.filter(l => st().done[l.id]).length, total: lessons.length,
-            exit: exitText(it), note: exitNotes[it.id] || '', next: openWork().slice(0, 1).map(x => ({id: x.id, label: stepLabel(x)}))};
+    const lessons = PU.schedule.lessons(), next = PU.schedule.upNext()[0], ahead = PU.schedule.daysAhead();
+    const day = next && PU.dueOf(next.id);
+    const notes = [exitNotes[it.id],
+      ahead && 'You are ' + PU.plural(ahead, 'study day') + ' ahead, so your dates moved up.',
+      day > D.today() && 'The next step is planned for ' + D.fmt(day) + '. You can also start it now.'];
+    return {type: 'lesson', done: !!st().done[it.id], count: lessons.filter(l => st().done[l.id]).length, total: lessons.length, undo: PU.schedule.canUndo(it.id),
+            exit: exitText(it), code: st().practice[it.id] || '', note: notes.filter(Boolean).join(' '), next: next ? [{id: next.id, label: stepLabel(next)}] : [],
+            dates: lessonDates(), day: PU.dueOf(it.id) ? D.fmt(PU.dueOf(it.id)) + (st().setup.classTime ? ', ' + st().setup.classTime.replace(/\.$/, '') : '') : 'The course is paused'};
   }
 
   async function finishLesson(it) {
     // Progress first: asking Chrome for the folder can take the student a while.
-    if (!st().done[it.id]) st().done[it.id] = new Date().toISOString();
+    if (!st().done[it.id]) st().done[it.id] = D.stamp();
     PU.store.save('lesson');
     paintLesson(it);
     if (exitText(it).trim()) {
@@ -217,53 +242,122 @@
     paintLesson(it);
   }
   function unfinishLesson(it) {
+    if (!PU.schedule.canUndo(it.id)) return;
     delete st().done[it.id];
     PU.store.save('lesson');
     paintLesson(it);
   }
+  // The top of the lesson screen. It is painted again when the lesson is finished, because that opens the next step.
   function paintLesson(it) {
-    const box = $('#lessonDone');
-    if (box && box.dataset.id === it.id) {
-      const done = !!st().done[it.id];
-      box.innerHTML = done ? '<span class="pill ok">Finished ✓</span>' : '<button class="btn">Finish lesson</button>';
-      if (!done) $('button', box).onclick = () => finishLesson(it);
+    const head = $('#lessonHead');
+    if (head && head.dataset.id === it.id) {
+      head.innerHTML = lessonHead(it);
+      const finish = $('#lessonDone button', head);
+      if (finish) finish.onclick = () => finishLesson(it);
     }
     if (sendLesson) sendLesson();
   }
-
-  function lessonView(view, it) {
-    const due = PU.dueOf(it.id);
+  function lessonHead(it) {
     const items = C.items.filter(i => i.kind === 'class');
     const idx = items.indexOf(it);
     const prev = items[idx - 1], next = items[idx + 1];
     const tasks = C.items.filter(i => i.after === it.id);
     const fun = (C.fun || []).filter(f => f.after_lesson === it.id);
-    view.innerHTML = '<div class="workhead"><div><span class="tag class">Lesson</span> <span class="muted small">Pack ' + it.pack + ' · ' + esc(C.packs[it.pack - 1] || '') +
-      (due ? ' · ' + esc(D.fmt(due)) : '') + '</span><h1>' + esc(it.id + ' · ' + it.title) + '</h1>' +
+    const lock = id => (isOpen(id) ? '' : '🔒 ');
+    const date = PU.dateLine(it.id, true);
+    return '<div class="workhead"><div><span class="tag class">Lesson</span> <span class="muted small">Pack ' + it.pack + ' · ' + esc(C.packs[it.pack - 1] || '') +
+      (date ? ' · ' + esc(date) : '') + '</span><h1>' + esc(it.id + ' · ' + it.title) + '</h1>' +
       (it.notes ? '<p class="muted small" style="margin:0">' + esc(it.notes) + '</p>' : '') + '</div>' +
       '<div class="row">' + (prev ? '<a class="btn ghost small" href="#item/' + prev.id + '">← ' + prev.id + '</a>' : '') +
       (it.guide ? '<a class="btn ghost small" href="#doc/' + encodeURI(it.guide) + '">Pack guide</a>' : '') +
-      '<span id="lessonDone" data-id="' + it.id + '"></span>' +
-      (next ? '<a class="btn ghost small" href="#item/' + next.id + '">' + next.id + ' →</a>' : '') + '</div></div>' +
-      (tasks.length ? '<div class="banner info"><div class="grow">After this lesson: ' + tasks.map(t => '<a href="#item/' + t.id + '">' + esc(KIND()[t.kind] + ' · ' + t.title) + '</a>').join(', ') + '</div></div>' : '') +
-      (fun.length ? '<div class="banner ok"><div class="grow">🎨 <b>Just for fun</b> (optional, not graded): ' + fun.map(f => '<a href="#item/' + f.id + '">' + esc(f.title) + '</a>' + (f.blurb ? ' · ' + esc(f.blurb) : '')).join('; ') + '</div></div>' : '') +
+      '<span id="lessonDone">' + (st().done[it.id] ? '<span class="pill ok">Finished ✓</span>' : '<button class="btn">Finish lesson</button>') + '</span>' +
+      (next ? '<a class="btn ghost small" href="#item/' + next.id + '">' + lock(next.id) + next.id + ' →</a>' : '') + '</div></div>' +
+      (tasks.length ? '<div class="banner info"><div class="grow">After this lesson: ' + tasks.map(t => lock(t.id) + '<a href="#item/' + t.id + '">' + esc(KIND()[t.kind] + ' · ' + t.title) + '</a>').join(', ') + '</div></div>' : '') +
+      (fun.length ? '<div class="banner ok"><div class="grow">🎨 <b>Just for fun</b> (optional, not graded): ' + fun.map(f => lock(f.id) + '<a href="#item/' + f.id + '">' + esc(f.title) + '</a>' + (f.blurb ? ' · ' + esc(f.blurb) : '')).join('; ') + '</div></div>' : '');
+  }
+
+  function lessonView(view, it) {
+    view.innerHTML = '<div id="lessonHead" data-id="' + it.id + '"></div>' +
       '<iframe class="frame" title="' + esc(it.title) + '" src="' + encodeURI('Course Files for your AI/' + it.page) + '"></iframe>';
     frameMessages($('iframe', view), it);
     paintLesson(it);
   }
 
+  // ------------------------------------------------------------ practice pad
+  // An editor with files, arguments and step-through that belongs to no assignment.
+  const PAD = {id: 'PAD', kind: 'fun', title: 'Practice pad', folder: 'practice', blurb: 'Try any code here. It is not graded.',
+               files: {'practice.py': '# Write any code here and click Run.\nprint("Hello!")\n'}};
+  // Over the lesson or guide, so the instructions stay where they are. With a name, that file opens. An example the student already changed stays changed.
+  function openPad(name, code) {
+    if (name) {
+      const draft = st().drafts.PAD = st().drafts.PAD || {files: JSON.parse(JSON.stringify(PAD.files))};
+      if (draft.files[name] == null) draft.files[name] = code;
+    }
+    const m = PU.ui.modal('<div class="row" style="justify-content:flex-end"><button class="btn ghost small" data-x>Close</button></div><div id="pad"></div>', {wide: true, sticky: true});
+    $('[data-x]', m).onclick = () => m.remove();
+    workView($('#pad', m), PAD, name);
+  }
+  /* A guide, with a button under each Python example that opens it in the practice pad.
+     Closed-book pages have no buttons. */
+  function showGuide(body, path) {
+    const md = pathDoc(path);
+    body.innerHTML = md ? PU.md.render(md, path) : '<p>This guide is not in this copy of the course.</p>';
+    docLinks(body);
+    if (!md || /^\*\*.*closed-book/im.test(md.slice(0, 400))) return;
+    const examples = $$('pre[data-lang="python"]', body), stem = path.split('/').pop().replace(/\.md$/, '').toLowerCase().replace(/\W/g, '_');
+    examples.forEach((pre, i) => {
+      const name = 'example_' + (stem === 'readme' ? path.split('/').slice(-2)[0] : stem) + (examples.length > 1 ? '_' + (i + 1) : '') + '.py';
+      const b = PU.ui.h('<button class="btn small ghost try">▶ Try this code</button>');
+      b.onclick = () => openPad(name, pre.textContent + '\n');
+      pre.after(b);
+    });
+  }
+
+  // ------------------------------------------------------- what is not open yet
+  // The optional projects open after their lesson. Everything else follows the course order.
+  const funProject = id => (id === 'PAD' ? PAD : (C.fun || []).find(f => f.id === id));
+  function comesFirst(id) {
+    const fun = funProject(id), lesson = fun && PU.item(fun.after_lesson);
+    if (!fun) return PU.schedule.opensAfter(id);
+    return PU.schedule.opensAfter(lesson.id).concat(lesson);
+  }
+  function isOpen(id) {
+    const fun = funProject(id);
+    return fun ? !fun.after_lesson || !!st().done[fun.after_lesson] : PU.schedule.isOpen(id);
+  }
+
+  function lockedView(view, it) {
+    const need = comesFirst(it.id), first = need.find(x => isOpen(x.id)) || need[0];
+    const kind = it.kind === 'fun' ? 'project' : KIND()[it.kind].toLowerCase(), date = it.kind === 'fun' ? '' : PU.dateLine(it.id, true);
+    view.innerHTML = '<div class="workhead"><div><span class="tag ' + it.kind + '">' + (it.kind === 'fun' ? 'Just for fun' : KIND()[it.kind]) + '</span> <span class="muted small">' + (it.pack ? 'Pack ' + it.pack : '') +
+      (date ? ' · ' + esc(date) : '') + '</span><h1>' + esc((it.kind === 'class' || it.kind === 'hw' ? it.id + ' · ' : '') + it.title) + '</h1></div></div>' +
+      '<div class="card" id="locked"><h2>🔒 This ' + kind + ' is not open yet</h2><p>The course goes in order, because each step uses what came before it. ' +
+      (need.length === 1 ? 'Finish this first:' : need.length <= 6 ? 'Finish these ' + need.length + ' first:' : need.length + ' steps come first. These are next:') + '</p>' +
+      '<ul class="items">' + need.slice(0, 6).map(x => PU.itemRow(x)).join('') + '</ul>' +
+      '<p style="margin:16px 0 0"><a class="btn" href="#item/' + first.id + '">' + esc(stepLabel(first)) + '</a></p></div>';
+  }
+
   views.page = (view, path) => {
+    // Lessons, quizzes and exams have their own screens, which keep the course order.
+    const screen = screenFor(path);
+    if (screen && !screen.startsWith('page/')) { location.replace('#' + screen); return; }
     view.innerHTML = '<div class="workhead"><div><a href="javascript:history.back()">← Back</a><h1>' + esc((C.practice.find(p => p.page === path) || {}).title || path.split('/').pop()) + '</h1></div></div>' +
       '<iframe class="frame" title="Course page" src="' + encodeURI('Course Files for your AI/' + path) + '"></iframe>';
     frameMessages($('iframe', view), null);
   };
 
+  // The student's own dates for the pack or stage a guide belongs to. The guides themselves have no dates.
+  function guideDates(path) {
+    const [, kind, n] = path.match(/^lessons\/(week|stage)_(\d\d)\/README\.md$/) || [];
+    if (!kind) return '';
+    const mine = C.items.filter(it => (kind === 'week' ? it.pack === +n : it.stage === +n && ['midterm', 'project', 'capstone', 'final'].includes(it.kind)));
+    const at = id => { const e = PU.schedule.get().items[id] || {}; return (e.due || e.next || '9999') + String(Math.round((e.seq || 0) * 100)).padStart(9, '0'); };
+    return mine.length ? '<div class="card" id="guideDates"><h2>Your dates</h2><ul class="items">' + mine.sort((a, b) => at(a.id).localeCompare(at(b.id))).map(it => PU.itemRow(it)).join('') + '</ul></div>' : '';
+  }
+
   views.doc = (view, path) => {
-    const md = pathDoc(path);
-    view.innerHTML = '<div class="workhead"><div><a href="javascript:history.back()">← Back</a></div></div><article class="doc" id="docBody"></article>';
-    const body = $('#docBody', view);
-    body.innerHTML = md ? PU.md.render(md, path) : '<p>This guide is not in this copy of the course.</p>';
-    docLinks(body);
+    view.innerHTML = '<div class="workhead"><div><a href="javascript:history.back()">← Back</a></div></div>' + guideDates(path) + '<article class="doc" id="docBody"></article>';
+    showGuide($('#docBody', view), path);
   };
 
   // -------------------------------------------------------------- editors
@@ -274,17 +368,25 @@
     host.innerHTML = '<div class="tabs" role="tablist"></div><div class="editor"><div class="nums" aria-hidden="true"></div>' +
       '<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea></div>';
     const tabs = $('.tabs', host), ta = $('textarea', host), nums = $('.nums', host);
+    const extra = n => opts.canAdd && !(opts.starter || []).includes(n);
     const paintTabs = () => {
-      tabs.innerHTML = Object.keys(files).map(n => '<button role="tab" aria-selected="' + (n === active) + '" class="' + (n === active ? 'on' : '') + '" data-f="' + esc(n) + '">' + esc(n) + '</button>').join('') +
+      tabs.innerHTML = Object.keys(files).map(n => '<button role="tab" aria-selected="' + (n === active) + '" class="' + (n === active ? 'on' : '') + '" data-f="' + esc(n) + '">' + esc(n) + '</button>' +
+        (n === active && extra(n) ? '<button class="on del" data-del title="Delete this file" aria-label="Delete ' + esc(n) + '">✕</button>' : '')).join('') +
         (opts.canAdd ? '<button data-add title="Add a file">＋ file</button>' : '');
       $$('[data-f]', tabs).forEach(b => b.onclick = () => { files[active] = ta.value; active = b.dataset.f; load(); });
-      const add = $('[data-add]', tabs);
+      const add = $('[data-add]', tabs), del = $('[data-del]', tabs);
       if (add) add.onclick = () => {
-        const name = prompt('Name of the new file (for example notes.txt or helpers.py):');
-        if (!name || !/^[\w.-]+$/.test(name)) return;
+        const name = (prompt('Name of the new file (for example notes.txt or helpers.py):') || '').trim();
+        if (!name) return;
+        if (!/^\w[\w.-]*(\/\w[\w.-]*)*$/.test(name)) { PU.ui.toast('Use only letters, numbers, dots, - and _ in a file name, without spaces.', 5000); return; }
         files[active] = ta.value;
         if (files[name] == null) files[name] = '';
         active = name; load(); opts.onChange && opts.onChange();
+      };
+      if (del) del.onclick = async () => {
+        if (ta.value.trim() && !await PU.ui.ask('Delete ' + esc(active) + '?', 'This removes the file from this exercise. Files you already submitted are kept.', 'Delete', true)) return;
+        delete files[active];
+        active = Object.keys(files)[0]; load(); opts.onChange && opts.onChange();
       };
     };
     const paintNums = () => {
@@ -379,12 +481,15 @@
   // ---------------------------------------------------------------- hints
   function hintsBox(it) {
     const all = HINTS[it.id];
-    if (!all || !Object.keys(all).length) return '';
+    if (!all) return '';
     const used = (st().hintsUsed || {})[it.id] || {};
-    return '<details class="card small"><summary><b>💡 Hints</b> <span class="muted">(3 levels for each exercise, from gentle to nearly the answer)</span></summary>' +
-      Object.entries(all).map(([label, list]) => '<div class="hintset" data-label="' + esc(label) + '"><b>' + esc(label) + '</b> ' +
-        list.map((h, n) => n < (used[label] || 0) ? '<p>' + (n + 1) + '. ' + esc(h) + '</p>' : '').join('') +
-        ((used[label] || 0) < list.length ? '<button class="btn small ghost" data-hint>Show hint ' + ((used[label] || 0) + 1) + ' of ' + list.length + '</button>' : '') + '</div>').join('') + '</details>';
+    return '<details class="card" id="hints"><summary><b>💡 Stuck? Hints for each exercise</b> <span class="muted small">(three levels, from a nudge to nearly the answer. They do not change your score.)</span></summary>' +
+      Object.entries(all).map(([label, list]) => {
+        const seen = used[label] || 0;
+        return '<div class="hintset" data-label="' + esc(label) + '"><div class="row"><b class="grow">' + esc(label) + '</b>' +
+          (seen < list.length ? '<button class="btn small ghost" data-hint>Show hint ' + (seen + 1) + ' of ' + list.length + '</button>' : '') + '</div>' +
+          list.slice(0, seen).map((h, n) => '<div class="hint"><b>' + (n + 1) + '</b><div>' + PU.md.render(h, '') + '</div></div>').join('') + '</div>';
+      }).join('') + '</details>';
   }
   function wireHints(root, it) {
     $$('[data-hint]', root).forEach(b => b.onclick = () => {
@@ -394,9 +499,12 @@
       s.hintsUsed[it.id] = s.hintsUsed[it.id] || {};
       s.hintsUsed[it.id][label] = (s.hintsUsed[it.id][label] || 0) + 1;
       PU.store.save('hint');
-      const box = b.closest('details');
-      box.outerHTML = hintsBox(it).replace('<details', '<details open');
+      b.closest('details').outerHTML = hintsBox(it).replace('<details', '<details open');
       wireHints(root, it);
+      // The keyboard stays on the exercise: on its next hint, or on its list when there are no more.
+      const set = $$('.hintset', root).find(x => x.dataset.label === label), next = $('[data-hint]', set);
+      if (!next) set.tabIndex = -1;
+      (next || set).focus();
     });
   }
 
@@ -491,7 +599,7 @@
     if (PU.folder.status() !== 'connected') return false;
     const base = 'submissions/' + it.folder + '/';
     const newest = lastAttempt(it.id) === a;
-    const summary = {item: it.id, title: it.title, kind: it.kind, attempt: a.n, submitted: a.at, due: PU.dueOf(it.id),
+    const summary = {item: it.id, title: it.title, kind: it.kind, attempt: a.n, submitted: a.at, due: a.due == null ? PU.schedule.deadline(it.id) : a.due,
                      parts: a.parts, checker: a.checker || undefined};
     try {
       if (a.files) {
@@ -525,8 +633,8 @@
   };
   // The folder was connected while a lesson is open: tell the lesson its exit ticket is saved.
   PU.work.folderChanged = () => {
-    const box = $('#lessonDone');
-    const it = box && PU.item(box.dataset.id);
+    const head = $('#lessonHead');
+    const it = head && PU.item(head.dataset.id);
     if (!it) return;
     if (exitNotes[it.id]) exitNotes[it.id] = 'Exit ticket saved in your course folder: Course Files for your AI → ' + exitPath(it).split('/').join(' → ') + '.';
     paintLesson(it);
@@ -631,20 +739,22 @@
   }
 
   // --------------------------------------------------- homework, labs, projects
-  async function workView(view, it) {
+  async function workView(view, it, open) {
     const s = st();
     const draft = s.drafts[it.id] = s.drafts[it.id] || {files: JSON.parse(JSON.stringify(it.files))};
     const attempts = attemptsOf(it.id);
-    const due = PU.dueOf(it.id);
-    const kindName = it.kind === 'fun' ? 'Just for fun' : KIND()[it.kind];
+    const kindName = it === PAD ? 'Practice' : it.kind === 'fun' ? 'Just for fun' : KIND()[it.kind];
     const isFun = it.kind === 'fun';
+    const date = isFun ? '' : PU.dateLine(it.id, true);
     const isProject = it.kind === 'project' || it.kind === 'capstone';
     const main = it.file || Object.keys(it.files).find(n => n.endsWith('.py') && !n.startsWith('test_')) || Object.keys(it.files)[0];
     const hasTests = Object.keys(draft.files).some(n => n.startsWith('test_')) || /unittest/.test(draft.files[main] || '');
     view.innerHTML = '<div class="workhead"><div><span class="tag ' + it.kind + '">' + kindName + '</span> <span class="muted small">' + (it.pack ? 'Pack ' + it.pack + ' · ' : '') + (isFun && it.minutes ? 'About ' + it.minutes + ' min' : '') +
-      (due ? 'Due ' + esc(D.fmt(due)) : '') + (it.points ? ' · ' + it.points + ' points' : '') + '</span><h1>' + esc(it.title) + '</h1>' +
+      esc(date) + (it.points ? ' · ' + it.points + ' points' : '') + '</span><h1>' + esc(it.title) + '</h1>' +
       '<p class="muted small" style="margin:0">' + (it.kind === 'lab' ? 'Instructions are in the file. Fill in every TODO and answer space, use Check my lab, then Submit. Unlimited tries: your best score counts.' :
         it.kind === 'hw' ? 'Instructions are at the top of the file. Fill in every TODO, run it, then Submit. Unlimited tries: your best score counts.' :
+          it === PAD ? 'Try any code here. It is saved as you type and not graded. Use ＋ file to add files.' :
+          isFun ? 'Instructions are at the top of the file. Not graded: change it and run it as often as you like.' :
           'Read the instructions, build it in the files here, then Submit. Your AI grades projects with the rubric.') + '</p></div>' +
       '<div class="row">' + (attempts.length ? '<a class="btn ghost small" href="#results/' + it.id + '">Results and key (' + attempts.length + ')</a>' : '') + '</div></div>' +
       (it.limits ? '<div class="banner info"><div class="grow">' + esc(it.limits) + '</div></div>' : '') +
@@ -659,12 +769,19 @@
       '<label class="small">Arguments <input type="text" id="args" placeholder="--input data.csv" style="min-width:120px"></label>' +
       '<span style="flex:1"></span><button class="btn ghost small" id="reset">Start over</button>' + (isFun ? '' : '<button class="btn warn" id="submit">Submit</button>') + '</div>' +
       '<div class="console" id="out" role="log" aria-live="polite"><span class="muted">Output appears here. Python starts the first time you click Run.</span></div></div></div>';
-    if (isProject) { const b = $('#brief', view); b.innerHTML = PU.md.render(pathDoc(it.doc) || '', it.doc); docLinks(b); }
+    if (isProject) showGuide($('#brief', view), it.doc);
     wireHints(view, it);
     const out = $('#out', view);
     const status = t => { out.innerHTML = '<span class="muted">' + esc(t) + '</span>'; };
-    const ed = editor($('#ed', view), draft.files, {main, canAdd: true, onChange: () => { clearTimeout(draft.t); draft.t = setTimeout(() => { delete draft.t; PU.store.save('draft'); }, 600); }, onRun: () => $('#run', view).click()});
-    cleanup.push(() => { ed.files(); delete draft.t; PU.store.save('draft'); });
+    const ed = editor($('#ed', view), draft.files, {main: open || main, canAdd: true, starter: Object.keys(it.files), onChange: () => { clearTimeout(draft.t); draft.t = setTimeout(() => { delete draft.t; PU.store.save('draft'); }, 600); }, onRun: () => $('#run', view).click()});
+    cleanup.push(() => {
+      ed.files();
+      clearTimeout(draft.t);
+      delete draft.t;
+      // Looking at a starter is not work: without edits there is nothing to keep.
+      if (st().drafts[it.id] === draft && PU.store.unedited(it, draft.files)) delete st().drafts[it.id];
+      PU.store.save('draft');
+    });
     const stdin = () => { const v = $('#stdin', view).value; return v ? v.split('|').map(x => x.trim()) : []; };
     const args = () => ($('#args', view).value.match(/"[^"]*"|\S+/g) || []).map(x => x.replace(/^"|"$/g, ''));
     const keepFiles = r => {
@@ -679,9 +796,11 @@
     $('#run', view).onclick = async () => {
       const files = ed.files();
       const file = ed.active().endsWith('.py') ? ed.active() : main;
-      status('Running ' + file + '…');
+      // Arguments that start with -m run a module by name, as they do after "python3" on a command line.
+      const typed = args(), module = typed[0] === '-m' && typed[1];
+      status('Running ' + (module || file) + '…');
       try {
-        const r = await PU.python.run({files, main: file, args: args(), stdin: stdin(), folder: it.folder}, status);
+        const r = await PU.python.run({files, main: file, module, args: module ? typed.slice(2) : typed, stdin: stdin(), folder: it.folder}, status);
         out.innerHTML = consoleHtml(r);
         const pic = PU.python.draw(r.drawing);
         if (pic) out.after(pic), cleanupPic(pic);
@@ -693,7 +812,8 @@
       status('Running the unit tests…');
       try {
         const r = await PU.python.run({files: ed.files(), module: 'unittest', args: Object.keys(draft.files).some(n => n.startsWith('test_')) ? ['discover', '-v'] : [main.replace(/\.py$/, ''), '-v'], folder: it.folder}, status);
-        out.innerHTML = consoleHtml(r);
+        const help = explainTests((r.output || []).map(p => p[1]).join(''));
+        out.innerHTML = consoleHtml(r) + (help ? '\n<span class="todo">💡 ' + esc(help) + '</span>' : '');
       } catch (e) { out.textContent = 'Python could not start: ' + e.message; }
     };
     const ck = $('#check', view);
@@ -745,7 +865,7 @@
   async function submitWork(it, files, status) {
     const s = st();
     const subs = s.subs[it.id] = s.subs[it.id] || {attempts: []};
-    const a = {n: subs.attempts.length + 1, at: new Date().toISOString(), files: JSON.parse(JSON.stringify(files)), parts: []};
+    const a = {n: subs.attempts.length + 1, at: D.stamp(), due: PU.schedule.deadline(it.id), files: JSON.parse(JSON.stringify(files)), parts: []};
     try { await checkWork(it, a, files, status); }
     catch (e) {
       // The checks themselves broke (not the student's code). Keep the work and leave it for a grader.
@@ -869,7 +989,7 @@
     const qs = quizQuestions(it);
     const draft = s.drafts[it.id] = s.drafts[it.id] || {answers: {}};
     const kindName = KIND()[it.kind];
-    const head = '<div class="workhead"><div><span class="tag ' + it.kind + '">' + kindName + '</span> <span class="muted small">' + (PU.dueOf(it.id) ? 'Due ' + esc(D.fmt(PU.dueOf(it.id))) : '') + '</span><h1>' + esc(it.title) + '</h1></div></div>';
+    const head = '<div class="workhead"><div><span class="tag ' + it.kind + '">' + kindName + '</span> <span class="muted small">' + esc(PU.dateLine(it.id, true)) + '</span><h1>' + esc(it.title) + '</h1></div></div>';
     if (blockers.length) {
       view.innerHTML = head + '<div class="banner warn"><div class="grow"><b>Stop: grading comes first.</b> Before this ' + kindName.toLowerCase() + ', your AI needs to grade: ' +
         blockers.map(b => esc(b.title)).join(', ') + '.</div><a class="btn" href="#grading">Get it graded</a></div>';
@@ -944,7 +1064,7 @@
     const s = st();
     const subs = s.subs[it.id] = s.subs[it.id] || {attempts: []};
     if (subs.attempts.length) return subs.attempts[0];
-    const a = {n: 1, at: new Date().toISOString(), answers: JSON.parse(JSON.stringify(answers)), parts: []};
+    const a = {n: 1, at: D.stamp(), due: PU.schedule.deadline(it.id), answers: JSON.parse(JSON.stringify(answers)), parts: []};
     const qs = quizQuestions(it);
     const keyMap = it.exam ? await examKey(it) : {};
     for (const q of qs) {
@@ -985,8 +1105,10 @@
     if (!it || !list.length) { location.hash = 'item/' + id; return; }
     const g = PU.grades.item(id);
     const one = PU.grades.ONE_TRY.has(it.kind);
+    const next = PU.schedule.upNext()[0];
     let html = '<div class="workhead"><div><span class="tag ' + it.kind + '">' + KIND()[it.kind] + '</span><h1>' + esc(it.title) + '</h1></div><div class="row">' +
-      (one ? '' : '<a class="btn" href="#item/' + id + '">Keep working</a>') + '</div></div>';
+      (one ? '' : '<a class="btn ghost" href="#item/' + id + '">Keep working</a>') +
+      (next ? '<a class="btn" href="#item/' + next.id + '">' + esc(stepLabel(next)) + '</a>' : '') + '</div></div>';
     html += '<div class="banner ' + (g && g.score != null && g.final ? (g.score >= 85 ? 'ok' : 'warn') : 'info') + '"><div class="grow"><b>' +
       (g && g.score != null ? (g.final ? 'Score: ' : 'Score so far: ') + pct(g.score) : 'Waiting for grading') + '</b>' + (one ? '' : ' · best of ' + list.length + ' attempt' + (list.length > 1 ? 's' : '')) +
       (g && g.score != null && g.final && g.raw < 85 ? ' · Below 85%: review Pack ' + it.pack + ' and ' + (one ? 'practice in the drills.' : 'try again.') : '') + '</div></div>';
@@ -1074,10 +1196,10 @@
 
   // ----------------------------------------------------------------- item
   views.item = (view, id) => {
-    const fun = (C.fun || []).find(f => f.id === id);
-    if (fun) return workView(view, fun);
-    const it = PU.item(id);
+    const fun = funProject(id), it = fun || PU.item(id);
     if (!it) { view.innerHTML = '<p>That item is not in the course.</p>'; return; }
+    if (!isOpen(id)) return lockedView(view, it);
+    if (fun) return workView(view, fun);
     if (it.kind === 'class') return lessonView(view, it);
     if (it.kind === 'quiz' || it.kind === 'midterm' || it.kind === 'final') return quizView(view, it);
     return workView(view, it);

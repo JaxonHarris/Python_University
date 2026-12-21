@@ -1,28 +1,24 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 # Python University | Week 4 lab | Meridian Utilities sector report
-# Saturday, Jan 16, 2027 | 60–90 minutes, flexible, open-book | After Lesson 012
+# 60–90 minutes, flexible, open-book
 #
 # The shift supervisor needs to know which devices are offline and how many
 # devices each sector has. Build one report from a real text file. All devices,
 # sectors and statuses in this exercise are synthetic.
 #
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_04/lab_week_04.py and work
-#      only in that copy. Put roster.txt (Part 1) in the same folder.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_04/check_lab_week_04.py
-#      It runs your copy on its own sample roster and lists each part as
-#      done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program on
+#      its own sample roster and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 
 # =====================================================================
 # PART 1 · PREPARE THE INPUT (10 min)
-# In the folder that holds your copy, create a plain text file named
-# roster.txt in your editor. Copy the five lines below without the
-# leading "# " or any extra headings.
+# Click ＋ file above the editor and name the new file roster.txt. Copy
+# the five lines below into it, without the leading "# " or any extra
+# headings.
 #
 # meter 42, sector 7, online
 # pump 11, sector 2, offline
@@ -30,9 +26,7 @@
 # pump 8, sector 2, offline
 # valve 15, sector 9, online
 #
-# Run your copy from that folder using local Python (python3
-# lab_week_04.py). The browser example cannot access your files. Keep
-# roster.txt as input only.
+# Your program can open roster.txt by its name. Keep it as input only.
 #
 # Report requirements
 # - Write roster_report.txt. Start with one line per device in input order.
@@ -119,7 +113,8 @@ with open("roster_report.txt", "w") as output:
 
 # =====================================================================
 # PART 4 · CHECK YOUR REPORT (10–15 min)
-# Open the saved report and compare it with the checkpoints in Part 1.
+# After a run, open the new roster_report.txt tab above the editor and
+# compare it with the checkpoints in Part 1.
 # Run again. The file should still contain ten lines.
 # ANSWER: record what you found.
 
@@ -140,5 +135,4 @@ TOTAL_AFTER_CHANGE = 1    # the number on the total offline line after the chang
 
 # Credit /60, 10 per skill: read the file, transform each line, compose
 # the report, write the file, count every sector, keep first-seen order.
-# Submit your completed lab_week_04.py with roster.txt and roster_report.txt
-# together as your Week 4 lab. Keep the original starter unchanged.
+# When you submit, roster.txt and roster_report.txt are saved with your lab.

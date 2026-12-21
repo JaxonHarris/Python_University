@@ -1,6 +1,6 @@
 # Stage 4 · Systems engineering practice exams
 
-After the [Pack 30 lab and quiz](../week_30/README.md), the [workshops](README.md) and the [archive portfolio](project.md), reserve 90 uninterrupted minutes on a study day. Keep Sundays and holidays clear. No separate exam deadline is assigned.
+After the [Pack 30 lab and quiz](../week_30/README.md), the [workshops](README.md) and the [archive portfolio](project.md), reserve 90 uninterrupted minutes on a study day.
 
 - [PCPP2-A · Start or print Form A](pcpp2_a.html)
 - [PCPP2-B · Start or print Form B](pcpp2_b.html)

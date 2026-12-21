@@ -1,5 +1,5 @@
 # Week 1 | Meridian greenhouse temperature converter
-# Sat Dec 26, 2026 before the quiz | 60–90 minutes, flexible, open-book
+# 60–90 minutes, flexible, open-book
 #
 # A fictional greenhouse team records Celsius readings. Build a tool
 # that displays a reading in the requested unit. The input guard is
@@ -7,14 +7,11 @@
 # statement and fill in your answers.
 #
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_01/lab_week_01.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_01/check_lab_week_01.py
-#      It runs your copy and lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 
 # =====================================================================
@@ -69,7 +66,7 @@ else:
 
 # =====================================================================
 # PART 3 · CHECK (20–30 min)
-# Run your program once for each prediction:  python3 lab_week_01.py
+# Run your program once for each prediction.
 # Compare each result with your prediction. Tiny differences such as
 # 36.50000000000001 are normal floating-point rounding.
 # Then make two runs that should fail and copy the exact message each
@@ -98,4 +95,3 @@ REFLECTION = """
 
 # Rubric /10: runnable output 1.5, conversions 3, error observations 2,
 # comparison table 1.5, reflection 2.
-# Submit your copy as submissions/lab_week_01/lab_week_01.py.

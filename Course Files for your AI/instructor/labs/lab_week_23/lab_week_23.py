@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 23 lab · Meridian release evidence
-Saturday May 29, 2027 before the quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_23.py with tests, observed results and a decision in comments.
+Flexible 60–90 minutes, open-book
 
 Use only these synthetic records. Do not access real packages, credentials
 or services. Each blob stands for a complete file. The trusted digest in
@@ -10,16 +9,13 @@ The provenance flag represents an external review already performed.
 You are not implementing signatures or authorizing distribution.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_23/lab_week_23.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_23/check_lab_week_23.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 from hashlib import sha256
 import unittest
@@ -92,7 +88,7 @@ class ReleaseTests(unittest.TestCase):
     # methods. Include clean, changed bytes, mixed tag triple, several
     # simultaneous failures, numeric 1 as a result, a build number,
     # empty input, sorted output and input preservation.
-    # Run them with:  python3 lab_week_23.py -v
+    # Click Run tests to run them.
     def setUp(self):
         self.accepted = {("py3", "none", "any"), ("cp312", "cp312", "win_amd64")}
         self.name = "map-1-py3-none-any.whl"
@@ -135,7 +131,7 @@ class ReleaseTests(unittest.TestCase):
 # PART 4 · DECISION RECORD (15 min)
 
 
-# ANSWER: run python3 lab_week_23.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 6   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

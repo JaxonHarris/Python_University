@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 41 lab · Meridian retention review
-Saturday Oct 9, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_41.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 Dry run only. Use date objects and synthetic string IDs in memory.
 Never modify the inputs or any stored data. The owner separately confirms
@@ -9,16 +8,13 @@ which reviewed IDs require a follow-up check. A due date alone is not
 approval. No files, external services or deletion.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_41/lab_week_41.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_41/check_lab_week_41.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 from datetime import date, timedelta
 import unittest
@@ -74,7 +70,7 @@ class ReviewTests(unittest.TestCase):
     # invalid dates relative to today, invalid periods, missing and
     # unexpected locations, empty observations, remnants and
     # preservation.
-    # Run them with:  python3 lab_week_41.py -v
+    # Click Run tests to run them.
     def test_dates(self):
         created = {"A":date(2028,2,27)}
         before = created.copy()
@@ -107,7 +103,7 @@ class ReviewTests(unittest.TestCase):
 # PART 4 · RESULTS AND REPORT (10–15 min)
 
 
-# ANSWER: run python3 lab_week_41.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 3   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

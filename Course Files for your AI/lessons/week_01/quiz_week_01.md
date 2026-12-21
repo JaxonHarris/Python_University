@@ -1,11 +1,11 @@
-# Week 1 Quiz — 30 minutes, closed-book, timed
+# Pack 1 quiz
 
-**Saturday, Dec 26, 2026 · After the lab**
+**After the Pack 1 lab · 10 questions · Timed · Closed-book**
 
-Write your answers in a separate copy named `quiz_week_01_answers.md`.
-
-**Rules:** No notes, no internet, no AI. You may use paper for scratch work.
-Answer every question. Show your reasoning for trace questions.
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 **Q1.** What does `type(3.0)` return?
 

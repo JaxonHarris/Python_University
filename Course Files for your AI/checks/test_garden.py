@@ -14,16 +14,16 @@ from checks.private_material import needs_private_material
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ROOT / 'lessons/stage_01'
 PINS = {
-    "syntax": "5fd781679b932611d8384e99552f022f4d5af7bea17a659944a16e946c2edc61",
-    "expressions": "d2ccc5ecc1c0831d74e0b5718171b095cbfc15b722cc74f53138b7feac7f7b9a",
-    "decisions": "71bfd5c01a037e3b0bd5e1fb8158528cf272afc5662034a6a43bc3baa2eae76d",
-    "iteration": "430da2e43b19b7b5b80dc0e06ac62e32d6972e6431e66cabc7fd563d02b38471",
-    "lists": "9fbfaeabc0c2475422284cff7994fa3970742ceed3574b5bcdd0918cedce82d2",
-    "collections": "fb547b30c9ed5ced5e57d5db3b8e2b08bce4381ce749b7b4f93c7b62baf1da95",
-    "strings": "237f2aa1d3cc4ec7772f0abac4472095d144df82b70ca14e0c720cbe1e4755a7",
-    "calls": "3324e2e92c81f5172dcd7fac0c97627f3801dcd6828728708248c8c2413b669c",
-    "recovery": "0c2dfc398cba6c573f21b6a753397e3a608fbfb6fda36cc13a2daee09629583e",
-    "modules": "c10a754ad835928db6e59909b675dd0fed92d4036646bf44fb33b23902a367c8"
+    "syntax": "25be2a108bb4710696b37464ded6242a61e91e1edcc4edfc13c37fe4c5745e75",
+    "expressions": "3b5f573dbab89a6aaaa687cf9e0ba1eefee9ef1050b9084927b6fac21a995a25",
+    "decisions": "3375ee2a41fd975980ff8c6a3ef3106150b945b2a8e0c1dda8d571974620eadf",
+    "iteration": "3d344aa00ea519506a449dabc14fabab71fec8bbe128d8abdb3af082ac6db634",
+    "lists": "6cd5d274b0d6682ae321b917e8925db4488f51cb2d2de453bf37dd4d44713100",
+    "collections": "dd65c1d2e9e3b063abca98284b455fc414c301f3b2ba3a1c1db775d4dcedd91d",
+    "strings": "709d286b96e28b6b5acd92d148890ac758eaee3917a46225dff3852a1463b069",
+    "calls": "bd2da420a7c6d33168c30d018a6df64e9472693f81484bd759211795a5a9f197",
+    "recovery": "cece115265a943f77d69864694198b5abbd5bc336d177283f380ed8796cb3e2e",
+    "modules": "34bb3aff0fb11244b3eb7a67974dfc06123fafc2318817a9c030894aa41910ac"
 }
 POINTS = {
     "1.1.1": 5,
