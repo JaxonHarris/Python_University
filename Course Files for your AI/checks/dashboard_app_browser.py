@@ -10,10 +10,11 @@ accepted, that every assignment can be submitted, that every link opens a
 dashboard screen, that the course opens one step at a time, that finishing a lesson
 saves without downloads, that a program which writes a file leaves the code in
 place, that an unedited starter is not kept as work, that hints open one level at a
-time, that guides show the student's own dates and open their examples, that the steps to a
-Python exam work from the last workshop to the week off after it, that a student can
-start later in the course with or without the placement test, and that simulated
-students (schedule_students.js) get sensible dates all the way through.
+time, that guides show the student's own dates and open their examples, that the key
+shows several solutions beside the student's own code, that the steps to a Python exam
+work from the last workshop to the week off after it, that a student can start later in
+the course with or without the placement test, and that simulated students
+(schedule_students.js) get sensible dates all the way through.
 """
 from pathlib import Path
 import json
@@ -201,6 +202,33 @@ def hints(browser):
         page.locator("#hints .hint").nth(2).wait_for(state="attached", timeout=10000)
     except PlaywrightTimeout:
         failures.append("opened hints are gone after a reload")
+    page.close()
+    return failures
+
+
+def solutions(browser):
+    """After submitting, the key shows each solution on its own tab beside the student's own code."""
+    failures = []
+    page = student(browser)
+    page.goto(URL + "#item/HW-045")
+    page.locator("#locked").wait_for()
+    code = ("import re\nGAPS = re.compile(r'\\s+')\nNOT_USED = 1\n\n\ndef tidy(text):\n    return GAPS.sub(' ', text.strip())\n\n\n"
+            "def menu(text):\n    pages = {'opening hours': 'H', 'branch map': 'L'}\n    return pages.get(tidy(text.casefold()), 'DESK')\n")
+    page.evaluate("""async code => {
+        const it = PU.item('HW-045');
+        await PU.work.submitWork(it, {[it.file]: it.files[it.file] + '\\n\\n' + code}, () => {});
+    }""", code)
+    page.goto(URL + "#results/HW-045")
+    tabs, way = page.locator(".solutions [data-way]"), page.locator(".solutions .way:visible")
+    tabs.first.wait_for()
+    mine, first = way.locator("pre").all_inner_texts()
+    if tabs.count() != 3 or not way.locator(".pill", has_text="Most common style").count():
+        failures.append("the key does not show three solutions with the most common one marked")
+    if any(line not in mine for line in code.splitlines() if "NOT_USED" not in line) or re.search("NOT_USED|TODO|unittest", mine):
+        failures.append("the student's own code is not shown correctly beside the solutions: " + mine)
+    tabs.nth(1).click()
+    if way.count() != 1 or way.locator("pre").last.inner_text() == first:
+        failures.append("the second solution does not open")
     page.close()
     return failures
 
@@ -569,7 +597,8 @@ def main():
         page.close()
         failures += lesson_end(browser)
         failures += created_files(browser) + one_at_a_time(browser) + guides(browser)
-        failures += starters(browser) + hints(browser) + exam_steps(browser) + starting_point(browser)
+        failures += starters(browser) + hints(browser) + solutions(browser)
+        failures += exam_steps(browser) + starting_point(browser)
         browser.close()
     for f in failures:
         print("FAIL", f)

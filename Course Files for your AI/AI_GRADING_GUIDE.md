@@ -54,6 +54,10 @@ General rules:
 
 - Grade against the key and rubric, not against your own preferences. When the key
   gives points per task, use those points.
+- The code in the key is one way to solve the task. `instructor/solutions/week_PP.md` shows
+  three working solutions for every homework and lab. Different code that does everything
+  the task asks earns the same points. Later Python than taught so far is fine too, unless
+  the task rules it out.
 - **Run the code** whenever you can run Python 3.12 or newer. Run it from this
   folder (`Course Files for your AI/`):
   - Lab checker: `python3 lessons/week_20/check_lab_week_20.py submissions/lab_week_20/lab_week_20.py`
@@ -138,7 +142,8 @@ PU-GRADES-END
 
 ## 6. Helping between grades
 
-You may tutor the student: explain lessons, give hints and review mistakes. For work they have
+You may tutor the student: explain lessons, give hints and review mistakes. After an item is
+graded, you can compare their code with the solutions in `instructor/solutions/`. For work they have
 not submitted yet, give hints, not finished answers or code from `instructor/`. The answer key
 for an item appears in the dashboard after it is submitted.
 

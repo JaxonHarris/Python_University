@@ -718,12 +718,102 @@
   }
 
   // ----------------------------------------------------------- answer keys
-  async function keyHtml(it) {
+  // The statements at the left edge of a Python file. `names` holds what a statement defines or imports.
+  function pythonBlocks(code) {
+    const blocks = [];
+    let decorated = false;
+    for (const line of code.split('\n')) {
+      const starts = /^[^\s#)\]}]/.test(line) && !decorated;
+      if (starts || !blocks.length) blocks.push({code: '', names: []});
+      const block = blocks[blocks.length - 1];
+      block.code += line + '\n';
+      const def = /^(?:async\s+)?(def|class)\s+(\w+)(.*)/.exec(line);
+      if (def) Object.assign(block, {isDef: true, names: [def[2]], isTest: def[1] === 'class' && /TestCase/.test(def[3])});
+      decorated = /^@/.test(line);
+    }
+    for (const b of blocks.filter(b => !b.isDef)) {
+      const value = /^(\w+)\s*=[^=]/.exec(b.code), imported = /^(from|import)\s[^#]*/.exec(b.code);
+      if (value) b.names = [value[1]];
+      else if (imported) b.names = imported[0].replace(/^(from.*?\s)?import\s|[()]/g, '').split(',').map(n => (/\bas\s+(\w+)/.exec(n) || /(\w+)/.exec(n) || [])[1]).filter(Boolean);
+    }
+    return blocks;
+  }
+
+  // The student's own code beside a solution, without the instructions. That is the lab parts the solutions
+  // cover, or the functions and classes they show with everything of the student's that these use, or the whole file.
+  function ownCode(it, files, list) {
+    const starter = it.files[it.file] || '';
+    let code = (files && files[it.file]) || '';
+    if (list[0].parts) {
+      const [from, to = from] = list[0].parts;
+      code = code.split(/^# ={20,}$/m).filter(part => {
+        const n = +(/^\s*# PARTS? (\d+)/.exec(part) || [])[1];
+        return n >= from && n <= to;
+      }).join('');
+    }
+    const bare = l => l.trim().replace(/\bTODO:?\s*/, '');
+    const instructions = new Set(starter.split('\n').filter(l => /^\s*#/.test(l)).map(bare));
+    const clean = text => text.split('\n').filter(l => !instructions.has(bare(l))).join('\n');
+    code = clean(code);
+    const solutions = list.flatMap(s => pythonBlocks(s.code));
+    const shown = new Set(solutions.filter(b => b.isDef).flatMap(b => b.names));
+    const isProgram = solutions.some(b => !b.names.length && /^\w/.test(b.code));
+    if (shown.size && !isProgram && !list[0].parts) {
+      const given = new Set(pythonBlocks(clean(starter)).map(b => b.code.trim()));
+      const mine = pythonBlocks(code).filter(b => b.names.length && !given.has(b.code.trim()));
+      let next = mine.filter(b => b.isDef && shown.has(b.names[0]));
+      const keep = new Set(next);
+      while (next.length) {
+        const used = new Set(next.flatMap(b => b.code.match(/\w+/g)));
+        next = mine.filter(b => !keep.has(b) && !b.isTest && b.names.some(n => used.has(n)));
+        next.forEach(b => keep.add(b));
+      }
+      if (keep.size) code = mine.filter(b => keep.has(b)).map(b => b.isDef ? '\n\n' + b.code + '\n\n' : b.code).join('');
+    }
+    return code.replace(/\n{3,}/g, '\n\n\n').trim();
+  }
+
+  // Code with long lines wrapped. The rest of a wrapped line hangs to the right of where it started.
+  // A line never wraps right after its indentation, and a very long word may wrap after ( [ { , or a dot.
+  const codeHtml = code => '<pre tabindex="0"><code>' + code.split('\n').map(l => {
+    const indent = /^ */.exec(l)[0], pad = indent.length + 4;
+    return '<span style="padding-left:' + pad + 'ch;text-indent:-' + pad + 'ch"><span>' + indent + '</span>' +
+      esc(l.slice(indent.length)).replace(/\S{20,}/g, w => w.replace(/[([{,.]/g, '$&<wbr>')) + '\n</span>';
+  }).join('') + '</code></pre>';
+
+  // Several working solutions, one at a time, beside the student's own code.
+  function solutionsHtml(it, k, files) {
+    const list = k.solutions || [];
+    if (!list.length) return '';
+    const mine = codeHtml(ownCode(it, files, list) || '# Nothing written here yet');
+    return '<div class="card solutions"><h2>Different ways to solve it</h2>' +
+      '<p>Every version below works. Compare each one with yours: what is the same, and what would you borrow?</p>' +
+      '<div class="tabs" role="tablist" aria-label="Solutions">' + list.map((s, i) =>
+        '<button role="tab" id="way' + i + '" data-way="' + i + '" aria-controls="wayp' + i + '" aria-selected="' + !i + '"' + (i ? '' : ' class="on"') + '>' +
+        (s.preview ? 'Preview: ' : (i + 1) + '. ') + esc(s.title) + '</button>').join('') + '</div>' +
+      list.map((s, i) => '<div role="tabpanel" class="way" id="wayp' + i + '" aria-labelledby="way' + i + '"' + (i ? ' hidden' : '') + '>' +
+        (s.common ? '<p><span class="pill ok">Most common style</span></p>' : '') +
+        (s.preview ? '<p><span class="pill info">Preview: you\'ll learn this later, in Lesson ' + (+s.preview.slice(1)) + '</span></p>' : '') +
+        '<div class="doc">' + PU.md.render(s.note, '') + '</div>' +
+        '<div class="grid2"><div><h3>Your code</h3>' + mine + '</div><div><h3>This solution</h3>' + codeHtml(s.code.trim()) + '</div></div></div>').join('') + '</div>';
+  }
+
+  function solutionTabs(root) {
+    const tabs = $$('[data-way]', root);
+    tabs.forEach(b => b.onclick = () => tabs.forEach(t => {
+      t.classList.toggle('on', t === b);
+      t.setAttribute('aria-selected', t === b);
+      $('#wayp' + t.dataset.way, root).hidden = t !== b;
+    }));
+  }
+
+  async function keyHtml(it, files) {
     const k = await PU.keys(it.id);
     if (!k) return '';
-    let html = '<details class="card"><summary><b>🔑 Answer key</b> <span class="muted small">(unlocked because you submitted)</span></summary><div class="doc" style="border:0;padding:8px 0">' +
+    let html = solutionsHtml(it, k, files) + '<details class="card"><summary><b>🔑 Answer key</b> <span class="muted small">(unlocked because you submitted)</span></summary><div class="doc" style="border:0;padding:8px 0">' +
       (k.md ? PU.md.render(k.md, 'instructor/keys/x.md') : '');
-    for (const [name, text] of Object.entries(k.files || {})) html += '<h3>' + esc(name) + '</h3><pre><code>' + esc(text) + '</code></pre>';
+    // A homework with several solutions does not need its single worked copy as well.
+    if (!(k.solutions && it.kind === 'hw')) for (const [name, text] of Object.entries(k.files || {})) html += '<h3>' + esc(name) + '</h3><pre><code>' + esc(text) + '</code></pre>';
     return html + '</div></details>';
   }
 
@@ -1195,7 +1285,8 @@
     }
     if (latest.testOutput) detail += '<details class="card"><summary><b>Your tests</b></summary><pre class="console">' + esc(latest.testOutput) + '</pre></details>';
     $('#detail', view).innerHTML = detail;
-    $('#key', view).innerHTML = await keyHtml(it);
+    $('#key', view).innerHTML = await keyHtml(it, latest.files);
+    solutionTabs(view);
     docLinks(view);
   };
 

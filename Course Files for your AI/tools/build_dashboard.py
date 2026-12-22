@@ -178,6 +178,27 @@ def read_hints():
     return out
 
 
+def read_solutions():
+    """instructor/solutions/week_NN.md as {item id: [solution]}. The format is in the README.md there."""
+    out = {}
+    for path in sorted((ROOT / "instructor" / "solutions").glob("week_*.md")):
+        for item in re.split(r"(?m)^# (?=(?:HW|LAB)-\d)", text(path))[1:]:
+            head, _, body = item.partition("\n")
+            uid, _, parts = head.partition(" · ")
+            out[uid.strip()] = solutions = []
+            for solution in re.split(r"(?m)^## ", body)[1:]:
+                title, labels, note, code = re.fullmatch(
+                    r"(.*?)\n(?:Labels: (.*?)\n)?(.*?)```python\n(.*?)```\s*", solution, re.S).groups()
+                entry = dict(title=title.strip(), note=note.strip(), code=code)
+                if parts:
+                    entry["parts"] = [int(n) for n in re.findall(r"\d+", parts)]
+                for label in (labels or "").split(", ") if labels else []:
+                    name, _, lesson = label.partition(" ")
+                    entry[name] = lesson or True
+                solutions.append(entry)
+    return out
+
+
 def workshop_notes(stage, number):
     """The answer notes of one workshop, without its title."""
     if stage <= 2:
@@ -317,6 +338,9 @@ def build():
         items.append(item)
         if key:
             keys[work["id"]] = key
+
+    for uid, solutions in read_solutions().items():
+        keys[uid]["solutions"] = solutions
 
     exams, guides, banks = {}, [], {}
     for stage, exam in EXAMS.items():

@@ -75,10 +75,10 @@ for paper in PAPERS:
 PRIVATE.update({'instructor/keys/opening_practicals.md','checks/test_pack_audit.py','checks/early_browser.py'})
 PRIVATE.update({'tools/packs.py','tools/study_lesson.py','tools/pack_quiz.py','checks/test_packs.py'})
 PUBLIC.add('lessons/labcheck.py')
-PRIVATE.add('checks/test_labs.py')
+PRIVATE.update({'checks/test_labs.py','checks/test_solutions.py','instructor/solutions/README.md'})
 for number,(hw,_) in enumerate(PACKS,1):
     w=f'week_{number:02}'
-    PRIVATE.add('instructor/keys/'+w+'_keys.md')
+    PRIVATE.update({'instructor/keys/'+w+'_keys.md','instructor/solutions/'+w+'.md'})
     for file in ['README.md',f'hw_{hw:03}.py',f'lab_{w}.py',f'check_lab_{w}.py',f'quiz_{w}.md',f'flashcards_{w}.tsv']:
         PUBLIC.add('lessons/'+w+'/'+file)
     if (ROOT/'lessons'/w/f'quiz_{w}.html').exists():
