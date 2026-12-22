@@ -33,12 +33,12 @@ def accepted(codes):
     pairs = [parse_code(code) for code in codes]
     return [pair for pair in pairs if pair is not None]
 ```
-## Use \d with the ASCII flag
-`\d` alone also accepts digits from other scripts, such as `１２３`. The flag `re.ASCII` limits it to 0 to 9. Here the `?` stands **inside** the group, so a missing letter gives an empty string. `or None` turns that into the `None` the task asks for.
+## Use \d and ask for ASCII separately
+`\d` alone also accepts digits from other scripts, such as `１２３`. The extra question `text.isascii()` keeps them out. Here the `?` stands **inside** the group, so a missing letter gives an empty string. `or None` turns that into the `None` the task asks for.
 ```python
 def parse_code(text):
-    hit = re.fullmatch(r"BK\.(?P<digits>\d{3})(?P<letter>[A-Z]?)", text, re.ASCII)
-    if hit:
+    hit = re.fullmatch(r"BK\.(?P<digits>\d{3})(?P<letter>[A-Z]?)", text)
+    if hit and text.isascii():
         return hit.group("digits"), hit.group("letter") or None
     return None
 

@@ -158,13 +158,19 @@ def ideas(tree):
                 found.add('.'+node.attr)
         if isinstance(node, ast.Call) and node.keywords:
             name = getattr(node.func, 'id', getattr(node.func, 'attr', '')).replace('sorted', 'sort')
-            if name not in own and not name[:1].isupper():
+            if name == 'dict':
+                found.add('dict(name=)')
+            elif name not in own and not name[:1].isupper():
                 found |= {'%s(%s=)' % (name, word.arg) for word in node.keywords if word.arg}
         if isinstance(node, ast.Import):
             found |= {'import '+alias.name for alias in node.names}
         if isinstance(node, ast.ImportFrom):
             found |= {'import %s.%s' % (node.module, alias.name) for alias in node.names}
     return found
+
+
+def imports(code):
+    return ''.join(ast.unparse(node)+'\n' for node in ast.parse(code).body if isinstance(node, (ast.Import, ast.ImportFrom)))
 
 
 def ideas_in_text(code):
@@ -236,11 +242,11 @@ def reference_code(uid, pack):
     return next(block for block in blocks if definitions(block))
 
 
-def put_into(worked, solution):
-    """The worked lab with its functions and classes replaced by those of the solution."""
+def put_into(file, solution):
+    """A starter or worked lab with its functions and classes replaced by those of the solution."""
     new = definitions(solution)
-    lines = worked.splitlines(keepends=True)
-    old = {name: node for name, node in definitions(worked).items() if name in new}
+    lines = file.splitlines(keepends=True)
+    old = {name: node for name, node in definitions(file).items() if name in new}
     first = min(old.values(), key=lambda node: node.lineno)
     extra = [node for node in ast.parse(solution).body if getattr(node, 'name', None) not in old]
     for node in sorted(old.values(), key=lambda node: -node.lineno):
@@ -271,6 +277,10 @@ def load(code):
             except NameError:
                 pass  # a value the program would work out
     return space
+
+
+def is_case(value):
+    return isinstance(value, type) and issubclass(value, unittest.TestCase)
 
 
 def results(code, setup, calls):
@@ -327,7 +337,7 @@ class Solutions(unittest.TestCase):
                 for earlier in order[:order.index(uid)+1]:
                     known |= ideas_in_text(self.items[earlier]['files'][self.items[earlier]['file']])
                     known |= EXPLAINED.get(earlier, set())
-                new = ideas(ast.parse(solution['code']))-known
+                new = ideas(ast.parse(imports(self.items[uid]['files'][self.items[uid]['file']])+solution['code']))-known
                 if 'preview' in solution:
                     self.assertTrue(new, 'nothing here is new, so it is not a preview')
                     self.assertEqual('L%03d' % max(first.get(idea, 999) for idea in new), solution['preview'], new)
@@ -373,14 +383,15 @@ class Solutions(unittest.TestCase):
                 self.assertTrue(tests or uid in PRINTS or uid in CALLS, 'nothing checks this homework')
                 if not tests:
                     continue
-                space = load(item['files'][item['file']])
-                exec(compile(solution['code'], uid, 'exec'), space)
+                space = load(put_into(item['files'][item['file']], solution['code']))
+                for name in [name for name, value in space.items() if is_case(value)]:
+                    del space[name]
                 for node in ast.parse(tests).body:
                     names = [getattr(node, 'name', None)]+[getattr(t, 'id', None) for t in getattr(node, 'targets', [])]
                     known = 'Test' not in str(names[0]) and any(name in space for name in names)
                     if not known and not isinstance(node, (ast.If, ast.Expr)):
                         exec(compile(ast.Module([node], []), uid, 'exec'), space)
-                cases = {case for case in space.values() if isinstance(case, type) and issubclass(case, unittest.TestCase)}
+                cases = {value for value in space.values() if is_case(value)}
                 result = unittest.TestResult()
                 with redirect_stdout(io.StringIO()):
                     unittest.TestSuite(map(unittest.defaultTestLoader.loadTestsFromTestCase, cases)).run(result)
