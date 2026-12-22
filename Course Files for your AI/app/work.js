@@ -701,12 +701,46 @@
   }
 
   // ----------------------------------------------------------- answer keys
-  async function keyHtml(it) {
+  // The student's own code. For a lab, only the part the solutions cover, without the instructions.
+  function ownCode(it, files, part) {
+    let code = (files && files[it.file]) || '';
+    if (part) {
+      const from = code.indexOf('# PART ' + part);
+      if (from >= 0) code = code.slice(from).split(/^# ={20,}$/m)[0];
+    }
+    return code.split('\n').filter(l => !/^#/.test(l)).join('\n').trim();
+  }
+
+  // Several working solutions, one at a time, beside the student's own code.
+  function solutionsHtml(it, k, files) {
+    const list = k.solutions || [];
+    if (!list.length) return '';
+    const mine = ownCode(it, files, list[0].part);
+    return '<div class="card solutions"><h2>Different ways to solve it</h2>' +
+      '<p>All of these programs are correct. Compare them with yours: what is the same, and what would you borrow?</p>' +
+      '<div class="tabs" role="tablist" aria-label="Solutions">' + list.map((s, i) => '<button role="tab" data-way="' + i + '" id="way' + i + '" aria-controls="wayp' + i + '" aria-selected="' + !i + '"' + (i ? '' : ' class="on"') + '>' + (i + 1) + '. ' + esc(s.title) + '</button>').join('') + '</div>' +
+      list.map((s, i) => '<div role="tabpanel" class="way" id="wayp' + i + '" aria-labelledby="way' + i + '"' + (i ? ' hidden' : '') + '><div class="doc">' + PU.md.render(s.note, '') + '</div>' +
+        (s.common || s.preview ? '<p>' + (s.common ? '<span class="pill ok">Most common style</span> ' : '') + (s.preview ? '<span class="pill info">Preview: you learn this in Lesson ' + (+s.preview.slice(1)) + '</span>' : '') + '</p>' : '') +
+        '<div class="grid2"><div><h3>Your code</h3><pre tabindex="0"><code>' + esc(mine || '(nothing written yet)') + '</code></pre></div>' +
+        '<div><h3>This solution</h3><pre tabindex="0"><code>' + esc(s.code.trim()) + '</code></pre></div></div></div>').join('') + '</div>';
+  }
+
+  function solutionTabs(root) {
+    const tabs = $$('[data-way]', root);
+    tabs.forEach(b => b.onclick = () => tabs.forEach(t => {
+      t.classList.toggle('on', t === b);
+      t.setAttribute('aria-selected', t === b);
+      $('#wayp' + t.dataset.way, root).hidden = t !== b;
+    }));
+  }
+
+  async function keyHtml(it, files) {
     const k = await PU.keys(it.id);
     if (!k) return '';
-    let html = '<details class="card"><summary><b>🔑 Answer key</b> <span class="muted small">(unlocked because you submitted)</span></summary><div class="doc" style="border:0;padding:8px 0">' +
+    let html = solutionsHtml(it, k, files) + '<details class="card"><summary><b>🔑 Answer key</b> <span class="muted small">(unlocked because you submitted)</span></summary><div class="doc" style="border:0;padding:8px 0">' +
       (k.md ? PU.md.render(k.md, 'instructor/keys/x.md') : '');
-    for (const [name, text] of Object.entries(k.files || {})) html += '<h3>' + esc(name) + '</h3><pre><code>' + esc(text) + '</code></pre>';
+    // A homework with several solutions does not need its single worked copy as well.
+    if (!(k.solutions && it.kind === 'hw')) for (const [name, text] of Object.entries(k.files || {})) html += '<h3>' + esc(name) + '</h3><pre><code>' + esc(text) + '</code></pre>';
     return html + '</div></details>';
   }
 
@@ -1158,7 +1192,8 @@
     }
     if (latest.testOutput) detail += '<details class="card"><summary><b>Your tests</b></summary><pre class="console">' + esc(latest.testOutput) + '</pre></details>';
     $('#detail', view).innerHTML = detail;
-    $('#key', view).innerHTML = await keyHtml(it);
+    $('#key', view).innerHTML = await keyHtml(it, latest.files);
+    solutionTabs(view);
     docLinks(view);
   };
 

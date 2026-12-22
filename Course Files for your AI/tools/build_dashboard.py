@@ -209,6 +209,26 @@ def read_hints():
     return out
 
 
+def read_solutions():
+    """instructor/keys/solutions.md as {item id: [solution]}. The format is at the top of that file."""
+    out = {}
+    for item in re.split(r"(?m)^# (?=[A-Z]+-\d)", text(KEYS / "solutions.md"))[1:]:
+        head, _, body = item.partition("\n")
+        uid, _, part = head.partition(" · Part ")
+        out[uid.strip()] = solutions = []
+        for solution in re.split(r"(?m)^## ", body)[1:]:
+            title, note, code = re.match(r"(.*?)\n(.*?)```python\n(.*?)```", solution, re.S).groups()
+            labels = re.match(r"Labels: (.*)\n", note)
+            entry = dict(title=title.strip(), note=note[labels.end() if labels else 0:].strip(), code=code)
+            if part:
+                entry["part"] = int(part)
+            for label in labels[1].split(", ") if labels else []:
+                name, _, lesson = label.partition(" ")
+                entry[name] = lesson or True
+            solutions.append(entry)
+    return out
+
+
 def build():
     rows = read_schedule()
     items = [dict(WARM_UP)]
@@ -293,6 +313,9 @@ def build():
         if work["id"] == "FINAL":
             item["after"] = "CAPSTONE"
         items.append(item)
+
+    for uid, solutions in read_solutions().items():
+        keys[uid]["solutions"] = solutions
 
     practice = []
     for stage in range(1, 6):
