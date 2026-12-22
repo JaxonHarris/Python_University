@@ -32,7 +32,7 @@ import build_dashboard
 
 LAST_LESSON = 147
 # Explained in a starter or its hints, before the lesson that uses it.
-EXPLAINED = {'HW-002': {'round()'}, 'HW-003': {'Subscript'}}
+EXPLAINED = {'HW-002': {'round()'}, 'HW-003': {'Subscript'}, 'HW-042': {'object(return_value=)'}}
 
 ROSTER = 'meter 6, sector 4, online\npump 9, sector 1, offline\ngate 2, sector 4, online\n'
 # Homework that prints its answers: what is typed or read, and the last lines it must print.
@@ -88,6 +88,11 @@ FILES = {
                 ROSTER.replace('pump 9', 'OFFLINE: pump 9')+'total offline: 1\n'}),
                ({'roster.txt': ROSTER.replace('offline', 'online')}, {'roster.txt': ROSTER.replace('offline', 'online'),
                 'roster_report.txt': ROSTER.replace('offline', 'online')+'total offline: 0\n'})],
+}
+# Homework that asks for tests only: mistakes in the given code that the tests must find.
+MISTAKES = {
+    'HW-042': [('return "unknown"', 'return "full"'), ('except TimeoutError', 'except Exception'), ('else "full"', 'else "space"'),
+               ('source.read(code)', 'source.read("Hill")'), ('free = source.read(code)', 'free = source.read(code) + source.read(code)')],
 }
 
 
@@ -164,8 +169,8 @@ def ideas(tree):
                 found.add('.'+node.attr)
         if isinstance(node, ast.Call) and node.keywords:
             name = getattr(node.func, 'id', getattr(node.func, 'attr', '')).replace('sorted', 'sort')
-            if name == 'dict':
-                found.add('dict(name=)')
+            if name in ('dict', 'subTest'):
+                found.add(name+'(name=)')
             elif name not in own and not name[:1].isupper():
                 found |= {'%s(%s=)' % (name, word.arg) for word in node.keywords if word.arg}
         if isinstance(node, ast.Import):
@@ -289,6 +294,14 @@ def is_case(value):
     return isinstance(value, type) and issubclass(value, unittest.TestCase)
 
 
+def run_cases(space):
+    result = unittest.TestResult()
+    cases = {value for value in space.values() if is_case(value)}
+    with redirect_stdout(io.StringIO()):
+        unittest.TestSuite(map(unittest.defaultTestLoader.loadTestsFromTestCase, cases)).run(result)
+    return result
+
+
 def results(code, setup, calls):
     """What each call returns (or the kind of error) and prints."""
     space = load(code)
@@ -390,19 +403,26 @@ class Solutions(unittest.TestCase):
                 if not tests:
                     continue
                 space = load(put_into(item['files'][item['file']], solution['code']))
-                for name in [name for name, value in space.items() if is_case(value)]:
+                for name in [name for name, value in space.items() if is_case(value) and name not in definitions(solution['code'])]:
                     del space[name]
                 for node in ast.parse(tests).body:
                     names = [getattr(node, 'name', None)]+[getattr(t, 'id', None) for t in getattr(node, 'targets', [])]
                     known = 'Test' not in str(names[0]) and any(name in space for name in names)
                     if not known and not isinstance(node, (ast.If, ast.Expr)):
                         exec(compile(ast.Module([node], []), uid, 'exec'), space)
-                cases = {value for value in space.values() if is_case(value)}
-                result = unittest.TestResult()
-                with redirect_stdout(io.StringIO()):
-                    unittest.TestSuite(map(unittest.defaultTestLoader.loadTestsFromTestCase, cases)).run(result)
+                result = run_cases(space)
                 self.assertGreater(result.testsRun, 0)
                 self.assertEqual([text for _, text in result.failures+result.errors], [])
+
+    def test_written_tests_find_mistakes(self):
+        for uid, solution in self.each('HW'):
+            self.assertEqual('TestCase' in solution['code'], uid in MISTAKES, uid)
+            for old, new in MISTAKES.get(uid, []):
+                with self.subTest(item=uid, solution=solution['title'], mistake=new):
+                    program = put_into(self.items[uid]['files'][self.items[uid]['file']], solution['code'])
+                    self.assertTrue(run_cases(load(program)).wasSuccessful())
+                    self.assertIn(old, program)
+                    self.assertFalse(run_cases(load(program.replace(old, new))).wasSuccessful())
 
     def test_labs_pass_their_checker(self):
         for uid, solution in self.each('LAB'):
