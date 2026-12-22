@@ -125,6 +125,26 @@ def summarize(path, branch):
                 selected += 1
                 total += count
     return selected, total, filtered, rejected
+
+
+def main(argv):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("filename")
+    parser.add_argument("--branch")
+    args = parser.parse_args(argv)
+    branch = args.branch
+    if branch is not None:
+        branch = branch.strip()
+        if not branch:
+            parser.error("blank branch")
+    try:
+        selected, total, filtered, rejected = summarize(Path(args.filename), branch)
+    except FileNotFoundError:
+        parser.error("missing input")
+    except ValueError:
+        parser.error("invalid header")
+    else:
+        print(selected, total, filtered, rejected)
 ```
 ## Collect the good rows, then count
 `read_count` answers one question: is this row good, and what is its number? The loop keeps the good rows in a list. After that, the selected rows are a comprehension, and the other numbers follow from the lengths of the lists.
@@ -160,6 +180,26 @@ def summarize(path, branch):
     for count in counts:
         total += count
     return len(counts), total, len(good) - len(counts), len(rows) - len(good)
+
+
+def main(argv):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("filename")
+    parser.add_argument("--branch")
+    args = parser.parse_args(argv)
+    if args.branch is None:
+        branch = None
+    else:
+        branch = args.branch.strip()
+        if branch == "":
+            parser.error("the branch name is blank")
+    try:
+        numbers = summarize(Path(args.filename), branch)
+    except FileNotFoundError:
+        parser.error("there is no such file")
+    except ValueError:
+        parser.error("the header must be branch,count")
+    print(" ".join([str(number) for number in numbers]))
 ```
 ## Raise one error for every kind of bad row
 Inside `try`, each problem raises a `ValueError`: the wrong number of fields, a blank name or a negative count. `int()` does the same for text that is not a number. One `except` then counts them all, and the `else` part handles the good rows.
@@ -187,4 +227,27 @@ def summarize(path, branch):
                 else:
                     filtered += 1
     return selected, total, filtered, rejected
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description="Count the deliveries of one branch")
+    parser.add_argument("filename")
+    parser.add_argument("--branch")
+    args = parser.parse_args(argv)
+    branch = args.branch
+    if branch is not None and not branch.strip():
+        parser.error("blank branch")
+    if branch is not None:
+        branch = branch.strip()
+
+    problem = ""
+    try:
+        selected, total, filtered, rejected = summarize(Path(args.filename), branch)
+    except FileNotFoundError:
+        problem = "missing input"
+    except ValueError:
+        problem = "invalid header"
+    if problem:
+        parser.error(problem)
+    print(selected, total, filtered, rejected)
 ```

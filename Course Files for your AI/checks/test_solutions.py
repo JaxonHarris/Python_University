@@ -357,6 +357,14 @@ class Solutions(unittest.TestCase):
                     key = reference_code(uid, self.items[uid]['pack'])
                     self.assertEqual(results(solution['code'], setup, calls), results(key, setup, calls))
 
+    def test_every_part_is_there(self):
+        for uid, solution in self.each():
+            with self.subTest(item=uid, solution=solution['title']):
+                starter = self.items[uid]['files'][self.items[uid]['file']]
+                asked = {name for name, node in definitions(starter).items()
+                         if 'TODO' in ast.get_source_segment(starter, node) and 'Test' not in name}
+                self.assertLessEqual(asked, set(definitions(solution['code'])))
+
     def test_homework_passes_the_hidden_tests(self):
         for uid, solution in self.each('HW'):
             with self.subTest(item=uid, solution=solution['title']):
@@ -365,21 +373,17 @@ class Solutions(unittest.TestCase):
                 self.assertTrue(tests or uid in PRINTS or uid in CALLS, 'nothing checks this homework')
                 if not tests:
                     continue
-                asked = set(definitions(item['files'][item['file']])) & set(definitions(tests))
-                asked = {name for name in asked if 'Test' not in name}
-                self.assertLessEqual(asked, set(definitions(solution['code'])), 'a part of the homework is missing')
-                space = {'__name__': 'homework'}
+                space = load(item['files'][item['file']])
                 exec(compile(solution['code'], uid, 'exec'), space)
                 for node in ast.parse(tests).body:
                     names = [getattr(node, 'name', None)]+[getattr(t, 'id', None) for t in getattr(node, 'targets', [])]
-                    if isinstance(node, (ast.Import, ast.ImportFrom)) or not any(name in space for name in names):
-                        if not isinstance(node, (ast.If, ast.Expr)):
-                            exec(compile(ast.Module([node], []), uid, 'exec'), space)
-                suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case) for case in list(space.values())
-                                           if isinstance(case, type) and issubclass(case, unittest.TestCase))
+                    known = 'Test' not in str(names[0]) and any(name in space for name in names)
+                    if not known and not isinstance(node, (ast.If, ast.Expr)):
+                        exec(compile(ast.Module([node], []), uid, 'exec'), space)
+                cases = {case for case in space.values() if isinstance(case, type) and issubclass(case, unittest.TestCase)}
                 result = unittest.TestResult()
                 with redirect_stdout(io.StringIO()):
-                    suite.run(result)
+                    unittest.TestSuite(map(unittest.defaultTestLoader.loadTestsFromTestCase, cases)).run(result)
                 self.assertGreater(result.testsRun, 0)
                 self.assertEqual([text for _, text in result.failures+result.errors], [])
 
