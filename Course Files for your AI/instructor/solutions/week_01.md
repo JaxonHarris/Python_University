@@ -196,7 +196,7 @@ else:
         print(str(result) + " " + choice)
 ```
 ## Print inside each branch
-Here each branch does its own math and prints its own line, so there is no `result` variable. It also uses `1.8`, which is the same as 9 / 5. The cost is three `print` lines: to change how the answer looks, you would have to edit all three.
+Here each branch does its own math and prints its own line, so there is no `result` variable. It also uses `1.8`, which is the same as 9 / 5. A reading of 37 then shows `98.60000000000001`, a tiny rounding difference that is normal. The cost of this version is three `print` lines: to change how the answer looks, you would have to edit all three.
 ```python
 choice = input("Output unit (c, k or f): ")
 if choice not in ("c", "k", "f"):

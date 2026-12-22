@@ -17,8 +17,10 @@ A short note: what is different here, and when is it a good choice?
   A fourth one may go further. Its label is `preview L043`: the lesson that teaches the new idea.
 - One solution carries the label `common`: the style most Python programmers would write.
 - A solution holds the code that can differ: functions, classes or a whole short program. It leaves
-  out the student's own tests, printed evidence and written answers.
-- A lab without functions names the parts the code belongs to: `# LAB-02 · Parts 2-3`.
+  out the student's own tests, printed evidence and written answers. HW-042 is the exception,
+  because the tests are the task there.
+- In the first labs the code is a program, so the heading names the parts it belongs to:
+  `# LAB-02 · Parts 2-3`.
 
 `checks/test_solutions.py` runs every solution through the same checks as a student's submission,
 and compares its Python with what the lessons have taught so far. After a change, run it and

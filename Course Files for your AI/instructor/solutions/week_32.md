@@ -45,7 +45,8 @@ def slots(record):
     version = read_count(record, "version")
     if version not in READERS:
         raise ValueError(f"unsupported version: {version}")
-    return READERS[version](record)
+    read_slots = READERS[version]
+    return read_slots(record)
 ```
 ## Describe the versions in a table
 The table says which fields each version needs and how small they may be. The loop checks them and multiplies them, for any version. This works because both versions are products: version 1 has only one factor. A version with a sum in it would not fit into this table.

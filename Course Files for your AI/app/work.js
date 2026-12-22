@@ -757,9 +757,11 @@
   }
 
   // Code with long lines wrapped. The rest of a wrapped line hangs to the right of where it started.
+  // A line never wraps right after its indentation, and a very long word may wrap after ( [ { , or a dot.
   const codeHtml = code => '<pre tabindex="0"><code>' + code.split('\n').map(l => {
-    const indent = /^ */.exec(l)[0].length + 4;
-    return '<span style="padding-left:' + indent + 'ch;text-indent:-' + indent + 'ch">' + esc(l) + '\n</span>';
+    const indent = /^ */.exec(l)[0], pad = indent.length + 4;
+    return '<span style="padding-left:' + pad + 'ch;text-indent:-' + pad + 'ch"><span>' + indent + '</span>' +
+      esc(l.slice(indent.length)).replace(/\S{20,}/g, w => w.replace(/[([{,.]/g, '$&<wbr>')) + '\n</span>';
   }).join('') + '</code></pre>';
 
   // Several working solutions, one at a time, beside the student's own code.

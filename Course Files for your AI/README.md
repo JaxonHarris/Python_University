@@ -35,7 +35,7 @@ python3 lessons/week_01/check_lab_week_01.py
 | `lessons/` | Lesson pages, homework, labs and checkers, quizzes, flashcards, stage projects and exams |
 | `lessons/src/` | Lesson, quiz, exam and drill sources the pages are built from |
 | `calendar/` | Class, homework, lab and quiz dates (CSV and ICS) |
-| `instructor/` | **Answer keys and worked solutions**: weekly keys, worked labs with their companion files, stage project keys, exam and drill keys |
+| `instructor/` | **Answer keys and worked solutions**: weekly keys, three different solutions for every homework and lab (`solutions/`), worked labs with their companion files, stage project keys, exam and drill keys |
 | `tools/` | Build scripts (calendar, lesson rendering, course home, release ZIPs) |
 | `checks/` | Automated tests for the whole course |
 

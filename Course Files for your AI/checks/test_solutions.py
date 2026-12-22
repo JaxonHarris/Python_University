@@ -318,6 +318,7 @@ def results(code, setup, calls):
     return seen
 
 
+@unittest.skipUnless((ROOT/'instructor').is_dir(), 'answer keys are not in this copy of the course')
 class Solutions(unittest.TestCase):
     only = None
 
@@ -329,10 +330,12 @@ class Solutions(unittest.TestCase):
     def each(self, kind=''):
         return [(uid, solution) for uid, solutions in self.solutions.items() for solution in solutions if uid.startswith(kind)]
 
+    def test_every_homework_and_lab_has_solutions(self):
+        self.assertEqual(set(self.solutions), self.only or set(self.items))
+
     def test_three_solutions_and_perhaps_a_preview(self):
         for uid, solutions in self.solutions.items():
             with self.subTest(item=uid):
-                self.assertIn(uid, self.items)
                 previews = [s for s in solutions if 'preview' in s]
                 self.assertEqual(len(solutions)-len(previews), 3)
                 self.assertLessEqual(len(previews), 1)
