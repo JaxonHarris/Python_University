@@ -16,6 +16,8 @@ Python University takes you from your first line of Python to professional syste
 - **Your dates** depend on the start date and study days you choose at setup. The dashboard shows them on
   Today and Schedule, and moves them up when you work ahead.
 - **Order matters.** Lessons and homework open one at a time, because each builds on the one before.
+- **Know some Python already?** You can [start later](START_HERE.md) in the course. A placement test finds
+  your place, and the packs before it are left out of your grade.
 - **Mastery** follows the [course policies](POLICIES.md). Review weak skills before you move on.
 
 ## Certification track (Python Institute, general-purpose)
@@ -28,6 +30,8 @@ Python University takes you from your first line of Python to professional syste
 | [PCPP2 — Certified Professional Python Programmer, Systems Engineering](https://pythoninstitute.org/pcpp2) | **PCPP2-32-202** (31 objectives, 8 sections, [blueprint v2.3](https://pythoninstitute.org/pcpp2-exam-syllabus), 50 questions, 90 minutes, 72% passing) | **Active small-market trial** via TestNow as listed Dec 17, 2026. No formal prerequisite. PCPP1-level knowledge recommended. | Confirm trial access and version at the exam milestone. |
 
 Follow the [general-purpose track](https://pythoninstitute.org/certification-tracks) in the order shown. Recheck the current version and availability before each external milestone. Enrollment and voucher purchases are outside this course.
+
+For each exam the dashboard schedules workshops, a review session, a timed practice exam (Form A) and a step to book the real one, with a week off afterward if you want it. The real exams are optional. You can leave these steps out when you set up the course.
 
 ## Stage map
 
@@ -42,7 +46,7 @@ Follow the [general-purpose track](https://pythoninstitute.org/certification-tra
 
 ### Plan your study time
 
-Allow about 3¾–4½ hours per typical pack for three lessons, reading, homework, lab and quiz. Budget extra time for review. The table lists additional work outside those packs. Workshop totals exclude optional drills. Midterms take 60–85 minutes and the final 95. The exact limit shows before you start. Take the three practice forms on separate days.
+Allow about 3¾–4½ hours per typical pack for three lessons, reading, homework, lab and quiz. Budget extra time for review. The table lists additional work outside those packs. Workshop totals exclude optional drills. Midterms take 60–85 minutes and the final 95. The exact limit shows before you start. The dashboard schedules one practice form for each exam. Take the other two on separate days.
 
 | Stage | Entry skills | Workshop or bridge time | Project time | Timed work outside packs |
 |---|---|---|---|---|
@@ -81,9 +85,9 @@ After the Pack 2 lab and quiz, take the [Stage 1 cumulative midterm](lessons/sta
 computes workload summaries, and writes a formatted report for a fictional department chair.
 This is the first portfolio piece and the template for all later projects.
 
-After the report and short practice assessment, complete the [ten garden desk workshops](lessons/stage_01/garden.md). Allow five flexible hours to cover the 35 PCEP objectives, including exceptions, CSV, math and pseudorandom draws.
+After the report come the [ten garden desk workshops](lessons/stage_01/garden.md), 30 minutes each. They cover the 35 PCEP objectives, including the ones the lessons have not reached yet: exceptions, CSV, math and pseudorandom draws.
 
-Reserve 50 minutes on each of three study days for [PCEP forms A, B and C](lessons/stage_01/exam.md). Each has 35 questions. Aim for at least 32 correct on each.
+Then come a review session, the first of three [PCEP practice exams](lessons/stage_01/exam.md) and the step to book the real one. Each practice exam has 35 questions in 50 minutes. Take Forms B and C on other days and aim for at least 32 correct on each.
 
 ## Stage 2 — Core Python
 
@@ -124,7 +128,7 @@ L037–L039 and HW-016.
 
 [Stage 2 cumulative midterm](lessons/stage_02/midterm.html) covers Packs 1–10. Take it after the Pack 10 quiz. It is timed and closed-book.
 
-[Eight supplemental workshops](lessons/stage_02/README.md) follow Pack 13. Allow four hours of independent study before the Stage 2 exam.
+[Eight workshops](lessons/stage_02/README.md), 30 minutes each, follow Pack 13. The inventory project and the PCAP steps come after them.
 
 The [Stage 2 verification guide](lessons/stage_02/verification.md) links 42 applied checks to the 201 PCAP subpoints. Choose one check at a time for targeted practice.
 

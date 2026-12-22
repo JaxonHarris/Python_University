@@ -1,6 +1,6 @@
 # Stage 4 · Systems engineering workshops
 
-Work through each workshop after the named lessons. They are not graded. Split them across study sessions. Click **Try this code** under an example to run and change it, and keep your predictions, evidence and revised decisions so you can compare them. Use only synthetic inputs.
+These ten workshops run between the lessons of Packs 22 to 30. They teach much of what the PCPP2 exam asks and are not graded. Your schedule gives each one two study periods. Each workshop opens in order on **Today**. When you have tried its tasks, click **Finish workshop** to see the answer notes. Click **Try this code** under an example to run and change it, and keep your predictions, evidence and revised decisions so you can compare them. Use only synthetic inputs.
 
 | Workshop | After | Time | Question |
 |---|---|---|---|
@@ -27,12 +27,8 @@ Build the [Meridian archive pipeline](project.md) after all ten workshops and th
 
 Use the [100 open-book exercises](drills.html) for targeted practice. Choose a workshop topic or match a missed timed item to the same numbered pair. Keep the second prompt for a later study day.
 
-Use the [weather station guide](verification.md) for 62 demonstrations covering the 105 numbered parts of the systems engineering blueprint. Use the task IDs when requesting feedback.
+Use the [weather station guide](verification.md) for 62 demonstrations covering the 105 numbered parts of the systems engineering blueprint.
 
 ## Practice exams
 
-Use the [systems engineering practice guide](exam.md) after the portfolio. Allow 90 minutes per closed-book form.
-
-## Internal exam if trial access is unavailable
-
-After the portfolio and practice review, use [S4-F1](internal.html) if you cannot access the external PCPP2 trial. Reserve 90 uninterrupted minutes on a study day. Work alone, closed-book, on 16 written cases. Submit the entire saved response sheet for manual review. Each case earns five points. Record this course assessment separately from the three readiness forms. It does not confer a certification.
+After the project come a review session, a [timed practice exam](exam.md) and the real exam, if you want to take it. If you cannot book PCPP2, take the course's [internal professional exam](internal.html) instead.

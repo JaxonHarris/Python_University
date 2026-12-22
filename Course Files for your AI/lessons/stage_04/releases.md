@@ -1,10 +1,10 @@
 # W2 · Which build did we approve?
 
-After [L069](../week_23/class_069.html) · Objectives 1.3 and 1.4 · 90 minutes · Python 3.9+ or paper
+After [L069](../week_23/class_069.html) · Objectives 1.3 and 1.4 · 90 minutes
 
 Meridian wants an internal preview of a branch notice formatter. A public release needs a separate decision. Can you trace a single file from its source to its intended destination?
 
-Work offline. All files, digests and approvals below are fictional. Keep build, signing and publishing commands on paper. Only the Python demonstration runs. It uses in-memory records. Save your notes for review.
+Work offline. All files, digests and approvals below are fictional. Keep build, signing and publishing commands on paper. Only the Python demonstration runs. It uses in-memory records. Keep your notes.
 
 ## 1 · Draw the build boundary (20 minutes)
 
@@ -110,7 +110,7 @@ Sketch a pipeline with these checkpoints. No real account, key, build or upload 
 | wheel | W4 | W4 | W4 | notice/release | N6 | preview |
 | wheel | W5 | W5 | W5 | notice/release | N7 | pypi |
 
-Meridian releases the pair together. Submit your revised TOML, artifact findings, three gate predictions and a five-row decision record. End with one sentence stating whether the pair may ship and what would change your decision.
+Meridian releases the pair together. Write your revised TOML, artifact findings, three gate predictions and a five-row decision record. End with one sentence stating whether the pair may ship and what would change your decision. Then compare with the answer notes.
 
 ### References
 

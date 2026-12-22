@@ -37,12 +37,46 @@ nothing.
 They are timed and closed-book, and you get one try. The time limit shows before you start. If time
 runs out, your answers are submitted for you. Afterward you see your score and the answer key.
 
+## Where you begin
+
+New to Python? Begin with Lesson 1. If you know some Python already, you can start later:
+
+| What you know | Start with |
+|---|---|
+| The topics of the PCEP exam | Pack 5 |
+| The topics of the PCAP exam | Pack 14 |
+| The topics of the PCPP1 exam | Pack 22 |
+| The topics of the PCPP2 exam | Pack 31 |
+
+Not sure? Take the **placement test**. Each level has 15 questions and up to 30 minutes. It is not
+graded. Afterward the dashboard suggests a place to begin.
+
+You choose this when you set up the course. To change it later, open **Settings** and click **Find your
+starting point**. The packs before your start show as **Skipped**. You can still open them, and only work
+you submit there counts toward your grade.
+
 ## The order
 
 Lessons and homework open one at a time, because each builds on the one before. A lock 🔒 marks what
 is not open yet. Click it to see what comes first. A pack's lab opens after its last lesson, and its
 quiz opens after the lab. A new pack can begin before you finish the last pack's lab, but a midterm
 or project waits until every lab and quiz before it is done.
+
+## The Python exams
+
+The course gets you ready for four official exams of the Python Institute: PCEP, PCAP, PCPP1 and
+PCPP2. When you reach one, these steps open in order:
+
+1. **Workshops** teach what the exam asks beyond the lessons. Write your answers at the bottom and
+   click **Finish workshop** to see the answer notes.
+2. **Review session.** Your weak spots, ten mixed exercises and the flashcards.
+3. **Practice exam.** As many questions and as much time as the real one. Afterward you see your
+   score for each section and what to review. Two more practice exams open too.
+4. **The real exam.** Whether your practice scores say you are ready, and how to book it. Save your
+   exam date and Today reminds you. You can also take a week off after it.
+
+The real exams are optional and cost extra. To skip these steps, leave the exams out when you set up
+the course, or later in **Settings**.
 
 ## Your dates
 
@@ -57,14 +91,14 @@ works out every date from them.
 
 ## Extra practice
 
-**Practice** in the menu has flashcards for every pack, practice banks, workshops, practice exams, a
-few projects that are just for fun, and an empty practice pad. None of it is graded. **Daily review**
-brings back questions you missed.
+**Practice** in the menu has flashcards for every pack, practice banks with answers, more practice
+exams, a few projects that are just for fun, and an empty practice pad. None of it counts toward your
+grade. **Daily review** brings back questions you missed.
 
 ## What saves where
 
-Your progress saves by itself in Chrome. Once your course folder is connected, your submissions and
-exit tickets are also saved in `Course Files for your AI/submissions`, and a copy of your progress in
+Your progress saves by itself in Chrome. Once your course folder is connected, your submissions, exit
+tickets and workshop answers are also saved in `Course Files for your AI/submissions`, and a copy of your progress in
 `Course Files for your AI/progress`.
 
 ## Good to know

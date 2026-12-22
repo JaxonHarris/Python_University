@@ -76,11 +76,18 @@ the original due date.
 - Today and Grades list any work below 85%, with the lessons to go back to. Review them, try fresh
   exercises, then resubmit the homework or lab. For a quiz or exam, use the practice bank.
 - All your attempts are kept.
+- If you start later in the course, the packs before that are skipped and left out of your grade. If you
+  submit work from a skipped pack anyway, it counts like any other work.
 
 ## Ready for a certification exam
 
 The course's target is **90% on three different timed practice exams**. It is our target, not an
 official passing score, and it does not replace the real exam.
+
+Before each of the four Python exams, the dashboard schedules workshops, a review session, a practice
+exam and a step to book the real one. A practice exam has the time and number of questions of the
+real exam. You can take it again, and it does not count toward your course grade. The real exam is
+optional. After it you can take a week off. You can leave all these steps out in **Settings**.
 
 ## Changing your dates
 
@@ -90,6 +97,8 @@ official passing score, and it does not replace the real exam.
   course is paused. When you resume, your remaining dates start from that day.
 - **A trip you know about?** Add a break or a day off under **Settings**, in the schedule options.
 - **Not started yet?** Use **Move start date** on the Schedule page.
+- **Too easy or too hard?** Click **Find your starting point** in **Settings**, take the placement test if you
+  like, and choose another place in the course. What you have finished stays finished.
 - **Want to see a lesson again?** Open any finished lesson whenever you like.
 
 The dashboard shows your dates on Today and Schedule. It does not send reminders.

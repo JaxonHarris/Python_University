@@ -1,6 +1,6 @@
 # W10 · Where did the request ID go?
 
-After [L090](../week_30/class_090.html) · Objectives 8.1–8.5 · 110 flexible minutes · CPython 3.12 or paper
+After [L090](../week_30/class_090.html) · Objectives 8.1–8.5 · 110 flexible minutes · CPython 3.12
 
 Two Meridian branches ask for shelf availability. A background lookup has no parent span, and the service logs more data than the team can afford to index. Follow a synthetic request from validation through its response. Then decide what evidence to keep.
 
@@ -160,6 +160,6 @@ One worker handles 200 requests per second. Each request emits four log records 
 2. Every request produces one required outcome record and three optional debug records. Estimate indexed bytes per minute if all outcomes and an average of 10% of debug records are kept. Where must filtering occur to save formatting work? Discuss an eager f-string, delayed logging arguments and an expensive function called to build an argument.
 3. Design a response to saturation that protects required evidence. State who notices dropped optional messages, how you limit indexing cost and when you would temporarily increase trace sampling. Distinguish sampling traces from retaining required logs.
 
-Submit your gateway calculation, route table, middleware failure test, thread and task predictions, trace diagram and budget. Finish with one recommendation for a service that spends most of its time waiting for an asynchronous catalog.
+Put together your gateway calculation, route table, middleware failure test, thread and task predictions, trace diagram and budget. Finish with one recommendation for a service that spends most of its time waiting for an asynchronous catalog. Then compare with the answer notes.
 
 Use the [Pack 30 reference shelf](../week_30/README.md), [Pydantic field constraints](https://docs.pydantic.dev/latest/concepts/fields/) and [OpenTelemetry propagation](https://opentelemetry.io/docs/languages/python/propagation/). Return to the [workshops](README.md).

@@ -158,6 +158,6 @@ Which path deserves attention for temporary allocations? Which would you inspect
 
 A separate job initializes `batches = {"red": [], "blue": []}`. On retry it executes `batches["blue"] = batches["red"]` and then appends to blue. Red changes silently. The report builder also recomputes an unchanged subtotal for every row.
 
-Submit a corrected initialization for the first case and a retry fix for the second. Assume retry should start blue with an independent snapshot of red’s integer values. Include your logpoint predictions, one conditional stop, a before-and-after assertion for each case, the CPU calculation and a retention experiment. Explain what would invalidate your optimization.
+Write a corrected initialization for the first case and a retry fix for the second. Assume retry should start blue with an independent snapshot of red’s integer values. Include your logpoint predictions, one conditional stop, a before-and-after assertion for each case, the CPU calculation and a retention experiment. Explain what would invalidate your optimization. Then compare with the answer notes.
 
 See the [Pack 24 readings](../week_24/README.md), [trace hooks](https://docs.python.org/3.12/library/sys.html#sys.settrace) and [task stacks](https://docs.python.org/3.12/library/asyncio-task.html#asyncio.Task.get_stack). Return to the [workshops](README.md).

@@ -17,45 +17,14 @@ import re
 import zlib
 from pathlib import Path
 
+import drills
 from course_calendar import ROOT, read_schedule
 from packs import PACKS
+from stage_work import EXAMS, GUIDES, PLACEMENT, STAGE_WORK
 
 APP = ROOT / "app"
 LESSONS = ROOT / "lessons"
 KEYS = ROOT / "instructor" / "keys"
-
-# Stage work that is not in the calendar. "after" names the pack whose lab and
-# quiz must come first; "periods" is how many study-day class slots it takes.
-STAGE_WORK = [
-    dict(id="S1-M1", kind="midterm", after=2, periods=1, minutes=45, stage=1),
-    dict(id="PROJ-1", kind="project", after=4, periods=2, stage=1, folder="stage_01",
-         files=["workload.py"], key=["stage_01_keys.md"],
-         title="Stage 1 project · The chair's workload report"),
-    dict(id="S2-M1", kind="midterm", after=10, periods=1, minutes=45, stage=2),
-    dict(id="PROJ-2", kind="project", after=13, periods=4, stage=2, folder="stage_02",
-         files=["meridian_lib.py", "test_meridian_lib.py", "inventory.csv"],
-         key=["stage_02_project.md", "stage_02_inventory.py"],
-         title="Stage 2 project · Meridian Library inventory"),
-    dict(id="S3-M1", kind="midterm", after=17, periods=1, minutes=45, stage=3),
-    dict(id="PROJ-3", kind="project", after=21, periods=5, stage=3, folder="stage_03",
-         files=["circulation.py", "test_circulation.py"],
-         key=["stage_03_project.md", "stage_03_circulation.py", "stage_03_cases.py"],
-         title="Stage 3 project · Secure internal circulation service"),
-    dict(id="S4-M1", kind="midterm", after=26, periods=1, minutes=45, stage=4),
-    dict(id="PROJ-4", kind="project", after=30, periods=6, stage=4, folder="stage_04",
-         files=["pipeline.py", "test_pipeline.py"],
-         key=["stage_04_project.md", "stage_04_pipeline.py", "stage_04_cases.py"],
-         title="Stage 4 project · Meridian archive pipeline",
-         limits="This project starts several Python processes. The dashboard's built-in Python "
-                "cannot start processes, so write and submit it here and your AI runs the full tests "
-                "when it grades."),
-    dict(id="S5-M1", kind="midterm", after=40, periods=1, minutes=45, stage=5),
-    dict(id="CAPSTONE", kind="capstone", after=49, periods=8, stage=5, folder="stage_05",
-         files=["governance.py", "test_governance.py"],
-         key=["stage_05_project.md", "stage_05_governance.py", "stage_05_cases.py"],
-         title="Stage 5 capstone · Meridian AI governance review"),
-    dict(id="FINAL", kind="final", source="S5-F1", after=49, periods=3, minutes=90, stage=5),
-]
 
 # The warm-up before Lesson 1. It has no calendar row either.
 WARM_UP = dict(id="L000", kind="class", n=0, title="Your first Python program", pack=1,
@@ -230,6 +199,81 @@ def read_solutions():
     return out
 
 
+def workshop_notes(stage, number):
+    """The answer notes of one workshop, without its title."""
+    if stage <= 2:
+        name = {1: "garden.md", 2: "stage_02_workshops.md"}[stage]
+        notes = next(part for part in sections(text(KEYS / name)) if part.startswith("## W%d ·" % number))
+    else:
+        notes = text(KEYS / ("s%d_w%d.md" % (stage, number)))
+    return notes.split("\n", 1)[1].strip() + "\n"
+
+
+def stage_item(work, pack):
+    """The dashboard item for one row of STAGE_WORK, and its answer key."""
+    folder = LESSONS / ("stage_%02d" % work["stage"])
+    item = {name: work[name] for name in ("id", "kind", "stage", "after", "periods", "title", "minutes", "cert",
+                                          "form", "number", "extra", "needed") if work.get(name)}
+    item["pack"] = pack
+    kind = work["kind"]
+    if kind in ("midterm", "final", "certpractice"):
+        paper = json.loads(text(LESSONS / "src" / (work.get("source", work["id"]) + ".json")))
+        official = work.get("minutes", paper["minutes"])
+        item.update(title=paper["title"], exam=dict(questions=paper["questions"]), minutes=official, officialMinutes=official,
+                    folder="final" if kind == "final" else work["id"].lower().replace("-", "_"))
+        if kind == "certpractice":
+            # The same time as the real exam, so it is good practice for it.
+            item.update(title=work.get("title") or "%s practice exam · Form %s" % (work["cert"], work["form"]),
+                        page=rel(folder / (item["folder"] + ".html" if work.get("form") else "internal.html")))
+        else:
+            item["exam"]["scope"] = paper["scope"]
+            item["minutes"] = time_limit(official, paper["questions"])
+        return item, dict(md=for_student(text(KEYS / (work.get("source", work["id"]) + ".md"))), files={})
+    if kind == "workshop":
+        item["doc"] = rel(folder / work["doc"])
+        item["title"] = re.sub(r"^# W(?:orkshop )?(?=\d+ · )", "Workshop ", text(folder / work["doc"]).splitlines()[0])
+        return item, dict(md=workshop_notes(work["stage"], work["number"]), files={})
+    if kind in ("project", "capstone"):
+        item.update(doc=rel(folder / "project.md"), files={name: text(folder / name) for name in work["files"]},
+                    folder="capstone" if kind == "capstone" else "project_stage_%d" % work["stage"],
+                    minutes=60 * work["periods"], limits=work.get("limits", ""))
+        md = "".join(for_student(text(KEYS / name)) + "\n" for name in work["key"] if name.endswith(".md"))
+        return item, dict(md=md, files={name: text(KEYS / name) for name in work["key"] if not name.endswith(".md")})
+    return item, None
+
+
+def placement(stage, form, key):
+    """One level of the placement test: questions spread evenly over a practice exam, and their part of its key."""
+    paper, count = form["exam"]["questions"], PLACEMENT["questions"]
+    questions = [paper[(2 * n + 1) * len(paper) // (2 * count)] for n in range(count)]
+    parts = re.split(r"(?m)^(?=### )", key["md"])
+    md = "".join(part for part in parts if any(part.startswith("### %s " % q["id"]) for q in questions))
+    return dict(id="PLACE-%d" % stage, kind="placement", stage=stage, pack=EXAMS[stage]["packs"][0], extra=True, exam=dict(questions=questions),
+                title="Placement test · Level %d (%s)" % (stage, EXAMS[stage]["code"]), minutes=PLACEMENT["minutes"], passing=PLACEMENT["passing"],
+                folder="placement_%d" % stage), dict(md=md, files={})
+
+
+def exam_sections(guide):
+    """The table in a practice exam guide: which questions belong to which section, and what to review."""
+    rows = re.findall(r"(?m)^\| (\d+)–(\d+) \| ([^|]+) \|(?: ([\d.]+%) \|)? (.+) \|$", text(guide))
+    return [dict(first=int(first), last=int(last), name=name.strip(), weight=weight,
+                 review=[dict(text=label, path=rel((guide.parent / path).resolve())) for label, path in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", links)])
+            for first, last, name, weight, links in rows]
+
+
+def practice_bank(stage):
+    """The exercises of a stage's practice bank, one row for each part, and their answers."""
+    names = drills.STAGE_SECTIONS[stage]
+    answers = {uid: answer.strip() for uid, answer in
+               re.findall(r"(?ms)^\*\*(D\d-\d+[ab])\*\* (.*?)(?=^\*\*D\d|^## |\Z)", text(KEYS / ("drills_%02d.md" % stage)))}
+    exercises = [dict(id=row["id"] + part, title=row["title"], section=int(row["objective"][0]) - 1, text=row[part],
+                      item=row["ref"] if row["ref"].startswith("L") else "S%d-%s" % (stage, row["ref"]))
+                 for row in drills.read(stage) for part in "ab"]
+    if {e["id"] for e in exercises} != set(answers):
+        raise ValueError("drills_%02d: exercises and answers do not match" % stage)
+    return dict(sections=names, exercises=exercises), dict(answers=answers)
+
+
 def build():
     rows = read_schedule()
     items = [dict(WARM_UP)]
@@ -287,53 +331,32 @@ def build():
                               points=points("quiz", pack)))
             keys["QUIZ-%02d" % pack] = dict(md=week_key(pack, "quiz"), files={})
 
+    pack_of = {item["id"]: item["pack"] for item in items}
     for work in STAGE_WORK:
-        item = dict(id=work["id"], kind=work["kind"], stage=work["stage"], pack=work["after"],
-                    after="QUIZ-%02d" % work["after"], periods=work["periods"])
-        if work["kind"] in ("midterm", "final"):
-            exam = json.loads(text(LESSONS / "src" / (work.get("source", work["id"]) + ".json")))
-            item.update(title=exam["title"], exam=exam, minutes=time_limit(work["minutes"], exam["questions"]),
-                        officialMinutes=work["minutes"],
-                        folder=work["id"].lower().replace("-", "_") if work["kind"] == "midterm" else "final")
-            keyfile = KEYS / (work.get("source", work["id"]) + ".md")
-            keys[work["id"]] = dict(md=for_student(text(keyfile)) if keyfile.is_file() else "", files={})
-        else:
-            folder = LESSONS / work["folder"]
-            item.update(title=work["title"], doc=rel(folder / "project.md"),
-                        files={name: text(folder / name) for name in work["files"]},
-                        folder="capstone" if work["kind"] == "capstone" else "project_stage_%d" % work["stage"],
-                        minutes=60 * work["periods"], limits=work.get("limits", ""))
-            md, files = "", {}
-            for name in work["key"]:
-                path = KEYS / name
-                if path.suffix == ".md":
-                    md += for_student(text(path)) + "\n"
-                else:
-                    files[name] = text(path)
-            keys[work["id"]] = dict(md=md, files=files)
-        if work["id"] == "FINAL":
-            item["after"] = "CAPSTONE"
+        pack_of[work["id"]] = pack_of[work["after"]]
+        item, key = stage_item(work, pack_of[work["id"]])
         items.append(item)
+        if key:
+            keys[work["id"]] = key
 
     for uid, solutions in read_solutions().items():
         keys[uid]["solutions"] = solutions
 
-    practice = []
-    for stage in range(1, 6):
-        folder = LESSONS / ("stage_%02d" % stage)
-        if (folder / "README.md").is_file():
-            practice.append(dict(stage=stage, title="Stage %d workshops" % stage, doc=rel(folder / "README.md"),
-                                 kind="doc"))
-        if (folder / "drills.html").is_file():
-            practice.append(dict(stage=stage, title="Stage %d practice bank" % stage, page=rel(folder / "drills.html"),
-                                 kind="page"))
-        for page in sorted(folder.glob("p*_[abc].html")):
-            form = page.stem.split("_")
-            practice.append(dict(stage=stage, title="%s practice form %s" % (form[0].upper(), form[1].upper()),
-                                 page=rel(page), kind="page"))
-        if (folder / "internal.html").is_file():
-            practice.append(dict(stage=stage, title="Stage 4 internal professional exam (optional)",
-                                 page=rel(folder / "internal.html"), kind="page"))
+    exams, guides, banks = {}, [], {}
+    for stage, exam in EXAMS.items():
+        form = exam["code"] + "-C"
+        item, keys["PLACE-%d" % stage] = placement(stage, next(it for it in items if it["id"] == form), keys[form])
+        items.append(item)
+        exams[exam["code"]] = dict(exam, stage=stage, sections=exam_sections(LESSONS / ("stage_%02d" % stage) / "exam.md"))
+        for name, title in GUIDES[stage]:
+            doc = "lessons/stage_%02d/%s" % (stage, name)
+            guides.append(dict(stage=stage, title=title, doc=doc))
+            notes = KEYS / ("s%d_%s" % (stage, name))
+            if notes.is_file():
+                guides[-1]["notes"] = notes.stem
+                keys[notes.stem] = dict(md=for_student(text(notes)), files={})
+    for stage in drills.STAGE_SECTIONS:
+        banks[stage], keys["BANK-%d" % stage] = practice_bank(stage)
     decks = {}
     for path in sorted(LESSONS.glob("week_*/flashcards_week_*.tsv")):
         cards = [line.split("\t", 1) for line in text(path).splitlines()[1:] if "\t" in line]
@@ -350,7 +373,7 @@ def build():
         hints=read_hints(), glossary=json.loads(text(LESSONS / "src" / "glossary.json")),
         packs=[name for _, name in PACKS],
         weights=WEIGHTS, bands=BANDS,
-        items=items, practice=practice, decks=decks,
+        items=items, exams=exams, guides=guides, banks=banks, decks=decks,
         labcheck=text(LESSONS / "labcheck.py"),
     )
     blob = base64.b64encode(zlib.compress(json.dumps(keys, ensure_ascii=False).encode("utf-8"), 9)).decode()

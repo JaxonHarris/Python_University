@@ -21,10 +21,16 @@ the student asks you to grade or regrade.
    - `result_attempt_N.json`: what was submitted, when, and every part the dashboard
      already scored (`kind: "auto"`) or left for grading (`kind: "written"`, `score: null`)
    - `answers_attempt_N.md` for quizzes and exams: each question with the student's answer
-3. `submissions/lesson_NNN_exit.txt` files are the student's exit tickets: short answers written at the
-   end of each lesson. They are not graded. Read them to see what the student understands.
+3. Some files are not graded. Read them to see what the student understands:
+   - `submissions/lesson_NNN_exit.txt`: exit tickets, short answers written at the end of each lesson
+   - `submissions/workshops/sN_wN.txt`: the student's answers from a workshop
+   - `submissions/pcep_a/` … `submissions/pcpp2_c/`: practice exams for the four Python Institute
+     exams. The dashboard scores them, and they do not count toward the course grade.
+   - `submissions/placement_1/` … `submissions/placement_4/`: the placement test, which finds
+     where in the course the student can start
 4. `progress/progress.json` holds the dashboard's full saved state (schedule, all
-   attempts, grades so far). Read it for context. Never edit it.
+   attempts, grades so far). Read it for context. Never edit it. `setup.startPack` is the pack
+   where the student started. Unfinished work from earlier packs is skipped, not missing.
 
 ## 2. Item ids, folders and keys
 
@@ -37,6 +43,7 @@ the student asks you to grade or regrade.
 | Project | `PROJ-1` … `PROJ-4` | `submissions/project_stage_1/` … | brief `lessons/stage_0N/project.md` (its rubric table); `instructor/keys/stage_01_keys.md`, `stage_0N_project.md` and reference code `stage_0N_*.py` |
 | Capstone | `CAPSTONE` | `submissions/capstone/` | brief `lessons/stage_05/project.md`; `instructor/keys/stage_05_project.md`, `stage_05_governance.py`, `stage_05_cases.py` |
 | Final | `FINAL` | `submissions/final/` | `instructor/keys/S5-F1.md` |
+| Internal professional exam (optional, outside the course grade) | `S4-F1` | `submissions/s4_f1/` | `instructor/keys/S4-F1.md` |
 
 The lesson for each pack is listed in `lessons/week_PP/README.md` (the pack guide) and
 `calendar/CALENDAR.csv`. Course rules, grade weights and letter bands are in `POLICIES.md`.

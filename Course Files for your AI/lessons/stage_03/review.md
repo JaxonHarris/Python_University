@@ -1,6 +1,6 @@
 # Workshop 10 · Audit a generated patch
 
-After the [Pack 21](../week_21/README.md) lab and quiz · Python 3.9+ · Three 20-minute blocks and a 30-minute challenge. Complete this retrospective after submitting the earlier work. The review material below came from a local Qwen response to a fictional case. It is an unverified proposal. Work offline with the supplied text. No model access, repository operations or real approvals are needed.
+After the [Pack 21](../week_21/README.md) lab and quiz · Three 20-minute blocks and a 30-minute challenge. The review material below came from a local Qwen response to a fictional case. It is an unverified proposal. Work offline with the supplied text. No model access, repository operations or real approvals are needed.
 
 ## A · Map a new dependency
 
@@ -45,7 +45,7 @@ The model draft took three minutes. Verifying the draft took 17 minutes and corr
 
 ## Transfer · Review a different gate
 
-Submit S3-W10 as a module, test results and a one-page review. This is a separate desk export. An assistant proposed the following expression.
+Write a module, run its tests and write a one-page review. Then compare with the answer notes. This is a separate desk export. An assistant proposed the following expression.
 
 ```text
 return any(flags.values())
@@ -56,6 +56,6 @@ return any(flags.values())
 3. Write a scoped prompt for a read-only review. Identify the one module permitted for a proposed patch and one interface that must stay stable. Compare retrieval with an agent edit. State how you would verify an unfamiliar dependency, license and API before accepting a patch.
 4. Write two updates about a failed check, one for maintainers and one for desk staff. Include decision owner, evidence needed, review deadline and escalation. Explain what should stay out of the prompt and who is accountable after release.
 
-**Rubric · 20 points.** Five each for the contract, independent evidence, bounded AI review and release decision. Reassess with new mandatory fields and a changed caller under [course policy](../../POLICIES.md).
+**Check yourself.** Look at the contract, independent evidence, bounded AI review and release decision. To practice again, add new mandatory fields and change the caller.
 
 References checked Dec 17, 2026. See [truth testing](https://docs.python.org/3/library/stdtypes.html#truth-value-testing), [built-in functions](https://docs.python.org/3/library/functions.html#all), [Git branching](https://git-scm.com/docs/git-branch) and the [PCPP1 scope](https://pythoninstitute.org/pcpp1-exam-syllabus).

@@ -39,12 +39,14 @@
     if (lesson) return 'item/' + lesson.id;
     const file = clean.split('/').pop();
     const work = C.items.find(i => i.files && i.kind !== 'project' && i.kind !== 'capstone' && i.file === file) || (C.fun || []).find(f => f.file === file) ||
-      C.items.find(i => i.doc && i.doc.replace(/[^/]*$/, '') === clean.replace(/[^/]*$/, '') && (i.doc === clean || i.files[file] != null));
+      C.items.find(i => i.doc === clean || (i.doc && i.files && i.files[file] != null && i.doc.replace(/[^/]*$/, '') === clean.replace(/[^/]*$/, '')));
     if (work) return 'item/' + work.id;
     const q = clean.match(/quiz_week_(\d+)\.(html|md)$/);
     if (q) return 'item/QUIZ-' + q[1];
     const cards = clean.match(/flashcards_week_(\d+)\.tsv$/);
     if (cards) return 'practice/cards-' + +cards[1];
+    const bank = clean.match(/stage_0(\d)\/drills\.html$/);
+    if (bank) return 'practice/bank-' + bank[1] + (path.includes('#D') ? '/' + path.split('#')[1] : '');
     const exam = clean.match(/stage_0(\d)\/(midterm|final)\.html$/);
     const paper = exam && C.items.find(i => i.kind === exam[2] && i.stage === +exam[1]);
     if (paper) return 'item/' + paper.id;
@@ -204,7 +206,8 @@
   }
 
   function stepLabel(x) {
-    return x.kind === 'class' ? 'Next lesson: ' + x.id + ' · ' + x.title : 'Next: ' + KIND()[x.kind] + ' · ' + (x.kind === 'hw' ? x.id + ' · ' : '') + x.title;
+    if (x.kind === 'class') return 'Next lesson: ' + x.id + ' · ' + x.title;
+    return 'Next: ' + (['hw', 'lab', 'quiz'].includes(x.kind) ? KIND()[x.kind] + ' · ' : '') + (x.kind === 'hw' ? x.id + ' · ' : '') + x.title;
   }
 
   /* The dates a lesson mentions, in the student's own schedule: the day a lesson is planned
@@ -213,7 +216,7 @@
     const out = {};
     for (const x of C.items) {
       const day = x.kind !== 'class' && PU.schedule.isFinished(x.id) ? PU.schedule.deadline(x.id) : PU.dueOf(x.id);
-      out[x.id] = day ? D.fmt(day, {weekday: 'short', month: 'short', day: 'numeric'}) : 'a day you get when you resume the course';
+      out[x.id] = day ? D.fmt(day, {weekday: 'short', month: 'short', day: 'numeric'}) : PU.schedule.inCourse(x) ? 'a day you get when you resume the course' : 'any day you like';
     }
     return out;
   }
@@ -227,7 +230,7 @@
       day > D.today() && 'The next step is planned for ' + D.fmt(day) + '. You can also start it now.'];
     return {type: 'lesson', done: !!st().done[it.id], count: lessons.filter(l => st().done[l.id]).length, total: lessons.length, undo: PU.schedule.canUndo(it.id),
             exit: exitText(it), code: st().practice[it.id] || '', note: notes.filter(Boolean).join(' '), next: next ? [{id: next.id, label: stepLabel(next)}] : [],
-            dates: lessonDates(), day: PU.dueOf(it.id) ? D.fmt(PU.dueOf(it.id)) + (st().setup.classTime ? ', ' + st().setup.classTime.replace(/\.$/, '') : '') : 'The course is paused'};
+            dates: lessonDates(), day: PU.dueOf(it.id) ? D.fmt(PU.dueOf(it.id)) + (st().setup.classTime ? ', ' + st().setup.classTime.replace(/\.$/, '') : '') : PU.schedule.inCourse(it) ? 'The course is paused' : 'Not in your schedule'};
   }
 
   async function finishLesson(it) {
@@ -261,7 +264,7 @@
     const items = C.items.filter(i => i.kind === 'class');
     const idx = items.indexOf(it);
     const prev = items[idx - 1], next = items[idx + 1];
-    const tasks = C.items.filter(i => i.after === it.id);
+    const tasks = C.items.filter(i => i.after === it.id && (PU.schedule.inCourse(i) || PU.schedule.isSkipped(i)));
     const fun = (C.fun || []).filter(f => f.after_lesson === it.id);
     const lock = id => (isOpen(id) ? '' : '🔒 ');
     const date = PU.dateLine(it.id, true);
@@ -272,7 +275,7 @@
       (it.guide ? '<a class="btn ghost small" href="#doc/' + encodeURI(it.guide) + '">Pack guide</a>' : '') +
       '<span id="lessonDone">' + (st().done[it.id] ? '<span class="pill ok">Finished ✓</span>' : '<button class="btn">Finish lesson</button>') + '</span>' +
       (next ? '<a class="btn ghost small" href="#item/' + next.id + '">' + lock(next.id) + next.id + ' →</a>' : '') + '</div></div>' +
-      (tasks.length ? '<div class="banner info"><div class="grow">After this lesson: ' + tasks.map(t => lock(t.id) + '<a href="#item/' + t.id + '">' + esc(KIND()[t.kind] + ' · ' + t.title) + '</a>').join(', ') + '</div></div>' : '') +
+      (tasks.length ? '<div class="banner info"><div class="grow">After this lesson: ' + tasks.map(t => lock(t.id) + '<a href="#item/' + t.id + '">' + esc((t.kind === 'workshop' ? '' : KIND()[t.kind] + ' · ') + t.title) + '</a>').join(', ') + '</div></div>' : '') +
       (fun.length ? '<div class="banner ok"><div class="grow">🎨 <b>Just for fun</b> (optional, not graded): ' + fun.map(f => lock(f.id) + '<a href="#item/' + f.id + '">' + esc(f.title) + '</a>' + (f.blurb ? ' · ' + esc(f.blurb) : '')).join('; ') + '</div></div>' : '');
   }
 
@@ -322,13 +325,14 @@
     return PU.schedule.opensAfter(lesson.id).concat(lesson);
   }
   function isOpen(id) {
-    const fun = funProject(id);
-    return fun ? !fun.after_lesson || !!st().done[fun.after_lesson] : PU.schedule.isOpen(id);
+    const fun = funProject(id), lesson = fun && PU.item(fun.after_lesson);
+    return fun ? !lesson || !!st().done[lesson.id] || !PU.schedule.inCourse(lesson) : PU.schedule.isOpen(id);
   }
+  PU.work.isOpen = isOpen;
 
   function lockedView(view, it) {
     const need = comesFirst(it.id), first = need.find(x => isOpen(x.id)) || need[0];
-    const kind = it.kind === 'fun' ? 'project' : KIND()[it.kind].toLowerCase(), date = it.kind === 'fun' ? '' : PU.dateLine(it.id, true);
+    const kind = it.kind === 'fun' ? 'project' : it.kind === 'certexam' ? 'step' : KIND()[it.kind].toLowerCase(), date = it.kind === 'fun' ? '' : PU.dateLine(it.id, true);
     view.innerHTML = '<div class="workhead"><div><span class="tag ' + it.kind + '">' + (it.kind === 'fun' ? 'Just for fun' : KIND()[it.kind]) + '</span> <span class="muted small">' + (it.pack ? 'Pack ' + it.pack : '') +
       (date ? ' · ' + esc(date) : '') + '</span><h1>' + esc((it.kind === 'class' || it.kind === 'hw' ? it.id + ' · ' : '') + it.title) + '</h1></div></div>' +
       '<div class="card" id="locked"><h2>🔒 This ' + kind + ' is not open yet</h2><p>The course goes in order, because each step uses what came before it. ' +
@@ -341,23 +345,33 @@
     // Lessons, quizzes and exams have their own screens, which keep the course order.
     const screen = screenFor(path);
     if (screen && !screen.startsWith('page/')) { location.replace('#' + screen); return; }
-    view.innerHTML = '<div class="workhead"><div><a href="javascript:history.back()">← Back</a><h1>' + esc((C.practice.find(p => p.page === path) || {}).title || path.split('/').pop()) + '</h1></div></div>' +
+    view.innerHTML = '<div class="workhead"><div><a href="javascript:history.back()">← Back</a><h1>' + esc(path.split('/').pop()) + '</h1></div></div>' +
       '<iframe class="frame" title="Course page" src="' + encodeURI('Course Files for your AI/' + path) + '"></iframe>';
     frameMessages($('iframe', view), null);
   };
 
-  // The student's own dates for the pack or stage a guide belongs to. The guides themselves have no dates.
+  // What is in the pack or stage a guide belongs to, with the student's own dates. The guides themselves have no dates.
   function guideDates(path) {
-    const [, kind, n] = path.match(/^lessons\/(week|stage)_(\d\d)\/README\.md$/) || [];
+    const [, kind, n] = path.match(/^lessons\/(week|stage)_(\d\d)\/(?:README|garden)\.md$/) || [];
     if (!kind) return '';
-    const mine = C.items.filter(it => (kind === 'week' ? it.pack === +n : it.stage === +n && ['midterm', 'project', 'capstone', 'final'].includes(it.kind)));
+    // A pack has its lessons, homework, lab and quiz, and the workshops that follow its lessons. The rest is on the stage's page.
+    const ofPack = it => it.pack === +n && (!it.stage || PU.item(it.after).kind !== 'project' && (it.kind !== 'workshop' || PU.item(it.after).kind === 'class'));
+    const mine = C.items.filter(it => (PU.schedule.inCourse(it) || PU.schedule.isSkipped(it)) && (kind === 'week' ? ofPack(it) && !it.cert : it.stage === +n));
     const at = id => { const e = PU.schedule.get().items[id] || {}; return (e.due || e.next || '9999') + String(Math.round((e.seq || 0) * 100)).padStart(9, '0'); };
-    return mine.length ? '<div class="card" id="guideDates"><h2>Your dates</h2><ul class="items">' + mine.sort((a, b) => at(a.id).localeCompare(at(b.id))).map(it => PU.itemRow(it)).join('') + '</ul></div>' : '';
+    return mine.length ? '<div class="card" id="guideDates"><h2>' + (mine.every(PU.schedule.isSkipped) ? 'Skipped. Open anything you like' : 'Your dates') + '</h2><ul class="items">' + mine.sort((a, b) => at(a.id).localeCompare(at(b.id))).map(it => PU.itemRow(it)).join('') + '</ul></div>' : '';
   }
 
   views.doc = (view, path) => {
+    // Workshops and project briefs have their own screens, which keep the course order.
+    const screen = screenFor(path);
+    if (screen && !screen.startsWith('doc/')) { location.replace('#' + screen); return; }
     view.innerHTML = '<div class="workhead"><div><a href="javascript:history.back()">← Back</a></div></div>' + guideDates(path) + '<article class="doc" id="docBody"></article>';
     showGuide($('#docBody', view), path);
+    // Checks for self-study have their notes underneath.
+    const guide = C.guides.find(g => g.doc === path && g.notes);
+    if (guide) PU.keys(guide.notes).then(key => {
+      if (key && $('#docBody', view)) $('#docBody', view).after(PU.ui.h('<details class="card" id="notes" style="margin-top:16px"><summary><b>Answer notes</b> <span class="muted small">(try a check before you look)</span></summary><div class="doc" style="border:0;padding:8px 0">' + PU.md.render(key.md, 'instructor/keys/x.md') + '</div></details>'));
+    });
   };
 
   // -------------------------------------------------------------- editors
@@ -527,13 +541,13 @@
   function blockedBy(it) {
     if (st().setup.gradeMode !== 'own' || !['quiz', 'midterm', 'final'].includes(it.kind)) return [];
     // Everything from earlier packs must be graded first.
-    return waitingForAI().filter(w => w.pack < it.pack || (it.kind !== 'quiz' && w.order < it.order));
+    return waitingForAI().filter(w => PU.grades.CATEGORY[w.kind] && (w.pack < it.pack || (it.kind !== 'quiz' && w.order < it.order)));
   }
 
   function reviewList() {
     const out = [];
     for (const it of C.items) {
-      if (it.kind === 'class') continue;
+      if (!PU.grades.CATEGORY[it.kind]) continue;
       const g = PU.grades.item(it.id);
       if (!g || g.score == null || !g.final || g.raw >= 85) continue;
       const lessons = it.pack ? lessonsOfPack(it.pack) : [];
@@ -545,23 +559,31 @@
   PU.work.reviewList = reviewList;
 
   // --------------------------------------------------------- daily review
+  // The questions missed on quizzes and exams, and on the last try of each practice exam.
+  function missed() {
+    const out = [];
+    for (const it of C.items) {
+      const a = PU.grades.ONE_TRY.has(it.kind) ? attemptsOf(it.id)[0] : it.kind === 'certpractice' ? lastAttempt(it.id) : null;
+      for (const p of (a && a.parts) || []) if (p.score != null && p.score < p.max * 0.85 && p.model) out.push({it, p});
+    }
+    return out;
+  }
+  // A missed question as it was asked, with the part that was wrong.
+  function askedHtml(it, p) {
+    const q = (it.quiz || it.exam) && quizQuestions(it).find(x => x.id === p.q);
+    if (!q) return '<div style="white-space:pre-wrap">' + esc(p.question || p.label) + '</div>';
+    const part = q.parts.find(x => p.label === q.id + ' · ' + x.label);
+    return questionHtml(q) + (q.options ? '<ol type="A">' + q.options.map(o => '<li>' + esc(o) + '</li>').join('') + '</ol>' : '') + (part ? (typeof part.code === 'string' ? '<pre><code>' + esc(part.code) + '</code></pre>' : '') + '<p><b>' + esc(part.label) + '</b></p>' : '');
+  }
   views.review = view => {
     const s = st();
     s.review = s.review || {box: {}, seen: {}};
     const t = D.today();
-    const cards = [];
-    for (const it of C.items) {
-      const a = PU.grades.ONE_TRY.has(it.kind) ? attemptsOf(it.id)[0] : null;
-      if (!a) continue;
-      for (const p of a.parts || []) {
-        if (p.score == null || p.score >= p.max * 0.85 || !p.model) continue;
-        cards.push({id: it.id + '|' + p.label, front: (p.question || '') + (p.label ? '\n\n(' + p.label + ')' : ''), back: p.model, from: KIND()[it.kind] + ' · ' + it.title});
-      }
-    }
+    const cards = missed().map(({it, p}) => ({id: it.id + '|' + p.label, front: '<div class="question">' + askedHtml(it, p) + '</div>', back: '<div class="reply">' + PU.md.render(p.model, '') + '</div>', from: KIND()[it.kind] + ' · ' + it.title}));
     for (const it of C.items) {
       const g = PU.grades.item(it.id);
       if (it.kind !== 'quiz' || !g || g.raw >= 85) continue;
-      (C.decks[it.pack] || []).forEach((c, i) => cards.push({id: 'deck' + it.pack + '|' + i, front: c[0], back: c[1], from: 'Pack ' + it.pack + ' flashcards'}));
+      (C.decks[it.pack] || []).forEach((c, i) => cards.push({id: 'deck' + it.pack + '|' + i, front: esc(c[0]), back: esc(c[1]), from: 'Pack ' + it.pack + ' flashcards'}));
     }
     // Leitner boxes: box n comes back after 2^n days.
     const due = cards.filter(c => { const b = s.review.box[c.id] || 0, last = s.review.seen[c.id]; return !last || D.diff(last, t) >= Math.pow(2, b); }).slice(0, 12);
@@ -571,7 +593,7 @@
       const box = $('#rv', view);
       if (i >= due.length) { box.innerHTML = '<div class="card"><b>All done for today.</b> ' + (cards.length ? 'Come back tomorrow.' : 'Nothing to review yet: missed questions show up here after you take quizzes.') + '</div>'; return; }
       const c = due[i];
-      box.innerHTML = '<p class="small muted">' + esc(c.from) + ' · card ' + (i + 1) + ' of ' + due.length + '</p><div class="flash" tabindex="0">' + esc(back ? c.back : c.front) + '</div>' +
+      box.innerHTML = '<p class="small muted">' + esc(c.from) + ' · card ' + (i + 1) + ' of ' + due.length + '</p><div class="flash" tabindex="0">' + (back ? c.back : c.front) + '</div>' +
         '<div class="row" style="justify-content:center;margin-top:12px">' + (back ? '<button class="btn ghost" data-r="0">I missed it</button><button class="btn" data-r="1">I knew it</button>' : '<button class="btn" data-flip>Show answer</button>') + '</div>';
       $('.flash', box).onclick = () => { back = !back; paint(); };
       const f = $('[data-flip]', box); if (f) f.onclick = () => { back = true; paint(); };
@@ -584,12 +606,7 @@
     };
     paint();
   };
-  PU.work.reviewCount = () => {
-    // Cheap count for the Today page.
-    let n = 0;
-    for (const it of C.items) if (PU.grades.ONE_TRY.has(it.kind) && attemptsOf(it.id)[0]) n += (attemptsOf(it.id)[0].parts || []).filter(p => p.score != null && p.model && p.score < p.max * 0.85).length;
-    return n;
-  };
+  PU.work.reviewCount = () => missed().length;
 
   // ----------------------------------------------------- saving to the folder
   /* a.filed says whether this attempt is in the course folder. Without the folder the
@@ -814,7 +831,7 @@
     const auto = a.parts.filter(x => x.kind === 'auto'), written = a.parts.filter(x => x.kind === 'written');
     const sum = list => list.reduce((s, x) => s + (x.score || 0), 0), max = list => list.reduce((s, x) => s + x.max, 0);
     let html = '<div class="card"><div class="spread"><h2>Attempt ' + a.n + ' · ' + esc(new Date(a.at).toLocaleString()) + '</h2><span class="score">' + pct(p.pct) + '</span></div>';
-    if (auto.length) html += '<p>Automatic checks: <b>' + sum(auto) + ' of ' + max(auto) + '</b></p>';
+    if (auto.length) html += '<p>' + (it.kind === 'certpractice' ? 'Right answers' : 'Automatic checks') + ': <b>' + sum(auto) + ' of ' + max(auto) + '</b></p>';
     if (written.length) {
       const waiting = written.filter(x => x.score == null).length;
       html += '<p>Written answers: <b>' + (waiting ? waiting + ' waiting to be graded' : sum(written) + ' of ' + max(written)) + '</b>' + (a.gradedBy ? ' <span class="muted small">(graded by ' + esc(a.gradedBy) + ')</span>' : '') + '</p>';
@@ -1043,8 +1060,11 @@
   // ---------------------------------------------------------- quizzes, exams
   function quizQuestions(it) {
     if (it.quiz) return it.quiz.sections.flatMap(sec => sec.questions.map(q => Object.assign({section: sec.title}, q)));
-    return it.exam.questions.map(q => Object.assign({}, q, {parts: q.options ? [{label: 'Your choice', options: q.options}] : [{label: 'Your answer', explain: true}]}));
+    // On a midterm, a question with choices also asks for an explanation.
+    const choice = q => [{label: 'Your choice', options: q.options}].concat(['certpractice', 'placement'].includes(it.kind) ? [] : {label: 'Your explanation', explain: true});
+    return it.exam.questions.map(q => Object.assign({}, q, {parts: q.options ? choice(q) : [{label: 'Your answer', explain: true}]}));
   }
+  const selectTwo = q => /select (two|exactly two)/i.test(q.prompt);
 
   function questionHtml(q) {
     return '<div class="doc" style="border:0;padding:0;background:none">' + PU.md.render(q.prompt || '', '') + '</div>' +
@@ -1073,8 +1093,9 @@
 
   function quizView(view, it) {
     const s = st();
-    const done = attemptsOf(it.id).length;
-    if (done) { location.hash = 'results/' + it.id; return; }
+    const practice = it.kind === 'certpractice', placement = it.kind === 'placement';
+    // A practice exam can be taken again: "Take it again" on its results starts a new draft.
+    if (attemptsOf(it.id).length && !(practice && s.drafts[it.id])) { location.replace('#results/' + it.id); return; }
     const blockers = blockedBy(it);
     const qs = quizQuestions(it);
     const draft = s.drafts[it.id] = s.drafts[it.id] || {answers: {}};
@@ -1086,13 +1107,14 @@
       return;
     }
     if (!draft.started) {
+      cleanup.push(() => { if (!draft.started && s.drafts[it.id] === draft) delete s.drafts[it.id]; });
       const parts = qs.reduce((n, q) => n + q.parts.length, 0);
-      view.innerHTML = head + '<div class="card"><h2>Before you start</h2><ul><li><b>' + it.minutes + ' minutes</b>, ' + qs.length + ' questions (' + parts + ' answer boxes).' +
+      view.innerHTML = head + '<div class="card"><h2>Before you start</h2><ul>' + (practice ? PU.exams.practiceRules(it, qs.length) + '</ul>' : placement ? PU.exams.placementRules(it) + '</ul>' : '<li><b>' + it.minutes + ' minutes</b>, ' + qs.length + ' questions (' + parts + ' answer boxes).' +
         (it.officialMinutes && it.officialMinutes < it.minutes ? ' <span class="muted small">(The course gives new learners ' + (it.minutes - it.officialMinutes) + ' extra minutes on top of the original ' + it.officialMinutes + '.)</span>' : '') + '</li>' +
         '<li>Closed-book: no notes, Python or AI. You have <b>one try</b>.</li><li>Your answers save as you type. If you leave, the timer keeps running.</li>' +
-        '<li>When time runs out, your answers are submitted automatically.</li><li>After you submit you see your score and the full answer key.</li></ul>' +
+        '<li>When time runs out, your answers are submitted automatically.</li><li>After you submit you see your score and the full answer key.</li></ul>') +
         (it.exam && it.exam.scope ? '<p class="muted small">' + esc(it.exam.scope) + '</p>' : '') +
-        '<button class="btn" id="begin">Start the ' + kindName.toLowerCase() + ' now</button></div>';
+        '<div class="row"><button class="btn" id="begin">Start the ' + (placement ? 'test' : kindName.toLowerCase()) + ' now</button>' + (attemptsOf(it.id).length ? '<a class="btn ghost" href="#results/' + it.id + '">Back to your results</a>' : '') + '</div></div>';
       $('#begin', view).onclick = async () => { await PU.askFolder(); draft.started = new Date().toISOString(); PU.store.save('quiz-start'); route(); };
       return;
     }
@@ -1104,9 +1126,10 @@
         const key = q.id + '|' + pi;
         const v = draft.answers[key] || '';
         if (p.options) {
-          html += '<div class="opts" role="radiogroup">' + p.options.map((o, oi) => {
+          const type = selectTwo(q) ? 'checkbox' : 'radio';
+          html += '<div class="opts" role="' + (type === 'radio' ? 'radiogroup' : 'group') + '" aria-label="Question ' + (qi + 1) + '">' + p.options.map((o, oi) => {
             const letter = 'ABCDEFG'[oi];
-            return '<label><input type="checkbox" data-k="' + esc(key) + '" value="' + letter + '"' + (v.includes(letter) ? ' checked' : '') + '> <b>' + letter + '.</b> ' + esc(o) + '</label>';
+            return '<label><input type="' + type + '" name="' + esc(key) + '" data-k="' + esc(key) + '" value="' + letter + '"' + (v.includes(letter) ? ' checked' : '') + '> <b>' + letter + '.</b> ' + esc(o) + '</label>';
           }).join('') + '</div>';
         } else {
           html += '<label class="part"><span>' + esc(p.label) + (p.code === true ? ' (write code)' : '') + '</span>' + (typeof p.code === 'string' ? '<pre><code>' + esc(p.code) + '</code></pre>' : '') +
@@ -1120,7 +1143,7 @@
     const save = () => {
       $$('textarea[data-k]', view).forEach(t => { draft.answers[t.dataset.k] = t.value; });
       const boxes = {};
-      $$('input[type=checkbox][data-k]', view).forEach(c => { boxes[c.dataset.k] = (boxes[c.dataset.k] || '') + (c.checked ? c.value : ''); });
+      $$('input[data-k]', view).forEach(c => { boxes[c.dataset.k] = (boxes[c.dataset.k] || '') + (c.checked ? c.value : ''); });
       Object.assign(draft.answers, boxes);
       PU.store.save('quiz-draft');
     };
@@ -1147,29 +1170,36 @@
     const timer = setInterval(tick, 1000);
     cleanup.push(() => { clearInterval(timer); if (!busy) save(); });
     tick();
-    $('#finish', view).onclick = async () => { if (await PU.ui.ask('Submit now?', 'You have one try. After this you will see the answer key.', 'Submit')) { await PU.askFolder(); finish(false); } };
+    $('#finish', view).onclick = async () => { const blank = qs.filter(q => q.parts.some((p, pi) => !String(draft.answers[q.id + '|' + pi] || '').trim())).length;
+      if (await PU.ui.ask('Submit now?', (blank ? '<b>' + PU.plural(blank, 'question') + (blank === 1 ? ' has' : ' have') + ' an empty answer.</b> ' : '') + (practice ? '' : 'You have one try. ') + 'After this you will see ' + (placement ? 'how many answers were right.' : 'the answer key.'), 'Submit')) { await PU.askFolder(); finish(false); } };
   }
 
   async function submitQuiz(it, answers, status) {
     const s = st();
     const subs = s.subs[it.id] = s.subs[it.id] || {attempts: []};
-    if (subs.attempts.length) return subs.attempts[0];
-    const a = {n: 1, at: D.stamp(), due: PU.schedule.deadline(it.id), answers: JSON.parse(JSON.stringify(answers)), parts: []};
+    if (subs.attempts.length && it.kind !== 'certpractice') return subs.attempts[0];
+    const a = {n: subs.attempts.length + 1, at: D.stamp(), due: PU.schedule.deadline(it.id), answers: JSON.parse(JSON.stringify(answers)), parts: []};
     const qs = quizQuestions(it);
     const keyMap = it.exam ? await examKey(it) : {};
     for (const q of qs) {
       const checkable = q.parts.filter(p => p.check || p.options), explain = q.parts.filter(p => p.explain && !p.options);
       // Each question has equal weight. With both kinds, half is the result and half the explanation.
-      const weight = it.exam && !q.options ? 5 : 2;
-      const autoShare = explain.length ? (checkable.length ? weight / 2 : 0) : weight;
+      // An exam question has five points. With choices, two are for the choices and three for the explanation.
+      const weight = it.exam ? 5 : 2;
+      const autoShare = explain.length ? (q.options ? 2 : checkable.length ? weight / 2 : 0) : weight;
       q.parts.forEach((p, pi) => {
         const ans = answers[q.id + '|' + pi] || '';
         const qtext = (q.prompt || '') + (q.code ? '\n' + q.code : '') + (typeof p.code === 'string' ? '\n' + p.code : '');
         if (p.options) {
-          const right = (keyMap[q.id] || '').match(/\*\*([A-D](?:\s*(?:,|and|\+)?\s*[A-D])?)\*\*|^Answer:?\s*\**([A-D]+)/m);
-          const want = right ? (right[1] || right[2] || '').replace(/[^A-D]/g, '') : '';
-          a.parts.push({q: q.id, label: q.id, kind: want ? 'auto' : 'written', max: 1, score: want ? (ans.split('').sort().join('') === want.split('').sort().join('') ? 1 : 0) : null,
-                        question: qtext + '\n' + p.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n'), answer: ans, model: keyMap[q.id] || ''});
+          // The key starts with the letters: "**B** · Objective…" or "B and C. Award…".
+          const right = (keyMap[q.id] || '').match(/^\**([A-D]{1,2})\*\*|^([A-D])(?: and ([A-D]))?(?=[ .])/);
+          const want = right ? right.slice(1).join('') : '', max = explain.length ? autoShare : 1;
+          // Each right choice counts, but only without extra letters. One exact answer is all or nothing.
+          const hit = ans.split('').filter(l => want.includes(l)).length, clean = hit === ans.length;
+          const got = !clean ? 0 : explain.length ? max * hit / want.length : hit === want.length ? max : 0;
+          a.parts.push({q: q.id, label: q.id + (explain.length ? ' · ' + p.label : ''), kind: want ? 'auto' : 'written', max, score: want ? got : null,
+                        question: qtext + '\n' + p.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n'), answer: ans,
+                        model: it.kind !== 'placement' && keyMap[q.id] || ''});       // its questions come back in a practice exam
         } else if (p.check) {
           const ok = checkPart(p, ans);
           a.parts.push({q: q.id, label: q.id + ' · ' + p.label, kind: 'auto', max: autoShare / checkable.length, score: ok ? autoShare / checkable.length : 0, question: qtext, answer: ans, model: q.model || p.sample || ''});
@@ -1193,22 +1223,25 @@
     const it = PU.item(id);
     const list = attemptsOf(id);
     if (!it || !list.length) { location.hash = 'item/' + id; return; }
+    if (it.kind === 'placement') { location.replace('#placement'); return; }
     const g = PU.grades.item(id);
     const one = PU.grades.ONE_TRY.has(it.kind);
     const next = PU.schedule.upNext()[0];
     let html = '<div class="workhead"><div><span class="tag ' + it.kind + '">' + KIND()[it.kind] + '</span><h1>' + esc(it.title) + '</h1></div><div class="row">' +
-      (one ? '' : '<a class="btn ghost" href="#item/' + id + '">Keep working</a>') +
+      (one ? '' : it.kind === 'certpractice' ? '<button class="btn ghost" id="again">Take it again</button>' : '<a class="btn ghost" href="#item/' + id + '">Keep working</a>') +
       (next ? '<a class="btn" href="#item/' + next.id + '">' + esc(stepLabel(next)) + '</a>' : '') + '</div></div>';
     html += '<div class="banner ' + (g && g.score != null && g.final ? (g.score >= 85 ? 'ok' : 'warn') : 'info') + '"><div class="grow"><b>' +
       (g && g.score != null ? (g.final ? 'Score: ' : 'Score so far: ') + pct(g.score) : 'Waiting for grading') + '</b>' + (one ? '' : ' · best of ' + list.length + ' attempt' + (list.length > 1 ? 's' : '')) +
-      (g && g.score != null && g.final && g.raw < 85 ? ' · Below 85%: review Pack ' + it.pack + ' and ' + (one ? 'practice in the drills.' : 'try again.') : '') + '</div></div>';
+      (PU.grades.CATEGORY[it.kind] && g && g.score != null && g.final && g.raw < 85 ? ' · Below 85%: review Pack ' + it.pack + ' and ' + (one ? 'practice in the drills.' : 'try again.') : '') + '</div></div>';
     const latest = list[list.length - 1];
     if (!latest.filed && PU.folder.status() !== 'connected') {
       html += '<div class="banner warn"><div class="grow"><b>Saved in Chrome, not in your course folder yet.</b> Connect the folder and this submission is written into it right away.</div><button class="btn" id="resFolder">' +
         (PU.folder.status() === 'needs-permission' ? 'Reconnect folder' : 'Connect course folder') + '</button></div>';
     }
-    html += '<div id="resNow"></div>' + resultCard(it, latest);
+    html += '<div id="resNow"></div>' + (it.kind === 'certpractice' ? PU.exams.practiceResult(it, latest) : '') + resultCard(it, latest);
     view.innerHTML = html + '<div id="selfBox"></div><div id="detail"></div><div id="key"></div>' + (list.length > 1 ? '<details class="card"><summary>Earlier attempts</summary>' + list.slice(0, -1).reverse().map(a => resultCard(it, a)).join('') + '</details>' : '');
+    const again = $('#again', view);
+    if (again) again.onclick = () => { st().drafts[id] = {answers: {}}; location.hash = 'item/' + id; };
     const connect = $('#resFolder', view);
     if (connect) connect.onclick = PU.connectFolder;
     const waiting = latest.parts.filter(p => p.kind === 'written' && p.score == null);
@@ -1230,17 +1263,21 @@
       for (const p of latest.parts) { const g = groups.find(x => x.q === (p.q || p.label)); g ? g.parts.push(p) : groups.push({q: p.q || p.label, parts: [p]}); }
       const asked = {};
       quizQuestions(it).forEach((q, i) => { asked[q.id] = Object.assign({number: i + 1}, q); });
-      detail = '<div class="card"><h2>Your answers and the model answers</h2>' + groups.map(g => {
+      const block = g => {
         const q = asked[g.q];
         return '<div class="q"><h3>' + (q ? q.number + '. ' + esc(q.title || '') : esc(g.q)) + '</h3>' +
           (q ? questionHtml(q) + (q.options ? '<ol type="A">' + q.options.map(o => '<li>' + esc(o) + '</li>').join('') + '</ol>' : '') : '<div class="asked">' + esc(questionText(g.parts[0])) + '</div>') +
-          g.parts.map((p, i) => '<p class="small" style="margin:8px 0 2px"><b>' + esc(q && q.options ? 'Your choice' : p.label.replace(g.q + ' · ', '')) + '</b> <span class="pill ' +
+          g.parts.map((p, i) => '<p class="small" style="margin:8px 0 2px"><b>' + esc(p.label === g.q ? 'Your choice' : p.label.replace(g.q + ' · ', '')) + '</b> <span class="pill ' +
             (p.score == null ? 'info' : p.score >= p.max * 0.99 ? 'ok' : p.score > 0 ? 'warn' : 'bad') + '">' +
             (p.score == null ? 'waiting' : (Math.round(p.score * 100) / 100) + ' / ' + (Math.round(p.max * 100) / 100)) + '</span></p>' +
             (q && q.parts[i] && typeof q.parts[i].code === 'string' ? '<pre><code>' + esc(q.parts[i].code) + '</code></pre>' : '') +
             '<pre class="console" style="min-height:0;margin:0">' + esc(p.answer || '(blank)') + '</pre>' + (p.feedback ? '<div class="feedback">' + esc(p.feedback) + '</div>' : '')).join('') +
           (g.parts[0].model ? '<div class="model"><b>Model answer:</b> ' + PU.md.render(g.parts[0].model, '') + '</div>' : '') + '</div>';
-      }).join('') + '</div>';
+      };
+      const right = g => g.parts.every(p => p.score === p.max), mine = groups.filter(g => !right(g));
+      detail = it.kind !== 'certpractice' ? '<div class="card"><h2>Your answers and the model answers</h2>' + groups.map(block).join('') + '</div>' :
+        '<div class="card"><h2>' + (mine.length > 1 ? 'Go over these ' + mine.length + ' questions' : mine.length ? 'Go over this question' : 'Every answer is right') + '</h2>' + mine.map(block).join('') + '</div>' +
+        (mine.length < groups.length ? '<details class="card"><summary><b>Questions you had right (' + (groups.length - mine.length) + ')</b></summary>' + groups.filter(right).map(block).join('') + '</details>' : '');
     } else if (latest.checker) {
       detail = '<details class="card"><summary><b>Checker report</b></summary><div class="console">' + checkerHtml(latest.checker) + '</div></details>';
     } else if (latest.report) {
@@ -1292,11 +1329,16 @@
     if (!isOpen(id)) return lockedView(view, it);
     if (fun) return workView(view, fun);
     if (it.kind === 'class') return lessonView(view, it);
-    if (it.kind === 'quiz' || it.kind === 'midterm' || it.kind === 'final') return quizView(view, it);
+    if (it.kind === 'workshop') return PU.exams.workshop(view, it);
+    if (it.kind === 'certprep') return PU.exams.reviewSession(view, it);
+    if (it.kind === 'certexam') return PU.exams.realExam(view, it);
+    if (it.quiz || it.exam) return quizView(view, it);
     return workView(view, it);
   };
 
   function route() { PU.route(); }
+  // Shared with exams.js. `keep` and `kept` hold the student's text for a lesson or workshop.
+  Object.assign(PU.work, {pct, stepLabel, showGuide, openPad, keep: keepExit, kept: exitText});
   PU.work.submitWork = submitWork;
   PU.work.submitQuiz = submitQuiz;
   PU.work.checkPart = checkPart;

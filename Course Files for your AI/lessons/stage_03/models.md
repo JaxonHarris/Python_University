@@ -1,6 +1,6 @@
 # Workshop 5 · Typed records and reliable cleanup
 
-After [Pack 20](../week_20/README.md) · Python 3.11+ for the full exercise · Four 20-minute blocks and a 30-minute challenge. Work in memory with synthetic records. Predict the result before running each independent example. Spend the last ten minutes of each block on the change request.
+After [Pack 19](../week_19/README.md) · Four 20-minute blocks and a 30-minute challenge. Work in memory with synthetic records. Predict the result before running each independent example. Spend the last ten minutes of each block on the change request.
 
 Meridian needs a validated shelf measurement and a temporary report buffer. The model describes the values. A context manager controls how long the buffer remains usable.
 
@@ -58,7 +58,7 @@ Keyword-only parameters keep similar values explicit. The generated initializer 
 
 **Choose a model.** NamedTuple is useful for small positional values. A dataclass supports custom methods, generated behavior and explicit validation. A third-party Pydantic model can validate inputs and may convert values unless configured for strict handling. Consider that dependency and validation overhead when data crosses a service boundary. Measure on representative inputs before making performance claims. No third-party installation is needed here.
 
-**Try it.** Predict positional construction, a Boolean width and an explicit usable argument. Add a new field with `field(default_factory=list)` in a scratch variant. Test appending to the list and assigning a replacement list separately.
+**Try it.** Predict positional construction, a Boolean width and an explicit usable argument. Add a new field with `field(default_factory=list)` in a copy of the example. Test appending to the list and assigning a replacement list separately.
 
 ## C · Release a resource
 
@@ -122,13 +122,13 @@ The generator yields exactly once per use. A body exception is thrown back at th
 
 ## Transfer · Shelf cards
 
-Submit S3-W5 as a module, tests and a design note.
+Write one module with its tests and a design note. Then compare with the answer notes.
 
 1. Define a keyword-only frozen slotted dataclass Card with code (assume a string), capacity and held. Attach unit metadata "books" to capacity. Require exact integer counts and `0 <= held <= capacity`, raising ValueError otherwise. Derive free during post-init and exclude it from constructor arguments.
 2. Annotate `line(card)` to return a string containing code, a slash and free. Compare your model with NamedTuple and Pydantic for this internal record.
 3. Build CardBuffer with AbstractContextManager and a separate generator-based card_buffer. Each creates and yields or returns a fresh StringIO, closes on exit and allows failures to propagate.
 4. Test generated equality, metadata, keyword-only input, a zero boundary, invalid counts, normal assignment rejection and both cleanup paths for each manager. Show that the exact exception object reaches the caller. Explain what would change if a manager suppressed that failure.
 
-**Rubric · 20 points.** Five each for typed design, validation and derived fields, cleanup on both paths, and tests with design rationale. For recovery introduce a failing write and retest with a fresh fixture under [course policy](../../POLICIES.md).
+**Check yourself.** Look at typed design, validation and derived fields, cleanup on both paths, and tests with design rationale. To practice again, introduce a failing write and test with a fresh fixture.
 
 References checked Dec 17, 2026. See [typing](https://docs.python.org/3/library/typing.html), [dataclasses](https://docs.python.org/3/library/dataclasses.html), [contextlib](https://docs.python.org/3/library/contextlib.html) and [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/).

@@ -1,6 +1,6 @@
 # Workshop 4 · One catalog, three formats
 
-After [Pack 18](../week_18/README.md) · Python 3.9+ · Three 20-minute blocks and a 30-minute challenge. Use fixed synthetic data in memory. For each block predict which information the format keeps, run the example and change one field.
+After [Pack 18](../week_18/README.md) · Three 20-minute blocks and a 30-minute challenge. Use fixed synthetic data in memory. For each block predict which information the format keeps, run the example and change one field.
 
 Meridian shares a title containing punctuation, a code with a leading zero and an integer count. A desk needs a spreadsheet, a service needs typed records and an archive uses a namespaced XML vocabulary. Agree on the record rules first.
 
@@ -85,7 +85,7 @@ ElementTree stores qualified names using braces around the URI. The unqualified 
 
 ## Transfer · Three-way round trip
 
-Submit S3-W4 as one module plus tests and a short choice memo. Assume valid lists of records with exactly code, title and copies. Codes are two ASCII digit strings, titles are nonempty single-line text without control characters, and copies are nonnegative integers. Preserve order and duplicates. Keep every stream in memory.
+Write one module with its tests and a short choice memo. Then compare with the answer notes. Assume valid lists of records with exactly code, title and copies. Codes are two ASCII digit strings, titles are nonempty single-line text without control characters, and copies are nonnegative integers. Preserve order and duplicates. Keep every stream in memory.
 
 1. Write `csv_trip(rows)` using DictWriter and DictReader with a header even for empty input. Use a comma delimiter. Restore integer counts.
 2. Write `json_trip(rows)` using a single document. Return decoded records.
@@ -93,6 +93,6 @@ Submit S3-W4 as one module plus tests and a short choice memo. Assume valid list
 4. Each function returns a fresh equal list without modifying the input. Test empty input, duplicate rows, a zero count, leading zeroes and a title containing a comma, quote, accent, ampersand and angle brackets. Check output types explicitly.
 5. Recommend a format for each Meridian recipient. Include one limitation per format and a separate check needed before accepting external records.
 
-**Rubric · 20 points.** Five per format and five for tests and selection rationale. For recovery introduce a third column order and another namespace prefix. Repeat the affected checks under [course policy](../../POLICIES.md).
+**Check yourself.** Look at each format, your tests and the reasons for your choice. To practice again, introduce a third column order and another namespace prefix, and repeat the checks they affect.
 
 References checked Dec 17, 2026. See [CSV](https://docs.python.org/3/library/csv.html), [JSON](https://docs.python.org/3/library/json.html) and [ElementTree](https://docs.python.org/3/library/xml.etree.elementtree.html).

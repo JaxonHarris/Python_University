@@ -135,6 +135,6 @@ The example makes reuse observable. Formatting a short string may be cheaper tha
 
 Implement `summaries(batches)` returning a pair of lists. Each batch supplies triples of branch, copies and integer weight. Inputs are valid, finite and may be single-use iterators. Compute a list of consecutive run totals as branch and weight pairs, preserving runs across batch boundaries. Also return a list of all-day branch totals sorted by branch. Consume the original input once. Keep only the output, current run and one total per branch. Do not sort the input records.
 
-Use batches `[("N", 2, 4), ("S", 1, 2)]`, an empty batch and `[("S", 3, 1), ("N", 1, 6)]`. Test empty input, one branch and a generator of generators. Submit both outputs, your implementation, generator endings, cache trace and a short explanation of where you chose iteration over eager evaluation.
+Use batches `[("N", 2, 4), ("S", 1, 2)]`, an empty batch and `[("S", 3, 1), ("N", 1, 6)]`. Test empty input, one branch and a generator of generators. Put together both outputs, your implementation, generator endings, cache trace and a short explanation of where you chose iteration over eager evaluation. Then compare with the answer notes.
 
 Review [Pack 27](../week_27/README.md), [iterator tools](https://docs.python.org/3.12/library/itertools.html) and [function tools](https://docs.python.org/3.12/library/functools.html). Return to the [workshops](README.md).

@@ -1,38 +1,40 @@
-# Stage 2 · Associate practice exams
+# Stage 2 · PCAP practice exams
 
-Take a form on a study day after Pack 13, its lab and quiz, the [eight workshops](README.md) and [portfolio](project.md). Reserve an uninterrupted 65 minutes.
+After the eight [associate workshops](README.md) and the [inventory project](project.md), the dashboard gives you a review session, a timed practice exam and a reminder to take the real exam. The practice does not count toward your course grade.
 
-- [PCAP-A · Start or print Form A](pcap_a.html)
-- [PCAP-B · Start or print Form B](pcap_b.html)
-- [PCAP-C · Start or print Form C](pcap_c.html)
+- [PCAP practice exam · Form A](pcap_a.html)
+- [PCAP practice exam · Form B](pcap_b.html)
+- [PCAP practice exam · Form C](pcap_c.html)
 
 ## Take one form
 
-Close notes, browsers used for research, editors, AI tools and Python interpreters. Use a blank sheet for scratch work. Print before starting if you prefer paper and set a separate timer. The offline page has no pause. Switching tabs does not stop the clock. Refreshing loses the attempt.
+- Each form has 42 questions and 65 minutes, the same as the real exam.
+- Close your notes, other tabs, AI tools and Python. A blank sheet of paper is fine.
+- Start when you have the whole 65 minutes. If you leave the page, the timer keeps running. When time runs out, your answers are submitted for you.
+- Aim to have reached question 21 by halfway, and check for unanswered questions before you submit.
+- An exact answer earns one point. When a question says **Select TWO**, choose exactly two. A missing or extra choice earns nothing.
 
-Answer all 42 items. Type one letter or both requested letters, such as AC, in the response field. Keep the question IDs on a paper attempt. Work in order or revisit difficult items before finishing. At 30 minutes, aim to have reached item 20. Save the complete sheet after it locks and submit it for review. The page does not transmit or grade answers.
+You can take a form again, but only a form you have not seen shows whether you are ready.
 
-## Interpret your result
+## Read your result
 
-For follow-up, use the [verification checks](verification.md) to work through the details behind each missed objective.
+You see your score for each section, the reason behind every answer and what to review. For every question you missed, explain the mistake in your own words, go back to the workshop and try a fresh case before the next form. Questions you missed also come back in your **Daily review**.
 
-The course awards one point per exact response, with no partial credit. Write down the percentage and the form ID. A result of 38/42 or higher clears the 90% study target for one form. You need three **different** timed forms at that level. Repeating one form counts once. Review each missed skill on fresh examples under the [mastery policy](../../POLICIES.md).
+The course's target is **90% on three different forms**: 38 of 42 right. It is our target, not the official pass mark.
 
-The [Python Institute PCAP-31-04 overview](https://pythoninstitute.org/pcap) lists 42 questions, 65 minutes and a 72% passing score. It recommends PCEP knowledge and lists no formal prerequisite. Its scoring weights differ from raw item proportions. This independent course simulation uses original questions and a text entry format. It does not predict an official result or grant a credential.
+| Questions | Section | Weight | Review |
+|---|---|---|---|
+| 1–5 | Modules and packages | 12% | [Pack 11](../week_11/README.md), [Workshop 1](packages.md) |
+| 6–10 | Exceptions | 12% | [Pack 10](../week_10/README.md), [Workshop 3](text.md) |
+| 11–14 | Strings | 9.5% | [Pack 13](../week_13/README.md), [Workshop 3](text.md) |
+| 15–26 | Objects | 28.5% | [Pack 9](../week_09/README.md), [Pack 13](../week_13/README.md), [Workshop 2](objects.md) |
+| 27–36 | Advanced constructs and files | 24% | [Workshop 4](loops.md), [Workshop 5](matching.md), [Workshop 6](functions.md), [Workshop 7](streams.md) |
+| 37–42 | Testing, debugging, collaboration and AI | 14% | [Pack 12](../week_12/README.md), [Workshop 8](review.md) |
 
-## Where to review
+Weight is the section's share of the real exam. For more practice, use the [84 practice exercises](drills.html). The [verification checks](verification.md) go through the details behind each objective.
 
-Use the [practice bank](drills.html) to find your numbered item and solve a fresh question before taking another timed form.
+## The real exam
 
-The [published syllabus](https://pythoninstitute.org/pcap-exam-syllabus) has six sections. Forms A, B and C follow its objective order. References checked Dec 16, 2026.
+The [PCAP exam page](https://pythoninstitute.org/pcap) lists PCAP-31-04: 42 questions, 65 minutes and 72% to pass. PCEP is recommended first but not required. You take it online through TestNow. The [syllabus](https://pythoninstitute.org/pcap-exam-syllabus) lists what it covers, and the [exam policies](https://pythoninstitute.org/exam-policies) have the rules. Check all three again before you buy a voucher. They were checked December 21, 2026.
 
-| Items | Section | Published weight | Course practice |
-|---|---|---:|---|
-| 01–05 | Modules and packages | 12% | [Pack 11](../week_11/README.md), [W1](packages.md) |
-| 06–10 | Exceptions | 12% | [Pack 10](../week_10/README.md), [W3](text.md) |
-| 11–14 | Strings | 9.5% | [Pack 13](../week_13/README.md), [W3](text.md) |
-| 15–26 | Objects | 28.5% | [Pack 9](../week_09/README.md), [Pack 13](../week_13/README.md), [W2](objects.md) |
-| 27–36 | Advanced constructs and I/O | 24% | [W4](loops.md), [W5](matching.md), [W6](functions.md), [W7](streams.md) |
-| 37–42 | Testing, debugging, collaboration and AI | 14% | [Pack 12](../week_12/README.md), [W8](review.md) |
-
-After grading, identify the earliest missed skill in each weak section. Recreate the mistake with different fictional data, explain the behavior aloud and verify your correction before starting a new form.
+These are original course questions. The real exam also has interactive questions and its own scoring, so a course score does not predict or guarantee an official result.
