@@ -1,6 +1,6 @@
 # W6 · Did the receipt print twice?
 
-After [L078](../week_26/class_078.html) · Course extension · 100 flexible minutes · Python 3.12 or paper
+After [L078](../week_26/class_078.html) · Course extension · 100 flexible minutes
 
 A Meridian clerk presses Print twice. The screen should show the current status both times. The local printer should receive one job. How much structure does this small workflow need?
 
@@ -162,6 +162,6 @@ Implement a small offline return desk. Use **Command**, **Observer** and either 
 - Commands store an item ID and action and can be replayed. On each successful change, notify two independent list observers with the same immutable pair of item ID and new status. Assume these listeners never raise.
 - Replay verify A, verify A, verify B, close A, close A. Then try close C and verify A separately. Create another desk to check isolation.
 
-Submit the implementation, predicted and observed states, both event logs, and tests for repeats and errors. Include a short decision note identifying all eight patterns in the examples. Explain which one would make independent desks particularly difficult to test and how you would recover after a lost printer acknowledgment without blindly resending.
+Put together the implementation, predicted and observed states, both event logs, and tests for repeats and errors. Include a short decision note identifying all eight patterns in the examples. Explain which one would make independent desks particularly difficult to test and how you would recover after a lost printer acknowledgment without blindly resending. Then compare with the answer notes.
 
 Return to the [workshops](README.md).

@@ -1,33 +1,39 @@
-# Stage 1 · PCEP timed practice
+# Stage 1 · PCEP practice exams
 
-Finish the Pack 4 quiz, [management report](project.md), [short assessment](practice.md) and [garden workshops](garden.md) first. Reserve 50 uninterrupted minutes for each form, on separate study days.
+After the [management report](project.md) and the ten [garden desk workshops](garden.md), the dashboard gives you a review session, a timed practice exam and a reminder to take the real exam. The practice does not count toward your course grade.
 
-- [PCEP-A · Start or print Form A](pcep_a.html)
-- [PCEP-B · Start or print Form B](pcep_b.html)
-- [PCEP-C · Start or print Form C](pcep_c.html)
-
-Use the [100 theater exercises](drills.html) for open-book practice between attempts. Each exercise points to a workshop and the matching objective on all three forms.
+- [PCEP practice exam · Form A](pcep_a.html)
+- [PCEP practice exam · Form B](pcep_b.html)
+- [PCEP practice exam · Form C](pcep_c.html)
 
 ## Take one form
 
-Close notes, AI tools, editors, Python and reference pages. Use a blank scratch sheet. For paper, print the blank form first, write each question ID beside your answer and set a separate timer. The offline timer runs while you change tabs. Reloading discards the attempt.
+- Each form has 35 questions and 50 minutes, the same as the real exam.
+- Close your notes, other tabs, AI tools and Python. A blank sheet of paper is fine.
+- Start when you have the whole 50 minutes. If you leave the page, the timer keeps running. When time runs out, your answers are submitted for you.
+- Aim to have reached question 18 by halfway, and check for unanswered questions before you submit.
+- An exact answer earns one point. When a question says **Select TWO**, choose exactly two. A missing or extra choice earns nothing.
 
-Answer each item with one letter A–D unless it says **Select TWO**. For two choices, enter both letters together, for example AC. In output choices, “then” separates lines. Aim to reach item 18 by halfway. Check unanswered items before finishing. After locking, save the complete answer sheet including any blanks and submit it for review. The page keeps no permanent copy and sends nothing.
+You can take a form again, but only a form you have not seen shows whether you are ready.
 
-## Interpret the result
+## Read your result
 
-One exact answer earns one point. Extra letters, missing choices and blanks receive zero. A score of 32 out of 35 clears the course target of 90% on one form. Write down the percentage and the form ID. Pass three distinct timed forms at that level. Repeating a form still counts once. For every miss, explain the mistake, revisit the linked workshop and try a fresh case before the next form. The [85% essential skill rule](../../POLICIES.md) applies separately.
+You see your score for each section, the reason behind every answer and what to review. For every question you missed, explain the mistake in your own words, go back to the workshop and try a fresh case before the next form. Questions you missed also come back in your **Daily review**.
 
-| Items | Focus | Workshop review | Official section weight |
+The course's target is **90% on three different forms**: 32 of 35 right. It is our target, not the official pass mark.
+
+| Questions | Section | Weight | Review |
 |---|---|---|---|
-| 01–06 | Expressions, names and execution | [W1](syntax.md) and [W2](expressions.md) | 17% |
-| 07–14 | Branches and loops | [W3](decisions.md) and [W4](iteration.md) | 23% |
-| 15–23 | Collections and text | [W5](lists.md), [W6](collections.md) and [W7](strings.md) | 26% |
-| 24–30 | Calls and exceptions | [W8](calls.md) and [W9](recovery.md) | 20% |
-| 31–35 | Files and libraries | [W9](recovery.md) and [W10](modules.md) | 14% |
+| 1–6 | Expressions, names and execution | 17% | [Workshop 1](syntax.md), [Workshop 2](expressions.md) |
+| 7–14 | Branches and loops | 23% | [Workshop 3](decisions.md), [Workshop 4](iteration.md) |
+| 15–23 | Collections and text | 26% | [Workshop 5](lists.md), [Workshop 6](collections.md), [Workshop 7](strings.md) |
+| 24–30 | Functions and exceptions | 20% | [Workshop 8](calls.md), [Workshop 9](recovery.md) |
+| 31–35 | Files and libraries | 14% | [Workshop 9](recovery.md), [Workshop 10](modules.md) |
 
-## External exam
+Weight is the section's share of the real exam. For more practice, use the [100 theater exercises](drills.html). They are open-book, and each one points to its workshop.
 
-The [Python Institute overview](https://pythoninstitute.org/pcep) and [PCEP-30-03 blueprint](https://pythoninstitute.org/pcep-exam-syllabus) were checked December 17, 2026. The entry exam has no prerequisite and lists TestNow delivery, 35 questions, 50 minutes and a 70% passing standard. Recheck availability and rules at the exam milestone.
+## The real exam
 
-These original exercises follow the objective order in blueprint 1.5. The course uses equal points and text responses, including multiple selection and scenarios. The external exam includes interactive items and its own scoring. A course result cannot guarantee an external score.
+The [PCEP exam page](https://pythoninstitute.org/pcep) lists PCEP-30-03: 35 questions, 50 minutes, 70% to pass and no prerequisites. You take it online through TestNow. The [syllabus](https://pythoninstitute.org/pcep-exam-syllabus) lists what it covers, and the [exam policies](https://pythoninstitute.org/exam-policies) have the rules. Check all three again before you buy a voucher. They were checked December 21, 2026.
+
+These are original course questions. The real exam also has interactive questions and its own scoring, so a course score does not predict or guarantee an official result.

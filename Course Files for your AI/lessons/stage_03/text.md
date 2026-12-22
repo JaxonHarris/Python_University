@@ -1,6 +1,6 @@
 # Workshop 6 · From catalog text to a display
 
-After [Pack 18](../week_18/README.md) and [Workshop 5](models.md) · Four 20-minute blocks plus a 30-minute challenge. Run the examples on Python 3.11+. The t-string comparison is a paper exercise about Python 3.14. Use fictional values only. Predict each result, run the block on its own and explain one change.
+After [Pack 18](../week_18/README.md) and [Workshop 5](models.md) · Four 20-minute blocks plus a 30-minute challenge. The t-string comparison is a paper exercise about Python 3.14. Use fictional values only. Predict each result, run the block on its own and explain one change.
 
 ## A · Which parts can change?
 
@@ -73,7 +73,7 @@ print("{:03d}".format(n), "%03d" % n, Template("$n").substitute(n=n))
 
 The compiler parses f-string expressions with the surrounding source. Values are evaluated when execution reaches that expression. The debug equals includes the expression text. The nested width builds the format specification at runtime. Formatting delegates to the value type's __format__. A missing name in an f-string raises NameError. A missing named field in str.format with ordinary keyword arguments raises KeyError. An unsupported presentation code such as Q for an int raises ValueError.
 
-**Explore bytecode.** In a scratch interpreter define `def show(n): return f"Qty {n:03d}"` and inspect it with `import dis` and `dis.dis(show)`. Find where n is loaded and where formatting and assembly occur. CPython opcode names vary by release. Compare with `return "Qty {:03d}".format(n)`, which looks up and calls a method. Percent formatting applies an operator and dollar templates parse placeholders. Performance also depends on the interpreter, value types and reuse. Compare identical outputs over repeated trials with setup outside the timed block before drawing a conclusion from timing.
+**Explore bytecode.** In the practice pad define `def show(n): return f"Qty {n:03d}"` and inspect it with `import dis` and `dis.dis(show)`. Find where n is loaded and where formatting and assembly occur. CPython opcode names vary by release. Compare with `return "Qty {:03d}".format(n)`, which looks up and calls a method. Percent formatting applies an operator and dollar templates parse placeholders. Performance also depends on the interpreter, value types and reuse. Compare identical outputs over repeated trials with setup outside the timed block before drawing a conclusion from timing.
 
 ## D · Keep data separate from layout
 
@@ -94,13 +94,13 @@ The dollar sign inside the value stays literal. Substitution does not automatica
 
 ## Transfer · The shelf badge
 
-Submit S3-W6 as a module, tests and an explanation of the output boundary.
+Write one module with its tests and explain the output boundary. Then compare with the answer notes.
 
 1. Build a frozen Badge with title (assume text) and a frozenset of codes. A class method build accepts title and a space-separated string. Reject any token outside BK or CD followed by a hyphen and two ASCII digits. Allow an empty collection. Preserve leading zeroes.
 2. Implement formatting. An empty specification returns the raw title. The spec count returns the number of unique tokens with at least three digits and zero padding. Other specs raise ValueError.
 3. Produce a paragraph with the fixed markup `<p>COUNT | TITLE</p>` using the count format and the title escaped exactly once for HTML text. Keep the raw title in the model.
 4. Test duplicate order, stable hash-based lookup, malformed suffixes, Unicode digits, an empty collection, bad specifications, dollar signs and literal ampersands. Explain how a live proxy would change the contract and what a t-string processor would still have to do.
 
-**Rubric · 20 points.** Five each for snapshot semantics, pattern and validation, formatting and output safety, and tests with rationale. Reassess on new prefixes and a different output destination under [course policy](../../POLICIES.md).
+**Check yourself.** Look at snapshot semantics, pattern and validation, formatting and output safety, and tests with rationale. To practice again, use new prefixes and a different output destination.
 
 References checked Dec 17, 2026. See [mapping proxies](https://docs.python.org/3/library/types.html#types.MappingProxyType), [regular expressions](https://docs.python.org/3/library/re.html#re.findall), [formatting](https://docs.python.org/3/library/string.html), [disassembly](https://docs.python.org/3/library/dis.html) and [template string literals](https://docs.python.org/3/library/string.templatelib.html).

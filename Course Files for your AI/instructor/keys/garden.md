@@ -1,6 +1,6 @@
-# Garden desk feedback
+# Garden desk · Answer notes
 
-Instructor copy. Ask for the trace before offering a hint. Accept equivalent solutions. For each G task check the result, reason and proposed check separately. Record the item that needs another try, then vary the synthetic input for retrieval. These workshops carry no grade.
+One section per workshop. The dashboard shows a section after the student has tried that workshop. Other correct solutions are fine. Workshops carry no grade.
 
 ## W1 · Read a garden program
 

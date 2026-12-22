@@ -16,8 +16,10 @@
       done: {},                  // lesson id -> ISO time marked done
       subs: {},                  // item id -> {attempts:[...]}
       drafts: {},                // item id -> {files, answers, started}
-      exits: {},                 // lesson id -> {text, at}: exit tickets, saved as the student types
+      exits: {},                 // lesson or workshop id -> {text, at}: exit tickets and workshop answers, saved as the student types
       practice: {},              // lesson id -> the code in its practice box
+      bank: {},                  // practice bank exercise -> 1 when the student had it right, 0 when not
+      certs: {},                 // Python exam code -> {status, date}: what the student said about the real exam
       outbox: {},                // path -> text: files waiting for the course folder to be connected
       ai: {},                    // item id -> grade from the student's own AI (mirrors grades/ai_grades.js)
       log: [],                   // short history of re-plans, pauses and start-date moves
@@ -184,6 +186,7 @@
   const CATEGORY = {hw: 'hw', lab: 'lab', quiz: 'quiz', midterm: 'midterm', project: 'project', final: 'final', capstone: 'capstone'};
   const CATEGORY_NAME = {hw: 'Homework', quiz: 'Quizzes', lab: 'Labs', midterm: 'Midterms', project: 'Projects', final: 'Final', capstone: 'Capstone'};
   const ONE_TRY = new Set(['quiz', 'midterm', 'final']);
+  // Practice exams have no category: they are scored, but they are not part of the course grade.
 
   /* An attempt holds an automatic part (checks the dashboard can score) and a
      written part (scored by the built-in AI, the student's own AI or the
@@ -203,7 +206,7 @@
 
   function latePenalty(id, a) {
     const s = state.setup;
-    if (!s || !s.latePolicy || !a) return 0;
+    if (!s || !s.latePolicy || !a || !CATEGORY[PU.item(id).kind]) return 0;
     const due = a.due == null ? PU.schedule.deadline(id) : a.due;
     if (!due) return 0;
     const end = parse(due).getTime() + DAY - 6e4; // 11:59 p.m. on the due day

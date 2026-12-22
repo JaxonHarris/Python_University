@@ -1,6 +1,6 @@
 # Workshop 7 · Review a maintenance patch
 
-After [Pack 19](../week_19/README.md) · Python 3.9+ · Four 20-minute blocks and one 30-minute challenge. Use a scratch file and fictional data. The core exercise uses only the standard library. Tool commands are optional comparisons for an already provisioned practice environment. The paper path uses the same decision criteria.
+After [Pack 19](../week_19/README.md) · Four 20-minute blocks and one 30-minute challenge. Use fictional data. The core exercise uses only the standard library. Tool commands are optional comparisons for an already provisioned practice environment. The paper path uses the same decision criteria.
 
 ## A · Choose the right authority
 
@@ -19,7 +19,7 @@ PEP 8 guides code style. PEP 257 addresses docstrings. Neither replaces the publ
 
 ## B · Read documentation as a caller
 
-Save this independent example as a scratch module. Decide which text a documentation tool sees before running it.
+Open this independent example in the practice pad. Decide which text a documentation tool sees before running it.
 
 ```python
 """Prepare display text for the Meridian desk."""
@@ -111,9 +111,9 @@ For the two calls, the negative outcome was never exercised. The final return is
 
 **Change request.** Draw the two decisions. Trace a negative input and name its expected exception. Cross out the unreachable statement. Describe the regression test that would protect a future refactor from changing the zero case.
 
-## Transfer · Submit a review and a patch
+## Transfer · Write a review and a patch
 
-Submit S3-W7 as a corrected module, tests and short review memo. Use this intentionally flawed fixture as text.
+Write a corrected module, its tests and a short review memo. Then compare with the answer notes. Use this intentionally flawed fixture as text.
 
 ```text
 import math
@@ -132,6 +132,6 @@ def badge(Count=0):
 3. Write unittest checks for omitted input, the public keyword, negative, zero and positive counts. Draw a decision table and distinguish an unvisited reachable branch from unreachable code.
 4. Use ast.parse on the original text to identify module-level imports and the function's docstring status. Compare with the corrected source. Give one limitation of this check. Justify the patch using PEP 8, PEP 257 and one idea from PEP 20.
 
-**Rubric · 20 points.** Five each for compatibility and readable style, documentation, justified diagnostics and configuration, and tests with coverage reasoning. For recovery use a renamed local and a new threshold under [course policy](../../POLICIES.md).
+**Check yourself.** Look at compatibility and readable style, documentation, justified diagnostics and configuration, and tests with coverage reasoning. To practice again, use a renamed local and a new threshold.
 
 References checked Dec 17, 2026. [PEP 1](https://peps.python.org/pep-0001/), [PEP 8](https://peps.python.org/pep-0008/), [PEP 20](https://peps.python.org/pep-0020/) and [PEP 257](https://peps.python.org/pep-0257/) give the underlying guidance. Compare [Ruff configuration](https://docs.astral.sh/ruff/configuration/), [Flake8 options](https://flake8.pycqa.org/en/latest/user/options.html), [Pylint message control](https://pylint.readthedocs.io/en/latest/user_guide/messages/message_control.html), [Black options](https://black.readthedocs.io/en/stable/usage_and_configuration/the_basics.html) and [isort options](https://isort.readthedocs.io/en/latest/configuration/options.html).

@@ -143,6 +143,6 @@ An import inside the hook defers loading the sibling until needed. This also def
 
 Build a slotted, frozen dataclass `Ticket` with a single integer field `code` in 0–99. Reject booleans and invalid values with ValueError. Format 7 as T07 by default and 07 for the spec `digits`. Reject unknown specs. For a scanner emit the single byte with value 7. Implement an in-memory module `archive` exposing only Ticket through discovery and wildcard exports. Simulate loading with a list recording each resolution of Ticket. Repeated reads must return the same class. Unknown names must raise AttributeError without adding to the list.
 
-Submit the implementation, your measurement comparison, scope predictions and checks for 0, 7, 99, an invalid code, an unknown format, mutation and a missing attribute. Show discovery before the first load and after two reads. Explain where you would use a flexible record instead.
+Put together the implementation, your measurement comparison, scope predictions and checks for 0, 7, 99, an invalid code, an unknown format, mutation and a missing attribute. Show discovery before the first load and after two reads. Explain where you would use a flexible record instead. Then compare with the answer notes.
 
 Use the [Pack 25 readings](../week_25/README.md), [dataclass options](https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass) and [timeit trials](https://docs.python.org/3.12/library/timeit.html#timeit.repeat). Return to the [workshops](README.md).

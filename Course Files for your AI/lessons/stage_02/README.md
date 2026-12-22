@@ -1,6 +1,6 @@
 # Stage 2 · Associate workshops
 
-Work through these eight self-paced sessions after [Pack 13](../week_13/README.md) and before the Stage 2 practice exam. Each takes 30 minutes, four hours in total. They are ungraded preparation. Continue with the [inventory project](project.md) after the workshops. Then review [PCAP timed practice](exam.md).
+These eight 30-minute workshops come after [Pack 13](../week_13/README.md) and get you ready for the [inventory project](project.md) and the PCAP exam. They are not graded. Each workshop opens in order on **Today**. When you have tried its tasks, click **Finish workshop** to see the answer notes. After the project come a review session, a [timed practice exam](exam.md) and the real exam, if you want to take it.
 
 | Session | Question to answer | PCAP-31-04 areas practiced |
 |---|---|---|
@@ -23,7 +23,7 @@ Use the [42 verification checks](verification.md) to practice the 201 detailed P
 
 ## Cumulative midterm
 
-[Open the Stage 2 midterm](midterm.html) after the Pack 10 lab and quiz. It covers Packs 1–10. It is timed and closed-book, and you get one try, so start when you have the full time available. The midterm does not count toward the three certification practice exams.
+[Open the Stage 2 midterm](midterm.html) after the Pack 10 lab and quiz. It covers Packs 1–10. It is timed and closed-book, and you get one try, so start when you have the full time available. The midterm is not one of the three PCAP practice exams.
 
 **Study routine** — Predict before executing. Record the smallest input that challenges your prediction. After practice, explain the rule without looking and solve a fresh variation. Revisit missed skills after 1, 3, 7, 14 and 30 days. Ask your AI for feedback on the specific trace you attempted. Use [course policies](../../POLICIES.md) for formal mastery and retests.
 

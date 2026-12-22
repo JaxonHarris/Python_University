@@ -28,7 +28,7 @@ class WorkshopTests(TestCase):
     @classmethod
     def setUpClass(cls):
         cls.keys=reviewed(ROOT/'instructor/keys/stage_02_workshops.md',
-                          'eaeb9dbe14b82c01b3e5a85ac3b2ba434becbc1a33826af1d2ab848dd931166f')
+                          '998e9335ecbb9defcfdd9126dbf25afb888444ef209b20a08a954d5bca0cf54e')
 
     def test_package(self):
         rules,report=demo('packages')

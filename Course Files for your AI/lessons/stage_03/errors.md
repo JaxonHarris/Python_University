@@ -1,6 +1,6 @@
 # Workshop 2 · Contracts and failure reports
 
-After [Pack 16](../week_16/README.md) · Four 20-minute blocks plus one 30-minute transfer. Use **Python 3.11 or newer** for this workshop. On an older interpreter, trace the examples on paper. The parser must support `except*` even if that branch never runs. Run each block independently. Spend five minutes predicting, five observing and ten explaining or changing a case.
+After [Pack 16](../week_16/README.md) · Four 20-minute blocks plus one 30-minute transfer. The examples use `except*`, which came with Python 3.11. The dashboard's Python is newer. Run each block independently. Spend five minutes predicting, five observing and ten explaining or changing a case.
 
 Meridian Library receives shelf counts from several branches. A missing method should prevent a reader from starting. A bad row should carry its cause. Several bad rows should be visible together.
 
@@ -145,14 +145,14 @@ Both inner handlers run. The unmatched lookup failure propagates to the outer ha
 
 ## Transfer · Branch imports
 
-Submit a scratch module, tests and a one-paragraph diagnosis as S3-W2.
+Write one module with its tests and a one-paragraph diagnosis. Then compare with the answer notes.
 
 1. Create abstract Reader and Reporter contracts for read(value) and report(counts). Implement Desk inheriting both. A compatible ABCMeta subclass must supply a default revision of 1 in each new namespace unless that body declares one. A class method should expose the actual class name and revision.
 2. In read require a string. Raise TypeError for other input. Parse with int. Translate conversion failures into BadCount using an explicit cause. Raise BadCount directly for a negative result. In report return the sum.
 3. Implement run(values) on Desk. Process all rows in order. Add a note of the form `row 1` using one-based positions to each BadCount or TypeError. Raise one ExceptionGroup with message `counts` if any failed. Otherwise return report's result. Unexpected exceptions should escape.
 4. Test success, empty input, both bad-count paths, a non-string, retained causes, notes and subclass metadata. Demonstrate nested partial handling on a mixed batch. Explain why the outer handler still runs. Compare your behavior with returning only successful counts.
 
-**Rubric · 20 points.** Five each for contracts and metadata, exception identity and cause, group structure and routing, and independent tests with explanation. Revisit a weak block and use a fresh batch for reassessment under [course policy](../../POLICIES.md).
+**Check yourself.** Look at contracts and metadata, exception identity and cause, group structure and routing, and independent tests with explanation. Go back to a weak block and repeat it with a fresh batch.
 
 ## Sources
 
