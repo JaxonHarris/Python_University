@@ -1,12 +1,3 @@
-Different working solutions for homework and labs. The dashboard shows them after the student
-submits, beside the student's own code.
-
-Format: "# item", then for each solution "## title", an optional line of labels, a short note
-and one Python block. Labels, separated by commas: "common" marks the style most Python
-programmers write, "preview L043" marks code that uses something taught later, in that lesson.
-A lab solution holds only the part the student builds, named in "# item · Part 2". Every solution
-is run by checks/test_solutions.py. Rebuild with tools/build_dashboard.py.
-
 # HW-001
 ## One step per line
 Each line does one job and every value gets its own name. It is the longest version, and the easiest to read and fix.
@@ -33,6 +24,132 @@ age = int(input("How old are you? "))
 greeting = "Hello, " + name + "."
 future = "In 5 years you will be " + str(age + 5) + "."
 print(greeting + " " + future)
+```
+## Fill in the blanks with an f-string
+Labels: preview L043
+The `f` before the quotes tells Python to replace each `{...}` with its value. You need no `+` and no `str()`, and the spaces are easier to see. Most Python programmers write it this way once they know it.
+```python
+name = input("What is your name? ")
+age = int(input("How old are you? "))
+print(f"Hello, {name}. In 5 years you will be {age + 5}.")
+```
+
+# HW-002
+## Print each answer directly
+Labels: common
+The calculation goes straight into `print()`. That is short and clear when you need a value only once. The swap still needs its extra name, `temp`, to hold the first value.
+```python
+miles = 18
+hours = 3
+print(miles / hours)
+
+price = 7.99
+print(price * 4)
+print(round(price * 4))
+
+first = "Mira"
+last = "Lane"
+print(first + " " + last)
+print(last + ", " + first)
+
+x = 10
+y = 3
+print(x / y)
+print(x // y)
+print(x % y)
+
+a = 1
+b = 2
+temp = a
+a = b
+b = temp
+print(a, b)
+
+n = 5
+n = n + 5
+m = n
+n = n * 2
+print(n, m)  # m still names 10. Only the name n moved on to 20.
+```
+## Name every result
+Each answer is saved under a name before it is printed. The names explain the numbers, and `total` is worked out once and used twice.
+```python
+miles = 18
+hours = 3
+speed = miles / hours
+print(speed)
+
+price = 7.99
+total = price * 4
+whole_dollars = round(total)
+print(total)
+print(whole_dollars)
+
+first = "Mira"
+last = "Lane"
+normal_order = first + " " + last
+last_name_first = last + ", " + first
+print(normal_order)
+print(last_name_first)
+
+x = 10
+y = 3
+exact = x / y
+whole_times = x // y
+left_over = x % y
+print(exact)
+print(whole_times)
+print(left_over)
+
+a = 1
+b = 2
+old_a = a
+a = b
+b = old_a
+print(a, b)
+
+n = 5
+n = n + 5
+m = n
+n = n * 2
+print(n, m)  # m still names 10. Only the name n moved on to 20.
+```
+## Commas instead of plus signs
+A comma in `print()` puts a space between the values, so the names need less gluing. The remainder is worked out by hand here: take the whole groups of 3 away from 10 and see what is left. `x % y` does the same in one step. The swap saves `b` first, which works just as well as saving `a`.
+```python
+miles = 18
+hours = 3
+print(miles / hours)
+
+price = 7.99
+total = price * 4
+print(total)
+print(round(total))
+
+first = "Mira"
+last = "Lane"
+print(first, last)
+print(last + ",", first)
+
+x = 10
+y = 3
+whole_times = x // y
+print(x / y)
+print(whole_times)
+print(x - whole_times * y)
+
+a = 1
+b = 2
+temp = b
+b = a
+a = temp
+print(a, b)
+
+n = 5
+n = n + 5
+m = n
+n = n * 2
+print(n, m)  # m still names 10. Only the name n moved on to 20.
 ```
 
 # LAB-01 · Part 2

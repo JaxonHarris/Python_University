@@ -701,28 +701,64 @@
   }
 
   // ----------------------------------------------------------- answer keys
-  // The student's own code. For a lab, only the part the solutions cover, without the instructions.
-  function ownCode(it, files, part) {
-    let code = (files && files[it.file]) || '';
-    if (part) {
-      const from = code.indexOf('# PART ' + part);
-      if (from >= 0) code = code.slice(from).split(/^# ={20,}$/m)[0];
+  // The functions, classes and other statements of a Python file, each with its name and its lines.
+  function pythonBlocks(code) {
+    const blocks = [];
+    let decorated = false;
+    for (const line of code.split('\n')) {
+      const starts = /^[^\s#)\]}]/.test(line) && !decorated;
+      if (starts || !blocks.length) blocks.push({name: '', lines: []});
+      const block = blocks[blocks.length - 1];
+      const def = /^(?:async\s+)?(def|class)\s+(\w+)(.*)/.exec(line);
+      if (def) { block.name = def[2]; block.test = def[1] === 'class' && /TestCase/.test(def[3]); }
+      block.lines.push(line);
+      decorated = /^@/.test(line);
     }
-    return code.split('\n').filter(l => !/^#/.test(l)).join('\n').trim();
+    return blocks;
   }
+
+  // The student's own code beside a solution: the functions and classes the solutions show (and the
+  // student's own helpers), or the parts of a lab they cover. The instructions in the file are left out.
+  function ownCode(it, files, list) {
+    const starter = it.files[it.file] || '';
+    let code = (files && files[it.file]) || '';
+    const names = new Set(list.flatMap(s => pythonBlocks(s.code)).map(b => b.name).filter(Boolean));
+    if (names.size) {
+      const given = new Set(pythonBlocks(starter).map(b => b.name));
+      const mine = pythonBlocks(code).filter(b => b.name && !b.test && (names.has(b.name) || !given.has(b.name)));
+      if (mine.length) code = mine.map(b => b.lines.join('\n').trimEnd()).join('\n\n\n');
+    } else if (list[0].parts) {
+      const [from, to = from] = list[0].parts;
+      code = code.split(/^# ={20,}$/m).filter(part => {
+        const n = +(/^\s*# PARTS? (\d+)/.exec(part) || [])[1];
+        return n >= from && n <= to;
+      }).join('');
+    }
+    const instructions = new Set(starter.split('\n').map(l => l.trim()).filter(l => l.startsWith('#')));
+    return code.split('\n').filter(l => !instructions.has(l.trim())).join('\n').replace(/\n{3,}/g, '\n\n\n').trim();
+  }
+
+  // Code with long lines wrapped. The rest of a wrapped line hangs to the right of where it started.
+  const codeHtml = code => '<pre tabindex="0"><code>' + code.split('\n').map(l => {
+    const indent = /^ */.exec(l)[0].length + 4;
+    return '<span style="padding-left:' + indent + 'ch;text-indent:-' + indent + 'ch">' + esc(l) + '\n</span>';
+  }).join('') + '</code></pre>';
 
   // Several working solutions, one at a time, beside the student's own code.
   function solutionsHtml(it, k, files) {
     const list = k.solutions || [];
     if (!list.length) return '';
-    const mine = ownCode(it, files, list[0].part);
+    const mine = codeHtml(ownCode(it, files, list) || '# Nothing written here yet');
     return '<div class="card solutions"><h2>Different ways to solve it</h2>' +
-      '<p>All of these programs are correct. Compare them with yours: what is the same, and what would you borrow?</p>' +
-      '<div class="tabs" role="tablist" aria-label="Solutions">' + list.map((s, i) => '<button role="tab" data-way="' + i + '" id="way' + i + '" aria-controls="wayp' + i + '" aria-selected="' + !i + '"' + (i ? '' : ' class="on"') + '>' + (i + 1) + '. ' + esc(s.title) + '</button>').join('') + '</div>' +
-      list.map((s, i) => '<div role="tabpanel" class="way" id="wayp' + i + '" aria-labelledby="way' + i + '"' + (i ? ' hidden' : '') + '><div class="doc">' + PU.md.render(s.note, '') + '</div>' +
-        (s.common || s.preview ? '<p>' + (s.common ? '<span class="pill ok">Most common style</span> ' : '') + (s.preview ? '<span class="pill info">Preview: you learn this in Lesson ' + (+s.preview.slice(1)) + '</span>' : '') + '</p>' : '') +
-        '<div class="grid2"><div><h3>Your code</h3><pre tabindex="0"><code>' + esc(mine || '(nothing written yet)') + '</code></pre></div>' +
-        '<div><h3>This solution</h3><pre tabindex="0"><code>' + esc(s.code.trim()) + '</code></pre></div></div></div>').join('') + '</div>';
+      '<p>Every version below works. Compare each one with yours: what is the same, and what would you borrow?</p>' +
+      '<div class="tabs" role="tablist" aria-label="Solutions">' + list.map((s, i) =>
+        '<button role="tab" id="way' + i + '" data-way="' + i + '" aria-controls="wayp' + i + '" aria-selected="' + !i + '"' + (i ? '' : ' class="on"') + '>' +
+        (s.preview ? 'Preview: ' : (i + 1) + '. ') + esc(s.title) + '</button>').join('') + '</div>' +
+      list.map((s, i) => '<div role="tabpanel" class="way" id="wayp' + i + '" aria-labelledby="way' + i + '"' + (i ? ' hidden' : '') + '>' +
+        (s.common ? '<p><span class="pill ok">Most common style</span></p>' : '') +
+        (s.preview ? '<p><span class="pill info">Preview: you\'ll learn this later, in Lesson ' + (+s.preview.slice(1)) + '</span></p>' : '') +
+        '<div class="doc">' + PU.md.render(s.note, '') + '</div>' +
+        '<div class="grid2"><div><h3>Your code</h3>' + mine + '</div><div><h3>This solution</h3>' + codeHtml(s.code.trim()) + '</div></div></div>').join('') + '</div>';
   }
 
   function solutionTabs(root) {

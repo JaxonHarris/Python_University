@@ -210,22 +210,23 @@ def read_hints():
 
 
 def read_solutions():
-    """instructor/keys/solutions.md as {item id: [solution]}. The format is at the top of that file."""
+    """instructor/solutions/week_NN.md as {item id: [solution]}. The format is in the README.md there."""
     out = {}
-    for item in re.split(r"(?m)^# (?=[A-Z]+-\d)", text(KEYS / "solutions.md"))[1:]:
-        head, _, body = item.partition("\n")
-        uid, _, part = head.partition(" · Part ")
-        out[uid.strip()] = solutions = []
-        for solution in re.split(r"(?m)^## ", body)[1:]:
-            title, note, code = re.match(r"(.*?)\n(.*?)```python\n(.*?)```", solution, re.S).groups()
-            labels = re.match(r"Labels: (.*)\n", note)
-            entry = dict(title=title.strip(), note=note[labels.end() if labels else 0:].strip(), code=code)
-            if part:
-                entry["part"] = int(part)
-            for label in labels[1].split(", ") if labels else []:
-                name, _, lesson = label.partition(" ")
-                entry[name] = lesson or True
-            solutions.append(entry)
+    for path in sorted((ROOT / "instructor" / "solutions").glob("week_*.md")):
+        for item in re.split(r"(?m)^# (?=(?:HW|LAB)-\d)", text(path))[1:]:
+            head, _, body = item.partition("\n")
+            uid, _, parts = head.partition(" · ")
+            out[uid.strip()] = solutions = []
+            for solution in re.split(r"(?m)^## ", body)[1:]:
+                title, labels, note, code = re.fullmatch(
+                    r"(.*?)\n(?:Labels: (.*?)\n)?(.*?)```python\n(.*?)```\s*", solution, re.S).groups()
+                entry = dict(title=title.strip(), note=note.strip(), code=code)
+                if parts:
+                    entry["parts"] = [int(n) for n in re.findall(r"\d+", parts)]
+                for label in (labels or "").split(", ") if labels else []:
+                    name, _, lesson = label.partition(" ")
+                    entry[name] = lesson or True
+                solutions.append(entry)
     return out
 
 
