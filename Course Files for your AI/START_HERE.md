@@ -37,6 +37,24 @@ nothing.
 They are timed and closed-book, and you get one try. The time limit shows before you start. If time
 runs out, your answers are submitted for you. Afterward you see your score and the answer key.
 
+## Where you begin
+
+New to Python? Begin with Lesson 1. If you know some Python already, you can start later:
+
+| What you know | Start with |
+|---|---|
+| The topics of the PCEP exam | Pack 5 |
+| The topics of the PCAP exam | Pack 14 |
+| The topics of the PCPP1 exam | Pack 22 |
+| The topics of the PCPP2 exam | Pack 31 |
+
+Not sure? Take the **placement test**. Each level has 15 questions and up to 30 minutes. It is not
+graded. Afterward the dashboard suggests a place to begin.
+
+You choose this when you set up the course. To change it later, open **Settings** and click **Find your
+starting point**. The packs before your start show as **Skipped**. You can still open them, and only work
+you submit there counts toward your grade.
+
 ## The order
 
 Lessons and homework open one at a time, because each builds on the one before. A lock 🔒 marks what

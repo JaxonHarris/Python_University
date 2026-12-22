@@ -1,7 +1,8 @@
 'use strict';
 /* Workshops, practice banks and the steps around the four Python exams: the review session,
-   the results of a practice exam, the step for the real exam, and weeks off. The practice
-   exams themselves run on the quiz screen in work.js. */
+   the results of a practice exam, the step for the real exam, and weeks off. Also the
+   placement test, which finds where in the course a student can start. The practice exams
+   and the placement test themselves run on the quiz screen in work.js. */
 (function () {
   const PU = window.PU;
   const C = window.PU_COURSE;
@@ -262,11 +263,78 @@
     };
   }
 
+  // ------------------------------------------------------ where to start
+  // A student can start at the beginning, or with the packs that follow one of the exams.
+  const PLACES = [{pack: 1}].concat(Object.values(EXAMS).map(e => ({pack: e.packs[1] + 1, exam: e.code})));
+  const LEVELS = C.items.filter(it => it.kind === 'placement');
+  const firstLesson = pack => C.items.find(it => it.kind === 'class' && it.n > 0 && it.pack === pack);
+  const placeOptions = (chosen, places) => (places || PLACES).map(p => '<option value="' + p.pack + '"' + (p.pack === chosen ? ' selected' : '') + '>' +
+    (p.exam ? 'I know ' + p.exam + ': start with Pack ' + p.pack : 'Start with Pack 1') + ', ' + esc(firstLesson(p.pack).id + ' · ' + firstLesson(p.pack).title) + '</option>').join('');
+  const laterOptions = chosen => placeOptions(chosen, PLACES.slice(1));
+  const skipped = pack => 'Packs 1 to ' + (pack - 1) + ' are skipped';
+
+  const missedOn = it => ((st().subs[it.id] || {attempts: [{parts: []}]}).attempts[0].parts).filter(p => p.score !== p.max);
+  const rightOn = it => (st().subs[it.id] ? it.exam.questions.length - missedOn(it).length : null);
+  // The next level to try. None after a level that was too hard, or after the last one.
+  function nextLevel() {
+    const last = LEVELS.filter(it => rightOn(it) != null).pop();
+    return !last ? LEVELS[0] : rightOn(last) >= last.passing ? LEVELS[LEVELS.indexOf(last) + 1] : undefined;
+  }
+  // The place after the highest level with enough right answers.
+  function suggested() {
+    const passed = LEVELS.filter(it => rightOn(it) >= it.passing).pop();
+    return passed ? PLACES[passed.stage].pack : 1;
+  }
+
+  function placement(view) {
+    const s = st().setup, next = nextLevel(), any = rightOn(LEVELS[0]) != null, {passing, minutes, exam} = LEVELS[0], pack = any ? suggested() : s.startPack || 1;
+    const topics = it => {
+      const e = Object.values(EXAMS)[it.stage - 1], wrong = missedOn(it).map(p => +p.q.split('-').pop());
+      return e.sections.map(x => [x.name, wrong.filter(n => n >= x.first && n <= x.last).length]).filter(([, n]) => n).map(([name, n]) => esc(name) + ' (' + n + ')').join(', ');
+    };
+    const row = it => {
+      const e = Object.values(EXAMS)[it.stage - 1], right = rightOn(it);
+      return '<tr><td><b>Level ' + it.stage + ' · ' + e.code + '</b><br><span class="muted small">Packs ' + e.packs.join('–') + ': ' + esc(C.packs.slice(e.packs[0] - 1, e.packs[1]).join(', ')) + '</span>' +
+        (right != null && topics(it) ? '<br><span class="small">Missed: ' + topics(it) + '</span>' : '') + '</td><td>' +
+        (right == null ? '—' : '<span style="white-space:nowrap" class="pill ' + (right >= passing ? 'ok' : 'warn') + '">' + right + ' of ' + exam.questions.length + '</span>') + '</td></tr>';
+    };
+    view.innerHTML = '<h1>Find your starting point</h1><p class="muted">A short test for each level: ' + exam.questions.length + ' multiple-choice questions and up to ' + minutes + ' minutes. With ' + passing +
+      ' or more right you can try the next level. Stop whenever you like.</p>' +
+      '<div class="card"><table><thead><tr><th>Level</th><th>Right</th></tr></thead><tbody>' + LEVELS.map(row).join('') + '</tbody></table>' +
+      (next ? '<p style="margin:16px 0 0"><a class="btn" href="#item/' + next.id + '">' + (any ? 'Try level ' + next.stage : 'Start the test') + '</a></p>' : '') + '</div>' +
+      '<div class="card" id="place"><h2>Where to start</h2><p>' + (!any ? 'You can also choose a place without the test.' : pack === 1 ? '<b>The beginning fits you best.</b> The first packs have topics from the test that are still new to you.' :
+        '<b>You can start with Pack ' + pack + '.</b> You know most of what comes before it.') + '</p><div class="row"><select id="startPack" aria-label="Where to start">' + placeOptions(pack) + '</select><button class="btn' + (next ? ' ghost' : '') +
+      '" id="startHere">Start here</button></div><p class="muted small" id="placeNote" style="margin:12px 0 0"></p></div>';
+    const chosen = () => +$('#startPack', view).value;
+    const paint = () => {
+      const finish = D.fmt(S.build(Object.assign(choose(chosen()), {pausedFrom: null})).finish, {month: 'long', day: 'numeric', year: 'numeric'});
+      $('#placeNote', view).textContent = (chosen() > 1 ? skipped(chosen()) + '. You can still open them. Only work you submit there counts toward your grade. ' : '') + 'Projected finish: ' + finish + '.';
+    };
+    $('#startPack', view).onchange = paint;
+    paint();
+    $('#startHere', view).onclick = () => {
+      const to = chosen();
+      st().setup = choose(to);
+      st().log.push({at: D.stamp(), what: 'Starts with Pack ' + to});
+      PU.store.save('placement');
+      PU.ui.toast('You start with ' + firstLesson(to).id + '. Your dates are ready.', 4500);
+      location.hash = 'today';
+    };
+  }
+  // The student's setup with another first pack. Before any lesson is finished, a start date that has passed moves to today.
+  function choose(pack) {
+    const s = st().setup, t = D.today();
+    return S.withChoices(Object.assign({}, s, {startPack: pack, placement: false}, !S.started() && s.start < t ? {start: t} : {}));
+  }
+  const placementRules = it => '<li><b>' + it.exam.questions.length + ' questions, up to ' + it.minutes + ' minutes.</b> You have one try.</li><li>When a question says <b>Select TWO</b>, choose exactly two.</li>' +
+    '<li>Leave a question empty when you do not know it. A guess can put you in the wrong place.</li><li>Close your notes, other tabs, AI tools and Python.</li><li>It is not graded. Afterward you see how many answers were right and which topics you missed.</li>';
+
   // ------------------------------------------- on Today, Grades and Practice
   // Reminders at the top of Today: a break, an exam that is coming up, an exam that has passed.
   function reminders() {
     const s = st(), t = D.today();
     let html = '';
+    if (s.setup.placement) html += '<div class="banner info"><div class="grow"><b>Find your starting point first.</b> The placement test shows which packs you can skip.</div><a class="btn" href="#placement">' + (rightOn(LEVELS[0]) == null ? 'Go to the test' : 'Go on') + '</a></div>';
     const now = s.setup.pausedFrom ? null : s.setup.breaks.find(b => b.from <= t && t <= b.to);
     if (now) {
       const next = S.upNext().map(it => PU.dueOf(it.id)).find(d => d > now.to);
@@ -303,5 +371,6 @@
       papers.map(it => PU.itemRow(it, {noDate: true})).join('') + C.guides.filter(g => g.stage === stage).map(g => guideRow(g.title, '', '#doc/' + encodeURI(g.doc))).join('') + '</ul></div>';
   }
 
-  PU.exams = {workshop, bank, reviewSession, realExam, practiceRules, practiceResult, statusOf, reminders, wireReminders, gradesCard, practiceCard, forms, score, TARGET};
+  PU.exams = {workshop, bank, reviewSession, realExam, practiceRules, practiceResult, statusOf, reminders, wireReminders, gradesCard, practiceCard, forms, score, TARGET,
+              placement, placementRules, laterOptions, firstLesson, skipped};
 })();

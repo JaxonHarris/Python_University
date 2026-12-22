@@ -8,7 +8,7 @@
   const esc = PU.md.esc;
   const st = () => PU.store.get();
   const KIND = {class: 'Lesson', hw: 'Homework', lab: 'Lab', quiz: 'Quiz', midterm: 'Midterm', project: 'Project', capstone: 'Capstone', final: 'Final',
-                workshop: 'Workshop', certprep: 'Review session', certpractice: 'Practice exam', certexam: 'Real exam'};
+                workshop: 'Workshop', certprep: 'Review session', certpractice: 'Practice exam', certexam: 'Real exam', placement: 'Placement'};
   PU.KIND = KIND;
 
   // ------------------------------------------------------------- utilities
@@ -66,6 +66,7 @@
     if (PU.schedule.isFinished(it.id)) {
       const exam = it.kind === 'certexam' && PU.exams.statusOf(it.cert);
       if (exam) return {key: 'done', label: exam[0], cls: exam[1]};
+      if (it.kind === 'placement') return {key: 'done', label: 'Done', cls: 'ok'};
       if (PU.schedule.isClicked(it)) return st().done[it.id] ? {key: 'done', label: 'Done', cls: 'ok'} : {key: 'optional', label: 'Optional', cls: 'info'};
       const g = PU.grades.item(it.id);
       if (g && g.score != null && g.final) return {key: 'graded', label: Math.round(g.score) + '%', cls: g.score >= 85 ? 'ok' : g.score >= 70 ? 'warn' : 'bad'};
@@ -74,6 +75,7 @@
     const planned = dueOf(it.id), due = PU.schedule.deadline(it.id);
     if (planned && due < t) return {key: 'late', label: planned < t ? 'Overdue' : 'Was due ' + D.fmt(due, {month: 'short', day: 'numeric'}), cls: 'bad'};
     if (planned === t) return due > t ? {key: 'today', label: 'Planned today', cls: 'info'} : {key: 'today', label: 'Due today', cls: 'warn'};
+    if (PU.schedule.isSkipped(it)) return {key: 'skipped', label: 'Skipped', cls: ''};
     return {key: 'open', label: '', cls: ''};
   }
   PU.statusOf = statusOf;
@@ -94,7 +96,7 @@
   function itemRow(it, opts) {
     const s = statusOf(it);
     const done = PU.schedule.isFinished(it.id), open = PU.schedule.isOpen(it.id);
-    const sub = [it.kind === 'workshop' || it.cert ? 'Stage ' + it.stage : KIND[it.kind] + (it.pack ? ' · Pack ' + it.pack : '')];
+    const sub = [it.kind === 'workshop' || it.kind === 'placement' || it.cert ? 'Stage ' + it.stage : KIND[it.kind] + (it.pack ? ' · Pack ' + it.pack : '')];
     if (!(opts && opts.noDate) && dueOf(it.id)) sub.push(dateLine(it.id));
     if (it.minutes) sub.push(duration(it.minutes));
     const checked = done && s.key !== 'optional';
@@ -352,7 +354,7 @@
     const todays = (sch.days[t] || []).concat(C.items.filter(it => PU.schedule.finishedOn(it.id) === t && !(sch.days[t] || []).includes(it.id)).map(it => it.id));
     const lessons = PU.schedule.lessons();
     const lessonsDone = lessons.filter(it => st().done[it.id]).length;
-    const work = C.items.filter(it => PU.grades.CATEGORY[it.kind]);
+    const work = C.items.filter(it => PU.grades.CATEGORY[it.kind] && (PU.schedule.inCourse(it) || PU.schedule.isFinished(it.id)));
     const graded = work.filter(it => PU.schedule.isFinished(it.id)).length;
     const g = PU.grades.course();
     const waiting = PU.work.waitingForAI();
@@ -527,7 +529,7 @@
       return;
     }
     const s = st().setup;
-    const m = modal('<h2>Move the start date</h2><p>Lesson 1 will be on this date and every other date follows from it.</p>' +
+    const m = modal('<h2>Move the start date</h2><p>Your first lesson will be on this date and every other date follows from it.</p>' +
       '<label class="field"><span>Start date</span><input type="date" id="msDate" value="' + s.start + '"></label>' +
       '<div class="row" style="justify-content:flex-end"><button class="btn ghost" data-no>Cancel</button><button class="btn" data-yes>Move</button></div>');
     $('[data-no]', m).onclick = () => m.remove();
@@ -546,13 +548,14 @@
   views.grades = view => {
     const g = PU.grades.course();
     const names = PU.grades.CATEGORY_NAME;
-    const all = C.items.filter(it => PU.grades.CATEGORY[it.kind]);
+    const startPack = st().setup.startPack || 1, skipped = C.items.filter(it => PU.grades.CATEGORY[it.kind] && statusOf(it).key === 'skipped');
+    const all = C.items.filter(it => PU.grades.CATEGORY[it.kind] && !skipped.includes(it));
     const finished = C.items.every(it => !PU.schedule.inCourse(it) || PU.schedule.isFinished(it.id));
     let html = '<div class="spread"><h1>' + (finished ? 'Report card · Course complete 🎓' : 'Grades') + '</h1>' +
       '<div class="score">' + (g.pct == null ? '—' : g.pct.toFixed(1) + '% · ' + esc(g.letter)) + '</div></div>' +
       '<p class="muted">Weights and letter bands come from the course policies. ' +
       (st().setup.latePolicy ? 'Late policy on: −5 points per late day, up to −30; missing overdue work counts as 0.' : 'No late policy: missing work is not counted until you submit it.') +
-      ' Labs and homework keep your best attempt.</p>';
+      ' Labs and homework keep your best attempt.' + (startPack > 1 ? ' You started with Pack ' + startPack + '. ' + PU.exams.skipped(startPack) + ': only work you submitted there is part of your grade.' : '') + '</p>';
     html += '<div class="card"><table><thead><tr><th>Category</th><th>Weight</th><th>Average</th><th>Scored</th><th>Waiting</th></tr></thead><tbody>';
     for (const c in C.weights) {
       const x = g.cats[c];
@@ -574,7 +577,8 @@
         '</td><td>' + (gr && gr.score != null ? gr.score.toFixed(1) + '%' + (gr.penalty ? ' <span class="muted small">(−' + gr.penalty + ' late)</span>' : '') : '—') + '</td><td>' +
         (s.label ? '<span class="pill ' + s.cls + '">' + esc(s.label) + '</span>' : '') + '</td></tr>';
     }
-    view.innerHTML = html + '</tbody></table></div>';
+    view.innerHTML = html + '</tbody></table></div>' + (skipped.length ? '<details class="card"><summary><b>Skipped (' + skipped.length + ')</b></summary><ul class="items">' +
+      skipped.map(it => itemRow(it)).join('') + '</ul></details>' : '');
   };
 
   // -------------------------------------------------------------- Practice
@@ -585,7 +589,7 @@
       '<div class="card"><div class="spread"><div><h2 style="margin:0">Practice pad</h2><span class="muted small">An empty editor for your own code, with files, arguments and step-through.</span></div><a class="btn" href="#item/PAD">Open</a></div></div>';
     for (const stage in C.banks) html += PU.exams.practiceCard(+stage);
     if ((C.fun || []).length) html += '<div class="card"><h2>🎨 Just for fun</h2><p class="muted small">Optional projects, not graded. Each one opens after its lesson.</p><ul class="items">' +
-      C.fun.map(f => { const open = st().done[f.after_lesson]; return '<li><span class="t"><b>' + esc(f.title) + '</b><small>' + esc((f.blurb || '') + ' · after ' + f.after_lesson) + '</small></span>' +
+      C.fun.map(f => { const open = PU.work.isOpen(f.id); return '<li><span class="t"><b>' + esc(f.title) + '</b><small>' + esc((f.blurb || '') + ' · after ' + f.after_lesson) + '</small></span>' +
         (open ? '<a class="btn small ghost" href="#item/' + f.id + '">Open</a>' : '<span class="pill">🔒 after ' + esc(f.after_lesson) + '</span>') + '</li>'; }).join('') + '</ul></div>';
     html += '<div class="card"><h2>Flashcards</h2><p class="muted small">One deck per pack.</p><div class="row">' +
       Object.keys(C.decks).map(n => '<a class="btn small ghost" href="#practice/cards-' + n + '">Pack ' + n + '</a>').join('') + '</div></div>';
@@ -616,10 +620,12 @@
         .map(([p, t]) => '<li><span class="t"><b>' + esc(t) + '</b></span><a class="btn small ghost" href="#doc/' + p + '">Read</a></li>').join('') + '</ul></div>';
     html += '<div class="card"><h2>Pack guides</h2><ul class="items">' + C.packs.map((name, i) => {
       const p = 'lessons/week_' + String(i + 1).padStart(2, '0') + '/README.md';
-      return '<li><span class="tag">Pack ' + (i + 1) + '</span><span class="t"><b>' + esc(name) + '</b></span><a class="btn small ghost" href="#doc/' + p + '">Read</a></li>';
+      return '<li><span class="tag">Pack ' + (i + 1) + '</span><span class="t"><b>' + esc(name) + '</b></span>' + (st().setup && i + 1 < st().setup.startPack ? '<span class="pill">Skipped</span>' : '') + '<a class="btn small ghost" href="#doc/' + p + '">Read</a></li>';
     }).join('') + '</ul></div>';
     view.innerHTML = html;
   };
+
+  views.placement = view => PU.exams.placement(view);
 
   // --------------------------------------------------------------- Settings
   views.settings = view => {
@@ -630,10 +636,10 @@
       'Not connected. Your progress is kept in Chrome, but submissions cannot be saved into the course folder until you connect it.') + '</p>' +
       '<div class="row"><button class="btn" id="setFolder">' + (f === 'connected' ? 'Choose the folder again' : 'Connect course folder') + '</button><button class="btn ghost" id="setHelp">Show the setup steps</button></div></div>';
     if (s) {
-      html += '<div class="card"><h2>Schedule and grading options</h2><p class="muted">Lessons start ' + esc(D.fmt(s.start)) + '. Late policy: <b>' + (s.latePolicy ? 'on' : 'off') +
+      html += '<div class="card"><h2>Schedule and grading options</h2><p class="muted">Lessons start ' + esc(D.fmt(s.start)) + ' with ' + PU.exams.firstLesson(s.startPack || 1).id + '. Late policy: <b>' + (s.latePolicy ? 'on' : 'off') +
         '</b>. Written answers graded by: <b>' + ({builtin: 'the built-in AI in Chrome', own: 'your own AI', self: 'you, with the rubric'})[s.gradeMode] +
         '</b>. Steps for the Python exams: <b>' + (s.exams === false ? 'left out' : 'on') + '</b>.</p>' +
-        '<button class="btn" id="setEdit">Change schedule and grading options</button></div>';
+        '<div class="row"><button class="btn" id="setEdit">Change schedule and grading options</button><a class="btn ghost" href="#placement">Find your starting point</a></div></div>';
     }
     const cf = st().comfort || {};
     html += '<div class="card"><h2>Comfort</h2><div class="row"><label class="field"><span>Text size</span><select id="cfSize">' +
@@ -677,6 +683,7 @@
   views.help = view => {
     view.innerHTML = '<h1>Help</h1><div class="card"><h2>How the course works</h2><ul>' +
       '<li><b>Today</b> shows what is next. Click <b>Start</b> or <b>Open</b> on any item.</li>' +
+      '<li>You can start at the beginning or later in the course. A placement test finds the right place. Change it any time in Settings.</li>' +
       '<li>The course goes in order: a lesson, its homework, then the next lesson. A lock 🔒 marks what is not open yet. Click it to see what comes first.</li>' +
       '<li>Finish early and your dates move up, so you finish the course sooner. Work is never late before its original due date.</li>' +
       '<li>Lessons open right here. Code examples have a <b>Run in Python</b> button. Python runs inside this page, with no internet.</li>' +
@@ -745,7 +752,7 @@
     const old = st().setup;
     const s = JSON.parse(JSON.stringify(old || PU.schedule.defaultSetup(D.today())));
     let step = 0;
-    const steps = ['Start', 'Study days', 'Days off', 'Python exams', 'Late work', 'Grading', 'Review'];
+    const steps = ['Start', 'Your level', 'Study days', 'Days off', 'Python exams', 'Late work', 'Grading', 'Review'];
     const at = name => steps[step] === name;
     const m = modal('<div id="wz"></div>', {wide: true, sticky: true});
     const box = $('#wz', m);
@@ -755,8 +762,8 @@
       (String(current) === String(value) ? ' checked' : '') + '><b>' + title + '</b><br><span class="muted small">' + text + '</span></label>';
 
     function workload(copy) {
-      const sch = PU.schedule.build(PU.schedule.withChoices(copy));
-      const weeks = Math.max(1, D.diff(copy.start, sch.finish) / 7);
+      const setup = PU.schedule.withChoices(copy), sch = PU.schedule.build(setup);
+      const weeks = Math.max(1, D.diff(setup.start, sch.finish) / 7);
       const perWeek = copy.studyDays.length * copy.perDay * 30;
       let maxLab = 0;
       for (const d in sch.days) {
@@ -765,19 +772,27 @@
       }
       const lastClass = sch.items.L147 ? sch.items.L147.due : sch.finish;
       const lastLab = sch.items['LAB-49'] ? sch.items['LAB-49'].due : sch.finish;
-      return {sch, weeks, perWeek, maxLab, lag: D.diff(lastClass, lastLab)};
+      return {sch, start: setup.start, weeks, perWeek, maxLab, lag: D.diff(lastClass, lastLab)};
     }
 
     function paint() {
       let body = '';
       if (at('Start')) {
-        body = '<h2>When do you want to start?</h2><p>Lesson 1 is on this date. Every other due date is worked out from it.</p>' +
+        body = '<h2>When do you want to start?</h2><p>Your first lesson is on this date. Every other due date is worked out from it.</p>' +
           (old && PU.schedule.started() ? '<p class="muted small">You have already started, so the start date is fixed. Use Re-plan on the Schedule page to move unfinished work.</p>' :
             '<label class="field"><span>Start date</span><input type="date" id="wStart" value="' + s.start + '"></label>') +
           '<label class="field"><span>Your first name (optional)</span><input type="text" id="wName" value="' + esc(s.name || '') + '" placeholder="For your report card"></label>' +
           '<label class="field"><span>Usual class time (optional)</span><input type="text" id="wTime" value="' + esc(s.classTime || '') + '" placeholder="For example 7:30 p.m."></label>';
+      } else if (at('Your level')) {
+        const test = C.items.find(it => it.kind === 'placement');
+        const where = s.placement ? 'test' : s.startPack > 1 ? 'later' : 'first';
+        body = '<h2>Where do you want to begin?</h2>' + (old && PU.schedule.started() ? '<p class="muted">Work you have finished stays finished.</p>' : '') +
+          choice('where', 'first', where, 'At the beginning', 'Lesson 1. Choose this if you are new to Python or want to go through everything.') +
+          choice('where', 'later', where, 'Later in the course', 'Choose this if you passed a Python exam or know its topics well. Everything before that is skipped. You can still open it, and it only counts toward your grade if you submit it.') +
+          '<label class="field" id="wPackField" style="margin-left:30px"><span>What you know already</span><select id="wPack">' + PU.exams.laterOptions(s.startPack) + '</select></label>' +
+          choice('where', 'test', where, 'Test me first', 'A short placement test: ' + test.exam.questions.length + ' questions for each level, up to ' + test.minutes + ' minutes a level. It stops at your level and suggests where to begin.');
       } else if (at('Study days')) {
-        body = '<h2>Which days will you study?</h2><p class="muted">Each lesson takes about 30 minutes. The course has 147 lessons.</p>' +
+        body = '<h2>Which days will you study?</h2><p class="muted">Each lesson takes about 30 minutes. You have ' + PU.schedule.lessons(s).length + ' lessons.</p>' +
           '<label class="field"><span>Lesson days</span>' + dayPicker('study', s.studyDays) + '</label>' +
           '<label class="field"><span>Lessons per study day</span><select id="wPer">' + [1, 2, 3].map(n => '<option value="' + n + '"' + (s.perDay === n ? ' selected' : '') + '>' + n + ' (' + n * 30 + ' min)</option>').join('') + '</select></label>' +
           '<label class="field"><span>Lab days</span><span class="muted small" style="font-weight:400">Each pack ends with a lab (60–90 min) and a timed quiz (30–55 min). Pick the day(s) for them, or none to do them on your lesson days.</span>' + dayPicker('lab', s.labDays) + '</label>' +
@@ -812,10 +827,10 @@
       } else {
         const w = workload(s);
         body = '<h2>Your plan</h2><div class="grid3" style="margin:10px 0">' +
-          '<div class="stat"><b>' + esc(D.fmt(s.start, {month: 'short', day: 'numeric', year: 'numeric'})) + '</b><span>Lesson 1</span></div>' +
+          '<div class="stat"><b>' + esc(D.fmt(w.start, {month: 'short', day: 'numeric', year: 'numeric'})) + '</b><span>Start, with ' + PU.exams.firstLesson(s.startPack || 1).id + '</span></div>' +
           '<div class="stat"><b>' + esc(D.fmt(w.sch.finish, {month: 'short', day: 'numeric', year: 'numeric'})) + '</b><span>Projected finish (' + Math.round(w.weeks) + ' weeks)</span></div>' +
           '<div class="stat"><b>' + (w.perWeek / 60).toFixed(1) + ' h</b><span>Lessons per week, plus homework, labs and quizzes</span></div></div>' +
-          '<ul><li>Lessons on ' + s.studyDays.map(d => D.WEEKDAYS[d]).join(', ') + ', ' + s.perDay + ' a day.</li>' +
+          '<ul>' + (s.placement ? '<li>First you take the placement test. If you begin later in the course, you finish sooner.</li>' : s.startPack > 1 ? '<li>' + PU.exams.skipped(s.startPack) + '.</li>' : '') + '<li>Lessons on ' + s.studyDays.map(d => D.WEEKDAYS[d]).join(', ') + ', ' + s.perDay + ' a day.</li>' +
           '<li>Labs and quizzes on ' + (s.labDays.length ? s.labDays.map(d => D.WEEKDAYS[d]).join(' and ') : 'your lesson days') + ', up to ' + s.labsPerDay + ' pack' + (s.labsPerDay > 1 ? 's' : '') + ' a day.</li>' +
           '<li>Days off: ' + (s.holidays === 'us' ? 'US federal holidays' : 'no holidays') + (s.customHolidays.length ? ' plus ' + s.customHolidays.length + ' extra' : '') + (s.breaks.length ? ', ' + s.breaks.length + ' break' + (s.breaks.length > 1 ? 's' : '') : '') + '.</li>' +
           '<li>' + (s.exams === false ? 'Steps for the Python exams are left out.' : 'Workshops, a review session and a practice exam before each Python exam' + (s.examBreak === 'always' ? ', and a week off after it' : '') + '.') + '</li>' +
@@ -838,6 +853,9 @@
         if (v('wStart')) s.start = v('wStart');
         s.name = (v('wName') || '').trim().slice(0, 40);
         s.classTime = (v('wTime') || '').trim().slice(0, 30);
+      } else if (at('Your level')) {
+        s.placement = picked('where') === 'test';
+        s.startPack = picked('where') === 'later' ? +v('wPack') : picked('where') === 'test' ? s.startPack || 1 : 1;
       } else if (at('Study days')) {
         s.studyDays = $$('input[name=study]:checked', box).map(e => +e.value);
         s.labDays = $$('input[name=lab]:checked', box).map(e => +e.value);
@@ -863,10 +881,15 @@
         st().log.push({at: D.stamp(), what: editing ? 'Changed schedule options' : 'Started the course'});
         PU.store.save('setup');
         m.remove();
-        toast(editing ? 'Saved. Your schedule has been updated.' : 'You are all set. Lesson 1 is ' + D.fmt(s.start) + '.');
-        location.hash = 'today';
+        toast(editing ? 'Saved. Your schedule has been updated.' : 'You are all set. ' + (s.placement ? 'Now find your starting point.' : 'Your first lesson is ' + D.fmt(s.start) + '.'));
+        location.hash = s.placement ? 'placement' : 'today';
         route();
       };
+      if (at('Your level')) {
+        const level = () => { $('#wPackField', box).hidden = !$('input[name=where][value=later]', box).checked; };
+        $$('input[name=where]', box).forEach(i => i.addEventListener('change', level));
+        level();
+      }
       if (at('Python exams')) {
         const rest = () => { $('#wRest', box).hidden = !$('input[name=ex][value=true]', box).checked; };
         $$('input[name=ex]', box).forEach(i => i.addEventListener('change', rest));

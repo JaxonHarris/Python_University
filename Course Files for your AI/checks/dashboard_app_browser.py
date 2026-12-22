@@ -11,7 +11,8 @@ dashboard screen, that the course opens one step at a time, that finishing a les
 saves without downloads, that a program which writes a file leaves the code in
 place, that an unedited starter is not kept as work, that hints open one level at a
 time, that guides show the student's own dates and open their examples, that the steps to a
-Python exam work from the last workshop to the week off after it, and that simulated
+Python exam work from the last workshop to the week off after it, that a student can
+start later in the course with or without the placement test, and that simulated
 students (schedule_students.js) get sensible dates all the way through.
 """
 from pathlib import Path
@@ -220,6 +221,16 @@ FINISH_BEFORE = """last => {
 }"""
 
 
+# Choose the right letters on screen, except for the first `wrong` questions, which stay empty.
+ANSWER = """async ([id, wrong]) => {
+    const key = (await PU.keys(id)).md;
+    PU.item(id).exam.questions.slice(wrong).forEach(q => {
+        for (const letter of key.split('### ' + q.id)[1].match(/[*][*]([A-D]+)[*][*]/)[1])
+            document.querySelector('[data-k="' + q.id + '|0"][value="' + letter + '"]').click();
+    });
+}"""
+
+
 def exam_steps(browser):
     """Workshop, review session, practice exam, the page for the real exam and the week off after it."""
     failures = []
@@ -259,23 +270,16 @@ def exam_steps(browser):
         failures.append("the practice exam opens before the review is finished")
     page.locator("[data-finish]").click()
 
-    # The practice exam on screen, with the last question wrong.
+    # The practice exam on screen, with the first question left empty.
     visit("item/PCEP-A")
     page.locator("#begin").click()
     page.locator("#finish").wait_for()
-    page.evaluate("""async () => {
-        const key = (await PU.keys('PCEP-A')).md;
-        PU.item('PCEP-A').exam.questions.forEach((q, i, all) => {
-            const right = key.split('### ' + q.id)[1].match(/[*][*]([A-D]+)[*][*]/)[1];
-            for (const letter of i < all.length - 1 ? right : right === 'A' ? 'B' : 'A')
-                document.querySelector('[data-k="' + q.id + '|0"][value="' + letter + '"]').click();
-        });
-    }""")
+    page.evaluate(ANSWER, ["PCEP-A", 1])
     page.locator("#finish").click()
     page.locator("[data-yes]").click()
     page.locator("h2", has_text="Score by section").wait_for()
     rights = page.locator("tbody .pill").all_inner_texts()
-    if rights != ["6 of 6", "8 of 8", "9 of 9", "7 of 7", "4 of 5"]:
+    if rights != ["5 of 6", "8 of 8", "9 of 9", "7 of 7", "5 of 5"]:
         failures.append("the sections of the practice exam show " + ", ".join(rights))
     if page.locator(".banner", has_text="1 of 3 forms").count() != 1:
         failures.append("the results do not say how close the student is to the target")
@@ -329,6 +333,83 @@ def exam_steps(browser):
         }
         return bad;
     }""")
+    page.close()
+    return failures
+
+
+def starting_point(browser):
+    """The setup question about where to begin, the placement test, and what happens to the packs before the start."""
+    failures = []
+    page = browser.new_page(offline=True)
+    page.add_init_script("addEventListener('DOMContentLoaded', () => { if (window.PU) PU.clock = () => '2027-01-04'; });")
+    page.goto(URL)
+    page.wait_for_function("window.PU && PU.exams")
+
+    def setup(level, pack=None):
+        """Go through the setup screens and choose where to begin."""
+        page.locator("[data-next]").click()
+        page.locator("input[name=where][value=%s]" % level).check()
+        if page.locator("#wPack").is_visible() != (level == "later"):
+            failures.append("the list of levels does not belong to the choice " + level)
+        if pack:
+            page.locator("#wPack").select_option(pack)
+        while page.locator("[data-next]").count():
+            page.locator("[data-next]").click()
+
+    def take(level, wrong):
+        page.locator("a.btn", has_text="Start the test" if level == 1 else "Try level %d" % level).click()
+        page.locator("#begin").click()
+        if page.locator("[data-skip]").count():
+            page.locator("[data-skip]").click()     # no folder yet: the setup steps open
+        page.locator("#finish").wait_for()
+        page.evaluate(ANSWER, ["PLACE-%d" % level, wrong])
+        page.locator("#finish").click()
+        page.locator("[data-yes]").click()
+        page.locator("h1", has_text="Find your starting point").wait_for()
+
+    page.locator("[data-skip]").click()
+    setup("test")
+    take(1, 1)
+    take(2, 6)
+    rights = page.locator("tbody .pill").all_inner_texts()
+    if rights != ["14 of 15", "9 of 15"] or page.locator("a.btn", has_text="Try level").count():
+        failures.append("the placement test shows %s after 1 and 6 wrong answers" % rights)
+    if page.locator("#startPack").input_value() != "5":
+        failures.append("the placement test suggests Pack " + page.locator("#startPack").input_value())
+    if page.evaluate("Object.values(PU.store.get().subs).some(s => s.attempts[0].parts.some(p => p.model))"):
+        failures.append("the placement test keeps its answers, and they are part of a practice exam")
+    page.locator("#startHere").click()
+    page.locator("h1", has_text="Welcome").wait_for()
+
+    # The packs before the start are skipped. They stay open and out of the grade, until something is submitted.
+    first = page.locator(".card", has_text="Up next").locator("li").first.inner_text()
+    if "L013" not in first or "Due today" not in first:
+        failures.append("the course does not begin with L013 today: " + first)
+    if not page.evaluate("['L006', 'HW-003', 'LAB-02', 'PROJ-1', 'S1-W3', 'PCEP-B'].every(PU.schedule.isOpen)"):
+        failures.append("a skipped item is locked")
+    page.goto(URL + "#doc/lessons/week_02/README.md")
+    rows = page.locator("#guideDates li").all_inner_texts()
+    if len(rows) < 6 or not all("Skipped" in row for row in rows):
+        failures.append("the guide of a skipped pack lists %r" % rows)
+    grade = page.evaluate("""() => {
+        const count = () => Object.values(PU.grades.course().cats).reduce((n, c) => n + c.total, 0);
+        const counted = PU.items.filter(it => PU.grades.CATEGORY[it.kind] && PU.schedule.inCourse(it)).length, before = count();
+        PU.store.get().subs['HW-003'] = {attempts: [{n: 1, at: '2027-01-04T18:00:00.000Z', due: '', parts: [{max: 1, score: 1}]}]};
+        PU.store.save('test');
+        return [before === counted && counted < 159, count() === counted + 1, PU.grades.course().pct];
+    }""")
+    if grade != [True, True, 100]:
+        failures.append("skipped work and the grade: %r" % grade)
+    page.goto(URL + "#grades")
+    if "Skipped (14)" not in page.locator("summary").all_inner_texts():
+        failures.append("Grades lists %r" % page.locator("summary").all_inner_texts())
+
+    # Another choice later on, without the test.
+    page.goto(URL + "#settings")
+    page.locator("#setEdit").click()
+    setup("later", "14")
+    if page.evaluate("[PU.schedule.upNext()[0].id, PU.dueOf('L040'), PU.store.get().setup.placement]") != ["L040", "2027-01-04", False]:
+        failures.append("choosing the PCAP level does not start the course with L040")
     page.close()
     return failures
 
@@ -404,7 +485,7 @@ def main():
         failures += page.evaluate("""() => {
             const bad = [];
             const base = PU.schedule.defaultSetup('2027-01-04');
-            const cases = [{}, {perDay: 3}, {labDays: []}, {studyDays: [0, 6], labDays: []}, {holidays: 'none'}, {startPack: 22},
+            const cases = [{}, {perDay: 3}, {labDays: []}, {studyDays: [0, 6], labDays: []}, {holidays: 'none'}, {startPack: 22}, {startPack: 5, exams: false},
                            {breaks: [{name: 'Trip', from: '2027-03-01', to: '2027-03-21'}]}, {replans: [{slot: 10, date: '2027-03-01'}]},
                            {exams: false}, {examBreak: 'always'}, {perDay: 3, labsPerDay: 1, examBreak: 'always'}];
             for (const c of cases) {
@@ -488,7 +569,7 @@ def main():
         page.close()
         failures += lesson_end(browser)
         failures += created_files(browser) + one_at_a_time(browser) + guides(browser)
-        failures += starters(browser) + hints(browser) + exam_steps(browser)
+        failures += starters(browser) + hints(browser) + exam_steps(browser) + starting_point(browser)
         browser.close()
     for f in failures:
         print("FAIL", f)
