@@ -62,6 +62,30 @@ class Room:
         self.reserved = False
         return was_reserved
 ```
+## Let Python write the first method
+Labels: preview L095
+`@dataclass` reads the two lines at the top of the class and writes the `__init__` method for you. `label: str` means that a room has a label, which should be a text. A new room starts with `reserved = False`. You also get a readable text when you print a room. The other two methods stay as they are. This is popular for classes that mainly hold data.
+```python
+from dataclasses import dataclass
+
+
+@dataclass
+class Room:
+    label: str
+    reserved: bool = False
+
+    def reserve(self):
+        if self.reserved:
+            return False
+        self.reserved = True
+        return True
+
+    def release(self):
+        if not self.reserved:
+            return False
+        self.reserved = False
+        return True
+```
 
 # LAB-09
 ## Refuse first, then change and record

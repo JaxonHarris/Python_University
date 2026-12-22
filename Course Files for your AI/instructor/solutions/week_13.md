@@ -106,6 +106,42 @@ def tally(codes: list[str]) -> dict[str, int]:
         "attempts": attempts,
     }
 ```
+## Describe the format with a pattern
+Labels: preview L049
+A regular expression describes what a text looks like. `[0-9]{2}` means exactly two of the digits 0 to 9, and `re.fullmatch` checks the whole text against it. One short pattern replaces three questions about length, script and digits. The range from 1 to 24 is still easier with numbers.
+```python
+import re
+
+
+class ShelfError(ValueError):
+    pass
+
+
+def parse_shelf(text: str) -> int:
+    code = text.strip()
+    if not re.fullmatch("[0-9]{2}", code):
+        raise ValueError("a shelf code has two digits")
+    number = int(code)
+    if not 1 <= number <= 24:
+        raise ShelfError("shelves run from 01 to 24")
+    return number
+
+
+def tally(codes: list[str]) -> dict[str, int]:
+    counts = {"range": 0, "format": 0, "accepted": 0, "attempts": 0}
+    for text in codes:
+        try:
+            parse_shelf(text)
+        except ShelfError:
+            counts["range"] += 1
+        except ValueError:
+            counts["format"] += 1
+        else:
+            counts["accepted"] += 1
+        finally:
+            counts["attempts"] += 1
+    return counts
+```
 
 # LAB-13
 ## Refuse, then hand over

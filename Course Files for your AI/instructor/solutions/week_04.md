@@ -291,3 +291,40 @@ report = build_report(rows)
 with open("roster_report.txt", "w") as output:
     output.write(report)
 ```
+## Let a Counter count the sectors
+Labels: preview L102
+A `Counter` is a dictionary made for counting. It keeps the sectors in the order in which they first appear, so the separate `order` list is not needed. The f-strings, such as `f"{sector}: {count}\n"`, fill the values into the text without `str()` and plus signs. The file part at the bottom stays the same.
+```python
+from collections import Counter
+
+
+def field(line, position):
+    return line.strip().split(", ")[position]
+
+
+def process_line(line):
+    prefix = "OFFLINE: " if field(line, 2) == "offline" else ""
+    return prefix + line.strip() + "\n"
+
+
+def count_offline(lines):
+    return len([line for line in lines if field(line, 2) == "offline"])
+
+
+def build_report(lines):
+    parts = [process_line(line) for line in lines]
+    parts.append(f"total offline: {count_offline(lines)}\n")
+    sectors = Counter(field(line, 1) for line in lines)
+    for sector, count in sectors.items():
+        parts.append(f"{sector}: {count}\n")
+    return "".join(parts)
+
+
+with open("roster.txt") as source:
+    rows = list(source)
+
+report = build_report(rows)
+
+with open("roster_report.txt", "w") as output:
+    output.write(report)
+```

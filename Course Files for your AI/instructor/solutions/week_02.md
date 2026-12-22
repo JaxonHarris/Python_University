@@ -148,6 +148,45 @@ while not text.isdigit():
 print(tries - 1)
 print(int(text))
 ```
+## Decide inside one line
+Labels: preview L049
+`"A" if score >= 90 else "C"` is a value that depends on a condition. It fits where you would write any other value, for example inside `print`. It suits short choices between two values, such as the visitor's name in T5. For the grade with three results, the longer `if` chain is easier to read.
+```python
+score = 82
+grade = "A" if score >= 90 else "B" if score >= 80 else "C"
+print(grade)
+
+x = 1
+print(1 <= x <= 10)
+x = 11
+print(1 <= x <= 10)
+
+has_pass = True
+has_host = False
+print(has_pass or has_host)
+has_pass = False
+has_host = True
+print(has_pass or has_host)
+has_host = False
+print(has_pass or has_host)
+
+approved = True
+locked = False
+print(approved and not locked)
+locked = True
+print(not (approved and not locked))
+
+name = ""
+print(name[0] if name else "no name")
+
+text = input("Whole number: ")
+rejected = 0
+while not text.isdigit():
+    rejected += 1
+    text = input("Whole number: ")
+print(rejected)
+print(int(text))
+```
 
 # LAB-02 · Parts 2-3
 ## Ask, then repeat while it is wrong
