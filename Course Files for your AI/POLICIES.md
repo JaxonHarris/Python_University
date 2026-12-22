@@ -82,6 +82,11 @@ the original due date.
 The course's target is **90% on three different timed practice exams**. It is our target, not an
 official passing score, and it does not replace the real exam.
 
+Before each of the four Python exams, the dashboard schedules workshops, a review session, a practice
+exam and a step to book the real one. A practice exam has the time and number of questions of the
+real exam. You can take it again, and it does not count toward your course grade. The real exam is
+optional. After it you can take a week off. You can leave all these steps out in **Settings**.
+
 ## Changing your dates
 
 - **Behind?** Use **Re-plan remaining dates** on Today or Schedule. Everything you have not finished

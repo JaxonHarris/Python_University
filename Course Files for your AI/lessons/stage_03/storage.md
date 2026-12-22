@@ -1,6 +1,6 @@
 # Workshop 9 · Transactions and event records
 
-After [Pack 20](../week_20/README.md) and [Workshop 8](client.md) · Python 3.9+ · Four 20-minute blocks and a 30-minute challenge. Use only the in-memory database and synthetic examples. Predict the rows and events before running each independent block.
+After [Pack 20](../week_20/README.md) and [Workshop 8](client.md) · Four 20-minute blocks and a 30-minute challenge. Use only the in-memory database and synthetic examples. Predict the rows and events before running each independent block.
 
 Meridian transfers a copy between library branches. A successful operation must preserve the total. A failure after the first change must restore both balances. Each operation needs one outcome that a maintainer can find without exposing the original request.
 
@@ -60,7 +60,7 @@ The second update matches no row. SQL treats that as a valid operation. The appl
 
 ## C · Route a structured event
 
-A logger creates a LogRecord. A handler sends it to a destination. A formatter turns fields into a representation. Here a child passes accepted records to the parent handler. The parent stops further propagation. Run in a fresh scratch process.
+A logger creates a LogRecord. A handler sends it to a destination. A formatter turns fields into a representation. Here a child passes accepted records to the parent handler. The parent stops further propagation. Run it on its own.
 
 ```python
 import json
@@ -123,13 +123,13 @@ The bound logger supplies job. The call contributes event and outcome. The first
 
 ## Transfer · One-copy move
 
-Submit S3-W9 as a scratch module, tests and a transaction diagram.
+Write one module with its tests and draw the transaction. Then compare with the answer notes.
 
 1. Use an in-memory stock table as in A with A holding 2 and B holding 0. Implement `move(db, source, target, log, job)` on an idle connection using the transaction setup in B. Inputs are branch strings, a configured logger and a synthetic job string.
 2. For distinct known branches and positive source stock transfer exactly one copy. Bind all data, verify affected rows and return True. Return False for a missing branch, identical names or empty source. Preserve both counts on rejection. Let unexpected database failures propagate.
 3. Emit one INFO event "moved" after commit or one WARNING "rejected" after rejection, with job as context. Use a custom handler and formatter to collect JSON objects with exactly job, level and event. Exclude branch names.
 4. Check success, unchanged total, empty source, missing target after debit, missing source, identical names, apostrophe handling, closed resources and exact events. Explain why a success event issued before commit could mislead.
 
-**Rubric · 20 points.** Five each for bound SQL, atomic behavior, structured events and independent tests with cleanup. Reassess on a fresh database with different starting counts under [course policy](../../POLICIES.md).
+**Check yourself.** Look at bound SQL, atomic behavior, structured events and independent tests with cleanup. To practice again, use a fresh database with different starting counts.
 
 References checked Dec 17, 2026. See [sqlite3](https://docs.python.org/3/library/sqlite3.html), [logging](https://docs.python.org/3/library/logging.html) and [structlog API](https://www.structlog.org/en/stable/api.html).

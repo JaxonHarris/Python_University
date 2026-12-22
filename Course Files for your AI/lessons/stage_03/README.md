@@ -1,6 +1,6 @@
 # Stage 3 · Professional workshops
 
-Use these exercises after [Pack 16](../week_16/README.md). They supplement the lessons and are not graded. Split the blocks across study sessions. Follow each workshop’s prerequisite. Budget 90 minutes each for W3, W4 and W10 and 110 minutes each for W1, W2 and W5–9, including the transfer exercise. Predict, then click **Try this code** under an example to run and change it.
+These ten workshops run between the lessons from [Pack 16](../week_16/README.md) on. They teach much of what the PCPP1 exam asks and are not graded. Workshops 3, 4 and 10 take about 90 minutes, the others about 110. Your schedule gives each one two study periods. Predict, then click **Try this code** under an example to run and change it. Each workshop opens in order on **Today**. When you have tried its tasks, click **Finish workshop** to see the answer notes.
 
 | Workshop | Main question |
 |---|---|
@@ -27,7 +27,7 @@ Use the [90 open-book practice exercises](drills.html) to revisit a workshop. Fi
 
 The objective numbers follow the [PCPP1-32-102 syllabus](https://pythoninstitute.org/pcpp1-exam-syllabus), reviewed Dec 17, 2026. These are original course exercises. The map shows where to practice each topic. Mastery requires separate assessment.
 
-| Objective | Study | Evidence to submit |
+| Objective | Study | What to show yourself |
 |---|---|---|
 | 1.1 | W1 A–B | Trace indexing, numeric behavior and custom membership. Implement crate operations. |
 | 1.2 | [Pack 15](../week_15/README.md), W1 C | Compare both decorator orders and test a callable wrapper and class registration. |
@@ -63,4 +63,4 @@ The objective numbers follow the [PCPP1-32-102 syllabus](https://pythoninstitute
 | 7.3 | Pack 21 L063, W10 A–C | Audit a generated fix using source evidence, costs and independent cases. |
 | 7.4 | W10 B–C | Define permissions, provenance checks and accountable decision owners. |
 
-Requests and structlog examples are paper comparisons. The tested exercises use the standard library. After W10 complete the [circulation service project](project.md). See the [professional practice exams](exam.md) for available timed forms. Follow the [course policies](../../POLICIES.md) for mastery and reassessment.
+Requests and structlog examples are paper comparisons. The exercises use only the standard library. After Workshop 10 comes the [circulation service project](project.md), then a review session, a [timed practice exam](exam.md) and the real exam, if you want to take it.

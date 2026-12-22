@@ -1,6 +1,6 @@
 # W1 · One service, two targets
 
-After [Pack 22 lessons](../week_22/README.md) · Objectives 1.1 and 1.2 · Python 3.9+ or paper · 90 minutes
+After [L066](../week_22/class_066.html) · Objectives 1.1 and 1.2 · 90 minutes
 
 Meridian wants one reviewed release of its branch report for two machines. A developer says “the version is pinned, so both installs will work.” Your job is to decide which evidence would justify that promise.
 
@@ -65,6 +65,6 @@ A uses CPython 3.12 on Linux x86-64. B uses CPython 3.11 on Linux ARM64. Core is
 
 ## 4 · Hand off a rebuild plan (15 minutes)
 
-Write a six-line memo for the service owner. Choose a toolchain for the two-branch service and a separate pure Python service. Include an alternative, one measured comparison you would request, who approves lock changes, evidence of a successful rebuild and a reason to stop rollout. Attach your two-service sketch, trace, rejection log and lock rows. Label simulated evidence clearly. No installation or publication is required.
+Write a six-line memo for the service owner. Choose a toolchain for the two-branch service and a separate pure Python service. Include an alternative, one measured comparison you would request, who approves lock changes, evidence of a successful rebuild and a reason to stop rollout. Attach your two-service sketch, trace, rejection log and lock rows. Label simulated evidence clearly. No installation or publication is required. Then compare with the answer notes.
 
 For review, revisit the [Pack 22 readings](../week_22/README.md) on dependency resolution, Poetry, uv and Conda. Return to the [workshops](README.md).

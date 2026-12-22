@@ -18,6 +18,11 @@ SYSTEMS_WORKSHOPS='environments releases diagnostics catalog plugins patterns st
 SYSTEMS_SECTIONS=['Environments and packaging','Debugging and measurement','Data model and modules',
                   'Class design','Streams and caching','Defensive programming','Concurrency','Web and observability']
 
+STAGE_SECTIONS={1:['Foundations','Decisions and loops','Collections and strings','Functions and exceptions','Files and modules'],
+                2:SECTIONS,3:PRO_SECTIONS,4:SYSTEMS_SECTIONS,
+                5:['Service design and capacity','Reliability and recovery','Data handling',
+                   'AI routing and evaluation','Governance and decisions']}
+
 
 def read(stage=2):
     if stage not in (1,2,3,4,5):
@@ -59,10 +64,7 @@ def inline(text):
 
 def render(stage=2):
     data=read(stage)
-    sections={1:['Foundations','Decisions and loops','Collections and strings','Functions and exceptions','Files and modules'],
-              2:SECTIONS,3:PRO_SECTIONS,4:SYSTEMS_SECTIONS,
-              5:['Service design and capacity','Reliability and recovery','Data handling',
-                 'AI routing and evaluation','Governance and decisions']}[stage]
+    sections=STAGE_SECTIONS[stage]
     cards=[]
     for item in data:
         uid=item['id']

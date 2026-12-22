@@ -3,8 +3,9 @@
 After the Pack 2 lab and quiz, take the [cumulative midterm](midterm.html) covering L001–L006. It is timed and closed-book, and you get one try.
 
 After the Pack 4 quiz, work through the 30-minute practice below. Then open
-[the project](project.md). After the project, take [the practice assessment](practice.md)
-and use the [garden desk workshops](garden.md) to get ready for the [three timed PCEP forms](exam.md).
+[the project](project.md). After the project, the ten [garden desk workshops](garden.md) get you ready for the PCEP exam. Then come a review
+session, a [timed practice exam](exam.md) and the real exam, if you want to take it. You can also try the
+[short written check](practice.md).
 
 ## 0–4 minutes · Predict
 

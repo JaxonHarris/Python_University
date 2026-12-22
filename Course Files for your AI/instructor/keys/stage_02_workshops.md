@@ -1,10 +1,10 @@
-# Stage 2 workshops · Private feedback guide
+# Stage 2 workshops · Answer notes
 
-Ask for the learner's prediction before discussing each check. These are formative sessions. Record no automatic grade. If a learner cannot explain a result, rehearse a smaller case and retest with the variation below.
+One section per workshop. The dashboard shows a section after the student has tried that workshop. Workshops carry no grade.
 
 ## W1 · Import context
 
-A suitable file is shelf/desk/check.py. Run `python3 -m shelf.desk.check` from the directory containing shelf. A changed working directory may hide a local package. It cannot install an absent external distribution. Only the external distribution needs a separate requirements entry here. Ask why dir on a string cannot inspect module members.
+A suitable file is shelf/desk/check.py. Run `python3 -m shelf.desk.check` from the directory containing shelf. A changed working directory may hide a local package. It cannot install an absent external distribution. Only the external distribution needs a separate requirements entry here. Check yourself: why can dir on a string not inspect a module's members?
 
 ```python
 from ..rules import valid as permitted
@@ -12,7 +12,7 @@ if __name__ == "__main__":
     print(permitted(-1), permitted(0))
 ```
 
-Expect False True. Retest by moving the caller one level up and adjusting the relative import.
+Expect False True. To practice again, move the caller one level up and adjust the relative import.
 
 ## W2 · Object state
 
@@ -32,11 +32,11 @@ assert [item.capacity() for item in (Bin(), SmallTray())] == [3, 1]
 assert isinstance(t, Bin) and type(t) is not Bin and issubclass(Tray, Bin)
 ```
 
-In the requested Tray override, `return self.__limit` reads the field defined inside Tray. The independent subclass above verifies the same dispatch result without editing the demonstration. Removing the instance field exposes the inherited setting. Retest with two trays given the same caller-owned list.
+In the requested Tray override, `return self.__limit` reads the field defined inside Tray. The independent subclass above verifies the same dispatch result without editing the demonstration. Removing the instance field exposes the inherited setting. To practice again, give two trays the same list from the caller.
 
 ## W3 · Meaning and representation
 
-After the format check, convert and reject outside 1–30. Empty, spaces and the full-width pair fail format. 00 and 31 fail range. 30 succeeds. Fixed-width ASCII decimal strings order numerically. Without padding "10" precedes "2". The explicit cause preserves the decoder's exception. Retest with a malformed byte sequence and valid text outside range.
+After the format check, convert and reject outside 1–30. Empty, spaces and the full-width pair fail format. 00 and 31 fail range. 30 succeeds. Fixed-width ASCII decimal strings order numerically. Without padding "10" precedes "2". The explicit cause preserves the decoder's exception. To practice again, use a malformed byte sequence and valid text that is out of range.
 
 ## W4 · Exhaustion
 
@@ -60,7 +60,7 @@ result = [[tag for tag in shelf if tag.startswith("A")] for shelf in shelves if 
 assert result == [["A"], []]
 ```
 
-The outer filter tests the original shelf. Compare with None explicitly. Retest with only empty shelves.
+The outer filter tests the original shelf. Compare with None explicitly. To practice again, use only empty shelves.
 
 ## W5 · Structural matching
 
@@ -71,7 +71,7 @@ case ["hold", tag] | ["reserve", tag]:
     return ("hold", tag)
 ```
 
-Both bind tag. A bare name captures a value instead of comparing with a fixed action. Retest with a tuple and an extra field.
+Both bind tag. A bare name captures a value instead of comparing with a fixed action. To practice again, use a tuple and an extra field.
 
 ## W6 · Closures
 
@@ -87,11 +87,11 @@ for fee in [1, 3]:
     print(actual)
 ```
 
-Expect [1, 5] and [3, 7]. Adding 3 first would admit -2. Retest with a zero fee and a second traversal of one iterator.
+Expect [1, 5] and [3, 7]. Adding 3 first would admit -2. To practice again, use a zero fee and go through one iterator twice.
 
 ## W7 · File safety
 
-The first two byte values are 65 and 0, leaving 255. A leading 255 cannot start valid UTF-8. Use exclusive creation and check that reopening a destination fails without changing it. Retest with a new name and the maximum byte value.
+The first two byte values are 65 and 0, leaving 255. A leading 255 cannot start valid UTF-8. Use exclusive creation and check that reopening a destination fails without changing it. To practice again, use a new name and the largest byte value.
 
 ## W8 · Review
 
@@ -124,4 +124,4 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-Syntax failure for markers, runtime failure for missing key, logic failure for whitespace. Converting None to text returns the string "None". Require a focused change description, a reproducible failure, five independent checks, review of the merged diff and a fresh suite run. A possible summary is “Preserve tag case and handle missing or blank labels.” Retest with a tab and a padded digit. Ask what AI output the student rejected and what evidence supported that decision.
+Syntax failure for markers, runtime failure for missing key, logic failure for whitespace. Converting None to text returns the string "None". A complete answer has a focused change description, a failure someone else can reproduce, five independent checks, a review of the merged diff and a fresh run of all tests. A possible summary is “Preserve tag case and handle missing or blank labels.” To practice again, use a tab and a padded digit. Check yourself: which AI output did you reject, and what evidence supported that?

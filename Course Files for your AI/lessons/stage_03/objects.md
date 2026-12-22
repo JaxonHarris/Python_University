@@ -1,6 +1,6 @@
 # Workshop 1 · Who receives the operation?
 
-After [Pack 16](../week_16/README.md) · Python 3.9+ · Four 20-minute blocks and one 30-minute challenge. Use a fresh scratch file per example. Each block allows five minutes to predict, five to run and ten to change and explain. On paper, draw an arrow from each expression to the method it invokes.
+After [Pack 16](../week_16/README.md) · Four 20-minute blocks and one 30-minute challenge. **Try this code** opens each example in its own file. Each block allows five minutes to predict, five to run and ten to change and explain. On paper, draw an arrow from each expression to the method it invokes.
 
 Meridian Library is moving from plain dictionaries to objects. Keep one question in view. When two objects could supply the same attribute, which one actually answers?
 
@@ -185,7 +185,7 @@ Each field has a distinct descriptor instance. Python calls its naming hook duri
 
 ## Transfer · A crate of returns
 
-Submit one scratch file and four short explanations to the instructor as S3-W1. No solution belongs in the shared deck.
+Write one module with its tests and four short explanations. Then compare with the answer notes.
 
 1. Build Crate as a list subclass of item codes. Preserve ordinary indexing. Add a nonnegative integer limit using a reusable descriptor with class access and deletion. Reject invalid values including bool with ValueError. Missing storage must raise AttributeError.
 2. Provide a static valid check for exactly two uppercase ASCII letters. A class method build validates all codes in a supplied list, rejects bad codes with ValueError and constructs the calling subclass. Direct construction may assume validated codes.
@@ -193,7 +193,7 @@ Submit one scratch file and four short explanations to the instructor as S3-W1. 
 4. Write a class decorator that records only explicitly decorated classes in a list and returns each unchanged. Apply it to Crate alone. Apply a callable counting decorator outside a configurable prefix decorator to a free function that returns the remaining count as text. Preserve the name, keyword calls and results.
 5. Show a subclass factory call, two independent limits, a rejected Boolean, shadow attempts on both fields, deletion, a negative remaining count and two decorated calls. Explain one operation dispatch, one binding choice, one precedence result and one decorator order.
 
-**Rubric · 20 points.** Four each for collection operations, method binding, descriptor storage and precedence, decorator behavior, and tests with explanations. Revisit a weak block and repeat on a fresh collection under [course policy](../../POLICIES.md).
+**Check yourself.** Look at your collection operations, method binding, descriptor storage and precedence, decorator behavior, and tests with explanations. Go back to a weak block and repeat it on a fresh collection.
 
 ## Sources
 

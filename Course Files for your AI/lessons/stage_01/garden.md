@@ -2,9 +2,9 @@
 
 [Stage 1 guide](README.md)
 
-After the Stage 1 project, use ten 30-minute blocks to prepare for PCEP. Allow five hours total plus extra practice where needed. Work in order or use the table to revisit a skill.
+These ten 30-minute workshops come after the Stage 1 project and get you ready for the PCEP exam. They teach the exam topics that the lessons have not reached yet, such as exceptions, CSV files, math and random numbers. Each workshop opens in order on **Today**. When you have tried its tasks, click **Finish workshop** to see the answer notes. Later, use the table to go back to a skill.
 
-You help a fictional community garden track plots, supplies and volunteers. Click **Try this code** under an example to run and change it, or trace everything on paper. Each workshop includes a prediction, a worked example and a change to test. For each independent task, record its G identifier, your result, why it follows and one check. Request review after trying the task. If stuck, draw one row per step with the current names and output, then change one input and trace again.
+You help a fictional community garden track plots, supplies and volunteers. Click **Try this code** under an example to run and change it, or trace everything on paper. Each workshop includes a prediction, a worked example and a change to test. For each independent task, write down your result, why it follows and one check. If you are stuck, draw one row per step with the current names and output, then change one input and trace again.
 
 ## Coverage map
 
@@ -50,4 +50,4 @@ Each row points to teaching and a related independent check. The numbered range 
 
 ## Before timed practice
 
-Redo one missed trace from each section with new inputs. Explain a control-flow choice, a collection choice and one failure path aloud. Use the course mastery rule for essential skills. Completing a workshop does not certify readiness. See the [exam overview](https://pythoninstitute.org/pcep) for the current exam details.
+Redo one missed trace from each section with new inputs. Explain a control-flow choice, a collection choice and one failure path out loud. Then see [how the practice exams work](exam.md).

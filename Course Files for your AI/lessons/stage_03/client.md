@@ -1,6 +1,6 @@
 # Workshop 8 · Follow a book through an API
 
-After [Pack 20](../week_20/README.md) · Python 3.9+ · Four 20-minute blocks and a 30-minute challenge. Run each Python example separately. Predict requests and responses first. The examples construct objects and call local functions only. Use no network, accounts or additional packages.
+After [Pack 20](../week_20/README.md) · Four 20-minute blocks and a 30-minute challenge. Run each Python example separately. Predict requests and responses first. The examples construct objects and call local functions only. Use no network, accounts or additional packages.
 
 ## A · Identify the destination
 
@@ -100,13 +100,13 @@ The prepared method is PUT and the JSON body is labeled application/json. The co
 
 ## Transfer · A book client
 
-Submit S3-W8 as one module and tests. Use the local service above or a recording substitute with the same signature. Never contact a real host.
+Write one module with its tests. Then compare with the answer notes. Use the local service above or a recording substitute with the same signature. Never contact a real host.
 
 1. Implement `cycle(send)`. Create the title Map. Require 201 and the exact local Location /books/7. Read it, replace it with Bay, read again, delete and confirm absence. Return the two observed titles as a tuple.
 2. Require status 200 and Content-Type exactly application/json for both reads. Require a JSON object with exactly the expected title field and value. Require 204 with body None for replacement and deletion, and 404 on the final read.
 3. On any unexpected response raise ValueError immediately. Let a TimeoutError from send reach the caller. Never retry a failed creation automatically. Assume response tuples contain an integer, a header dictionary and either text or None.
 4. Check the exact method and path sequence, serialized payloads, unexpected Location, invalid JSON, wrong title, an unexpected body and a timeout. Explain the difference between a timeout and 404.
 
-**Rubric · 20 points.** Five each for method choice, response checks, stopping on failure, and independent evidence with explanation. Reassess with a different path and two changed titles under [course policy](../../POLICIES.md).
+**Check yourself.** Look at method choice, response checks, stopping on failure, and independent evidence with explanation. To practice again, use a different path and two changed titles.
 
 References checked Dec 17, 2026. See [URI terminology](https://www.rfc-editor.org/rfc/rfc3986#section-1.1.3), [HTTP evolution](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP), [HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html), [urllib requests](https://docs.python.org/3/library/urllib.request.html#urllib.request.Request) and [Requests preparation](https://requests.readthedocs.io/en/latest/user/advanced/#prepared-requests).

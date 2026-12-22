@@ -139,6 +139,6 @@ Implement an independent Receipt base using only `__init_subclass__` and a dicti
 
 Write a factory that creates a fresh instance by key and raises KeyError for an unknown key. West should format 3 as `west/3`. Demonstrate duplicate rejection without losing the original provider. Include a deliberately wrong method signature that passes your callable check and fails when called. Use only disposable fictional providers.
 
-Submit the registry and evidence for each requirement, the paper checker table, the two method orders and the class event trace. In four sentences justify choosing a hook, a decorator or a metaclass for a framework that must supply names **before** its class bodies run. Explain one cost of your choice.
+Put together the registry and evidence for each requirement, the paper checker table, the two method orders and the class event trace. In four sentences justify choosing a hook, a decorator or a metaclass for a framework that must supply names **before** its class bodies run. Explain one cost of your choice. Then compare with the answer notes.
 
 See the [Pack 26 readings](../week_26/README.md) and [Python class creation steps](https://docs.python.org/3.12/reference/datamodel.html#customizing-class-creation). Return to the [workshops](README.md).

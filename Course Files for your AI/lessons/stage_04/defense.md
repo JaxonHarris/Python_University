@@ -1,6 +1,6 @@
 # W8 · Is the branch import ready?
 
-After [L084](../week_28/class_084.html) · Objectives 6.1–6.3 · 100 flexible minutes · Python 3.12 or paper
+After [L084](../week_28/class_084.html) · Objectives 6.1–6.3 · 100 flexible minutes
 
 Meridian accepts branch count updates. A new build passed its unit tests, but the release reviewer found a skipped library. Decide what can be accepted at the record, account and release boundaries.
 
@@ -111,6 +111,6 @@ fresh, tests_ok       booleans for current evidence and passing regression tests
 
 Require both identifiers, exact inventory agreement and all four flags. Treat any skipped or unexpected package as a mismatch. Test a matching case, one missing transitive package, one unexpected package, an earlier revision, an old lock and each negative flag. This decision sends a candidate to review only.
 
-Submit the validation observations, query choices, verification decision table, report triage and tested function. Include one reason a clean advisory report cannot prove the absence of all defects.
+Put together the validation observations, query choices, verification decision table, report triage and tested function. Include one reason a clean advisory report cannot prove the absence of all defects. Then compare with the answer notes.
 
 Use the [Pack 28 reference shelf](../week_28/README.md), [Bandit command guide](https://bandit.readthedocs.io/en/latest/man/bandit.html) and [pip-audit usage](https://pypi.org/project/pip-audit/). Return to the [workshops](README.md).
