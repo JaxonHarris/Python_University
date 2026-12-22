@@ -41,6 +41,23 @@ def reconcile(expected, messages):
     subtotals = dict(rows)
     return [subtotals[batch_id] for batch_id in expected]
 ```
+## Subtract one counter from another
+Labels: preview L102
+A `Counter` is a dictionary that counts things. Subtracting two of them shows what one side has too much. So this version finds unknown, repeated and missing IDs with two minus signs, and the error can list them all by name.
+```python
+from collections import Counter
+
+
+def reconcile(expected, messages):
+    rows = list(messages)
+    received = Counter(batch_id for batch_id, _ in rows)
+    extra = received - Counter(expected)
+    missing = Counter(expected) - received
+    if extra or missing:
+        raise ValueError(f"extra: {sorted(extra)}, missing: {sorted(missing)}")
+    subtotals = dict(rows)
+    return [subtotals[batch_id] for batch_id in expected]
+```
 
 # LAB-29
 ## Ask through an inner function

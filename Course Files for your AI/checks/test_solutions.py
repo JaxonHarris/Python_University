@@ -106,7 +106,7 @@ STATEMENTS = (ast.While, ast.For, ast.If, ast.Try, ast.With, ast.FunctionDef, as
               ast.Continue, ast.Raise, ast.Assert, ast.Global, ast.Nonlocal, ast.Delete, ast.AugAssign, ast.Match,
               ast.AsyncFunctionDef, ast.AsyncFor, ast.AsyncWith, ast.Await, ast.Yield, ast.YieldFrom, ast.Lambda, ast.IfExp,
               ast.NamedExpr, ast.JoinedStr, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp, ast.List,
-              ast.Tuple, ast.Dict, ast.Set, ast.Subscript, ast.Slice, ast.Starred, ast.operator, ast.unaryop, ast.boolop, ast.cmpop)
+              ast.Tuple, ast.Dict, ast.Set, ast.Subscript, ast.Slice, ast.operator, ast.unaryop, ast.boolop, ast.cmpop)
 
 
 BUILT_IN = [str, bytes, list, tuple, dict, set, frozenset, int, float, type, io.StringIO, io.TextIOWrapper, BaseException,
@@ -139,6 +139,12 @@ def ideas(tree):
                 found.add('a = b = value')
         if isinstance(node, ast.For) and isinstance(node.target, ast.Tuple):
             found.add('for a, b')
+        if isinstance(node, ast.Starred):
+            found.add('*rest on the left' if isinstance(node.ctx, ast.Store) else '*values')
+        if isinstance(node, ast.Dict) and None in node.keys:
+            found.add('**values in a dictionary')
+        if isinstance(node, ast.Call) and any(word.arg is None for word in node.keywords):
+            found.add('**values in a call')
         if isinstance(node, ast.arguments):
             found |= {'parameter '+part for part in ('defaults', 'vararg', 'kwarg', 'kwonlyargs', 'posonlyargs')
                       if getattr(node, part)}

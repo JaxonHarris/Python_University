@@ -102,12 +102,14 @@ async def wrap(app, scope, receive, send):
         current.reset(token)
 ```
 ## Change the event in a plain function
-`with_request_id` takes an event and returns a new one. It does not wait for anything, so you can test it without `await` and without an app. `{**event, "headers": headers}` copies all keys and then replaces one of them. Splitting off such plain functions often makes async code easier to check.
+`with_request_id` takes an event and returns a new one. It does not wait for anything, so you can test it without `await` and without an app. It copies the event first and then replaces the headers in the copy. Splitting off such plain functions often makes async code easier to check.
 ```python
 def with_request_id(event, request_id):
     headers = [pair for pair in event.get("headers", []) if pair[0] != b"x-request-id"]
     headers.append((b"x-request-id", request_id.encode("ascii")))
-    return {**event, "headers": headers}
+    changed = dict(event)
+    changed["headers"] = headers
+    return changed
 
 
 async def wrap(app, scope, receive, send):
