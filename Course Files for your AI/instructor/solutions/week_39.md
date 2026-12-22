@@ -25,7 +25,7 @@ class RehearsalTests(unittest.TestCase):
         self.assertEqual(display(self.source, "Bay"), "space")
 ```
 ## Put the cases into a table
-Each line of the table holds the expected reply and the behavior of the fake reader. `**behavior` passes the dictionary on as `return_value=0` or `side_effect=...`. With `subTest`, all lines are checked even if one fails. A fourth case would be one more line. The escaping error does not fit into the table, so it stays separate.
+Each line of the table holds the expected reply and the behavior of the fake reader. `**behavior` passes the dictionary on as `return_value=0` or `side_effect=...`. With `subTest`, all lines are checked even if one fails. A fourth case would be one more line. The error that escapes does not fit into the table, so it has its own tests.
 ```python
 class RehearsalTests(unittest.TestCase):
     def test_replies(self):
@@ -45,6 +45,12 @@ class RehearsalTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 display(source, "Bay")
         read.assert_called_once_with("Bay")
+
+    def test_source_is_normal_after_an_error(self):
+        source = Source()
+        with self.assertRaises(ValueError):
+            with patch.object(source, "read", side_effect=ValueError()):
+                display(source, "Bay")
         self.assertEqual(display(source, "Bay"), "space")
 ```
 ## Move the repeated steps into a helper

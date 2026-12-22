@@ -420,7 +420,9 @@ class Solutions(unittest.TestCase):
             for old, new in MISTAKES.get(uid, []):
                 with self.subTest(item=uid, solution=solution['title'], mistake=new):
                     program = put_into(self.items[uid]['files'][self.items[uid]['file']], solution['code'])
-                    self.assertTrue(run_cases(load(program)).wasSuccessful())
+                    result = run_cases(load(program))
+                    self.assertTrue(result.wasSuccessful())
+                    self.assertGreaterEqual(result.testsRun, 3, 'the dashboard gives full points for three tests or more')
                     self.assertIn(old, program)
                     self.assertFalse(run_cases(load(program.replace(old, new))).wasSuccessful())
 

@@ -701,41 +701,59 @@
   }
 
   // ----------------------------------------------------------- answer keys
-  // The functions, classes and other statements of a Python file, each with its name and its lines.
+  // The statements at the left edge of a Python file. `names` holds what a statement defines or imports.
   function pythonBlocks(code) {
     const blocks = [];
     let decorated = false;
     for (const line of code.split('\n')) {
       const starts = /^[^\s#)\]}]/.test(line) && !decorated;
-      if (starts || !blocks.length) blocks.push({name: '', lines: []});
+      if (starts || !blocks.length) blocks.push({code: '', names: []});
       const block = blocks[blocks.length - 1];
+      block.code += line + '\n';
       const def = /^(?:async\s+)?(def|class)\s+(\w+)(.*)/.exec(line);
-      if (def) { block.name = def[2]; block.test = def[1] === 'class' && /TestCase/.test(def[3]); }
-      block.lines.push(line);
+      if (def) Object.assign(block, {isDef: true, names: [def[2]], isTest: def[1] === 'class' && /TestCase/.test(def[3])});
       decorated = /^@/.test(line);
+    }
+    for (const b of blocks.filter(b => !b.isDef)) {
+      const value = /^(\w+)\s*=[^=]/.exec(b.code), imported = /^(from|import)\s[^#]*/.exec(b.code);
+      if (value) b.names = [value[1]];
+      else if (imported) b.names = imported[0].replace(/^(from.*?\s)?import\s|[()]/g, '').split(',').map(n => (/\bas\s+(\w+)/.exec(n) || /(\w+)/.exec(n) || [])[1]).filter(Boolean);
     }
     return blocks;
   }
 
-  // The student's own code beside a solution: the functions and classes the solutions show (and the
-  // student's own helpers), or the parts of a lab they cover. The instructions in the file are left out.
+  // The student's own code beside a solution, without the instructions. That is the lab parts the solutions
+  // cover, or the functions and classes they show with everything of the student's that these use, or the whole file.
   function ownCode(it, files, list) {
     const starter = it.files[it.file] || '';
     let code = (files && files[it.file]) || '';
-    const names = new Set(list.flatMap(s => pythonBlocks(s.code)).map(b => b.name).filter(Boolean));
-    if (names.size) {
-      const given = new Set(pythonBlocks(starter).map(b => b.name));
-      const mine = pythonBlocks(code).filter(b => b.name && !b.test && (names.has(b.name) || !given.has(b.name)));
-      if (mine.length) code = mine.map(b => b.lines.join('\n').trimEnd()).join('\n\n\n');
-    } else if (list[0].parts) {
+    if (list[0].parts) {
       const [from, to = from] = list[0].parts;
       code = code.split(/^# ={20,}$/m).filter(part => {
         const n = +(/^\s*# PARTS? (\d+)/.exec(part) || [])[1];
         return n >= from && n <= to;
       }).join('');
     }
-    const instructions = new Set(starter.split('\n').map(l => l.trim()).filter(l => l.startsWith('#')));
-    return code.split('\n').filter(l => !instructions.has(l.trim())).join('\n').replace(/\n{3,}/g, '\n\n\n').trim();
+    const bare = l => l.trim().replace(/\bTODO:?\s*/, '');
+    const instructions = new Set(starter.split('\n').filter(l => /^\s*#/.test(l)).map(bare));
+    const clean = text => text.split('\n').filter(l => !instructions.has(bare(l))).join('\n');
+    code = clean(code);
+    const solutions = list.flatMap(s => pythonBlocks(s.code));
+    const shown = new Set(solutions.filter(b => b.isDef).flatMap(b => b.names));
+    const isProgram = solutions.some(b => !b.names.length && /^\w/.test(b.code));
+    if (shown.size && !isProgram && !list[0].parts) {
+      const given = new Set(pythonBlocks(clean(starter)).map(b => b.code.trim()));
+      const mine = pythonBlocks(code).filter(b => b.names.length && !given.has(b.code.trim()));
+      let next = mine.filter(b => b.isDef && shown.has(b.names[0]));
+      const keep = new Set(next);
+      while (next.length) {
+        const used = new Set(next.flatMap(b => b.code.match(/\w+/g)));
+        next = mine.filter(b => !keep.has(b) && !b.isTest && b.names.some(n => used.has(n)));
+        next.forEach(b => keep.add(b));
+      }
+      if (keep.size) code = mine.filter(b => keep.has(b)).map(b => b.isDef ? '\n\n' + b.code + '\n\n' : b.code).join('');
+    }
+    return code.replace(/\n{3,}/g, '\n\n\n').trim();
   }
 
   // Code with long lines wrapped. The rest of a wrapped line hangs to the right of where it started.
