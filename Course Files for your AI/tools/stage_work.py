@@ -47,6 +47,10 @@ GUIDES = {
         ("verification.md", "Skill checks for every exam objective")],
 }
 
+# The placement test: one short paper for each exam's topics, taken from its Form C. A student
+# with `passing` right answers can start with the packs after that exam.
+PLACEMENT = dict(questions=15, passing=12, minutes=30)
+
 
 def workshop(stage, number, after, minutes=30, needed=False):
     """One workshop. The long ones take two study periods."""

@@ -16,6 +16,8 @@ Python University takes you from your first line of Python to professional syste
 - **Your dates** depend on the start date and study days you choose at setup. The dashboard shows them on
   Today and Schedule, and moves them up when you work ahead.
 - **Order matters.** Lessons and homework open one at a time, because each builds on the one before.
+- **Know some Python already?** You can [start later](START_HERE.md) in the course. A placement test finds
+  your place, and the packs before it are left out of your grade.
 - **Mastery** follows the [course policies](POLICIES.md). Review weak skills before you move on.
 
 ## Certification track (Python Institute, general-purpose)

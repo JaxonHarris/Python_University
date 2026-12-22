@@ -2,8 +2,8 @@
 
    Each one goes through the whole course a day at a time. Some do exactly what is due,
    some work ahead, some fall behind, re-plan, pause, change their study days, take a week
-   off after an exam, leave the exams out or undo a lesson. Returns a list of everything
-   that went wrong. */
+   off after an exam, leave the exams out, start later in the course or undo a lesson.
+   Returns a list of everything that went wrong. */
 () => {
   const S = PU.schedule, D = PU.dates, st = () => PU.store.get();
   const TRIP = {name: 'Trip', from: '2027-03-01', to: '2027-03-21'};
@@ -68,10 +68,12 @@
   for (const [who, setup] of Object.entries({
     'on time': {latePolicy: true}, 'on time, weekends': {studyDays: [0, 6], labDays: []},
     'on time, two a day': {perDay: 2, labsPerDay: 1, breaks: [TRIP]}, 'on time, from Pack 14': {startPack: 14},
+    'on time, from Pack 22': {startPack: 22, exams: false}, 'on time, from Pack 31': {startPack: 31, latePolicy: true},
     'on time, without the exams': {exams: false}, 'on time, always a week off': {examBreak: 'always', latePolicy: true}})) {
     enrol(setup);
     const plan = dates();
     if (S.breaks().length !== (setup.examBreak ? 4 : (setup.breaks || []).length)) bad(who, 'has the wrong weeks off');
+    if (S.lessons()[0].pack !== (setup.startPack || 1)) bad(who, 'starts with ' + S.lessons()[0].id);
     for (let n = 0; S.upNext().length && n < 2500; n++, tomorrow()) {
       if (n % 9 === 0) look(who);
       for (const it of S.upNext()) {
@@ -120,7 +122,8 @@
   }
 
   // 4. Real life: busy and quiet weeks, re-plans, pauses, weeks off, new choices and undone lessons.
-  const finishedDates = () => JSON.stringify(PU.items.filter(it => S.isFinished(it.id)).map(it => S.plan().items[it.id].due));
+  // The warm-up has no date of its own. It goes with Lesson 1.
+  const finishedDates = () => JSON.stringify(PU.items.filter(it => S.finishedOn(it.id) && it.id !== 'L000').map(it => S.plan().items[it.id].due));
   for (let run = 0; run < 6; run++) {
     const who = 'real life ' + run;
     seed = 1000 + run * 37;
@@ -159,6 +162,7 @@
       } else if (event < 0.045) {
         const next = JSON.parse(JSON.stringify(setup));
         if (random() < 0.3) Object.assign(next, {exams: random() < 0.7, examBreak: random() < 0.5 ? 'ask' : 'always'});
+        else if (random() < 0.2) next.startPack = [1, 5, 14, 22, 31][Math.floor(random() * 5)];
         else if (random() < 0.5) next.studyDays = [[1, 2, 3, 4, 5], [1, 3, 5], [0, 2, 4, 6]][Math.floor(random() * 3)];
         else next.breaks.push({name: 'Break', from: D.addDays(day, 4), to: D.addDays(day, 13)});
         st().setup = S.withChoices(next);
@@ -191,6 +195,29 @@
   PU.store.save('test');
   if (S.upNext().find(it => it.kind === 'class') !== undone) bad('undone lesson', undone.id + ' is not the next lesson');
   look('undone lesson');
+
+  // 6. After three lessons, the student moves to Pack 5. The course starts anew on the day the next lesson had, or today.
+  for (const latePolicy of [true, false]) {
+    const who = 'moves to Pack 5';
+    enrol({latePolicy});
+    while (!S.isFinished('L003')) finish(openItems()[0]);
+    for (const [d, start] of [['2027-01-04', '2027-01-05'], ['2027-01-20', '2027-01-20']]) {
+      day = d;
+      const before = finishedDates(), setup = st().setup;
+      st().setup = S.withChoices(Object.assign({}, setup, {startPack: 5}));
+      PU.store.save('test');
+      if (S.upNext()[0].id !== 'L013' || S.get().items.L013.due !== start || st().setup.start !== start) bad(who, 'the new start is not ' + start);
+      if (finishedDates() !== before || S.overdue().length || S.daysAhead()) bad(who, 'the dates are wrong on ' + d);
+      look(who);
+      // More new choices before the first lesson keep that start. The start can still move.
+      st().setup = S.withChoices(Object.assign({}, st().setup, {perDay: 2}));
+      if (S.plan().items.L013.due !== start || S.plan().items.L014.due !== start || S.started()) bad(who, 'the start moved');
+      st().setup = S.withChoices(Object.assign({}, st().setup, {start: '2027-02-01'}));
+      if (S.get().items.L013.due !== '2027-02-01' || S.daysAhead() || finishedDates() !== before) bad(who, 'the start did not move');
+      st().setup = setup;
+      PU.store.save('test');
+    }
+  }
 
   delete PU.clock;
   PU.store.replace(PU.store.blank());

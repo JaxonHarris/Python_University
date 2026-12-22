@@ -44,7 +44,7 @@
 
   function defaultSetup(start) {
     return {
-      start, studyDays: [1, 2, 3, 4, 5], perDay: 1, labDays: [6], labsPerDay: 2,
+      start, startPack: 1, studyDays: [1, 2, 3, 4, 5], perDay: 1, labDays: [6], labsPerDay: 2,
       holidays: 'us', customHolidays: [], breaks: [], latePolicy: false,
       gradeMode: 'builtin', lockedDue: {}, pausedFrom: null, classTime: '',
       exams: true,      // the workshops and steps that get the student ready for the Python exams
@@ -69,7 +69,8 @@
      Lessons and stage work take study-day slots. Stage work goes first, in its own order, once
      the lesson, quiz or project before it is done. Homework is due the next study day, or with
      the next lesson or workshop when that is the same day. A pack's lab and quiz go on the first
-     lab day with room after the pack's last lesson.
+     lab day with room after the pack's last lesson. Everything waits for the lessons and labs
+     before it, also when a student who went back to an earlier start has done some of it already.
        from    first day to place anything on
        fixed   id -> {due, done}: items that already have a date
        used    date -> slots already used that day
@@ -106,19 +107,23 @@
     const packs = PACKS.filter(p => isLeft(p.lab) || isLeft(p.quiz));
     const load = Object.assign({}, o.packs);
     const placed = [];        // packs with a lab day from this walk, in order
+    const taught = [];        // lessons with a day from this walk, in order
+    // Whether every lesson up to number n has a day, and the last of those days.
+    const reached = n => !lessons.length || lessons[0].n > n;
+    const reachedOn = lesson => { const last = taught.findLast(l => l.n <= lesson.n); return last ? later(on(last.id), on(lesson.id)) : on(lesson.id); };
 
     const placeHomework = () => {
-      while (homework.length && out[homework[0].after]) {
-        const it = homework.shift(), n = byId[it.after].n, day = on(it.after), next = lessonNo[n + 1];
+      while (homework.length && reached(byId[homework[0].after].n)) {
+        const it = homework.shift(), n = byId[it.after].n, day = reachedOn(byId[it.after]), next = lessonNo[n + 1];
         // The next lesson or workshop waits for this homework, so when it is on the same day the homework is too.
         const sameDay = (next && out[next.id] && out[next.id].due === day) || works.some(w => 3 * w.it.pack >= n && w.dates.includes(day) && !w.left);
         put(it, sameDay ? later(day, floor) : first(later(nextDay(day), floor), isStudy), place(it));
       }
     };
     const placeLabs = () => {
-      while (packs.length && out[packs[0].lab.after]) {
-        const {lab, quiz} = packs.shift();
-        const from = out[lab.id] ? on(lab.id) : nextDay(on(lab.after));
+      while (packs.length && reached(3 * packs[0].lab.pack)) {
+        const {lab, quiz} = packs.shift(), before = placed[placed.length - 1];
+        const from = later(out[lab.id] ? on(lab.id) : nextDay(reachedOn(byId[lab.after])), before ? before.day : floor);
         const day = first(later(from, floor), d => isLab(d) && (load[d] || 0) < labsPerDay);
         load[day] = (load[day] || 0) + 1;
         placed.push({lab, quiz, day, both: !out[lab.id]});
@@ -143,7 +148,8 @@
     // Workshops and projects can follow on the same day. After a quiz, a review session or a practice exam comes a new day.
     const sameDay = new Set(['class', 'workshop', 'project']);
     const ready = (it, day) => {
-      const before = byId[it.after];
+      const before = byId[it.after], isBefore = p => p.lab.pack <= it.pack;
+      if (!reached(3 * it.pack) || (!afterLesson(it) && (packs.some(isBefore) || placed.some(p => isBefore(p) && on(p.quiz.id) >= day)))) return false;
       return !inCourse(before, setup) || (!!out[before.id] && (on(before.id) < day || (sameDay.has(before.kind) && on(before.id) === day)));
     };
 
@@ -169,7 +175,8 @@
             if (work.it.kind === 'certexam' && setup.examBreak === 'always') { takeWeekOff(work.it, out[work.it.id].due); break; }
           }
         } else if (next && day >= floor) {
-          put(lessons.shift(), day, place(next));
+          put(next, day, place(next));
+          taught.push(lessons.shift());
         } else break;
         slot++;
         if (gaps.length && gaps[0].slot <= slot) break;
@@ -205,6 +212,8 @@
     const s = setup || st().setup || {};
     return !it.extra && it.pack >= (s.startPack || 1) && (s.exams !== false || !EXAM_KINDS.has(it.kind) || !!it.needed);
   }
+  // Part of the packs before the place where the student started.
+  const isSkipped = it => !it.extra && it.pack < ((st().setup || {}).startPack || 1);
 
   /* The plan for a set of choices. Nothing is due while the course is paused. */
   function build(setup) {
@@ -300,7 +309,7 @@
   function isOpen(id) {
     const it = byId[id], c = now();
     if (!it || !c.setup || isFinished(id)) return true;
-    if (it.extra) return isFinished(it.after) || !inCourse(byId[it.after]);
+    if (it.extra) return !it.after || isFinished(it.after) || !inCourse(byId[it.after]);
     if (!inCourse(it)) return true;
     const lesson = c.lesson ? c.lesson.n : Infinity, homework = c.homework ? byId[c.homework.after].n : Infinity;
     if (it.kind === 'class') return lesson === it.n && homework >= it.n && !c.stage.some(w => goesBefore(w, it));
@@ -316,7 +325,7 @@
     const need = new Set();
     const want = it => { if (inCourse(it) && !need.has(it.id) && !isFinished(it.id)) { need.add(it.id); collect(it); } };
     function collect(it) {
-      if (it.extra) return want(byId[it.after]);
+      if (it.extra) return it.after && want(byId[it.after]);
       const last = it.kind === 'class' ? it.n - 1 : it.kind === 'hw' ? byId[it.after].n : 3 * it.pack;
       LESSONS.forEach(l => { if (l.n <= last) want(l); });
       if (it.kind === 'class') STAGE.forEach(w => { if (goesBefore(w, it)) want(w); });
@@ -343,7 +352,7 @@
   function canUndo(id) {
     const it = byId[id], at = st().done[id];
     if (!at) return false;
-    const follows = x => x.after === id || (it.kind === 'class' ? x.kind === 'class' && it.n > 0 && x.n > it.n : (st().done[x.id] || '') > at || STAGE.indexOf(x) > STAGE.indexOf(it));
+    const follows = x => x.after === id || (it.kind === 'class' ? x.kind === 'class' && it.n > 0 && x.n > it.n && st().done[x.id] >= at : (st().done[x.id] || '') > at || STAGE.indexOf(x) > STAGE.indexOf(it));
     return !C.items.some(x => finishedOn(x.id) && follows(x));
   }
 
@@ -372,12 +381,12 @@
 
   // -------------------------------------------------- changing the plan
   /* Choices for the same course with the unfinished part laid out again from a new day.
-     Finished work keeps its dates. */
+     Finished work keeps its dates. Work that was not in the course when it was finished gets that day. */
   function anchored(setup, from) {
     const old = plan().items, fixed = {};
     for (const it of C.items) {
       const done = finishedOn(it.id);
-      if (done && old[it.id]) fixed[it.id] = {due: old[it.id].due || done, done};
+      if (done && (old[it.id] || inCourse(it, setup))) fixed[it.id] = {due: (old[it.id] || {}).due || done, done};
     }
     const next = Object.assign({}, setup, {from, fixed, pausedFrom: null, lockedDue: Object.assign({}, setup.lockedDue)});
     delete next.replans;
@@ -393,27 +402,29 @@
     PU.store.save('replan');
   }
 
-  const lessons = () => LESSONS.filter(l => l.n > 0 && inCourse(l));
+  const lessons = setup => LESSONS.filter(l => l.n > 0 && inCourse(l, setup));
   // The start date can still move until something other than the warm-up is finished.
-  const started = () => C.items.some(it => it.id !== 'L000' && inCourse(it) && isFinished(it.id));
+  const started = setup => C.items.some(it => it.id !== 'L000' && inCourse(it, setup) && isFinished(it.id));
 
   /* New choices from the setup screens. Once the student has started, they apply to the
-     work that is left, from the next lesson's date on, but not before `soonest`. */
-  const DATES = ['studyDays', 'perDay', 'labDays', 'labsPerDay', 'holidays', 'customHolidays', 'breaks', 'exams', 'examBreak'];
+     work that is left, from the next lesson's date on, but not before `soonest`. When they lead
+     to packs where nothing is finished yet, the course starts anew on the day of the next lesson. */
+  const DATES = ['startPack', 'studyDays', 'perDay', 'labDays', 'labsPerDay', 'holidays', 'customHolidays', 'breaks', 'exams', 'examBreak'];
   // A course set up before a choice existed has its default.
   const choice = (setup, k) => JSON.stringify(k in setup ? setup[k] : defaultSetup('')[k]);
   function withChoices(next, soonest) {
     const old = st().setup;
     if (old && old.start !== next.start && !started()) {
-      next = Object.assign({}, next, {from: null, fixed: {}, hold: false});
+      next = Object.assign({fixed: {}}, next, {from: null, hold: true});
       delete next.replans;
     }
     if (!old || !started() || DATES.every(k => choice(old, k) === choice(next, k))) return next;
-    const work = upNext().filter(isSlot)[0], t = soonest || today(), e = work ? plan().items[work.id] : {};
-    const from = (e.periods || [e.due])[0] || t;
+    const anew = !started(next), work = upNext().filter(isSlot)[0], t = soonest || today();
+    const e = work ? (anew ? timeline() : plan()).items[work.id] : {}, from = (e.periods || [e.due])[0] || t;
     const moved = anchored(next, from > t ? from : t);
     moved.pausedFrom = old.pausedFrom;
-    moved.hold = !!old.hold && !C.items.some(it => isSlot(it) && isFinished(it.id) && !old.fixed[it.id]);
+    moved.hold = anew || (!!old.hold && !C.items.some(it => isSlot(it) && isFinished(it.id) && !old.fixed[it.id]));
+    if (anew) moved.start = moved.from;
     return moved;
   }
 
@@ -441,7 +452,7 @@
     PU.store.save('break');
   }
 
-  PU.schedule = {defaultSetup, build, get: timeline, plan, inCourse, isFinished, finishedOn, isOpen, opensAfter, upNext, canUndo,
+  PU.schedule = {defaultSetup, build, get: timeline, plan, inCourse, isSkipped, isFinished, finishedOn, isOpen, opensAfter, upNext, canUndo,
                  deadline, overdue, daysAhead, replan, anchored, withChoices, lessons, started, breaks, dayOff, weekOff, endBreak,
                  isStage: it => STAGE_KINDS.has(it.kind), isClicked: it => CLICKED.has(it.kind)};
 })();

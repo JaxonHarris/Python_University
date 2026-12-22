@@ -240,10 +240,10 @@
     for (const c in C.weights) cats[c] = {weight: C.weights[c], scores: [], waiting: 0, total: 0};
     const missing = new Set(state.setup && state.setup.latePolicy ? PU.schedule.overdue().map(it => it.id) : []);
     for (const it of C.items) {
-      const c = CATEGORY[it.kind];
-      if (!c) continue;
+      const c = CATEGORY[it.kind], g = itemGrade(it.id);
+      // Packs that a student skipped by starting later are not part of the grade.
+      if (!c || (!g && !PU.schedule.inCourse(it))) continue;
       cats[c].total++;
-      const g = itemGrade(it.id);
       if (g && g.score != null) cats[c].scores.push(g.score);
       else if (g && g.waiting) cats[c].waiting++;
       // Missing overdue work counts as 0 only under the late policy.

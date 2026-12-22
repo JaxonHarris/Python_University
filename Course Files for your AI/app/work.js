@@ -216,7 +216,7 @@
     const out = {};
     for (const x of C.items) {
       const day = x.kind !== 'class' && PU.schedule.isFinished(x.id) ? PU.schedule.deadline(x.id) : PU.dueOf(x.id);
-      out[x.id] = day ? D.fmt(day, {weekday: 'short', month: 'short', day: 'numeric'}) : 'a day you get when you resume the course';
+      out[x.id] = day ? D.fmt(day, {weekday: 'short', month: 'short', day: 'numeric'}) : PU.schedule.inCourse(x) ? 'a day you get when you resume the course' : 'any day you like';
     }
     return out;
   }
@@ -230,7 +230,7 @@
       day > D.today() && 'The next step is planned for ' + D.fmt(day) + '. You can also start it now.'];
     return {type: 'lesson', done: !!st().done[it.id], count: lessons.filter(l => st().done[l.id]).length, total: lessons.length, undo: PU.schedule.canUndo(it.id),
             exit: exitText(it), code: st().practice[it.id] || '', note: notes.filter(Boolean).join(' '), next: next ? [{id: next.id, label: stepLabel(next)}] : [],
-            dates: lessonDates(), day: PU.dueOf(it.id) ? D.fmt(PU.dueOf(it.id)) + (st().setup.classTime ? ', ' + st().setup.classTime.replace(/\.$/, '') : '') : 'The course is paused'};
+            dates: lessonDates(), day: PU.dueOf(it.id) ? D.fmt(PU.dueOf(it.id)) + (st().setup.classTime ? ', ' + st().setup.classTime.replace(/\.$/, '') : '') : PU.schedule.inCourse(it) ? 'The course is paused' : 'Not in your schedule'};
   }
 
   async function finishLesson(it) {
@@ -264,7 +264,7 @@
     const items = C.items.filter(i => i.kind === 'class');
     const idx = items.indexOf(it);
     const prev = items[idx - 1], next = items[idx + 1];
-    const tasks = C.items.filter(i => i.after === it.id && PU.schedule.inCourse(i));
+    const tasks = C.items.filter(i => i.after === it.id && (PU.schedule.inCourse(i) || PU.schedule.isSkipped(i)));
     const fun = (C.fun || []).filter(f => f.after_lesson === it.id);
     const lock = id => (isOpen(id) ? '' : '🔒 ');
     const date = PU.dateLine(it.id, true);
@@ -325,9 +325,10 @@
     return PU.schedule.opensAfter(lesson.id).concat(lesson);
   }
   function isOpen(id) {
-    const fun = funProject(id);
-    return fun ? !fun.after_lesson || !!st().done[fun.after_lesson] : PU.schedule.isOpen(id);
+    const fun = funProject(id), lesson = fun && PU.item(fun.after_lesson);
+    return fun ? !lesson || !!st().done[lesson.id] || !PU.schedule.inCourse(lesson) : PU.schedule.isOpen(id);
   }
+  PU.work.isOpen = isOpen;
 
   function lockedView(view, it) {
     const need = comesFirst(it.id), first = need.find(x => isOpen(x.id)) || need[0];
@@ -349,15 +350,15 @@
     frameMessages($('iframe', view), null);
   };
 
-  // The student's own dates for the pack or stage a guide belongs to. The guides themselves have no dates.
+  // What is in the pack or stage a guide belongs to, with the student's own dates. The guides themselves have no dates.
   function guideDates(path) {
     const [, kind, n] = path.match(/^lessons\/(week|stage)_(\d\d)\/(?:README|garden)\.md$/) || [];
     if (!kind) return '';
     // A pack has its lessons, homework, lab and quiz, and the workshops that follow its lessons. The rest is on the stage's page.
     const ofPack = it => it.pack === +n && (!it.stage || PU.item(it.after).kind !== 'project' && (it.kind !== 'workshop' || PU.item(it.after).kind === 'class'));
-    const mine = C.items.filter(it => PU.schedule.inCourse(it) && (kind === 'week' ? ofPack(it) && !it.cert : it.stage === +n));
+    const mine = C.items.filter(it => (PU.schedule.inCourse(it) || PU.schedule.isSkipped(it)) && (kind === 'week' ? ofPack(it) && !it.cert : it.stage === +n));
     const at = id => { const e = PU.schedule.get().items[id] || {}; return (e.due || e.next || '9999') + String(Math.round((e.seq || 0) * 100)).padStart(9, '0'); };
-    return mine.length ? '<div class="card" id="guideDates"><h2>Your dates</h2><ul class="items">' + mine.sort((a, b) => at(a.id).localeCompare(at(b.id))).map(it => PU.itemRow(it)).join('') + '</ul></div>' : '';
+    return mine.length ? '<div class="card" id="guideDates"><h2>' + (mine.every(PU.schedule.isSkipped) ? 'Skipped. Open anything you like' : 'Your dates') + '</h2><ul class="items">' + mine.sort((a, b) => at(a.id).localeCompare(at(b.id))).map(it => PU.itemRow(it)).join('') + '</ul></div>' : '';
   }
 
   views.doc = (view, path) => {
@@ -970,7 +971,7 @@
   function quizQuestions(it) {
     if (it.quiz) return it.quiz.sections.flatMap(sec => sec.questions.map(q => Object.assign({section: sec.title}, q)));
     // On a midterm, a question with choices also asks for an explanation.
-    const choice = q => [{label: 'Your choice', options: q.options}].concat(it.kind === 'certpractice' ? [] : {label: 'Your explanation', explain: true});
+    const choice = q => [{label: 'Your choice', options: q.options}].concat(['certpractice', 'placement'].includes(it.kind) ? [] : {label: 'Your explanation', explain: true});
     return it.exam.questions.map(q => Object.assign({}, q, {parts: q.options ? choice(q) : [{label: 'Your answer', explain: true}]}));
   }
   const selectTwo = q => /select (two|exactly two)/i.test(q.prompt);
@@ -1002,7 +1003,7 @@
 
   function quizView(view, it) {
     const s = st();
-    const practice = it.kind === 'certpractice';
+    const practice = it.kind === 'certpractice', placement = it.kind === 'placement';
     // A practice exam can be taken again: "Take it again" on its results starts a new draft.
     if (attemptsOf(it.id).length && !(practice && s.drafts[it.id])) { location.replace('#results/' + it.id); return; }
     const blockers = blockedBy(it);
@@ -1018,12 +1019,12 @@
     if (!draft.started) {
       cleanup.push(() => { if (!draft.started && s.drafts[it.id] === draft) delete s.drafts[it.id]; });
       const parts = qs.reduce((n, q) => n + q.parts.length, 0);
-      view.innerHTML = head + '<div class="card"><h2>Before you start</h2><ul>' + (practice ? PU.exams.practiceRules(it, qs.length) + '</ul>' : '<li><b>' + it.minutes + ' minutes</b>, ' + qs.length + ' questions (' + parts + ' answer boxes).' +
+      view.innerHTML = head + '<div class="card"><h2>Before you start</h2><ul>' + (practice ? PU.exams.practiceRules(it, qs.length) + '</ul>' : placement ? PU.exams.placementRules(it) + '</ul>' : '<li><b>' + it.minutes + ' minutes</b>, ' + qs.length + ' questions (' + parts + ' answer boxes).' +
         (it.officialMinutes && it.officialMinutes < it.minutes ? ' <span class="muted small">(The course gives new learners ' + (it.minutes - it.officialMinutes) + ' extra minutes on top of the original ' + it.officialMinutes + '.)</span>' : '') + '</li>' +
         '<li>Closed-book: no notes, Python or AI. You have <b>one try</b>.</li><li>Your answers save as you type. If you leave, the timer keeps running.</li>' +
         '<li>When time runs out, your answers are submitted automatically.</li><li>After you submit you see your score and the full answer key.</li></ul>') +
         (it.exam && it.exam.scope ? '<p class="muted small">' + esc(it.exam.scope) + '</p>' : '') +
-        '<div class="row"><button class="btn" id="begin">Start the ' + kindName.toLowerCase() + ' now</button>' + (attemptsOf(it.id).length ? '<a class="btn ghost" href="#results/' + it.id + '">Back to your results</a>' : '') + '</div></div>';
+        '<div class="row"><button class="btn" id="begin">Start the ' + (placement ? 'test' : kindName.toLowerCase()) + ' now</button>' + (attemptsOf(it.id).length ? '<a class="btn ghost" href="#results/' + it.id + '">Back to your results</a>' : '') + '</div></div>';
       $('#begin', view).onclick = async () => { await PU.askFolder(); draft.started = new Date().toISOString(); PU.store.save('quiz-start'); route(); };
       return;
     }
@@ -1080,7 +1081,7 @@
     cleanup.push(() => { clearInterval(timer); if (!busy) save(); });
     tick();
     $('#finish', view).onclick = async () => { const blank = qs.filter(q => q.parts.some((p, pi) => !String(draft.answers[q.id + '|' + pi] || '').trim())).length;
-      if (await PU.ui.ask('Submit now?', (blank ? '<b>' + PU.plural(blank, 'question') + (blank === 1 ? ' has' : ' have') + ' an empty answer.</b> ' : '') + (practice ? '' : 'You have one try. ') + 'After this you will see the answer key.', 'Submit')) { await PU.askFolder(); finish(false); } };
+      if (await PU.ui.ask('Submit now?', (blank ? '<b>' + PU.plural(blank, 'question') + (blank === 1 ? ' has' : ' have') + ' an empty answer.</b> ' : '') + (practice ? '' : 'You have one try. ') + 'After this you will see ' + (placement ? 'how many answers were right.' : 'the answer key.'), 'Submit')) { await PU.askFolder(); finish(false); } };
   }
 
   async function submitQuiz(it, answers, status) {
@@ -1107,7 +1108,8 @@
           const hit = ans.split('').filter(l => want.includes(l)).length, clean = hit === ans.length;
           const got = !clean ? 0 : explain.length ? max * hit / want.length : hit === want.length ? max : 0;
           a.parts.push({q: q.id, label: q.id + (explain.length ? ' · ' + p.label : ''), kind: want ? 'auto' : 'written', max, score: want ? got : null,
-                        question: qtext + '\n' + p.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n'), answer: ans, model: keyMap[q.id] || ''});
+                        question: qtext + '\n' + p.options.map((o, i) => 'ABCD'[i] + '. ' + o).join('\n'), answer: ans,
+                        model: it.kind !== 'placement' && keyMap[q.id] || ''});       // its questions come back in a practice exam
         } else if (p.check) {
           const ok = checkPart(p, ans);
           a.parts.push({q: q.id, label: q.id + ' · ' + p.label, kind: 'auto', max: autoShare / checkable.length, score: ok ? autoShare / checkable.length : 0, question: qtext, answer: ans, model: q.model || p.sample || ''});
@@ -1131,6 +1133,7 @@
     const it = PU.item(id);
     const list = attemptsOf(id);
     if (!it || !list.length) { location.hash = 'item/' + id; return; }
+    if (it.kind === 'placement') { location.replace('#placement'); return; }
     const g = PU.grades.item(id);
     const one = PU.grades.ONE_TRY.has(it.kind);
     const next = PU.schedule.upNext()[0];

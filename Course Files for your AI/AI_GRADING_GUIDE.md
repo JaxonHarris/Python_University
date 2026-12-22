@@ -26,8 +26,11 @@ the student asks you to grade or regrade.
    - `submissions/workshops/sN_wN.txt`: the student's answers from a workshop
    - `submissions/pcep_a/` … `submissions/pcpp2_c/`: practice exams for the four Python Institute
      exams. The dashboard scores them, and they do not count toward the course grade.
+   - `submissions/placement_1/` … `submissions/placement_4/`: the placement test, which finds
+     where in the course the student can start
 4. `progress/progress.json` holds the dashboard's full saved state (schedule, all
-   attempts, grades so far). Read it for context. Never edit it.
+   attempts, grades so far). Read it for context. Never edit it. `setup.startPack` is the pack
+   where the student started. Unfinished work from earlier packs is skipped, not missing.
 
 ## 2. Item ids, folders and keys
 

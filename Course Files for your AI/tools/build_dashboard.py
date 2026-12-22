@@ -20,7 +20,7 @@ from pathlib import Path
 import drills
 from course_calendar import ROOT, read_schedule
 from packs import PACKS
-from stage_work import EXAMS, GUIDES, STAGE_WORK
+from stage_work import EXAMS, GUIDES, PLACEMENT, STAGE_WORK
 
 APP = ROOT / "app"
 LESSONS = ROOT / "lessons"
@@ -221,6 +221,17 @@ def stage_item(work, pack):
     return item, None
 
 
+def placement(stage, form, key):
+    """One level of the placement test: questions spread evenly over a practice exam, and their part of its key."""
+    paper, count = form["exam"]["questions"], PLACEMENT["questions"]
+    questions = [paper[(2 * n + 1) * len(paper) // (2 * count)] for n in range(count)]
+    parts = re.split(r"(?m)^(?=### )", key["md"])
+    md = "".join(part for part in parts if any(part.startswith("### %s " % q["id"]) for q in questions))
+    return dict(id="PLACE-%d" % stage, kind="placement", stage=stage, pack=EXAMS[stage]["packs"][0], extra=True, exam=dict(questions=questions),
+                title="Placement test · Level %d (%s)" % (stage, EXAMS[stage]["code"]), minutes=PLACEMENT["minutes"], passing=PLACEMENT["passing"],
+                folder="placement_%d" % stage), dict(md=md, files={})
+
+
 def exam_sections(guide):
     """The table in a practice exam guide: which questions belong to which section, and what to review."""
     rows = re.findall(r"(?m)^\| (\d+)–(\d+) \| ([^|]+) \|(?: ([\d.]+%) \|)? (.+) \|$", text(guide))
@@ -309,6 +320,9 @@ def build():
 
     exams, guides, banks = {}, [], {}
     for stage, exam in EXAMS.items():
+        form = exam["code"] + "-C"
+        item, keys["PLACE-%d" % stage] = placement(stage, next(it for it in items if it["id"] == form), keys[form])
+        items.append(item)
         exams[exam["code"]] = dict(exam, stage=stage, sections=exam_sections(LESSONS / ("stage_%02d" % stage) / "exam.md"))
         for name, title in GUIDES[stage]:
             doc = "lessons/stage_%02d/%s" % (stage, name)

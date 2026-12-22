@@ -1,4 +1,4 @@
-"""What tools/build_dashboard.py puts into the dashboard: answer keys, hints and the exam steps."""
+"""What tools/build_dashboard.py puts into the dashboard: answer keys, hints, the exam steps and the placement test."""
 import base64
 import json
 from pathlib import Path
@@ -145,6 +145,20 @@ class Exams(TestCase):
                         two = 'select two' in json.dumps(q, ensure_ascii=False).lower()
                         self.assertEqual(len(answers[q['id']]), 2 if two else 1, q['id'])
                         self.assertLess(max(map('ABCDEF'.index, answers[q['id']])), len(q['options']), q['id'])
+
+    def test_placement_test(self):
+        """One short paper for each exam: questions from its Form C, at least one from every section, each with a key."""
+        for stage, (code, exam) in enumerate(self.course['exams'].items(), 1):
+            uid = 'PLACE-%d' % stage
+            with self.subTest(item=uid):
+                item, form = self.items[uid], self.items[code+'-C']['exam']['questions']
+                questions = item['exam']['questions']
+                self.assertEqual(len(questions), 15)
+                self.assertTrue(item['extra'] and all(q in form for q in questions))
+                self.assertEqual(re.findall(r'(?m)^### (\S+) · .+\n\n\*\*[A-F]+\*\*', self.keys[uid]['md']), [q['id'] for q in questions])
+                numbers = [int(q['id'].rsplit('-', 1)[1]) for q in questions]
+                for section in exam['sections']:
+                    self.assertTrue(any(section['first'] <= n <= section['last'] for n in numbers), section['name'])
 
     def test_sections_cover_every_question(self):
         for code, exam in self.course['exams'].items():
