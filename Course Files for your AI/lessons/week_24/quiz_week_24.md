@@ -1,6 +1,11 @@
 # Pack 24 quiz · Debugging and profiling
 
-Saturday Jun 5, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 24 quiz. Each question earns one point for the conclusion and one for the reason.
+**After the Pack 24 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 ### Q1. A function returns the last tied maximum when the first should win. Give the smallest failing input and the correct index.
 

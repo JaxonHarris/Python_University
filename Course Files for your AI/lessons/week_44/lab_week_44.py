@@ -1,21 +1,17 @@
 """Pack 44 lab · Meridian classifier comparison
-Saturday Oct 30, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_44.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 Use fictional case IDs only. Truth values are H or L. Predictions are H,
 L or DESK. H is positive. These are invented outputs, not measured results.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_44/lab_week_44.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 3 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 3 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_44/check_lab_week_44.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 
@@ -48,7 +44,7 @@ class ComparisonTests(unittest.TestCase):
     # methods. Include all four cells, reordered keys, missing and
     # unexpected IDs, invalid labels, empty input, all referrals, the
     # supplied fixtures, and preservation. Reconcile cells plus offers.
-    # Run them with:  python3 lab_week_44.py -v
+    # Click Run tests to run them.
     def test_comparison(self):
         self.fail("Write independently calculated expectations")
 
@@ -57,7 +53,7 @@ class ComparisonTests(unittest.TestCase):
 # PART 3 · RESULTS AND ADVICE (15–20 min)
 
 
-# TODO ANSWER: run python3 lab_week_44.py -v and record what you saw.
+# TODO ANSWER: click Run tests and record what you saw.
 TESTS_RUN = ...   # the number in "Ran N tests"
 
 # TODO ANSWER: fill in each space below.

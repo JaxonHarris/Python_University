@@ -1,23 +1,23 @@
 # Stage 3 · Professional workshops
 
-Use these exercises after [Pack 16](../week_16/README.md). They supplement the numbered classes and have no separate calendar deadline. Split the blocks across study sessions. Keep Sundays clear. Follow each workshop’s prerequisite. Budget 90 minutes each for W3, W4 and W10 and 110 minutes each for W1, W2 and W5–9, including the transfer exercise. Predict before running each example and keep test evidence for review.
+Use these exercises after [Pack 16](../week_16/README.md). They supplement the lessons and are not graded. Split the blocks across study sessions. Follow each workshop’s prerequisite. Budget 90 minutes each for W3, W4 and W10 and 110 minutes each for W1, W2 and W5–9, including the transfer exercise. Predict, then click **Try this code** under an example to run and change it.
 
-| Workshop | Runtime | Main question |
-|---|---|---|
-| [1 · Who receives the operation?](objects.md) | Python 3.9+ | How do methods, decorators and descriptors determine behavior? |
-| [2 · Contracts and failure reports](errors.md) | Python 3.11+ | How do you report several failures without losing their causes? |
-| [3 · What survives a snapshot?](snapshots.md) | Python 3.9+ | Which references survive copying and persistence? |
-| [4 · One catalog, three formats](exchange.md) | Python 3.9+ | What changes in a CSV, JSON or XML round trip? |
-| [5 · Typed records and reliable cleanup](models.md) | Python 3.11+ | How do records enforce rules and managers release resources? |
-| [6 · From catalog text to a display](text.md) | Python 3.11+ | Which output rules belong to the layout and which belong to the data? |
-| [7 · Review a maintenance patch](quality.md) | Python 3.9+ | How do you distinguish a warning from an unreachable path? |
-| [8 · Follow a book through an API](client.md) | Python 3.9+ | How does an offline client decide what to do next? |
-| [9 · Transactions and event records](storage.md) | Python 3.9+ | What survives a failed transfer? |
-| [10 · Audit a generated patch](review.md) | Python 3.9+ | After the Pack 21 quiz, check an AI proposal against its callers. |
+| Workshop | Main question |
+|---|---|
+| [1 · Who receives the operation?](objects.md) | How do methods, decorators and descriptors determine behavior? |
+| [2 · Contracts and failure reports](errors.md) | How do you report several failures without losing their causes? |
+| [3 · What survives a snapshot?](snapshots.md) | Which references survive copying and persistence? |
+| [4 · One catalog, three formats](exchange.md) | What changes in a CSV, JSON or XML round trip? |
+| [5 · Typed records and reliable cleanup](models.md) | How do records enforce rules and managers release resources? |
+| [6 · From catalog text to a display](text.md) | Which output rules belong to the layout and which belong to the data? |
+| [7 · Review a maintenance patch](quality.md) | How do you distinguish a warning from an unreachable path? |
+| [8 · Follow a book through an API](client.md) | How does an offline client decide what to do next? |
+| [9 · Transactions and event records](storage.md) | What survives a failed transfer? |
+| [10 · Audit a generated patch](review.md) | After the Pack 21 quiz, check an AI proposal against its callers. |
 
 ## Cumulative midterm
 
-Take [S3-M1](midterm.html) after Workshops 1 and 2 and the Pack 17 lab and quiz. Allow 45 minutes for 12 closed-book questions on Packs 1–17 and those two workshops. Submit the saved responses together for manual review. No separate deadline is assigned.
+Take [the Stage 3 midterm](midterm.html) after Workshops 1 and 2 and the Pack 17 lab and quiz. It has 12 timed, closed-book questions on Packs 1–17 and those two workshops. You get one try.
 
 ## Practice map
 
@@ -63,4 +63,4 @@ The objective numbers follow the [PCPP1-32-102 syllabus](https://pythoninstitute
 | 7.3 | Pack 21 L063, W10 A–C | Audit a generated fix using source evidence, costs and independent cases. |
 | 7.4 | W10 B–C | Define permissions, provenance checks and accountable decision owners. |
 
-Requests and structlog examples are paper comparisons. The tested exercises use the standard library. After W10 complete the [circulation service portfolio](project.md). See the [professional practice exams](exam.md) for available timed forms. Follow the [course policies](../../POLICIES.md) for mastery and reassessment.
+Requests and structlog examples are paper comparisons. The tested exercises use the standard library. After W10 complete the [circulation service project](project.md). See the [professional practice exams](exam.md) for available timed forms. Follow the [course policies](../../POLICIES.md) for mastery and reassessment.

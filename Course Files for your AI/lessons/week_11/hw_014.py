@@ -1,6 +1,5 @@
 """HW-014 · Crate counter · 30 minutes, open-book
-Due Fri Feb 5, 2027 by 11:59 p.m. CT. Work in a practice folder.
-Submit as submissions/hw_014/hw_014.py with evidence in comments.
+Write your evidence in comments.
 """
 import argparse
 
@@ -24,6 +23,8 @@ def main(argv):
 # TODO (4 min) Run main with real arguments only when executed directly.
 # TODO (6 min) Record predictions and observations for 0, 6 and 7 books
 # with default capacity, 7 with capacity 4 and one invalid capacity.
-# In Python try importing hw_014. What should stay quiet and why?
+# Type them in the Arguments box, for example: 7 --capacity 4
+# Then click ＋ file, make a file named try_import.py that says only
+# import hw_014, and run it. What should stay quiet and why?
 # Credit /20: calculation 6, validation 3, parser and output 5,
 # import safety 2, boundary evidence and reasoning 4.

@@ -1,7 +1,6 @@
 # HW-002 | Types, arithmetic and variables | 30 minutes, open-book
-# Due Tue Dec 22, 2026 by 11:59 p.m. CT, after L003.
-# Work in a copy. Complete each TODO with expressions using the supplied
-# variables. Predict each output first, then run the file and compare.
+# Complete each TODO with expressions using the supplied variables.
+# Predict each output first, then run the file and compare.
 # Each task earns one point for correct runnable work, half for a minor slip.
 
 # T1 — Print average speed in miles per hour using true division.
@@ -38,5 +37,4 @@ m = n
 n = n * 2
 # TODO
 
-# Check that the whole file runs from top to bottom. Submit your copy
-# as submissions/hw_002/hw_002.py. Keep this starter unchanged.
+# Check that the whole file runs from top to bottom, then submit it.

@@ -1,6 +1,5 @@
 """HW-029 · Receipt chain · 30 minutes, open-book
-Due Mon Apr 12, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_029/hw_029.py with tests and a trace in comments.
+Include tests, with a trace in comments.
 Use synthetic nonempty string codes. Keep the base classes unchanged.
 """
 import unittest

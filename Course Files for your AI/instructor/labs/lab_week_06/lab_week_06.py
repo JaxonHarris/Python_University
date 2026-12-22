@@ -1,25 +1,21 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
-# Pack 6 | Closing report | Sat Jan 30, 2027 before the quiz
-# Flexible 60–90 minutes, open-book. Use a new folder and a working copy.
+# Pack 6 | Closing report
+# 60–90 minutes, flexible, open-book.
 # Only synthetic branch totals may appear in the manager's report.
 #
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_06/lab_week_06.py and work
-#      only in that copy. Put batches.txt (Part 1) in the same folder.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_06/check_lab_week_06.py
-#      It runs your copy on its own sample data and lists each part as
-#      done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program on
+#      its own sample data and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 
 # =====================================================================
 # PART 1 · PREPARE THE DATA (10 min)
-# Create batches.txt as plain UTF-8 text next to your copy. Copy the rows
-# between the markers, removing the opening "# " on each row. Leave the
-# blank line blank.
+# Click ＋ file above the editor and name the new file batches.txt. Copy
+# the rows between the markers into it, removing the opening "# " on each
+# row. Leave the blank line blank.
 # --- start ---
 # Oak|4
 # Lake | 0
@@ -135,4 +131,4 @@ report that gets shared.
 
 # Credit /40: validation 10, aggregation and order 8, report 8,
 # file handling 6, checks and privacy explanation 8.
-# Submit your copy, batches.txt and closing.txt together as Pack 6 lab.
+# When you submit, batches.txt and closing.txt are saved with your lab.

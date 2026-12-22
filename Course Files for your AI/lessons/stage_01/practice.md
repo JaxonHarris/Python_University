@@ -2,11 +2,12 @@
 
 **30 minutes · Closed-book · 10 questions · 100 points**
 
-Use a blank answer sheet. No interpreter, notes, AI or outside help. Start a
-30-minute timer, answer in order by question ID and stop when it rings.
-Submit the entire answer sheet as Stage 1 practice. Each item awards six
-points for the result or code and four for the reasoning. This original
-course assessment is independent of any official exam.
+This is ungraded practice for after the Stage 1 project. Use a blank sheet of
+paper. No Python, notes, AI or outside help. Start a 30-minute timer, answer in
+order by question ID and stop when it rings. Then compare your answers with the
+answer key, which is part of the key on your Stage 1 project's results page. Each
+item is worth six points for the result or code and four for the reasoning. This
+original course assessment is independent of any official exam.
 
 ### S1-01 · Arithmetic
 

@@ -1,8 +1,8 @@
-# Twelve-week review · From values to verified reports
+# Twelve-pack review · From values to verified reports
 
-Use this ungraded worksheet after L036. Work in three 10-minute rounds on study days. Try each prompt from memory, then check the linked pack or run your own small example. Use fictional data only. This review assumes classroom material through L036. You can do it before the outstanding Saturday labs.
+Use this ungraded worksheet after L036. Work in three 10-minute rounds on study days. Try each prompt from memory, then check the linked pack or run your own small example in the practice pad (**Practice** in the menu). Use fictional data only. It covers the lessons through L036, so you can do it before the Pack 12 lab.
 
-Mark each response **explained**, **needed a hint** or **retry**. A correct guess still needs an explanation. Write a fresh example for each retry. Keep your notes locally. This worksheet does not determine a grade or certify mastery.
+Mark each response **explained**, **needed a hint** or **retry**. A correct guess still needs an explanation. Write a fresh example for each retry. This worksheet does not determine a grade or certify mastery.
 
 ## Round 1 · Read the data
 
@@ -33,4 +33,4 @@ Mark each response **explained**, **needed a hint** or **retry**. A correct gues
 | | | | | |
 | | | | | |
 
-Pick the earliest prerequisite you struggled with. Explain it aloud, try a smaller example, then solve a new equivalent problem without notes. Revisit after 1, 3, 7, 14 and 30 days, moving Sunday and holiday reviews to the next study day. Use the [study desk](../../dashboard/index.html#review) for cards. Follow [course policies](../../POLICIES.md) for formal retests.
+Pick the earliest prerequisite you struggled with. Explain it aloud, try a smaller example, then solve a new equivalent problem without notes. Revisit after 1, 3, 7, 14 and 30 days. Flashcards for every pack are under **Practice** in the menu. Follow [course policies](../../POLICIES.md) for formal retests.

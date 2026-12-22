@@ -1,8 +1,7 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 24 lab · Meridian summary diagnosis
-Saturday Jun 5, 2027 before the quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_24.py with tests, observed results and a decision record
-in comments. Work offline with fictional data. No real timing is required.
+Flexible 60–90 minutes, open-book
+Work offline with fictional data. No real timing is required.
 
 A row is a pair (branch code, number of returns). Codes are nonempty
 strings and counts are nonnegative integers. Each row is a separate
@@ -11,16 +10,13 @@ can contain repeats. Return one total per request, using zero for an
 absent branch. Preserve inputs. Assume valid lists.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_24/lab_week_24.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_24/check_lab_week_24.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 
@@ -63,7 +59,7 @@ class SummaryTests(unittest.TestCase):
     # methods. Include a smallest failing fixture for original, repeated
     # requests, interleaved deliveries, a missing branch, a zero
     # delivery, both empty cases and input preservation.
-    # Run them with:  python3 lab_week_24.py -v
+    # Click Run tests to run them.
     def test_repeat(self):
         rows = [("W", 1), ("W", 2)]
         self.assertEqual(original(rows, ["W"]), [2])
@@ -99,7 +95,7 @@ class SummaryTests(unittest.TestCase):
 # PART 3 · THE LOST UPDATE (10 min)
 
 
-# ANSWER: run python3 lab_week_24.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 5   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

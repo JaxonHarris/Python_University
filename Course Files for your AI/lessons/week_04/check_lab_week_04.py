@@ -40,7 +40,7 @@ roster = lab.path.parent / "roster.txt"
 if lab.path == lab.starter_path:
     lab.todo("roster.txt: make your copy first, then create roster.txt next to it")
 elif not roster.is_file():
-    lab.todo("roster.txt: create it next to your copy (%s)" % roster.parent.name)
+    lab.todo("roster.txt: create it with the + file button, as Part 1 explains")
 else:
     lab.check(roster.read_text(encoding="utf-8").strip().splitlines() == ROSTER.strip().splitlines(),
               "roster.txt has the five original lines",
@@ -76,7 +76,7 @@ if lab.loaded(calls):
 
 lab.part("Part 3 · Connect the files")
 first = lab.run(files={"roster.txt": ROSTER}, keep=True)
-if lab.loaded(first, "running your copy"):
+if lab.loaded(first, "running your lab"):
     written = lab.read(first, "roster_report.txt")
     if written is None:
         lab.todo("roster_report.txt was not written yet",
@@ -103,8 +103,8 @@ if lab.path != lab.starter_path:
     if saved.is_file():
         lab.check(saved.read_text(encoding="utf-8") == report(ROSTER),
                   "your saved roster_report.txt matches the original roster",
-                  "Restore the five original lines in roster.txt and run your copy once more.")
+                  "Restore the five original lines in roster.txt and run your lab once more.")
     else:
-        lab.todo("roster_report.txt: run your copy next to roster.txt so the report is saved for submission")
+        lab.todo("roster_report.txt: run your lab so the report is saved with it")
 
 lab.finish()

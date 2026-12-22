@@ -23,7 +23,7 @@ A text file opened with mode r must exist. A missing path can raise FileNotFound
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder. Use an empty folder because this example creates and replaces garden.txt.
+Trace this example on paper, then click **Try this code** to run it. It creates `garden.txt`, which shows up as a tab.
 
 ```python
 with open("garden.txt", "w", encoding="utf-8") as output:
@@ -58,7 +58,7 @@ The second record fails conversion. The third converts successfully but fails di
 
 **G4.2.2** Trace a loop over `["1", "x", "3", "0"]` that prints `["A", "B"][int(s)]` inside a try per turn. Write two specific handlers printing bad for conversion and range for a missing position.
 
-**G5.1.1** In an empty scratch folder or on paper, write A to a new file, append B and read all text using separate with blocks. Predict the effect of replacing append with write. What if the first action is reading the missing file?
+**G5.1.1** In the practice pad or on paper, write A to a new file, append B and read all text using separate with blocks. Predict the effect of replacing append with write. What if the first action is reading the missing file?
 
 ## 28–30 minutes · Teach back
 

@@ -1,18 +1,13 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
-"""Checkout report providers · Sat Mar 27, 2027 before the quiz
-Open-book, flexible 60–90 minutes. Use only fictional counts.
-Submit lab_week_14.py as the Pack 14 lab, with observations in the answer spaces.
+"""Checkout report providers · open-book, 60–90 min
+Use only fictional counts. Put your observations in the answer spaces.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_14/lab_week_14.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 6 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 6 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_14/check_lab_week_14.py
-#      It runs your copy and your tests and lists each part as done,
-#      fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and your tests and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 from abc import ABC, abstractmethod
 from typing import Protocol
@@ -142,7 +137,7 @@ class ReportTests(unittest.TestCase):
     # one that raises ValueError on valid input. Confirm both faults
     # reach the caller. Show how an exact-result assertion catches a
     # provider that always returns the same valid-looking string.
-    # Run them with:  python3 lab_week_14.py -v
+    # Click Run tests to run them.
     def test_abstract(self):
         with self.assertRaises(TypeError):
             Report()
@@ -180,7 +175,7 @@ class ReportTests(unittest.TestCase):
         self.assertNotEqual(batch(Constant(), [0, 3]), expected)
 
 
-# ANSWER: run python3 lab_week_14.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 8     # the number in "Ran N tests"
 
 # What batch(provider, COUNTS) returned for each provider, for example

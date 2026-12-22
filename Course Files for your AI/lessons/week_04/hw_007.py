@@ -1,21 +1,21 @@
 # Python University | HW-007 | Meridian shift report
-# Due Tuesday, Jan 12, 2027 at 11:59 p.m. CT | 30 minutes, open-book
+# 30 minutes, open-book
 #
 # Help the shift supervisor spot offline devices. Read roster.txt from disk
 # and write roster_report.txt with one line per device and one overall total.
-# Save sector counts for Saturday's lab.
+# Save sector counts for this pack's lab.
 #
 # TODO 1 — Set up your input (3 minutes)
-# Copy this starter into a fresh homework folder. In that folder, create
-# roster.txt as plain text. Copy these three synthetic rows without the "# ".
+# Click ＋ file above the editor and name the new file roster.txt. Type
+# these three made-up rows into it, without the "# ".
 #
 # meter 6, sector 4, online
 # pump 9, sector 1, offline
 # gate 2, sector 4, online
 #
-# Run your copy with local Python from that folder. The browser example
-# cannot read your files. Assume each input row has three fields separated
-# by a comma and a space. Read the data from the file on every run.
+# Your program can open roster.txt by its name. Assume each input row has
+# three fields separated by a comma and a space. Read the data from the
+# file on every run.
 #
 # TODOs 2–4 — Replace the three temporary returns (15 minutes)
 # Each function should return its result to the caller. Keep all file
@@ -52,7 +52,8 @@ def build_report(lines):
 
 
 # TODO 6 — Check your work and submit (5 minutes)
-# Open roster_report.txt. Expect four lines and no blank lines.
+# After a run, open the new roster_report.txt tab above the editor.
+# Expect four lines and no blank lines.
 # The first and third devices should look just as they do in the input.
 # The second line should read "OFFLINE: pump 9, sector 1, offline".
 # The last line should read "total offline: 1".
@@ -61,5 +62,4 @@ def build_report(lines):
 # disappear, the total should drop to zero and the file should still have
 # four lines. Restore the sample input and regenerate the report.
 #
-# Submit your completed copy as submissions/hw_007/hw_007.py. Keep the
-# sample roster and generated report in your homework folder for review.
+# Then submit. Your roster and report are saved with your program.

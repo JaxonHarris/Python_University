@@ -6,7 +6,7 @@ The numbers follow the [PCAP-31-04 syllabus](https://pythoninstitute.org/pcap-ex
 
 ## How to work
 
-Allow 10–20 minutes for one check, up to 30 minutes for a program. Choose a study day outside holidays and Sundays. These checks are ungraded. Use Python 3.12 and synthetic data. Trace on paper or work in a fresh empty temporary folder. Keep environment changes, package installs, shared repositories, AI requests and messages entirely on paper. No real files, credentials or external services are needed.
+Allow 10–20 minutes for one check, up to 30 minutes for a program. These checks are ungraded. Use synthetic data. Trace on paper or work in the practice pad (**Practice** in the menu). Keep environment changes, package installs, shared repositories, AI requests and messages entirely on paper. No real files, credentials or external services are needed.
 
 Record the check ID, your prediction and your reasoning for every part. For code, include an example and an edge case with expected results. For decisions, explain the evidence and the consequence of an alternative. Ask for feedback after attempting the check. Review any incomplete part and retry with fresh values.
 

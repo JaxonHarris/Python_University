@@ -1,6 +1,5 @@
 """HW-032 · Batch result reconciliation · 30 minutes, open-book
-Due Fri Apr 23, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_032/hw_032.py with tests and a short trace in comments.
+Include tests, with a short trace in comments.
 
 Each worker returns (batch_id, subtotal). Assume unique expected string
 IDs, nonnegative integer subtotals and well-formed tuples. Received

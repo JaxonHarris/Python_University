@@ -1,5 +1,4 @@
 # HW-008 | Meridian Library branch returns | 30 minutes, open-book
-# Due Mon Jan 11, 2027 by 11:59 p.m. CT. Use a copy and synthetic data.
 #
 # A manager wants to preview a late scan before accepting it into the log.
 # Every record is a pair in the order (book ID, branch).
@@ -33,4 +32,3 @@ def distinct_count(ids):
 #
 # Credit /20: independent copy 5, correct filtering and order 5,
 # distinct count 4, linked calls and evidence from three checks 6.
-# Submit your completed copy as submissions/hw_008/hw_008.py.

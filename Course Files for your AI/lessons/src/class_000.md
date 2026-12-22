@@ -141,7 +141,22 @@ Python says `NameError: name 'totl' is not defined`. What's the most likely fix?
 ? A NameError almost always means a typo, or a name used before it was given a value.
 ```
 
-**Independent practice** Open `lessons/lesson_000/practice.py` in the dashboard. Change `city` to the city you live in, run it, and check the output. Then break it on purpose: misspell `city` in one of the `print` lines, run it, and read the error from the bottom up. Fix it and run it once more.
+**Independent practice** In the program below, change `city` to the city you live in, run it, and check the output. Then break it on purpose: misspell `city` in one of the `print` lines, run it, and read the error from the bottom up. Fix it and run it once more.
+
+```runbox
+city = "New Orleans"
+population = 391422
+
+print("City: " + city)
+print("Population: " + str(population))
+print("Practice complete: you changed a program and ran it.")
+```
+
+```output
+City: New Orleans
+Population: 391422
+Practice complete: you changed a program and ran it.
+```
 
 ## 5 · Exit ticket
 

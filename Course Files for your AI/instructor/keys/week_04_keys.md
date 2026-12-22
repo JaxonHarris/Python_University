@@ -2,25 +2,11 @@
 
 Private. Use the original synthetic examples and inspect submitted work without running it. Grade equivalent implementations by behavior.
 
-## HW-007 and lab reference
+## HW-007 · 40 points
 
-For homework the three original devices stay in order. Prefix only pump 9 with `OFFLINE: ` and finish with `total offline: 1`. Changing that pump to online removes the flag and changes the total to zero.
-
-For the lab retain all five rows. Flag pump 11 and pump 8, then finish with these lines.
-
-```text
-total offline: 2
-sector 7: 1
-sector 2: 2
-sector 5: 1
-sector 9: 1
-```
-
-Changing pump 8 to online drops the total to one. Sector counts do not change. The first appearance of sector 7 before sector 2 distinguishes arrival order from numeric order.
+The three original devices stay in order. Prefix only pump 9 with `OFFLINE: ` and finish with `total offline: 1`. Changing that pump to online removes the flag and changes the total to zero.
 
 ### Reference implementation
-
-For HW-007 omit the sector block between the two comments. Both use the same filenames in separate working folders.
 
 ```python
 def process_line(line):
@@ -44,18 +30,6 @@ def build_report(lines):
     for line in lines:
         parts.append(process_line(line))
     parts.append("total offline: " + str(count_offline(lines)) + "\n")
-    # Begin lab extension
-    counts = {}
-    order = []
-    for line in lines:
-        sector = line.strip().split(", ")[1]
-        if sector not in counts:
-            order.append(sector)
-            counts[sector] = 0
-        counts[sector] += 1
-    for sector in order:
-        parts.append(sector + ": " + str(counts[sector]) + "\n")
-    # End lab extension
     return "".join(parts)
 
 
@@ -68,9 +42,82 @@ with open("roster_report.txt", "w") as output:
     output.write(text)
 ```
 
-### Practical rubric
+### Rubric
 
-Award ten points per row. HW-007 uses the first four rows (40 points). The lab uses all six (60 points).
+Award ten points per row.
+
+| Skill | First 5 | Second 5 |
+|---|---|---|
+| Read | Safe input with a context manager | Ordered raw lines from disk |
+| Transform | Correct status field and flag | Returns cleaned lines with one newline |
+| Compose | Computes an integer count | Calls both helpers and returns a single report with summary |
+| Write | Separate output with automatic close | Replaces prior report and reflects changed statuses |
+
+## Lab · 60 points
+
+Retain all five rows. Flag pump 11 and pump 8, then finish with these lines.
+
+```text
+total offline: 2
+sector 7: 1
+sector 2: 2
+sector 5: 1
+sector 9: 1
+```
+
+Changing pump 8 to online drops the total to one. Sector counts do not change. The first appearance of sector 7 before sector 2 distinguishes arrival order from numeric order.
+
+### Reference implementation
+
+The program of HW-007 with the sector counts added to `build_report`. Both use the same filenames in separate working folders.
+
+```python
+def process_line(line):
+    device, sector, status = line.strip().split(", ")
+    prefix = ""
+    if status == "offline":
+        prefix = "OFFLINE: "
+    return prefix + line.strip() + "\n"
+
+
+def count_offline(lines):
+    total = 0
+    for line in lines:
+        if line.strip().split(", ")[2] == "offline":
+            total += 1
+    return total
+
+
+def build_report(lines):
+    parts = []
+    for line in lines:
+        parts.append(process_line(line))
+    parts.append("total offline: " + str(count_offline(lines)) + "\n")
+    counts = {}
+    order = []
+    for line in lines:
+        sector = line.strip().split(", ")[1]
+        if sector not in counts:
+            order.append(sector)
+            counts[sector] = 0
+        counts[sector] += 1
+    for sector in order:
+        parts.append(sector + ": " + str(counts[sector]) + "\n")
+    return "".join(parts)
+
+
+with open("roster.txt") as source:
+    rows = []
+    for row in source:
+        rows.append(row)
+text = build_report(rows)
+with open("roster_report.txt", "w") as output:
+    output.write(text)
+```
+
+### Rubric
+
+Award ten points per row.
 
 | Skill | First 5 | Second 5 |
 |---|---|---|

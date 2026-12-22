@@ -1,17 +1,14 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
-"""Device desk · Sat Feb 20, 2027 before quiz · open-book, 60–90 min
-Submit submissions/lab_week_09/lab_week_09.py with your trace and
-reasoning in the answer spaces. All tags are synthetic. Keep visitor data out.
+"""Device desk · open-book, 60–90 min
+Put your trace and reasoning in the answer spaces. All tags are synthetic.
+Keep visitor data out.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_09/lab_week_09.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_09/check_lab_week_09.py
-#      It runs your copy and lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 requests = [("M1", "in"), ("M1", "out"), ("M1", "out"),
             ("M2", "out"), ("M1", "in"), ("M2", "hold"), ("M9", "out")]

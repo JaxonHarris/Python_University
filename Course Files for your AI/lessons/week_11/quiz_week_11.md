@@ -1,6 +1,11 @@
 # Pack 11 quiz · Modules and data tools
 
-Saturday Mar 6, 2027 after lab · 30 minutes, closed-book. Set a timer. Work alone on paper or in a blank answer file without notes, interpreter, web or AI. Each item earns one point for the answer and one for reasoning. Submit the complete sheet as the Pack 11 quiz.
+**After the Pack 11 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 For Q1–3 use this file named `scale.py`. Each question starts in a fresh process.
 

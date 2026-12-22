@@ -1,20 +1,20 @@
 # Pack 29 · Coordinating threads, processes and tasks
 
-Meridian Library needs correct totals and timely responses. Bring generators, exceptions, profiling and unittest. Use Python 3.12 as a standalone interpreter or trace on paper. Examples use small synthetic records. No requests leave the machine.
+Meridian Library needs correct totals and timely responses. Bring generators, exceptions, profiling and unittest. Run the examples in Python or trace them on paper. The Python inside the dashboard cannot start threads or extra processes, so for those examples use **Show example output**. Examples use small synthetic records. No requests leave the machine.
 
 ## Classes
 
-Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
+Each lesson takes about 30 minutes. Predict results on paper, use the lesson timer and finish with your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
 Each class page opens with a recall question you can type and check, has prediction
 questions with instant feedback, and includes a worked example whose checked output
-you can reveal or save as a `.py` file.
+you can reveal, then change and run yourself.
 
-| 2027 | Lesson | Paper copy | Official reading |
-|---|---|---|---|
-| Tue Apr 20 | [L085 · Protect shared work](class_085.html) | [Print](lesson_085_printable.html) | [Queue operations](https://docs.python.org/3.12/library/queue.html#queue.Queue.get_nowait) |
-| Wed Apr 21 | [L086 · Move results between processes](class_086.html) | [Print](lesson_086_printable.html) | [Pipes and queues](https://docs.python.org/3.12/library/multiprocessing.html#pipes-and-queues) |
-| Thu Apr 22 | [L087 · Limit concurrent tasks](class_087.html) | [Print](lesson_087_printable.html) | [Running tasks concurrently](https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather) |
+| Lesson | Paper copy | Official reading |
+|---|---|---|
+| [L085 · Protect shared work](class_085.html) | [Print](lesson_085_printable.html) | [Queue operations](https://docs.python.org/3.12/library/queue.html#queue.Queue.get_nowait) |
+| [L086 · Move results between processes](class_086.html) | [Print](lesson_086_printable.html) | [Pipes and queues](https://docs.python.org/3.12/library/multiprocessing.html#pipes-and-queues) |
+| [L087 · Limit concurrent tasks](class_087.html) | [Print](lesson_087_printable.html) | [Running tasks concurrently](https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather) |
 
 ## L086 · A real process boundary
 
@@ -70,10 +70,10 @@ Additional reading checked Dec 17, 2026. See [threading and the GIL](https://doc
 
 ## Work to submit
 
-| When | Task | Conditions |
-|---|---|---|
-| Fri Apr 23 by 11:59 p.m. CT | [HW-032 · Batch result reconciliation](hw_032.py) | 30 minutes, open-book |
-| Sat Jul 17 | [Lab · Meridian branch status desk](lab_week_29.py) | Flexible 60–90 minutes, open-book |
-| Sat Jul 17 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_29.html) ([paper copy](quiz_week_29.md)) | 30 minutes, timed, closed-book |
+| Task | Conditions |
+|---|---|
+| [HW-032 · Batch result reconciliation](hw_032.py) | 30 minutes, open-book |
+| [Lab · Meridian branch status desk](lab_week_29.py) | 60–90 minutes, open-book |
+| [Quiz · 10 questions, timed and auto-checked](quiz_week_29.html) | Timed, closed-book, one try. Take it after the lab. |
 
-Sundays are clear. Before the lab, distinguish a limit on concurrent work from an overall timeout. Use the [12-card deck](flashcards_week_29.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).
+Before the lab, distinguish a limit on concurrent work from an overall timeout. Review with the [12-card deck](flashcards_week_29.tsv). See [course policies](../../POLICIES.md).

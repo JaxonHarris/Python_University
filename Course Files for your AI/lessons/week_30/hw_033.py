@@ -1,6 +1,5 @@
 """HW-033 · Response envelope checks · 30 minutes, open-book
-Due Wed Apr 28, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_033/hw_033.py with tests and trace notes in comments.
+Include tests, with trace notes in comments.
 
 Use only synthetic lists of dictionaries with a type key. Our simplified
 HTTP contract requires one http.response.start first, then one or more

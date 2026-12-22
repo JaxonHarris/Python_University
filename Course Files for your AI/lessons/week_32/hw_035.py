@@ -1,6 +1,5 @@
 """HW-035 · Versioned shelf counts · 30 minutes, open-book
-Due Thu May 6, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_035/hw_035.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 Route fictional shelf records by the exact integer field version.
 Version 1 needs an exact nonnegative integer slots. Version 2 needs an

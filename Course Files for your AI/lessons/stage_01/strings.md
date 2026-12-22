@@ -16,7 +16,7 @@ Strings are immutable. Capture the value returned by each transformation. `lower
 
 ## 11–18 minutes · Predict, check and change
 
-Trace on paper or run this example in a fresh scratch folder.
+Trace this example on paper, then click **Try this code** to run it.
 
 ```python
 raw = "  red-rose  "

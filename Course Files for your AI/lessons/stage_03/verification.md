@@ -1,6 +1,6 @@
 # Stage 3 · Show your work
 
-Use these original, open-book checks after the linked workshops. Choose a weak area after reviewing a completed form. Work on one prompt at a time, usually 10–20 minutes or up to 30 minutes for a program. No fixed deadline. Keep Sundays and holidays clear. This is ungraded feedback and cannot replace a timed attempt.
+Use these original, open-book checks after the linked workshops. Choose a weak area after reviewing a completed form. Work on one prompt at a time, usually 10–20 minutes or up to 30 minutes for a program. This is ungraded feedback and cannot replace a timed attempt.
 
 The numbers track the [PCPP1-32-102 syllabus](https://pythoninstitute.org/pcpp1-exam-syllabus) version 1.3, checked December 17, 2026. Each heading gives an objective. Each prompt covers a numbered range within that objective. The linked [practice bank](drills.html) pairs use the same question positions as [forms A, B and C](exam.md). A form samples the objective. Use the prompts below to demonstrate details the form may omit.
 

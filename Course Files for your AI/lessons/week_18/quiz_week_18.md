@@ -1,6 +1,11 @@
 # Pack 18 quiz · Text and output formats
 
-Saturday Apr 24, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Give a result and a reason for each question, one point each. Submit all responses together as the Pack 18 quiz.
+**After the Pack 18 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 Assume `from string import Template`, `import html` and `import json`. Show spaces explicitly when needed.
 

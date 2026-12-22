@@ -1,22 +1,18 @@
 """Pack 32 lab · Desk feed migration
-Saturday Aug 7, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_32.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 Use only synthetic pairs of feeds. Each feed is a list of (id, row) tuples.
 Assume nonempty string IDs and dict rows. The ID denotes one observation.
 Order may differ. No files or services. Do not mutate inputs.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_32/lab_week_32.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_32/check_lab_week_32.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 from dataclasses import dataclass
@@ -63,7 +59,7 @@ class MigrationTests(unittest.TestCase):
     # methods. Test equivalent reordered feeds, changed counts with the
     # same sign label, invalid counts, wrong versions, missing fields,
     # duplicates, empty and unpaired feeds. Check preservation.
-    # Run them with:  python3 lab_week_32.py -v
+    # Click Run tests to run them.
     def test_migration(self):
         self.fail("Add tests and an independent expected count")
 
@@ -72,7 +68,7 @@ class MigrationTests(unittest.TestCase):
 # PART 4 · RESULTS AND DECISION NOTE (10–15 min)
 
 
-# TODO ANSWER: run python3 lab_week_32.py -v and record what you saw.
+# TODO ANSWER: click Run tests and record what you saw.
 TESTS_RUN = ...   # the number in "Ran N tests"
 
 # TODO ANSWER: fill in each space below.

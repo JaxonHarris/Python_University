@@ -1,6 +1,6 @@
 # Stage 4 · Systems engineering workshops
 
-Work through each workshop after the named lessons. These are flexible study blocks with no extra calendar deadlines. Split them across study sessions and keep Sundays clear. Save your predictions, evidence and revised decisions for instructor review. Use only synthetic inputs.
+Work through each workshop after the named lessons. They are not graded. Split them across study sessions. Click **Try this code** under an example to run and change it, and keep your predictions, evidence and revised decisions so you can compare them. Use only synthetic inputs.
 
 | Workshop | After | Time | Question |
 |---|---|---|---|
@@ -17,11 +17,11 @@ Work through each workshop after the named lessons. These are flexible study blo
 
 ## Cumulative midterm
 
-Take [S4-M1](midterm.html) after the Pack 26 lab and quiz and Workshops 1–6. Allow 45 minutes for 12 closed-book questions on Packs 1–26. Submit the whole saved response sheet together for manual review. No separate deadline is assigned.
+Take [the Stage 4 midterm](midterm.html) after the Pack 26 lab and quiz and Workshops 1–6. It has 12 timed, closed-book questions on Packs 1–26. You get one try.
 
-## Portfolio
+## Project
 
-Build the [Meridian archive pipeline](project.md) after all ten workshops and the Pack 30 lab and quiz. Use Python 3.12 and allow six 45–60 minute study periods. Compare worker counts and defend a recommendation for the library director.
+Build the [Meridian archive pipeline](project.md) after all ten workshops and the Pack 30 lab and quiz. Allow six 45–60 minute study periods. Compare worker counts and defend a recommendation for the library director.
 
 ## Practice by objective
 

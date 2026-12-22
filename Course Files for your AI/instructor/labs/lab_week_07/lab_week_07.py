@@ -1,19 +1,16 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
-# Pack 7 | Catalog lookup study | Sat Feb 6, 2027 before the quiz
-# 60–90 minutes, flexible, open-book. Work in a separate copy.
+# Pack 7 | Catalog lookup study
+# 60–90 minutes, flexible, open-book.
 # Meridian Library is deciding how to search its synthetic catalog.
 # Use increasing, unique integer IDs. Compare the SAME catalog and
 # target for both searches. One probe is one inspected position.
 #
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_07/lab_week_07.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_07/check_lab_week_07.py
-#      It runs your copy and lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 sizes = [7, 15, 31]
 
@@ -64,7 +61,8 @@ def binary(ids, target):
 # Use your functions for every result. Flag any disagreement in index.
 # A disagreement in probe counts is expected on some rows.
 # YOUR CODE: write the table loop below this line. When it works,
-# save a text copy of the printed table as table.txt next to your copy.
+# click ＋ file, name the new file table.txt and paste the printed table
+# into it.
 print("size | target | linear index | binary index | linear probes | binary probes")
 for n in sizes:
     ids = list(range(1, n + 1))
@@ -122,4 +120,4 @@ doubled. This study omits the cost of sorting and verifying the catalog.
 
 # Credit /40: two searches 16, comparison table 8, edge checks and
 # trace 8, evidence-based recommendation and limitations 8.
-# Submit your finished copy and table.txt together as the Pack 7 lab.
+# When you submit, table.txt is saved with your lab.

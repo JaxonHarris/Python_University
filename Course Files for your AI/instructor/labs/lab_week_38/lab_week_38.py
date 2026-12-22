@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 38 lab · Meridian incident timeline
-Saturday Sep 18, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_38.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 Use invented events (minute, sequence, token, event) with unique
 integer sequence values. Windows are (start_minute, entries, outcomes,
@@ -9,16 +8,13 @@ bad) for five-minute intervals. Assume nonnegative counts, bad <= outcomes
 and distinct final outcomes linked to eligible entries. Use lists only.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_38/lab_week_38.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_38/check_lab_week_38.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 
@@ -65,7 +61,7 @@ class IncidentTests(unittest.TestCase):
     # methods. Include a tie, unrelated token, missing token, empty
     # windows, one window, gap, mismatched counts, too little traffic,
     # exact limit, excess failures and input preservation.
-    # Run them with:  python3 lab_week_38.py -v
+    # Click Run tests to run them.
     def test_trace(self):
         rows = [(3,3,"A","end"), (2,2,"B","ok"), (3,1,"A","start"), (1,4,"A","in")]
         before = rows.copy()
@@ -91,7 +87,7 @@ class IncidentTests(unittest.TestCase):
 # PART 4 · RESULTS AND UPDATE (10–15 min)
 
 
-# ANSWER: run python3 lab_week_38.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 3   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

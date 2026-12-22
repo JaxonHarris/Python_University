@@ -1,14 +1,14 @@
 # Stage 1 | From a function to a management report
 
-After the Pack 2 lab and quiz, take the [45-minute cumulative midterm](midterm.html) covering L001–L006. Use closed-book conditions and submit the entire attempt before requesting feedback.
+After the Pack 2 lab and quiz, take the [cumulative midterm](midterm.html) covering L001–L006. It is timed and closed-book, and you get one try.
 
-After Lesson 012, work through the 30-minute practice below. Then open
-[the portfolio brief](project.md). Take [the practice assessment](practice.md)
-after the project. Then use the [garden desk workshops](garden.md) before the [three timed PCEP forms](exam.md). These activities have no assigned calendar dates yet.
+After the Pack 4 quiz, work through the 30-minute practice below. Then open
+[the project](project.md). After the project, take [the practice assessment](practice.md)
+and use the [garden desk workshops](garden.md) to get ready for the [three timed PCEP forms](exam.md).
 
 ## 0–4 minutes · Predict
 
-In a working copy, predict both lines of output before running this example.
+Predict both lines of output before you run this example.
 Which value belongs to the caller? Which belongs to the call?
 
 ```python
@@ -76,6 +76,6 @@ Use a local variable and explain where it can be read.
 In two sentences explain how a test at the exact cutoff can catch a mistake
 that tests far from it miss. Name one variable local to your function.
 
-Optional offline follow-up when connected — [Python Tutorial, Defining
+Optional reading, with internet — [Python Tutorial, Defining
 Functions](https://docs.python.org/3/tutorial/controlflow.html#defining-functions).
 Reading reference checked Dec 16, 2026.

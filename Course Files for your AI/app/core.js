@@ -1,6 +1,6 @@
 'use strict';
-/* Dashboard core: saved progress, the course folder, dates, the schedule and grades.
-   Everything here works offline from file://. */
+/* Dashboard core: saved progress, dates, grades and answer keys. The schedule is in
+   schedule.js. Everything here works offline from file://. */
 (function () {
   const PU = window.PU = window.PU || {};
   const C = window.PU_COURSE;
@@ -17,6 +17,7 @@
       subs: {},                  // item id -> {attempts:[...]}
       drafts: {},                // item id -> {files, answers, started}
       exits: {},                 // lesson id -> {text, at}: exit tickets, saved as the student types
+      practice: {},              // lesson id -> the code in its practice box
       outbox: {},                // path -> text: files waiting for the course folder to be connected
       ai: {},                    // item id -> grade from the student's own AI (mirrors grades/ai_grades.js)
       log: [],                   // short history of re-plans, pauses and start-date moves
@@ -26,6 +27,32 @@
 
   let state = blank();
   const listeners = [];
+
+  /* Until Dec 22, 2026 a homework or lab was saved as soon as it was opened, and its
+     starter had fixed dates in it. These are the fingerprints of those starters. A saved
+     copy that nobody edited gives way to the starter the course has now. */
+  const OLD_STARTERS = new Set((
+    '12t1flq pczalx 8ggpx4 1uzt3k7 1y3gbc1 1ft4x9w 1g4lu40 iwapyw 1j54ngs igker6 151rbve 1hwbzb9 v2tclb ' +
+    '13dk5xo 1o8a0au q9f6lt h6utzz 1oe9y9b e1q008 1fe6hq6 ac7chi 1kf3w5g 1uni07a 1lvs7tw 461wuv f5vnid ' +
+    '1fuhzxb uz1pfc 1nhw8qg 128m0t9 3bpjnf tytled rxype3 12p36eh rhspb 5dcmm7 1fr2mzv 1dfg3e4 fcykxf ' +
+    '1k7xgk5 14e1ew5 13hm4hr urwnh9 103ti8t 1hhzyt6 12m8wpl phyxd5 1lh1r26 13ac18y rgmqmi mhzklr 1uhgqlm ' +
+    '1qq7vvu 15cuazq bc1kid v87pz2 m53n4i 1mltlhc o14cx5 12l5vcm 489dp 3p1nvz oix20r 2s1cfy 102ovlg ' +
+    's7ar03 1irxvl6 jafrr6 va8sf9 gkfxh2 1cptony bkvt8p y4eh2m fe1mm1 3ws1ab 1wpp7h6 133umz8 1lj313j ' +
+    'p2ekdu 1qlswqd cfrp67 1t3nf8h 15u7q9i 13js3bm gyw2j7 ejq4vx 1es0424 ujsrcd 168a1mh jsktd1 9kqb9j ' +
+    '1mroplt 1wzq3h8 nasmjx qqrqzj 6gmn7f m8z23s 9vzhey').split(' '));
+  const fingerprint = text => {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+    return (h >>> 0).toString(36);
+  };
+  const unedited = (it, files) => Object.keys(files).every(n => files[n] === it.files[n] || OLD_STARTERS.has(fingerprint(files[n])));
+  function dropUnedited() {
+    for (const it of C.items.concat(C.fun || [])) {
+      const draft = state.drafts[it.id];
+      if (draft && draft.files && it.files && unedited(it, draft.files)) delete state.drafts[it.id];
+    }
+  }
+
   /* Progress is kept twice in Chrome. localStorage is written at once but holds only
      about 5 MB, which a finished course with many retries can outgrow. IndexedDB has
      room to spare. The newer copy wins when the page opens. */
@@ -42,6 +69,7 @@
   const store = {
     get: () => state,
     blank,
+    unedited,
     async load() {
       const copies = [];
       try { copies.push(localStorage.getItem(KEY)); } catch (e) { console.warn(e); }
@@ -55,6 +83,7 @@
         } catch (e) { console.warn('progress not readable', e); }
       }
       if (best) state = Object.assign(blank(), best);
+      dropUnedited();
       return state;
     },
     save(reason) {
@@ -68,6 +97,7 @@
     },
     replace(next) {
       state = Object.assign(blank(), next);
+      dropUnedited();
       store.save('replace');
     },
     reset() { state = blank(); store.save('reset'); },
@@ -91,7 +121,9 @@
   };
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+  // Checks set PU.clock to try other days.
   const today = () => (PU.clock ? PU.clock() : iso(new Date()));
+  const stamp = () => (PU.clock ? new Date(parse(PU.clock()).getTime() + DAY / 2) : new Date()).toISOString();
   const diff = (a, b) => Math.round((parse(b) - parse(a)) / DAY);
   const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const fmt = (s, opts) => parse(s).toLocaleDateString(undefined, opts || {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
@@ -146,198 +178,7 @@
     return '';
   }
 
-  PU.dates = {iso, parse, addDays, today, diff, fmt, WEEKDAYS, usHolidays, offDay};
-
-  // --------------------------------------------------------------- schedule
-  const byId = {};
-  C.items.forEach((it, i) => { it.order = i; byId[it.id] = it; });
-  PU.item = id => byId[id];
-  PU.items = C.items;
-  const SLOT_KINDS = new Set(['class', 'midterm', 'project', 'capstone', 'final']);
-
-  function defaultSetup(start) {
-    return {
-      start, studyDays: [1, 2, 3, 4, 5], perDay: 1, labDays: [6], labsPerDay: 2,
-      holidays: 'us', customHolidays: [], breaks: [], latePolicy: false,
-      gradeMode: 'builtin', replans: [], lockedDue: {}, pausedFrom: null, classTime: '',
-    };
-  }
-
-  /* Walk the calendar from the start date and give every item a date.
-     Lessons and stage work (midterms, projects, the final) use study-day slots;
-     homework is due the study day after its lesson; each pack's lab and quiz go
-     on the first lab day after the pack's last lesson with room left. */
-  function buildSchedule(setup, opts) {
-    const out = {};          // id -> {due, start, periods:[dates]}
-    const days = {};         // date -> [ids]
-    const put = (date, id) => { (days[date] = days[date] || []).push(id); };
-    const limit = (opts && opts.limitDays) || 4000;
-    const classes = C.items.filter(i => i.kind === 'class');
-    const stageWork = C.items.filter(i => SLOT_KINDS.has(i.kind) && i.kind !== 'class');
-    const hws = C.items.filter(i => i.kind === 'hw');
-    const labs = C.items.filter(i => i.kind === 'lab');
-    const replans = (setup.replans || []).slice().sort((a, b) => a.slot - b.slot);
-    const studyDays = new Set(setup.studyDays);
-    const labDays = new Set(setup.labDays || []);
-    const perDay = Math.max(1, setup.perDay | 0);
-    const labsPerDay = Math.max(1, setup.labsPerDay | 0);
-    const isStudy = d => studyDays.has(parse(d).getDay()) && !offDay(setup, d);
-    const isLab = d => labDays.has(parse(d).getDay()) && !offDay(setup, d);
-
-    let day = setup.start;
-    let slot = 0, ci = 0, guard = 0;
-    const pendingWork = stageWork.map(w => ({item: w, left: w.periods, dates: []}));
-    const labQueue = [];      // labs whose lesson is scheduled
-    const labLoad = {};
-    let li = 0;
-    const doneDates = {};     // id -> date it was scheduled (for dependencies)
-
-    const ready = w => {
-      const dep = doneDates[w.item.after];
-      return dep && dep < day;
-    };
-    const placeLabs = () => {
-      // Give each lab whose last lesson is scheduled the first lab day after that lesson.
-      while (li < labs.length && doneDates[labs[li].after]) {
-        labQueue.push(labs[li]);
-        li++;
-      }
-      while (labQueue.length) {
-        const lab = labQueue[0];
-        let d = addDays(doneDates[lab.after], 1);
-        let tries = 0;
-        if (labDays.size) {
-          while (!(isLab(d) && (labLoad[d] || 0) < labsPerDay) && tries++ < 800) d = addDays(d, 1);
-        } else {
-          while (!(isStudy(d) && (labLoad[d] || 0) < labsPerDay) && tries++ < 800) d = addDays(d, 1);
-        }
-        labLoad[d] = (labLoad[d] || 0) + 1;
-        out[lab.id] = {due: d};
-        put(d, lab.id);
-        const quiz = 'QUIZ' + lab.id.slice(3);
-        out[quiz] = {due: d};
-        put(d, quiz);
-        doneDates[lab.id] = d;
-        doneDates[quiz] = d;
-        labQueue.shift();
-      }
-    };
-    const placeHomework = () => {
-      for (const hw of hws) {
-        if (out[hw.id] || !doneDates[hw.after]) continue;
-        let d = addDays(doneDates[hw.after], 1), tries = 0;
-        while (!isStudy(d) && tries++ < 800) d = addDays(d, 1);
-        out[hw.id] = {due: d};
-        put(d, hw.id);
-      }
-    };
-
-    while ((ci < classes.length || pendingWork.some(w => w.left > 0)) && guard++ < limit) {
-      while (replans.length && replans[0].slot <= slot) {
-        if (replans[0].date > day) day = replans[0].date;
-        replans.shift();
-      }
-      if (isStudy(day)) {
-        let used = 0;
-        while (used < perDay) {
-          const work = pendingWork.find(w => w.left > 0 && ready(w));
-          if (work) {
-            work.dates.push(day);
-            work.left--;
-            put(day, work.item.id);
-            if (!work.left) {
-              out[work.item.id] = {due: day, start: work.dates[0], periods: work.dates.slice()};
-              doneDates[work.item.id] = day;
-            }
-          } else if (ci < classes.length) {
-            const c = classes[ci++];
-            out[c.id] = {due: day};
-            put(day, c.id);
-            doneDates[c.id] = day;
-          } else {
-            break;
-          }
-          used++;
-          slot++;
-          // Stop the day early if the next slot belongs to a replanned position.
-          if (replans.length && replans[0].slot <= slot) break;
-        }
-        placeLabs();
-        placeHomework();
-      }
-      day = addDays(day, 1);
-    }
-    placeLabs();
-    placeHomework();
-    // Keep the due dates students were already late on when they re-planned.
-    for (const id in setup.lockedDue || {}) if (out[id]) out[id].penaltyDue = setup.lockedDue[id];
-    let finish = setup.start;
-    for (const id in out) if (out[id].due > finish) finish = out[id].due;
-    return {items: out, days, finish, slots: slot};
-  }
-
-  let cache = null, cacheKey = '';
-  function schedule() {
-    const s = state.setup;
-    if (!s) return null;
-    const k = JSON.stringify(s);
-    if (k !== cacheKey) { cache = buildSchedule(s); cacheKey = k; }
-    return cache;
-  }
-
-  // Slot number of the first unfinished lesson or stage task, for re-planning.
-  function firstOpenSlot() {
-    const sch = schedule();
-    const slotItems = [];
-    Object.keys(sch.days).sort().forEach(d => sch.days[d].forEach(id => {
-      if (SLOT_KINDS.has(byId[id].kind)) slotItems.push(id);
-    }));
-    const seen = new Set();
-    let slot = 0;
-    for (const id of slotItems) {
-      if (!isFinished(id)) return slot;
-      // A project spans several slots; count each of its periods.
-      slot++;
-      seen.add(id);
-    }
-    return slot;
-  }
-
-  function isFinished(id) {
-    const it = byId[id];
-    if (!it) return false;
-    if (it.kind === 'class') return !!state.done[id];
-    return !!(state.subs[id] && state.subs[id].attempts.length);
-  }
-
-  function overdue() {
-    const sch = schedule();
-    if (!sch) return [];
-    const t = today();
-    return C.items.filter(it => sch.items[it.id] && sch.items[it.id].due < t && !isFinished(it.id));
-  }
-
-  /* Move every unfinished item forward so the next one starts on `from`.
-     With the late policy on, items that were already late keep their old due
-     date for the penalty. */
-  function replan(from, why) {
-    const s = state.setup;
-    const sch = schedule();
-    const t = today();
-    if (s.latePolicy) {
-      for (const it of C.items) {
-        const e = sch.items[it.id];
-        if (e && e.due < t && !isFinished(it.id) && !s.lockedDue[it.id]) s.lockedDue[it.id] = e.due;
-      }
-    }
-    s.replans = (s.replans || []).filter(r => r.slot < firstOpenSlot());
-    s.replans.push({slot: firstOpenSlot(), date: from});
-    state.log.push({at: new Date().toISOString(), what: why || 'Re-planned remaining dates from ' + from});
-    store.save('replan');
-  }
-
-  PU.schedule = {defaultSetup, build: buildSchedule, get: schedule, overdue, replan, isFinished, firstOpenSlot,
-                 SLOT_KINDS};
+  PU.dates = {iso, parse, addDays, today, stamp, diff, fmt, WEEKDAYS, usHolidays, offDay};
 
   // ----------------------------------------------------------------- grades
   const CATEGORY = {hw: 'hw', lab: 'lab', quiz: 'quiz', midterm: 'midterm', project: 'project', final: 'final', capstone: 'capstone'};
@@ -363,9 +204,8 @@
   function latePenalty(id, a) {
     const s = state.setup;
     if (!s || !s.latePolicy || !a) return 0;
-    const e = schedule().items[id];
-    if (!e) return 0;
-    const due = e.penaltyDue || e.due;
+    const due = a.due == null ? PU.schedule.deadline(id) : a.due;
+    if (!due) return 0;
     const end = parse(due).getTime() + DAY - 6e4; // 11:59 p.m. on the due day
     const at = new Date(a.at).getTime();
     if (at <= end) return 0;
@@ -376,7 +216,7 @@
     const sub = state.subs[id];
     if (!sub || !sub.attempts.length) return null;
     let best = null;
-    const list = ONE_TRY.has(byId[id].kind) ? sub.attempts.slice(0, 1) : sub.attempts;
+    const list = ONE_TRY.has(PU.item(id).kind) ? sub.attempts.slice(0, 1) : sub.attempts;
     for (const a of list) {
       const p = attemptPercent(a, id);
       if (p.pct == null) continue;
@@ -395,8 +235,7 @@
   function courseGrade() {
     const cats = {};
     for (const c in C.weights) cats[c] = {weight: C.weights[c], scores: [], waiting: 0, total: 0};
-    const t = today();
-    const sch = schedule();
+    const missing = new Set(state.setup && state.setup.latePolicy ? PU.schedule.overdue().map(it => it.id) : []);
     for (const it of C.items) {
       const c = CATEGORY[it.kind];
       if (!c) continue;
@@ -405,7 +244,7 @@
       if (g && g.score != null) cats[c].scores.push(g.score);
       else if (g && g.waiting) cats[c].waiting++;
       // Missing overdue work counts as 0 only under the late policy.
-      else if (state.setup && state.setup.latePolicy && sch && sch.items[it.id] && sch.items[it.id].due < t) cats[c].scores.push(0);
+      else if (missing.has(it.id)) cats[c].scores.push(0);
     }
     let sum = 0, weights = 0;
     for (const c in cats) {

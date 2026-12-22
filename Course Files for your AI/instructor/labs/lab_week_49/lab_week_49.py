@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 49 lab · Meridian decision rehearsal
-Saturday Dec 4, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_49.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 Rehearse a fictional trial decision in memory. No real service, release
 or messages. Mandatory checks are scope, appeal and fallback. Records map
@@ -11,16 +10,13 @@ unrelated checks. A fallback pass covers the previous reader on the
 candidate's stored records. An independent menu is a separate option.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_49/lab_week_49.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 3 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 3 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_49/check_lab_week_49.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 
@@ -62,7 +58,7 @@ class RehearsalTests(unittest.TestCase):
     # methods. Check all five recommendations, stale and missing
     # fallback, simultaneous failures and gaps, unrelated checks, both
     # phases with all passing, deterministic order and preservation.
-    # Run them with:  python3 lab_week_49.py -v
+    # Click Run tests to run them.
     def test_phase(self):
         rows = {"scope":("C","fail"),"appeal":("B","pass"),"fallback":("C","pass")}
         before = rows.copy()
@@ -90,7 +86,7 @@ class RehearsalTests(unittest.TestCase):
 # PART 3 · RESULTS AND BRIEFING (15–20 min)
 
 
-# ANSWER: run python3 lab_week_49.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 3   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

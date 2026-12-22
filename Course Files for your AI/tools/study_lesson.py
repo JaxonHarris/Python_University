@@ -221,6 +221,19 @@ def rich(s):
     return re.sub('\x00(\\d+)\x00',lambda m:codes[int(m.group(1))],out)
 
 
+def course_dates(html):
+    """Fill in {date:homework-HW-004} and similar with the calendar's date. The dashboard
+    finds each one by its item id and shows the student's own date instead."""
+    dates={r['id']:date.fromisoformat(r['date']) for r in read_schedule()}
+    def show(match):
+        ident=match.group(1)
+        kind,item=ident.split('-',1)
+        if kind in ('lab','quiz'):item='%s-%02d'%(kind.upper(),int(item.split('-')[1]))
+        day=dates[ident]
+        return f'<span class="when" data-date="{item}">{day:%a %b} {day.day}{match.group(2) or ""}</span>'
+    return re.sub(r'\{date:([\w-]+)\}(, 11:59 p\.m\. CT)?',show,html)
+
+
 def deep_blocks(source):
     """Split a deep lesson body into fenced blocks and blank-line paragraphs."""
     blocks=[]
@@ -268,8 +281,6 @@ def render_deep(source,row):
     day=date.fromisoformat(row['date'])
     day=day.strftime('%a %b ')+str(day.day)+day.strftime(', %Y')
     front,body=source.split('\n---\n',1)
-    dates={r['id']:date.fromisoformat(r['date']) for r in read_schedule()}
-    body=re.sub(r'\{date:([\w-]+)\}',lambda m:dates[m.group(1)].strftime('%a %b ')+str(dates[m.group(1)].day),body)
     meta=dict(line.split(': ',1) for line in front.strip().split('\n')[1:])
     blocks=deep_blocks(body)
     title,url=blocks.pop().split(' | ')
@@ -310,6 +321,9 @@ def render_deep(source,row):
     if not any('id="recallCard"' in h for h in html):raise ValueError('Expected a recall card')
     if not traces or exits!=1 or quizzes<6:
         raise ValueError('Expected a runbox, at least six predictions and one exit ticket')
+    where='Warm-up · Lesson 000' if n==0 else f'Pack {(n-1)//3+1} · Lesson {number}'
+    part='' if n==0 else f' <span class="badge">class {(n-1)%3+1} of 3</span>'
+    content=course_dates('\n'.join(html))
     script=DEEP_SCRIPT.replace('NUMBER',number).replace('TRACES',json.dumps(traces).replace('</','<\\/'))
     if any(' data-why="' in h for h in html):script+=WHY_SCRIPT
     return f'''<!DOCTYPE html>
@@ -322,11 +336,11 @@ def render_deep(source,row):
 </head>
 <body>
 <div class="wrap">
-  <p class="meta">Python University · Pack {(n-1)//3+1} · Lesson {number} · <span class="badge">30 min</span> <span class="badge">class {(n-1)%3+1} of 3</span></p>
+  <p class="meta">Python University · {where} · <span class="badge">30 min</span>{part}</p>
   <h1>Lesson {number}: {escape(heading)}</h1>
   <p><a href="{'README.md' if n>=2 else '../week_01/README.md'}">Pack readings and assignments</a> · <a href="lesson_{number}_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
-  <p>{day}, 8:30–9:00 p.m. CT. Prerequisites: {rich(meta['prereq'])} <strong>Open-book. Predict first and trace each example.</strong></p>
-{chr(10).join(html)}
+  <p><span class="when" id="lessonDate">{day}, 8:30–9:00 p.m. CT</span>. Prerequisites: {rich(meta['prereq'])} <strong>Open-book. Predict first and trace each example.</strong></p>
+{content}
   <p class="meta">Further reading · <a href="{escape(url,quote=True)}">{escape(title)}</a></p>
 </div>
 

@@ -1,6 +1,5 @@
 """HW-038 · Budget arithmetic · 30 minutes, open-book
-Due Wed May 19, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_038/hw_038.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 Meridian sets a 99.5 percent good-event target for one complete window.
 Use only whole-number arithmetic and invented event counts.

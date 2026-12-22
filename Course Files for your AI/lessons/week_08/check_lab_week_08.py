@@ -57,7 +57,7 @@ lab.part("Part 1 · Service order")
 lab.matches("PREDICTED_ORDER", ORDER, "predict the service order as a list of ticket IDs",
             "Longest wait first. Equal waits keep their arrival order.")
 full = lab.run(calls=["arrivals"])
-if lab.loaded(full, "running your copy"):
+if lab.loaded(full, "running your lab"):
     service_lines = [line for line in full.lines if "service" in line.lower()]
     arrival_lines = [line for line in full.lines if "arrival" in line.lower()]
     if not service_lines:
@@ -117,7 +117,7 @@ if lab.loaded(run):
                   "books_loop uses its own loop", "Use a for loop and do not call books_recursive.")
 
 lab.part("Part 4 · Comparison table")
-if not lab.loaded(full, "running your copy"):
+if not lab.loaded(full, "running your lab"):
     pass
 else:
     printed = table(full.out)
@@ -136,7 +136,7 @@ if lab.path != lab.starter_path:
     if saved.is_file():
         lab.check(table(saved.read_text(encoding="utf-8")) == EXPECTED_TABLE, "table.txt holds the six table rows")
     else:
-        lab.todo("table.txt: save the printed output next to your copy")
+        lab.todo("table.txt: add a file with this name and paste the printed output into it")
 hand = lab.value("HAND_CHECK")
 if isinstance(hand, dict):
     for n in (1, 2):

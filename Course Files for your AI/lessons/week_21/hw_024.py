@@ -1,6 +1,5 @@
 """HW-024 · Backport review · 30 minutes, open-book
-Due Mon Mar 22, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_024/hw_024.py with review notes and test results.
+Write your review notes and test results in comments.
 Use synthetic data and a paper graph only. Do not operate on a repository.
 
 A is the common commit. Stable adds B. Feature adds C then D. D fixes

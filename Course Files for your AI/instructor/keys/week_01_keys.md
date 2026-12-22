@@ -27,8 +27,8 @@ two incompatible types.
 preferred). Result is `50`.
 
 ### Grading (10 pts, 1 each)
-Raw score /10. Check each essential skill separately against 85% before progression. Below 85% → remediation path below.
-Mastery is tracked **raw** (no late penalty applies to a timed quiz; it follows the lab on Sat Dec 19).
+Raw score /10. Check each essential skill separately against 85% before progression. Below 85%, review the skill before moving on.
+Mastery is tracked **raw** (no late penalty applies to a timed quiz).
 
 ---
 
@@ -72,7 +72,7 @@ Raw /6. Late: −5 per started 24 h, cap −30, floor 0 (per POLICIES.md).
 - Award 1.5 for predictions and comparisons. In order expect 32 F, 212 F, −40 F, 36.5 C and 273.15 K. Allow normal floating-point differences.
 - Award 2 for the 3–5 sentence reflection.
 
-Total /10. Flexible on Saturday, Dec 19, before the quiz. No late penalty for a flexible lab.
+Total /10. Do it before the quiz. No late penalty for a flexible lab.
 
 ---
 

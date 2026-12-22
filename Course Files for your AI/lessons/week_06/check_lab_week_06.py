@@ -78,7 +78,7 @@ batches = lab.path.parent / "batches.txt"
 if lab.path == lab.starter_path:
     lab.todo("batches.txt: make your copy first, then create batches.txt next to it")
 elif not batches.is_file():
-    lab.todo("batches.txt: create it next to your copy")
+    lab.todo("batches.txt: create it with the + file button, as Part 1 explains")
 else:
     lab.check(batches.read_text(encoding="utf-8").splitlines() == SEED.splitlines(),
               "batches.txt holds the seed rows",
@@ -110,7 +110,7 @@ if lab.loaded(run):
 
 lab.part("Part 4 · Connect the files")
 first = lab.run(files={"batches.txt": SEED}, keep=True)
-if lab.loaded(first, "running your copy"):
+if lab.loaded(first, "running your lab"):
     written = lab.read(first, "closing.txt")
     if written is None:
         lab.todo("closing.txt was not written yet", "Write the report to closing.txt in \"w\" mode.")
@@ -151,8 +151,8 @@ saved = lab.path.parent / "closing.txt"
 if lab.path != lab.starter_path:
     if saved.is_file():
         lab.check(saved.read_text(encoding="utf-8") == closing(SEED), "your saved closing.txt matches the seed data",
-                  "Restore the seed rows in batches.txt and run your copy once more.")
+                  "Restore the seed rows in batches.txt and run your lab once more.")
     else:
-        lab.todo("closing.txt: run your copy next to batches.txt so the report is saved for submission")
+        lab.todo("closing.txt: run your lab so the report is saved with it")
 
 lab.finish()

@@ -1,8 +1,7 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 21 lab · Meridian release review
-Saturday May 15, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_21.py as the Pack 21 lab with test evidence and your
-decision record in comments. Work offline. No Git or live AI action.
+Flexible 60–90 minutes, open-book
+Work offline. No Git or live AI action.
 
 Case: An assistant suggested releasing a change if all supplied checks
 pass. Its proposal is a classroom fixture. The required keys are unit,
@@ -12,16 +11,13 @@ dictionary with string keys. Never change it. A passing result means
 ready for human review. Only the release lead can approve deployment.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_21/lab_week_21.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 3 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 3 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_21/check_lab_week_21.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 
@@ -53,7 +49,7 @@ class ReviewTests(unittest.TestCase):
     # checks, each missing key, extra pass/fail checks, empty input,
     # truthy non-Booleans and unchanged input. Use independent
     # expectations.
-    # Run them with:  python3 lab_week_21.py -v
+    # Click Run tests to run them.
     def setUp(self):
         self.good = dict(unit=True, restore=True, license=True)
 
@@ -92,7 +88,7 @@ class ReviewTests(unittest.TestCase):
 # Everything below stays in this file: no real messages, commits or
 # deployment.
 
-# ANSWER: run python3 lab_week_21.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 4   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

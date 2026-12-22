@@ -12,8 +12,9 @@ ROOT=Path(__file__).resolve().parents[1]
 KEYS=ROOT/'instructor/keys'
 LESSONS=ROOT/'lessons'
 REVIEWED={
-    'week_04':'3a6e0e76841fbf2a3010dcd5ea385054406f0c37beeccba248761f7763e50014',
-    'stage_01':'a7888dee1b4e2e34ca893c6d4b2d4f76b9f3cf0788bc53ac9a293fb0fd54749d'
+    ('week_04',1):'af6fdacbd1f832ea92a32c316fdb2494f23d284ca63bc76f7e95d58341c5fe5a',
+    ('week_04',2):'f197b8f02fcf6e50974356aed236401e4e5e1b5900b6d495e84210edf73007f0',
+    ('stage_01',1):'a7888dee1b4e2e34ca893c6d4b2d4f76b9f3cf0788bc53ac9a293fb0fd54749d'
 }
 
 
@@ -46,9 +47,9 @@ class AssessmentTests(unittest.TestCase):
         self.assertIn('Nothing prints',key.split('**Q3**')[1].split('**Q4**')[0])
         self.assertIn('age >= 18',key.split('**Q7**')[1].split('**Q8**')[0])
 
-    def run_reference(self,name,source,target,cases):
-        program=(KEYS/(name+'_keys.md')).read_text().split('```python\n')[1].split('```')[0]
-        self.assertEqual(sha256(program.encode()).hexdigest(),REVIEWED[name],
+    def run_reference(self,name,source,target,cases,block=1):
+        program=(KEYS/(name+'_keys.md')).read_text().split('```python\n')[block].split('```')[0]
+        self.assertEqual(sha256(program.encode()).hexdigest(),REVIEWED[name,block],
                          'Review changed instructor code before running')
         with TemporaryDirectory(dir=ROOT) as tmp:
             for data,expected in cases:
@@ -61,9 +62,10 @@ class AssessmentTests(unittest.TestCase):
 
     def test_lab_reference(self):
         raw='gate 3, sector 9, online\npump 8, sector 1, offline\nmeter 4, sector 9, offline'
-        output='gate 3, sector 9, online\nOFFLINE: pump 8, sector 1, offline\nOFFLINE: meter 4, sector 9, offline\ntotal offline: 2\nsector 9: 2\nsector 1: 1\n'
-        self.run_reference('week_04','roster.txt','roster_report.txt',
-                           [(raw,output),('','total offline: 0\n')])
+        report='gate 3, sector 9, online\nOFFLINE: pump 8, sector 1, offline\nOFFLINE: meter 4, sector 9, offline\ntotal offline: 2\n'
+        for block,sectors in [(1,''),(2,'sector 9: 2\nsector 1: 1\n')]:  # homework, then the lab
+            self.run_reference('week_04','roster.txt','roster_report.txt',
+                               [(raw,report+sectors),('','total offline: 0\n')],block)
 
     def test_project_reference(self):
         data='T1, 2, 11\nT2, 1, 14\nT3, 1, 12\n'

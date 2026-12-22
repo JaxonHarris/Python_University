@@ -1,6 +1,5 @@
 """HW-034 · Room display policy · 30 minutes, open-book
-Due Mon May 3, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_034/hw_034.py with tests and notes in comments.
+Include tests, with your notes in comments.
 
 A study room has seats and bookings. The desk needs one of three labels.
 Use synthetic values only. No printing or reading inside the rule.

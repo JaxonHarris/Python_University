@@ -1,6 +1,11 @@
 # Pack 16 quiz · Building classes
 
-Saturday Apr 10, 2027 after lab · 30 minutes, timed and closed-book. Work independently without notes, Python, internet or AI. Set a timer. Give a conclusion and a reason for each item, one point each. Submit all responses together as the Pack 16 quiz.
+**After the Pack 16 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 Use this setup for Q1–4. Reset it for each question.
 

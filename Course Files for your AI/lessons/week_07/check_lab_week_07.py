@@ -101,7 +101,7 @@ if lab.loaded(run):
 lab.part("Part 3 · Comparison table")
 full = lab.run(timeout=8)
 expected = list(rows())
-if lab.loaded(full, "running your copy"):
+if lab.loaded(full, "running your lab"):
     printed = table_rows(full.out)
     if not printed:
         lab.todo("the table is not printed yet")
@@ -116,7 +116,7 @@ if lab.path != lab.starter_path:
         lab.check(table_rows(table.read_text(encoding="utf-8")) == expected,
                   "table.txt matches the expected table", "Save the table your finished program prints.")
     else:
-        lab.todo("table.txt: save a text copy of the printed table next to your copy")
+        lab.todo("table.txt: add a file with this name and paste the printed table into it")
 
 lab.part("Part 4 · Edge cases and a trace")
 predicted, observed = lab.value("EDGE_PREDICTED"), lab.value("EDGE_OBSERVED")

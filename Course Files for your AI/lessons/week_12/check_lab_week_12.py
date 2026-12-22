@@ -147,7 +147,7 @@ elif not ran:
 else:
     lab.check(count >= 5, "your file runs %d tests" % count, "Write at least five test methods.")
     lab.check(tests.status == "exit" and tests.code in (0, None) and "OK" in tests.stderr,
-              "all of your tests pass", "Run python3 lab_week_12.py -v and read the failures.")
+              "all of your tests pass", "Click Run tests and read the failures.")
 ranking, rejected = audit(SAMPLE)
 lab.filled("PREDICTED_RANKING", "predict the sample ranking") and lab.done("PREDICTED_RANKING written")
 lab.matches("OBSERVED_RANKING", ranking, "record what audit(SAMPLE).ranked() returned",

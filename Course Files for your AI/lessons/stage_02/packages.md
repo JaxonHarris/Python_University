@@ -6,7 +6,7 @@
 
 For a top-level file-based import Python searches locations in `sys.path`. For submodules it uses the package search path. A local name such as `csv.py` can shadow the intended library module. Check your launch directory and names before changing any paths. A wildcard import can hide collisions by binding many names at once. An alias keeps the source clear.
 
-**10–18 min · Build a tiny regular package.** Inside a fresh folder make the following files. Both initializer files are empty.
+**10–18 min · Build a tiny regular package.** Open the practice pad (**Practice** in the menu) and add these files with **＋ file**. Type each name with its folders, such as `shelf/rules.py`. Leave both initializer files empty.
 
 ```text
 shelf/
@@ -36,7 +36,7 @@ if __name__ == "__main__":
     print(allowed(8), rules.valid(9), isinstance(sys.path, list))
 ```
 
-From the folder containing shelf run `python3 -m shelf.desk.report`. Expect `shelf.desk True` and `True False True`. Two dots move from shelf.desk to shelf. The equivalent absolute import begins `from shelf.rules`. Calling the file directly as a path loses the parent package context and normally raises ImportError here. A missing top-level module instead raises ModuleNotFoundError, an ImportError subclass. Inspect the module with dir. Calling dir on its name string examines a string.
+Type `-m shelf.desk.report` in **Arguments** and click **Run**. On a command line you would type `python3 -m shelf.desk.report` in the folder that contains shelf. Expect `shelf.desk True` and `True False True`. Two dots move from shelf.desk to shelf. The equivalent absolute import begins `from shelf.rules`. Calling the file directly as a path loses the parent package context and normally raises ImportError here. A missing top-level module instead raises ModuleNotFoundError, an ImportError subclass. Inspect the module with dir. Calling dir on its name string examines a string.
 
 **18–23 min · Read a dependency plan on paper.** The interpreter-specific form `python3 -m pip` selects pip for that Python installation. Read these command endings without running them.
 

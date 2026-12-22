@@ -1,20 +1,17 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 # Week 2 | Meridian community cinema
-# Sat Jan 2, 2027 before the quiz | 60–90 minutes, flexible, open-book
+# 60–90 minutes, flexible, open-book
 #
 # Build an advisor that prints the highest screening band allowed by
 # this fictional cinema. This is a classroom rule for synthetic ages.
 # Use only keyboard digits 0–9 for numeric examples.
 #
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_02/lab_week_02.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_02/check_lab_week_02.py
-#      It runs your copy and lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 
 # =====================================================================
@@ -100,4 +97,3 @@ the Adult boundary.
 
 # Rubric /10: runnable program 1, safe conversion 2, range and retry 2,
 # correct band boundaries 3, recorded evidence and reflection 2.
-# Submit your copy as submissions/lab_week_02/lab_week_02.py.

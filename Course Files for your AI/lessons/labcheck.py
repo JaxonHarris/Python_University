@@ -743,7 +743,7 @@ class Lab:
         if failing:
             name, kind, text = failing[0]
             self.fix("%d of your %d tests fail; first %s: %s" % (len(failing), count, name.split(".")[-1], text),
-                     "Run python3 %s.py -v and read the first failure." % self.name)
+                     "Click Run tests and read the first failure.")
         else:
             self.done("all %d of your tests pass" % count)
         hollow = [name for name, kind in sorted(blank.items())
@@ -761,7 +761,7 @@ class Lab:
         if run is None or run.problem() or len(run.calls) < 2 or not run.calls[1].ok:
             return self.written(name, "record how many tests ran")
         return self.matches(name, len(run.calls[1].value), "record how many tests ran",
-                            "Run python3 %s.py -v and copy N from the line Ran N tests." % self.name)
+                            "Click Run tests and copy N from the line Ran N tests.")
 
     def _mentions(self, test_name, names):
         """True when a test method uses any of the given names."""

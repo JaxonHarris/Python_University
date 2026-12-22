@@ -1,20 +1,20 @@
 # Pack 48 · Brief the director on a proposed trial
 
-Meridian Library must decide whether staff can support an FAQ trial. Bring coverage, error costs and the governance checklist. Use Python 3.12 or work on paper with invented workload and cost assumptions only. No deployment, spending or contact with the library occurs.
+Meridian Library must decide whether staff can support an FAQ trial. Bring coverage, error costs and the governance checklist. Use Python or work on paper with invented workload and cost assumptions only. No deployment, spending or contact with the library occurs.
 
 ## Classes
 
-Each session runs 8:30–9:00 p.m. CT for 30 minutes. Predict results on paper, use the lesson timer and save your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
+Each lesson takes about 30 minutes. Predict results on paper, use the lesson timer and finish with your exit ticket. Allow 5–10 minutes per reading outside class. Python references checked Dec 17, 2026.
 
 Each class page opens with a recall question you can type and check, has prediction
 questions with instant feedback, and includes a worked example whose checked output
-you can reveal or save as a `.py` file.
+you can reveal, then change and run yourself.
 
-| 2027 | Lesson | Paper copy | Official reading |
-|---|---|---|---|
-| Tue Jul 13 | [L142 · Compare costs over one horizon](class_142.html) | [Print](lesson_142_printable.html) | [sum](https://docs.python.org/3.12/library/functions.html#sum) |
-| Wed Jul 14 | [L143 · Test a staffing assumption](class_143.html) | [Print](lesson_143_printable.html) | [Fraction objects](https://docs.python.org/3.12/library/fractions.html#fractions.Fraction) |
-| Thu Jul 15 | [L144 · Write a decision brief](class_144.html) | [Print](lesson_144_printable.html) | [Formatted string literals](https://docs.python.org/3.12/tutorial/inputoutput.html#formatted-string-literals) |
+| Lesson | Paper copy | Official reading |
+|---|---|---|
+| [L142 · Compare costs over one horizon](class_142.html) | [Print](lesson_142_printable.html) | [sum](https://docs.python.org/3.12/library/functions.html#sum) |
+| [L143 · Test a staffing assumption](class_143.html) | [Print](lesson_143_printable.html) | [Fraction objects](https://docs.python.org/3.12/library/fractions.html#fractions.Fraction) |
+| [L144 · Write a decision brief](class_144.html) | [Print](lesson_144_printable.html) | [Formatted string literals](https://docs.python.org/3.12/tutorial/inputoutput.html#formatted-string-literals) |
 
 ## Briefing record
 
@@ -22,10 +22,10 @@ Give the decision first. Compare the same period and volume. Keep staff minutes 
 
 ## Work to submit
 
-| When | Task | Conditions |
-|---|---|---|
-| Fri Jul 16 by 11:59 p.m. CT | [HW-051 · Staffing headroom](hw_051.py) | 30 minutes, open-book |
-| Sat Nov 27 | [Lab · Meridian trial briefing](lab_week_48.py) | Flexible 60–90 minutes, open-book |
-| Sat Nov 27 after the lab | [Quiz · 10 questions, timed and auto-checked](quiz_week_48.html) ([paper copy](quiz_week_48.md)) | 30 minutes, timed, closed-book |
+| Task | Conditions |
+|---|---|
+| [HW-051 · Staffing headroom](hw_051.py) | 30 minutes, open-book |
+| [Lab · Meridian trial briefing](lab_week_48.py) | 60–90 minutes, open-book |
+| [Quiz · 10 questions, timed and auto-checked](quiz_week_48.html) | Timed, closed-book, one try. Take it after the lab. |
 
-Sundays are clear. Before Saturday, explain when a cheaper option might still be ineligible. Use the [12-card deck](flashcards_week_48.tsv) or [study desk](../../dashboard/index.html#review). See [course policies](../../POLICIES.md).
+Before the lab, explain when a cheaper option might still be ineligible. Review with the [12-card deck](flashcards_week_48.tsv). See [course policies](../../POLICIES.md).

@@ -107,7 +107,7 @@ else:
     lab.check("test_pending" not in tests.stderr, "test_pending has been replaced")
     lab.check(count >= 5, "your file runs %d tests" % count, "Write at least five test methods.")
     lab.check(tests.code in (0, None) and "OK" in tests.stderr, "all of your tests pass",
-              "Run python3 lab_week_16.py -v and read the failures.")
+              "Click Run tests and read the failures.")
 lab.matches("BAY_ENTRY", ("Bay", "East", 2), "write entries[\"B\"] with the class name in quotes",
             "The entry holds the class, its stripped zone and its version.")
 lab.text("TRACE", "trace the definition of Bay", low=3, high=6)

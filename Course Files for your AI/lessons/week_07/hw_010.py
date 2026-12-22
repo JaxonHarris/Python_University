@@ -1,5 +1,5 @@
-# HW-010 | First and last scans | Wed Jan 20, 2027 by 11:59 p.m. CT
-# Open-book, 30 minutes. Use a copy and keep scan order unchanged.
+# HW-010 | First and last scans | 30 minutes, open-book
+# Keep the scan order unchanged.
 # Inputs are synthetic integer IDs. One probe inspects one list position.
 scans = [42, 17, 42, 8, 23]
 
@@ -27,4 +27,3 @@ def last_scan(ids, target):
 # worst-case probe count for each on a list of length n.
 # Credit /20: first search 6, last search 6, four comparisons 4,
 # early termination and growth reasoning 4.
-# Submit your copy as submissions/hw_010/hw_010.py.

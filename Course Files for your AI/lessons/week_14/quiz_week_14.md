@@ -1,6 +1,11 @@
 # Pack 14 quiz · Report contracts
 
-Saturday Mar 27, 2027 after lab · 30 minutes, timed and closed-book. Work independently without notes, Python, internet or AI. Set a timer. Each question earns one point for a correct conclusion and one for reasoning. Submit all responses together as the Pack 14 quiz.
+**After the Pack 14 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 Use this setup for Q1–6. Each question starts fresh.
 

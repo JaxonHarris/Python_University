@@ -1,6 +1,6 @@
 # Stage 1 · PCEP timed practice
 
-Finish the Pack 4 quiz, [management report](project.md), [short assessment](practice.md) and [garden workshops](garden.md) first. Reserve 50 uninterrupted minutes per form on separate study days. Leave Sundays and holidays clear. There is no fixed exam date.
+Finish the Pack 4 quiz, [management report](project.md), [short assessment](practice.md) and [garden workshops](garden.md) first. Reserve 50 uninterrupted minutes for each form, on separate study days.
 
 - [PCEP-A · Start or print Form A](pcep_a.html)
 - [PCEP-B · Start or print Form B](pcep_b.html)
@@ -16,7 +16,7 @@ Answer each item with one letter A–D unless it says **Select TWO**. For two ch
 
 ## Interpret the result
 
-One exact answer earns one point. Extra letters, missing choices and blanks receive zero. A score of 32 out of 35 clears the course target of 90% on one form. Record the reviewed percentage under PCEP with the exact form ID in the [Study Desk](../../dashboard/index.html#results). Pass three distinct timed forms at that level. Repeating a form still counts once. For every miss, explain the mistake, revisit the linked workshop and try a fresh case before the next form. The [85% essential skill rule](../../POLICIES.md) applies separately.
+One exact answer earns one point. Extra letters, missing choices and blanks receive zero. A score of 32 out of 35 clears the course target of 90% on one form. Write down the percentage and the form ID. Pass three distinct timed forms at that level. Repeating a form still counts once. For every miss, explain the mistake, revisit the linked workshop and try a fresh case before the next form. The [85% essential skill rule](../../POLICIES.md) applies separately.
 
 | Items | Focus | Workshop review | Official section weight |
 |---|---|---|---|

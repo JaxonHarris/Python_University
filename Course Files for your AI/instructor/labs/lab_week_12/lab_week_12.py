@@ -1,18 +1,14 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
-"""Catalog request audit · Sat Mar 13, 2027 before quiz
-Open-book, flexible 60–90 minutes. Submit lab_week_12.py as Pack 12 lab
-with test evidence in the answer spaces. Work only with these synthetic records.
+"""Catalog request audit · open-book, 60–90 min
+Put your test evidence in the answer spaces. Work only with these synthetic
+records.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_12/lab_week_12.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_12/check_lab_week_12.py
-#      It runs your copy and your tests and lists each part as done,
-#      fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and your tests and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import csv
 import unittest
@@ -96,7 +92,7 @@ class AuditTests(unittest.TestCase):
     # reports and a tie where the first raw occurrence is invalid.
     # Example: X,bad then Y,1 then X,1 should rank Y first.
     # Verify exact order, quoted name, rejection counts and input
-    # preservation. Run them with:  python3 lab_week_12.py -v
+    # preservation. Click Run tests to run them.
     def test_sample(self):
         before = SAMPLE.copy()
         result = audit(SAMPLE)

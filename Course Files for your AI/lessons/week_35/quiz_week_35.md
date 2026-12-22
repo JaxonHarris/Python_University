@@ -1,6 +1,11 @@
 # Pack 35 quiz · Service objectives
 
-Saturday Aug 28, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 35 quiz. Each question earns one point for the conclusion and one for the reason.
+**After the Pack 35 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 ### Q1. A request is rejected at the queue. Should the visitor indicator include it?
 

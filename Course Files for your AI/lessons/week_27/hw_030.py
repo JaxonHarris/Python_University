@@ -1,6 +1,5 @@
 """HW-030 · Batch checkpoint generator · 30 minutes, open-book
-Due Thu Apr 15, 2027 by 11:59 p.m. CT.
-Submit submissions/hw_030/hw_030.py with tests and trace notes in comments.
+Include tests, with trace notes in comments.
 Use fictional delivery sizes only. Assume nonnegative integers or None.
 """
 import unittest

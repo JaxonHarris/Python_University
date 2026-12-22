@@ -233,7 +233,7 @@ A worker updates `record["copies"]` outside `with guard:`, while every other wor
 
 The rule for the day: **the queue decides who gets each job; the lock protects the shared record. Lock the whole read, calculate and write, and stop on `Empty` only when no more jobs can arrive.**
 
-**Independent practice** Add a live producer thread that puts the deliveries 4, 1 and 6 on the queue, then puts one `None` stop marker per worker. Change `work` to use a blocking `get()` and to return when it receives `None`, still calling `task_done()` for every item. Test with two and three workers, and explain why `get_nowait` would have been wrong here.
+**Independent practice** Add a live producer thread that puts the deliveries 4, 1 and 6 on the queue, then puts one `None` stop marker per worker. Change `work` to use a blocking `get()` and to return when it receives `None`, still calling `task_done()` for every item. Test with two and three workers, and explain why `get_nowait` would have been wrong here. (The Python inside the dashboard cannot start threads. There, write the code and trace it by hand, line by line. If Python 3.12 is installed on your computer, you can also run it.)
 
 ## 6 · Exit ticket
 

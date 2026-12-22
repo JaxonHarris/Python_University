@@ -1,6 +1,11 @@
 # Pack 29 quiz · Concurrent work
 
-Saturday Jul 17, 2027 after the lab · 30 minutes, timed and closed-book. Start a timer. Work independently without notes, Python, internet or AI. Submit all ten answers together as the Pack 29 quiz. Each question earns one point for the conclusion and one for the reason.
+**After the Pack 29 lab · 10 questions · Timed · Closed-book**
+
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
 
 ### Q1. Why might threads improve throughput for blocking reads without speeding up a pure Python arithmetic loop on ordinary CPython 3.12?
 

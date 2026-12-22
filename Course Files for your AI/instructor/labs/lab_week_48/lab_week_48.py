@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 48 lab · Meridian trial briefing
-Saturday Nov 27, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_48.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 All figures are synthetic. Compare a four-week baseline and a trial
 using identical weekly volumes. Option tuples contain one-time setup,
@@ -9,16 +8,13 @@ weekly monitoring units and units per request. Assume nonnegative integers.
 Keep resource units separate from staff minutes.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_48/lab_week_48.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_48/check_lab_week_48.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 
@@ -74,7 +70,7 @@ class TrialTests(unittest.TestCase):
     # methods. Check both options, unequal volumes, empty and zero-
     # volume periods, each status, mixed margins, exact fit, empty
     # scenarios, precedence and preservation.
-    # Run them with:  python3 lab_week_48.py -v
+    # Click Run tests to run them.
     def test_totals(self):
         v = [80,120,90,110]
         self.assertEqual(total(v,(0,20,4)),1680)
@@ -102,7 +98,7 @@ class TrialTests(unittest.TestCase):
 # PART 4 · RESULTS AND BRIEFING (15–20 min)
 
 
-# ANSWER: run python3 lab_week_48.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 3   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

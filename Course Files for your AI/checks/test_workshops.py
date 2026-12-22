@@ -10,13 +10,13 @@ from checks.test_packs import reviewed, run
 from checks.private_material import needs_private_material
 
 PINS = {
-    'packages':'488b0b60ba58f3648bd1ea4ac5d20708628e0151fccafce0c813fbbf8e548359',
+    'packages':'effc991702487ca6d6b99062aef49ba5ed6d4d85576a55ff218a91aeb90e373c',
     'objects':'a0ab6a69377a238a385b313008933e60b5debe0d7d56d135f331a65d46962907',
     'text':'048360fb41078e74fb110128e2c0dcdbfd42e860dec5b0c8ad08ebb272acb845',
     'loops':'03cd4b7ff22882dd9cc59cbc81852abe8669da11979a2bd6da5b16afc953284f',
-    'matching':'ed467d7e1c8719d650a97ca4e234cf2d426d72d8c0edef86c1875d82608c5cd7',
+    'matching':'dce3e8ea285101ec5092ca0851becc0843f80ed8c62e5cd95c7c0e542a65c4d2',
     'functions':'bdd425b51988285ae38437643e159d84f66d16f31615aba7d27e210d87cf5ca6',
-    'streams':'061de5ea950f3e68d0ca084a00080c9d77385b33cc872b50031e6f6cc9675a6b',
+    'streams':'e26469798b9c0a5840b2fb9b2ab441d72e605e3f8e505c056cf0e4fe002fff78',
     'review':'a74322e09b7719603b388d7436b6ba18a24f57de106991c2b24e736268c4ff7f',
 }
 

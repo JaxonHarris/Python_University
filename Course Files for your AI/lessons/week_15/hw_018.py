@@ -1,6 +1,6 @@
 """HW-018 · Independent ticket rolls · 30 minutes, open-book
-Due Wed Feb 24, 2027 by 11:59 p.m. CT. Use synthetic item codes.
-Submit submissions/hw_018/hw_018.py with test results in comments.
+Use synthetic item codes.
+Write your test results in comments.
 """
 import unittest
 

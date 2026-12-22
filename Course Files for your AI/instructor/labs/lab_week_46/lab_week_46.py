@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 46 lab · Meridian review history
-Saturday Nov 13, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_46.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 
 All events are simulated and already in order. Each list describes one
 offered case. A request enters queued, then assign enters assigned.
@@ -12,16 +11,13 @@ corrected. Stop at the decision for this exercise. Explanation delivery
 is tracked separately outside this model. No contacts or real records.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_46/lab_week_46.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 4 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 4 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_46/check_lab_week_46.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import unittest
 from copy import deepcopy
@@ -76,7 +72,7 @@ class HistoryTests(unittest.TestCase):
     # methods. Test both lead decisions, ordinary decisions, pending
     # cases, repeated and out-of-order events, unaccepted offers, empty
     # input, no decisions and preservation.
-    # Run them with:  python3 lab_week_46.py -v
+    # Click Run tests to run them.
     def test_paths(self):
         base = ["request","assign"]
         for event, label in [("confirm","confirmed"),("correct","corrected")]:
@@ -109,7 +105,7 @@ class HistoryTests(unittest.TestCase):
 # PART 4 · RESULTS AND NOTE (10–15 min)
 
 
-# ANSWER: run python3 lab_week_46.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 3   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

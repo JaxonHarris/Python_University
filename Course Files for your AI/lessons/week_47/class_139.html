@@ -53,7 +53,7 @@
   <p class="meta">Python University · Pack 47 · Lesson 139 · <span class="badge">30 min</span> <span class="badge">class 1 of 3</span></p>
   <h1>Lesson 139: Define the governed system</h1>
   <p><a href="README.md">Pack readings and assignments</a> · <a href="lesson_139_printable.html">Print lesson</a> · <a href="../../dashboard/index.html">Study desk</a></p>
-  <p>Thu Jul 8, 2027, 8:30–9:00 p.m. CT. Prerequisites: Lesson 138 (correction fractions and their denominators), Lesson 095 (frozen data classes and equality) and Lesson 015 (sets and membership). <strong>Open-book. Predict first and trace each example.</strong></p>
+  <p><span class="when" id="lessonDate">Thu Jul 8, 2027, 8:30–9:00 p.m. CT</span>. Prerequisites: Lesson 138 (correction fractions and their denominators), Lesson 095 (frozen data classes and equality) and Lesson 015 (sets and membership). <strong>Open-book. Predict first and trace each example.</strong></p>
   <p><strong>What you'll be able to do after this lesson</strong></p>
   <ul>
     <li>Describe an AI service by its purpose, affected people, permitted actions and exclusions before you describe its model.</li>
@@ -227,7 +227,7 @@ print(tested["review"] == proposed["review"])</textarea>
   </div>
   <h2>7 · Before next class</h2>
   <p><strong>Reading</strong> (free, official, about 10 minutes): <a href="https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass"><code>dataclasses.dataclass</code></a> in the Python 3.12 library reference. Find what the <code>eq</code> and <code>frozen</code> parameters do, and how the generated <code>__eq__</code> compares two instances. Pairs with Sections 2 and 4.</p>
-  <p><strong>Coming up:</strong> HW-050, risk coverage, is due <strong>Tue Jul 13, 11:59 p.m. CT</strong>. On Fri Jul 9, continue with <a href="class_140.html">Lesson 140: connect risks to controls</a>.</p>
+  <p><strong>Coming up:</strong> HW-050, risk coverage, is due <strong><span class="when" data-date="HW-050">Tue Jul 13, 11:59 p.m. CT</span></strong>. On <span class="when" data-date="L140">Fri Jul 9</span>, continue with <a href="class_140.html">Lesson 140: connect risks to controls</a>.</p>
   <p class="meta">Further reading · <a href="https://docs.python.org/3.12/library/dataclasses.html#dataclasses.dataclass">Python 3.12 · Data classes</a></p>
 </div>
 
@@ -498,21 +498,29 @@ function start(){
 /* Inside "Python University Dashboard.html" the page sits in a frame (see
    frame_bridge.js, inlined just before this script). The dashboard has its own
    navigation, so the bar is left out. Code examples run in the dashboard's
-   offline Python, and the dashboard saves the exit ticket and the progress. */
+   offline Python. The dashboard saves the exit ticket, the practice code and
+   the progress, and fills in the student's own dates. */
 function embedded(){
   const frame=window.PU_FRAME, send=m=>frame.send(Object.assign({lesson:D.id},m));
   const css=document.createElement('style');
-  css.textContent='.saveCode,a[href*="_printable"],.pu-hide-in-dashboard{display:none!important}.pu-run{margin-left:8px}.pu-finish{border:2px solid #2f6b5c;margin-top:28px}.pu-finish h2{margin:0 0 6px;border:0;padding:0}.pu-finish p{margin:0 0 14px;font-family:system-ui,sans-serif;font-size:.95rem}.pu-finish .btn{margin:0 8px 8px 0}.pu-finish .pu-undo{background:none;border:0;color:#42504c;text-decoration:underline;padding:8px 4px;font:14px system-ui,sans-serif;cursor:pointer}';
+  css.textContent='.saveCode,a[href*="_printable"],.pu-hide-in-dashboard{display:none!important}.pu-run{margin-left:8px}.pu-practice .pu-run{margin-left:0}.pu-finish{border:2px solid #2f6b5c;margin-top:28px}.pu-finish h2{margin:0 0 6px;border:0;padding:0}.pu-finish p{margin:0 0 14px;font-family:system-ui,sans-serif;font-size:.95rem}.pu-finish .btn{margin:0 8px 8px 0}.pu-finish .pu-undo,.pu-more{background:none;border:0;color:#42504c;text-decoration:underline;padding:8px 4px;font:14px system-ui,sans-serif;cursor:pointer}.pu-practice b{font-family:system-ui,sans-serif}.pu-practice textarea{width:100%;font:1rem/1.45 monospace;padding:10px;margin-top:8px;border:1px solid var(--line);border-radius:8px}.pu-practice pre{background:#0d1117;margin-bottom:0}';
   document.head.append(css);
+  // The dashboard already shows links to the pack guide, printing and the study desk.
+  const links=document.querySelector('.wrap > p > a[href*="_printable"]');
+  if(links)links.parentNode.classList.add('pu-hide-in-dashboard');
   for(const p of document.querySelectorAll('.wrap > p'))if(p.textContent.startsWith('Show example output reveals'))
     p.innerHTML='<b>Show example output</b> shows the checked result of the original code. To try your own changes, edit the code and click <b>▶ Run in Python</b>. When you reach the bottom, write your exit ticket and click <b>Finish lesson</b>: your answer saves in your course folder and your progress updates.';
   const boxes=[...document.querySelectorAll('[id^="runbox"]')];
+  const practice=practiceBox(send);
+  if(practice)boxes.push(practice);
   boxes.forEach((box,i)=>{
     const editor=box.querySelector('textarea'),out=box.querySelector('pre');
     if(!editor||!out)return;
     const b=document.createElement('button');
     b.type='button';b.className='btn pu-run';b.textContent='▶ Run in Python';
     b.onclick=()=>{out.textContent='Running…';send({type:'run',box:i,code:editor.value});};
+    keepIndent(editor);
+    if(box===practice){editor.after(b);return;}
     const trace=box.querySelector('.trace');
     (trace&&trace.parentNode?trace.parentNode.insertBefore(b,trace.nextSibling):box.append(b));
     const changed=()=>{out.textContent='You changed this example. Click ▶ Run in Python to see what your version prints.';};
@@ -522,7 +530,12 @@ function embedded(){
   const lesson=lessonEnd(frame,send);
   frame.onMessage(m=>{
     if(m.type==='glossary')return glossary(m.terms||[]);
-    if(m.type==='lesson')return lesson(m);
+    if(m.type==='lesson'){
+      for(const w of document.querySelectorAll('.when')){const day=w.id==='lessonDate'?m.day:(m.dates||{})[w.dataset.date];if(day)w.textContent=day;}
+      const code=practice&&practice.querySelector('textarea');
+      if(code&&m.code&&!code.value.trim())code.value=m.code;
+      return lesson(m);
+    }
     if(m.type!=='ran')return;
     const box=boxes[m.box],out=box&&box.querySelector('pre');
     if(out)out.textContent=m.text;
@@ -531,9 +544,38 @@ function embedded(){
   });
   send({type:'ready',title:document.title});
 }
+/* A box under "Independent practice" to write and run that code. */
+function practiceBox(send){
+  const task=[...document.querySelectorAll('.wrap > p')].find(p=>p.textContent.startsWith('Independent practice'));
+  // Some lessons use an example that is already on the page.
+  if(!task||/program above/.test(task.textContent)||/^runbox/.test((task.nextElementSibling||{}).id||''))return null;
+  const box=document.createElement('div');
+  box.className='card pu-practice';
+  box.innerHTML='<label for="practice"><b>Your practice code</b></label><textarea id="practice" rows="8" spellcheck="false" autocapitalize="off" placeholder="# Write your code here, then click ▶ Run in Python."></textarea>'+
+    ' <button type="button" class="pu-more">More files or arguments? Open the practice pad</button><pre role="status">Your output appears here.</pre>';
+  task.after(box);
+  const editor=box.querySelector('textarea');
+  let timer=null;
+  const save=()=>{clearTimeout(timer);if(timer){timer=null;send({type:'code',text:editor.value});}};
+  editor.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(save,500);});
+  editor.addEventListener('blur',save);
+  box.querySelector('.pu-more').onclick=()=>send({type:'pad'});
+  return box;
+}
+/* Enter keeps the indentation and adds a level after a colon. Tab adds 4 spaces; Shift+Tab leaves the box. */
+function keepIndent(editor){
+  editor.addEventListener('keydown',e=>{
+    const at=editor.selectionStart,line=editor.value.slice(editor.value.lastIndexOf('\n',at-1)+1,at);
+    const text=e.key==='Tab'&&!e.shiftKey?'    ':e.key==='Enter'&&!e.ctrlKey&&!e.metaKey?'\n'+line.match(/^\s*/)[0]+(/:\s*$/.test(line)?'    ':''):'';
+    if(!text||text==='\n')return;
+    e.preventDefault();
+    editor.setRangeText(text,at,editor.selectionEnd,'end');
+    editor.dispatchEvent(new Event('input'));
+  });
+}
 /* The exit ticket and the "Finish lesson" card at the bottom of the page.
    Returns a function that takes the dashboard's record of this lesson:
-   {done, count, total, exit, note, next:[{id,label}]}. */
+   {done, count, total, exit, note, undo, next:[{id,label}]}. */
 function lessonEnd(frame,send){
   const exit=document.getElementById('exit'),save=document.getElementById('saveExit');
   const name='Lesson '+Number(D.id.replace(/\D/g,''));

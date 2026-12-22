@@ -2,7 +2,7 @@
 
 **0–4 min · Recall.** How many checks would you write with if statements to validate the action, field count and quantity of a request? Today you will classify a structured request and reason about the first case selected.
 
-**Version check.** This demonstration requires Python 3.10 or later. If your interpreter is older, use the paper trace below. An older parser can reject the entire file with SyntaxError before any statement runs.
+**Version check.** Structural matching needs Python 3.10 or later. The dashboard's Python is newer. An older parser rejects the entire file with SyntaxError before any statement runs.
 
 **4–10 min · Separate structure from policy.** A match statement evaluates its subject and considers cases from the top. A literal checks a value. A capture name binds part of the subject. An optional guard runs after the pattern matches. When a guard fails, Python considers later cases. Only the first successful suite runs. The wildcard `_` accepts anything without storing a value.
 

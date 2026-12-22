@@ -7,11 +7,14 @@ every worked lab passes its checker inside the browser, that every homework key
 passes its own hidden checks while the blank starter does not (except refactor
 tasks whose starter already behaves correctly), that every quiz sample answer is
 accepted, that every assignment can be submitted, that every link opens a
-dashboard screen, that finishing a lesson saves without downloads, that a program
-which writes a file leaves the code in place, and that the schedule dates every
-item in order for several setups.
+dashboard screen, that the course opens one step at a time, that finishing a lesson
+saves without downloads, that a program which writes a file leaves the code in
+place, that an unedited starter is not kept as work, that hints open one level at a
+time, that guides show the student's own dates and open their examples, and that
+simulated students (schedule_students.js) get sensible dates all the way through.
 """
 from pathlib import Path
+import json
 import re
 import sys
 from html import unescape
@@ -30,20 +33,25 @@ def frame_pages():
             if not re.search(r"quiz_week|printable", path.name) and "src" not in path.parts]
 
 
-def student(browser):
-    """A page for someone who has set up the course and done nothing yet."""
+def student(browser, done=()):
+    """A page for someone who has set up the course and finished only the lessons in `done`.
+
+    Right after a reload Chromium can start with an empty localStorage, so this start can be written
+    again. Its old `saved` time lets the dashboard's second copy (IndexedDB) win, as it does for a student."""
     page = browser.new_page(offline=True)
     page.add_init_script("""if (window.top === window && !localStorage.getItem('pythonUniversity.dashboard.v1'))
-        localStorage.setItem('pythonUniversity.dashboard.v1', JSON.stringify({version: 1, welcomed: true, saved: '2027-01-04T00:00:00.000Z',
-            setup: {start: '2027-01-04', studyDays: [1, 2, 3, 4, 5], perDay: 1, labDays: [6], labsPerDay: 2, holidays: 'us', customHolidays: [],
-                    breaks: [], latePolicy: false, gradeMode: 'self', replans: [], lockedDue: {}, pausedFrom: null, classTime: ''}}))""")
+        localStorage.setItem('pythonUniversity.dashboard.v1', JSON.stringify({version: 1, welcomed: true, saved: '2026-01-01T00:00:00.000Z',
+            done: %s, setup: {start: '2027-01-04', studyDays: [1, 2, 3, 4, 5], perDay: 1, labDays: [6], labsPerDay: 2, holidays: 'us',
+                    customHolidays: [], breaks: [], latePolicy: false, gradeMode: 'self', lockedDue: {}, pausedFrom: null, classTime: ''}}));
+        if (window.top === window) addEventListener('DOMContentLoaded', () => { if (window.PU) PU.clock = () => '2027-01-04'; });
+        """ % json.dumps({lesson: "2027-01-04T18:00:00.000Z" for lesson in done}))
     return page
 
 
 def created_files(browser):
     """A program that writes a file: the file opens as a tab and the student's code stays."""
     failures = []
-    page = student(browser)
+    page = student(browser, ["L000", "L001"])
     page.goto(URL + "#item/HW-001")
     code = 'with open("notes.txt", "w") as out:\n    out.write("kept")\nprint("done")\n'
     page.locator("#ed textarea").fill(code)
@@ -52,6 +60,12 @@ def created_files(browser):
     files = page.evaluate("PU.store.get().drafts['HW-001'].files")
     if files != {"hw_001.py": code, "notes.txt": "kept"} or page.locator("#ed textarea").input_value() != code:
         failures.append("running a program that writes a file changes the student's files: %r" % files)
+    page.locator("#ed [data-f='notes.txt']").click()
+    page.locator("#ed [data-del]").click()
+    page.locator(".modal button", has_text="Delete").click()
+    page.wait_for_function("!('notes.txt' in PU.store.get().drafts['HW-001'].files)")
+    if page.locator("#ed textarea").input_value() != code or page.locator("#ed [data-del]").count():
+        failures.append("the homework file itself can be deleted, or is gone after deleting another file")
     page.close()
     return failures
 
@@ -59,7 +73,7 @@ def created_files(browser):
 def lesson_end(browser):
     """The exit ticket and "Finish lesson": progress updates and nothing is downloaded."""
     failures, downloads = [], []
-    page = student(browser)
+    page = student(browser, ["L000"])
     page.on("download", lambda d: downloads.append(d.suggested_filename))
     page.goto(URL + "#item/L001")
     lesson = page.frame_locator("iframe.frame")
@@ -79,6 +93,107 @@ def lesson_end(browser):
         failures.append("the exit ticket is gone after a reload")
     if downloads:
         failures.append("downloaded instead of saving: %s" % downloads)
+    page.close()
+    return failures
+
+
+def one_at_a_time(browser):
+    """Lessons and homework open in order, and each step leads to the next one."""
+    failures = []
+    page = student(browser)
+    page.goto(URL + "#item/L002")
+    for item in ["L002", "L001", "HW-001", "LAB-01", "QUIZ-01", "S1-M1", "FINAL"]:
+        page.goto(URL + "#item/" + item)
+        page.locator("#locked").wait_for()
+        if page.locator("iframe.frame, #ed, #start").count():
+            failures.append(item + " can be opened before the steps it needs")
+    page.goto(URL + "#item/L003")
+    page.locator("#locked a.btn", has_text="L000").last.click()
+    lesson = page.frame_locator("iframe.frame")
+    for number in ["L000", "L001"]:
+        page.locator("#lessonHead h1", has_text=number).wait_for()
+        page.locator("#lessonDone button").click()
+        lesson.locator(".pu-finish .btn, .pu-finish a", has_text="Next").first.click()
+    page.locator("#ed textarea").wait_for()
+    if not page.url.endswith("#item/HW-001"):
+        failures.append("Lesson 001 does not lead to its homework: " + page.url)
+    if page.evaluate("PU.schedule.isOpen('L002')"):
+        failures.append("Lesson 002 opens before the homework of Lesson 001 is submitted")
+    page.locator("#submit").click()
+    page.locator(".modal button", has_text="Submit").click()
+    page.locator(".workhead a.btn", has_text="L002").click(timeout=120000)
+    lesson.locator("#exit").wait_for()
+    # The lesson shows the student's date for it, not the date in the course calendar.
+    shown = lesson.locator(".when").first.inner_text()
+    if shown != page.evaluate("PU.dates.fmt(PU.dueOf('L002'))"):
+        failures.append("Lesson 002 shows " + shown)
+    page.close()
+    return failures
+
+
+def guides(browser):
+    """A pack guide lists the student's dates, and a guide's example opens in the practice pad."""
+    failures = []
+    page = student(browser, ["L000"])
+    page.goto(URL + "#doc/lessons/week_01/README.md")
+    rows = page.locator("#guideDates li").count()
+    if rows != 8:
+        failures.append("the Pack 1 guide lists %d dates, not 8" % rows)
+    page.goto(URL + "#doc/lessons/stage_01/syntax.md")
+    code = page.locator("#docBody pre[data-lang=python]").first.inner_text().rstrip()
+    page.locator("#docBody button.try").first.click()
+    if page.locator("#pad #ed textarea").input_value().rstrip() != code:
+        failures.append("Try this code does not open the example")
+    page.goto(URL + "#doc/lessons/stage_01/exam.md")
+    page.locator("#docBody h1").wait_for()
+    if page.locator("#docBody button.try").count():
+        failures.append("a closed-book page offers to run its code")
+    page.close()
+    return failures
+
+
+def starters(browser):
+    """Opening a starter saves nothing. A copy of an old starter gives way to the new one, and edited work stays."""
+    failures = []
+    page = student(browser, ["L000", "L001"])
+    page.goto(URL + "#item/HW-001")
+    page.locator("#ed textarea").wait_for()
+    page.goto(URL + "#today")
+    page.wait_for_function("!document.querySelector('#ed')")
+    if page.evaluate("'HW-001' in PU.store.get().drafts"):
+        failures.append("looking at a homework saves it as started work")
+    now = (ROOT / "lessons/week_01/hw_002.py").read_text(encoding="utf-8")
+    old = now.replace("# Complete each TODO with expressions using the supplied variables.\n# Predict each output first, then run the file and compare.\n",
+                      "# Due Tue Dec 22, 2026 by 11:59 p.m. CT, after L003.\n# Work in a copy. Complete each TODO with expressions using the supplied\n"
+                      "# variables. Predict each output first, then run the file and compare.\n")
+    old = old.replace("top to bottom, then submit it.", "top to bottom. Submit your copy\n# as submissions/hw_002/hw_002.py. Keep this starter unchanged.")
+    for text, kept in [(old, False), (old + "print(1)\n", True)]:
+        page.evaluate("text => { PU.store.get().drafts['HW-002'] = {files: {'hw_002.py': text}}; PU.store.save('test'); }", text)
+        page.reload()
+        page.wait_for_function("window.PU && PU.store && PU.store.get().setup")
+        if page.evaluate("'HW-002' in PU.store.get().drafts") != kept:
+            failures.append("an edited copy of an old starter is lost" if kept else "an old starter that nobody edited stays")
+    page.close()
+    return failures
+
+
+def hints(browser):
+    """Hints open one level at a time and are still open after a reload."""
+    failures = []
+    page = student(browser, ["L000", "L001"])
+    page.goto(URL + "#item/HW-001")
+    page.locator("#hints summary").click()
+    exercise = page.locator("#hints .hintset").first
+    for level in (1, 2, 3):
+        exercise.locator("[data-hint]", has_text="Show hint %d of 3" % level).click()
+        if exercise.locator(".hint").count() != level:
+            failures.append("hint %d does not open by itself" % level)
+    if exercise.locator("[data-hint]").count() or page.locator("#hints .hint").count() != 3:
+        failures.append("the hints of one exercise do not stop at three")
+    page.reload()
+    page.locator("#hints summary").click()
+    if page.locator("#hints .hint").count() != 3:
+        failures.append("opened hints are gone after a reload")
     page.close()
     return failures
 
@@ -150,17 +265,18 @@ def main():
         }""")
         failures += ["quiz sample rejected: " + b for b in quiz]
 
-        # The schedule dates every item, keeps dependencies in order and finishes.
-        sched = page.evaluate("""() => {
+        # The plan dates every item, keeps dependencies in order and avoids days off.
+        failures += page.evaluate("""() => {
             const bad = [];
             const base = PU.schedule.defaultSetup('2027-01-04');
-            const cases = [{}, {perDay: 3}, {labDays: []}, {studyDays: [0, 6], labDays: []}, {holidays: 'none'},
+            const cases = [{}, {perDay: 3}, {labDays: []}, {studyDays: [0, 6], labDays: []}, {holidays: 'none'}, {startPack: 22},
                            {breaks: [{name: 'Trip', from: '2027-03-01', to: '2027-03-21'}]}, {replans: [{slot: 10, date: '2027-03-01'}]}];
             for (const c of cases) {
                 const r = PU.schedule.build(Object.assign({}, base, c));
                 for (const it of PU.items) {
                     const e = r.items[it.id];
-                    if (!e) { bad.push(JSON.stringify(c) + ' undated ' + it.id); continue; }
+                    if (!e !== it.pack < (c.startPack || 1)) { bad.push(JSON.stringify(c) + ' undated ' + it.id); continue; }
+                    if (!e) continue;
                     const dep = it.after && r.items[it.after];
                     if (dep && e.due < dep.due) bad.push(JSON.stringify(c) + ' order ' + it.id);
                     if (PU.dates.offDay(Object.assign({}, base, c), e.due)) bad.push(JSON.stringify(c) + ' on a day off ' + it.id);
@@ -168,7 +284,8 @@ def main():
             }
             return bad.slice(0, 20);
         }""")
-        failures += sched
+        # Simulated students go through the whole course.
+        failures += page.evaluate((ROOT / "checks/schedule_students.js").read_text(encoding="utf-8"))
 
         # Every guide the dashboard links to (course guide, pack guides, practice guides,
         # project briefs) opens with its text, not "not in this copy of the course".
@@ -232,7 +349,8 @@ def main():
         failures += ["page error: " + e for e in errors]
         page.close()
         failures += lesson_end(browser)
-        failures += created_files(browser)
+        failures += created_files(browser) + one_at_a_time(browser) + guides(browser)
+        failures += starters(browser) + hints(browser)
         browser.close()
     for f in failures:
         print("FAIL", f)

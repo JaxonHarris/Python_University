@@ -73,8 +73,8 @@ EXAMPLES={
     88: ('e07e14dff5fc85f8487f6e3709f6a98ef815c2c6b09837a9ca115ef4b2d0bad7',["200 OK Content-Type\nb'open'\n200 b'open'"]),
     89: ('b2f5976823505c9a61f07223eb981f40f21726bbbc0b28f28cc2e280b9ad907d',["['R1', 'R2'] outside\nR3 outside"]),
     90: ('2e40cd1d0ae1f77445d602983f1385be7ab04c70fc3c5d462ff1f80d0502c356',["2 5 10\n0"]),
-    85: ('0ca767d9fb49179f94719a44dae6e6cc76e73efe8a516ab87145905aacfa2403',["3 10"]),
-    86: ('c39e22b45715bae67f24abdcb615e73a5a7fa8ffd9f68dd1ed43f45c20e06f7e',["Bay 7 11\nFalse"]),
+    85: ('ec3d64c7bed5b113f6e3fa203abba5cdbc92bdf4a375514d5a7aa08226964df0',["3 10"]),
+    86: ('5b9996283839d823b06dc98ce70926ad6c01d2814f8c4df2f27bf05e0f4097d0',["Bay 7 11\nFalse"]),
     87: ('f2c41165c7387789c82e665d3943b9bac13715e609db95be66f93342a511d9e8',["['west', 'east', 'west']"]),
     82: ('843386c4236090ebc4ba5bcfac68f8d0b3523d0cce3c2cb657e023c1637d82dd',["[(\"O'Hill\", 0)]"]),
     83: ('824d9f1b997e64c3bc08dbfc324d49d9e379334a5a06a53ad8a19d39412da6fc',["True\nFalse\nwrong size"]),
@@ -286,7 +286,7 @@ assert below_target(totals,7)=={"B":7}
             self.assertEqual(run(code),'')
 
     def test_search(self):
-        source=reviewed(ROOT/'instructor/keys/week_07_keys.md','61126d8cab5cdb72057ac569630dd14fa863b8ba845145e939a5b8c69cfc7e14')[0]
+        source='\n'.join(reviewed(ROOT/'instructor/keys/week_07_keys.md','7a6a0ff99987391282327687e45a843ee53fa1ee33dfbe209df554efae93d0ca')[:2])
         code=source+'''
 for n in range(65):
     ids=list(range(0,n*2,2))
@@ -675,7 +675,7 @@ assert batch(Partner(),[False,-1,"0",0,0])==(["Partner 0","Partner 0"],3)
 
     def test_spawned_subtotal(self):
         code, = reviewed(ROOT/'lessons/week_29/README.md',
-                         'f79165a6d9d040388c8bffca66a6bce2afe572c0078663d8bc2d0906ec9abd2a')
+                         '2b92ccffe020307320e82daa1aa95a597494b971af9acd7c83414bdc6ca33075')
         with TemporaryDirectory(dir=ROOT) as folder:
             script = ROOT / folder / "branch_worker.py"
             script.write_text(code)

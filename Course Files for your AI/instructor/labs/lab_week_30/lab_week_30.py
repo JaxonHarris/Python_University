@@ -1,7 +1,6 @@
 # INSTRUCTOR COPY · completed lab with model answers. Keep it private.
 """Pack 30 lab · Meridian request context
-Saturday Jul 24, 2027 before quiz · Flexible 60–90 minutes, open-book
-Submit lab_week_30.py with tests, results and a decision note in comments.
+Flexible 60–90 minutes, open-book
 Only use synthetic events in memory. No external services or servers.
 
 The test harness supplies trusted HTTP scopes with request_id set to
@@ -10,16 +9,13 @@ This simplified app accepts HTTP only and sends a single start event
 with optional headers followed by one body. No real client IDs.
 """
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_30/lab_week_30.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 3 in order. Every place you type is marked TODO:
+#   1. Do Parts 1 to 3 in order. Every place you type is marked TODO:
 #      TODO YOUR CODE for functions and tests, TODO ANSWER for the
 #      answer spaces near the end. Answers are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_30/check_lab_week_30.py
-#      It runs hidden checks on your functions, runs your own tests and
-#      lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs hidden checks
+#      on your functions, runs your own tests and lists each part as
+#      done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 import asyncio
 from contextvars import ContextVar
@@ -80,7 +76,7 @@ class ContextTests(unittest.IsolatedAsyncioTestCase):
     # b"R1". Run two calls together using asyncio.gather. Also test
     # prior context restoration after success and failure, duplicate old
     # IDs, missing headers and unchanged input data.
-    # Run them with:  python3 lab_week_30.py -v
+    # Click Run tests to run them.
     async def capture(self, code, app=status):
         seen = []
         scope = {"type": "http", "request_id": code}
@@ -145,7 +141,7 @@ class ContextTests(unittest.IsolatedAsyncioTestCase):
 # PART 3 · TRACING AND LOGGING (15 min)
 
 
-# ANSWER: run python3 lab_week_30.py -v and record what you saw.
+# ANSWER: click Run tests and record what you saw.
 TESTS_RUN = 5   # the number in "Ran N tests"
 
 # ANSWER: fill in each space below.

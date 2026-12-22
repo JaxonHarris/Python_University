@@ -1,11 +1,13 @@
 # Pack 8 quiz · Sorting and recursion
 
-**Saturday, Feb 13, 2027 after the lab · 30 minutes · Closed-book**
+**After the Pack 8 lab · 10 questions · Timed · Closed-book**
 
-Use a blank sheet or `quiz_week_08_answers.md`. Close notes and the trace
-page. No interpreter, internet or AI. Start a timer and answer independently.
-Each item awards one point for the result and one for reasoning. Snippets
-start fresh unless a question explicitly refers back to an earlier one.
+This is the paper copy, to read or print once you have taken the quiz. Take the quiz
+itself in the dashboard: it runs the timer, checks your answers and records your score.
+You get one try. Use no notes, lessons, Python, internet or AI. Each question earns one
+point for the answer and one for the reason.
+
+Snippets start fresh unless a question explicitly refers back to an earlier one.
 
 ### Q1. Preserve a list
 

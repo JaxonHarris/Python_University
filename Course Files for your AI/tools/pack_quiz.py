@@ -2,10 +2,10 @@
 
 Each question earns two points: one for its results, checked in the browser
 when the quiz locks, and one for its explanation, which the student marks
-against the model answer. Nothing is sent anywhere; the student saves a
-Markdown answer file and submits it for review.
+against the model answer. Nothing is sent anywhere; the student can save a
+Markdown answer file. The dashboard has its own copy of each quiz, and that
+one counts toward the grade.
 """
-from datetime import date
 from html import escape
 import json
 import re
@@ -13,10 +13,10 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .course_calendar import read_schedule, ROOT
+    from .course_calendar import ROOT
     from .study_lesson import rich, DEEP_STYLE
 else:
-    from course_calendar import read_schedule, ROOT
+    from course_calendar import ROOT
     from study_lesson import rich, DEEP_STYLE
 
 QUIZ_STYLE = """
@@ -207,9 +207,6 @@ def validate(spec):
 def render(spec):
     validate(spec)
     pack = spec['pack']
-    rows = {r['id']: r for r in read_schedule()}
-    day = date.fromisoformat(rows[f'quiz-Week-{pack}']['date'])
-    when = day.strftime('%A, %b ') + str(day.day) + day.strftime(', %Y')
     group_of = {q: g for g, qs in spec['groups'].items() for q in qs}
     data, html = [], []
     for section in spec['sections']:
@@ -251,12 +248,12 @@ def render(spec):
   <p class="meta">Python University · Pack {pack} · Quiz · <span class="badge">{minutes} min</span> <span class="badge">closed-book</span></p>
   <h1>Pack {pack} Quiz: {escape(spec["title"])}</h1>
   <p><a href="README.md">Pack readings and assignments</a> · <a href="quiz_week_{pack:02}.md">Paper copy</a> · <a href="../../dashboard/index.html">Study desk</a></p>
-  <p>{when}, after the Pack {pack} lab. {n} questions · {minutes} minutes · timed · closed-book.</p>
+  <p>Take it after the Pack {pack} lab. {n} questions · {minutes} minutes · timed · closed-book.</p>
   <ul>
     <li>Close your notes, lesson files, lab and other tabs. Use no internet, AI or Python interpreter. Scratch paper is fine.</li>
     <li>The questions appear when you start. The {minutes}-minute timer keeps running if you switch tabs, and your answers lock when it ends.</li>
     <li>Result fields are checked automatically when you finish. Explanations earn a point you mark yourself against the model answer. Be honest; the point is to find what to review.</li>
-    <li>Keep this page open. Reloading or closing it loses your answers. Nothing is sent anywhere. After you finish, save your answer file and submit it as <code>submissions/quiz_week_{pack:02}_answers.md</code>.</li>
+    <li>Keep this page open. Reloading or closing it loses your answers. Nothing is sent anywhere. The quiz that counts toward your grade is the one in the dashboard.</li>
   </ul>
 {''.join('  <p>'+rich(n)+'</p>'+chr(10) for n in spec.get('notes', []))}{'  <pre>'+escape(spec['setup'], quote=False)+'</pre>'+chr(10) if spec.get('setup') else ''}  <noscript><div class="nojs">JavaScript is off, so this page can't time or check the quiz. Use the <a href="quiz_week_{pack:02}.md">paper copy</a> with a separate timer.</div></noscript>
   <div id="bar">

@@ -2,7 +2,7 @@
 
 The library director has one decision to make. Should Meridian keep its public FAQ menu, authorize a tightly bounded pilot of candidate C, or defer a change while the team collects evidence? Prepare a governance framework the library could use again when the next version arrives. Defend your recommendation with reproducible Python analysis and a briefing for nontechnical executives.
 
-**Individual, open-book portfolio assessment · 100 points.** Begin after [Pack 49](../week_49/README.md), including its lab and quiz, and the earlier Stage 5 work. Allow eight flexible 45–60 minute blocks on nonholiday weekdays or Saturdays. No separate deadline. This is the Stage 5 project and counts once in the capstone category. Use CPython 3.12 and its standard library offline. Everything here is fictional. Do not train a model, contact anyone, collect real queries or change any live system.
+**Individual, open-book portfolio assessment · 100 points.** Begin after [Pack 49](../week_49/README.md), including its lab and quiz, and the earlier Stage 5 work. Allow eight blocks of 45–60 minutes. This is the Stage 5 project and counts once in the capstone category. Use only the standard library. Everything here is fictional. Do not train a model, contact anyone, collect real queries or change any live system.
 
 ## The decision file
 
@@ -10,7 +10,7 @@ The existing menu uses fixed rules. The proposed classifier would choose hours (
 
 The supplied observations are invented for a tabletop exercise. They do not establish the performance of an actual AI system. Assume the menu and candidate each receive the same 16 cases in one planning block. Each reference label was assigned independently. A reference DESK means no automatic page is appropriate. All timings measure arrival to route display, including the display of a desk option.
 
-Copy [governance.py](governance.py) and [test_governance.py](test_governance.py) into a fresh practice folder. Keep the fixture constants, four public tests, signatures and demonstration entry point. Write your predictions before running your implementation. The unfinished functions intentionally raise NotImplementedError.
+`governance.py` and `test_governance.py` are open as tabs. Keep the fixture constants, four public tests, signatures and demonstration entry point. Write your predictions before running your implementation. The unfinished functions intentionally raise NotImplementedError.
 
 | Evidence | Scope | Owner |
 |---|---|---|
@@ -23,7 +23,7 @@ The privacy owner checks export fields. The content owner checks notice scope an
 
 ## Blocks 1–2 · Map the service and its risks
 
-Create `framework.md`. Start with the decision, scope, users, excluded actions and an inventory of components, versions, owners and fallback dependencies. Draw a text diagram from selection through routing, retrieval, display, review and reporting. Include the current menu and a path for asking for help when the candidate is unavailable.
+Click **＋ file** and create `framework.md`. Start with the decision, scope, users, excluded actions and an inventory of components, versions, owners and fallback dependencies. Draw a text diagram from selection through routing, retrieval, display, review and reporting. Include the current menu and a path for asking for help when the candidate is unavailable.
 
 Add a field inventory for at least three destinations including a diagnostic copy. Give each field a purpose, audience, retention trigger and review interval. State how to check for unwanted fields and how to verify a restored copy before reuse. Distinguish an unchecked copy from one checked with no matches. Use internal design choices and label assumptions. No legal conclusions are required.
 
@@ -65,16 +65,11 @@ Any blocker gives `stop`. Otherwise any gap gives `hold`. Otherwise return `revi
 
 ## Block 5 · Make the evidence reproducible
 
-Run the following from your own practice folder using Python 3.12.
+Click **Run tests** to run the unit tests. To run the demonstration, open the `governance.py` tab and click **Run**.
 
-```text
-python3 -B -m unittest -v test_governance
-python3 -B governance.py
-```
+Add at least eight independent test methods beyond the four supplied. Cover reordered and substituted IDs, invalid durations, all referrals, the unsafe subset, exact latency and coverage boundaries, stale evidence, simultaneous findings and unchanged inputs. Include a case that reaches human review. Intentionally introduce a small fault, show which test detects it and restore the correct version. Copy your working code into a second file first, so you can put it back.
 
-Add at least eight independent test methods beyond the four supplied. Cover reordered and substituted IDs, invalid durations, all referrals, the unsafe subset, exact latency and coverage boundaries, stale evidence, simultaneous findings and unchanged inputs. Include a case that reaches human review. Intentionally introduce a small fault in a disposable copy of your code, show which test detects it and restore the correct version.
-
-Write `evidence.md` with reproduction commands, interpreter version, predictions, observed counts, hand checks, test outcomes, both weight and staffing comparisons and a reasoned interpretation. Link each numerical claim to a fixture or calculation. Distinguish a test fixture, an assumption and a measured result from your own code. Record sources, assistance and an independent check of an assisted suggestion.
+Write `evidence.md` with reproduction steps, the Python version, predictions, observed counts, hand checks, test outcomes, both weight and staffing comparisons and a reasoned interpretation. Link each numerical claim to a fixture or calculation. Distinguish a test fixture, an assumption and a measured result from your own code. Record sources, assistance and an independent check of an assisted suggestion.
 
 ## Block 6 · Design operation and recovery
 
@@ -90,7 +85,7 @@ Prepare `briefing.md` as four short slides with speaker notes or a four-section 
 
 ## Submit and assess
 
-Submit the two Python files, framework, evidence note and briefing as one portfolio. Keep it private. A diagram may be text. If working on paper first, mark runtime checks pending until you can demonstrate them.
+Submit the two Python files, `framework.md`, `evidence.md` and `briefing.md` together. A diagram may be text.
 
 | Essential skill | Points | Evidence |
 |---|---:|---|

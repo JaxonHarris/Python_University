@@ -1,5 +1,5 @@
 # Pack 5 lab | Meridian Library inventory reconciliation
-# Sat Jan 23, 2027 before the quiz | Flexible 60–90 minutes, open-book
+# 60–90 minutes, flexible, open-book
 #
 # The closing shift needs a report for ONE branch. A repeated scan is
 # an extra event, not a new book. All data is synthetic.
@@ -7,14 +7,11 @@
 # tuples. A scan at South does not count as a return at North.
 #
 # HOW TO DO THIS LAB
-#   1. Copy this file to submissions/lab_week_05/lab_week_05.py and
-#      work only in that copy.
-#   2. Do Parts 1 to 5 in order. Every place you type is marked TODO.
+#   1. Do Parts 1 to 5 in order. Every place you type is marked TODO.
 #      Answers go in the ANSWER spaces, which are ordinary Python values.
-#   3. Check your work as often as you like. From the course folder run
-#          python3 lessons/week_05/check_lab_week_05.py
-#      It runs your copy and lists each part as done, fix or to do.
-#   4. Submit when nothing is left to fix or to do.
+#   2. Click Check my lab as often as you like. It runs your program
+#      and lists each part as done, fix or to do.
+#   3. Submit when nothing is left to fix or to do.
 
 expected = {"P4", "P9", "P2", "P5"}
 log = [("P9", "North"), ("P2", "South"), ("P9", "North"),
@@ -101,4 +98,3 @@ HANDOFF = """
 
 # Credit /40: snapshot and branch selection 8, ordered repeats and event
 # count 8, set comparisons 12, labeled reports 4, checks and handoff 8.
-# Submit the finished copy as submissions/lab_week_05/lab_week_05.py.
